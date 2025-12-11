@@ -25,16 +25,60 @@ export class YouTubeService {
     });
   }
 
+  // Resolve channel handle to channel ID
+  private async resolveChannelId(handle: string): Promise<string | null> {
+    try {
+      // Remove @ if present
+      const cleanHandle = handle.replace('@', '');
+      
+      // Try to get channel by handle
+      const response = await this.youtube.search.list({
+        part: ['snippet'],
+        q: cleanHandle,
+        type: ['channel'],
+        maxResults: 1,
+      });
+
+      if (response.data.items && response.data.items.length > 0) {
+        return response.data.items[0].id.channelId;
+      }
+      
+      return null;
+    } catch (error) {
+      console.error('Error resolving channel ID:', error);
+      return null;
+    }
+  }
+
   // Get latest videos from NBCFC channel
   async getLatestVideos(maxResults: number = 10): Promise<YouTubeVideo[]> {
     try {
-      const response = await this.youtube.search.list({
+      let channelId = process.env.YOUTUBE_CHANNEL_ID || process.env.NEXT_PUBLIC_YOUTUBE_CHANNEL_ID;
+      
+      // If no channel ID provided, try to resolve from handle
+      if (!channelId) {
+        const resolvedId = await this.resolveChannelId('@NBCFConline');
+        if (resolvedId) {
+          channelId = resolvedId;
+        }
+      }
+      
+      // If still no channel ID, use search as fallback
+      const searchParams: any = {
         part: ['snippet'],
-        channelId: process.env.YOUTUBE_CHANNEL_ID || '@NBCFConline',
         order: 'date',
         maxResults,
         type: ['video'],
-      });
+      };
+      
+      if (channelId) {
+        searchParams.channelId = channelId;
+      } else {
+        // Fallback: search for NBCFC videos
+        searchParams.q = 'NBCFC sermon';
+      }
+      
+      const response = await this.youtube.search.list(searchParams);
 
       const videoIds = response.data.items.map((item: any) => item.id.videoId).join(',');
       
@@ -44,19 +88,26 @@ export class YouTubeService {
         id: videoIds,
       });
 
-      return videoDetails.data.items.map((video: any) => ({
+      const videos = videoDetails.data.items.map((video: any) => ({
         id: video.id,
         title: video.snippet.title,
         description: video.snippet.description,
-        thumbnail: video.snippet.thumbnails.high?.url || video.snippet.thumbnails.default?.url,
+        thumbnail: video.snippet.thumbnails.maxres?.url || 
+                   video.snippet.thumbnails.high?.url || 
+                   video.snippet.thumbnails.medium?.url || 
+                   video.snippet.thumbnails.default?.url ||
+                   `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`,
         publishedAt: video.snippet.publishedAt,
         duration: this.formatDuration(video.contentDetails.duration),
         viewCount: video.statistics.viewCount,
         channelTitle: video.snippet.channelTitle,
         videoUrl: `https://www.youtube.com/watch?v=${video.id}`,
       }));
+      
+      console.log(`✅ Successfully fetched ${videos.length} videos from NBCFC YouTube channel`);
+      return videos;
     } catch (error) {
-      console.error('Error fetching YouTube videos:', error);
+      console.error('❌ Error fetching YouTube videos:', error);
       return [];
     }
   }
@@ -78,7 +129,11 @@ export class YouTubeService {
         id: video.id,
         title: video.snippet.title,
         description: video.snippet.description,
-        thumbnail: video.snippet.thumbnails.high?.url || video.snippet.thumbnails.default?.url,
+        thumbnail: video.snippet.thumbnails.maxres?.url || 
+                   video.snippet.thumbnails.high?.url || 
+                   video.snippet.thumbnails.medium?.url || 
+                   video.snippet.thumbnails.default?.url ||
+                   `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`,
         publishedAt: video.snippet.publishedAt,
         duration: this.formatDuration(video.contentDetails.duration),
         viewCount: video.statistics.viewCount,
@@ -94,14 +149,24 @@ export class YouTubeService {
   // Search videos by keyword
   async searchVideos(query: string, maxResults: number = 10): Promise<YouTubeVideo[]> {
     try {
-      const response = await this.youtube.search.list({
+      const channelIdentifier = process.env.YOUTUBE_CHANNEL_ID || '@NBCFConline';
+      
+      const searchParams: any = {
         part: ['snippet'],
         q: query,
-        channelId: process.env.YOUTUBE_CHANNEL_ID || '@NBCFConline',
         order: 'relevance',
         maxResults,
         type: ['video'],
-      });
+      };
+      
+      // If it's a handle (starts with @), use forUsername, otherwise use channelId
+      if (channelIdentifier.startsWith('@')) {
+        searchParams.forUsername = channelIdentifier.substring(1);
+      } else {
+        searchParams.channelId = channelIdentifier;
+      }
+      
+      const response = await this.youtube.search.list(searchParams);
 
       const videoIds = response.data.items.map((item: any) => item.id.videoId).join(',');
       
@@ -114,7 +179,11 @@ export class YouTubeService {
         id: video.id,
         title: video.snippet.title,
         description: video.snippet.description,
-        thumbnail: video.snippet.thumbnails.high?.url || video.snippet.thumbnails.default?.url,
+        thumbnail: video.snippet.thumbnails.maxres?.url || 
+                   video.snippet.thumbnails.high?.url || 
+                   video.snippet.thumbnails.medium?.url || 
+                   video.snippet.thumbnails.default?.url ||
+                   `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`,
         publishedAt: video.snippet.publishedAt,
         duration: this.formatDuration(video.contentDetails.duration),
         viewCount: video.statistics.viewCount,

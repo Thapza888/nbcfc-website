@@ -249,6 +249,7 @@
   color: #ffffff;
 }
 
+/* Tablet and small desktop (max-width: 768px) */
 @media (max-width: 768px) {
   .header__nav {
     display: none;
@@ -264,6 +265,10 @@
     width: 100%;
   }
 
+  .header__left {
+    gap: 12px;
+  }
+
   .header__logo-image {
     width: 40px;
     height: 40px;
@@ -272,21 +277,264 @@
   .header__menu-button {
     padding: 8px;
     margin-right: 0;
+    min-width: 40px;
+    min-height: 40px;
   }
 
   .header__menu-icon {
     width: 22px;
     height: 22px;
+    display: block;
   }
 
-  .header__menu-icon {
-    display: block;
+  /* Drawer adjustments for tablet */
+  .header__drawer {
+    width: 320px;
+  }
+
+  .header__drawer-header {
+    padding: 20px 20px 14px 20px;
+  }
+
+  .header__drawer-header span {
+    font-size: 1.1rem;
+  }
+
+  .header__drawer-nav {
+    padding: 20px;
+    gap: 20px;
+  }
+
+  .header__drawer-link {
+    padding: 14px 18px;
+    font-size: 0.95rem;
   }
 }
 
+/* Mobile devices (max-width: 480px) */
 @media (max-width: 480px) {
+  .header {
+    border-bottom-width: 1px;
+  }
+
   .header__container {
     padding: 10px 12px;
+    min-height: 56px;
+  }
+
+  .header__left {
+    gap: 10px;
+    flex: 0 0 auto;
+  }
+
+  .header__logo-image {
+    width: 36px;
+    height: 36px;
+  }
+
+  .header__menu-button {
+    padding: 7px;
+    min-width: 38px;
+    min-height: 38px;
+    border-radius: 8px;
+  }
+
+  .header__menu-icon {
+    width: 20px;
+    height: 20px;
+  }
+
+  .header__right {
+    flex: 0 0 auto;
+  }
+
+  /* Full-width drawer on mobile */
+  .header__drawer {
+    width: 100%;
+    max-width: 100%;
+    box-shadow: -4px 0 20px rgba(0,0,0,0.5);
+  }
+
+  .header__drawer-header {
+    padding: 18px 16px 14px 16px;
+    min-height: 60px;
+  }
+
+  .header__drawer-header span {
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  .header__drawer-close {
+    width: 36px;
+    height: 36px;
+    font-size: 20px;
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .header__drawer-nav {
+    padding: 16px;
+    gap: 18px;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .nav-section {
+    gap: 6px;
+  }
+
+  .nav-section-title {
+    font-size: 12px;
+    margin-bottom: 10px;
+    padding-bottom: 6px;
+    letter-spacing: 0.3px;
+  }
+
+  .header__drawer-link {
+    padding: 14px 16px;
+    font-size: 0.9rem;
+    gap: 14px;
+    border-radius: 10px;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+  }
+
+  .header__drawer-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+  }
+
+  .header__drawer-link:active {
+    transform: translateX(2px);
+    background: linear-gradient(135deg, rgba(69, 135, 135, 0.25) 0%, rgba(93, 156, 126, 0.25) 100%);
+  }
+}
+
+/* Extra small devices (max-width: 375px) */
+@media (max-width: 375px) {
+  .header__container {
+    padding: 8px 10px;
+    min-height: 52px;
+  }
+
+  .header__left {
+    gap: 8px;
+  }
+
+  .header__logo-image {
+    width: 32px;
+    height: 32px;
+  }
+
+  .header__menu-button {
+    padding: 6px;
+    min-width: 36px;
+    min-height: 36px;
+  }
+
+  .header__menu-icon {
+    width: 18px;
+    height: 18px;
+  }
+
+  .header__drawer-header {
+    padding: 16px 14px 12px 14px;
+    min-height: 56px;
+  }
+
+  .header__drawer-header span {
+    font-size: 0.95rem;
+  }
+
+  .header__drawer-close {
+    width: 32px;
+    height: 32px;
+    font-size: 18px;
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  .header__drawer-nav {
+    padding: 14px;
+    gap: 16px;
+  }
+
+  .nav-section-title {
+    font-size: 11px;
+    margin-bottom: 8px;
+    padding-bottom: 5px;
+  }
+
+  .header__drawer-link {
+    padding: 12px 14px;
+    font-size: 0.85rem;
+    gap: 12px;
+    min-height: 44px;
+  }
+
+  .header__drawer-icon {
+    width: 16px;
+    height: 16px;
+  }
+}
+
+/* Very small devices (max-width: 320px) */
+@media (max-width: 320px) {
+  .header__container {
+    padding: 6px 8px;
+    min-height: 48px;
+  }
+
+  .header__logo-image {
+    width: 28px;
+    height: 28px;
+  }
+
+  .header__menu-button {
+    padding: 5px;
+    min-width: 32px;
+    min-height: 32px;
+  }
+
+  .header__menu-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  .header__drawer-header {
+    padding: 14px 12px 10px 12px;
+    min-height: 52px;
+  }
+
+  .header__drawer-header span {
+    font-size: 0.9rem;
+  }
+
+  .header__drawer-close {
+    width: 30px;
+    height: 30px;
+    font-size: 16px;
+    min-width: 30px;
+    min-height: 30px;
+  }
+
+  .header__drawer-nav {
+    padding: 12px;
+    gap: 14px;
+  }
+
+  .header__drawer-link {
+    padding: 10px 12px;
+    font-size: 0.8rem;
+    gap: 10px;
+    min-height: 40px;
+  }
+
+  .header__drawer-icon {
+    width: 14px;
+    height: 14px;
   }
 }
 
@@ -392,7 +640,29 @@
   flex-direction: column;
   gap: 24px;
   overflow-y: auto;
+  overflow-x: hidden;
   flex: 1;
+  -webkit-overflow-scrolling: touch;
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar for drawer */
+.header__drawer-nav::-webkit-scrollbar {
+  width: 6px;
+}
+
+.header__drawer-nav::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 3px;
+}
+
+.header__drawer-nav::-webkit-scrollbar-thumb {
+  background: rgba(69, 135, 135, 0.3);
+  border-radius: 3px;
+}
+
+.header__drawer-nav::-webkit-scrollbar-thumb:hover {
+  background: rgba(69, 135, 135, 0.5);
 }
 
 /* Navigation Sections */
@@ -449,4 +719,68 @@
 
 .header__drawer-link:active {
   background: linear-gradient(135deg, rgba(69, 135, 135, 0.3) 0%, rgba(93, 156, 126, 0.3) 100%);
+  transform: translateX(2px);
+}
+
+/* Touch-friendly improvements for mobile */
+@media (hover: none) and (pointer: coarse) {
+  .header__menu-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .header__drawer-link {
+    min-height: 48px;
+  }
+
+  .header__drawer-close {
+    min-width: 44px;
+    min-height: 44px;
+  }
+
+  .header__drawer-link:hover {
+    transform: none;
+  }
+
+  .header__drawer-link:active {
+    transform: scale(0.98);
+    background: linear-gradient(135deg, rgba(69, 135, 135, 0.3) 0%, rgba(93, 156, 126, 0.3) 100%);
+  }
+}
+
+/* Prevent body scroll when drawer is open */
+body.drawer-open {
+  overflow: hidden;
+  position: fixed;
+  width: 100%;
+  height: 100%;
+}
+
+/* Smooth transitions for drawer */
+.header__drawer {
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.header__overlay {
+  transition: opacity 0.3s ease;
+}
+
+/* Focus styles for accessibility */
+.header__menu-button:focus-visible,
+.header__drawer-close:focus-visible,
+.header__drawer-link:focus-visible {
+  outline: 2px solid var(--nbcfc-primary);
+  outline-offset: 2px;
+}
+
+/* Improve tap targets on mobile */
+@media (max-width: 768px) {
+  .header__menu-button:active {
+    transform: scale(0.95);
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  .header__drawer-close:active {
+    transform: scale(0.9);
+  }
 }

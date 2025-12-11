@@ -6,9 +6,9 @@ import Footer from '../components/Common/Footer/Footer';
 import '../styles/global.css';
 
 export const metadata: Metadata = {
-  title: 'NBCFC - New Birth Christian Fellowship Church',
-  description: 'NBCFC – sermons, streaming, locations, giving, groups, events, and more.',
-  keywords: 'church, christian, fellowship, sermons, events, giving',
+  title: 'NBCFC - New Beginnings Christian Family Church',
+  description: 'NBCFC – sermons, streaming, locations, giving, groups, events, and more. A church family helping people Encounter God, Live in Freedom, Discover their Purpose & Make a Difference.',
+  keywords: 'church, christian, fellowship, sermons, events, giving, Boksburg, South Africa',
 };
 
 export default function RootLayout({

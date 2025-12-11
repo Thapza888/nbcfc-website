@@ -5,7 +5,7 @@ import About from '../../pages/About/About';
 
 export const metadata: Metadata = {
   title: 'About • NBCFC',
-  description: 'Learn about New Birth Christian Fellowship Church, our mission, values, and leadership.',
+  description: 'Learn about New Beginnings Christian Family Church (NBCFC), our mission, vision, values, and leadership. Located in Boksburg, South Africa.',
 };
 
 export default function AboutPage() {

@@ -12,20 +12,68 @@
 
 /* Hero Section */
 .about__hero {
-  text-align: center;
-  padding: 4rem 0;
-  background: linear-gradient(135deg, var(--nbcfc-primary) 0%, var(--nbcfc-secondary) 100%);
-  color: white;
-  border-radius: 20px;
+  position: relative;
+  height: 70vh;
+  min-height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
   margin-bottom: 4rem;
-  box-shadow: 0 20px 40px rgba(69, 135, 135, 0.2);
+}
+
+.about__hero-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+}
+
+.about__hero-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+}
+
+.about__hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(0, 0, 0, 0.7) 0%,
+    rgba(0, 0, 0, 0.4) 50%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+  z-index: 2;
+}
+
+.about__hero-content {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+  color: white;
+  max-width: 900px;
+  padding: 0 1rem;
+  width: 100%;
+}
+
+.about__hero-text {
+  width: 100%;
 }
 
 .about__title {
   font-size: clamp(2.5rem, 5vw, 4rem);
   font-weight: 700;
-  margin-bottom: 1rem;
+  margin-bottom: 1.5rem;
   font-family: 'Montserrat', sans-serif;
+  line-height: 1.2;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
 }
 
 .about__subtitle {
@@ -34,6 +82,7 @@
   margin: 0 auto;
   line-height: 1.6;
   opacity: 0.95;
+  text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
 }
 
 /* Mission Section */
@@ -54,6 +103,11 @@
   margin-bottom: 1.5rem;
   color: var(--nbcfc-primary);
   font-family: 'Montserrat', sans-serif;
+  text-align: center;
+}
+
+.about__section-title--centered {
+  text-align: center;
 }
 
 .about__pillars-intro {
@@ -111,8 +165,34 @@
 }
 
 .about__value-icon {
-  font-size: 3rem;
-  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 1rem;
+  background: linear-gradient(135deg, rgba(69, 135, 135, 0.1) 0%, rgba(93, 156, 126, 0.1) 100%);
+  border-radius: 50%;
+  border: 2px solid rgba(69, 135, 135, 0.2);
+  transition: all 0.3s ease;
+}
+
+.about__value-icon-svg {
+  width: 40px;
+  height: 40px;
+  color: var(--nbcfc-primary);
+  stroke-width: 2;
+}
+
+.about__value-card:hover .about__value-icon {
+  background: linear-gradient(135deg, rgba(69, 135, 135, 0.2) 0%, rgba(93, 156, 126, 0.2) 100%);
+  border-color: var(--nbcfc-primary);
+  transform: scale(1.1);
+}
+
+.about__value-card:hover .about__value-icon-svg {
+  color: var(--nbcfc-secondary);
+  transform: scale(1.1);
 }
 
 .about__value-title {
@@ -187,6 +267,85 @@
   color: var(--nbcfc-secondary);
   font-weight: 500;
   padding: 0 1.5rem 1.5rem;
+}
+
+/* Location Section */
+.about__location {
+  margin-bottom: 4rem;
+}
+
+.about__location-content {
+  margin-top: 2rem;
+}
+
+.about__location-info {
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+.about__location-title {
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--nbcfc-primary);
+  margin-bottom: 1rem;
+  margin-top: 2.5rem;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.about__location-title:first-child {
+  margin-top: 0;
+}
+
+.about__service-times {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.about__service-time {
+  display: flex;
+  flex-direction: column;
+  padding: 1.2rem 1.5rem;
+  background: rgba(69, 135, 135, 0.08);
+  border-radius: 12px;
+  border-left: 4px solid var(--nbcfc-primary);
+  transition: all 0.3s ease;
+}
+
+.about__service-time:hover {
+  background: rgba(69, 135, 135, 0.12);
+  transform: translateX(5px);
+}
+
+.about__service-time strong {
+  font-size: 1.2rem;
+  color: var(--nbcfc-primary);
+  margin-bottom: 0.3rem;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.about__service-time span {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.about__address,
+.about__contact {
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #555;
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.5rem;
+  background: rgba(69, 135, 135, 0.05);
+  border-radius: 10px;
+  border-left: 4px solid var(--nbcfc-secondary);
+}
+
+.about__contact strong {
+  color: var(--nbcfc-primary);
 }
 
 /* History Section */
@@ -281,7 +440,7 @@
 
 .about__cta-button--primary {
   background: white;
-  color: var(--nbcfc-primary);
+  color: #000000;
   box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
 }
 
@@ -303,15 +462,32 @@
   transform: translateY(-2px);
 }
 
-/* Responsive Design */
+/* Tablet and small desktop (max-width: 768px) */
 @media (max-width: 768px) {
   .about__container {
-    padding: 1rem;
+    padding: 1.5rem;
   }
 
   .about__hero {
-    padding: 2rem 1rem;
-    margin-bottom: 2rem;
+    height: 65vh;
+    min-height: 450px;
+    margin-bottom: 2.5rem;
+  }
+
+  .about__hero-content {
+    padding: 0 20px;
+  }
+
+  .about__title {
+    font-size: clamp(2rem, 6vw, 2.5rem) !important;
+  }
+
+  .about__subtitle {
+    font-size: clamp(1rem, 2.5vw, 1.2rem) !important;
+  }
+
+  .about__mission {
+    margin-bottom: 3rem;
   }
 
   .about__mission-content {
@@ -319,12 +495,77 @@
     gap: 2rem;
   }
 
+  .about__mission-image {
+    order: -1;
+  }
+
+  .about__mission-image img {
+    height: 250px;
+  }
+
+  .about__section-title {
+    font-size: clamp(1.8rem, 5vw, 2.2rem) !important;
+  }
+
+  .about__mission-description {
+    font-size: clamp(1rem, 2.5vw, 1.1rem) !important;
+  }
+
+  .about__values {
+    margin-bottom: 3rem;
+  }
+
+  .about__pillars-intro {
+    font-size: clamp(1rem, 2.5vw, 1.1rem) !important;
+    margin-bottom: 2.5rem;
+  }
+
   .about__values-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .about__value-card {
+    padding: 1.8rem;
+  }
+
+  .about__value-icon {
+    width: 75px;
+    height: 75px;
+  }
+
+  .about__value-icon-svg {
+    width: 38px;
+    height: 38px;
+  }
+
+  .about__location {
+    margin-bottom: 3rem;
+  }
+
+  .about__location-info {
+    padding: 2rem;
+  }
+
+  .about__service-times {
+    gap: 0.8rem;
+  }
+
+  .about__leadership {
+    margin-bottom: 3rem;
   }
 
   .about__leadership-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+
+  .about__leader-image {
+    height: 240px;
+  }
+
+  .about__history {
+    margin-bottom: 3rem;
   }
 
   .about__history-content {
@@ -332,37 +573,362 @@
     gap: 2rem;
   }
 
+  .about__history-text p {
+    font-size: clamp(1rem, 2.5vw, 1.1rem) !important;
+  }
+
   .about__history-stats {
     flex-direction: row;
     justify-content: space-around;
+    gap: 1rem;
   }
 
   .about__stat {
-    padding: 1rem;
+    padding: 1.5rem;
+    flex: 1;
+    min-width: 0;
   }
 
   .about__stat h3 {
-    font-size: 2rem;
+    font-size: clamp(2rem, 5vw, 2.5rem) !important;
   }
 
   .about__cta {
-    padding: 2rem 1rem;
+    padding: 3rem 2rem;
+    border-radius: 15px;
+  }
+
+  .about__cta-title {
+    font-size: clamp(1.8rem, 5vw, 2.2rem) !important;
+  }
+
+  .about__cta-description {
+    font-size: clamp(1rem, 2.5vw, 1.2rem) !important;
   }
 
   .about__cta-buttons {
-    flex-direction: column;
-    align-items: center;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
   }
 
   .about__cta-button {
-    width: 100%;
+    flex: 0 0 auto;
+    min-width: 200px;
     max-width: 300px;
   }
 }
 
+/* Mobile devices (max-width: 480px) - Enhanced */
 @media (max-width: 480px) {
+  .about {
+    overflow-x: hidden;
+  }
+
+  .about__container {
+    padding: 1rem 15px;
+  }
+
+  /* Hero Section Mobile */
+  .about__hero {
+    height: 60vh;
+    min-height: 400px;
+    margin-bottom: 2rem;
+  }
+
+  .about__hero-content {
+    padding: 0 15px;
+  }
+
+  .about__title {
+    font-size: clamp(1.8rem, 7vw, 2.2rem) !important;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+  }
+
+  .about__subtitle {
+    font-size: clamp(0.95rem, 3.5vw, 1.05rem) !important;
+    line-height: 1.5;
+    padding: 0 5px;
+  }
+
+  /* Mission Section Mobile */
+  .about__mission {
+    margin-bottom: 2.5rem;
+  }
+
+  .about__section-title {
+    font-size: clamp(1.5rem, 5vw, 1.8rem) !important;
+    margin-bottom: 1.2rem;
+  }
+
+  .about__mission-content {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .about__mission-description {
+    font-size: clamp(0.95rem, 3vw, 1.05rem) !important;
+    line-height: 1.6;
+    margin-bottom: 1rem;
+  }
+
+  .about__mission-image {
+    border-radius: 12px;
+    order: -1;
+  }
+
+  .about__mission-image img {
+    height: 220px;
+  }
+
+  /* Values Section Mobile */
+  .about__values {
+    margin-bottom: 2.5rem;
+  }
+
+  .about__pillars-intro {
+    font-size: clamp(0.95rem, 3vw, 1.05rem) !important;
+    margin-bottom: 2rem;
+    padding: 0 10px;
+    line-height: 1.5;
+  }
+
+  .about__values-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .about__value-card {
+    padding: 1.5rem;
+    border-radius: 12px;
+  }
+
+  .about__value-icon {
+    width: 70px;
+    height: 70px;
+    margin-bottom: 0.8rem;
+  }
+
+  .about__value-icon-svg {
+    width: 35px;
+    height: 35px;
+  }
+
+  .about__value-title {
+    font-size: clamp(1.2rem, 4vw, 1.4rem) !important;
+    margin-bottom: 0.8rem;
+  }
+
+  .about__value-description {
+    font-size: clamp(0.9rem, 3vw, 1rem) !important;
+    line-height: 1.5;
+    margin-bottom: 0.8rem;
+  }
+
+  .about__value-verse {
+    font-size: 0.85rem;
+    margin-top: 0.8rem;
+    padding-top: 0.8rem;
+  }
+
+  /* Leadership Section Mobile */
+  .about__leadership {
+    margin-bottom: 2.5rem;
+  }
+
+  .about__leadership-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .about__leader-card {
+    border-radius: 12px;
+  }
+
+  .about__leader-image {
+    height: 220px;
+  }
+
+  .about__leader-name {
+    font-size: clamp(1.1rem, 3.5vw, 1.2rem) !important;
+    margin: 0.8rem 0 0.4rem;
+    padding: 0 1.2rem;
+  }
+
+  .about__leader-role {
+    font-size: clamp(0.9rem, 3vw, 1rem) !important;
+    padding: 0 1.2rem 1.2rem;
+  }
+
+  /* Location Section Mobile */
+  .about__location {
+    margin-bottom: 2.5rem;
+  }
+
+  .about__section-title--centered {
+    text-align: center;
+  }
+
+  .about__location-info {
+    padding: 0;
+  }
+
+  .about__location-title {
+    font-size: clamp(1.2rem, 4vw, 1.4rem) !important;
+    margin-top: 2rem;
+    text-align: left;
+  }
+
+  .about__location-title:first-child {
+    margin-top: 0;
+  }
+
+  .about__service-time {
+    padding: 1rem 1.2rem;
+    border-radius: 10px;
+  }
+
+  .about__service-time strong {
+    font-size: clamp(1rem, 3.5vw, 1.1rem) !important;
+  }
+
+  .about__service-time span {
+    font-size: clamp(0.85rem, 3vw, 0.95rem) !important;
+  }
+
+  .about__address,
+  .about__contact {
+    font-size: clamp(0.95rem, 3vw, 1.05rem) !important;
+    line-height: 1.6;
+    padding: 0.9rem 1.2rem;
+    border-radius: 10px;
+  }
+
+  /* History Section Mobile */
+  .about__history {
+    margin-bottom: 2.5rem;
+  }
+
+  .about__history-content {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .about__history-text p {
+    font-size: clamp(0.95rem, 3vw, 1.05rem) !important;
+    line-height: 1.6;
+    margin-bottom: 1.2rem;
+  }
+
   .about__history-stats {
     flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .about__stat {
+    padding: 1.5rem;
+    border-radius: 12px;
+  }
+
+  .about__stat h3 {
+    font-size: clamp(2rem, 6vw, 2.5rem) !important;
+    margin-bottom: 0.4rem;
+  }
+
+  .about__stat p {
+    font-size: clamp(0.9rem, 3vw, 1rem) !important;
+  }
+
+  /* CTA Section Mobile */
+  .about__cta {
+    padding: 2.5rem 1.5rem;
+    border-radius: 15px;
+  }
+
+  .about__cta-title {
+    font-size: clamp(1.5rem, 5vw, 1.8rem) !important;
+    margin-bottom: 0.8rem;
+  }
+
+  .about__cta-description {
+    font-size: clamp(0.95rem, 3.5vw, 1.05rem) !important;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+    padding: 0 5px;
+  }
+
+  .about__cta-buttons {
+    flex-direction: column;
+    gap: 0.8rem;
+    align-items: stretch;
+  }
+
+  .about__cta-button {
+    width: 100%;
+    max-width: 100%;
+    padding: 0.9rem 1.5rem;
+    font-size: clamp(0.95rem, 3vw, 1rem) !important;
+    text-align: center;
+  }
+}
+
+/* Extra small devices (max-width: 375px) */
+@media (max-width: 375px) {
+  .about__container {
+    padding: 1rem 12px;
+  }
+
+  .about__hero {
+    height: 55vh;
+    min-height: 350px;
+  }
+
+  .about__hero-content {
+    padding: 0 10px;
+  }
+
+  .about__title {
+    font-size: clamp(1.6rem, 8vw, 2rem) !important;
+  }
+
+  .about__subtitle {
+    font-size: clamp(0.9rem, 4vw, 1rem) !important;
+  }
+
+  .about__value-icon {
+    width: 60px;
+    height: 60px;
+  }
+
+  .about__value-icon-svg {
+    width: 30px;
+    height: 30px;
+  }
+
+  .about__value-card {
+    padding: 1.2rem;
+  }
+
+  .about__mission-image img,
+  .about__leader-image {
+    height: 200px;
+  }
+
+  .about__stat {
+    padding: 1.2rem;
+  }
+
+  .about__stat h3 {
+    font-size: clamp(1.8rem, 7vw, 2.2rem) !important;
+  }
+
+  .about__cta {
+    padding: 2rem 1.2rem;
   }
 }
 
