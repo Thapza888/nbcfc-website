@@ -1,0 +1,340 @@
+/* Programmer by Thapza */
+/* NBCFC YouTube Player Styles */
+
+.youtube-player {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.youtube-player__container {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  height: 0;
+  overflow: hidden;
+  border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+.youtube-player__wrapper {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.youtube-player__iframe {
+  width: 100%;
+  height: 100%;
+  border: none;
+  border-radius: 12px;
+}
+
+.youtube-player__overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+  padding: 20px;
+  border-radius: 0 0 12px 12px;
+}
+
+.youtube-player__title {
+  color: white;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0 0 10px 0;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.youtube-player__actions {
+  display: flex;
+  gap: 10px;
+}
+
+.youtube-player__external-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: white;
+  text-decoration: none;
+  background: rgba(255, 255, 255, 0.2);
+  padding: 8px 16px;
+  border-radius: 6px;
+  transition: background-color 0.3s ease;
+}
+
+.youtube-player__external-link:hover {
+  background: rgba(255, 255, 255, 0.3);
+}
+
+/* YouTube Video Card Styles */
+.youtube-video-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+}
+
+.youtube-video-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+}
+
+.youtube-video-card__thumbnail {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 aspect ratio */
+  overflow: hidden;
+}
+
+.youtube-video-card__image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.youtube-video-card__duration {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  background: rgba(0, 0, 0, 0.8);
+  color: white;
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 500;
+}
+
+.youtube-video-card__play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.youtube-video-card:hover .youtube-video-card__play-button {
+  background: white;
+  transform: translate(-50%, -50%) scale(1.1);
+}
+
+.youtube-video-card__content {
+  padding: 20px;
+}
+
+.youtube-video-card__title {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 8px 0;
+  line-height: 1.4;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.youtube-video-card__channel {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 0 0 12px 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+.youtube-video-card__meta {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 12px;
+  font-size: 0.8rem;
+  color: #888;
+}
+
+.youtube-video-card__description {
+  color: #666;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .youtube-player {
+    padding: 0 15px;
+  }
+  
+  .youtube-player__container {
+    border-radius: 10px;
+  }
+  
+  .youtube-player__overlay {
+    padding: 15px;
+  }
+  
+  .youtube-player__title {
+    font-size: clamp(1rem, 3vw, 1.1rem);
+  }
+  
+  .youtube-video-card {
+    border-radius: 10px;
+  }
+  
+  .youtube-video-card__content {
+    padding: 16px;
+  }
+  
+  .youtube-video-card__title {
+    font-size: clamp(0.95rem, 3vw, 1rem);
+    line-height: 1.3;
+  }
+  
+  .youtube-video-card__channel {
+    font-size: 0.85rem;
+  }
+  
+  .youtube-video-card__play-button {
+    width: 50px;
+    height: 50px;
+  }
+  
+  .youtube-video-card__meta {
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 0.75rem;
+  }
+  
+  .youtube-video-card__description {
+    font-size: 0.85rem;
+  }
+}
+
+/* Mobile devices (max-width: 480px) */
+@media (max-width: 480px) {
+  .youtube-player {
+    padding: 0 12px;
+  }
+  
+  .youtube-player__container {
+    border-radius: 8px;
+  }
+  
+  .youtube-player__overlay {
+    padding: 12px;
+  }
+  
+  .youtube-player__title {
+    font-size: clamp(0.9rem, 3.5vw, 1rem);
+    margin-bottom: 8px;
+  }
+  
+  .youtube-player__actions {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .youtube-player__external-link {
+    width: 100%;
+    justify-content: center;
+    padding: 10px 14px;
+    font-size: 0.9rem;
+  }
+  
+  .youtube-video-card {
+    border-radius: 8px;
+  }
+  
+  .youtube-video-card__content {
+    padding: 14px;
+  }
+  
+  .youtube-video-card__title {
+    font-size: clamp(0.9rem, 3.5vw, 0.95rem);
+    margin-bottom: 6px;
+  }
+  
+  .youtube-video-card__channel {
+    font-size: 0.8rem;
+    margin-bottom: 10px;
+  }
+  
+  .youtube-video-card__play-button {
+    width: 45px;
+    height: 45px;
+  }
+  
+  .youtube-video-card__duration {
+    font-size: 0.75rem;
+    padding: 3px 6px;
+    bottom: 6px;
+    right: 6px;
+  }
+  
+  .youtube-video-card__meta {
+    flex-direction: column;
+    gap: 6px;
+    font-size: 0.7rem;
+    margin-bottom: 10px;
+  }
+  
+  .youtube-video-card__description {
+    font-size: 0.8rem;
+    line-height: 1.4;
+  }
+}
+
+/* Extra small devices (max-width: 375px) */
+@media (max-width: 375px) {
+  .youtube-player {
+    padding: 0 10px;
+  }
+  
+  .youtube-player__overlay {
+    padding: 10px;
+  }
+  
+  .youtube-video-card__content {
+    padding: 12px;
+  }
+  
+  .youtube-video-card__play-button {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Dark Theme Support */
+@media (prefers-color-scheme: dark) {
+  .youtube-video-card {
+    background: #1a1a1a;
+    color: white;
+  }
+  
+  .youtube-video-card__title {
+    color: white;
+  }
+  
+  .youtube-video-card__channel {
+    color: #ccc;
+  }
+  
+  .youtube-video-card__description {
+    color: #ccc;
+  }
+  
+  .youtube-video-card__meta {
+    color: #aaa;
+  }
+}

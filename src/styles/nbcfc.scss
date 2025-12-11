@@ -1,0 +1,116 @@
+// Programmer by Thapza
+// NBCFC Advanced Styles with Sass/SCSS
+
+// Variables
+$nbcfc-primary: #458787;
+$nbcfc-secondary: #5d9c7e;
+$nbcfc-gray: #6b7280;
+$nbcfc-light: #8bb8b8;
+$nbcfc-dark: #121212;
+
+// Mixins
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin glass-morphism {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@mixin gradient-bg {
+  background: linear-gradient(135deg, $nbcfc-primary 0%, $nbcfc-secondary 100%);
+}
+
+@mixin hover-lift {
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  }
+}
+
+// Component Styles
+.nbcfc-card {
+  @include glass-morphism;
+  @include hover-lift;
+  padding: 2rem;
+  margin: 1rem 0;
+}
+
+.nbcfc-button {
+  @include gradient-bg;
+  @include flex-center;
+  padding: 0.75rem 2rem;
+  border-radius: 12px;
+  color: white;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba($nbcfc-primary, 0.3);
+  }
+}
+
+.nbcfc-hero {
+  @include flex-center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, $nbcfc-dark 0%, darken($nbcfc-primary, 20%) 100%);
+  color: white;
+  text-align: center;
+}
+
+// Responsive Mixins
+@mixin mobile {
+  @media (max-width: 768px) {
+    @content;
+  }
+}
+
+@mixin tablet {
+  @media (min-width: 769px) and (max-width: 1024px) {
+    @content;
+  }
+}
+
+@mixin desktop {
+  @media (min-width: 1025px) {
+    @content;
+  }
+}
+
+// Responsive Typography
+.nbcfc-heading {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  color: $nbcfc-primary;
+  
+  @include mobile {
+    font-size: 2rem;
+    line-height: 2.5rem;
+  }
+  
+  @include tablet {
+    font-size: 2.5rem;
+    line-height: 3rem;
+  }
+  
+  @include desktop {
+    font-size: 3rem;
+    line-height: 3.5rem;
+  }
+}
+
+.nbcfc-text {
+  font-family: 'Poppins', sans-serif;
+  font-weight: 400;
+  color: $nbcfc-gray;
+  line-height: 1.6;
+}

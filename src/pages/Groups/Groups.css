@@ -1,0 +1,23 @@
+.groups {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.groups__container {
+  text-align: center;
+}
+
+.groups__title {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.groups__content {
+  font-size: 1.2rem;
+  color: #666;
+}
+
+

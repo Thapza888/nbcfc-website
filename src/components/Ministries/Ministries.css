@@ -1,0 +1,211 @@
+/* =====================================
+   MINISTRIES SECTION STYLES
+   Purpose: Styles for the ministries section with colorful cards
+   Cause: To match the Elevation Church design
+   Scope: Ministries component only
+   ===================================== */
+
+.ministries {
+  background-color: #121212;
+  padding: 80px 0;
+  background-image:
+    radial-gradient(60rem 60rem at -20% -10%, rgba(69, 135, 135, 0.08) 0%, rgba(0,0,0,0) 60%),
+    radial-gradient(50rem 50rem at 120% 20%, rgba(93, 156, 126, 0.06) 0%, rgba(0,0,0,0) 55%);
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+}
+
+.ministries-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.ministries-header {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.ministries-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 700;
+  color: var(--nbcfc-primary);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.ministries-subtitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  color: var(--nbcfc-primary);
+  margin-bottom: 0;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+.ministries-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 20px;
+}
+
+.ministry-card {
+  border-radius: 16px;
+  overflow: hidden;
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: transform 240ms ease, box-shadow 240ms ease, border-color 240ms ease;
+  cursor: pointer;
+  text-decoration: none; /* anchor as card */
+  color: inherit; /* inherit text color */
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(139, 184, 184, 0.25);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.ministry-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+
+/* Keyboard accessibility */
+.ministry-card:focus-visible {
+  outline: 3px solid var(--nbcfc-secondary);
+  outline-offset: 4px;
+}
+
+.ministry-content {
+  padding: 36px 30px;
+  text-align: center;
+  color: var(--nbcfc-primary);
+  width: 100%;
+  background: linear-gradient(180deg, rgba(69,135,135,0.10), rgba(69,135,135,0.06));
+  border-radius: 12px;
+  margin: 12px;
+  border: 1px solid rgba(139, 184, 184, 0.25);
+}
+
+.ministry-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--nbcfc-primary);
+}
+
+.ministry-description {
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  line-height: 1.5;
+  margin-bottom: 24px;
+  color: var(--nbcfc-primary);
+  opacity: 0.9;
+}
+
+.ministry-link {
+  font-family: 'Poppins', sans-serif;
+  color: #ffffff;
+  background: var(--nbcfc-primary);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 200ms ease, background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
+  box-shadow: 0 6px 18px rgba(69, 135, 135, 0.35);
+}
+
+.ministry-link::after {
+  content: "→";
+}
+
+.ministry-card:hover .ministry-link {
+  transform: translateY(-1px);
+  background: var(--nbcfc-secondary);
+  color: #ffffff;
+}
+
+/* NBCFC Brand Gradient Classes */
+.nbcfc-gradient-1 {
+  background: linear-gradient(135deg, var(--nbcfc-primary) 0%, var(--nbcfc-secondary) 100%);
+}
+
+.nbcfc-gradient-2 {
+  background: linear-gradient(135deg, var(--nbcfc-secondary) 0%, var(--nbcfc-primary) 100%);
+}
+
+.nbcfc-gradient-3 {
+  background: linear-gradient(135deg, var(--nbcfc-primary) 0%, var(--nbcfc-secondary) 100%);
+}
+
+.nbcfc-gradient-4 {
+  background: linear-gradient(135deg, var(--nbcfc-secondary) 0%, var(--nbcfc-primary) 100%);
+}
+
+.nbcfc-gradient-5 {
+  background: linear-gradient(135deg, var(--nbcfc-primary) 0%, var(--nbcfc-secondary) 100%);
+}
+
+.nbcfc-gradient-6 {
+  background: linear-gradient(135deg, var(--nbcfc-secondary) 0%, var(--nbcfc-primary) 100%);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .ministries {
+    padding: 60px 0;
+  }
+
+  .ministries-container {
+    padding: 0 15px;
+  }
+
+  .ministries-grid {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+
+  .ministry-card {
+    min-height: 170px;
+  }
+
+  .ministry-content {
+    padding: 28px;
+  }
+
+  .ministries-title {
+    margin-bottom: 12px;
+  }
+
+  .ministries-subtitle {
+    font-size: 16px;
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .ministry-card {
+    transition: none;
+  }
+  .ministry-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+  .ministry-link {
+    transition: none;
+  }
+}

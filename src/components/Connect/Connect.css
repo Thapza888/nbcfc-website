@@ -1,0 +1,277 @@
+/* =====================================
+   CONNECT SECTION STYLES
+   Purpose: Styles for the connect section with WASHED banner
+   Cause: To match the Elevation Church design
+   Scope: Connect component only
+   ===================================== */
+
+.connect {
+  background-color: #1a1a1a;
+  padding: 80px 0;
+  color: var(--nbcfc-primary);
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+}
+
+.connect-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.connect-content {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.connect-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(32px, 4vw, 48px);
+  font-weight: 700;
+  color: var(--nbcfc-primary);
+  margin-bottom: 16px;
+  line-height: 1.2;
+}
+
+.connect-subtitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  color: var(--nbcfc-primary);
+  margin-bottom: 0;
+  max-width: 700px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.6;
+}
+
+.connect-banner {
+  position: relative;
+  height: 400px;
+  background: linear-gradient(135deg, var(--nbcfc-primary) 0%, var(--nbcfc-secondary) 100%);
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 60px;
+  background-image:
+    radial-gradient(circle at 20% 80%, rgba(69, 135, 135, 0.3) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(93, 156, 126, 0.3) 0%, transparent 50%);
+}
+
+.connect-banner-content {
+  display: flex;
+  align-items: center;
+  gap: 60px;
+  flex: 1;
+}
+
+.washed-text h1 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(60px, 8vw, 120px);
+  font-weight: 900;
+  color: var(--nbcfc-primary);
+  margin: 0;
+  line-height: 0.9;
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  letter-spacing: -2px;
+}
+
+.available-now {
+  font-family: 'Poppins', sans-serif;
+  font-size: 18px;
+  color: var(--nbcfc-secondary);
+  margin: 8px 0 0 0;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.banner-description {
+  color: white;
+  flex: 1;
+  padding-left: 40px;
+}
+
+.sermon-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: white;
+  margin: 0 0 12px 0;
+  line-height: 1.2;
+}
+
+.sermon-description {
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0 0 24px 0;
+  line-height: 1.5;
+  max-width: 400px;
+}
+
+.sermon-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.sermon-btn {
+  font-family: 'Poppins', sans-serif;
+  padding: 12px 24px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 14px;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.sermon-btn.primary {
+  background: var(--nbcfc-primary);
+  color: white;
+  border-color: var(--nbcfc-primary);
+}
+
+.sermon-btn.primary:hover {
+  background: var(--nbcfc-secondary);
+  border-color: var(--nbcfc-secondary);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(69, 135, 135, 0.3);
+}
+
+.sermon-btn.secondary {
+  background: transparent;
+  color: var(--nbcfc-primary);
+  border-color: var(--nbcfc-primary);
+}
+
+.sermon-btn.secondary:hover {
+  background: var(--nbcfc-primary);
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(69, 135, 135, 0.3);
+}
+
+.connect-navigation {
+  display: flex;
+  gap: 10px;
+  position: absolute;
+  right: 30px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.nav-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background: rgba(69, 135, 135, 0.2);
+  border: 2px solid rgba(69, 135, 135, 0.3);
+  color: var(--nbcfc-primary);
+  font-size: 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-btn:hover {
+  background: rgba(69, 135, 135, 0.3);
+  border-color: rgba(69, 135, 135, 0.5);
+  transform: scale(1.05);
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+  .connect {
+    padding: 60px 0;
+  }
+
+  .connect-container {
+    padding: 0 15px;
+  }
+
+  .connect-banner {
+    height: 300px;
+    padding: 0 20px;
+    flex-direction: column;
+    text-align: center;
+    gap: 20px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .connect-banner-content {
+    flex-direction: column;
+    gap: 20px;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .washed-text h1 {
+    font-size: 60px;
+  }
+
+  .connect-navigation {
+    position: relative;
+    right: auto;
+    top: auto;
+    transform: none;
+    margin-top: 20px;
+  }
+
+  .nav-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 20px;
+  }
+
+  .banner-description {
+    padding-left: 0;
+    padding-top: 20px;
+  }
+
+  .sermon-title {
+    font-size: 24px;
+  }
+
+  .sermon-description {
+    font-size: 14px;
+    max-width: 100%;
+  }
+
+  .sermon-actions {
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .sermon-btn {
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+}
+
+@media (max-width: 480px) {
+  .connect-container {
+    padding: 0 12px;
+  }
+
+  .connect-banner {
+    padding: 0 15px;
+    height: auto;
+    min-height: 280px;
+  }
+
+  .washed-text h1 {
+    font-size: 48px;
+  }
+
+  .sermon-title {
+    font-size: 20px;
+  }
+}

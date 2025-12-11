@@ -1,0 +1,333 @@
+/* Programmer by Thapza */
+.events {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+}
+
+.events__container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+/* Hero Section */
+.events__hero {
+  text-align: center;
+  padding: 4rem 0;
+  background: linear-gradient(135deg, var(--nbcfc-primary) 0%, var(--nbcfc-secondary) 100%);
+  color: white;
+  border-radius: 20px;
+  margin-bottom: 4rem;
+  box-shadow: 0 20px 40px rgba(69, 135, 135, 0.2);
+}
+
+.events__title {
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 700;
+  margin-bottom: 1rem;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.events__subtitle {
+  font-size: clamp(1.1rem, 2vw, 1.3rem);
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.6;
+  opacity: 0.95;
+}
+
+/* Events Grid */
+.events__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.events__card {
+  background: white;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+  transition: all 0.3s ease;
+  border: 1px solid rgba(69, 135, 135, 0.1);
+}
+
+.events__card:hover {
+  box-shadow: 0 20px 40px rgba(69, 135, 135, 0.15);
+  border-color: var(--nbcfc-primary);
+}
+
+.events__card-image {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.events__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.events__card:hover .events__image {
+  transform: scale(1.05);
+}
+
+.events__card-overlay {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(69, 135, 135, 0.9);
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  backdrop-filter: blur(10px);
+}
+
+.events__card-content {
+  padding: 1.5rem;
+}
+
+.events__name {
+  font-size: 1.3rem;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.events__name a {
+  color: var(--nbcfc-primary);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.events__name a:hover {
+  color: var(--nbcfc-secondary);
+}
+
+.events__meta {
+  color: #666;
+  font-size: 0.95rem;
+  margin-bottom: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.events__separator {
+  color: #ccc;
+}
+
+.events__description {
+  color: #555;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+}
+
+.events__card-link {
+  color: var(--nbcfc-primary);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+}
+
+.events__card-link:hover {
+  color: var(--nbcfc-secondary);
+  transform: translateX(5px);
+}
+
+/* Loading State */
+.events__loading {
+  text-align: center;
+  padding: 4rem 0;
+}
+
+.events__loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(69, 135, 135, 0.2);
+  border-top: 4px solid var(--nbcfc-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 1rem;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.events__loading p {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+/* Empty State */
+.events__empty {
+  text-align: center;
+  padding: 4rem 0;
+  background: white;
+  border-radius: 15px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.events__empty h3 {
+  font-size: 1.5rem;
+  color: var(--nbcfc-primary);
+  margin-bottom: 0.5rem;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.events__empty p {
+  color: #666;
+  font-size: 1.1rem;
+}
+
+/* CTA Section */
+.events__cta {
+  text-align: center;
+  padding: 4rem 2rem;
+  background: linear-gradient(135deg, var(--nbcfc-primary) 0%, var(--nbcfc-secondary) 100%);
+  border-radius: 20px;
+  color: white;
+  box-shadow: 0 20px 40px rgba(69, 135, 135, 0.2);
+}
+
+.events__cta-title {
+  font-size: clamp(2rem, 4vw, 2.5rem);
+  font-weight: 600;
+  margin-bottom: 1rem;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.events__cta-description {
+  font-size: 1.2rem;
+  margin-bottom: 2rem;
+  opacity: 0.95;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.events__cta-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.events__cta-button {
+  display: inline-block;
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+  border: 2px solid transparent;
+}
+
+.events__cta-button--primary {
+  background: white;
+  color: var(--nbcfc-primary);
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
+}
+
+.events__cta-button--primary:hover {
+  background: rgba(255, 255, 255, 0.9);
+  transform: translateY(-2px);
+  box-shadow: 0 12px 25px rgba(255, 255, 255, 0.4);
+}
+
+.events__cta-button--secondary {
+  background: transparent;
+  color: white;
+  border-color: rgba(255, 255, 255, 0.5);
+}
+
+.events__cta-button--secondary:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: white;
+  transform: translateY(-2px);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .events__container {
+    padding: 1rem;
+  }
+
+  .events__hero {
+    padding: 2rem 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .events__grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .events__card-image {
+    height: 180px;
+  }
+
+  .events__card-content {
+    padding: 1rem;
+  }
+
+  .events__cta {
+    padding: 2rem 1rem;
+  }
+
+  .events__cta-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .events__cta-button {
+    width: 100%;
+    max-width: 300px;
+  }
+}
+
+@media (max-width: 480px) {
+  .events__card-image {
+    height: 160px;
+  }
+
+  .events__card-overlay {
+    top: 0.5rem;
+    right: 0.5rem;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.8rem;
+  }
+}
+
+/* Dark mode support */
+@media (prefers-color-scheme: dark) {
+  .events {
+    background: linear-gradient(135deg, #121212 0%, #1a1a1a 100%);
+  }
+
+  .events__card {
+    background: #2a2a2a;
+    color: #e0e0e0;
+  }
+
+  .events__meta,
+  .events__description {
+    color: #ccc;
+  }
+
+  .events__empty {
+    background: #2a2a2a;
+    color: #e0e0e0;
+  }
+}

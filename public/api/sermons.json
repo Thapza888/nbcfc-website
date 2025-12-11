@@ -1,0 +1,19 @@
+{
+  "sermons": [
+    {
+      "id": "all-in-larry-brey",
+      "title": "All In",
+      "speaker": "Larry Brey",
+      "date": "2025-01-26",
+      "thumbnail": "https://images.unsplash.com/photo-1504051771394-dd2e66b2e08f?w=640&q=75&auto=format"
+    },
+    {
+      "id": "faith-forward",
+      "title": "Faith Forward",
+      "speaker": "Guest Speaker",
+      "date": "2025-02-02",
+      "thumbnail": "https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d?w=640&q=75&auto=format"
+    }
+  ]
+}
+

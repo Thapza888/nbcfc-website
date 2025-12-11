@@ -1,0 +1,15 @@
+/* NBCFC Brand Colors */
+
+:root {
+  --primary-color: #458787; /* NBCFC Primary Dark Blue-Green */
+  --secondary-color: #5d9c7e; /* NBCFC Secondary Green */
+  --accent-color: #458787; /* NBCFC Primary for accents */
+  --background-color: #f8f9fa;
+  --text-color: #212529;
+  --nbcfc-primary: #458787;
+  --nbcfc-secondary: #5d9c7e;
+  --nbcfc-gray: #6b7280;
+  --nbcfc-light: #8bb8b8;
+}
+
+/* Add more variables as needed */

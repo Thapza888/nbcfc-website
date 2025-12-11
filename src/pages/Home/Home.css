@@ -1,0 +1,12 @@
+/* Home.css */
+.home {
+  width: 100%;
+  overflow: hidden;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.home > * {
+  opacity: 1 !important;
+  visibility: visible !important;
+}

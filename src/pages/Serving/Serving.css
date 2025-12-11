@@ -1,0 +1,23 @@
+.serving {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.serving__container {
+  text-align: center;
+}
+
+.serving__title {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.serving__content {
+  font-size: 1.2rem;
+  color: #666;
+}
+
+

@@ -1,0 +1,50 @@
+/* =====================================
+   NotFound Page Styles
+   Purpose: Clean, brand-aligned 404 screen
+   Scope: pages/NotFound only
+   Note: Programmer  by Thapza
+   ===================================== */
+
+.notfound {
+  background-color: #121212;
+  min-height: calc(100vh - 160px);
+  display: flex;
+  align-items: center;
+}
+
+.notfound-container {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 0 20px;
+  text-align: center;
+}
+
+.notfound-title {
+  font-size: clamp(32px, 5vw, 56px);
+  line-height: 1.15;
+  font-weight: 700;
+  color: var(--nbcfc-primary);
+  margin-bottom: 12px;
+}
+
+.notfound-subtitle {
+  color: #cfe7e7;
+  font-size: 16px;
+  margin-bottom: 28px;
+}
+
+.notfound-link {
+  display: inline-block;
+  background: var(--nbcfc-primary);
+  color: #ffffff;
+  text-decoration: none;
+  padding: 12px 24px;
+  border-radius: 999px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.notfound-link:hover {
+  background: var(--nbcfc-secondary);
+  transform: translateY(-1px);
+}

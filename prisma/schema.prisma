@@ -1,0 +1,111 @@
+// Programmer by Thapza
+// NBCFC Database Schema
+
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Sermon {
+  id          String   @id @default(cuid())
+  title       String
+  speaker     String
+  date        DateTime
+  description String
+  videoUrl    String?
+  audioUrl    String?
+  thumbnail   String?
+  duration    String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("sermons")
+}
+
+model Event {
+  id          String   @id @default(cuid())
+  title       String
+  description String
+  date        DateTime
+  time        String
+  location    String
+  image       String?
+  category    EventCategory
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@map("events")
+}
+
+model Ministry {
+  id          String        @id @default(cuid())
+  name        String
+  description String
+  leader      String
+  contact     String
+  image       String?
+  category    MinistryCategory
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+
+  @@map("ministries")
+}
+
+model Location {
+  id       String @id @default(cuid())
+  name     String
+  address  String
+  city     String
+  state    String
+  zipCode  String
+  phone    String
+  email    String
+  services String[]
+  image    String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@map("locations")
+}
+
+model GivingOption {
+  id          String         @id @default(cuid())
+  title       String
+  description String
+  amount      Float?
+  category    GivingCategory
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  @@map("giving_options")
+}
+
+enum EventCategory {
+  SERVICE
+  EVENT
+  MEETING
+  SPECIAL
+}
+
+enum MinistryCategory {
+  YOUTH
+  ADULTS
+  CHILDREN
+  SENIORS
+  OUTREACH
+}
+
+enum GivingCategory {
+  TITHE
+  OFFERING
+  MISSIONS
+  BUILDING
+  SPECIAL
+}
