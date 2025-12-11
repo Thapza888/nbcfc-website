@@ -19,9 +19,22 @@ export class YouTubeService {
   private youtube: any;
 
   constructor() {
+    // Use server-side environment variable (not NEXT_PUBLIC)
+    const apiKey = process.env.YOUTUBE_API_KEY || process.env.NEXT_PUBLIC_YOUTUBE_API_KEY;
+    
+    if (!apiKey) {
+      console.warn('⚠️ YouTube API key not found. YouTube integration will not work.');
+      console.warn('💡 Add YOUTUBE_API_KEY to your .env.local file');
+    } else if (apiKey.length < 30 || !apiKey.startsWith('AIza')) {
+      console.warn('⚠️ YouTube API key appears invalid.');
+      console.warn(`   Length: ${apiKey.length} (expected ~39)`);
+      console.warn(`   Format: Should start with "AIza"`);
+      console.warn('💡 Get a valid API key from Google Cloud Console');
+    }
+    
     this.youtube = google.youtube({
       version: 'v3',
-      auth: process.env.NEXT_PUBLIC_YOUTUBE_API_KEY,
+      auth: apiKey,
     });
   }
 
@@ -50,20 +63,76 @@ export class YouTubeService {
     }
   }
 
+  // Get channel ID from handle using channels.list
+  private async getChannelIdFromHandle(handle: string): Promise<string | null> {
+    try {
+      const cleanHandle = handle.replace('@', '');
+      
+      // Use channels.list with forUsername (deprecated but might work) or search
+      const response = await this.youtube.channels.list({
+        part: ['id'],
+        forUsername: cleanHandle,
+        maxResults: 1,
+      });
+
+      if (response.data.items && response.data.items.length > 0) {
+        return response.data.items[0].id;
+      }
+      
+      // Fallback: try search
+      const searchResponse = await this.youtube.search.list({
+        part: ['snippet'],
+        q: cleanHandle,
+        type: ['channel'],
+        maxResults: 1,
+      });
+
+      if (searchResponse.data.items && searchResponse.data.items.length > 0) {
+        return searchResponse.data.items[0].id.channelId;
+      }
+      
+      return null;
+    } catch (error) {
+      console.error('Error resolving channel ID:', error);
+      return null;
+    }
+  }
+
   // Get latest videos from NBCFC channel
   async getLatestVideos(maxResults: number = 10): Promise<YouTubeVideo[]> {
     try {
+      // Check if API key is available and valid
+      const apiKey = process.env.YOUTUBE_API_KEY || process.env.NEXT_PUBLIC_YOUTUBE_API_KEY;
+      if (!apiKey) {
+        console.error('❌ YouTube API key not configured');
+        console.error('💡 Add YOUTUBE_API_KEY to your .env.local file');
+        return [];
+      }
+      
+      if (apiKey.length < 30 || !apiKey.startsWith('AIza')) {
+        console.error('❌ YouTube API key appears invalid');
+        console.error(`   Current length: ${apiKey.length} (expected ~39 characters)`);
+        console.error(`   Current value: ${apiKey.substring(0, Math.min(10, apiKey.length))}...`);
+        console.error('💡 Get a valid API key from: https://console.cloud.google.com/');
+        console.error('💡 YouTube API keys should start with "AIza" and be ~39 characters long');
+        return [];
+      }
+
       let channelId = process.env.YOUTUBE_CHANNEL_ID || process.env.NEXT_PUBLIC_YOUTUBE_CHANNEL_ID;
       
       // If no channel ID provided, try to resolve from handle
       if (!channelId) {
-        const resolvedId = await this.resolveChannelId('@NBCFConline');
+        console.log('🔍 Resolving channel ID from handle @NBCFConline...');
+        const resolvedId = await this.getChannelIdFromHandle('@NBCFConline');
         if (resolvedId) {
           channelId = resolvedId;
+          console.log(`✅ Resolved channel ID: ${channelId}`);
+        } else {
+          console.warn('⚠️ Could not resolve channel ID, using search fallback');
         }
       }
       
-      // If still no channel ID, use search as fallback
+      // Build search parameters
       const searchParams: any = {
         part: ['snippet'],
         order: 'date',
@@ -71,38 +140,91 @@ export class YouTubeService {
         type: ['video'],
       };
       
-      if (channelId) {
+      if (channelId && !channelId.startsWith('@')) {
+        // Use channelId if we have it (not a handle)
         searchParams.channelId = channelId;
+        console.log(`📺 Fetching videos from channel ID: ${channelId}`);
       } else {
         // Fallback: search for NBCFC videos
         searchParams.q = 'NBCFC sermon';
+        console.log('🔍 Searching for videos with query: NBCFC sermon');
       }
       
       const response = await this.youtube.search.list(searchParams);
+      
+      console.log(`📡 YouTube API Search Response:`, {
+        itemsFound: response.data.items?.length || 0,
+        channelId: channelId,
+        searchQuery: searchParams.q || 'N/A',
+        pageInfo: response.data.pageInfo,
+        totalResults: response.data.pageInfo?.totalResults || 0
+      });
+      
+      // Log first few items for debugging
+      if (response.data.items && response.data.items.length > 0) {
+        console.log('📹 Sample video items:', response.data.items.slice(0, 3).map((item: any) => ({
+          videoId: item.id?.videoId,
+          title: item.snippet?.title?.substring(0, 50),
+          channelId: item.snippet?.channelId
+        })));
+      }
+      
+      if (!response.data.items || response.data.items.length === 0) {
+        console.warn('⚠️ No videos found in search results');
+        console.warn('   Possible reasons:');
+        console.warn('   1. Channel has no public videos');
+        console.warn('   2. Channel ID might be incorrect');
+        console.warn('   3. Videos might be private/unlisted');
+        console.warn('   4. Search query might not match any videos');
+        return [];
+      }
+      
+      console.log(`📹 Found ${response.data.items.length} videos`);
 
-      const videoIds = response.data.items.map((item: any) => item.id.videoId).join(',');
+      const videoIds = response.data.items.map((item: any) => item.id.videoId).filter(Boolean);
+      
+      if (videoIds.length === 0) {
+        console.warn('⚠️ No valid video IDs extracted from search results');
+        return [];
+      }
+      
+      console.log(`🔍 Fetching details for ${videoIds.length} videos...`);
       
       // Get detailed video information
       const videoDetails = await this.youtube.videos.list({
         part: ['snippet', 'statistics', 'contentDetails'],
-        id: videoIds,
+        id: videoIds.join(','),
       });
+      
+      if (!videoDetails.data.items || videoDetails.data.items.length === 0) {
+        console.warn('⚠️ No video details returned from YouTube API');
+        console.warn('   Video IDs requested:', videoIds);
+        return [];
+      }
+      
+      console.log(`✅ Retrieved details for ${videoDetails.data.items.length} videos`);
 
-      const videos = videoDetails.data.items.map((video: any) => ({
-        id: video.id,
-        title: video.snippet.title,
-        description: video.snippet.description,
-        thumbnail: video.snippet.thumbnails.maxres?.url || 
-                   video.snippet.thumbnails.high?.url || 
-                   video.snippet.thumbnails.medium?.url || 
-                   video.snippet.thumbnails.default?.url ||
-                   `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`,
-        publishedAt: video.snippet.publishedAt,
-        duration: this.formatDuration(video.contentDetails.duration),
-        viewCount: video.statistics.viewCount,
-        channelTitle: video.snippet.channelTitle,
-        videoUrl: `https://www.youtube.com/watch?v=${video.id}`,
-      }));
+      const videos = videoDetails.data.items.map((video: any) => {
+        // Always use actual YouTube thumbnail URLs
+        // Priority: maxres > high > medium > default > constructed URL
+        const thumbnail = video.snippet.thumbnails.maxres?.url || 
+                         video.snippet.thumbnails.high?.url || 
+                         video.snippet.thumbnails.medium?.url || 
+                         video.snippet.thumbnails.default?.url ||
+                         `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`;
+        
+        return {
+          id: video.id,
+          title: video.snippet.title,
+          description: video.snippet.description,
+          thumbnail: thumbnail, // Always YouTube thumbnail
+          publishedAt: video.snippet.publishedAt,
+          duration: this.formatDuration(video.contentDetails.duration),
+          viewCount: video.statistics.viewCount,
+          channelTitle: video.snippet.channelTitle,
+          videoUrl: `https://www.youtube.com/watch?v=${video.id}`,
+        };
+      });
       
       console.log(`✅ Successfully fetched ${videos.length} videos from NBCFC YouTube channel`);
       return videos;
@@ -125,15 +247,18 @@ export class YouTubeService {
       }
 
       const video = response.data.items[0];
+      // Always use actual YouTube thumbnail URLs
+      const thumbnail = video.snippet.thumbnails.maxres?.url || 
+                       video.snippet.thumbnails.high?.url || 
+                       video.snippet.thumbnails.medium?.url || 
+                       video.snippet.thumbnails.default?.url ||
+                       `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`;
+      
       return {
         id: video.id,
         title: video.snippet.title,
         description: video.snippet.description,
-        thumbnail: video.snippet.thumbnails.maxres?.url || 
-                   video.snippet.thumbnails.high?.url || 
-                   video.snippet.thumbnails.medium?.url || 
-                   video.snippet.thumbnails.default?.url ||
-                   `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`,
+        thumbnail: thumbnail, // Always YouTube thumbnail
         publishedAt: video.snippet.publishedAt,
         duration: this.formatDuration(video.contentDetails.duration),
         viewCount: video.statistics.viewCount,
@@ -175,21 +300,27 @@ export class YouTubeService {
         id: videoIds,
       });
 
-      return videoDetails.data.items.map((video: any) => ({
-        id: video.id,
-        title: video.snippet.title,
-        description: video.snippet.description,
-        thumbnail: video.snippet.thumbnails.maxres?.url || 
-                   video.snippet.thumbnails.high?.url || 
-                   video.snippet.thumbnails.medium?.url || 
-                   video.snippet.thumbnails.default?.url ||
-                   `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`,
-        publishedAt: video.snippet.publishedAt,
-        duration: this.formatDuration(video.contentDetails.duration),
-        viewCount: video.statistics.viewCount,
-        channelTitle: video.snippet.channelTitle,
-        videoUrl: `https://www.youtube.com/watch?v=${video.id}`,
-      }));
+      return videoDetails.data.items.map((video: any) => {
+        // Always use actual YouTube thumbnail URLs
+        // Priority: maxres > high > medium > default > constructed URL
+        const thumbnail = video.snippet.thumbnails.maxres?.url || 
+                         video.snippet.thumbnails.high?.url || 
+                         video.snippet.thumbnails.medium?.url || 
+                         video.snippet.thumbnails.default?.url ||
+                         `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`;
+        
+        return {
+          id: video.id,
+          title: video.snippet.title,
+          description: video.snippet.description,
+          thumbnail: thumbnail, // Always use YouTube thumbnail
+          publishedAt: video.snippet.publishedAt,
+          duration: this.formatDuration(video.contentDetails.duration),
+          viewCount: video.statistics.viewCount,
+          channelTitle: video.snippet.channelTitle,
+          videoUrl: `https://www.youtube.com/watch?v=${video.id}`,
+        };
+      });
     } catch (error) {
       console.error('Error searching videos:', error);
       return [];

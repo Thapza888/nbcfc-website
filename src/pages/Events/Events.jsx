@@ -13,18 +13,47 @@ function Events() {
   
   return (
     <div className="events">
+      <motion.section 
+        className="events__hero"
+        initial="initial"
+        animate="animate"
+        variants={staggerContainer}
+      >
+        <div className="events__hero-background">
+          <motion.img
+            src="https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/5b82b8ba-90ce-44b9-a38d-7c1e004edc5c/587985719_1228157499336980_4944276221889954886_n.jpg?content-type=image%2Fjpeg"
+            alt="NBCFC Events"
+            className="events__hero-image"
+            initial={{ scale: 1.1, opacity: 0 }}
+            animate={{ scale: 1, opacity: 0.3 }}
+            transition={{ duration: 1.2, ease: "easeOut" }}
+          />
+          <div className="events__hero-overlay"></div>
+        </div>
+        
+        <div className="events__hero-content">
+          <motion.div 
+            className="events__hero-text"
+            variants={fadeInUp}
+          >
+            <h1 className="events__title" style={{color: 'var(--nbcfc-primary)'}}>
+              Upcoming Events
+            </h1>
+            <p className="events__subtitle">
+              Join us for worship, fellowship, and community events. There's always something happening at NBCFC!
+            </p>
+          </motion.div>
+        </div>
+      </motion.section>
+      
       <motion.div 
         className="events__container container"
         initial="initial"
         animate="animate"
         variants={staggerContainer}
       >
-        <motion.section className="events__hero" variants={fadeInUp}>
-          <h1 className="events__title">Upcoming Events</h1>
-          <p className="events__subtitle">
-            Join us for worship, fellowship, and community events. There's always something happening at NBCFC!
-          </p>
-        </motion.section>
+        {/* Modern Video Section */}
+        <EventsVideoSection />
         
         <EventsGrid />
         
@@ -54,6 +83,68 @@ function Events() {
         </motion.section>
       </motion.div>
     </div>
+  );
+}
+
+function EventsVideoSection() {
+  // YouTube video URL
+  const youtubeUrl = 'https://youtu.be/-gV2rvBwiIw';
+  
+  // Function to extract video ID from YouTube URL
+  const getVideoId = (url) => {
+    if (!url) return null;
+    const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\n?#]+)/);
+    return match ? match[1] : null;
+  };
+  
+  const videoId = getVideoId(youtubeUrl);
+  
+  // If no video ID is set, don't render the section
+  if (!videoId) {
+    return null;
+  }
+  
+  const embedUrl = `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1&controls=1`;
+  
+  return (
+    <motion.section 
+      className="events__video-section"
+      variants={fadeInUp}
+      initial="initial"
+      animate="animate"
+    >
+      <div className="events__video-background">
+        <div className="events__video-pattern"></div>
+        <div className="events__video-gradient"></div>
+      </div>
+      
+      <div className="events__video-content">
+        <div className="events__video-header">
+          <div className="events__video-badge">
+            <span className="events__badge-text">Events</span>
+          </div>
+          <h2 className="events__video-title">Experience Our Events</h2>
+          <p className="events__video-description">
+            Watch highlights from our recent events and see what makes NBCFC special. Join us for worship, fellowship, and community!
+          </p>
+        </div>
+        
+        <div className="events__video-player">
+          <div className="events__video-frame">
+            <iframe
+              width="100%"
+              height="100%"
+              src={embedUrl}
+              title="NBCFC Events Video"
+              frameBorder="0"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowFullScreen
+              loading="lazy"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+    </motion.section>
   );
 }
 

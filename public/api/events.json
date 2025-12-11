@@ -1,18 +1,20 @@
 {
   "events": [
     {
-      "id": "worship-night",
-      "name": "Worship Night",
-      "date": "2025-03-10",
-      "location": "Main Campus",
-      "image": "https://images.unsplash.com/photo-1507878866276-a947ef722fee?w=640&q=75&auto=format"
+      "id": "event-1",
+      "name": "NBCFC Event",
+      "date": "2025-12-04",
+      "location": "NBCFC Campus",
+      "description": "Join us for this special event at NBCFC",
+      "image": "https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/00b9dafd-5ab7-4076-9054-78df1f3d2275/WhatsApp+Image+2025-12-04+at+09.58.59_147fa91c.jpg?content-type=image%2Fjpeg"
     },
     {
-      "id": "serve-day",
-      "name": "Serve Day",
-      "date": "2025-04-05",
-      "location": "Citywide",
-      "image": "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?w=640&q=75&auto=format"
+      "id": "event-2",
+      "name": "NBCFC Event",
+      "date": "2025-12-04",
+      "location": "NBCFC Campus",
+      "description": "Join us for this special event at NBCFC",
+      "image": "https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/72094934-d0cb-4b62-b000-a33da68c4245/WhatsApp+Image+2025-12-04+at+09.58.59_ec669f64.jpg?content-type=image%2Fjpeg"
     }
   ]
 }

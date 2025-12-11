@@ -69,48 +69,48 @@ function About() {
 
   return (
     <div className="about">
+      {/* Hero Section - Full Width */}
+      <motion.section 
+        className="about__hero"
+        initial="initial"
+        animate="animate"
+        variants={staggerContainer}
+      >
+        <div className="about__hero-background">
+          <motion.img
+            src="https://res.cloudinary.com/dzqygyvhx/image/upload/v1751467275/1E6A4271_m6kodl.webp"
+            alt="NBCFC Community"
+            className="about__hero-image"
+            initial={{ scale: 1.1, opacity: 0 }}
+            animate={{ scale: 1, opacity: 0.3 }}
+            transition={{ duration: 1.2, ease: "easeOut" }}
+          />
+          <div className="about__hero-overlay"></div>
+        </div>
+        
+        <div className="about__hero-content">
+          <motion.div 
+            className="about__hero-text"
+            variants={fadeInUp}
+          >
+            <h1 className="about__title" style={{color: 'var(--nbcfc-primary)'}}>
+              About New Beginnings Christian Family Church
+            </h1>
+            <p className="about__subtitle">
+              New Beginnings Christian Family Church is a vibrant church family helping people Encounter God,
+              Live in Freedom, Discover their Purpose & Make a Difference. Located in Boksburg, South Africa,
+              we are committed to spreading God's love and building meaningful relationships through faith, service, and fellowship.
+            </p>
+          </motion.div>
+        </div>
+      </motion.section>
+
       <motion.div 
         className="about__container container"
         initial="initial"
         animate="animate"
         variants={staggerContainer}
       >
-        {/* Hero Section */}
-        <motion.section 
-          className="about__hero"
-          initial="initial"
-          animate="animate"
-          variants={staggerContainer}
-        >
-          <div className="about__hero-background">
-            <motion.img
-              src="https://res.cloudinary.com/dzqygyvhx/image/upload/v1751467275/1E6A4271_m6kodl.webp"
-              alt="NBCFC Community"
-              className="about__hero-image"
-              initial={{ scale: 1.1, opacity: 0 }}
-              animate={{ scale: 1, opacity: 0.3 }}
-              transition={{ duration: 1.2, ease: "easeOut" }}
-            />
-            <div className="about__hero-overlay"></div>
-          </div>
-          
-          <div className="about__hero-content">
-            <motion.div 
-              className="about__hero-text"
-              variants={fadeInUp}
-            >
-              <h1 className="about__title" style={{color: 'var(--nbcfc-primary)'}}>
-                About NBCFC
-              </h1>
-              <p className="about__subtitle">
-                New Beginnings Christian Family Church is a vibrant church family helping people Encounter God, 
-                Live in Freedom, Discover their Purpose & Make a Difference. Located in Boksburg, South Africa, 
-                we are committed to spreading God's love and building meaningful relationships through faith, service, and fellowship.
-              </p>
-            </motion.div>
-          </div>
-        </motion.section>
-
         {/* Mission Section */}
         <motion.section className="about__mission" variants={fadeInUp}>
           <h2 className="about__section-title">Our Vision & Mission</h2>

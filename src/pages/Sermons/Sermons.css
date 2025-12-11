@@ -847,16 +847,25 @@
 /* Tablet and small desktop (max-width: 768px) */
 @media (max-width: 768px) {
   .sermons__hero {
-    height: 55vh;
-    min-height: 380px;
+    height: auto;
+    min-height: 80vh;
+    padding: 60px 0 40px;
+    overflow: visible;
+  }
+  
+  .sermons__hero-content {
+    padding: 0 20px;
   }
   
   .sermons__hero-title {
-    font-size: clamp(2rem, 6vw, 2.5rem) !important;
+    font-size: clamp(2.2rem, 6vw, 2.8rem) !important;
+    margin-bottom: 1rem;
   }
   
   .sermons__hero-subtitle {
-    font-size: clamp(1rem, 2.5vw, 1.2rem) !important;
+    font-size: clamp(1rem, 3vw, 1.2rem) !important;
+    margin-bottom: 1.8rem;
+    padding: 0 10px;
   }
   
   .sermons__hero-stats {
@@ -864,11 +873,13 @@
     flex-wrap: wrap;
     gap: 1rem;
     justify-content: center;
+    margin-top: 2rem;
   }
   
   .sermons__stat {
     flex: 0 0 auto;
     min-width: 120px;
+    max-width: 150px;
   }
   
   .sermons__section-title {
@@ -956,44 +967,70 @@
   
   /* Hero Section Mobile */
   .sermons__hero {
-    height: 50vh;
-    min-height: 350px;
+    height: auto;
+    min-height: 100vh;
+    max-height: none;
+    padding: 80px 0 40px;
     margin-bottom: 2rem;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    overflow: visible;
   }
   
   .sermons__hero-content {
     padding: 0 15px;
     max-width: 100%;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  
+  .sermons__hero-text {
+    width: 100%;
+    max-width: 100%;
   }
   
   .sermons__hero-title {
-    font-size: clamp(1.8rem, 7vw, 2.2rem) !important;
-    margin-bottom: 0.8rem;
+    font-size: clamp(2rem, 8vw, 2.5rem) !important;
+    margin-bottom: 1rem;
     line-height: 1.2;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
   }
   
   .sermons__hero-subtitle {
-    font-size: clamp(0.9rem, 3.5vw, 1rem) !important;
+    font-size: clamp(0.95rem, 4vw, 1.1rem) !important;
     margin-bottom: 1.5rem;
-    line-height: 1.4;
-    padding: 0 5px;
+    line-height: 1.5;
+    padding: 0 10px;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
   }
   
   .sermons__hero-stats {
     flex-direction: column;
     gap: 0.8rem;
     margin-top: 1.5rem;
+    width: 100%;
+    max-width: 280px;
   }
   
   .sermons__stat {
-    padding: 0.8rem 1.2rem;
+    padding: 1rem 1.2rem;
     width: 100%;
-    max-width: 200px;
+    max-width: 100%;
     margin: 0 auto;
   }
   
   .sermons__stat-number {
-    font-size: 1.5rem;
+    font-size: clamp(1.5rem, 6vw, 1.8rem);
+  }
+  
+  .sermons__stat-label {
+    font-size: clamp(0.85rem, 3vw, 0.95rem);
   }
   
   .sermons__stat-label {
@@ -1287,25 +1324,43 @@
   }
   
   .sermons__hero {
-    height: 45vh;
-    min-height: 300px;
+    height: auto;
+    min-height: 100vh;
+    padding: 70px 0 30px;
+  }
+  
+  .sermons__hero-content {
+    padding: 0 12px;
   }
   
   .sermons__hero-title {
-    font-size: clamp(1.6rem, 8vw, 2rem) !important;
+    font-size: clamp(1.8rem, 9vw, 2.2rem) !important;
+    margin-bottom: 0.8rem;
   }
   
   .sermons__hero-subtitle {
-    font-size: clamp(0.85rem, 4vw, 0.95rem) !important;
+    font-size: clamp(0.9rem, 4.5vw, 1rem) !important;
+    margin-bottom: 1.2rem;
+    padding: 0 8px;
+  }
+  
+  .sermons__hero-stats {
+    gap: 0.7rem;
+    margin-top: 1.2rem;
+    max-width: 100%;
   }
   
   .sermons__stat {
-    padding: 0.7rem 1rem;
-    max-width: 180px;
+    padding: 0.9rem 1rem;
+    max-width: 100%;
   }
   
   .sermons__stat-number {
-    font-size: 1.3rem;
+    font-size: clamp(1.4rem, 6vw, 1.6rem);
+  }
+  
+  .sermons__stat-label {
+    font-size: clamp(0.8rem, 3vw, 0.9rem);
   }
   
   .sermons__search-bar,
@@ -1459,17 +1514,34 @@
   justify-content: center;
   color: white;
   font-family: 'Montserrat', sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.sermons__featured-placeholder-img {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.3;
+  z-index: 0;
 }
 
 .sermons__featured-placeholder .sermons__play-icon {
   width: 48px;
   height: 48px;
   margin-bottom: 12px;
+  position: relative;
+  z-index: 1;
 }
 
 .sermons__featured-placeholder span {
   font-size: 1rem;
   font-weight: 600;
+  position: relative;
+  z-index: 1;
 }
 
 .sermons__placeholder {

@@ -34,6 +34,7 @@ p, span, div, a {
   font-family: 'Poppins', sans-serif;
 }
 
+/* Elevation Church-Inspired Responsive System */
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -41,7 +42,51 @@ p, span, div, a {
   width: 100%;
 }
 
-/* Mobile Responsive Fixes */
+/* Standardized Responsive Breakpoints (Elevation Church Style) */
+/* Mobile First Approach */
+
+/* Extra Small Devices (320px - 479px) */
+@media (max-width: 479px) {
+  .container {
+    padding: 12px;
+  }
+  
+  /* Prevent horizontal overflow */
+  * {
+    max-width: 100%;
+  }
+}
+
+/* Small Devices (480px - 767px) */
+@media (min-width: 480px) and (max-width: 767px) {
+  .container {
+    padding: 15px;
+  }
+}
+
+/* Tablet Devices (768px - 1023px) */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .container {
+    padding: 20px 30px;
+  }
+}
+
+/* Desktop Devices (1024px - 1439px) */
+@media (min-width: 1024px) and (max-width: 1439px) {
+  .container {
+    padding: 20px 40px;
+  }
+}
+
+/* Large Desktop (1440px+) */
+@media (min-width: 1440px) {
+  .container {
+    max-width: 1400px;
+    padding: 20px 60px;
+  }
+}
+
+/* Common Mobile Overrides */
 @media (max-width: 768px) {
   .container {
     padding: 15px;

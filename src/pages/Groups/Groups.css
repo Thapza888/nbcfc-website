@@ -1,23 +1,93 @@
+/* Programmer by Thapza - Elevation Church Inspired Responsive Design */
 .groups {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
+  padding: 2rem;
+  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
 }
 
 .groups__container {
   text-align: center;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
 }
 
 .groups__title {
-  font-size: 2rem;
-  margin-bottom: 20px;
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  margin-bottom: 1.5rem;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  color: var(--nbcfc-primary, #458787);
+  line-height: 1.2;
 }
 
 .groups__content {
-  font-size: 1.2rem;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
   color: #666;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 0 auto;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Responsive Design - Elevation Church Style */
+@media (max-width: 768px) {
+  .groups {
+    padding: 1.5rem;
+  }
+
+  .groups__title {
+    font-size: clamp(1.8rem, 6vw, 2.5rem);
+    margin-bottom: 1.2rem;
+  }
+
+  .groups__content {
+    font-size: clamp(0.95rem, 3vw, 1.1rem);
+    padding: 0 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .groups {
+    padding: 1rem;
+    min-height: auto;
+  }
+
+  .groups__container {
+    padding: 0 15px;
+  }
+
+  .groups__title {
+    font-size: clamp(1.6rem, 8vw, 2.2rem);
+    margin-bottom: 1rem;
+  }
+
+  .groups__content {
+    font-size: clamp(0.9rem, 4vw, 1rem);
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 375px) {
+  .groups {
+    padding: 0.8rem;
+  }
+
+  .groups__container {
+    padding: 0 12px;
+  }
+
+  .groups__title {
+    font-size: clamp(1.5rem, 9vw, 2rem);
+  }
+
+  .groups__content {
+    font-size: clamp(0.85rem, 4.5vw, 0.95rem);
+  }
 }
 
 

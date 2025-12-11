@@ -295,12 +295,14 @@ function YouTubeSermonsSection() {
   };
 
   // Fallback content for when YouTube API is not available
+  const fallbackImage = 'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/ff8c2cf3-913b-4bf7-baeb-1958d23656fe/logo_brand_500x500_transparent.png?content-type=image%2Fpng';
+  
   const fallbackVideos = [
     {
       id: 'fallback-1',
       title: 'Activating the Supernatural Power of God',
       description: 'Learn how to walk in the miraculous power of God in your daily life.',
-      thumbnail: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1761052742/566485201_18534332326060936_3980048508849190504_n_orpt5x.webp',
+      thumbnail: fallbackImage,
       videoUrl: 'https://www.youtube.com/@NBCFConline',
       publishedAt: new Date().toISOString(),
       duration: '50:30',
@@ -310,7 +312,7 @@ function YouTubeSermonsSection() {
       id: 'fallback-2', 
       title: 'Living in Freedom Through Christ',
       description: 'Discover the freedom that comes from walking with Jesus.',
-      thumbnail: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1761052742/566485201_18534332326060936_3980048508849190504_n_orpt5x.webp',
+      thumbnail: fallbackImage,
       videoUrl: 'https://www.youtube.com/@NBCFConline',
       publishedAt: new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString(),
       duration: '45:15',
@@ -320,7 +322,7 @@ function YouTubeSermonsSection() {
       id: 'fallback-3',
       title: 'Discovering Your God-Given Purpose',
       description: 'Find your unique calling and purpose in God\'s kingdom.',
-      thumbnail: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1761052742/566485201_18534332326060936_3980048508849190504_n_orpt5x.webp',
+      thumbnail: fallbackImage,
       videoUrl: 'https://www.youtube.com/@NBCFConline',
       publishedAt: new Date(Date.now() - 14 * 24 * 60 * 60 * 1000).toISOString(),
       duration: '48:20',
@@ -330,7 +332,7 @@ function YouTubeSermonsSection() {
       id: 'fallback-4',
       title: 'Making a Difference in Your Community',
       description: 'How to impact your world for Christ and make a lasting difference.',
-      thumbnail: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1761052742/566485201_18534332326060936_3980048508849190504_n_orpt5x.webp',
+      thumbnail: fallbackImage,
       videoUrl: 'https://www.youtube.com/@NBCFConline',
       publishedAt: new Date(Date.now() - 21 * 24 * 60 * 60 * 1000).toISOString(),
       duration: '52:10',
@@ -340,7 +342,7 @@ function YouTubeSermonsSection() {
       id: 'fallback-5',
       title: 'Encountering God in Worship',
       description: 'Experience the presence of God through authentic worship.',
-      thumbnail: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1761052742/566485201_18534332326060936_3980048508849190504_n_orpt5x.webp',
+      thumbnail: fallbackImage,
       videoUrl: 'https://www.youtube.com/@NBCFConline',
       publishedAt: new Date(Date.now() - 28 * 24 * 60 * 60 * 1000).toISOString(),
       duration: '46:45',
@@ -350,7 +352,7 @@ function YouTubeSermonsSection() {
       id: 'fallback-6',
       title: 'Walking in Faith and Miracles',
       description: 'Understanding faith and how to see miracles in your life.',
-      thumbnail: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1761052742/566485201_18534332326060936_3980048508849190504_n_orpt5x.webp',
+      thumbnail: fallbackImage,
       videoUrl: 'https://www.youtube.com/@NBCFConline',
       publishedAt: new Date(Date.now() - 35 * 24 * 60 * 60 * 1000).toISOString(),
       duration: '49:30',
@@ -362,33 +364,54 @@ function YouTubeSermonsSection() {
     const loadYouTubeVideos = async () => {
       try {
         setLoading(true);
+        console.log('🔄 Fetching YouTube videos...');
+        
         const result = await fetchYouTubeVideos({ maxResults: 6 });
         
-        if (result.success && result.videos && result.videos.length > 0) {
-          // Ensure all videos have proper thumbnails and are from NBCFC
+        console.log('📊 API Response:', {
+          success: result.success,
+          videoCount: result.videos?.length || 0,
+          error: result.error
+        });
+        
+        // Check if we got videos (success can be true even with 0 videos)
+        if (result.videos && result.videos.length > 0) {
+          // Ensure all videos use actual YouTube thumbnails
           const videosWithThumbnails = result.videos.map(video => {
-            // Ensure thumbnail is always set with fallback
-            const thumbnail = video.thumbnail || 
-                            (video.id && !video.id.startsWith('fallback-') 
-                              ? `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg` 
-                              : 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1761052742/566485201_18534332326060936_3980048508849190504_n_orpt5x.webp');
+            // Always use YouTube thumbnail - construct if not provided
+            let thumbnail = video.thumbnail;
+            
+            // If no thumbnail or it's not a YouTube URL, construct it from video ID
+            if (!thumbnail || (!thumbnail.includes('ytimg.com') && !thumbnail.includes('googleusercontent.com'))) {
+              if (video.id && !video.id.startsWith('fallback-')) {
+                // Use actual YouTube thumbnail URL format
+                thumbnail = `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`;
+              }
+            }
             
             return {
               ...video,
-              thumbnail,
+              thumbnail: thumbnail, // Always YouTube thumbnail
               // Ensure video URL is correct
               videoUrl: video.videoUrl || (video.id ? `https://www.youtube.com/watch?v=${video.id}` : 'https://www.youtube.com/@NBCFConline')
             };
           });
           setYoutubeVideos(videosWithThumbnails);
-          console.log(`✅ Loaded ${videosWithThumbnails.length} YouTube videos from NBCFC channel`);
-          console.log('Videos:', videosWithThumbnails.map(v => ({ id: v.id, title: v.title, thumbnail: v.thumbnail })));
+          console.log(`✅ Successfully loaded ${videosWithThumbnails.length} YouTube videos from NBCFC channel`);
+          console.log('📹 Videos:', videosWithThumbnails.map(v => ({ 
+            id: v.id, 
+            title: v.title.substring(0, 50) + '...', 
+            thumbnail: v.thumbnail?.substring(0, 50) + '...',
+            isYouTubeThumbnail: v.thumbnail?.includes('ytimg.com') || v.thumbnail?.includes('googleusercontent.com')
+          })));
         } else {
-          console.log('Using fallback content for YouTube videos:', result.error);
+          console.warn('⚠️ Using fallback content. API Error:', result.error);
+          console.warn('💡 Check if YouTube API key is configured in environment variables');
           setYoutubeVideos(fallbackVideos);
         }
       } catch (err) {
-        console.error('Error loading YouTube videos:', err);
+        console.error('❌ Error loading YouTube videos:', err);
+        console.error('Error details:', err.message, err.stack);
         setYoutubeVideos(fallbackVideos);
       } finally {
         setLoading(false);
@@ -429,24 +452,40 @@ function YouTubeSermonsSection() {
               <div className="sermons__youtube-card-content">
               <div className="sermons__youtube-thumbnail">
                 <img 
-                  src={video.thumbnail || (video.id && !video.id.startsWith('fallback-') ? `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg` : video.thumbnail)}
+                  src={(() => {
+                    // Always use YouTube thumbnail URL
+                    if (video.id && !video.id.startsWith('fallback-')) {
+                      // If we have a video ID, use YouTube thumbnail
+                      if (video.thumbnail && (video.thumbnail.includes('ytimg.com') || video.thumbnail.includes('googleusercontent.com'))) {
+                        return video.thumbnail; // Use provided YouTube thumbnail
+                      }
+                      // Construct YouTube thumbnail URL
+                      return `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`;
+                    }
+                    // Fallback for non-YouTube videos - use NBCFC logo
+                    return video.thumbnail || 'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/ff8c2cf3-913b-4bf7-baeb-1958d23656fe/logo_brand_500x500_transparent.png?content-type=image%2Fpng';
+                  })()}
                   alt={video.title}
                   className="sermons__youtube-image"
                   onError={(e) => {
-                    // Fallback to standard YouTube thumbnail if image fails to load
+                    // Fallback to different YouTube thumbnail sizes if maxresdefault fails
                     const videoId = video.id || extractVideoId(video.videoUrl);
                     if (videoId && !videoId.startsWith('fallback-')) {
-                      // Try different thumbnail sizes
-                      const fallbackUrls = [
+                      const currentSrc = e.target.src;
+                      // Try different YouTube thumbnail sizes in order
+                      const thumbnailSizes = [
                         `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`,
                         `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
                         `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`,
+                        `https://i.ytimg.com/vi/${videoId}/sddefault.jpg`,
                         `https://i.ytimg.com/vi/${videoId}/default.jpg`
                       ];
-                      const currentSrc = e.target.src;
-                      const currentIndex = fallbackUrls.indexOf(currentSrc);
-                      if (currentIndex < fallbackUrls.length - 1) {
-                        e.target.src = fallbackUrls[currentIndex + 1];
+                      const currentIndex = thumbnailSizes.findIndex(url => currentSrc.includes(url.split('/').pop() || ''));
+                      if (currentIndex >= 0 && currentIndex < thumbnailSizes.length - 1) {
+                        e.target.src = thumbnailSizes[currentIndex + 1];
+                      } else if (currentIndex === -1) {
+                        // If current src doesn't match any, try hqdefault
+                        e.target.src = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
                       }
                     }
                   }}
@@ -574,9 +613,18 @@ function SermonsGrid() {
                   className="sermons__featured-thumb"
                   loading="lazy"
                   sizes="(max-width: 768px) 100vw, 320px"
+                  onError={(e) => {
+                    // Fallback to NBCFC logo if image fails to load
+                    e.target.src = 'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/ff8c2cf3-913b-4bf7-baeb-1958d23656fe/logo_brand_500x500_transparent.png?content-type=image%2Fpng';
+                  }}
                 />
               ) : (
                 <div className="sermons__featured-placeholder">
+                  <img
+                    src="https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/ff8c2cf3-913b-4bf7-baeb-1958d23656fe/logo_brand_500x500_transparent.png?content-type=image%2Fpng"
+                    alt="NBCFC Logo"
+                    className="sermons__featured-placeholder-img"
+                  />
                   <Play className="sermons__play-icon" />
                   <span>Watch Video</span>
                 </div>

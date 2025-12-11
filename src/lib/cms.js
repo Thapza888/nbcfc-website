@@ -28,29 +28,45 @@ export async function fetchEvents() {
 export async function fetchYouTubeVideos(options = {}) {
   try {
     const { maxResults = 6, action = 'latest' } = options;
+    console.log(`🌐 Fetching YouTube videos: action=${action}, maxResults=${maxResults}`);
+    
     const res = await fetch(`/api/youtube?action=${action}&maxResults=${maxResults}`, { 
       cache: 'no-cache' 
     });
     
-    if (!res.ok) throw new Error('YouTube API error');
     const data = await res.json();
     
+    if (!res.ok) {
+      console.error('❌ YouTube API error response:', {
+        status: res.status,
+        statusText: res.statusText,
+        error: data.error,
+        details: data.details
+      });
+      throw new Error(data.error || 'YouTube API error');
+    }
+    
+    console.log(`✅ YouTube API response: ${data.videos?.length || 0} videos`);
+    
     return {
-      success: data.success,
+      success: data.success !== false, // Treat undefined as success
       videos: data.videos || [],
       count: data.count || 0,
       error: data.error
     };
   } catch (error) {
-    console.error('YouTube API Error:', error.message);
+    console.error('❌ YouTube API Error:', error.message);
+    console.error('Error stack:', error.stack);
     
-    // Return fallback data
+    // Return fallback data with NBCFC logo
+    const fallbackImage = 'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/ff8c2cf3-913b-4bf7-baeb-1958d23656fe/logo_brand_500x500_transparent.png?content-type=image%2Fpng';
+    
     const fallbackVideos = [
       {
         id: 'fallback-1',
         title: 'Welcome to NBCFC - Experience God\'s Love',
         description: 'Join us for powerful worship and teaching that will transform your life.',
-        thumbnail: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1761052742/566485201_18534332326060936_3980048508849190504_n_orpt5x.webp',
+        thumbnail: fallbackImage,
         duration: '45:30',
         publishedAt: '2025-01-26',
         videoUrl: 'https://www.youtube.com/@NBCFConline',
@@ -60,7 +76,7 @@ export async function fetchYouTubeVideos(options = {}) {
         id: 'fallback-2',
         title: 'Supernatural Power Series - Part 1',
         description: 'Discover the supernatural power available to every believer in Christ.',
-        thumbnail: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1761052742/566485201_18534332326060936_3980048508849190504_n_orpt5x.webp',
+        thumbnail: fallbackImage,
         duration: '42:15',
         publishedAt: '2025-01-19',
         videoUrl: 'https://www.youtube.com/@NBCFConline',
@@ -70,7 +86,7 @@ export async function fetchYouTubeVideos(options = {}) {
         id: 'fallback-3',
         title: 'Living in Freedom - Breaking Chains',
         description: 'Learn how to break free from bondage and live in the freedom Christ provides.',
-        thumbnail: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1761052742/566485201_18534332326060936_3980048508849190504_n_orpt5x.webp',
+        thumbnail: fallbackImage,
         duration: '38:45',
         publishedAt: '2025-01-12',
         videoUrl: 'https://www.youtube.com/@NBCFConline',

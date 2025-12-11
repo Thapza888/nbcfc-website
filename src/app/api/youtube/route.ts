@@ -43,16 +43,40 @@ export async function GET(request: NextRequest) {
         );
     }
 
+    // Log the response for debugging
+    console.log(`📊 YouTube API Response: ${videos.length} videos found`);
+    if (videos.length === 0) {
+      console.warn('⚠️ No videos returned from YouTube API');
+      console.warn('   This could mean:');
+      console.warn('   1. Channel has no public videos');
+      console.warn('   2. Channel ID is incorrect');
+      console.warn('   3. API key has insufficient permissions');
+      console.warn('   4. Search query found no matches');
+    }
+    
     return NextResponse.json({
-      success: true,
+      success: videos.length > 0, // Only true if we have videos
       count: videos.length,
-      videos
+      videos,
+      message: videos.length === 0 ? 'No videos found. Check channel ID and API key permissions.' : undefined
     });
 
-  } catch (error) {
-    console.error('YouTube API error:', error);
+  } catch (error: any) {
+    console.error('❌ YouTube API error:', error);
+    console.error('Error details:', {
+      message: error.message,
+      code: error.code,
+      errors: error.errors
+    });
+    
+    // Return more detailed error information
     return NextResponse.json(
-      { error: 'Failed to fetch YouTube data' },
+      { 
+        success: false,
+        error: error.message || 'Failed to fetch YouTube data',
+        details: error.errors || error.code,
+        videos: []
+      },
       { status: 500 }
     );
   }
