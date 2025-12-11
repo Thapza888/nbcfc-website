@@ -4,7 +4,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { youtubeService } from '../../../../lib/youtube';
 
-export async function GET(request: NextRequest) {
+export async function GET(_request: NextRequest) {
   const diagnostics: any = {
     timestamp: new Date().toISOString(),
     checks: {}
