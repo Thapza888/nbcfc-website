@@ -55,12 +55,11 @@ export async function GET(request: NextRequest) {
     }
     
     return NextResponse.json({
-      success: videos.length > 0, // Only true if we have videos
+      success: videos.length > 0,
       count: videos.length,
       videos,
       message: videos.length === 0 ? 'No videos found. Check channel ID and API key permissions.' : undefined
     });
-
   } catch (error: any) {
     console.error('❌ YouTube API error:', error);
     console.error('Error details:', {
