@@ -8,8 +8,9 @@
    ===================================== */
 .sermons {
   min-height: 100vh;
-  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
   position: relative;
+  transition: background 0.3s ease;
 }
 
 .sermons__container {
@@ -277,7 +278,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.8rem 1.5rem;
-  border-radius: 25px;
+  border-radius: 10px;
   text-decoration: none;
   font-weight: 600;
   font-family: 'Poppins', sans-serif;

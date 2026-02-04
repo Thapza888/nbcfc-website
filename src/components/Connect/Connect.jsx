@@ -6,7 +6,7 @@ function Connect() {
     <section className="connect">
       <div className="connect-container">
         <div className="connect-content">
-          <h2 className="connect-title" style={{color: 'var(--nbcfc-primary)'}}>New Sermon Series</h2>
+          <h2 className="connect-title">New Sermon Series</h2>
           <p className="connect-subtitle">
             Experience powerful teaching and worship every weekend at NBCFC. Join us for an EPIC encounter with God.
           </p>
@@ -16,7 +16,7 @@ function Connect() {
           <div className="connect-banner-content">
             <div className="washed-text">
               <h1>NEW</h1>
-              <p className="available-now" style={{color: 'var(--nbcfc-secondary)'}}>SERMON SERIES</p>
+              <p className="available-now">SERMON SERIES</p>
             </div>
             <div className="banner-description">
               <h3 className="sermon-title">Encounter God</h3>

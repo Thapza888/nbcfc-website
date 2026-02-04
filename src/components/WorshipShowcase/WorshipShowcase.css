@@ -13,13 +13,46 @@
     radial-gradient(ellipse at top left, rgba(69, 135, 135, 0.12) 0%, transparent 50%),
     radial-gradient(ellipse at bottom right, rgba(93, 156, 126, 0.1) 0%, transparent 50%),
     linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 30%, #0f0f0f 70%, #0a0a0a 100%);
-  padding: 100px 20px;
+  padding: 120px 40px;
   overflow: hidden;
   display: flex !important;
   align-items: center;
   justify-content: center;
   opacity: 1 !important;
   visibility: visible !important;
+}
+
+/* Light mode - professional background */
+.light .worship-showcase {
+  background: 
+    /* Texture pattern */
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(69, 135, 135, 0.03) 2px,
+      rgba(69, 135, 135, 0.03) 4px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 2px,
+      rgba(93, 156, 126, 0.02) 2px,
+      rgba(93, 156, 126, 0.02) 4px
+    ),
+    /* Noise texture */
+    radial-gradient(circle at 1px 1px, rgba(69, 135, 135, 0.05) 1px, transparent 0),
+    /* Gradient overlays */
+    radial-gradient(ellipse at top left, rgba(69, 135, 135, 0.08) 0%, transparent 50%),
+    radial-gradient(ellipse at bottom right, rgba(93, 156, 126, 0.06) 0%, transparent 50%),
+    linear-gradient(180deg, #fafafa 0%, #f5f5f5 100%);
+  background-size:
+    40px 40px,
+    40px 40px,
+    20px 20px,
+    100% 100%,
+    100% 100%,
+    100% 100%;
 }
 
 /* Music-Focused Background */
@@ -91,67 +124,31 @@
   position: relative;
   z-index: 10;
   width: 100%;
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 80px;
+  gap: 100px;
+  padding: 0 20px;
+  box-sizing: border-box;
 }
 
 /* Music-Focused Header */
 .worship-header {
   text-align: center;
-  max-width: 800px;
+  max-width: 900px;
+  margin: 0 auto;
 }
 
-.music-badge {
-  display: inline-block;
-  background: linear-gradient(135deg, rgba(69, 135, 135, 0.2), rgba(93, 156, 126, 0.15));
-  border: 2px solid rgba(69, 135, 135, 0.3);
-  border-radius: 50px;
-  padding: 12px 30px;
-  margin-bottom: 30px;
-  -webkit-backdrop-filter: blur(20px);
-  backdrop-filter: blur(20px);
-  position: relative;
-  overflow: hidden;
-}
-
-.badge-pulse {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 100%;
-  height: 100%;
-  background: radial-gradient(circle, rgba(69, 135, 135, 0.3) 0%, transparent 70%);
-  border-radius: 50px;
-  animation: badgePulse 2s ease-in-out infinite;
-}
-
-@keyframes badgePulse {
-  0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
-  50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
-}
-
-.badge-text {
-  font-family: 'Poppins', sans-serif;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--nbcfc-primary);
-  text-transform: uppercase;
-  letter-spacing: 2px;
-  position: relative;
-  z-index: 2;
-}
 
 .worship-title {
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(3rem, 6vw, 5rem);
+  font-size: clamp(2.5rem, 5vw, 4rem);
   font-weight: 700;
-  margin-bottom: 20px;
-  line-height: 1.1;
+  margin-bottom: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.02em;
 }
 
 .title-main {
@@ -160,71 +157,125 @@
   text-shadow: 0 0 30px rgba(69, 135, 135, 0.5);
 }
 
+/* Light mode - title styling */
+.light .title-main {
+  color: var(--nbcfc-primary);
+  text-shadow: 0 2px 8px rgba(69, 135, 135, 0.3);
+}
+
 .title-sub {
   display: block;
   color: var(--nbcfc-secondary);
   text-shadow: 0 0 30px rgba(93, 156, 126, 0.5);
-  font-size: 0.6em;
-  margin-top: 10px;
+  font-size: 0.65em;
+  margin-top: 12px;
+  font-weight: 600;
+}
+
+/* Light mode - subtitle styling */
+.light .title-sub {
+  color: var(--nbcfc-secondary);
+  text-shadow: 0 2px 8px rgba(93, 156, 126, 0.3);
 }
 
 .worship-subtitle {
   font-family: 'Poppins', sans-serif;
-  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-size: clamp(1.1rem, 2.2vw, 1.3rem);
   color: rgba(255, 255, 255, 0.9);
-  font-weight: 500;
-  line-height: 1.6;
-  max-width: 600px;
+  font-weight: 400;
+  line-height: 1.7;
+  max-width: 700px;
   margin: 0 auto;
+  transition: color 0.3s ease;
+}
+
+/* Light mode - subtitle text */
+.light .worship-subtitle {
+  color: rgba(26, 26, 26, 0.8);
 }
 
 /* Music Showcase Card */
 .music-showcase-card {
   position: relative;
   width: 100%;
-  max-width: 1200px;
+  max-width: 1300px;
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
-  border-radius: 50px;
-  padding: 80px;
+  border-radius: 32px;
+  padding: 60px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   -webkit-backdrop-filter: blur(20px);
   backdrop-filter: blur(20px);
   display: grid;
   grid-template-columns: 1.2fr 1fr;
-  gap: 80px;
+  gap: 60px;
   align-items: center;
   overflow: hidden;
   box-shadow: 
     0 30px 100px rgba(0, 0, 0, 0.3),
     0 0 0 1px rgba(255, 255, 255, 0.1),
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: all 0.4s ease;
+}
+
+/* Light mode - professional card styling */
+.light .music-showcase-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.98));
+  border: 2px solid rgba(69, 135, 135, 0.2);
+  box-shadow: 
+    0 20px 60px rgba(69, 135, 135, 0.15),
+    0 8px 24px rgba(0, 0, 0, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.light .music-showcase-card:hover {
+  box-shadow: 
+    0 30px 80px rgba(69, 135, 135, 0.25),
+    0 12px 32px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 1);
+  border-color: rgba(69, 135, 135, 0.35);
 }
 
 /* Album Cover Section */
 .album-cover-section {
   position: relative;
+  padding: 8px;
 }
 
 .album-cover-container {
   position: relative;
   width: 100%;
   aspect-ratio: 1;
-  border-radius: 40px;
+  border-radius: 24px;
   overflow: hidden;
   box-shadow: 
     0 30px 80px rgba(0, 0, 0, 0.5),
-    0 0 0 3px rgba(69, 135, 135, 0.3),
+    0 0 0 4px rgba(69, 135, 135, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.2);
-  transform: perspective(1000px) rotateY(-5deg) rotateX(5deg);
-  transition: all 0.4s ease;
+  transform: perspective(1000px) rotateY(-3deg) rotateX(3deg);
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .album-cover-container:hover {
-  transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1.02);
+  transform: perspective(1000px) rotateY(0deg) rotateX(0deg) scale(1.03);
   box-shadow: 
     0 40px 100px rgba(0, 0, 0, 0.6),
-    0 0 0 3px rgba(69, 135, 135, 0.5),
+    0 0 0 4px rgba(69, 135, 135, 0.5),
     inset 0 1px 0 rgba(255, 255, 255, 0.3);
+}
+
+/* Light mode - professional album cover */
+.light .album-cover-container {
+  box-shadow: 
+    0 20px 60px rgba(69, 135, 135, 0.25),
+    0 0 0 4px rgba(69, 135, 135, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.light .album-cover-container:hover {
+  box-shadow: 
+    0 30px 80px rgba(69, 135, 135, 0.35),
+    0 0 0 4px rgba(69, 135, 135, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 
 .album-cover-image {
@@ -253,22 +304,29 @@
   left: -20px;
   right: -20px;
   bottom: -20px;
-  background: radial-gradient(circle, rgba(69, 135, 135, 0.2) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(69, 135, 135, 0.25) 0%, transparent 70%);
   border-radius: 60px;
   z-index: 0;
   animation: albumGlow 3s ease-in-out infinite;
+  transition: opacity 0.3s ease;
 }
 
 @keyframes albumGlow {
-  0%, 100% { opacity: 0.6; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.05); }
+ 0%, 100% { opacity: 0.7; transform: scale(1); }
+ 50% { opacity: 1; transform: scale(1.05); }
+}
+
+/* Light mode - album glow */
+.light .album-glow-effect {
+  background: radial-gradient(circle, rgba(69, 135, 135, 0.15) 0%, transparent 70%);
 }
 
 /* Music Info Section */
 .music-info-section {
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: 36px;
+  padding: 8px 0;
 }
 
 .album-info {
@@ -277,47 +335,79 @@
 
 .album-title {
   font-family: 'Montserrat', sans-serif;
-  font-size: 2.5rem;
+  font-size: clamp(2rem, 3vw, 2.5rem);
   font-weight: 700;
   color: #ffffff;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+
+/* Light mode - album title */
+.light .album-title {
+  color: #1a1a1a;
+  text-shadow: none;
 }
 
 .album-artist {
   font-family: 'Poppins', sans-serif;
-  font-size: 1.2rem;
+  font-size: clamp(1.1rem, 1.8vw, 1.3rem);
   color: var(--nbcfc-primary);
   font-weight: 600;
-  margin-bottom: 30px;
+  margin-bottom: 32px;
+  letter-spacing: 0.02em;
+}
+
+/* Light mode - album artist */
+.light .album-artist {
+  color: var(--nbcfc-primary);
 }
 
 .album-stats {
   display: flex;
-  gap: 40px;
-  margin-bottom: 30px;
+  gap: 48px;
+  margin-bottom: 36px;
+  flex-wrap: wrap;
 }
 
 .stat-item {
   text-align: center;
+  flex: 1;
+  min-width: 100px;
 }
 
 .stat-number {
   font-family: 'Montserrat', sans-serif;
-  font-size: 2rem;
+  font-size: clamp(1.8rem, 2.5vw, 2.2rem);
   font-weight: 700;
   color: #ffffff;
   display: block;
   text-shadow: 0 0 20px rgba(255, 255, 255, 0.3);
+  line-height: 1.2;
+  margin-bottom: 6px;
+  transition: color 0.3s ease;
+}
+
+/* Light mode - stat number */
+.light .stat-number {
+  color: #1a1a1a;
+  text-shadow: none;
 }
 
 .stat-label {
   font-family: 'Poppins', sans-serif;
-  font-size: 0.9rem;
+  font-size: clamp(0.85rem, 1.1vw, 0.95rem);
   color: rgba(255, 255, 255, 0.8);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1px;
+  transition: color 0.3s ease;
+}
+
+/* Light mode - stat label */
+.light .stat-label {
+  color: rgba(26, 26, 26, 0.7);
 }
 
 .music-description {
@@ -326,18 +416,25 @@
 
 .music-description p {
   font-family: 'Poppins', sans-serif;
-  font-size: 1.1rem;
+  font-size: clamp(1rem, 1.5vw, 1.1rem);
   line-height: 1.7;
   color: rgba(255, 255, 255, 0.9);
   margin: 0;
-  font-weight: 500;
+  font-weight: 400;
+  transition: color 0.3s ease;
+}
+
+/* Light mode - description text */
+.light .music-description p {
+  color: rgba(26, 26, 26, 0.8);
 }
 
 /* Music Actions */
 .music-actions {
   display: flex;
-  gap: 20px;
+  gap: 16px;
   flex-wrap: wrap;
+  margin-top: 8px;
 }
 
 .primary-music-btn {
@@ -345,21 +442,32 @@
   background: linear-gradient(135deg, var(--nbcfc-primary), var(--nbcfc-secondary));
   color: #ffffff;
   border: none;
-  border-radius: 50px;
-  padding: 18px 35px;
+  border-radius: 10px;
+  padding: 16px 32px;
   font-family: 'Poppins', sans-serif;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
   overflow: hidden;
-  transition: all 0.3s ease;
-  box-shadow: 0 10px 30px rgba(69, 135, 135, 0.4);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 24px rgba(69, 135, 135, 0.35);
   flex: 1;
   min-width: 150px;
+  letter-spacing: 0.02em;
 }
 
 .primary-music-btn:hover {
-  box-shadow: 0 15px 40px rgba(69, 135, 135, 0.6);
+  box-shadow: 0 12px 32px rgba(69, 135, 135, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Light mode - enhanced button */
+.light .primary-music-btn {
+  box-shadow: 0 8px 24px rgba(69, 135, 135, 0.4);
+}
+
+.light .primary-music-btn:hover {
+  box-shadow: 0 12px 32px rgba(69, 135, 135, 0.55);
 }
 
 .btn-music-effect {
@@ -380,24 +488,39 @@
   position: relative;
   background: transparent;
   color: #ffffff;
-  border: 2px solid rgba(255, 255, 255, 0.3);
-  border-radius: 50px;
-  padding: 16px 33px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-radius: 10px;
+  padding: 14px 30px;
   font-family: 'Poppins', sans-serif;
-  font-size: 1rem;
+  font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
   overflow: hidden;
-  transition: all 0.3s ease;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
   flex: 1;
   min-width: 150px;
+  letter-spacing: 0.02em;
 }
 
 .secondary-music-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.6);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.7);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.15);
+}
+
+/* Light mode - secondary button */
+.light .secondary-music-btn {
+  border-color: rgba(69, 135, 135, 0.4);
+  color: var(--nbcfc-primary);
+}
+
+.light .secondary-music-btn:hover {
+  background: rgba(69, 135, 135, 0.1);
+  border-color: rgba(69, 135, 135, 0.6);
+  box-shadow: 0 8px 20px rgba(69, 135, 135, 0.2);
 }
 
 .btn-sound-wave {
@@ -473,26 +596,36 @@
 /* Featured Albums Section */
 .featured-albums-section {
   text-align: center;
-  max-width: 800px;
+  max-width: 1000px;
+  width: 100%;
 }
 
 .albums-header {
-  margin-bottom: 50px;
+  margin-bottom: 60px;
 }
 
 .albums-title {
   font-family: 'Montserrat', sans-serif;
-  font-size: 2rem;
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
   font-weight: 700;
   color: var(--nbcfc-primary);
-  margin-bottom: 15px;
+  margin-bottom: 16px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
 }
 
 .albums-subtitle {
   font-family: 'Poppins', sans-serif;
-  font-size: 1.1rem;
+  font-size: clamp(1rem, 1.5vw, 1.2rem);
   color: rgba(255, 255, 255, 0.8);
-  font-weight: 500;
+  font-weight: 400;
+  line-height: 1.6;
+  transition: color 0.3s ease;
+}
+
+/* Light mode - albums subtitle */
+.light .albums-subtitle {
+  color: rgba(26, 26, 26, 0.7);
 }
 
 .albums-preview-grid {
@@ -504,18 +637,36 @@
 
 .album-preview-card {
   background: linear-gradient(135deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.02));
-  border-radius: 20px;
-  padding: 30px 20px;
+  border-radius: 16px;
+  padding: 32px 24px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
-  transition: all 0.3s ease;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
+  min-height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .album-preview-card:hover {
-  transform: translateY(-10px);
+  transform: translateY(-8px);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Light mode - professional preview cards */
+.light .album-preview-card {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.98));
+  border: 2px solid rgba(69, 135, 135, 0.2);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+}
+
+.light .album-preview-card:hover {
+  box-shadow: 0 12px 32px rgba(69, 135, 135, 0.2);
+  border-color: rgba(69, 135, 135, 0.35);
+  transform: translateY(-6px);
 }
 
 .album-placeholder {
@@ -524,17 +675,30 @@
 
 .album-title-text {
   font-family: 'Montserrat', sans-serif;
-  font-size: 1.2rem;
+  font-size: clamp(1.1rem, 1.5vw, 1.3rem);
   font-weight: 700;
   color: var(--nbcfc-primary);
   margin-bottom: 8px;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+/* Light mode - album title text */
+.light .album-title-text {
+  color: var(--nbcfc-primary);
 }
 
 .album-subtitle-text {
   font-family: 'Poppins', sans-serif;
-  font-size: 0.9rem;
+  font-size: clamp(0.85rem, 1.2vw, 0.95rem);
   color: rgba(255, 255, 255, 0.8);
   font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+/* Light mode - album subtitle text */
+.light .album-subtitle-text {
+  color: rgba(26, 26, 26, 0.7);
 }
 
 .view-all-albums-btn {
@@ -542,19 +706,30 @@
   background: linear-gradient(135deg, var(--nbcfc-primary), var(--nbcfc-secondary));
   color: #ffffff;
   border: none;
-  border-radius: 50px;
-  padding: 18px 40px;
+  border-radius: 10px;
+  padding: 16px 36px;
   font-family: 'Poppins', sans-serif;
-  font-size: 1.1rem;
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
   overflow: hidden;
-  transition: all 0.3s ease;
-  box-shadow: 0 10px 30px rgba(69, 135, 135, 0.4);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 8px 24px rgba(69, 135, 135, 0.35);
+  letter-spacing: 0.02em;
 }
 
 .view-all-albums-btn:hover {
-  box-shadow: 0 15px 40px rgba(69, 135, 135, 0.6);
+  box-shadow: 0 12px 32px rgba(69, 135, 135, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Light mode - view all button */
+.light .view-all-albums-btn {
+  box-shadow: 0 8px 24px rgba(69, 135, 135, 0.4);
+}
+
+.light .view-all-albums-btn:hover {
+  box-shadow: 0 12px 32px rgba(69, 135, 135, 0.55);
 }
 
 .btn-glow-effect {
@@ -573,23 +748,32 @@
 
 /* Responsive Design */
 @media (max-width: 1024px) {
+  .worship-showcase {
+    padding: 100px 32px;
+  }
+
   .worship-container {
-    gap: 60px;
+    gap: 70px;
+    max-width: 100%;
   }
   
   .music-showcase-card {
     grid-template-columns: 1fr;
     gap: 50px;
-    padding: 60px 50px;
+    padding: 50px 40px;
     max-width: 900px;
+    border-radius: 24px;
   }
   
   .album-cover-container {
     transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
+    max-width: 400px;
+    margin: 0 auto;
   }
   
   .album-stats {
     gap: 30px;
+    justify-content: center;
   }
   
   .albums-preview-grid {
@@ -600,41 +784,63 @@
 
 @media (max-width: 768px) {
   .worship-showcase {
-    padding: 80px 15px;
+    padding: 80px 24px;
+    min-height: auto;
+  }
+
+  .light .worship-showcase {
+    padding: 80px 24px;
   }
   
   .worship-container {
-    gap: 50px;
+    gap: 60px;
     width: 100%;
     max-width: 100%;
+    padding: 0;
   }
   
   .music-showcase-card {
-    padding: 50px 30px;
+    padding: 40px 28px;
     max-width: 100%;
     width: 100%;
     margin: 0;
+    border-radius: 20px;
+  }
+
+  .light .music-showcase-card {
+    padding: 40px 28px;
   }
   
   .album-cover-container {
     transform: perspective(1000px) rotateY(0deg) rotateX(0deg);
-    border-radius: 30px;
+    border-radius: 24px;
+    max-width: 100%;
   }
   
   .album-stats {
     flex-direction: column;
-    gap: 20px;
+    gap: 24px;
     align-items: center;
   }
   
   .music-actions {
     flex-direction: column;
     width: 100%;
+    gap: 16px;
+  }
+
+  .primary-music-btn,
+  .secondary-music-btn {
+    width: 100%;
   }
   
   .albums-preview-grid {
     grid-template-columns: 1fr;
-    gap: 15px;
+    gap: 16px;
+  }
+
+  .albums-header {
+    margin-bottom: 40px;
   }
 }
 

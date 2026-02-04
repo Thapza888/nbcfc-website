@@ -7,13 +7,13 @@ function GetInvolved() {
   return (
     <section className="get-involved">
       <div className="get-involved__container container">
-        <h2 className="get-involved__title" style={{color: 'var(--nbcfc-primary)'}}>Next Gen Programs</h2>
+        <h2 className="get-involved__title">Next Gen Programs</h2>
         <p className="get-involved__subtitle">Discover programs designed to nurture and grow every member of your family.</p>
 
         <div className="get-involved__cards">
           <div className="get-involved__card">
             <img src="https://res.cloudinary.com/dzqygyvhx/image/upload/v1756124306/1E6A9198_dpbrnd.webp" alt="NBCFC Kids" className="get-involved__card-image" />
-            <h3 className="get-involved__card-title" style={{color: 'var(--nbcfc-primary)'}}>NBCFC Kids</h3>
+            <h3 className="get-involved__card-title">NBCFC Kids</h3>
             <p className="get-involved__card-description">
               Discover programs designed to nurture and grow every member of your family, starting with our children's ministry.
             </p>
@@ -21,7 +21,7 @@ function GetInvolved() {
           </div>
           <div className="get-involved__card">
             <img src="https://res.cloudinary.com/drto6ifro/image/upload/v1745498303/GetAttachmentThumbnail_1_rdpn51.webp" alt="Youth Ministry" className="get-involved__card-image" />
-            <h3 className="get-involved__card-title" style={{color: 'var(--nbcfc-primary)'}}>418 Youth</h3>
+            <h3 className="get-involved__card-title">418 Youth</h3>
             <p className="get-involved__card-description">
               Our 418 Youth ministry creates an environment where young people can discover their identity in Christ.
             </p>
@@ -29,7 +29,7 @@ function GetInvolved() {
           </div>
           <div className="get-involved__card">
             <img src="https://i.postimg.cc/kM8LhMzv/462363372-916810987138301-2659008846119291521-n.jpg" alt="Connect With Us" className="get-involved__card-image" />
-            <h3 className="get-involved__card-title" style={{color: 'var(--nbcfc-primary)'}}>Stay Connected</h3>
+            <h3 className="get-involved__card-title">Stay Connected</h3>
             <p className="get-involved__card-description">Questions? Reach out — our team is ready to help you get connected.</p>
             <div className="get-involved__social-links">
               <a
@@ -46,7 +46,7 @@ function GetInvolved() {
         </div>
 
         <div className="get-involved__cta">
-          <h3 style={{color: 'var(--nbcfc-primary)'}}>Follow Our Journey</h3>
+          <h3 className="get-involved__cta-title">Follow Our Journey</h3>
           <p>Stay updated with our latest events, sermons, and community news.</p>
           <div className="social-media">
             <a href="#" className="social-btn instagram">Follow on Instagram</a>

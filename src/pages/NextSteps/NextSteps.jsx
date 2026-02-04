@@ -3,59 +3,107 @@
 import React, { useState, useEffect } from 'react';
 import './NextSteps.css';
 
+/* Section separator – small Growth Track logo image between sections */
+const LOGO_DIVIDER_IMAGE = 'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/3eea8eed-e944-462e-9ebd-ee589bbd7b7d/c65bacd5-13be-4869-82b3-11c6de1dc396.png?content-type=image%2Fpng';
+
+const LogoDivider = () => (
+  <div className="section-logo-divider" aria-hidden="true">
+    <img
+      src={LOGO_DIVIDER_IMAGE}
+      alt=""
+      className="section-logo-divider__img"
+    />
+  </div>
+);
+
 const NextStepsComponent = () => {
   const [activeStep, setActiveStep] = useState(0);
   const [showNotification, setShowNotification] = useState(false);
   const [notificationMessage, setNotificationMessage] = useState('');
+  const [activeSectionId, setActiveSectionId] = useState('your-journey');
+  const [isPastHero, setIsPastHero] = useState(false);
 
-  // Function to get current week of the month
-  const getCurrentWeekOfMonth = () => {
-    const now = new Date();
-    const firstDay = new Date(now.getFullYear(), now.getMonth(), 1);
+  // Growth Track: Step 1 = 1st Sunday, Step 2 = 2nd Sunday, Step 3 = 3rd Sunday of the month.
+  // Get the date of the Nth Sunday (n = 1, 2, or 3) of the current month (time set to start of day).
+  const getNthSundayOfMonth = (n) => {
+    const year = new Date().getFullYear();
+    const month = new Date().getMonth();
+    const firstDay = new Date(year, month, 1);
     const firstSunday =
       firstDay.getDay() === 0
         ? firstDay
         : new Date(
             firstDay.getTime() + (7 - firstDay.getDay()) * 24 * 60 * 60 * 1000
           );
-
-    const diffInMs = now.getTime() - firstSunday.getTime();
-
-    // If we're before the first Sunday, treat it as week 1
-    if (diffInMs <= 0) {
-      return 1;
-    }
-
-    const weeksPassed = Math.floor(diffInMs / (7 * 24 * 60 * 60 * 1000)) + 1;
-    // Always clamp between 1 and 4
-    return Math.min(Math.max(weeksPassed, 1), 4);
+    return new Date(
+      firstSunday.getFullYear(),
+      firstSunday.getMonth(),
+      firstSunday.getDate() + (n - 1) * 7
+    );
   };
 
-  // Function to get current step based on week
-  const getCurrentStep = () => {
-    const currentWeek = getCurrentWeekOfMonth();
-    return currentWeek - 1; // Convert to 0-based index
+  // Today as date-only (midnight) for comparison.
+  const getTodayDateOnly = () => {
+    const d = new Date();
+    return new Date(d.getFullYear(), d.getMonth(), d.getDate());
   };
 
-  // Function to get next upcoming step (for completed steps)
+  // Returns 0 = Step 1, 1 = Step 2, 2 = Step 3: the step that is coming up next.
   const getNextUpcomingStep = () => {
-    const currentWeek = getCurrentWeekOfMonth();
-    const currentDate = new Date();
-    const october19 = new Date(2024, 9, 19); // October 19, 2024 (month is 0-based)
-    
-    // If we're past October 19th and it's week 3 or later, show next step
-    if (currentDate > october19 && currentWeek >= 3) {
-      return 3; // Step 4 (Discover Your Place) - index 3
-    }
-    
-    // Otherwise use normal week-based logic (0-based index)
-    return Math.min(Math.max(currentWeek - 1, 0), 3);
+    const today = getTodayDateOnly();
+    const sun1 = getNthSundayOfMonth(1);
+    const sun2 = getNthSundayOfMonth(2);
+    const sun3 = getNthSundayOfMonth(3);
+    if (today < sun1) return 0; // Before 1st Sunday → Step 1 next
+    if (today < sun2) return 1; // On or after 1st, before 2nd → Step 2 next
+    if (today < sun3) return 2; // On or after 2nd, before 3rd → Step 3 next
+    return 0; // On or after 3rd Sunday → next cycle is Step 1 (next month)
+  };
+
+  // Step at index i is completed when that Sunday has already passed (we're past that date).
+  const isStepCompletedByIndex = (stepIndex) => {
+    const today = getTodayDateOnly();
+    const thatSunday = getNthSundayOfMonth(stepIndex + 1); // step 0 → 1st Sunday, etc.
+    return today > thatSunday;
   };
 
   // Set active step based on completion status
   useEffect(() => {
     const nextStep = getNextUpcomingStep();
     setActiveStep(nextStep);
+  }, []);
+
+  // Timeline nav: only show after hero (must not cross into hero section)
+  useEffect(() => {
+    const checkPastHero = () => {
+      const hero = document.querySelector('.next-steps-hero');
+      if (!hero) return;
+      const heroBottom = hero.getBoundingClientRect().bottom;
+      setIsPastHero(heroBottom < 0);
+    };
+    checkPastHero();
+    window.addEventListener('scroll', checkPastHero, { passive: true });
+    return () => window.removeEventListener('scroll', checkPastHero);
+  }, []);
+
+  // Scroll spy: update timeline nav highlight based on section in view
+  const sectionIds = ['your-journey', 'fast-track', 'locations', 'why', 'faqs', 'step-detail', 'testimonials', 'quick-links'];
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            setActiveSectionId(entry.target.id);
+          }
+        });
+      },
+      { rootMargin: '-15% 0px -70% 0px', threshold: 0 }
+    );
+    sectionIds.forEach((id) => {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    });
+    return () => observer.disconnect();
   }, []);
 
   // Smooth scroll to timeline function
@@ -88,78 +136,58 @@ const NextStepsComponent = () => {
     window.open(registrationLink, '_blank');
   };
 
+  // Growth Track: 3-step journey (aligned with https://www.nbcfc.co.za/growth-track)
   const steps = [
     {
       id: 1,
-      title: 'Discover Christ',
-      subtitle: 'New Believer',
-      description: 'If you\'ve recently accepted Jesus as your Savior, this is your first vital step in your faith journey. We\'ll equip you with essential tools for new believers, guide you through water baptism, and help you experience the baptism of the Holy Spirit. **This step takes place every 1st Sunday of the Month.**',
+      title: 'Become a Member',
+      subtitle: 'Step 1',
+      description: 'If you\'ve recently accepted Jesus as your Savior, this is your first vital step in your faith journey. We\'ll equip you with essential tools for new believers, guide you through water baptism, and help you experience the baptism of the Holy Spirit. This step takes place every 1st Sunday of the month.',
       icon: '',
       color: '#458787',
       features: [
-        'Essential tools for new believers',
-        'Water baptism guidance',
-        'Holy Spirit baptism experience',
-        'Faith foundation building'
+        'Understanding Salvation',
+        'NBCFC\'s Story & Vision',
+        'Your Faith Journey'
       ],
       action: 'Register Now',
       schedule: 'Every 1st Sunday of the Month',
       week: 1,
-      registrationLink: 'https://nbcfc.churchcenter.com/registrations/events/2043262' // Step 1 - Discover Christ
+      registrationLink: 'https://nbcfc.churchcenter.com/registrations/events/2043262'
     },
     {
       id: 2,
-      title: 'Discover Your Church',
-      subtitle: 'Discover Redemption',
-      description: 'Learn about our vision and mission, who we are as a church, and become part of our family. Join this session to connect with us and make your membership official. **This step takes place every 2nd Sunday of the Month.**',
+      title: 'Discover Your Design',
+      subtitle: 'Step 2',
+      description: 'Dive into the details of your personality, discover your gifts, and begin the journey of discovering your purpose in life and how you can make a difference in the lives of others. Step Two takes place the second Sunday of every month.',
       icon: '',
       color: '#458787',
       features: [
-        'Vision and mission understanding',
-        'Church family connection',
-        'Official membership process',
-        'NBCFC culture introduction'
+        'Our Beliefs & Values',
+        'Church Membership',
+        'The NBCFC Family'
       ],
       action: 'Register Now',
       schedule: 'Every 2nd Sunday of the Month',
       week: 2,
-      registrationLink: 'https://nbcfc.churchcenter.com/registrations/events/2068576' // Step 2 - Discover Your Church
+      registrationLink: 'https://nbcfc.churchcenter.com/registrations/events/2068576'
     },
     {
       id: 3,
-      title: 'Discover Your Gift',
-      subtitle: 'Discover Purpose',
-      description: 'Uncover your unique gifts and talents with our motivational gifts test, designed to help you find the special talents that God has placed within you. **This step takes place every 3rd Sunday of the Month.**',
+      title: 'Join a Team',
+      subtitle: 'Step 3',
+      description: 'Find out what it means to make a difference with NBCFC and connect to the opportunities available at NBCFC to live out your purpose and serve others by using your God-given gifts.',
       icon: '',
       color: '#5d9c7e',
       features: [
-        'Motivational gifts test',
-        'Unique talents discovery',
-        'God-given gifts identification',
-        'Purpose clarification'
+        'Spiritual Gifts Assessment',
+        'Serving Opportunities',
+        'Finding Your Purpose'
       ],
       action: 'Register Now',
       schedule: 'Every 3rd Sunday of the Month',
       week: 3,
-      registrationLink: 'https://nbcfc.churchcenter.com/registrations/events/2068591' // Step 3 - Discover Your Gift
-    },
-    {
-      id: 4,
-      title: 'Discover Your Place',
-      subtitle: 'Discover People',
-      description: 'Find your place on the Dream Team, where you can use your unique talents to serve and make an impact within the church community. **This step takes place every 4th Sunday of the Month.**',
-      icon: '',
-      color: '#3a6f6f',
-      features: [
-        'Dream Team placement',
-        'Service opportunities',
-        'Community impact',
-        'Ministry involvement'
-      ],
-      action: 'Register Now',
-      schedule: 'Every 4th Sunday of the Month',
-      week: 4,
-      registrationLink: 'https://nbcfc.churchcenter.com/registrations/events/2068593' // Step 4 - Discover Your Place
+      registrationLink: 'https://nbcfc.churchcenter.com/registrations/events/2068591'
     }
   ];
 
@@ -170,8 +198,46 @@ const NextStepsComponent = () => {
     steps.length - 1
   );
 
+  const sectionNavItems = [
+    { id: 'your-journey', label: 'Your Journey' },
+    { id: 'fast-track', label: 'FAST TRACK' },
+    { id: 'locations', label: 'Locations' },
+    { id: 'why', label: 'Why Complete' },
+    { id: 'faqs', label: 'FAQs' },
+    { id: 'step-detail', label: 'Step Detail' },
+    { id: 'testimonials', label: 'Testimonials' },
+    { id: 'quick-links', label: 'Quick Links' }
+  ];
+
+  const scrollToSection = (sectionId) => {
+    const el = document.getElementById(sectionId);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   return (
     <div className="next-steps-container">
+      {/* Timeline-style section nav (Elevation Giving style) - desktop */}
+      <nav className={`growth-track-timeline-nav ${isPastHero ? 'growth-track-timeline-nav--visible' : ''}`} aria-label="Page sections">
+        <div className="growth-track-timeline-nav__line" aria-hidden="true" />
+        <ul className="growth-track-timeline-nav__list">
+          {sectionNavItems.map((item) => (
+            <li
+              key={item.id}
+              className={`growth-track-timeline-nav__item ${activeSectionId === item.id ? 'growth-track-timeline-nav__item--active' : ''}`}
+            >
+              <button
+                type="button"
+                className={`growth-track-timeline-nav__link ${activeSectionId === item.id ? 'growth-track-timeline-nav__link--active' : ''}`}
+                onClick={() => scrollToSection(item.id)}
+              >
+                {item.label}
+              </button>
+            </li>
+          ))}
+        </ul>
+      </nav>
+
+      <div className="next-steps-main">
       {/* Notification */}
       {showNotification && (
         <div className="notification-overlay">
@@ -188,6 +254,7 @@ const NextStepsComponent = () => {
             <button 
               className="notification-close"
               onClick={() => setShowNotification(false)}
+              aria-label="Close notification"
             >
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                 <path d="M19 6.41L17.59 5L12 10.59L6.41 5L5 6.41L10.59 12L5 17.59L6.41 19L12 13.41L17.59 19L19 17.59L13.41 12L19 6.41Z" fill="#ffffff"/>
@@ -198,132 +265,46 @@ const NextStepsComponent = () => {
       )}
       {/* Hero Section */}
       <section className="next-steps-hero">
-        <div className="hero-background">
-          <div className="hero-gradient-overlay"></div>
-          <div className="hero-pattern-overlay"></div>
-          <div className="hero-accent-lines"></div>
-        </div>
-        
+        <div className="hero-background" aria-hidden="true" />
+        <div className="hero-overlay" aria-hidden="true" />
+
         <div className="hero-content">
-          <h1 className="hero-title">
-            <span className="title-main">Your Next Steps</span>
-            <span className="title-accent">Begin Your Journey</span>
-          </h1>
-          
-          <p className="hero-description">
-            <strong>Next Steps</strong> is an exciting journey designed to help you discover your purpose and become a vibrant part of our church community. The best part is that you can start at any of the steps!
-          </p>
-          
+          <h1 className="hero-tagline">Growth Track</h1>
           <div className="hero-features">
             <div className="feature-card">
               <div className="feature-label">Sessions</div>
-              <div className="feature-value">8:30 AM & 10:30 AM</div>
+              <div className="feature-value">8:30 & 10:30 AM</div>
             </div>
             <div className="feature-card">
               <div className="feature-label">Location</div>
-              <div className="feature-value">Transformation Centre</div>
+              <div className="feature-value">Transformation Center</div>
             </div>
             <div className="feature-card">
-              <div className="feature-label">Flexible</div>
-              <div className="feature-value">Start Any Step</div>
+              <div className="feature-label">Schedule</div>
+              <div className="feature-value">1st, 2nd & 3rd Sunday</div>
             </div>
           </div>
-          
           <div className="hero-actions">
             <button className="cta-primary" onClick={scrollToTimeline}>
-              <span>Start Your Journey</span>
+              <span>View Your Journey</span>
               <div className="btn-glow"></div>
             </button>
           </div>
-          
           <div className="hero-scroll-hint">
-            <span>Scroll to explore</span>
+            <span>Scroll</span>
             <div className="scroll-line"></div>
           </div>
         </div>
       </section>
 
-      {/* High Modern Video Section */}
-      <section className="video-section-modern">
-        <div className="video-background-modern">
-          <div className="video-pattern-modern"></div>
-          <div className="video-gradient-modern"></div>
-        </div>
-        
-        <div className="container">
-          <div className="video-content-modern">
-            <div className="video-header-modern">
-              <div className="video-badge-modern">
-                <span className="badge-text-modern">Next Steps</span>
-              </div>
-              <h3 className="video-title-modern">Watch Our Next Steps Video</h3>
-              <p className="video-description-modern">
-                Learn more about our Next Steps program and hear from our team about how you can discover your purpose and become part of our NBCFC family.
-              </p>
-            </div>
-            
-            <div className="video-player-modern">
-              <div className="video-frame-modern">
-                <iframe
-                  width="100%"
-                  height="400"
-                  src="https://www.youtube.com/embed/zt_z--t4p00"
-                  title="NBCFC Next Steps Video"
-                  frameBorder="0"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                ></iframe>
-              </div>
-              <div className="video-overlay-modern">
-                <div className="video-info-modern">
-                  <span className="video-duration-modern">3:45</span>
-                  <span className="video-quality-modern">HD</span>
-                </div>
-              </div>
-            </div>
-            
-            <div className="video-features-modern">
-              <div className="feature-grid-modern">
-                <div className="feature-item-modern">
-                  <div className="feature-number-modern">01</div>
-                  <div className="feature-content-modern">
-                    <div className="feature-label-modern">Purpose Discovery</div>
-                    <div className="feature-description-modern">Discover your calling</div>
-                  </div>
-                </div>
-                <div className="feature-item-modern">
-                  <div className="feature-number-modern">02</div>
-                  <div className="feature-content-modern">
-                    <div className="feature-label-modern">Community Building</div>
-                    <div className="feature-description-modern">Connect with others</div>
-                  </div>
-                </div>
-                <div className="feature-item-modern">
-                  <div className="feature-number-modern">03</div>
-                  <div className="feature-content-modern">
-                    <div className="feature-label-modern">Spiritual Growth</div>
-                    <div className="feature-description-modern">Deepen your faith</div>
-                  </div>
-                </div>
-                <div className="feature-item-modern">
-                  <div className="feature-number-modern">04</div>
-                  <div className="feature-content-modern">
-                    <div className="feature-label-modern">Leadership Development</div>
-                    <div className="feature-description-modern">Lead others forward</div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <LogoDivider />
 
       {/* Modern Timeline */}
-      <section className="timeline-section">
+      <section id="your-journey" className="timeline-section">
         <div className="container">
           <div className="timeline-header">
-            <h3 className="timeline-title">Your Journey Timeline</h3>
-            <p className="timeline-subtitle">Follow your path to purpose and growth</p>
+            <h3 className="timeline-title">Your Journey in 3 Steps</h3>
+            <p className="timeline-subtitle">Grow in your relationship with God, discover your design, and join a team</p>
             <div className="timeline-current-info">
               <div className="current-month">
                 <span className="month-label">Current Month:</span>
@@ -338,9 +319,7 @@ const NextStepsComponent = () => {
           
           <div className="timeline-container">
             {steps.map((step, index) => {
-              const currentDate = new Date();
-              const october19 = new Date(2024, 9, 19); // October 19, 2024
-              const isStepCompleted = (index === 2 && currentDate > october19) || index < getNextUpcomingStep();
+              const isStepCompleted = isStepCompletedByIndex(index);
               const isCurrentStep = index === getNextUpcomingStep();
               
               return (
@@ -410,9 +389,111 @@ const NextStepsComponent = () => {
         </div>
       </section>
 
+      <LogoDivider />
+
+      {/* FAST TRACK - Complete all 3 steps in one day */}
+      <section id="fast-track" className="fast-track-section">
+        <div className="container">
+          <div className="fast-track-card">
+            <div className="fast-track-badge">FAST TRACK</div>
+            <h2 className="fast-track-title">Growth Track — FAST TRACK</h2>
+            <p className="fast-track-subtitle">Complete All 3 Steps in One Day</p>
+            <p className="fast-track-description">
+              Are you ready to accelerate your journey? Join our FAST TRACK program designed specifically for NBCFC. Complete all three steps of the Growth Track in a single, power-packed session.
+            </p>
+            <ul className="fast-track-list">
+              <li>Become a Member</li>
+              <li>Discover Your Design</li>
+              <li>Join a Team</li>
+              <li>All in one convenient session</li>
+            </ul>
+            <a
+              href="https://nbcfc.churchcenter.com/registrations/events"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="fast-track-cta"
+            >
+              Register for FAST TRACK
+            </a>
+            <p className="fast-track-note">Registration required for FAST TRACK participants</p>
+          </div>
+        </div>
+      </section>
+
+      <LogoDivider />
+
+      {/* Locations & Registration */}
+      <section id="locations" className="locations-registration-section">
+        <div className="container">
+          <h2 className="section-title-modern">Locations & Registration</h2>
+          <p className="locations-description">
+            Growth Track takes place at NBCFC on the first, second, and third Sunday of every month at 8:30 AM & 10:30 AM. Our Growth Track is held in our Transformation Center. Our friendly Dream Team will direct you to the venue if you need any assistance.
+          </p>
+          <div className="location-card-inline">
+            <div>
+              <strong>Transformation Center</strong>
+              <p>Every 1st, 2nd & 3rd Sunday at 8:30 & 10:30 AM</p>
+              <p className="location-cta-hint">Click on any step above to register</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <LogoDivider />
+
+      {/* Why Complete the Growth Track? */}
+      <section id="why" className="why-growth-track-section">
+        <div className="container">
+          <h2 className="section-title-modern">Why Complete the Growth Track?</h2>
+          <ul className="why-list">
+            <li>Grow in your relationship with God and understand your faith</li>
+            <li>Discover your spiritual gifts and God-given purpose</li>
+            <li>Connect with the NBCFC family and become a member</li>
+            <li>Find where you can serve and make an eternal impact</li>
+            <li>Get equipped with resources to continue your spiritual journey</li>
+          </ul>
+          <div className="ready-cta-block">
+            <h3 className="ready-cta-title">Ready to Take Your Next Step?</h3>
+            <p className="ready-cta-text">Join us for Growth Track and discover God&apos;s purpose for your life.</p>
+            <button className="cta-primary" onClick={scrollToTimeline}>
+              <span>Register for Growth Track</span>
+              <div className="btn-glow"></div>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <LogoDivider />
+
+      {/* Common Questions (FAQ) */}
+      <section id="faqs" className="faq-section">
+        <div className="container">
+          <h2 className="section-title-modern">Common Questions</h2>
+          <div className="faq-list">
+            <div className="faq-item">
+              <h4 className="faq-question">Do I have to attend all three sessions?</h4>
+              <p className="faq-answer">While we highly encourage attending all three sessions to get the full Growth Track experience, we understand that life happens. Each session builds on the previous one, so completing all three will give you the best understanding of your faith, our church, and your purpose.</p>
+            </div>
+            <div className="faq-item">
+              <h4 className="faq-question">Can I bring my family?</h4>
+              <p className="faq-answer">Absolutely! We encourage you to bring your spouse and family members. Childcare is provided for your children during each session.</p>
+            </div>
+            <div className="faq-item">
+              <h4 className="faq-question">What if I miss a session?</h4>
+              <p className="faq-answer">Don&apos;t worry! You can pick up where you left off the following month. Each session repeats monthly, so you can complete the track at your own pace.</p>
+            </div>
+            <div className="faq-item">
+              <h4 className="faq-question">How long is each section?</h4>
+              <p className="faq-answer">Each class is 1 hour long.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <LogoDivider />
 
       {/* Detailed Step View */}
-      <section className="step-detail">
+      <section id="step-detail" className="step-detail">
         <div className="container">
           <div className="step-detail-content">
             <div className="step-detail-header">
@@ -433,15 +514,17 @@ const NextStepsComponent = () => {
         </div>
       </section>
 
+      <LogoDivider />
+
       {/* Testimonials Section */}
-      <section className="testimonials-section">
+      <section id="testimonials" className="testimonials-section">
         <div className="container">
           <h2 className="testimonials-title">What Our Members Say</h2>
           <div className="testimonials-grid">
             <div className="testimonial-card">
               <div className="testimonial-content">
                 <p className="testimonial-text">
-                  "Next Steps helped me discover my purpose and connect with amazing people. The journey has been life-changing!"
+                  "Growth Track helped me discover my purpose and connect with amazing people. The journey has been life-changing!"
                 </p>
                 <div className="testimonial-author">
                   <div className="author-info">
@@ -454,7 +537,7 @@ const NextStepsComponent = () => {
             <div className="testimonial-card">
               <div className="testimonial-content">
                 <p className="testimonial-text">
-                  "Through Next Steps, I found my spiritual gifts and now serve in worship ministry. It's incredible how God works!"
+                  "Through Growth Track, I found my spiritual gifts and now serve in worship ministry. It's incredible how God works!"
                 </p>
                 <div className="testimonial-author">
                   <div className="author-info">
@@ -467,7 +550,7 @@ const NextStepsComponent = () => {
             <div className="testimonial-card">
               <div className="testimonial-content">
                 <p className="testimonial-text">
-                  "The Next Steps program gave me the foundation I needed as a new believer. I'm so grateful for this journey!"
+                  "The Growth Track gave me the foundation I needed as a new believer. I'm so grateful for this journey!"
                 </p>
                 <div className="testimonial-author">
                   <div className="author-info">
@@ -481,8 +564,10 @@ const NextStepsComponent = () => {
         </div>
       </section>
 
+      <LogoDivider />
+
       {/* Quick Links */}
-      <section className="quick-links">
+      <section id="quick-links" className="quick-links">
         <div className="container">
           <h3 className="quick-links-title">Quick Links</h3>
           <div className="quick-links-grid">
@@ -539,6 +624,7 @@ const NextStepsComponent = () => {
           </div>
         </div>
       </section>
+      </div>
     </div>
   );
 };

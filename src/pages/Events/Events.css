@@ -1,7 +1,8 @@
 /* Programmer by Thapza */
 .events {
   min-height: 100vh;
-  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+  transition: background 0.3s ease;
 }
 
 .events__container {
@@ -408,7 +409,7 @@
 .events__cta-button {
   display: inline-block;
   padding: 1rem 2rem;
-  border-radius: 50px;
+  border-radius: 10px;
   text-decoration: none;
   font-weight: 600;
   font-size: 1.1rem;

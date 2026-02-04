@@ -1,15 +1,53 @@
-/* NBCFC Brand Colors */
+/* Programmer by Thapza */
+/* NBCFC Brand Colors - Theme Variables */
 
 :root {
-  --primary-color: #458787; /* NBCFC Primary Dark Blue-Green */
-  --secondary-color: #5d9c7e; /* NBCFC Secondary Green */
-  --accent-color: #458787; /* NBCFC Primary for accents */
-  --background-color: #f8f9fa;
-  --text-color: #212529;
+  /* Brand colors (same for both themes) */
   --nbcfc-primary: #458787;
   --nbcfc-secondary: #5d9c7e;
   --nbcfc-gray: #6b7280;
   --nbcfc-light: #8bb8b8;
+  
+  /* Dark theme (default) */
+  --bg-primary: #121212;
+  --bg-secondary: #1a1a1a;
+  --bg-tertiary: #0a0a0a;
+  --text-primary: #ffffff;
+  --text-secondary: rgba(255, 255, 255, 0.7);
+  --text-tertiary: rgba(255, 255, 255, 0.5);
+  --border-color: rgba(255, 255, 255, 0.1);
+  --border-hover: rgba(255, 255, 255, 0.25);
+  --card-bg: #1a1a1a;
+  --card-border: #333;
+  --overlay-bg: rgba(0, 0, 0, 0.6);
+  --input-bg: rgba(255, 255, 255, 0.08);
+  --input-border: rgba(255, 255, 255, 0.15);
+  --input-hover: rgba(255, 255, 255, 0.12);
 }
 
-/* Add more variables as needed */
+/* Light theme - Professional, softer tones */
+.light {
+  --bg-primary: #f5f5f5;
+  --bg-secondary: #e8e8e8;
+  --bg-tertiary: #dcdcdc;
+  --text-primary: #1a1a1a;
+  --text-secondary: rgba(26, 26, 26, 0.75);
+  --text-tertiary: rgba(26, 26, 26, 0.6);
+  --border-color: rgba(0, 0, 0, 0.12);
+  --border-hover: rgba(0, 0, 0, 0.2);
+  --card-bg: #fafafa;
+  --card-border: rgba(0, 0, 0, 0.12);
+  --overlay-bg: rgba(0, 0, 0, 0.5);
+  --input-bg: rgba(0, 0, 0, 0.06);
+  --input-border: rgba(0, 0, 0, 0.12);
+  --input-hover: rgba(0, 0, 0, 0.1);
+}
+
+/* Legacy variables for backward compatibility */
+:root {
+  --primary-color: var(--nbcfc-primary);
+  --secondary-color: var(--nbcfc-secondary);
+  --accent-color: var(--nbcfc-primary);
+  --background-color: var(--bg-primary);
+  --text-color: var(--text-primary);
+}

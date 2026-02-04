@@ -7,13 +7,14 @@
    ===================================== */
 
 .experience {
-  background: linear-gradient(135deg, #0a0a0a 0%, #121212 50%, #0f0f0f 100%);
+  background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-primary) 50%, var(--bg-secondary) 100%);
   padding: 100px 0;
   position: relative;
   overflow: hidden;
   opacity: 1 !important; /* Fallback if animation fails */
   display: block !important;
   visibility: visible !important;
+  transition: background 0.3s ease;
 }
 
 .experience::before {
@@ -58,10 +59,11 @@
 .experience-subtitle {
   font-family: 'Poppins', sans-serif;
   font-size: 18px;
-  color: #e0e0e0;
+  color: var(--text-secondary);
   max-width: 600px;
   margin: 0 auto 40px;
   line-height: 1.6;
+  transition: color 0.3s ease;
 }
 
 /* Feature highlights */
@@ -78,14 +80,21 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  color: #b0b0b0;
+  color: var(--text-secondary);
   font-size: 14px;
   font-weight: 500;
+  transition: color 0.3s ease;
 }
 
 .experience-feature svg {
   color: var(--nbcfc-primary);
   opacity: 0.8;
+  transition: opacity 0.3s ease;
+}
+
+/* Light mode - feature icons */
+.light .experience-feature svg {
+  opacity: 1;
 }
 
 .experience-content {
@@ -112,6 +121,13 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+/* Light mode - professional card styling */
+.light .experience-card--robust {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
 .experience-card-bg {
   position: absolute;
   inset: 0;
@@ -125,6 +141,11 @@
   transition: opacity 0.4s ease;
 }
 
+/* Light mode - subtle gradient */
+.light .experience-card-gradient {
+  opacity: 0.15;
+}
+
 .experience-card-pattern {
   position: absolute;
   inset: 0;
@@ -132,6 +153,11 @@
   background-size: 60px 60px;
   background-repeat: repeat;
   transition: opacity 0.4s ease;
+}
+
+/* Light mode - subtle pattern */
+.light .experience-card-pattern {
+  opacity: 0.15;
 }
 
 /* Geometric patterns for each card */
@@ -166,7 +192,8 @@
   height: 100%;
   display: flex;
   flex-direction: column;
-  color: white;
+  color: var(--text-primary);
+  transition: color 0.3s ease;
 }
 
 .experience-card-header {
@@ -186,6 +213,13 @@
   text-transform: uppercase;
   letter-spacing: 0.5px;
   border: 1px solid rgba(69, 135, 135, 0.3);
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+/* Light mode - professional category badge */
+.light .experience-card-category {
+  background: rgba(69, 135, 135, 0.15);
+  border-color: rgba(69, 135, 135, 0.4);
 }
 
 .experience-card-body {
@@ -195,7 +229,7 @@
 
 .experience-card-stats {
   background: rgba(255, 255, 255, 0.05);
-  color: #e0e0e0;
+  color: var(--text-secondary);
   padding: 8px 16px;
   border-radius: 12px;
   font-size: 13px;
@@ -203,6 +237,14 @@
   margin-top: 16px;
   border: 1px solid rgba(255, 255, 255, 0.1);
   display: inline-block;
+  transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Light mode - professional stats badge */
+.light .experience-card-stats {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border-color: var(--border-color);
 }
 
 .experience-card-footer {
@@ -224,10 +266,22 @@
   box-shadow: 0 8px 25px rgba(69, 135, 135, 0.2);
 }
 
+/* Light mode - professional icon background */
+.light .experience-card-icon {
+  background: linear-gradient(135deg, rgba(69, 135, 135, 0.15), rgba(93, 156, 126, 0.1));
+  border-color: rgba(69, 135, 135, 0.3);
+  box-shadow: 0 4px 15px rgba(69, 135, 135, 0.15);
+}
+
 .experience-card-icon svg {
   color: #458787;
   transition: all 0.3s ease;
   filter: drop-shadow(0 0 8px rgba(69, 135, 135, 0.5));
+}
+
+/* Light mode - professional icon color */
+.light .experience-card-icon svg {
+  filter: drop-shadow(0 0 4px rgba(69, 135, 135, 0.3));
 }
 
 .experience-card-title {
@@ -235,18 +289,20 @@
   font-size: 24px;
   font-weight: 700;
   margin-bottom: 12px;
-  color: #ffffff;
+  color: var(--text-primary);
   line-height: 1.3;
+  transition: color 0.3s ease;
 }
 
 .experience-card-description {
   font-family: 'Poppins', sans-serif;
   font-size: 16px;
-  color: #b0b0b0;
+  color: var(--text-secondary);
   line-height: 1.5;
   margin-bottom: 24px;
   flex-grow: 1;
   text-decoration: none;
+  transition: color 0.3s ease;
 }
 
 .experience-card-cta {
@@ -293,6 +349,13 @@
   box-shadow: 
     0 25px 50px rgba(0, 0, 0, 0.3),
     0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* Light mode hover - professional shadow */
+.light .experience-card--robust:hover {
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.15),
+    0 0 0 1px var(--nbcfc-primary);
 }
 
 .experience-card--robust:hover .experience-card-gradient {
@@ -343,6 +406,14 @@
   border: 1px solid rgba(255, 255, 255, 0.1);
   backdrop-filter: blur(20px);
   text-align: center;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+/* Light mode - professional CTA section */
+.light .experience-cta-content {
+  background: linear-gradient(135deg, rgba(69, 135, 135, 0.08), rgba(93, 156, 126, 0.05));
+  border: 1px solid var(--card-border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
 }
 
 .experience-cta-title {
@@ -357,12 +428,13 @@
 .experience-cta-description {
   font-family: 'Poppins', sans-serif;
   font-size: 18px;
-  color: #e0e0e0;
+  color: var(--text-secondary);
   margin-bottom: 32px;
   max-width: 500px;
   margin-left: auto;
   margin-right: auto;
   text-align: center;
+  transition: color 0.3s ease;
 }
 
 .experience-cta-buttons {
@@ -380,7 +452,7 @@
   text-decoration: none;
   font-weight: 600;
   font-size: 16px;
-  border-radius: 50px;
+  border-radius: 10px;
   transition: all 0.3s ease;
   box-shadow: 0 4px 15px rgba(69, 135, 135, 0.3), 0 0 20px rgba(93, 156, 126, 0.2);
   border: 2px solid rgba(255, 255, 255, 0.1);
@@ -401,7 +473,7 @@
   text-decoration: none;
   font-weight: 600;
   font-size: 16px;
-  border-radius: 50px;
+  border-radius: 10px;
   transition: all 0.3s ease;
   border: 2px solid rgba(69, 135, 135, 0.5);
 }
@@ -410,6 +482,16 @@
   background: rgba(69, 135, 135, 0.1);
   border-color: rgba(69, 135, 135, 0.8);
   transform: translateY(-2px);
+}
+
+/* Light mode - professional secondary button */
+.light .view-locations-btn--secondary {
+  border-color: var(--nbcfc-primary);
+}
+
+.light .view-locations-btn--secondary:hover {
+  background: rgba(69, 135, 135, 0.15);
+  border-color: var(--nbcfc-secondary);
 }
 
 /* Responsive Design */

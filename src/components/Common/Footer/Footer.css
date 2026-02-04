@@ -1,9 +1,10 @@
 .footer {
-  background-color: #121212;
+  background-color: var(--bg-primary);
   color: var(--nbcfc-primary);
   padding: 20px 0;
   text-align: center;
   border-top: 1px solid var(--nbcfc-primary);
+  transition: background-color 0.3s ease;
 }
 
 .footer__container {

@@ -25,10 +25,6 @@ const WorshipShowcase = () => {
           transition={{ duration: 0.8 }}
           viewport={{ once: true, amount: 0.1 }}
         >
-          <div className="music-badge">
-            <span className="badge-text">Music</span>
-            <div className="badge-pulse"></div>
-          </div>
           <h2 className="worship-title">
             <span className="title-main">NBCFC Worship</span>
             <span className="title-sub">Albums & Music</span>

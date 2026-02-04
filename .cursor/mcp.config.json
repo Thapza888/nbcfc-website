@@ -1,0 +1,64 @@
+{
+  "servers": [
+    {
+      "id": "web-search",
+      "name": "Web Search",
+      "description": "Enables real-time search for UI/UX trends, modern design patterns, and best practices.",
+      "provider": "openai:web-search"
+    },
+    {
+      "id": "npm-registry",
+      "name": "NPM Registry",
+      "description": "Fetches live data about React, Tailwind, and UI component libraries.",
+      "provider": "openai:npm-registry"
+    },
+    {
+      "id": "figma",
+      "name": "Figma Integration",
+      "description": "Connects your Figma files to let Cursor generate UI directly from design mockups.",
+      "provider": "openai:figma"
+    },
+    {
+      "id": "design-token",
+      "name": "Design Tokens",
+      "description": "Makes workspace design tokens (color, spacing, typography) available to the AI.",
+      "provider": "openai:design-token"
+    },
+    {
+      "id": "component-library",
+      "name": "Component Library",
+      "description": "Provides Cursor knowledge of your React component folder for reuse in generation.",
+      "provider": "openai:component-library"
+    },
+    {
+      "id": "tailwind-docs",
+      "name": "TailwindCSS Docs",
+      "description": "Enables full TailwindCSS knowledge for accurate and modern class usage.",
+      "provider": "openai:tailwind-docs"
+    },
+    {
+      "id": "eslint",
+      "name": "ESLint Linter",
+      "description": "Ensures generated code follows your workspace ESLint rules.",
+      "provider": "openai:eslint"
+    },
+    {
+      "id": "prettier",
+      "name": "Prettier Formatter",
+      "description": "Formats all generated code according to Prettier config.",
+      "provider": "openai:prettier"
+    },
+    {
+      "id": "typescript-analyzer",
+      "name": "TypeScript Analyzer",
+      "description": "Improves type-safety and prop inference for React components.",
+      "provider": "openai:typescript-analyzer"
+    },
+    {
+      "id": "github",
+      "name": "GitHub Integration",
+      "description": "Allows Cursor to fetch UI code patterns and design systems from GitHub repos.",
+      "provider": "openai:github"
+    }
+  ]
+}

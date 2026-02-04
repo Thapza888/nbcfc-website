@@ -47,7 +47,7 @@ $nbcfc-dark: #121212;
   @include gradient-bg;
   @include flex-center;
   padding: 0.75rem 2rem;
-  border-radius: 12px;
+  border-radius: 10px;
   color: white;
   font-weight: 600;
   text-decoration: none;
@@ -62,9 +62,14 @@ $nbcfc-dark: #121212;
 .nbcfc-hero {
   @include flex-center;
   min-height: 100vh;
-  background: linear-gradient(135deg, $nbcfc-dark 0%, darken($nbcfc-primary, 20%) 100%);
-  color: white;
+  background: linear-gradient(135deg, var(--bg-primary) 0%, darken($nbcfc-primary, 20%) 100%);
+  color: var(--text-primary);
   text-align: center;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+.light .nbcfc-hero {
+  background: linear-gradient(135deg, var(--bg-primary) 0%, lighten($nbcfc-primary, 10%) 100%);
 }
 
 // Responsive Mixins

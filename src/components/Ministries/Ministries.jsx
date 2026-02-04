@@ -53,7 +53,7 @@ function Ministries() {
     <section className="ministries">
       <div className="ministries-container">
         <div className="ministries-header">
-          <h2 className="ministries-title" style={{color: 'var(--nbcfc-primary)'}}>Get Involved</h2>
+          <h2 className="ministries-title">Get Involved</h2>
           <p className="ministries-subtitle">
             Discover ways to connect, serve, and grow with NBCFC. From ministry opportunities to important resources.
           </p>
@@ -64,7 +64,7 @@ function Ministries() {
             <a
               key={ministry.id}
               href="#"
-              className={`ministry-card ${ministry.color}`}
+              className="ministry-card"
               aria-label={`${ministry.title} — ${ministry.description}`}
             >
               <div className="ministry-content">

@@ -6,53 +6,146 @@
    ===================================== */
 
 .ministries {
-  background-color: #121212;
-  padding: 80px 0;
+  background-color: var(--bg-primary);
+  padding: 120px 0;
   background-image:
+    /* Texture pattern */
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(69, 135, 135, 0.03) 2px,
+      rgba(69, 135, 135, 0.03) 4px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 2px,
+      rgba(93, 156, 126, 0.02) 2px,
+      rgba(93, 156, 126, 0.02) 4px
+    ),
+    /* Subtle noise texture */
+    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, 0.15) 1px, transparent 0),
+    /* Gradient overlays */
     radial-gradient(60rem 60rem at -20% -10%, rgba(69, 135, 135, 0.08) 0%, rgba(0,0,0,0) 60%),
     radial-gradient(50rem 50rem at 120% 20%, rgba(93, 156, 126, 0.06) 0%, rgba(0,0,0,0) 55%);
+  background-size:
+    40px 40px,
+    40px 40px,
+    20px 20px,
+    100% 100%,
+    100% 100%;
   opacity: 1 !important;
   visibility: visible !important;
   display: block !important;
+  transition: background-color 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Light mode - professional textured background with enhanced visibility */
+.light .ministries {
+  background: linear-gradient(180deg, #fafafa 0%, #f5f5f5 100%);
+  background-image:
+    /* Enhanced texture pattern - more visible */
+    repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 2px,
+      rgba(69, 135, 135, 0.08) 2px,
+      rgba(69, 135, 135, 0.08) 4px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      transparent,
+      transparent 2px,
+      rgba(93, 156, 126, 0.06) 2px,
+      rgba(93, 156, 126, 0.06) 4px
+    ),
+    /* Enhanced noise texture - more visible */
+    radial-gradient(circle at 1px 1px, rgba(69, 135, 135, 0.08) 1px, transparent 0),
+    radial-gradient(circle at 3px 3px, rgba(93, 156, 126, 0.06) 1px, transparent 0),
+    /* Gradient overlays */
+    radial-gradient(60rem 60rem at -20% -10%, rgba(69, 135, 135, 0.08) 0%, rgba(0,0,0,0) 60%),
+    radial-gradient(50rem 50rem at 120% 20%, rgba(93, 156, 126, 0.06) 0%, rgba(0,0,0,0) 55%);
+  background-size:
+    40px 40px,
+    40px 40px,
+    20px 20px,
+    18px 18px,
+    100% 100%,
+    100% 100%;
 }
 
 .ministries-container {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 40px;
   width: 100%;
   box-sizing: border-box;
+  position: relative;
+  z-index: 1;
+}
+
+/* Light mode - professional container styling */
+.light .ministries-container {
+  padding: 0 48px;
 }
 
 .ministries-header {
   text-align: center;
-  margin-bottom: 60px;
+  margin-bottom: 80px;
+  max-width: 800px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .ministries-title {
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(32px, 4vw, 48px);
+  font-size: clamp(2.5rem, 5vw, 3.5rem);
   font-weight: 700;
   color: var(--nbcfc-primary);
-  margin-bottom: 16px;
+  margin-bottom: 24px;
   line-height: 1.2;
+  letter-spacing: -0.02em;
+}
+
+/* Light mode - title styling */
+.light .ministries-title {
+  color: var(--nbcfc-primary);
 }
 
 .ministries-subtitle {
   font-family: 'Poppins', sans-serif;
-  font-size: 18px;
-  color: var(--nbcfc-primary);
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  color: var(--text-secondary);
   margin-bottom: 0;
-  max-width: 600px;
+  max-width: 700px;
   margin-left: auto;
   margin-right: auto;
-  line-height: 1.6;
+  line-height: 1.7;
+  transition: color 0.3s ease;
+  font-weight: 400;
+}
+
+/* Light mode - subtitle text */
+.light .ministries-subtitle {
+  color: rgba(26, 26, 26, 0.75);
 }
 
 .ministries-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+  width: 100%;
+}
+
+/* Tablet - 2 columns */
+@media (max-width: 1024px) {
+  .ministries-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
 }
 
 .ministry-card {
@@ -67,16 +160,42 @@
   cursor: pointer;
   text-decoration: none; /* anchor as card */
   color: inherit; /* inherit text color */
-  background: rgba(255, 255, 255, 0.04);
-  border: 1px solid rgba(139, 184, 184, 0.25);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  background: rgba(30, 30, 35, 0.95);
+  border: 1px solid rgba(69, 135, 135, 0.4);
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.25),
+    0 0 0 1px rgba(69, 135, 135, 0.2),
+    inset 0 0 20px rgba(69, 135, 135, 0.1);
   -webkit-backdrop-filter: blur(10px);
   backdrop-filter: blur(10px);
 }
 
+/* Light mode - dark cards with glowing borders */
+.light .ministry-card {
+  background: rgba(40, 40, 45, 0.95);
+  border: 1px solid rgba(69, 135, 135, 0.5);
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(69, 135, 135, 0.3),
+    inset 0 0 20px rgba(69, 135, 135, 0.15);
+}
+
 .ministry-card:hover {
   transform: translateY(-6px);
-  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+  border-color: rgba(69, 135, 135, 0.6);
+  box-shadow: 
+    0 16px 40px rgba(0, 0, 0, 0.35),
+    0 0 0 1px rgba(69, 135, 135, 0.4),
+    inset 0 0 30px rgba(69, 135, 135, 0.2);
+}
+
+/* Light mode hover - enhanced glow */
+.light .ministry-card:hover {
+  border-color: rgba(69, 135, 135, 0.7);
+  box-shadow: 
+    0 12px 30px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(69, 135, 135, 0.5),
+    inset 0 0 30px rgba(69, 135, 135, 0.25);
 }
 
 /* Keyboard accessibility */
@@ -90,10 +209,17 @@
   text-align: center;
   color: var(--nbcfc-primary);
   width: 100%;
-  background: linear-gradient(180deg, rgba(69,135,135,0.10), rgba(69,135,135,0.06));
+  background: transparent;
   border-radius: 12px;
   margin: 12px;
-  border: 1px solid rgba(139, 184, 184, 0.25);
+  border: none;
+  transition: background 0.3s ease, border-color 0.3s ease;
+}
+
+/* Light mode - transparent content background */
+.light .ministry-content {
+  background: transparent;
+  border: none;
 }
 
 .ministry-title {
@@ -101,7 +227,15 @@
   font-size: 22px;
   font-weight: 600;
   margin-bottom: 12px;
-  color: var(--nbcfc-primary);
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  transition: color 0.3s ease, text-shadow 0.3s ease;
+}
+
+/* Light mode - ensure title is readable on gradient */
+.light .ministry-title {
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
 }
 
 .ministry-description {
@@ -109,24 +243,34 @@
   font-size: 16px;
   line-height: 1.5;
   margin-bottom: 24px;
-  color: var(--nbcfc-primary);
-  opacity: 0.9;
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+  opacity: 0.95;
+  transition: color 0.3s ease, text-shadow 0.3s ease, opacity 0.3s ease;
+}
+
+/* Light mode - ensure description is readable on gradient */
+.light .ministry-description {
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  opacity: 0.95;
 }
 
 .ministry-link {
   font-family: 'Poppins', sans-serif;
   color: #ffffff;
-  background: var(--nbcfc-primary);
+  background: rgba(30, 30, 35, 0.95);
   text-decoration: none;
   font-weight: 600;
   font-size: 14px;
   padding: 10px 16px;
-  border-radius: 999px;
+  border-radius: 10px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  transition: transform 200ms ease, background-color 200ms ease, color 200ms ease, box-shadow 200ms ease;
-  box-shadow: 0 6px 18px rgba(69, 135, 135, 0.35);
+  transition: transform 200ms ease, background-color 200ms ease, color 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(69, 135, 135, 0.4);
 }
 
 .ministry-link::after {
@@ -135,64 +279,69 @@
 
 .ministry-card:hover .ministry-link {
   transform: translateY(-1px);
-  background: var(--nbcfc-secondary);
+  background: rgba(30, 30, 35, 0.95);
   color: #ffffff;
+  border-color: rgba(69, 135, 135, 0.6);
+  box-shadow: 
+    0 6px 18px rgba(0, 0, 0, 0.4),
+    0 0 0 1px rgba(69, 135, 135, 0.3),
+    inset 0 0 15px rgba(69, 135, 135, 0.15);
 }
 
-/* NBCFC Brand Gradient Classes */
-.nbcfc-gradient-1 {
-  background: linear-gradient(135deg, var(--nbcfc-primary) 0%, var(--nbcfc-secondary) 100%);
+/* Light mode - button styling */
+.light .ministry-link {
+  background: rgba(40, 40, 45, 0.95);
+  border-color: rgba(69, 135, 135, 0.5);
 }
 
-.nbcfc-gradient-2 {
-  background: linear-gradient(135deg, var(--nbcfc-secondary) 0%, var(--nbcfc-primary) 100%);
+.light .ministry-card:hover .ministry-link {
+  border-color: rgba(69, 135, 135, 0.7);
+  box-shadow: 
+    0 6px 18px rgba(0, 0, 0, 0.3),
+    0 0 0 1px rgba(69, 135, 135, 0.4),
+    inset 0 0 15px rgba(69, 135, 135, 0.2);
 }
 
-.nbcfc-gradient-3 {
-  background: linear-gradient(135deg, var(--nbcfc-primary) 0%, var(--nbcfc-secondary) 100%);
-}
-
-.nbcfc-gradient-4 {
-  background: linear-gradient(135deg, var(--nbcfc-secondary) 0%, var(--nbcfc-primary) 100%);
-}
-
-.nbcfc-gradient-5 {
-  background: linear-gradient(135deg, var(--nbcfc-primary) 0%, var(--nbcfc-secondary) 100%);
-}
-
-.nbcfc-gradient-6 {
-  background: linear-gradient(135deg, var(--nbcfc-secondary) 0%, var(--nbcfc-primary) 100%);
-}
+/* Gradient classes removed - using dark cards with glowing borders instead */
 
 /* Mobile Responsiveness */
 @media (max-width: 768px) {
   .ministries {
-    padding: 60px 0;
+    padding: 80px 0;
   }
 
   .ministries-container {
-    padding: 0 15px;
+    padding: 0 24px !important;
+  }
+
+  .light .ministries-container {
+    padding: 0 24px !important;
+  }
+
+  .ministries-header {
+    margin-bottom: 50px;
   }
 
   .ministries-grid {
     grid-template-columns: 1fr;
-    gap: 15px;
+    gap: 20px;
   }
 
   .ministry-card {
-    min-height: 170px;
+    min-height: 200px;
   }
 
   .ministry-content {
-    padding: 28px;
+    padding: 32px 24px;
+    margin: 10px;
   }
 
   .ministries-title {
-    margin-bottom: 12px;
+    margin-bottom: 16px;
   }
 
   .ministries-subtitle {
-    font-size: 16px;
+    font-size: 1rem;
   }
 }
 

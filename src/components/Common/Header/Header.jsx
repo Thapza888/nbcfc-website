@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { Menu, Search, ChevronDown, Home, Info, UserCheck, BookOpen, Phone, Users, Calendar, PlayCircle, CreditCard, MapPin, Heart, MessageCircle, FileText, Globe, Music } from 'lucide-react';
+import ThemeSwitcher from '../ThemeSwitcher/ThemeSwitcher';
 import './Header.css';
 
 function Header() {
@@ -54,6 +55,7 @@ function Header() {
             <Search className="header__search-icon" />
             <input type="text" placeholder="Search" className="header__search-input" />
           </div>
+          <ThemeSwitcher />
           <nav className="header__nav" role="navigation" aria-label="Primary">
             <a href="/" className="header__nav-link">Home</a>
 
@@ -182,7 +184,7 @@ function Header() {
                 </a>
                 <a href="/next-steps" className="header__drawer-link" onClick={closeDrawer}>
                   <MessageCircle className="header__drawer-icon" />
-                  Next Steps
+                  Growth Track
                 </a>
                 <a href="/events" className="header__drawer-link" onClick={closeDrawer}>
                   <Calendar className="header__drawer-icon" />
@@ -230,6 +232,14 @@ function Header() {
                   <MessageCircle className="header__drawer-icon" />
                   PAIA Manual
                 </a>
+              </div>
+
+              {/* Theme Switcher in Mobile Menu */}
+              <div className="nav-section">
+                <h3 className="nav-section-title">Settings</h3>
+                <div className="header__drawer-theme-wrapper">
+                  <ThemeSwitcher />
+                </div>
               </div>
             </nav>
           </aside>

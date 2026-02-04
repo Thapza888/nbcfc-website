@@ -129,8 +129,7 @@ function About() {
               </p>
               <p className="about__mission-description">
                 Our purpose is strongly driven by the great commission that Jesus gave us in Matthew 28:16-20 - to go and make 
-                disciples of all nations, baptizing them and teaching them to obey everything He commanded. Through our Next Steps 
-                program, small groups, and various ministries, we help individuals discover their faith and purpose.
+                disciples of all nations, baptizing them and teaching them to obey everything He commanded. Through our Growth Track, small groups, and various ministries, we help individuals discover their faith and purpose.
               </p>
             </motion.div>
             <motion.div className="about__mission-image" variants={fadeInRight}>
@@ -242,7 +241,7 @@ function About() {
               <p>
                 Our journey has been marked by God's faithfulness and the dedication of our members to serve our community. 
                 We offer multiple Sunday services at 8:30 AM, 10:30 AM, and 5:00 PM, with online services available via 
-                YouTube and Facebook Live. Through our Next Steps program, small groups, NBCFC Kids, 418 Youth ministry, 
+                YouTube and Facebook Live. Through our Growth Track, small groups, NBCFC Kids, 418 Youth ministry, 
                 and various outreach initiatives, we continue to make a positive impact in Boksburg and beyond.
               </p>
               <p>
@@ -256,8 +255,8 @@ function About() {
                 <p>Sunday Services</p>
               </div>
               <div className="about__stat">
-                <h3>4</h3>
-                <p>Next Steps</p>
+                <h3>3</h3>
+                <p>Growth Track Steps</p>
               </div>
               <div className="about__stat">
                 <h3>2</h3>
@@ -273,7 +272,7 @@ function About() {
           <p className="about__cta-description">
             We'd love to have you be part of our family. Join us for one of our Sunday services at 8:30 AM, 10:30 AM, 
             or 5:00 PM. You can also join us online via YouTube and Facebook Live at 10:30 AM and 5:00 PM (CAT). 
-            Start your journey with our Next Steps program or connect with one of our small groups.
+            Start your journey with our Growth Track or connect with one of our small groups.
           </p>
           <div className="about__cta-buttons">
             <motion.a 
@@ -290,7 +289,7 @@ function About() {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              Start Next Steps
+              Start Growth Track
             </motion.a>
           </div>
         </motion.section>

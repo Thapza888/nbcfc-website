@@ -1,0 +1,53 @@
+{
+  "NBCFC Button": {
+    "scope": "javascriptreact,typescriptreact",
+    "prefix": "nbcfc-btn",
+    "body": [
+      "export interface ${1:ButtonProps} {",
+      "  label: string;",
+      "  onClick?: () => void;",
+      "  className?: string;",
+      "}",
+      "",
+      "export const ${2:Button}: React.FC<${1:ButtonProps}> = ({ label, onClick, className }) => {",
+      "  return (",
+      "    <button",
+      "      onClick={onClick}",
+      "      className={\"${3:btn} \" + (className ?? \"\")}>",
+      "      {label}",
+      "    </button>",
+      "  );",
+      "};",
+      "",
+      "/* CSS (suggested) */",
+      "/* .${3:btn} { background: var(--nbcfc-primary); color: #121212; padding: 10px 16px; border-radius: 999px; border: 0; cursor: pointer; } */"
+    ],
+    "description": "NBCFC brand button (pill)"
+  },
+  "NBCFC Card": {
+    "scope": "javascriptreact,typescriptreact",
+    "prefix": "nbcfc-card",
+    "body": [
+      "export interface ${1:CardProps} {",
+      "  title: string;",
+      "  children?: React.ReactNode;",
+      "  className?: string;",
+      "}",
+      "",
+      "export const ${2:Card}: React.FC<${1:CardProps}> = ({ title, children, className }) => {",
+      "  return (",
+      "    <section className={\"${3:card} \" + (className ?? \"\")}>",
+      "      <h3 className=\"${3:card}__title\">{title}</h3>",
+      "      <div className=\"${3:card}__content\">{children}</div>",
+      "    </section>",
+      "  );",
+      "};",
+      "",
+      "/* CSS (suggested) */",
+      "/* .${3:card} { background: linear-gradient(135deg, var(--nbcfc-primary), var(--nbcfc-secondary)); color: #fff; border-radius: 16px; padding: 24px; } */"
+    ],
+    "description": "NBCFC brand gradient card"
+  }
+}
+
+

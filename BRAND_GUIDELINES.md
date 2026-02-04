@@ -30,7 +30,7 @@
 - Use "Dream Team" instead of "volunteer" (Dream Teamers, not volunteers)
 - Use "NBCFC family" instead of "church family"
 - Reference core values: Love God, Love People, Pursue Excellence, Choose Joy, Strive for Innovation, Empower Others
-- Use "Next Steps" for discipleship/growth programs
+- Use "Growth Track" for discipleship/growth programs
 - Use "Small Groups" for community/relationships
 - Use "EPIC" language: Encounter, Participate, Impact, Connect
 - Maintain welcoming, family-oriented language
@@ -52,7 +52,7 @@
 ## 🏗️ **NBCFC Structure**
 - **Encounter God:** Weekend Services (Sundays)
 - **Live in Freedom:** Small Groups (community/relationships)
-- **Discover Purpose:** Next Steps (discipleship/growth)
+- **Discover Purpose:** Growth Track (discipleship/growth)
 - **Make a Difference:** Dream Team (serving/ministry)
 
 ## 🚨 **REMINDER**

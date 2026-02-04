@@ -6,10 +6,11 @@
    ===================================== */
 
 .notfound {
-  background-color: #121212;
+  background-color: var(--bg-primary);
   min-height: calc(100vh - 160px);
   display: flex;
   align-items: center;
+  transition: background-color 0.3s ease;
 }
 
 .notfound-container {
@@ -28,7 +29,7 @@
 }
 
 .notfound-subtitle {
-  color: #cfe7e7;
+  color: var(--text-secondary);
   font-size: 16px;
   margin-bottom: 28px;
 }

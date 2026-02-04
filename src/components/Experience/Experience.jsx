@@ -12,8 +12,9 @@ function Experience() {
     {
       id: 1,
       title: "Small Groups",
-      description: "Connect with others in meaningful relationships and grow together in faith",
+      description: "Connect with others in meaningful relationships and grow together in faith.",
       link: "Join a Group",
+      href: "#",
       icon: Users,
       gradient: "from-emerald-400 to-teal-500",
       pattern: "geometric-1",
@@ -22,9 +23,10 @@ function Experience() {
     },
     {
       id: 2,
-      title: "Next Steps",
-      description: "Take your faith journey to the next level with our comprehensive programs",
+      title: "Growth Track",
+      description: "Take your faith journey to the next level with our comprehensive programs.",
       link: "Get Started",
+      href: "/next-steps",
       icon: Zap,
       gradient: "from-cyan-400 to-blue-500",
       pattern: "geometric-2",
@@ -34,8 +36,9 @@ function Experience() {
     {
       id: 3,
       title: "Events",
-      description: "Join us for worship, conferences, and community events throughout the year",
+      description: "Join us for worship, conferences, and community events throughout the year.",
       link: "See Events",
+      href: "#",
       icon: Calendar,
       gradient: "from-teal-400 to-emerald-500",
       pattern: "geometric-3",
@@ -45,8 +48,9 @@ function Experience() {
     {
       id: 4,
       title: "New Here?",
-      description: "Discover what makes NBCFC special and find your place in our community",
+      description: "Discover what makes NBCFC special and find your place in our community.",
       link: "Learn More",
+      href: "#",
       icon: Heart,
       gradient: "from-green-400 to-teal-500",
       pattern: "geometric-4",
@@ -144,7 +148,7 @@ function Experience() {
                     </div>
                     
                     <div className="experience-card-footer">
-                      <a href="#" className="experience-card-cta">
+                      <a href={exp.href} className="experience-card-cta">
                         {exp.link} <ArrowRight size={16} />
                       </a>
                     </div>

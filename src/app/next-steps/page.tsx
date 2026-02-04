@@ -4,14 +4,14 @@ import { Metadata } from 'next';
 import NextSteps from '../../pages/NextSteps/NextSteps';
 
 export const metadata: Metadata = {
-  title: 'Next Steps - NBCFC',
-  description: 'Take your next steps in faith with NBCFC. Connect, grow, and serve with us.',
-  keywords: 'next steps, faith journey, connect, grow, serve, NBCFC',
+  title: 'Growth Track - NBCFC',
+  description: 'Complete the Growth Track: our three-part experience to grow in your relationship with God, discover your gifts, and become a member of NBCFC.',
+  keywords: 'growth track, faith journey, become a member, discover your design, join a team, NBCFC',
 };
 
-export default function NextStepsPage() {
+export default function GrowthTrackPage() {
   return (
-    <div className="next-steps-page">
+    <div className="next-steps-page growth-track-page">
       <NextSteps />
     </div>
   );
