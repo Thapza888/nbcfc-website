@@ -7,6 +7,8 @@
   --nbcfc-secondary: #5d9c7e;
   --nbcfc-gray: #6b7280;
   --nbcfc-light: #8bb8b8;
+  --nbcfc-primary-tint: rgba(69, 135, 135, 0.15);
+  --nbcfc-primary-border: rgba(69, 135, 135, 0.4);
   
   /* Dark theme (default) */
   --bg-primary: #121212;

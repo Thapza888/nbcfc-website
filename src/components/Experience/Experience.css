@@ -105,7 +105,7 @@
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 30px;
-  perspective: 1000px;
+  /* perspective removed — caused rotateY glitch */
 }
 
 .experience-card--robust {
@@ -114,7 +114,7 @@
   border-radius: 24px;
   overflow: hidden;
   cursor: pointer;
-  transform-style: preserve-3d;
+  /* transform-style removed — no parent perspective, caused rendering bugs */
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   background: rgba(255, 255, 255, 0.02);
   backdrop-filter: blur(20px);
@@ -228,14 +228,14 @@
 }
 
 .experience-card-stats {
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
   padding: 8px 16px;
   border-radius: 12px;
   font-size: 13px;
   font-weight: 600;
   margin-top: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   display: inline-block;
   transition: background 0.3s ease, color 0.3s ease, border-color 0.3s ease;
 }
@@ -308,13 +308,17 @@
 .experience-card-cta {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
+  min-height: 44px;
+  padding: 10px 16px;
   color: #458787;
   font-weight: 600;
   font-size: 14px;
   text-decoration: none;
   transition: all 0.3s ease;
   text-shadow: 0 0 10px rgba(69, 135, 135, 0.5);
+  border-radius: 8px;
 }
 
 .experience-card-cta svg {
@@ -495,6 +499,25 @@
 }
 
 /* Responsive Design */
+
+/* Large screens: scale up experience card CTA so it stays proportional */
+@media (min-width: 1024px) {
+  .experience-card-cta {
+    font-size: 15px;
+    padding: 12px 20px;
+    min-height: 48px;
+    gap: 10px;
+  }
+}
+
+@media (min-width: 1200px) {
+  .experience-card-cta {
+    font-size: 16px;
+    padding: 14px 24px;
+    min-height: 52px;
+  }
+}
+
 @media (max-width: 1200px) {
   .experience-grid--robust {
     grid-template-columns: repeat(2, 1fr);
@@ -508,7 +531,7 @@
 
 @media (max-width: 768px) {
   .experience {
-    padding: 60px 0;
+    padding: 72px 0;
   }
   
   .experience-features {
@@ -576,6 +599,10 @@
 }
 
 @media (max-width: 480px) {
+  .experience {
+    padding: 56px 0;
+  }
+  
   .experience-container {
     padding: 0 16px;
   }
@@ -597,16 +624,44 @@
   }
 }
 
+@media (max-width: 375px) {
+  .experience {
+    padding: 48px 0; /* Elevation-style section spacing */
+  }
+  
+  .experience-container {
+    padding: 0 14px;
+  }
+  
+  .experience-title {
+    font-size: 24px;
+  }
+  
+  .experience-subtitle {
+    font-size: 15px;
+  }
+  
+  .experience-header {
+    margin-bottom: 40px;
+  }
+  
+  .experience-card-content {
+    padding: 18px;
+  }
+  
+  .experience-card-title {
+    font-size: 18px;
+  }
+  
+  .experience-card-description {
+    font-size: 13px;
+  }
+}
+
 /* Animation keyframes */
 @keyframes float {
   0%, 100% { transform: translateY(0px); }
   50% { transform: translateY(-10px); }
 }
 
-.experience-card--creative:nth-child(odd) {
-  animation: float 6s ease-in-out infinite;
-}
-
-.experience-card--creative:nth-child(even) {
-  animation: float 6s ease-in-out infinite 3s;
-}
+/* float removed — handled by framer-motion whileHover */

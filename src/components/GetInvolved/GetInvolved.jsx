@@ -49,8 +49,8 @@ function GetInvolved() {
           <h3 className="get-involved__cta-title">Follow Our Journey</h3>
           <p>Stay updated with our latest events, sermons, and community news.</p>
           <div className="social-media">
-            <a href="#" className="social-btn instagram">Follow on Instagram</a>
-            <a href="#" className="social-btn facebook">Follow on Facebook</a>
+            <a href="https://www.instagram.com/nbcfc_online/" target="_blank" rel="noopener noreferrer" className="social-btn instagram">Follow on Instagram</a>
+            <a href="https://www.facebook.com/NBCFConline" target="_blank" rel="noopener noreferrer" className="social-btn facebook">Follow on Facebook</a>
             <a href="https://www.youtube.com/@NBCFConline" className="social-btn youtube">Follow on YouTube</a>
           </div>
         </div>

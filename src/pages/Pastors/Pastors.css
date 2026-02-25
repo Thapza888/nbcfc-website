@@ -1,0 +1,440 @@
+/* Programmer by Thapza - Pastors page & section styles - NBCFC brand */
+
+/* ========== PAGE HERO ========== */
+.pastors-page {
+  min-height: 100vh;
+  background: var(--bg-primary);
+}
+
+.pastors-page__hero {
+  position: relative;
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-tertiary) 100%);
+  padding: 6rem 1.5rem 4rem;
+  text-align: center;
+}
+
+.pastors-page__hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: var(--overlay-bg);
+  pointer-events: none;
+}
+
+.pastors-page__hero-content {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+}
+
+.pastors-page__hero-label {
+  display: inline-block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--nbcfc-primary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 0.75rem;
+}
+
+.pastors-page__hero-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 0 0 1rem;
+}
+
+.pastors-page__hero-subtitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ========== PASTOR SECTION ========== */
+.pastor-section,
+.ministry-section {
+  scroll-margin-top: 5rem;
+}
+
+.pastor-section {
+  padding: 4rem 1.5rem 5rem;
+  background: var(--bg-primary);
+}
+
+.pastor-section__container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Screen-reader only section heading (hero shows the visible title) */
+.pastor-section__title--sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.pastor-section__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 4rem;
+}
+
+.pastor-section__quote {
+  margin-top: 4rem;
+  padding: 2rem;
+  background: var(--card-bg);
+  border-left: 4px solid var(--nbcfc-primary);
+  border-radius: 12px;
+  text-align: center;
+}
+
+.pastor-section__quote-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-style: italic;
+  color: var(--text-primary);
+  margin: 0 0 1rem;
+}
+
+.pastor-section__quote-author {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  color: var(--nbcfc-primary);
+  font-style: normal;
+}
+
+/* ========== PASTOR CARD ========== */
+.pastor-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: center;
+}
+
+.pastor-card--reversed {
+  direction: rtl;
+}
+
+.pastor-card--reversed > * {
+  direction: ltr;
+}
+
+.pastor-card__image-container {
+  position: relative;
+}
+
+.pastor-card__image-wrapper {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  aspect-ratio: 4/5;
+}
+
+.pastor-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pastor-card__image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 60%, rgba(0, 0, 0, 0.6) 100%);
+}
+
+.pastor-card__decoration {
+  position: absolute;
+  top: -16px;
+  left: -16px;
+  right: 16px;
+  bottom: 16px;
+  border: 2px solid var(--nbcfc-primary);
+  border-radius: 16px;
+  opacity: 0.35;
+  z-index: -1;
+}
+
+.pastor-card--reversed .pastor-card__decoration {
+  left: 16px;
+  right: -16px;
+}
+
+.pastor-card__content {
+  padding: 0 0.5rem;
+}
+
+.pastor-card__title {
+  display: inline-block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--nbcfc-primary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+  padding: 0.35rem 1rem;
+  background: var(--nbcfc-primary-tint);
+  border-radius: 9999px;
+}
+
+.pastor-card__name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.35rem, 3.5vw, 2rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 1rem;
+}
+
+.pastor-card__description {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin-bottom: 1rem;
+}
+
+.pastor-card__highlights {
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.pastor-card__highlight {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.pastor-card__highlight-marker {
+  color: var(--nbcfc-primary);
+  flex-shrink: 0;
+}
+
+.pastor-card__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.pastor-card__social-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  text-decoration: none;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.pastor-card__social-link:hover {
+  color: var(--text-primary);
+  border-color: var(--nbcfc-primary);
+  background: var(--nbcfc-primary-tint);
+}
+
+.pastor-card__social-link:focus-visible {
+  outline: 2px solid var(--nbcfc-primary);
+  outline-offset: 2px;
+}
+
+/* ========== MINISTRY SECTION ========== */
+.ministry-section {
+  padding: 4rem 1.5rem 5rem;
+  background: var(--bg-secondary);
+}
+
+.ministry-section__container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.ministry-section__header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.ministry-section__label {
+  display: inline-block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--nbcfc-primary);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 0.5rem;
+}
+
+.ministry-section__title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 1rem;
+}
+
+.ministry-section__subtitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.1rem;
+  color: var(--text-secondary);
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+.ministry-section__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.ministry-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.ministry-card:hover {
+  border-color: var(--nbcfc-primary-border);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
+}
+
+.ministry-card__title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin: 0 0 0.5rem;
+}
+
+.ministry-card__description {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin: 0 0 1rem;
+}
+
+.ministry-card__link {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--nbcfc-primary);
+  text-decoration: none;
+  transition: color 0.2s;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.ministry-card__link:hover {
+  color: var(--nbcfc-light);
+}
+
+.ministry-card__link:focus-visible {
+  outline: 2px solid var(--nbcfc-primary);
+  outline-offset: 2px;
+}
+
+/* ========== RESPONSIVE ========== */
+@media (max-width: 900px) {
+  .pastor-card {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .pastor-card--reversed {
+    direction: ltr;
+  }
+
+  .pastor-card__image-wrapper {
+    max-width: 400px;
+    margin: 0 auto;
+  }
+
+  .pastor-card__decoration {
+    display: none;
+  }
+
+  .pastors-page__hero {
+    min-height: 40vh;
+    padding: 5rem 1rem 3rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .pastor-section,
+  .ministry-section {
+    padding: 3rem 1.25rem;
+  }
+
+  .pastor-section__title,
+  .ministry-section__title {
+    font-size: 1.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .pastor-section,
+  .ministry-section {
+    padding: 2.5rem 1rem 3rem;
+  }
+
+  .pastor-section__cards {
+    gap: 3rem;
+  }
+
+  .ministry-section__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 375px) {
+  .pastors-page__hero {
+    min-height: 35vh;
+    padding: 4rem 0.75rem 2.5rem;
+  }
+
+  .pastor-section,
+  .ministry-section {
+    padding: 2rem 0.75rem 2.5rem;
+  }
+
+  .pastor-section__title,
+  .ministry-section__title {
+    font-size: 1.5rem;
+  }
+
+  .pastor-card__image-wrapper {
+    max-width: 100%;
+  }
+
+  .pastor-card__content {
+    padding: 1.25rem 1rem;
+  }
+}

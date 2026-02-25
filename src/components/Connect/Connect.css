@@ -7,7 +7,7 @@
 
 .connect {
   background-color: var(--bg-secondary);
-  padding: 80px 0;
+  padding: 100px 0;
   color: var(--text-primary);
   opacity: 1 !important;
   visibility: visible !important;
@@ -274,10 +274,10 @@
   transform: scale(1.05);
 }
 
-/* Mobile Responsiveness */
+/* Mobile Responsiveness – Elevation-style section spacing (72/56/48) */
 @media (max-width: 768px) {
   .connect {
-    padding: 60px 0;
+    padding: 72px 0;
   }
 
   .connect-container {
@@ -285,11 +285,12 @@
   }
 
   .connect-banner {
-    height: 300px;
-    padding: 0 20px;
+    height: auto;
+    min-height: 280px;
+    padding: 40px 20px;
     flex-direction: column;
     text-align: center;
-    gap: 20px;
+    gap: 24px;
     width: 100%;
     box-sizing: border-box;
   }
@@ -345,14 +346,18 @@
 }
 
 @media (max-width: 480px) {
+  .connect {
+    padding: 56px 0;
+  }
+
   .connect-container {
     padding: 0 12px;
   }
 
   .connect-banner {
-    padding: 0 15px;
+    padding: 32px 15px;
     height: auto;
-    min-height: 280px;
+    min-height: 260px;
   }
 
   .washed-text h1 {
@@ -361,5 +366,32 @@
 
   .sermon-title {
     font-size: 20px;
+  }
+}
+
+@media (max-width: 375px) {
+  .connect {
+    padding: 48px 0; /* Elevation-style small-screen section spacing */
+  }
+
+  .connect-container {
+    padding: 0 12px;
+  }
+
+  .connect-banner {
+    padding: 24px 12px;
+    min-height: 240px;
+  }
+
+  .washed-text h1 {
+    font-size: 40px;
+  }
+
+  .connect-title {
+    font-size: 24px;
+  }
+
+  .sermon-title {
+    font-size: 18px;
   }
 }

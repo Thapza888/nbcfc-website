@@ -2,9 +2,15 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { ArrowRight, Users, Zap, Calendar, Heart, Star, Shield, Globe } from 'lucide-react';
-import { fadeInUp, staggerContainer, hoverLift } from '../Animations/Animations';
+import { staggerContainer } from '../Animations/Animations';
+
+const fadeInUp = {
+  initial: { opacity: 0, y: 40 },
+  animate: { opacity: 1, y: 0, transition: { duration: 0.55, ease: 'easeOut' } },
+};
 import './Experience.css';
 
 function Experience() {
@@ -14,7 +20,7 @@ function Experience() {
       title: "Small Groups",
       description: "Connect with others in meaningful relationships and grow together in faith.",
       link: "Join a Group",
-      href: "#",
+      href: "/groups",
       icon: Users,
       gradient: "from-emerald-400 to-teal-500",
       pattern: "geometric-1",
@@ -38,7 +44,7 @@ function Experience() {
       title: "Events",
       description: "Join us for worship, conferences, and community events throughout the year.",
       link: "See Events",
-      href: "#",
+      href: "/events",
       icon: Calendar,
       gradient: "from-teal-400 to-emerald-500",
       pattern: "geometric-3",
@@ -50,7 +56,7 @@ function Experience() {
       title: "New Here?",
       description: "Discover what makes NBCFC special and find your place in our community.",
       link: "Learn More",
-      href: "#",
+      href: "/about",
       icon: Heart,
       gradient: "from-green-400 to-teal-500",
       pattern: "geometric-4",
@@ -76,11 +82,12 @@ function Experience() {
       variants={staggerContainer}
     >
       <div className="experience-container">
-        <motion.div 
-          className="experience-header" 
+        <motion.div
+          className="experience-header"
           variants={fadeInUp}
           initial="initial"
-          animate="animate"
+          whileInView="animate"
+          viewport={{ once: true, amount: 0.2 }}
         >
           <div className="experience-header-text">
             <h2 className="experience-title" style={{color: 'var(--nbcfc-primary)'}}>Find Your Place at NBCFC</h2>
@@ -98,7 +105,7 @@ function Experience() {
                     variants={fadeInUp}
                     initial="initial"
                     animate="animate"
-                    custom={index}
+  
                   >
                     <IconComponent size={20} />
                     <span>{feature.text}</span>
@@ -110,12 +117,13 @@ function Experience() {
         </motion.div>
 
         <div className="experience-content">
-          <motion.div 
-            className="experience-grid experience-grid--robust"
-            variants={staggerContainer}
-            initial="initial"
-            animate="animate"
-          >
+          <motion.div
+          className="experience-grid experience-grid--robust"
+          variants={staggerContainer}
+          initial="initial"
+          whileInView="animate"
+            viewport={{ once: true, amount: 0.1 }}
+        >
             {experiences.map((exp, index) => {
               const IconComponent = exp.icon;
               return (
@@ -123,9 +131,9 @@ function Experience() {
                   key={exp.id}
                   className={`experience-card experience-card--robust experience-card--${exp.pattern}`}
                   aria-label={`${exp.title} — ${exp.description}`}
-                  variants={hoverLift}
-                  whileHover={{ scale: 1.05, rotateY: 5 }}
-                  whileTap={{ scale: 0.95 }}
+                  whileHover={{ y: -8, boxShadow: '0 25px 50px rgba(0,0,0,0.35)' }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ duration: 0.25, ease: 'easeOut' }}
                   custom={index}
                 >
                   <div className="experience-card-bg">
@@ -148,9 +156,9 @@ function Experience() {
                     </div>
                     
                     <div className="experience-card-footer">
-                      <a href={exp.href} className="experience-card-cta">
+                      <Link href={exp.href} className="experience-card-cta">
                         {exp.link} <ArrowRight size={16} />
-                      </a>
+                      </Link>
                     </div>
                   </div>
                   
@@ -162,11 +170,12 @@ function Experience() {
           </motion.div>
         </div>
 
-        <motion.div 
-          className="experience-cta" 
+        <motion.div
+          className="experience-cta"
           variants={fadeInUp}
           initial="initial"
-          animate="animate"
+          whileInView="animate"
+          viewport={{ once: true, amount: 0.2 }}
         >
           <div className="experience-cta-content">
             <h3 className="experience-cta-title">Join Our Community Today</h3>

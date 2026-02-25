@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NBCFC Website Hosting - Squarespace vs Vercel | Cost &amp; Feature Comparison</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    :root {
+      --nbcfc-primary: #458787;
+      --nbcfc-secondary: #5d9c7e;
+      --nbcfc-dark: #2d5a5a;
+      --nbcfc-light: #8bb8b8;
+      --text-dark: #1a1a1a;
+      --text-gray: #4a4a4a;
+      --bg-light: #f8faf9;
+      --white: #ffffff;
+      --success: #22c55e;
+      --warning: #eab308;
+    }
+    
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-dark);
+      line-height: 1.6;
+      background: var(--bg-light);
+    }
+    
+    /* Print / PDF styles - Use Ctrl+P or Cmd+P, then "Save as PDF" */
+    @media print {
+      body { 
+        background: white; 
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .slide { 
+        page-break-after: always; 
+        box-shadow: none;
+        border: 1px solid #ddd;
+        background: white !important;
+      }
+      .cover {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .cost-card.highlight {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      .no-print { display: none !important; }
+      .slide:last-child { page-break-after: avoid; }
+      .container { padding: 0; max-width: 100%; }
+      a { color: inherit; text-decoration: none; }
+    }
+    
+    .no-print {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 1000;
+      background: var(--nbcfc-primary);
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(69, 135, 135, 0.3);
+    }
+    .no-print:hover {
+      background: var(--nbcfc-dark);
+    }
+    
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 60px 40px 80px;
+    }
+    
+    /* Cover Slide */
+    .cover {
+      text-align: center;
+      padding: 80px 40px;
+      background: linear-gradient(135deg, var(--nbcfc-primary) 0%, var(--nbcfc-secondary) 100%);
+      color: white;
+      border-radius: 16px;
+      margin-bottom: 40px;
+      box-shadow: 0 20px 60px rgba(69, 135, 135, 0.25);
+    }
+    .cover h1 {
+      font-size: 2rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: -0.5px;
+    }
+    .cover .subtitle {
+      font-size: 1.1rem;
+      opacity: 0.95;
+      margin-bottom: 8px;
+    }
+    .cover .date {
+      font-size: 0.95rem;
+      opacity: 0.85;
+      margin-top: 24px;
+    }
+    
+    /* Slides */
+    .slide {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 48px 56px;
+      margin-bottom: 32px;
+      box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+    }
+    
+    .slide h2 {
+      color: var(--nbcfc-primary);
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 24px;
+      padding-bottom: 12px;
+      border-bottom: 3px solid var(--nbcfc-light);
+    }
+    
+    .slide h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--nbcfc-dark);
+      margin: 20px 0 12px;
+    }
+    
+    .slide p {
+      color: var(--text-gray);
+      margin-bottom: 12px;
+      font-size: 0.98rem;
+    }
+    
+    .slide ul {
+      margin: 12px 0 12px 24px;
+      color: var(--text-gray);
+    }
+    
+    .slide li {
+      margin-bottom: 8px;
+    }
+    
+    /* Glossary / Simple Terms Box */
+    .term-box {
+      background: #f0f7f7;
+      border-left: 4px solid var(--nbcfc-primary);
+      padding: 16px 20px;
+      margin: 16px 0;
+      border-radius: 0 8px 8px 0;
+    }
+    
+    .term-box strong {
+      color: var(--nbcfc-dark);
+    }
+    
+    /* Comparison Table */
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 0.9rem;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+    }
+    
+    .comparison-table th {
+      background: var(--nbcfc-primary);
+      color: white;
+      padding: 14px 16px;
+      text-align: left;
+      font-weight: 600;
+    }
+    
+    .comparison-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid #eee;
+    }
+    
+    .comparison-table tr:nth-child(even) {
+      background: #fafbfb;
+    }
+    
+    .comparison-table tr:last-child td {
+      border-bottom: none;
+    }
+    
+    .check { color: var(--success); font-weight: bold; }
+    .x { color: #ef4444; }
+    
+    /* Cost Highlight */
+    .cost-box {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin: 24px 0;
+    }
+    
+    .cost-card {
+      background: linear-gradient(145deg, #f8faf9 0%, #eef5f4 100%);
+      border: 2px solid var(--nbcfc-light);
+      border-radius: 12px;
+      padding: 24px;
+      text-align: center;
+    }
+    
+    .cost-card.highlight {
+      background: linear-gradient(145deg, var(--nbcfc-primary) 0%, var(--nbcfc-secondary) 100%);
+      border-color: var(--nbcfc-dark);
+      color: white;
+    }
+    
+    .cost-card .amount {
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--nbcfc-primary);
+    }
+    
+    .cost-card.highlight .amount {
+      color: white;
+    }
+    
+    .cost-card .period {
+      font-size: 0.85rem;
+      color: var(--text-gray);
+      margin-top: 4px;
+    }
+    
+    .cost-card.highlight .period {
+      color: rgba(255,255,255,0.9);
+    }
+    
+    .cost-card .label {
+      font-weight: 600;
+      margin-bottom: 8px;
+      font-size: 1rem;
+    }
+    
+    /* Savings Badge */
+    .savings-badge {
+      display: inline-block;
+      background: var(--success);
+      color: white;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+    
+    /* Recommendation Box */
+    .recommendation {
+      background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+      border: 2px solid var(--nbcfc-secondary);
+      border-radius: 12px;
+      padding: 28px;
+      margin: 24px 0;
+    }
+    
+    .recommendation h3 {
+      color: var(--nbcfc-dark);
+      margin-top: 0;
+    }
+    
+    /* Two column layout */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 32px;
+      margin: 20px 0;
+    }
+    
+    @media (max-width: 768px) {
+      .two-col { grid-template-columns: 1fr; }
+      .slide { padding: 32px 24px; }
+      .container { padding: 40px 20px; }
+    }
+    
+    .col-box {
+      padding: 20px;
+      background: #f8faf9;
+      border-radius: 12px;
+      border: 1px solid #e5e7eb;
+    }
+    
+    .col-box h4 {
+      color: var(--nbcfc-primary);
+      margin-bottom: 12px;
+      font-size: 1rem;
+    }
+    
+    /* Footer */
+    .slide-footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid #eee;
+      font-size: 0.8rem;
+      color: #888;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <button class="no-print" onclick="window.print()" title="Press Ctrl+P (Windows) or Cmd+P (Mac), then choose 'Save as PDF'">📄 Save as PDF</button>
+  
+  <div class="container">
+    <!-- COVER -->
+    <div class="cover slide">
+      <h1>NBCFC Website Hosting</h1>
+      <p class="subtitle">Squarespace vs Vercel — Cost &amp; Feature Comparison</p>
+      <p class="subtitle">Prepared for Leadership Review</p>
+      <p class="date">February 2025</p>
+    </div>
+
+    <!-- SLIDE 1: What is this about? -->
+    <div class="slide">
+      <h2>1. What is this presentation about?</h2>
+      <p>Our church website <strong>www.nbcfc.co.za</strong> is currently hosted on <strong>Squarespace</strong>. We pay <strong>R5,280 per year</strong> for this service.</p>
+      <p>We have built a <strong>new, custom NBCFC website</strong> using modern technology. This new site can be hosted on <strong>Vercel</strong> instead — and it would cost us <strong>much less</strong>.</p>
+      <p>This presentation explains:</p>
+      <ul>
+        <li>What we pay now vs what we could pay</li>
+        <li>What each service does (in simple terms)</li>
+        <li>What changes for visitors to our website</li>
+        <li>Our recommended next step</li>
+      </ul>
+    </div>
+
+    <!-- SLIDE 2: Simple terms - What is hosting? -->
+    <div class="slide">
+      <h2>2. Simple terms — What does "hosting" mean?</h2>
+      
+      <div class="term-box">
+        <strong>Hosting</strong> = Renting space on the internet where our website "lives." Like renting a shop — the shop (website) needs a location (server) for people to visit.
+      </div>
+      
+      <div class="term-box">
+        <strong>Domain</strong> = Our website address (www.nbcfc.co.za). We already own this. It will stay the same no matter where we host.
+      </div>
+      
+      <div class="term-box">
+        <strong>Visitor</strong> = Anyone who opens our website on their phone or computer. They type nbcfc.co.za and see our pages.
+      </div>
+      
+      <p><strong>Bottom line:</strong> Visitors will still type <strong>www.nbcfc.co.za</strong> and see our church website. The address does not change. Only where the website files are stored changes.</p>
+    </div>
+
+    <!-- SLIDE 3: Current setup - Squarespace -->
+    <div class="slide">
+      <h2>3. Our current setup — Squarespace</h2>
+      
+      <p><strong>What is Squarespace?</strong> A company that provides both a <em>website builder</em> (where you design pages by clicking and dragging) and <em>hosting</em> (where the site lives online) in one package.</p>
+      
+      <p><strong>Our cost:</strong></p>
+      <div class="cost-box">
+        <div class="cost-card">
+          <div class="label">Current yearly cost</div>
+          <div class="amount">R5,280</div>
+          <div class="period">per year</div>
+        </div>
+      </div>
+      
+      <p><strong>What we get:</strong></p>
+      <ul>
+        <li>A place for our website to be live on the internet</li>
+        <li>A simple editor to change text and pictures (no coding needed)</li>
+        <li>Our domain (nbcfc.co.za) connected to the site</li>
+        <li>Security (the padlock symbol when you visit)</li>
+      </ul>
+      
+      <p><strong>Limitation:</strong> Squarespace is built for their templates. Our new custom React website cannot run on Squarespace — we need a different host.</p>
+    </div>
+
+    <!-- SLIDE 4: New option - Vercel -->
+    <div class="slide">
+      <h2>4. New option — Vercel</h2>
+      
+      <p><strong>What is Vercel?</strong> A hosting company that specializes in putting modern websites (like our new NBCFC site) on the internet. They do <em>not</em> provide a drag-and-drop builder — we use our own designed site.</p>
+      
+      <div class="term-box">
+        <strong>In simple terms:</strong> Squarespace = rent a furnished room. Vercel = rent an empty room and use our own furniture. Our "furniture" is the custom NBCFC website we already built.
+      </div>
+      
+      <p><strong>Key point:</strong> Our new website is already built. Vercel simply makes it available on the internet. We do not need to rebuild anything.</p>
+      
+      <p><strong>Cost options:</strong></p>
+      <ul>
+        <li><strong>Free plan:</strong> R0 per month — enough for a typical church website</li>
+        <li><strong>Pro plan:</strong> About R4,500 per year — for higher traffic or team features</li>
+      </ul>
+    </div>
+
+    <!-- SLIDE 5: Cost comparison -->
+    <div class="slide">
+      <h2>5. Cost comparison (yearly)</h2>
+      
+      <div class="cost-box">
+        <div class="cost-card">
+          <div class="label">Squarespace (current)</div>
+          <div class="amount">R5,280</div>
+          <div class="period">per year</div>
+        </div>
+        <div class="cost-card">
+          <div class="label">Vercel Free + domain</div>
+          <div class="amount">~R300</div>
+          <div class="period">per year (domain only)</div>
+          <span class="savings-badge">Save ~R4,980</span>
+        </div>
+        <div class="cost-card highlight">
+          <div class="label">Vercel Pro + domain</div>
+          <div class="amount">~R4,500</div>
+          <div class="period">per year</div>
+          <span class="savings-badge">Save ~R780</span>
+        </div>
+      </div>
+      
+      <p><strong>Domain renewal:</strong> We already own nbcfc.co.za. We only pay about R200–300 per year to keep it. This cost is the same for both Squarespace and Vercel.</p>
+      
+      <h3>Summary</h3>
+      <table class="comparison-table">
+        <tr>
+          <th>Option</th>
+          <th>Yearly cost</th>
+          <th>Savings vs Squarespace</th>
+        </tr>
+        <tr>
+          <td>Squarespace (current)</td>
+          <td>R5,280</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td>Vercel Free</td>
+          <td>~R300</td>
+          <td>~R4,980 (about 95%)</td>
+        </tr>
+        <tr>
+          <td>Vercel Pro</td>
+          <td>~R4,500</td>
+          <td>~R780 (about 15%)</td>
+        </tr>
+      </table>
+    </div>
+
+    <!-- SLIDE 6: Feature comparison in simple words -->
+    <div class="slide">
+      <h2>6. Feature comparison (in simple words)</h2>
+      
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>Feature</th>
+            <th>What it means</th>
+            <th>Squarespace</th>
+            <th>Vercel Free</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Website address</strong></td>
+            <td>Visitors type nbcfc.co.za</td>
+            <td class="check">✓</td>
+            <td class="check">✓</td>
+          </tr>
+          <tr>
+            <td><strong>Security padlock</strong></td>
+            <td>Safe connection (HTTPS) — no extra cost</td>
+            <td class="check">✓</td>
+            <td class="check">✓</td>
+          </tr>
+          <tr>
+            <td><strong>Speed & delivery</strong></td>
+            <td>Fast loading from servers around the world</td>
+            <td class="check">✓</td>
+            <td class="check">✓</td>
+          </tr>
+          <tr>
+            <td><strong>Automatic updates</strong></td>
+            <td>When we change the site, it goes live quickly</td>
+            <td class="check">✓</td>
+            <td class="check">✓</td>
+          </tr>
+          <tr>
+            <td><strong>Protection from attacks</strong></td>
+            <td>Shields the site from bots and bad traffic</td>
+            <td class="check">✓</td>
+            <td class="check">✓</td>
+          </tr>
+          <tr>
+            <td><strong>Data allowance</strong></td>
+            <td>How much traffic we can have per month</td>
+            <td>Unlimited</td>
+            <td>100 GB (enough for typical church)</td>
+          </tr>
+          <tr>
+            <td><strong>Drag-and-drop editor</strong></td>
+            <td>Change content without a developer</td>
+            <td class="check">✓</td>
+            <td class="x">—</td>
+          </tr>
+          <tr>
+            <td><strong>Custom design</strong></td>
+            <td>Our own layout, not a template</td>
+            <td>Limited</td>
+            <td class="check">✓ Full control</td>
+          </tr>
+        </tbody>
+      </table>
+      
+      <p><em>Note: With Vercel we use our custom NBCFC site. Content updates go through our developer or a simple process we define.</em></p>
+    </div>
+
+    <!-- SLIDE 7: Our live site now vs after move -->
+    <div class="slide">
+      <h2>7. Our website: Now vs After the move</h2>
+      
+      <div class="two-col">
+        <div class="col-box">
+          <h4>Now (Squarespace) — www.nbcfc.co.za</h4>
+          <ul>
+            <li>Built with Squarespace templates</li>
+            <li>Home, Visit, About, Pastors, Events, Give, etc.</li>
+            <li>Worship streaming, Small Groups, Growth Track</li>
+            <li>Service times, contact info, social links</li>
+            <li>Cost: R5,280/year</li>
+          </ul>
+        </div>
+        <div class="col-box">
+          <h4>After move (Vercel) — www.nbcfc.co.za</h4>
+          <ul>
+            <li>Same address — visitors see no change in the URL</li>
+            <li>Our new custom NBCFC design</li>
+            <li>Same pages: Home, Sermons, Events, Giving, Locations, etc.</li>
+            <li>Improved performance and modern layout</li>
+            <li>Cost: ~R300/year (Free) or ~R4,500/year (Pro)</li>
+          </ul>
+        </div>
+      </div>
+      
+      <h3>What visitors will notice</h3>
+      <ul>
+        <li><strong>Same address:</strong> nbcfc.co.za — no change</li>
+        <li><strong>New look:</strong> Our custom NBCFC design (already built)</li>
+        <li><strong>Faster:</strong> Often loads quicker due to global servers</li>
+        <li><strong>Same content:</strong> Service times, events, giving, contact — all stays</li>
+      </ul>
+    </div>
+
+    <!-- SLIDE 8: Why switch? -->
+    <div class="slide">
+      <h2>8. Why consider switching?</h2>
+      
+      <ul>
+        <li><strong>Save money:</strong> Up to ~R4,980 per year with the free plan</li>
+        <li><strong>Use our new site:</strong> We have already invested in a custom NBCFC website — Vercel lets us use it</li>
+        <li><strong>Future flexibility:</strong> Easier to add features, live streaming, or integrations</li>
+        <li><strong>Modern technology:</strong> Better suited for a growing church website</li>
+      </ul>
+      
+      <h3>What we need to be aware of</h3>
+      <ul>
+        <li><strong>Content updates:</strong> With Squarespace, non-technical staff can edit easily. With Vercel, we will need a simple process — either our developer or a content management setup.</li>
+        <li><strong>One-time setup:</strong> Moving the site requires a few technical steps (we can do this with our developer).</li>
+      </ul>
+    </div>
+
+    <!-- SLIDE 9: Recommendation -->
+    <div class="slide">
+      <h2>9. Our recommendation</h2>
+      
+      <div class="recommendation">
+        <h3>Recommended: Move to Vercel Free plan</h3>
+        <p><strong>Cost:</strong> ~R300 per year (domain only) — a savings of about <strong>R4,980 per year</strong> compared to Squarespace.</p>
+        <p><strong>Why Free is enough:</strong> Our church website has moderate traffic. The free plan includes 100 GB of data transfer and 1 million page loads per month — more than sufficient for a typical church.</p>
+        <p><strong>If we grow:</strong> We can upgrade to the Pro plan (about R4,500/year) if we need higher limits or team features. We would still save about R780 per year vs Squarespace.</p>
+      </div>
+      
+      <h3>Next steps</h3>
+      <ol>
+        <li>Approve the move to Vercel</li>
+        <li>Connect our domain (nbcfc.co.za) to Vercel — our developer can do this</li>
+        <li>Upload our new NBCFC website to Vercel</li>
+        <li>Test the live site</li>
+        <li>Cancel Squarespace once we are satisfied</li>
+      </ol>
+    </div>
+
+    <!-- SLIDE 10: Summary -->
+    <div class="slide">
+      <h2>10. Summary</h2>
+      
+      <table class="comparison-table">
+        <tr>
+          <th>Topic</th>
+          <th>Summary</th>
+        </tr>
+        <tr>
+          <td>Current cost</td>
+          <td>R5,280 per year (Squarespace)</td>
+        </tr>
+        <tr>
+          <td>Recommended new cost</td>
+          <td>~R300 per year (Vercel Free + domain)</td>
+        </tr>
+        <tr>
+          <td>Savings</td>
+          <td>~R4,980 per year (~95%)</td>
+        </tr>
+        <tr>
+          <td>Website address</td>
+          <td>Stays the same — www.nbcfc.co.za</td>
+        </tr>
+        <tr>
+          <td>What visitors see</td>
+          <td>Our new custom NBCFC website — same content, improved design</td>
+        </tr>
+        <tr>
+          <td>Recommendation</td>
+          <td>Move to Vercel Free plan</td>
+        </tr>
+      </table>
+      
+      <p style="margin-top: 24px; text-align: center;"><strong>Questions? We can discuss next steps and the migration process.</strong></p>
+      
+      <div class="slide-footer">
+        NBCFC Website Hosting Comparison — February 2025
+      </div>
+    </div>
+  </div>
+</body>
+</html>

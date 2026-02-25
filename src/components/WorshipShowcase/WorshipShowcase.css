@@ -8,12 +8,12 @@
 
 .worship-showcase {
   position: relative;
-  min-height: 100vh;
+  min-height: auto;
   background: 
     radial-gradient(ellipse at top left, rgba(69, 135, 135, 0.12) 0%, transparent 50%),
     radial-gradient(ellipse at bottom right, rgba(93, 156, 126, 0.1) 0%, transparent 50%),
     linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 30%, #0f0f0f 70%, #0a0a0a 100%);
-  padding: 120px 40px;
+  padding: 100px 40px;
   overflow: hidden;
   display: flex !important;
   align-items: center;
@@ -437,8 +437,13 @@
   margin-top: 8px;
 }
 
-.primary-music-btn {
+.primary-music-btn,
+.primary-music-btn:visited {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   background: linear-gradient(135deg, var(--nbcfc-primary), var(--nbcfc-secondary));
   color: #ffffff;
   border: none;
@@ -484,8 +489,13 @@
   left: 100%;
 }
 
-.secondary-music-btn {
+.secondary-music-btn,
+.secondary-music-btn:visited {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   background: transparent;
   color: #ffffff;
   border: 2px solid rgba(255, 255, 255, 0.35);
@@ -701,8 +711,13 @@
   color: rgba(26, 26, 26, 0.7);
 }
 
-.view-all-albums-btn {
+.view-all-albums-btn,
+.view-all-albums-btn:visited {
   position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
   background: linear-gradient(135deg, var(--nbcfc-primary), var(--nbcfc-secondary));
   color: #ffffff;
   border: none;
@@ -746,10 +761,10 @@
   left: 100%;
 }
 
-/* Responsive Design */
+/* Responsive Design – Elevation-style section spacing */
 @media (max-width: 1024px) {
   .worship-showcase {
-    padding: 100px 32px;
+    padding: 80px 32px;
   }
 
   .worship-container {
@@ -784,12 +799,12 @@
 
 @media (max-width: 768px) {
   .worship-showcase {
-    padding: 80px 24px;
+    padding: 72px 24px;
     min-height: auto;
   }
 
   .light .worship-showcase {
-    padding: 80px 24px;
+    padding: 72px 24px;
   }
   
   .worship-container {
@@ -846,18 +861,7 @@
 
 @media (max-width: 480px) {
   .worship-showcase {
-    padding: 60px 12px;
-  }
-  
-  .music-showcase-card {
-    padding: 40px 20px;
-    border-radius: 30px;
-  }
-}
-
-@media (max-width: 480px) {
-  .worship-showcase {
-    padding: 60px 15px;
+    padding: 56px 15px;
   }
   
   .worship-container {
@@ -865,8 +869,8 @@
   }
   
   .music-showcase-card {
-    padding: 40px 30px;
-    border-radius: 40px;
+    padding: 40px 24px;
+    border-radius: 24px;
   }
   
   .album-cover-container {
@@ -883,5 +887,15 @@
   
   .music-description p {
     font-size: 1rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .worship-showcase {
+    padding: 48px 12px;
+  }
+  
+  .light .worship-showcase {
+    padding: 48px 12px;
   }
 }

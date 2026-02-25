@@ -308,11 +308,25 @@
     grid-template-columns: repeat(2, 1fr);
     gap: 24px;
   }
+
+  .get-involved__card-image {
+    height: 200px;
+  }
+
+  /* 3rd card (Stay Connected) spans full width on tablet */
+  .get-involved__card:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .get-involved__card:last-child .get-involved__card-image {
+    height: 220px;
+    object-position: top;
+  }
 }
 
 @media (max-width: 768px) {
   .get-involved {
-    padding: 60px 0;
+    padding: 72px 0;
   }
 
   .get-involved__container {
@@ -357,7 +371,7 @@
 
 @media (max-width: 480px) {
   .get-involved {
-    padding: 50px 0;
+    padding: 56px 0;
   }
 
   .get-involved__container {
@@ -366,5 +380,31 @@
 
   .get-involved__card-image {
     height: 200px;
+  }
+}
+
+@media (max-width: 375px) {
+  .get-involved {
+    padding: 48px 0;
+  }
+
+  .get-involved__container {
+    padding: 0 16px;
+  }
+
+  .get-involved__title {
+    font-size: 1.75rem;
+  }
+
+  .get-involved__subtitle {
+    font-size: 0.9375rem;
+  }
+
+  .get-involved__card-title {
+    font-size: 1.1rem;
+  }
+
+  .get-involved__card-image {
+    height: 180px;
   }
 }

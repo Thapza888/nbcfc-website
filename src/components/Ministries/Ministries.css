@@ -7,7 +7,7 @@
 
 .ministries {
   background-color: var(--bg-primary);
-  padding: 120px 0;
+  padding: 100px 0;
   background-image:
     /* Texture pattern */
     repeating-linear-gradient(
@@ -304,10 +304,10 @@
 
 /* Gradient classes removed - using dark cards with glowing borders instead */
 
-/* Mobile Responsiveness */
+/* Mobile Responsiveness – Elevation-style section spacing */
 @media (max-width: 768px) {
   .ministries {
-    padding: 80px 0;
+    padding: 72px 0;
   }
 
   .ministries-container {
@@ -342,6 +342,34 @@
 
   .ministries-subtitle {
     font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .ministries {
+    padding: 56px 0;
+  }
+}
+
+@media (max-width: 375px) {
+  .ministries {
+    padding: 48px 0;
+  }
+
+  .ministries-container {
+    padding: 0 16px !important;
+  }
+
+  .ministries-title {
+    font-size: 1.75rem;
+  }
+
+  .ministries-subtitle {
+    font-size: 0.9375rem;
+  }
+
+  .ministry-content {
+    padding: 24px 18px;
   }
 }
 

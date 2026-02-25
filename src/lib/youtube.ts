@@ -327,6 +327,39 @@ export class YouTubeService {
     }
   }
 
+  // Check if channel has an active live stream
+  async hasLiveStream(): Promise<boolean> {
+    try {
+      const apiKey = process.env.YOUTUBE_API_KEY || process.env.NEXT_PUBLIC_YOUTUBE_API_KEY;
+      if (!apiKey || apiKey.length < 30 || !apiKey.startsWith('AIza')) {
+        return false;
+      }
+
+      let channelId = process.env.YOUTUBE_CHANNEL_ID || process.env.NEXT_PUBLIC_YOUTUBE_CHANNEL_ID;
+      if (!channelId) {
+        const resolvedId = await this.getChannelIdFromHandle('@NBCFConline');
+        if (resolvedId) channelId = resolvedId;
+      }
+      if (!channelId || channelId.startsWith('@')) {
+        return false;
+      }
+
+      const response = await this.youtube.search.list({
+        part: ['snippet'],
+        channelId,
+        type: ['video'],
+        eventType: 'live',
+        maxResults: 1,
+      });
+
+      const hasLive = !!(response.data.items && response.data.items.length > 0);
+      return hasLive;
+    } catch (error) {
+      console.error('Error checking live stream:', error);
+      return false;
+    }
+  }
+
   // Format duration from ISO 8601 to readable format
   private formatDuration(duration: string): string {
     const match = duration.match(/PT(\d+H)?(\d+M)?(\d+S)?/);

@@ -1,0 +1,74 @@
+/* Service times strip – thin bar under hero */
+.service-times-strip {
+  background: var(--bg-secondary, #1a1f2e);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 0.65rem 0;
+}
+
+.service-times-strip__container {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.service-times-strip__times {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.02em;
+}
+
+.service-times-strip__link {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--nbcfc-primary);
+  text-decoration: none;
+  padding: 0.35rem 0.75rem;
+  border-radius: 6px;
+  border: 1px solid rgba(93, 156, 126, 0.4);
+  background: rgba(93, 156, 126, 0.12);
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.service-times-strip__link:hover {
+  background: rgba(93, 156, 126, 0.22);
+  border-color: var(--nbcfc-primary);
+}
+
+.service-times-strip__link:focus-visible {
+  outline: 2px solid var(--nbcfc-primary);
+  outline-offset: 2px;
+}
+
+@media (max-width: 480px) {
+  .service-times-strip {
+    padding: 0.5rem 0;
+  }
+  .service-times-strip__times {
+    font-size: 0.85rem;
+  }
+  .service-times-strip__link {
+    font-size: 0.8125rem;
+    padding: 0.3rem 0.6rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .service-times-strip {
+    padding: 0.45rem 0;
+  }
+  .service-times-strip__container {
+    gap: 0.5rem 1rem;
+  }
+  .service-times-strip__times {
+    font-size: 0.8125rem;
+  }
+  .service-times-strip__link {
+    font-size: 0.75rem;
+    padding: 0.28rem 0.5rem;
+  }
+}

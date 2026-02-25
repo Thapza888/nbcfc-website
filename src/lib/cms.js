@@ -27,10 +27,14 @@ export async function fetchEvents() {
 
 export async function fetchYouTubeVideos(options = {}) {
   try {
-    const { maxResults = 6, action = 'latest' } = options;
-    console.log(`🌐 Fetching YouTube videos: action=${action}, maxResults=${maxResults}`);
+    const { maxResults = 6, action = 'latest', query = '' } = options;
+    const useSearch = action === 'search' && typeof query === 'string' && query.trim() !== '';
+    const url = useSearch
+      ? `/api/youtube?action=search&maxResults=${maxResults}&query=${encodeURIComponent(query.trim())}`
+      : `/api/youtube?action=latest&maxResults=${maxResults}`;
+    console.log(`🌐 Fetching YouTube videos: action=${useSearch ? 'search' : 'latest'}, maxResults=${maxResults}${useSearch ? `, query=${query.trim()}` : ''}`);
     
-    const res = await fetch(`/api/youtube?action=${action}&maxResults=${maxResults}`, { 
+    const res = await fetch(url, { 
       cache: 'no-cache' 
     });
     

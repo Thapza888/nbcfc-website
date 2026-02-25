@@ -10,42 +10,40 @@ function Ministries() {
       title: "Dream Team",
       description: "Serve others and make a difference in our community through various ministries.",
       color: "nbcfc-gradient-1",
-      link: "Join Dream Team"
+      link: "Join Dream Team",
+      href: "/dream-team"
     },
     {
       id: 2,
       title: "NBCFC Cares",
       description: "Serve our community and make a difference through outreach programs.",
       color: "nbcfc-gradient-2",
-      link: "Learn More"
+      link: "Learn More",
+      href: "/about"
     },
     {
       id: 3,
       title: "Supernatural Bible Institute",
       description: "Deepen your understanding of God's Word through our Bible institute.",
       color: "nbcfc-gradient-3",
-      link: "Enroll Now"
+      link: "Enroll Now",
+      href: "/supernatural-bible-institute"
     },
     {
       id: 4,
       title: "Give",
       description: "Support our mission and help us reach more people with the love of God.",
       color: "nbcfc-gradient-4",
-      link: "Give Now"
+      link: "Give Now",
+      href: "/giving"
     },
     {
       id: 5,
       title: "Request Prayer",
       description: "Submit your prayer requests and let our community intercede for your needs.",
       color: "nbcfc-gradient-5",
-      link: "Submit Request"
-    },
-    {
-      id: 6,
-      title: "View Disclaimer PDF",
-      description: "Access our disclaimer and privacy policy documents for event attendance and data protection.",
-      color: "nbcfc-gradient-6",
-      link: "View PDF"
+      link: "Submit Request",
+      href: "/prayer"
     }
   ];
 
@@ -54,16 +52,16 @@ function Ministries() {
       <div className="ministries-container">
         <div className="ministries-header">
           <h2 className="ministries-title">Get Involved</h2>
-          <p className="ministries-subtitle">
-            Discover ways to connect, serve, and grow with NBCFC. From ministry opportunities to important resources.
-          </p>
+        <p className="ministries-subtitle">
+          Discover ways to connect, serve, and grow with NBCFC.
+        </p>
         </div>
 
         <div className="ministries-grid">
           {ministries.map((ministry) => (
             <a
               key={ministry.id}
-              href="#"
+              href={ministry.href || '#'}
               className="ministry-card"
               aria-label={`${ministry.title} — ${ministry.description}`}
             >

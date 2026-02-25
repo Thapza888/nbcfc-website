@@ -4,59 +4,59 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import './WorshipShowcase.css';
 
+const ALBUM_IMG = 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1771507177/634884415_1293419082810821_1229684874845654523_n_rvldqg.jpg';
+
 const WorshipShowcase = () => {
   return (
     <section className="worship-showcase">
-      {/* Music-Focused Background */}
+      {/* Background layers */}
       <div className="music-bg-container">
         <div className="sound-wave-layer"></div>
         <div className="music-gradient-layer"></div>
         <div className="rhythm-pattern-layer"></div>
       </div>
 
-      {/* Main Container */}
       <div className="worship-container">
-        {/* Music-Focused Header */}
-        <motion.div 
+        {/* Header */}
+        <motion.div
           className="worship-header"
-          initial={{ opacity: 0, y: 50 }}
-          animate={{ opacity: 1, y: 0 }}
+          initial={{ opacity: 0, y: 40 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          viewport={{ once: true, amount: 0.1 }}
+          transition={{ duration: 0.7 }}
+          viewport={{ once: true, amount: 0.2 }}
         >
           <h2 className="worship-title">
             <span className="title-main">NBCFC Worship</span>
-            <span className="title-sub">Albums & Music</span>
+            <span className="title-sub">Albums &amp; Music</span>
           </h2>
           <p className="worship-subtitle">
             Discover our collection of worship albums and experience God's presence through music
           </p>
         </motion.div>
 
-        {/* Music Showcase Card */}
-        <motion.div 
+        {/* Main showcase card */}
+        <motion.div
           className="music-showcase-card"
-          initial={{ opacity: 0, scale: 0.9 }}
-          animate={{ opacity: 1, scale: 1 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.3 }}
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.15 }}
           viewport={{ once: true, amount: 0.1 }}
         >
-          {/* Album Cover Area */}
+          {/* Album cover */}
           <div className="album-cover-section">
             <div className="album-cover-container">
               <img
-                src="https://media4.giphy.com/media/v1.Y2lkPTc5MGI3NjExMG84Z3RoN3c3MDR6bmVpeHQ5Z2FrNzhlNzRwb3lvZWUzdWZ6bjlpbyZlcD12MV9pbnRlcm5hbF9naWZfYnlfaWQmY3Q9Zw/3RYriXZgbxlzyonXxN/giphy.gif"
-                alt="NBCFC Worship Album"
+                src={ALBUM_IMG}
+                alt="NBCFC Worship — live worship at NBCFC"
                 className="album-cover-image"
+                loading="lazy"
               />
               <div className="album-overlay"></div>
               <div className="album-glow-effect"></div>
             </div>
           </div>
 
-          {/* Music Info Section */}
+          {/* Info */}
           <div className="music-info-section">
             <div className="album-info">
               <h3 className="album-title">NBCFC Worship Collection</h3>
@@ -79,45 +79,47 @@ const WorshipShowcase = () => {
 
             <div className="music-description">
               <p>
-                Experience the heart of NBCFC through our worship music collection. 
-                From Johannesburg, South Africa, serving under Apostle Nicky and Ps Lilian van der Westhuizen. 
+                Experience the heart of NBCFC through our worship music collection.
+                From Johannesburg, South Africa, serving under Apostle Nicky and Ps Lilian van der Westhuizen.
                 Our mandate is to reveal the glory of God through praise and worship with signs, wonders, and miracles.
               </p>
             </div>
 
-            {/* Music Actions */}
+            {/* Buttons — proper <a> tags */}
             <div className="music-actions">
-              <motion.button 
+              <motion.a
+                href="/worship"
                 className="primary-music-btn"
-                whileHover={{ scale: 1.05, y: -3 }}
-                whileTap={{ scale: 0.95 }}
+                whileHover={{ scale: 1.04, y: -3 }}
+                whileTap={{ scale: 0.97 }}
                 initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.8 }}
+                transition={{ duration: 0.5, delay: 0.3 }}
                 viewport={{ once: true, amount: 0.1 }}
               >
                 <span className="btn-text">Browse Albums</span>
                 <div className="btn-music-effect"></div>
-              </motion.button>
+              </motion.a>
 
-              <motion.button 
+              <motion.a
+                href="https://open.spotify.com/artist/4Bk80wkWEuqJEGp5RRxKAb"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="secondary-music-btn"
-                whileHover={{ scale: 1.05, y: -3 }}
-                whileTap={{ scale: 0.95 }}
+                whileHover={{ scale: 1.04, y: -3 }}
+                whileTap={{ scale: 0.97 }}
                 initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.9 }}
+                transition={{ duration: 0.5, delay: 0.4 }}
                 viewport={{ once: true, amount: 0.1 }}
               >
-                <span className="btn-text">Listen Now</span>
+                <span className="btn-text">Listen on Spotify</span>
                 <div className="btn-sound-wave"></div>
-              </motion.button>
+              </motion.a>
             </div>
           </div>
 
-          {/* Music Visual Effects */}
+          {/* Decorative sound waves */}
           <div className="music-visual-effects">
             <div className="sound-wave-1"></div>
             <div className="sound-wave-2"></div>
@@ -125,49 +127,43 @@ const WorshipShowcase = () => {
           </div>
         </motion.div>
 
-        {/* Featured Albums Preview */}
-        <motion.div 
+        {/* Featured albums */}
+        <motion.div
           className="featured-albums-section"
           initial={{ opacity: 0, y: 30 }}
-          animate={{ opacity: 1, y: 0 }}
           whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.6 }}
+          transition={{ duration: 0.7, delay: 0.1 }}
           viewport={{ once: true, amount: 0.1 }}
         >
           <div className="albums-header">
             <h4 className="albums-title">Featured Albums</h4>
-            <p className="albums-subtitle">Available Now - Our Latest Worship Collection</p>
+            <p className="albums-subtitle">Available Now — Our Latest Worship Collection</p>
           </div>
 
           <div className="albums-preview-grid">
-            <div className="album-preview-card">
-              <div className="album-placeholder">
-                <div className="album-title-text">Everlasting God</div>
-                <div className="album-subtitle-text">Live • 2025</div>
+            {[
+              { title: 'Everlasting God', sub: 'Live • 2025' },
+              { title: 'His Presence',    sub: '2024' },
+              { title: 'This Is That Revival', sub: 'Live • 2023' },
+            ].map((album) => (
+              <div key={album.title} className="album-preview-card">
+                <div className="album-placeholder">
+                  <div className="album-title-text">{album.title}</div>
+                  <div className="album-subtitle-text">{album.sub}</div>
+                </div>
               </div>
-            </div>
-            <div className="album-preview-card">
-              <div className="album-placeholder">
-                <div className="album-title-text">His Presence</div>
-                <div className="album-subtitle-text">2024</div>
-              </div>
-            </div>
-            <div className="album-preview-card">
-              <div className="album-placeholder">
-                <div className="album-title-text">This Is That Revival</div>
-                <div className="album-subtitle-text">Live • 2023</div>
-              </div>
-            </div>
+            ))}
           </div>
 
-          <motion.button 
+          <motion.a
+            href="/worship"
             className="view-all-albums-btn"
-            whileHover={{ scale: 1.05, y: -2 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.04, y: -2 }}
+            whileTap={{ scale: 0.97 }}
           >
             <span>View All Albums</span>
             <div className="btn-glow-effect"></div>
-          </motion.button>
+          </motion.a>
         </motion.div>
       </div>
     </section>

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import Hero from '../../components/Hero/Hero';
+import ServiceTimesStrip from '../../components/ServiceTimesStrip/ServiceTimesStrip';
 import WorshipShowcase from '../../components/WorshipShowcase/WorshipShowcase';
 import Experience from '../../components/Experience/Experience';
 import Connect from '../../components/Connect/Connect';
@@ -13,6 +14,7 @@ function Home() {
   return (
     <div className="home">
       <Hero />
+      <ServiceTimesStrip />
       <Experience />
       <WorshipShowcase />
       <Connect />
