@@ -3,6 +3,7 @@
 
 import React from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { useAnalytics } from '../../hooks/useAnalytics';
 import './OurStory.css';
@@ -12,6 +13,8 @@ const fadeUp = {
   initial: { opacity: 0, y: 40 },
   animate: { opacity: 1, y: 0, transition: { duration: 0.65, ease: 'easeOut' } },
 };
+
+const MotionImage = motion(Image);
 
 /* ── Data ───────────────────────────────────────────────────────── */
 const HERO_IMAGE =
@@ -87,10 +90,13 @@ function OurStoryHero() {
   return (
     <section className="our-story__hero" aria-label="Our Story">
       <div className="our-story__hero-bg">
-        <motion.img
+        <MotionImage
           src={HERO_IMAGE}
           alt="NBCFC church community"
           className="our-story__hero-image"
+          fill
+          priority
+          sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 1600px"
           initial={{ scale: 1.08, opacity: 0 }}
           animate={{ scale: 1, opacity: 0.38 }}
           transition={{ duration: 1.3, ease: 'easeOut' }}
@@ -104,13 +110,15 @@ function OurStoryHero() {
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.9, delay: 0.2, ease: 'easeOut' }}
       >
-        <span className="our-story__hero-eyebrow">Founded 2004 · Boksburg, South Africa</span>
-        <h1 className="our-story__hero-title">
-          Our Story
-        </h1>
-        <p className="our-story__hero-subtitle">
-          From 30 people in a pre-school to a growing movement — here is the journey God has taken us on.
-        </p>
+        <div className="our-story__hero-text">
+          <span className="our-story__hero-eyebrow">Founded 2004 · Boksburg, South Africa</span>
+          <h1 className="our-story__hero-title">
+            Our Story
+          </h1>
+          <p className="our-story__hero-subtitle">
+            From 30 people in a pre-school to a growing movement — here is the journey God has taken us on.
+          </p>
+        </div>
         <div className="our-story__hero-buttons">
           <a href="#our-journey" className="our-story__hero-btn our-story__hero-btn--primary">
             Our Journey
@@ -263,12 +271,14 @@ function OurStoryTimeline() {
           >
             <div className="our-story__timeline-card">
               <div className="our-story__timeline-media">
-                <img
+                <Image
                   src={item.image}
                   alt={item.title}
                   className="our-story__timeline-image"
                   loading="lazy"
-                  decoding="async"
+                  width={800}
+                  height={450}
+                  sizes="(max-width: 768px) 100vw, 800px"
                 />
                 <span className="our-story__timeline-year" aria-label={`Year: ${item.year}`}>
                   {item.year}
@@ -305,7 +315,7 @@ function OurStoryCta() {
         <Link href="/visit" className="our-story__cta-btn our-story__cta-btn--primary">
           Plan Your Visit
         </Link>
-        <Link href="/next-steps" className="our-story__cta-btn our-story__cta-btn--secondary">
+        <Link href="/growth-track" className="our-story__cta-btn our-story__cta-btn--secondary">
           Growth Track
         </Link>
       </div>

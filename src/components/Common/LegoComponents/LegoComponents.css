@@ -1,0 +1,285 @@
+/* =====================================
+   LEGO-STYLE COMPONENTS
+   NBCFC Kids Page Theme
+   ===================================== */
+
+/* LEGO Color Variables */
+:root {
+  --lego-red: #E63946;
+  --lego-yellow: #FFBE0B;
+  --lego-blue: #3A86FF;
+  --lego-green: #06D6A0;
+  --lego-black: #1D3557;
+  --lego-white: #FFFFFF;
+  --lego-border: 3px solid #1a1a1a;
+  --lego-shadow: 4px 4px 0px 0px #1a1a1a;
+  --lego-shadow-lg: 6px 6px 0px 0px #1a1a1a;
+  --lego-radius: 12px;
+}
+
+/* =====================
+   LEGO BUTTON STYLES
+   ===================== */
+.lego-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-decoration: none;
+  border: var(--lego-border);
+  box-shadow: var(--lego-shadow);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border-radius: 8px;
+}
+
+.lego-btn:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px #1a1a1a;
+}
+
+.lego-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px 0px #1a1a1a;
+}
+
+/* Button Sizes */
+.lego-btn--sm {
+  padding: 8px 16px;
+  font-size: 12px;
+}
+
+.lego-btn--md {
+  padding: 12px 24px;
+  font-size: 14px;
+}
+
+.lego-btn--lg {
+  padding: 16px 32px;
+  font-size: 16px;
+}
+
+.lego-btn--xl {
+  padding: 18px 36px;
+  font-size: 18px;
+}
+
+/* Button Colors */
+.lego-btn--yellow {
+  background-color: var(--lego-yellow);
+  color: #1a1a1a;
+}
+
+.lego-btn--yellow:hover {
+  background-color: #ffc800;
+}
+
+.lego-btn--red {
+  background-color: var(--lego-red);
+  color: white;
+}
+
+.lego-btn--red:hover {
+  background-color: #d62839;
+}
+
+.lego-btn--blue {
+  background-color: var(--lego-blue);
+  color: white;
+}
+
+.lego-btn--blue:hover {
+  background-color: #2d74e0;
+}
+
+.lego-btn--green {
+  background-color: var(--lego-green);
+  color: #1a1a1a;
+}
+
+.lego-btn--green:hover {
+  background-color: #05c690;
+}
+
+.lego-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: var(--lego-shadow);
+}
+
+/* =====================
+   LEGO CARD STYLES
+   ===================== */
+.lego-card {
+  border: var(--lego-border);
+  border-radius: var(--lego-radius);
+  box-shadow: var(--lego-shadow-lg);
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.lego-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0px 0px #1a1a1a;
+}
+
+/* Card Colors */
+.lego-card--yellow {
+  background-color: var(--lego-yellow);
+}
+
+.lego-card--red {
+  background-color: var(--lego-red);
+}
+
+.lego-card--blue {
+  background-color: var(--lego-blue);
+}
+
+.lego-card--green {
+  background-color: var(--lego-green);
+}
+
+/* Card with studs */
+.lego-card--studs::before {
+  content: '';
+  display: block;
+  height: 12px;
+  background: repeating-linear-gradient(
+    90deg,
+    currentColor 0px,
+    currentColor 20px,
+    transparent 20px,
+    transparent 30px
+  );
+  opacity: 0.3;
+}
+
+/* =====================
+   STUD DIVIDER STYLES
+   ===================== */
+.stud-divider {
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.stud-divider__brick {
+  display: flex;
+  gap: 0;
+  border: var(--lego-border);
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: var(--lego-shadow);
+}
+
+.stud-divider__stud {
+  width: 30px;
+  height: 30px;
+  background-color: currentColor;
+  border-radius: 50%;
+  margin: 5px 10px;
+  box-shadow: inset 0 -4px 0 rgba(0, 0, 0, 0.2);
+}
+
+.stud-divider--yellow {
+  background-color: var(--lego-yellow);
+  color: var(--lego-yellow);
+}
+
+.stud-divider--red {
+  background-color: var(--lego-red);
+  color: var(--lego-red);
+}
+
+.stud-divider--blue {
+  background-color: var(--lego-blue);
+  color: var(--lego-blue);
+}
+
+.stud-divider--green {
+  background-color: var(--lego-green);
+  color: var(--lego-green);
+}
+
+/* Brick studs pattern for backgrounds */
+.brick-studs {
+  background-image: radial-gradient(circle, rgba(0,0,0,0.15) 8px, transparent 8px);
+  background-size: 30px 30px;
+}
+
+/* =====================
+   LEGO TYPOGRAPHY
+   ===================== */
+.lego-title {
+  font-family: 'Montserrat', 'Poppins', sans-serif;
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.lego-text-stroke-yellow {
+  -webkit-text-stroke: 2px var(--lego-yellow);
+  color: transparent;
+}
+
+.lego-text-stroke-red {
+  -webkit-text-stroke: 2px var(--lego-red);
+  color: transparent;
+}
+
+/* =====================
+   ANIMATIONS
+   ===================== */
+@keyframes lego-bounce {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.lego-bounce {
+  animation: lego-bounce 3s ease-in-out infinite;
+}
+
+@keyframes lego-float {
+  0%, 100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(2deg);
+  }
+}
+
+.lego-float {
+  animation: lego-float 4s ease-in-out infinite;
+}
+
+/* =====================
+   RESPONSIVE ADJUSTMENTS
+   ===================== */
+@media (max-width: 768px) {
+  .lego-btn--xl {
+    padding: 14px 28px;
+    font-size: 16px;
+  }
+  
+  .lego-btn--lg {
+    padding: 12px 24px;
+    font-size: 14px;
+  }
+  
+  .stud-divider__stud {
+    width: 24px;
+    height: 24px;
+    margin: 3px 6px;
+  }
+}

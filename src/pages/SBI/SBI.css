@@ -37,10 +37,10 @@
 
 .sbi section[id] { scroll-margin-top: 5rem; }
 
-/* Timeline Nav */
+/* Timeline Nav (extra‑large desktop only to avoid overlap) */
 .sbi-timeline-nav { display: none; }
 
-@media (min-width: 1024px) {
+@media (min-width: 1600px) {
   .sbi-timeline-nav {
     display: block;
     position: fixed;
@@ -93,15 +93,20 @@
   padding: 2rem;
 }
 
-/* Hero */
+/* Hero (Elevation-style) */
 .sbi__hero {
   position: relative;
-  height: 70vh;
-  min-height: 500px;
+  height: 90vh;
+  height: 90dvh;
+  min-height: 560px;
+  max-height: 900px;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   overflow: hidden;
+  overflow: hidden;
+  padding: 0 0 clamp(3rem, 8vw, 5rem);
+  box-sizing: border-box;
   margin-bottom: 4rem;
 }
 
@@ -115,31 +120,68 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 30%;
+  object-position: center 100%;
 }
+
+@media (max-width: 768px) {
+  .sbi__hero {
+    min-height: 420px;
+    height: 70vh;
+    height: 70dvh;
+  }
+  .sbi__hero-image {
+    object-position: center 75%;
+  }
+}
+
 
 .sbi__hero-overlay {
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
-  background: linear-gradient(135deg, rgba(13, 33, 55, 0.85) 0%, rgba(30, 58, 95, 0.6) 50%, rgba(13, 33, 55, 0.9) 100%);
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.88) 100%);
   z-index: 2;
 }
 
 .sbi__hero-content {
   position: relative;
   z-index: 3;
-  text-align: center;
-  color: white;
-  max-width: 900px;
-  padding: 0 1.5rem;
-  width: 100%;
-  margin: 0 auto;
   display: flex;
   flex-direction: column;
-  align-items: center;
+  align-items: flex-start;
+  gap: 1.5rem;
+  text-align: left;
+  color: white;
+  max-width: 1200px;
+  padding: 0 1.75rem;
+  width: 100%;
 }
 
-.sbi__hero-text { width: 100%; }
+.sbi__hero-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .sbi__hero-content {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 767px) {
+  .sbi__hero-content {
+    align-items: center;
+    text-align: center;
+  }
+  .sbi__hero-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .sbi__hero-badge-img { margin-left: auto; margin-right: auto; }
+  .sbi__hero-buttons { width: 100%; justify-content: center; }
+}
 
 .sbi__hero-badge-img {
   display: block;
@@ -147,7 +189,7 @@
   height: auto;
   width: auto;
   max-width: 180px;
-  margin: 0 auto 1rem;
+  margin: 0 0 1rem;
   object-fit: contain;
 }
 
@@ -162,53 +204,63 @@
   text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
 }
 
+/* Hero title only: Soccer League College (higher specificity than .sbi h1) */
+h1.sbi__hero-title {
+  font-family: var(--sbi-font);
+}
+
 .sbi__hero-subtitle {
   font-size: clamp(1rem, 2vw, 1.2rem);
   line-height: 1.6;
   opacity: 0.95;
-  margin-bottom: 2rem;
+  margin: 0;
   text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.5);
 }
 
 .sbi__hero-buttons {
   display: flex;
   gap: 1rem;
-  justify-content: center;
+  justify-content: flex-end;
   flex-wrap: wrap;
+  flex-shrink: 0;
 }
 
 .sbi__hero-btn {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 14px 28px;
+  min-height: 48px;
   font-family: 'Poppins', sans-serif;
   font-weight: 600;
   font-size: 1rem;
-  border-radius: 12px;
+  border-radius: 999px;
   text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   transition: all 0.3s ease;
 }
 
 .sbi__hero-btn--primary {
-  background: var(--sbi-accent);
-  color: var(--sbi-dark);
-  border: 2px solid var(--sbi-accent);
+  background: #c9a227;
+  color: #10263f;
+  border: none;
 }
 
 .sbi__hero-btn--primary:hover {
-  background: var(--sbi-accent-light);
-  border-color: var(--sbi-accent-light);
-  color: var(--sbi-dark);
+  filter: brightness(1.1);
+  transform: translateY(-1px);
 }
 
 .sbi__hero-btn--secondary {
-  background: transparent;
-  color: white;
-  border: 2px solid rgba(255, 255, 255, 0.8);
+  background: #10263f;
+  color: #c9a227;
+  border: none;
 }
 
 .sbi__hero-btn--secondary:hover {
-  background: rgba(255, 255, 255, 0.15);
-  border-color: white;
+  filter: brightness(1.15);
+  transform: translateY(-1px);
 }
 
 /* Section Titles */
@@ -515,6 +567,7 @@
   border: 2px solid rgba(201, 162, 39, 0.3);
   transition: all 0.4s ease;
   height: 400px;
+  background: rgba(0, 0, 0, 0.25);
 }
 
 .sbi__gallery-slide-wrapper:hover {
@@ -526,31 +579,13 @@
 .sbi__gallery-slide-image {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: center;
   display: block;
   transition: transform 0.4s ease;
 }
 
 .sbi__gallery-slide-wrapper:hover .sbi__gallery-slide-image { transform: scale(1.08); }
-
-.sbi__gallery-slide-overlay {
-  position: absolute;
-  bottom: 0; left: 0; right: 0;
-  padding: 2rem;
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.7) 50%, transparent 100%);
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-
-.sbi__gallery-slide-wrapper:hover .sbi__gallery-slide-overlay { opacity: 1; }
-
-.sbi__gallery-slide-caption {
-  margin: 0;
-  color: #fff;
-  font-size: 1.125rem;
-  font-weight: 600;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
-}
 
 .sbi__gallery-dots {
   display: flex;
@@ -1471,7 +1506,6 @@
 }
 
 @media (max-width: 768px) {
-  .sbi__hero { height: 60vh; min-height: 400px; }
   .sbi__container { padding: 1.5rem; }
   .sbi__hero-buttons {
     flex-direction: column;
@@ -1499,6 +1533,14 @@
   .sbi__container { padding: 1rem; }
   .sbi__section { margin-bottom: 3rem; }
   .sbi__section-title { font-size: 36px; }
+  .sbi__hero {
+    min-height: 360px;
+    height: 65vh;
+    height: 65dvh;
+  }
+  .sbi__hero-image {
+    object-position: center 70%;
+  }
   .sbi__hero-content { padding: 0 1rem; }
   .sbi__hero-buttons { gap: 0.625rem; }
   .sbi__hero-btn {

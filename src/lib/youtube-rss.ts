@@ -19,12 +19,21 @@ export interface YouTubeVideoFromRSS {
  * No API key needed for RSS.
  */
 function getChannelId(): string | null {
-  const id = process.env.YOUTUBE_CHANNEL_ID || process.env.NEXT_PUBLIC_YOUTUBE_CHANNEL_ID;
-  if (!id || typeof id !== 'string') return null;
-  const trimmed = id.trim();
-  // RSS requires the actual channel ID (e.g. UCxxxxxxxxxx), not @handle
+  const raw = process.env.YOUTUBE_CHANNEL_ID || process.env.NEXT_PUBLIC_YOUTUBE_CHANNEL_ID;
+  if (!raw || typeof raw !== 'string') return null;
+
+  const trimmed = raw.trim();
   if (!trimmed) return null;
-  return trimmed;
+
+  // Accept either a direct channel ID or any string containing one (URLs, pasted text, etc.).
+  const directMatch = trimmed.match(/^(UC[\w-]{22})$/);
+  if (directMatch) return directMatch[1];
+
+  const embeddedMatch = trimmed.match(/(UC[\w-]{22})/);
+  if (embeddedMatch) return embeddedMatch[1];
+
+  // RSS requires a real UC... channel ID (not @handle).
+  return null;
 }
 
 /**

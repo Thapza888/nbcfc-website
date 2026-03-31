@@ -1,0 +1,608 @@
+.worship{
+  min-height:100vh;
+  background:var(--bg-primary);
+  color:var(--text-primary);
+  font-family:Poppins,sans-serif;
+  overflow-x:hidden;
+  position:relative;
+}
+
+.worship:before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:radial-gradient(ellipse 80% 50% at 50% -20%,rgba(69,135,135,0.15) 0,transparent 50%),radial-gradient(ellipse 60% 40% at 80% 60%,rgba(93,156,126,0.08) 0,transparent 50%),radial-gradient(ellipse 50% 30% at 20% 80%,rgba(69,135,135,0.06) 0,transparent 50%);
+}
+
+.worship__main{width:100%;position:relative;z-index:1}
+
+.worship section[id]{scroll-margin-top:5rem}
+
+.worship__container{
+  max-width:1100px;
+  margin:0 auto;
+  padding:0 1.75rem;
+  width:100%;
+  box-sizing:border-box;
+}
+
+.worship-timeline-nav{display:none}
+
+@media (min-width:1440px){
+  .worship-timeline-nav{
+    display:flex;
+    flex-direction:column;
+    position:fixed;
+    top:50%;
+    right:28px;
+    transform:translateY(-50%) translateX(16px);
+    z-index:90;
+    background:rgba(20,20,20,0.72);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:14px;
+    padding:18px 16px 18px 14px;
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    box-shadow:0 8px 32px rgba(0,0,0,0.45),inset 0 0 0 1px rgba(69,135,135,0.08);
+    opacity:0;
+    visibility:hidden;
+    pointer-events:none;
+    transition:opacity 0.35s ease,visibility 0.35s ease,transform 0.35s ease;
+  }
+
+  .worship-timeline-nav--visible{
+    opacity:1;
+    visibility:visible;
+    pointer-events:auto;
+    transform:translateY(-50%) translateX(0);
+  }
+
+  .worship-timeline-nav__track{
+    position:absolute;
+    left:21px;
+    top:18px;
+    bottom:18px;
+    width:1px;
+    background:linear-gradient(180deg,transparent,rgba(255,255,255,0.12) 15%,rgba(255,255,255,0.12) 85%,transparent);
+    pointer-events:none;
+  }
+
+  .worship-timeline-nav__list{
+    list-style:none;
+    margin:0;
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    gap:2px;
+    position:relative;
+  }
+
+  .worship-timeline-nav__item{margin:0}
+
+  .worship-timeline-nav__link{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    width:100%;
+    min-height:34px;
+    padding:5px 6px 5px 0;
+    background:none;
+    border:none;
+    cursor:pointer;
+    text-align:left;
+    border-radius:8px;
+    font-family:Poppins,sans-serif;
+    -webkit-tap-highlight-color:transparent;
+    transition:background 0.18s ease;
+    color:inherit;
+  }
+
+  .worship-timeline-nav__link:hover{
+    background:rgba(69,135,135,0.1);
+  }
+
+  .worship-timeline-nav__link:focus-visible{
+    outline:2px solid var(--nbcfc-primary);
+    outline-offset:2px;
+  }
+
+  .worship-timeline-nav__dot{
+    flex-shrink:0;
+    width:8px;
+    height:8px;
+    border-radius:50%;
+    background:rgba(255,255,255,0.22);
+    border:1.5px solid rgba(255,255,255,0.28);
+    transition:background 0.22s ease,border-color 0.22s ease,transform 0.22s ease,box-shadow 0.22s ease;
+    position:relative;
+    z-index:1;
+  }
+
+  .worship-timeline-nav__link:hover .worship-timeline-nav__dot{
+    background:rgba(69,135,135,0.55);
+    border-color:var(--nbcfc-primary);
+    transform:scale(1.25);
+  }
+
+  .worship-timeline-nav__link--active .worship-timeline-nav__dot{
+    background:var(--nbcfc-primary);
+    border-color:var(--nbcfc-primary);
+    transform:scale(1.35);
+    box-shadow:0 0 0 3px rgba(69,135,135,0.25),0 0 10px rgba(69,135,135,0.4);
+  }
+
+  .worship-timeline-nav__label{
+    font-size:0.75rem;
+    font-weight:500;
+    color:rgba(255,255,255,0.5);
+    line-height:1.25;
+    white-space:nowrap;
+    transition:color 0.18s ease,font-weight 0.18s ease;
+  }
+
+  .worship-timeline-nav__link:hover .worship-timeline-nav__label{
+    color:rgba(255,255,255,0.85);
+  }
+
+  .worship-timeline-nav__link--active .worship-timeline-nav__label{
+    color:#ffffff;
+    font-weight:600;
+    font-size:0.8125rem;
+  }
+}
+
+.light .worship-timeline-nav{
+  background:rgba(255,255,255,0.92);
+  border-color:rgba(69,135,135,0.2);
+  box-shadow:0 8px 32px rgba(0,0,0,0.12),inset 0 0 0 1px rgba(69,135,135,0.1);
+}
+
+.light .worship-timeline-nav__track{
+  background:linear-gradient(180deg,transparent,rgba(69,135,135,0.2) 15%,rgba(69,135,135,0.2) 85%,transparent);
+}
+
+.light .worship-timeline-nav__label{
+  color:var(--text-secondary);
+}
+
+.light .worship-timeline-nav__link--active .worship-timeline-nav__label,
+.light .worship-timeline-nav__link:hover .worship-timeline-nav__label{
+  color:var(--text-primary);
+  font-weight:600;
+}
+
+.worship__hero{
+  position:relative;
+  height:90vh;
+  height:90dvh;
+  min-height:560px;
+  max-height:900px;
+  display:flex;
+  align-items:flex-end;
+  justify-content:center;
+  overflow:hidden;
+  padding:0 0 clamp(3rem,8vw,5rem);
+  box-sizing:border-box;
+}
+
+.worship__hero-bg{
+  position:absolute;
+  inset:0;
+  z-index:0;
+}
+
+.worship__hero-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 40%;
+}
+
+.worship__hero-overlay{
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,0.2) 0,rgba(0,0,0,0.45) 40%,rgba(0,0,0,0.88));
+  z-index:1;
+}
+
+.worship__hero-bg:after{
+  content:"";
+  position:absolute;
+  inset:-20%;
+  z-index:1;
+  background:radial-gradient(ellipse 60% 40% at 50% 80%,rgba(69,135,135,0.2) 0,transparent 60%);
+  animation:worshipHeroGlow 8s ease-in-out infinite;
+  pointer-events:none;
+}
+
+@keyframes worshipHeroGlow{
+  0%,to{opacity:0.6;transform:scale(1)}
+  50%{opacity:1;transform:scale(1.05)}
+}
+
+.worship__hero-content{
+  position:relative;
+  z-index:2;
+  display:flex;
+  flex-direction:column;
+  align-items:flex-start;
+  gap:1.5rem;
+  text-align:left;
+  padding:0 1.75rem;
+  max-width:1200px;
+  width:100%;
+}
+
+@media (min-width:768px){
+  .worship__hero-content{
+    flex-direction:row;
+    align-items:flex-end;
+    justify-content:space-between;
+  }
+}
+
+@media (max-width:767px){
+  .worship__hero-content{
+    align-items:center;
+    text-align:center;
+  }
+  .worship__hero-text{display:flex;flex-direction:column;align-items:center;}
+  .worship__hero-cta{width:100%;justify-content:center;}
+  .worship__hero-btn{width:100%;max-width:300px;box-sizing:border-box;}
+}
+
+.worship__hero-eyebrow{
+  display:inline-block;
+  font-family:Poppins,sans-serif;
+  font-size:0.78rem;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:0.14em;
+  color:var(--nbcfc-secondary);
+  margin-bottom:0.5rem;
+  padding:5px 16px;
+  border:1px solid rgba(93,156,126,0.45);
+  border-radius:100px;
+  background:rgba(93,156,126,0.1);
+}
+
+.worship__hero-title{
+  font-family:Montserrat,sans-serif;
+  font-size:clamp(2.2rem,5.5vw,4rem);
+  font-weight:800;
+  line-height:1.1;
+  margin:0 0 0.75rem;
+  letter-spacing:-0.02em;
+  text-shadow:0 4px 24px rgba(0,0,0,0.4);
+  color:#fff;
+}
+
+.worship__hero-subtitle{
+  font-family:Poppins,sans-serif;
+  font-size:clamp(1rem,2vw,1.2rem);
+  line-height:1.6;
+  color:rgba(255,255,255,0.9);
+  margin:0;
+  text-shadow:0 2px 8px rgba(0,0,0,0.3);
+}
+
+.worship__hero-cta{
+  display:flex;
+  flex-wrap:wrap;
+  gap:1rem;
+  justify-content:flex-end;
+  flex-shrink:0;
+}
+
+.worship__hero-btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:48px;
+  padding:12px 28px;
+  font-family:Poppins,sans-serif;
+  font-size:0.95rem;
+  font-weight:600;
+  border-radius:999px;
+  text-decoration:none;
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+  transition:transform 0.2s ease,filter 0.2s ease;
+}
+
+.worship__hero-btn--primary{
+  background:#fff;
+  color:var(--nbcfc-primary);
+  border:none;
+}
+
+.worship__hero-btn--primary:hover{
+  filter:brightness(0.98);
+  transform:translateY(-1px);
+}
+
+.worship__hero-btn--secondary{
+  background:var(--nbcfc-primary);
+  color:#fff;
+  border:none;
+}
+
+.worship__hero-btn--secondary:hover{
+  filter:brightness(1.12);
+  transform:translateY(-2px);
+  box-shadow:0 8px 24px rgba(69,135,135,0.4);
+}
+
+.worship__hero-btn:focus-visible{
+  outline:2px solid var(--nbcfc-primary);
+  outline-offset:3px;
+}
+
+.worship__section{padding:4rem 0;border-bottom:1px solid var(--border-color);}
+.worship__section:last-of-type{border-bottom:none;}
+
+.worship__section-title{
+  font-family:Montserrat,sans-serif;
+  font-size:clamp(1.6rem,4vw,2.4rem);
+  font-weight:800;
+  color:var(--nbcfc-primary);
+  text-align:center;
+  margin:0 0 1rem;
+  line-height:1.2;
+  letter-spacing:-0.02em;
+}
+
+.worship__section-intro{
+  font-family:Poppins,sans-serif;
+  font-size:clamp(0.95rem,1.8vw,1.1rem);
+  color:var(--text-secondary);
+  text-align:center;
+  max-width:640px;
+  margin:0 auto;
+  line-height:1.7;
+}
+
+.worship__about .worship__section-intro{margin-bottom:2.5rem;}
+
+.worship__stats{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:2rem 3rem;
+}
+
+.worship__stat{text-align:center;}
+
+.worship__stat-number{
+  display:block;
+  font-family:Montserrat,sans-serif;
+  font-size:clamp(2rem,4vw,2.75rem);
+  font-weight:800;
+  color:var(--nbcfc-primary);
+  line-height:1.1;
+  letter-spacing:-0.02em;
+}
+
+.worship__stat-label{
+  font-size:0.9rem;
+  font-weight:500;
+  color:var(--text-secondary);
+  text-transform:uppercase;
+  letter-spacing:0.06em;
+}
+
+.worship__albums{background:var(--bg-secondary);}
+
+.worship__albums-intro{margin-bottom:2rem;}
+
+.worship__albums-grid{
+  list-style:none;
+  margin:0 0 2rem;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;
+}
+
+@media (max-width:767px){
+  .worship__albums-grid{grid-template-columns:1fr;gap:1rem;}
+}
+
+.worship__album-card{margin:0;}
+
+.worship__album-placeholder{
+  background:var(--card-bg,rgba(255,255,255,0.04));
+  border:1px solid var(--border-color);
+  border-radius:16px;
+  padding:2rem 1.5rem;
+  min-height:160px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  transition:border-color 0.25s ease,box-shadow 0.25s ease,transform 0.25s ease;
+}
+
+.worship__album-placeholder:hover{
+  border-color:rgba(69,135,135,0.4);
+  box-shadow:0 12px 40px rgba(0,0,0,0.15),0 0 0 1px rgba(69,135,135,0.15);
+  transform:translateY(-4px);
+}
+
+.worship__album-title{
+  font-family:Montserrat,sans-serif;
+  font-size:1.15rem;
+  font-weight:700;
+  color:var(--nbcfc-primary);
+  margin-bottom:0.35rem;
+}
+
+.worship__album-sub{
+  font-size:0.85rem;
+  color:var(--text-secondary);
+}
+
+.worship__albums-cta{text-align:center;}
+
+.worship__more{margin-top:3rem;}
+
+.worship__more-title{
+  font-family:Montserrat,sans-serif;
+  font-size:clamp(1.15rem,2.4vw,1.5rem);
+  font-weight:700;
+  color:var(--text-primary);
+  margin:0 0 1.25rem;
+}
+
+.worship__more-row{
+  display:flex;
+  gap:1.25rem;
+  overflow-x:auto;
+  padding-bottom:0.5rem;
+  scrollbar-width:thin;
+}
+
+.worship__more-row::-webkit-scrollbar{height:6px;}
+.worship__more-row::-webkit-scrollbar-track{background:transparent;}
+.worship__more-row::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.25);border-radius:999px;}
+
+.light .worship__more-row::-webkit-scrollbar-thumb{background:rgba(0,0,0,0.2);}
+
+.worship__more-card{flex:0 0 auto;width:160px;}
+
+.worship__more-cover-wrap{
+  border-radius:16px;
+  overflow:hidden;
+  box-shadow:0 10px 35px rgba(0,0,0,0.38);
+  transition:transform 0.2s ease,box-shadow 0.25s ease;
+}
+
+.worship__more-cover{display:block;width:100%;height:auto;}
+
+.worship__more-card:hover .worship__more-cover-wrap{
+  transform:translateY(-4px);
+  box-shadow:0 18px 45px rgba(0,0,0,0.5);
+}
+
+.worship__more-meta{margin-top:0.6rem;}
+
+.worship__more-name{
+  display:block;
+  font-size:0.9rem;
+  font-weight:600;
+  color:var(--text-primary);
+}
+
+.worship__more-sub{
+  display:block;
+  font-size:0.8rem;
+  color:var(--text-secondary);
+}
+
+.worship__listen{position:relative;background:linear-gradient(180deg,var(--bg-primary) 0,rgba(20,25,28,0.98) 50%,var(--bg-primary) 100%);overflow:hidden;}
+
+.worship__listen-bg{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse 100% 60% at 50% 50%,rgba(69,135,135,0.12) 0,transparent 55%),radial-gradient(ellipse 80% 50% at 20% 80%,rgba(93,156,126,0.08) 0,transparent 50%);pointer-events:none;}
+
+.worship__listen .worship__container{position:relative;z-index:1;}
+
+.worship__listen-title{text-shadow:0 0 40px rgba(69,135,135,0.3);}
+
+.worship__listen-intro{margin-bottom:2.5rem;}
+
+.worship__platforms{
+  list-style:none;
+  padding:0;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:1.25rem;
+  max-width:900px;
+  margin:0 auto 2rem;
+}
+
+@media (max-width:767px){
+  .worship__platforms{grid-template-columns:1fr;gap:1rem;}
+}
+
+.worship__platform-item{margin:0;}
+
+.worship__platform-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:0.75rem;
+  min-height:56px;
+  padding:1rem 1.5rem;
+  border-radius:16px;
+  text-decoration:none;
+  font-family:Poppins,sans-serif;
+  font-weight:600;
+  font-size:1rem;
+  color:#fff;
+  border:none;
+  transition:transform 0.2s ease,box-shadow 0.25s ease,filter 0.25s ease;
+  box-shadow:0 4px 20px rgba(0,0,0,0.25);
+}
+
+.worship__platform-btn:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 12px 32px rgba(0,0,0,0.35);filter:brightness(1.08);}
+
+.worship__platform-btn:focus-visible{outline:2px solid currentColor;outline-offset:3px;}
+
+.worship__platform-icon{width:28px;height:28px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+.worship__platform-btn--apple{background:linear-gradient(135deg,#fa233b,#c41e3a);color:#fff;}
+
+.worship__platform-btn--apple:hover{box-shadow:0 12px 32px rgba(250,35,59,0.45);}
+
+.worship__platform-btn--spotify{background:linear-gradient(135deg,#1db954,#1ed760);color:#fff;}
+
+.worship__platform-btn--spotify:hover{box-shadow:0 12px 32px rgba(29,185,84,0.45);}
+
+.worship__platform-btn--youtube{background:linear-gradient(135deg,#ff0000,#cc0000);color:#fff;}
+
+.worship__platform-btn--youtube:hover{box-shadow:0 12px 32px rgba(255,0,0,0.45);}
+
+.worship__listen-actions{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;}
+
+.worship__cta-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 28px;font-family:Poppins,sans-serif;font-size:0.95rem;font-weight:600;border-radius:999px;text-decoration:none;text-transform:uppercase;letter-spacing:0.06em;transition:transform 0.2s ease,filter 0.2s ease;}
+
+.worship__cta-btn--primary{background:var(--nbcfc-primary);color:#fff;border:none;}
+
+.worship__cta-btn--primary:hover{filter:brightness(1.08);transform:translateY(-1px);}
+
+.worship__cta-btn--secondary{background:transparent;color:var(--nbcfc-primary);border:2px solid var(--nbcfc-primary);}
+
+.worship__cta-btn--secondary:hover{background:rgba(69,135,135,0.12);transform:translateY(-1px);}
+
+.worship__cta-btn:focus-visible{outline:2px solid var(--nbcfc-primary);outline-offset:3px;}
+
+.worship__quick-title{font-size:clamp(1.35rem,3.5vw,1.75rem);margin-bottom:1.5rem;}
+
+.worship__quick-nav{display:flex;justify-content:center;}
+
+.worship__quick-list{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:0.75rem 1.5rem;}
+
+.worship__quick-link{font-family:Poppins,sans-serif;font-size:1rem;font-weight:500;color:var(--nbcfc-primary);text-decoration:none;padding:0.35rem 0;border-bottom:1px solid transparent;transition:border-color 0.2s ease,color 0.2s ease;}
+
+.worship__quick-link:hover{border-bottom-color:var(--nbcfc-primary);color:var(--text-primary);}
+
+.worship .worship__section-intro{color:rgba(255,255,255,0.65);}
+
+.light .worship .worship__section-intro,
+.light .worship .worship__stat-label{color:var(--text-secondary);}
+
+@media (max-width:767px){
+  .worship__section{padding:3rem 0;}
+}
+
+@media (max-width:480px){
+  .worship__section{padding:2.5rem 0;}
+  .worship__listen-actions{flex-direction:column;align-items:center;}
+  .worship__cta-btn{width:100%;max-width:280px;}
+  .worship__stats{gap:1.5rem 2rem;}
+}

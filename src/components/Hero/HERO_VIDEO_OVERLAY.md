@@ -19,7 +19,7 @@
     {videoFailed && <div class="hero__background-image" />}   ← fallback image
     <div class="hero__video-wrapper">
       <video class="hero__video"
-        src="/hero.mp4"
+        src="/hero-timeline.mp4"
         poster={HERO_IMAGE_URL}
         autoPlay muted loop playsInline
         onError → setVideoFailed(true)

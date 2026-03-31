@@ -11,9 +11,10 @@ const FALLBACK_IMAGE = 'https://images.squarespace-cdn.com/content/66866fed2ede4
 
 function EventDetail() {
   const params = useParams();
-  const id = params?.id;
-  const ev = id ? events.find((e) => e.id === id) : null;
-  useAnalytics(`EventDetail:${id}`);
+  const rawId = params?.id;
+  const routeId = typeof rawId === 'string' ? decodeURIComponent(rawId) : '';
+  const ev = routeId ? events.find((e) => e.id === routeId || e.slug === routeId) : null;
+  useAnalytics(`EventDetail:${routeId || 'unknown'}`);
 
   if (!ev) {
     return (
@@ -42,7 +43,7 @@ function EventDetail() {
           <div className="events__detail-media">
             <img
               src={imageSrc}
-              alt=""
+              alt={ev.name || ''}
               className="events__detail-image"
               loading="eager"
               onError={handleImageError}

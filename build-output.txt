@@ -1,0 +1,137 @@
+
+> nbcfc-website@1.0.0 build
+> prisma generate && next build
+
+Environment variables loaded from .env
+Prisma schema loaded from prisma\schema.prisma
+
+Γ£ö Generated Prisma Client (v6.19.0) to .\node_modules\@prisma\client in 91ms
+
+Start by importing your Prisma Client (See: https://pris.ly/d/importing-client)
+
+Tip: Need your database queries to be 1000x faster? Accelerate offers you that and more: https://pris.ly/tip-2-accelerate
+
+   Γû▓ Next.js 15.5.7
+   - Environments: .env.local, .env
+
+   Creating an optimized production build ...
+ Γ£ô Compiled successfully in 4.3s
+   Skipping validation of types
+   Skipping linting
+   Collecting page data ...
+ΓÜá∩╕Å YouTube API key not found. YouTube integration will not work.
+≡ƒÆí Add YOUTUBE_API_KEY to your .env.local file
+ΓÜá∩╕Å YouTube API key not found. YouTube integration will not work.
+≡ƒÆí Add YOUTUBE_API_KEY to your .env.local file
+   Generating static pages (0/62) ...
+ΓÜá∩╕Å YouTube API key not found. YouTube integration will not work.
+≡ƒÆí Add YOUTUBE_API_KEY to your .env.local file
+   Generating static pages (15/62) 
+   Generating static pages (30/62) 
+   Generating static pages (46/62) 
+ Γ£ô Generating static pages (62/62)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                  Size  First Load JS
+Γöî Γùï /                                     7.06 kB         149 kB
+Γö£ Γùï /_not-found                             176 B         102 kB
+Γö£ Γùï /about                                4.27 kB         143 kB
+Γö£ Γùï /about/pastors                        1.55 kB         140 kB
+Γö£ Γùï /about/story                          3.23 kB         151 kB
+Γö£ ╞Æ /api/events                             144 B         102 kB
+Γö£ ╞Æ /api/ministries                         144 B         102 kB
+Γö£ ╞Æ /api/sermons                            144 B         102 kB
+Γö£ ╞Æ /api/youtube                            144 B         102 kB
+Γö£ ╞Æ /api/youtube/test                       144 B         102 kB
+Γö£ Γùï /baptism                              3.78 kB         106 kB
+Γö£ Γùï /contact                              2.43 kB         104 kB
+Γö£ Γùï /easter                               2.95 kB         105 kB
+Γö£ Γùï /events                               5.19 kB         152 kB
+Γö£ ╞Æ /events/[id]                          2.26 kB         108 kB
+Γö£ Γùï /giving                               6.61 kB         145 kB
+Γö£ Γùï /groups                                 135 B         148 kB
+Γö£ Γùï /growth-track                         6.71 kB         154 kB
+Γö£ Γùï /kids                                 6.55 kB         145 kB
+Γö£ Γùï /locations                              400 B         102 kB
+Γö£ Γùï /new-building-project                 2.94 kB         108 kB
+Γö£ Γùï /next-steps                             144 B         102 kB
+Γö£ Γùï /products                               175 B         102 kB
+Γö£ Γùï /sermons                              6.29 kB         154 kB
+Γö£ ╞Æ /sermons/[id]                         2.56 kB         105 kB
+Γö£ Γùï /serving                                175 B         102 kB
+Γö£ Γùï /small-groups                           135 B         148 kB
+Γö£ Γùï /statement-of-faith                   2.28 kB         144 kB
+Γö£ Γùï /store                                  175 B         102 kB
+Γö£ Γùï /streaming                              514 B         103 kB
+Γö£ Γùï /supernatural-bible-institute          8.9 kB         153 kB
+Γö£ Γùï /visit                                8.75 kB         147 kB
+Γö£ Γùï /worship                              3.83 kB         106 kB
+Γöö Γùï /youth                                5.17 kB         152 kB
++ First Load JS shared by all              102 kB
+  Γö£ chunks/1255-642c76f13c20a3ec.js       45.5 kB
+  Γö£ chunks/4bd1b696-100b9d70ed4e49c1.js   54.2 kB
+  Γöö other shared chunks (total)           2.29 kB
+
+Route (pages)                                Size  First Load JS
+Γöî Γùï /About/About                          4.28 kB         123 kB
+Γö£   Γöö css/8396bffda5d7f079.css            4.28 kB
+Γö£ Γùï /Baptism/Baptism                      3.78 kB        85.9 kB
+Γö£   Γöö css/11c4c0a7c138b23e.css            2.06 kB
+Γö£ Γùï /Contact/Contact (380 ms)             2.43 kB        84.5 kB
+Γö£   Γöö css/f35d90fba69bb723.css              933 B
+Γö£ Γùï /Easter/Easter                        2.96 kB        85.1 kB
+Γö£   Γöö css/6e1b48713866bf0b.css            2.97 kB
+Γö£ Γùï /Events/EventDetail (381 ms)          4.21 kB        88.6 kB
+Γö£ Γùï /Events/Events (545 ms)               5.22 kB         131 kB
+Γö£ Γùï /Giving/Giving (546 ms)               6.65 kB         125 kB
+Γö£   Γöö css/3f6c4163a2ded290.css            4.67 kB
+Γö£ Γùï /Groups/Groups                        5.43 kB         126 kB
+Γö£   Γöö css/34298d70dc369f6b.css            3.82 kB
+Γö£ Γùï /Home/Home                            7.82 kB         129 kB
+Γö£   Γöö css/48d7b2433f4fcc93.css            6.34 kB
+Γö£ Γùï /Kids/Kids (544 ms)                   6.02 kB         125 kB
+Γö£   Γöö css/525a8cbb3dc5d0b8.css            3.33 kB
+Γö£ Γùï /Locations/Locations                    415 B        82.5 kB
+Γö£   Γöö css/0929a6e7199c3f33.css              507 B
+Γö£ Γùï /nbcfc-cares/NbcfcCares (380 ms)      1.96 kB        84.1 kB
+Γö£   Γöö css/3efb8e92b50788e0.css            1.23 kB
+Γö£ Γùï /NewBuilding/NewBuilding              2.96 kB        87.4 kB
+Γö£   Γöö css/174a4c71d2c2fb85.css            1.83 kB
+Γö£ Γùï /NextSteps/NextSteps (544 ms)         6.74 kB         133 kB
+Γö£   Γöö css/e03283da5be99f6c.css            14.6 kB
+Γö£ Γùï /NotFound/NotFound                      471 B        82.6 kB
+Γö£   Γöö css/2f3467b40f2995e9.css              511 B
+Γö£ Γùï /OurStory/OurStory (380 ms)           3.26 kB         129 kB
+Γö£   Γöö css/3c825f1601e79977.css            2.37 kB
+Γö£ Γùï /Pastors/Pastors (380 ms)             1.57 kB         120 kB
+Γö£   Γöö css/e335d2581b193bae.css            2.99 kB
+Γö£ Γùï /Products/Products                      362 B        82.5 kB
+Γö£   Γöö css/51ae06936636c6cf.css              450 B
+Γö£ Γùï /SBI/SBI                              8.93 kB         132 kB
+Γö£   Γöö css/d10ad5171dd032b5.css            5.34 kB
+Γö£ Γùï /Sermons/SermonDetail (380 ms)        2.59 kB        84.7 kB
+Γö£ Γùï /Sermons/Sermons (544 ms)             6.29 kB         132 kB
+Γö£   Γöö css/eb8e3df4cf9dcb6a.css            4.15 kB
+Γö£ Γùï /Serving/Serving                        374 B        82.5 kB
+Γö£   Γöö css/a100d746a6524717.css              506 B
+Γö£ Γùï /StatementOfFaith/StatementOfFaith     2.3 kB         123 kB
+Γö£   Γöö css/bc4f8baff0bd5bda.css              962 B
+Γö£ Γùï /Store/Store                            363 B        82.5 kB
+Γö£   Γöö css/d622bda9c7c0793c.css              504 B
+Γö£ Γùï /Streaming/Streaming (380 ms)           531 B        82.6 kB
+Γö£   Γöö css/453ee30b5598b96c.css              748 B
+Γö£ Γùï /Visit/Visit (548 ms)                 8.75 kB         127 kB
+Γö£   Γöö css/923c3597c2d819a1.css            4.51 kB
+Γö£ Γùï /Worship/Worship (381 ms)             3.85 kB          86 kB
+Γö£   Γöö css/f7ffd447bc3a7c5d.css            3.12 kB
+Γöö Γùï /Youth/Youth (544 ms)                 5.15 kB         131 kB
+    Γöö css/a9b3f25328f63283.css            2.53 kB
++ First Load JS shared by all             82.1 kB
+  Γö£ chunks/framework-b9fd9bcc3ecde907.js  44.8 kB
+  Γö£ chunks/main-7154d94d673ed3c2.js       34.7 kB
+  Γöö other shared chunks (total)           2.57 kB
+
+Γùï  (Static)   prerendered as static content
+╞Æ  (Dynamic)  server-rendered on demand
+

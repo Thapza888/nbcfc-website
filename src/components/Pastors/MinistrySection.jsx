@@ -1,6 +1,7 @@
 // Programmer by Thapza
 // Text-only ministry cards (no icons per brand guidelines)
 import React from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 
 const ministries = [
@@ -8,21 +9,15 @@ const ministries = [
     id: 1,
     title: 'Supernatural Ministry International',
     description: 'Founded in 2020, dedicated to empowering lives through supernatural encounters with God.',
+    href: 'https://mysmi.tv/',
+    external: true,
   },
   {
     id: 2,
-    title: 'Heartbeat Woman',
-    description: 'A ministry focused on women\'s empowerment, healing, and spiritual growth.',
-  },
-  {
-    id: 3,
-    title: 'Global Outreach',
-    description: 'Spreading the gospel and making disciples across nations through missions and evangelism.',
-  },
-  {
-    id: 4,
-    title: 'Community Care',
+    title: 'NBCFC Cares',
     description: 'Serving our local community through practical support and spiritual guidance.',
+    href: '/nbcfc-cares',
+    external: false,
   },
 ];
 
@@ -37,7 +32,7 @@ const MinistrySection = () => (
         transition={{ duration: 0.6 }}
       >
         <span className="ministry-section__label">What We Do</span>
-        <h2 id="ministries-heading" className="ministry-section__title">Our Ministries</h2>
+        <h2 id="ministries-heading" className="ministry-section__title">How We Serve</h2>
         <p className="ministry-section__subtitle">
           Serving God and our community through various focused ministries
         </p>
@@ -55,9 +50,25 @@ const MinistrySection = () => (
           >
             <h3 className="ministry-card__title">{ministry.title}</h3>
             <p className="ministry-card__description">{ministry.description}</p>
-            <a href="/about" className="ministry-card__link" aria-label={`Learn more about ${ministry.title}`}>
-              Learn more
-            </a>
+            {ministry.external ? (
+              <a
+                href={ministry.href}
+                className="ministry-card__link"
+                aria-label={`Learn more about ${ministry.title}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Learn more
+              </a>
+            ) : (
+              <Link
+                href={ministry.href}
+                className="ministry-card__link"
+                aria-label={`Learn more about ${ministry.title}`}
+              >
+                Learn more
+              </Link>
+            )}
           </motion.div>
         ))}
       </div>

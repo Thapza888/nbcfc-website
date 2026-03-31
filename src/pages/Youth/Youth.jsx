@@ -2,26 +2,37 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { useAnalytics } from '../../hooks/useAnalytics';
-import { Calendar, Users, Heart, Zap, ChevronLeft, ChevronRight, Instagram, Facebook, Youtube } from 'lucide-react';
+import { Calendar, Users, Heart, Zap, ChevronLeft, ChevronRight, Instagram, Facebook, Youtube, Link as LinkIcon, MessageCircle } from 'lucide-react';
 import './Youth.css';
 
-const HERO_IMAGE = 'https://res.cloudinary.com/drto6ifro/image/upload/v1745498303/GetAttachmentThumbnail_1_rdpn51.webp';
+const HERO_IMAGE = 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772721311/634862106_1293418779477518_2585440309008190660_n_yfltfs.jpg';
 const LEADERS_IMAGE = 'https://res.cloudinary.com/drto6ifro/image/upload/v1729328259/optimized_image_23_wjwobz.webp';
 
-/* Gallery images – replace with your 418 Youth photos */
+/* Gallery images – 418 Youth moments */
 const GALLERY_IMAGES = [
-  { src: 'https://res.cloudinary.com/drto6ifro/image/upload/v1745498303/GetAttachmentThumbnail_1_rdpn51.webp', alt: '418 Youth gathering' },
-  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:best,ar_16:9,c_fill,w_1200/v1756278170/1E6A7656_yzkt5m.webp', alt: '418 Youth in worship' },
-  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:best,ar_16:9,c_fill,w_1200/v1753692235/1E6A1297_qrjcbi.webp', alt: '418 Youth community' },
-  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:best,ar_16:9,c_fill,w_1200/v1756278171/1E6A7552_s25hba.webp', alt: '418 Youth ministry' },
+  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772721311/634052792_1293419002810829_2471137089335118502_n_scgxh4.jpg', alt: '418 Youth group moment 1' },
+  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772721311/634862106_1293418779477518_2585440309008190660_n_yfltfs.jpg', alt: '418 Youth group moment 2' },
+  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772721311/636030042_1294825929336803_8649256477691605068_n_dhwaxs.jpg', alt: '418 Youth group moment 3' },
+  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772721311/634052974_1293418992810830_1565594234861054047_n_a9gcz0.jpg', alt: '418 Youth group moment 4' },
+  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772721311/634053035_1293419146144148_9215429311559723250_n_zpjxvp.jpg', alt: '418 Youth group moment 5' },
+  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772721310/634639118_1293418866144176_2642423778736645335_n_vcuing.jpg', alt: '418 Youth group moment 6' },
+  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772721305/634844647_1293418796144183_9165784866037082235_n_c4vwjq.jpg', alt: '418 Youth group moment 7' },
+  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772721294/634258756_1293419119477484_1140368694189058457_n_ba9bkn.jpg', alt: '418 Youth group moment 8' },
+  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772721284/634356372_1293419126144150_5790577281878304082_n_f9vyq3.jpg', alt: '418 Youth group moment 9' },
 ];
 
 const SOCIAL_LINKS = [
-  { label: 'Instagram', href: 'https://www.instagram.com/nbcfc_online/', icon: Instagram },
-  { label: 'Facebook', href: 'https://www.facebook.com/NBCFConline', icon: Facebook },
-  { label: 'YouTube', href: 'https://www.youtube.com/@NBCFConline', icon: Youtube },
+  {
+    label: 'All 418 Youth Links',
+    href: 'https://linktr.ee/418YTH?utm_source=ig&utm_medium=social&utm_content=link_in_bio&fbclid=PAZXh0bgNhZW0CMTEAc3J0YwZhcHBfaWQMMjU2MjgxMDQwNTU4AAGndYOptHsuo3FeY5Twogkx9xoeRAMj5nGVLD-iGqiJkmyOJ3GHyRAGqohPQKI_aem_yOFM9by9TXlRtkJ8FuMLJQ',
+    icon: LinkIcon,
+  },
+  { label: 'Threads', href: 'https://www.threads.com/@418yth', icon: MessageCircle },
+  { label: 'Instagram', href: 'https://www.instagram.com/418yth', icon: Instagram },
+  { label: 'YouTube', href: 'https://www.youtube.com/results?search_query=418+yth', icon: Youtube },
 ];
 
 /* Update with your church banking details for 418 Youth giving */
@@ -39,16 +50,31 @@ const heroContentTransition = {
   transition: { duration: 0.9, delay: 0.2, ease: 'easeOut' },
 };
 
+const MotionImage = motion(Image);
+
 function YouthGallery({ images }) {
   const [current, setCurrent] = useState(0);
+  const [autoPlay, setAutoPlay] = useState(false);
   const touchRef = useRef(null);
   const next = () => setCurrent((prev) => (prev + 1) % images.length);
   const prev = () => setCurrent((prev) => (prev - 1 + images.length) % images.length);
 
   useEffect(() => {
+    const updateAutoPlay = () => {
+      if (typeof window === 'undefined') return;
+      setAutoPlay(window.matchMedia('(min-width: 768px)').matches);
+    };
+
+    updateAutoPlay();
+    window.addEventListener('resize', updateAutoPlay);
+    return () => window.removeEventListener('resize', updateAutoPlay);
+  }, []);
+
+  useEffect(() => {
+    if (!autoPlay) return;
     const t = setInterval(next, 5000);
     return () => clearInterval(t);
-  }, [images.length]);
+  }, [images.length, autoPlay]);
 
   const handleTouchStart = (e) => { touchRef.current = e.targetTouches[0].clientX; };
   const handleTouchEnd = (e) => {
@@ -72,7 +98,15 @@ function YouthGallery({ images }) {
             aria-hidden={i !== current}
             style={{ opacity: i === current ? 1 : 0, pointerEvents: i === current ? 'auto' : 'none' }}
           >
-            <img src={img.src} alt={img.alt} className="youth-page__gallery-img" loading="lazy" />
+            <Image
+              src={img.src}
+              alt={img.alt}
+              className="youth-page__gallery-img"
+              width={1200}
+              height={675}
+              loading="lazy"
+              sizes="(max-width: 768px) 100vw, 720px"
+            />
           </div>
         ))}
       </div>
@@ -105,10 +139,13 @@ function Youth() {
       {/* Hero */}
       <section className="youth-page__hero" aria-label="418 Youth">
         <div className="youth-page__hero-bg">
-          <motion.img
+          <MotionImage
             src={HERO_IMAGE}
             alt=""
             className="youth-page__hero-image"
+            fill
+            priority
+            sizes="100vw"
             initial={{ scale: 1.1, opacity: 0 }}
             animate={{ scale: 1, opacity: 0.4 }}
             transition={{ duration: 1.2, ease: 'easeOut' }}
@@ -121,18 +158,12 @@ function Youth() {
           animate={heroContentTransition.animate}
           transition={heroContentTransition.transition}
         >
-          <span className="youth-page__hero-eyebrow">Ages 12–18 · NBCFC Next Gen</span>
-          <h1 className="youth-page__hero-title">418 Youth</h1>
-          <p className="youth-page__hero-subtitle">
-            A place where young people discover their identity in Christ, grow in faith, and do life together.
-          </p>
-          <div className="youth-page__hero-buttons">
-            <Link href="/events" className="youth-page__hero-btn youth-page__hero-btn--primary">
-              See What&apos;s On
-            </Link>
-            <Link href="/visit" className="youth-page__hero-btn youth-page__hero-btn--secondary">
-              Plan Your Visit
-            </Link>
+          <div className="youth-page__hero-text">
+            <span className="youth-page__hero-eyebrow">Ages 12–18 · NBCFC Next Gen</span>
+            <h1 className="youth-page__hero-title">418 Youth</h1>
+            <p className="youth-page__hero-subtitle">
+              A place where young people discover their identity in Christ, grow in faith, and do life together.
+            </p>
           </div>
         </motion.div>
       </section>
@@ -154,11 +185,14 @@ function Youth() {
             </div>
           </div>
           <div className="youth-page__leadership-image-wrap">
-            <img
+            <Image
               src={LEADERS_IMAGE}
               alt="Ps Tshepiso and Khanyi Malahlela — 418 Youth leaders"
               className="youth-page__leadership-image"
+              width={800}
+              height={600}
               loading="lazy"
+              sizes="(max-width: 768px) 100vw, 520px"
             />
           </div>
         </div>

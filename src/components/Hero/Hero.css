@@ -1,3 +1,4 @@
+/* Hero.css - Optimized for performance */
 .hero {
   position: relative;
   height: 80vh;
@@ -11,27 +12,31 @@
   background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-secondary) 50%, var(--bg-primary) 100%);
   opacity: 1 !important;
   visibility: visible !important;
-  transition: background 0.3s ease, color 0.3s ease;
+  /* GPU acceleration for smoother scrolling */
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  will-change: transform;
 }
 
-/* Video overlay – same pattern as Elevation: video (z-index 0) → overlay (z-index 1) → content (z-index 2). Dark gradient for text legibility + brand radial for NBCFC. */
+/* Video overlay with optimized gradients */
 .hero::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(180deg, rgba(0,0,0,0.60) 0%, rgba(0,0,0,0.35) 35%, rgba(0,0,0,0.55) 100%),
-    radial-gradient(120% 60% at 50% 0%, rgba(69,135,135,0.45) 0%, rgba(93,156,126,0.35) 30%, rgba(0,0,0,0) 70%);
+    linear-gradient(180deg, rgba(0, 0, 0, 0.60) 0%, rgba(0, 0, 0, 0.35) 35%, rgba(0, 0, 0, 0.55) 100%),
+    radial-gradient(120% 60% at 50% 0%, rgba(69, 135, 135, 0.45) 0%, rgba(93, 156, 126, 0.35) 30%, transparent 70%);
   pointer-events: none;
   z-index: 1;
-  transition: background 0.3s ease;
+  /* GPU acceleration */
+  transform: translateZ(0);
+  will-change: contents;
 }
 
-/* Light mode overlay - darker overlay for better text visibility */
 .light .hero::after {
   background:
-    linear-gradient(180deg, rgba(0,0,0,0.65) 0%, rgba(0,0,0,0.50) 35%, rgba(0,0,0,0.70) 100%),
-    radial-gradient(120% 60% at 50% 0%, rgba(69,135,135,0.50) 0%, rgba(93,156,126,0.40) 30%, rgba(0,0,0,0) 70%);
+    linear-gradient(180deg, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.50) 35%, rgba(0, 0, 0, 0.70) 100%),
+    radial-gradient(120% 60% at 50% 0%, rgba(69, 135, 135, 0.50) 0%, rgba(93, 156, 126, 0.40) 30%, transparent 70%);
 }
 
 .hero__background {
@@ -45,9 +50,14 @@
 }
 
 .hero__video-wrapper {
-  position: relative;
+  position: absolute;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
+  /* GPU acceleration */
+  transform: translateZ(0);
+  will-change: transform, opacity;
 }
 
 .hero__video {
@@ -60,20 +70,20 @@
   pointer-events: none;
   object-fit: cover;
   object-position: center center;
-  transition: filter 0.3s ease;
+  /* Dim the hero media for better contrast and a professional look */
+  filter: brightness(0.62) saturate(0.9);
+  contain: strict;
 }
 
-/* Light mode - darker video for better text contrast */
+/* Light mode - optimized filter for better performance */
 .light .hero__video {
-  filter: brightness(0.6) contrast(1.1);
+  filter: brightness(0.55) saturate(0.9);
 }
 
-/* Light mode - fallback hero image */
 .light .hero__background-image {
-  filter: brightness(0.6) contrast(1.1);
+  filter: brightness(0.55) saturate(0.9);
 }
 
-/* fallback image style if needed elsewhere */
 .hero__background-image {
   position: absolute;
   top: 0;
@@ -85,8 +95,11 @@
   background-repeat: no-repeat;
   opacity: 1;
   z-index: 0;
+  /* Dim background images for better contrast */
+  filter: brightness(0.62) saturate(0.9);
+  /* GPU acceleration */
+  transform: translateZ(0);
 }
-
 
 .hero__content {
   position: relative;
@@ -101,6 +114,9 @@
   justify-content: center;
   opacity: 1 !important;
   visibility: visible !important;
+  /* GPU acceleration */
+  transform: translateZ(0);
+  will-change: transform, opacity;
 }
 
 .hero__title {
@@ -111,15 +127,16 @@
   line-height: 1.1;
   letter-spacing: -0.02em;
   text-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
-  opacity: 1 !important; /* Fallback if animation fails */
-  transform: translateY(0) !important; /* Ensure content is in correct position */
-  transition: text-shadow 0.3s ease, color 0.3s ease;
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  /* GPU acceleration */
+  transform: translateZ(0);
+  will-change: transform;
 }
 
-/* Light mode title - white text with strong shadow for visibility */
 .light .hero__title {
   color: #ffffff !important;
-  text-shadow: 0 4px 20px rgba(0,0,0,0.8), 0 2px 10px rgba(0,0,0,0.6), 0 1px 5px rgba(0,0,0,0.5), 0 0 30px rgba(0,0,0,0.4);
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8), 0 2px 10px rgba(0, 0, 0, 0.6), 0 1px 5px rgba(0, 0, 0, 0.5);
 }
 
 .hero__subtitle {
@@ -130,16 +147,17 @@
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1px;
-  opacity: 1 !important; /* Fallback if animation fails */
-  transform: translateY(0) !important; /* Ensure content is in correct position */
-  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
-  transition: color 0.3s ease, text-shadow 0.3s ease;
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+  /* GPU acceleration */
+  transform: translateZ(0);
+  will-change: transform;
 }
 
-/* Light mode subtitle - white text with strong shadow */
 .light .hero__subtitle {
   color: #ffffff !important;
-  text-shadow: 0 3px 15px rgba(0,0,0,0.7), 0 2px 8px rgba(0,0,0,0.5), 0 1px 4px rgba(0,0,0,0.4);
+  text-shadow: 0 3px 15px rgba(0, 0, 0, 0.7), 0 2px 8px rgba(0, 0, 0, 0.5), 0 1px 4px rgba(0, 0, 0, 0.4);
 }
 
 .hero__description {
@@ -149,16 +167,14 @@
   color: var(--text-secondary);
   line-height: 1.5;
   max-width: 600px;
-  opacity: 1 !important; /* Fallback if animation fails */
-  transform: translateY(0) !important; /* Ensure content is in correct position */
-  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
-  transition: color 0.3s ease, text-shadow 0.3s ease;
+  opacity: 1 !important;
+  transform: translateY(0) !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
-/* Light mode description - white text with strong shadow */
 .light .hero__description {
   color: rgba(255, 255, 255, 0.95) !important;
-  text-shadow: 0 3px 12px rgba(0,0,0,0.6), 0 2px 6px rgba(0,0,0,0.4), 0 1px 3px rgba(0,0,0,0.3);
+  text-shadow: 0 3px 12px rgba(0, 0, 0, 0.6), 0 2px 6px rgba(0, 0, 0, 0.4), 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
 .hero__buttons {
@@ -167,9 +183,11 @@
   align-items: center;
   gap: 12px;
   flex-wrap: wrap;
+  /* GPU acceleration */
+  transform: translateZ(0);
+  will-change: transform;
 }
 
-/* LIVE NOW button - only shown when hasLiveService is true */
 .hero__live-button {
   display: inline-flex;
   align-items: center;
@@ -186,8 +204,11 @@
   border-radius: 9999px;
   border: none;
   cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
   box-shadow: 0 4px 12px rgba(231, 76, 60, 0.4);
+  /* GPU acceleration */
+  transform: translateZ(0);
+  will-change: transform;
+  transition: background 0.2s ease, transform 0.2s ease;
 }
 
 .hero__live-button:hover {
@@ -210,8 +231,15 @@
 }
 
 @keyframes hero__live-pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.6; }
+
+  0%,
+  100% {
+    opacity: 1;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
 }
 
 .hero__button {
@@ -221,12 +249,13 @@
   border-radius: 10px;
   text-decoration: none;
   font-weight: 600;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   cursor: pointer;
   border: 1.5px solid transparent;
-  backdrop-filter: blur(10px);
-  position: relative;
-  overflow: hidden;
+  /* GPU acceleration */
+  transform: translateZ(0);
+  will-change: transform;
+  transition: all 0.2s ease;
+  /* Faster transitions for performance */
 }
 
 .hero__button--primary {
@@ -241,7 +270,6 @@
   border-color: var(--nbcfc-light);
 }
 
-/* Light mode - secondary button white text */
 .light .hero__button--secondary {
   color: #ffffff !important;
   border-color: rgba(255, 255, 255, 0.5);
@@ -261,20 +289,18 @@
   transform: translateY(-2px);
 }
 
-/* Light mode - secondary button hover white text */
 .light .hero__button--secondary:hover {
   color: #ffffff !important;
   border-color: rgba(255, 255, 255, 0.7);
   background: rgba(255, 255, 255, 0.25);
 }
 
-/* focus ring accessibility */
 .hero__button:focus-visible {
   outline: 3px solid var(--nbcfc-secondary);
   outline-offset: 3px;
 }
 
-/* Tablet / small laptop – Elevation-style mobile hero */
+/* Tablet / small laptop */
 @media (max-width: 768px) {
   .hero {
     height: 70vh;
@@ -285,7 +311,6 @@
     padding: 20px 16px;
   }
 
-  /* Slightly larger subtitle for readability (Elevation keeps subtitle legible on mobile) */
   .hero__subtitle {
     font-size: 1rem;
     margin-bottom: 20px;
@@ -325,7 +350,7 @@
   }
 }
 
-/* Mobile – explicit typography scale (match Elevation mobile text hierarchy) */
+/* Mobile */
 @media (max-width: 480px) {
   .hero {
     min-height: 380px;
@@ -363,7 +388,7 @@
   }
 }
 
-/* Very small screens (e.g. iPhone SE 375px) – comfortable padding and min sizes */
+/* Very small screens */
 @media (max-width: 375px) {
   .hero__content {
     padding: 14px 12px;
@@ -384,12 +409,25 @@
 
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  .hero__button {
-    transition: none;
+
+  .hero,
+  .hero::after,
+  .hero__video-wrapper,
+  .hero__content,
+  .hero__title,
+  .hero__subtitle,
+  .hero__buttons,
+  .hero__button,
+  .hero__live-button {
+    animation: none !important;
+    transition: none !important;
+    transform: none !important;
   }
+
   .hero__button:hover {
-    transform: none;
+    transform: none !important;
   }
+
   .hero__live-dot {
     animation: none;
   }

@@ -20,11 +20,14 @@ export default function RootLayout({
 }) {
   // #region agent log
   if (typeof window !== 'undefined') {
-    fetch('http://127.0.0.1:7243/ingest/813e382a-aa81-4bc3-9e44-76fc78d81f51',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({location:'layout.tsx:21',message:'RootLayout render - client side',data:{},timestamp:Date.now(),sessionId:'debug-session',runId:'run1',hypothesisId:'B'})}).catch(()=>{});
+    fetch('http://127.0.0.1:7243/ingest/813e382a-aa81-4bc3-9e44-76fc78d81f51', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ location: 'layout.tsx:21', message: 'RootLayout render - client side', data: {}, timestamp: Date.now(), sessionId: 'debug-session', runId: 'run1', hypothesisId: 'B' }) }).catch(() => { });
   }
   // #endregion
   return (
     <html lang="en" suppressHydrationWarning className="dark">
+      <head>
+        <link rel="icon" type="image/png" href="/favicon.png" />
+      </head>
       <body suppressHydrationWarning>
         <ThemeProvider>
           <div className="app">

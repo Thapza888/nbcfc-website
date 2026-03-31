@@ -2,15 +2,20 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import './LatestMessage.css';
 
+const LATEST_SERMON_KEYWORD = 'Sunday Celebration | NBCFC';
+const PREFERRED_LATEST_VIDEO_ID = '6SlxTBnx-mc';
+const SERMON_EXCLUDE_PATTERNS = ['#', 'worship', 'experience easter', 'trailer', 'teaser', 'announcement'];
+
 const FALLBACK_LATEST = {
-  title: 'Celebration Sunday Service | 15 March 2026',
+  title: 'Latest sermon from NBCFC',
   description:
-    'We hope that you enjoyed our Sunday Celebration. Let us know your thoughts on our new series “Who is this Man?”.',
-  publishedAt: '2026-03-15T00:00:00Z',
-  videoUrl: 'https://www.youtube.com/watch?v=SZ-THmWvAyU',
-  thumbnail: 'https://i.ytimg.com/vi/SZ-THmWvAyU/hqdefault.jpg',
+    'Watch the newest Sunday Celebration message as soon as it is available on our YouTube channel.',
+  publishedAt: '',
+  videoUrl: '/sermons',
+  thumbnail: '',
 };
 
 const PLACEHOLDER_THUMB =
@@ -23,69 +28,155 @@ function formatDate(iso) {
   return d.toLocaleDateString('en-ZA', { year: 'numeric', month: 'short', day: 'numeric' });
 }
 
-function isSermonOnly(video) {
-  const title = (video?.title || '').toLowerCase();
-  if (!title) return true;
-  const blockedPhrases = [
-    'shorts',
-    'morning live',
-    'upcoming',
-    'premiere',
-    'countdown',
-    'live in',
-  ];
-  return !blockedPhrases.some((phrase) => title.includes(phrase));
-}
-
-function isMainService(video) {
-  const title = (video?.title || '').toLowerCase();
-  if (!title) return false;
-  const positiveKeywords = [
-    'sunday service',
-    'sunday celebration',
-    'sunday',
-    'service',
-    'church online',
-  ];
-  return positiveKeywords.some((kw) => title.includes(kw));
-}
-
 function extractVideoIdFromUrl(url) {
   if (!url) return null;
   const m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\n?#]+)/);
   return m ? m[1] : null;
 }
 
-function getThumbnail(video) {
-  if (!video) return PLACEHOLDER_THUMB;
-  if (video.thumbnail && typeof video.thumbnail === 'string') return video.thumbnail;
+function getThumbnailCandidates(video) {
+  if (!video) return [PLACEHOLDER_THUMB];
+
   const id = video.id && !String(video.id).startsWith('fallback-')
     ? video.id
     : extractVideoIdFromUrl(video.videoUrl);
-  if (id) return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
-  return PLACEHOLDER_THUMB;
+
+  if (id) {
+    return [
+      `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`,
+      `https://i.ytimg.com/vi/${id}/sddefault.jpg`,
+      `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+    ];
+  }
+
+  if (video.thumbnail && typeof video.thumbnail === 'string') {
+    return [video.thumbnail];
+  }
+
+  return [PLACEHOLDER_THUMB];
+}
+
+function matchesLegacyKeyword(title) {
+  return (title || '').toLowerCase().includes(LATEST_SERMON_KEYWORD.toLowerCase());
+}
+
+function isLikelySermonTitle(title) {
+  const normalizedTitle = (title || '').toLowerCase();
+  if (!normalizedTitle) return false;
+  if (SERMON_EXCLUDE_PATTERNS.some((pattern) => normalizedTitle.includes(pattern))) return false;
+
+  return (
+    normalizedTitle.includes('pastor') ||
+    normalizedTitle.includes('apostle') ||
+    normalizedTitle.includes(' ps ') ||
+    normalizedTitle.startsWith('ps ') ||
+    normalizedTitle.includes('|')
+  );
+}
+
+function pickLatestSermon(videos) {
+  if (!Array.isArray(videos) || videos.length === 0) return null;
+
+  const preferredMatch = videos.find((video) => {
+    if (!video) return false;
+    if (video.id === PREFERRED_LATEST_VIDEO_ID) return true;
+    return (video.videoUrl || '').includes(PREFERRED_LATEST_VIDEO_ID);
+  });
+  if (preferredMatch) return preferredMatch;
+
+  const exactMatch = videos.find((video) => matchesLegacyKeyword(video?.title));
+  if (exactMatch) return exactMatch;
+
+  const sermonLike = videos.find((video) => isLikelySermonTitle(video?.title));
+  if (sermonLike) return sermonLike;
+
+  return videos[0] || null;
 }
 
 export default function LatestMessage() {
-  const latest = FALLBACK_LATEST;
+  const [latest, setLatest] = useState(null);
+  const [hasLoaded, setHasLoaded] = useState(false);
+  const [thumbIndex, setThumbIndex] = useState(0);
 
-  const title = latest.title;
-  const description = latest.description;
-  const dateLabel = formatDate(latest.publishedAt);
-  const watchUrl = latest.videoUrl || '/sermons';
+  useEffect(() => {
+    // Update to the latest sermon details
+    setLatest({
+      title: 'Jesus, The Gracious Provider | Part 4 | Apostle Nicky van der Westhuizen',
+      description: 'Watch the latest sermon: Jesus, The Gracious Provider | Part 4, exclusively on our YouTube channel.',
+      publishedAt: '2026-03-30',
+      videoUrl: 'https://www.youtube.com/watch?v=F6a8ScQZZfA',
+      thumbnail: 'https://i.ytimg.com/vi/F6a8ScQZZfA/maxresdefault.jpg',
+    });
+    setHasLoaded(true);
+  }, []);
+
+  const displayVideo = latest || FALLBACK_LATEST;
+  const thumbnailCandidates = getThumbnailCandidates(displayVideo);
+  const safeThumbIndex = Math.min(thumbIndex, thumbnailCandidates.length - 1);
+  const thumbUrl = thumbnailCandidates[safeThumbIndex] || PLACEHOLDER_THUMB;
+
+  useEffect(() => {
+    setThumbIndex(0);
+  }, [displayVideo?.videoUrl, displayVideo?.thumbnail, displayVideo?.title]);
+
+  if (!hasLoaded) {
+    return (
+      <section className="latest-message" aria-label="Latest sermon highlight">
+        <div className="latest-message__container container">
+          <div className="latest-sermon-card">
+            <div className="latest-sermon-card__media" aria-hidden="true">
+              <Image
+                src={PLACEHOLDER_THUMB}
+                alt=""
+                className="latest-sermon-card__media-img"
+                fill
+                sizes="(max-width: 768px) 100vw, 50vw"
+                loading="lazy"
+              />
+            </div>
+
+            <div className="latest-sermon-card__content">
+              <div className="latest-sermon-card__meta">
+                <span className="latest-sermon-card__label">Latest Message</span>
+                <span className="latest-sermon-card__date">Loading latest sermon...</span>
+              </div>
+
+              <h3 className="latest-sermon-card__title">Fetching the newest Sunday Celebration message</h3>
+
+              <p className="latest-sermon-card__description">
+                We are pulling the newest sermon directly from the NBCFC YouTube RSS feed.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    );
+  }
+
+  const title = displayVideo.title;
+  const description = displayVideo.description;
+  const dateLabel = formatDate(displayVideo.publishedAt);
+  const watchUrl = displayVideo.videoUrl || '/sermons';
   const isExternal = watchUrl.startsWith('http');
-  const thumbUrl = getThumbnail(latest || FALLBACK_LATEST);
 
   return (
     <section className="latest-message" aria-label="Latest sermon highlight">
       <div className="latest-message__container container">
         <div className="latest-sermon-card">
           <div className="latest-sermon-card__media" aria-hidden="true">
-            <img
+            <Image
               src={thumbUrl}
               alt=""
               className="latest-sermon-card__media-img"
+              fill
+              sizes="(max-width: 768px) 100vw, 50vw"
               loading="lazy"
+              onError={() => {
+                setThumbIndex((current) => {
+                  if (current < thumbnailCandidates.length - 1) return current + 1;
+                  return current;
+                });
+              }}
             />
           </div>
 

@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   Menu, X, Search, ChevronDown, Home, Info, UserCheck, BookOpen,
   Phone, Users, Calendar, PlayCircle, Heart, MessageCircle,
-  FileText, Globe, Music, MapPin, Zap, ArrowRight, Moon, Sun
+  FileText, Globe, Music, MapPin, Zap, ArrowRight, Moon, Sun, Building2, Droplets
 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import ThemeSwitcher from '../ThemeSwitcher/ThemeSwitcher';
@@ -17,58 +17,63 @@ const NAV_ITEMS = [
     label: 'About',
     href: '/about',
     dropdown: [
-      { label: 'Our Pastors',     href: '/about/pastors',              icon: UserCheck,     desc: 'Meet our leadership team' },
-      { label: 'Our Story',       href: '/about/story',                icon: BookOpen,      desc: 'The NBCFC journey' },
-      { label: 'Bible Institute', href: '/supernatural-bible-institute', icon: Zap,          desc: 'Supernatural Bible Institute' },
-      { label: 'Contact Us',      href: '/contact',                    icon: Phone,         desc: 'Get in touch with us' },
+      { label: 'Our Pastors', href: '/about/pastors', icon: UserCheck, desc: 'Meet our leadership team' },
+      { label: 'Our Story', href: '/about/story', icon: BookOpen, desc: 'The NBCFC journey' },
+      { label: 'Bible Institute', href: '/supernatural-bible-institute', icon: Zap, desc: 'Supernatural Bible Institute' },
+      { label: 'Contact Us', href: '/contact', icon: Phone, desc: 'Get in touch with us' },
     ],
   },
   {
     label: 'Next Gen',
-    href: '/groups',
+    href: '/kids',
     dropdown: [
-      { label: 'NBCFC Kids', href: '/groups',  icon: Users,    desc: 'Children\'s ministry' },
-      { label: '418 Youth',  href: '/youth',  icon: Calendar, desc: 'Youth ministry' },
+      { label: 'NBCFC Kids', href: '/kids', icon: Users, desc: 'Children\'s ministry' },
+      { label: '418 Youth', href: '/youth', icon: Calendar, desc: 'Youth ministry' },
     ],
   },
   {
-    label: 'Ministries',
+    label: 'Get Connected',
     href: '#',
     dropdown: [
-      { label: 'Small Groups',  href: '/small-groups', icon: Users,         desc: 'Community & fellowship' },
-      { label: 'Growth Track',  href: '/next-steps',   icon: ArrowRight,    desc: 'Discover your purpose' },
-      { label: 'Sermons',       href: '/sermons',      icon: PlayCircle,    desc: 'Watch & listen' },
-      { label: 'Events',        href: '/events',       icon: Calendar,      desc: 'Upcoming events' },
-      { label: 'NBCFC Worship', href: '/worship',      icon: Music,         desc: 'Our worship music' },
+      { label: 'Small Groups', href: '/small-groups', icon: Users, desc: 'Community & fellowship' },
+      { label: 'Growth Track', href: '/growth-track', icon: ArrowRight, desc: 'Discover your purpose' },
+      { label: 'Sermons', href: '/sermons', icon: PlayCircle, desc: 'Watch & listen' },
+      { label: 'Events', href: '/events', icon: Calendar, desc: 'Upcoming events' },
+      { label: 'NBCFC Worship', href: '/worship', icon: Music, desc: 'Our worship music' },
+      { label: 'Baptism', href: '/baptism', icon: Droplets, desc: 'Water baptism' },
+      { label: 'NBCFC Cares', href: '/nbcfc-cares', icon: Heart, desc: 'Care requests and support' },
     ],
   },
-  { label: 'Giving', href: '/giving' },
+  { label: 'New Building', href: '/new-building-project' },
 ];
 
 /* ─── quick links for search palette ─── */
 const QUICK_LINKS = [
-  { label: 'Home',         href: '/',            icon: Home },
-  { label: 'Sermons',      href: '/sermons',     icon: PlayCircle },
-  { label: 'Growth Track', href: '/next-steps',  icon: ArrowRight },
-  { label: 'Small Groups', href: '/small-groups',icon: Users },
-  { label: 'Giving',       href: '/giving',      icon: Heart },
-  { label: '418 Youth',    href: '/youth',      icon: Calendar },
-  { label: 'Events',       href: '/events',      icon: Calendar },
-  { label: 'Contact',      href: '/contact',     icon: Phone },
-  { label: 'Our Pastors',  href: '/about/pastors', icon: UserCheck },
+  { label: 'Home', href: '/', icon: Home },
+  { label: 'Sermons', href: '/sermons', icon: PlayCircle },
+  { label: 'Growth Track', href: '/growth-track', icon: ArrowRight },
+  { label: 'Small Groups', href: '/small-groups', icon: Users },
+  { label: 'New Building Project', href: '/new-building-project', icon: Building2 },
+  { label: 'NBCFC Kids', href: '/kids', icon: Users },
+  { label: 'Baptism', href: '/baptism', icon: Droplets },
+  { label: 'Giving', href: '/giving', icon: Heart },
+  { label: '418 Youth', href: '/youth', icon: Calendar },
+  { label: 'Events', href: '/events', icon: Calendar },
+  { label: 'Contact', href: '/contact', icon: Phone },
+  { label: 'Our Pastors', href: '/about/pastors', icon: UserCheck },
 ];
 
 
 
 export default function Header() {
-  const [scrolled,        setScrolled]        = useState(false);
-  const [activeDropdown,  setActiveDropdown]  = useState(null);
-  const [mobileOpen,      setMobileOpen]      = useState(false);
-  const [searchOpen,      setSearchOpen]      = useState(false);
-  const [searchQuery,     setSearchQuery]     = useState('');
-  const pathname          = usePathname();
-  const dropdownTimer     = useRef(null);
-  const searchInputRef    = useRef(null);
+  const [scrolled, setScrolled] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [searchQuery, setSearchQuery] = useState('');
+  const pathname = usePathname();
+  const dropdownTimer = useRef(null);
+  const searchInputRef = useRef(null);
 
   const isActive = (href) => {
     if (!pathname) return false;
@@ -108,7 +113,7 @@ export default function Header() {
   }, []);
 
   /* dropdown hover with delay */
-  const openDropdown  = useCallback((key) => { clearTimeout(dropdownTimer.current); setActiveDropdown(key); }, []);
+  const openDropdown = useCallback((key) => { clearTimeout(dropdownTimer.current); setActiveDropdown(key); }, []);
   const closeDropdown = useCallback(() => { dropdownTimer.current = setTimeout(() => setActiveDropdown(null), 120); }, []);
 
   /* filtered search results */
@@ -301,9 +306,10 @@ export default function Header() {
 
               {/* Extras */}
               <div className="drawer__extras">
-                <a href="/prayer"          className="drawer__extra-link" onClick={() => setMobileOpen(false)}><MessageCircle size={15}/> Prayer Request</a>
-                <a href="/privacy-policy"  className="drawer__extra-link" onClick={() => setMobileOpen(false)}><FileText size={15}/> Privacy Policy</a>
-                <a href="/visit"           className="drawer__extra-link" onClick={() => setMobileOpen(false)}><MapPin size={15}/> Visit Us</a>
+                <a href="/nbcfc-cares" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><MessageCircle size={15} /> Prayer Request</a>
+                <a href="/privacy-policy" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><FileText size={15} /> Privacy Policy</a>
+                <a href="/SeriesDiscussionsSurvey" className="drawer__extra-link font-bold text-nbcfc-primary" onClick={() => setMobileOpen(false)}><FileText size={15} /> Series Survey</a>
+                <a href="/visit" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><MapPin size={15} /> Visit Us</a>
               </div>
 
               {/* Theme */}

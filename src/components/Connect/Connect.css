@@ -1,13 +1,13 @@
 /* =====================================
    CONNECT SECTION STYLES
-   Purpose: Styles for the connect section with WASHED banner
-   Cause: To match the Elevation Church design
+   Purpose: Styles for the Who Is This Man series card
    Scope: Connect component only
    ===================================== */
 
 .connect {
   background-color: var(--bg-secondary);
-  padding: 100px 0;
+  padding: 0 16px;
+  margin-bottom: 16px;
   color: var(--text-primary);
   opacity: 1 !important;
   visibility: visible !important;
@@ -15,383 +15,158 @@
   transition: background-color 0.3s ease;
 }
 
-/* Light mode – keep section soft and clean */
+/* Light mode */
 .light .connect {
   background-color: var(--bg-primary);
 }
 
-.connect-container {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 20px;
+/* Series Card */
+.connect .series-card {
   width: 100%;
-  box-sizing: border-box;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
 }
 
-.connect-content {
-  text-align: center;
-  margin-bottom: 60px;
-}
-
-.connect-title {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(32px, 4vw, 48px);
-  font-weight: 700;
-  color: var(--nbcfc-primary);
-  margin-bottom: 16px;
-  line-height: 1.2;
-}
-
-.connect-subtitle {
-  font-family: 'Poppins', sans-serif;
-  font-size: 18px;
-  color: var(--text-secondary);
-  margin-bottom: 0;
-  max-width: 700px;
-  margin-left: auto;
-  margin-right: auto;
-  line-height: 1.6;
-  transition: color 0.3s ease;
-}
-
-.connect-banner {
+.connect .series-card__image-wrapper {
   position: relative;
-  height: 400px;
-  background: linear-gradient(135deg, var(--nbcfc-primary) 0%, var(--nbcfc-secondary) 100%);
-  border-radius: 12px;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 5;
+  min-height: 340px;
+  border-radius: 16px;
   overflow: hidden;
-  display: flex !important;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 60px;
-  background-image:
-    radial-gradient(circle at 20% 80%, rgba(69, 135, 135, 0.3) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(93, 156, 126, 0.3) 0%, transparent 50%);
-  transition: box-shadow 0.3s ease, border 0.3s ease;
-  opacity: 1 !important;
-  visibility: visible !important;
-  z-index: 1;
+  background: var(--bg-secondary, #1a1f2e);
+  border: 1px solid rgba(148, 163, 184, 0.45);
 }
 
-/* Light mode - enhance visibility with border and stronger shadow */
-.light .connect-banner {
-  box-shadow: 
-    0 12px 40px rgba(69, 135, 135, 0.35),
-    0 4px 15px rgba(93, 156, 126, 0.25),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  border: 2px solid rgba(69, 135, 135, 0.3);
-  background: linear-gradient(135deg, #458787 0%, #5d9c7e 100%);
-  background-image:
-    radial-gradient(circle at 20% 80%, rgba(69, 135, 135, 0.4) 0%, transparent 50%),
-    radial-gradient(circle at 80% 20%, rgba(93, 156, 126, 0.35) 0%, transparent 50%);
+.light .connect .series-card__image-wrapper {
+  background: #ffffff;
+  border-color: rgba(148, 163, 184, 0.35);
 }
 
-.connect-banner-content {
-  display: flex;
-  align-items: center;
-  gap: 60px;
-  flex: 1;
+.connect .series-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
 }
 
-.washed-text h1 {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(60px, 8vw, 120px);
-  font-weight: 900;
-  color: rgba(255, 255, 255, 0.95);
-  margin: 0;
-  line-height: 0.9;
-  text-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 2px 6px rgba(0, 0, 0, 0.3);
-  letter-spacing: -2px;
-  transition: color 0.3s ease, text-shadow 0.3s ease;
-}
-
-.available-now {
-  font-family: 'Poppins', sans-serif;
-  font-size: 18px;
-  color: var(--nbcfc-secondary);
-  margin: 8px 0 0 0;
-  font-weight: 600;
-  letter-spacing: 2px;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-  transition: color 0.3s ease, text-shadow 0.3s ease;
-}
-
-/* Light mode - enhance visibility */
-.light .available-now {
-  color: rgba(255, 255, 255, 0.98) !important;
-  text-shadow: 
-    0 3px 10px rgba(0, 0, 0, 0.5),
-    0 2px 6px rgba(0, 0, 0, 0.4),
-    0 1px 3px rgba(0, 0, 0, 0.3) !important;
-  font-weight: 700 !important;
-}
-
-.banner-description {
-  color: white;
-  flex: 1;
-  padding-left: 40px;
-}
-
-/* Light mode - ensure text remains readable on gradient */
-.light .banner-description {
-  color: rgba(255, 255, 255, 0.98);
-}
-
-.sermon-title {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 28px;
-  font-weight: 700;
-  color: white;
-  margin: 0 0 12px 0;
-  line-height: 1.2;
-  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
-  transition: text-shadow 0.3s ease, color 0.3s ease;
-}
-
-/* Light mode - stronger shadow and contrast for readability */
-.light .sermon-title {
-  color: #ffffff !important;
-  text-shadow: 
-    0 4px 16px rgba(0, 0, 0, 0.6),
-    0 2px 8px rgba(0, 0, 0, 0.5),
-    0 1px 4px rgba(0, 0, 0, 0.4),
-    0 0 2px rgba(0, 0, 0, 0.3) !important;
-  font-weight: 800 !important;
-}
-
-.sermon-description {
-  font-family: 'Poppins', sans-serif;
-  font-size: 16px;
-  color: rgba(255, 255, 255, 0.9);
-  margin: 0 0 24px 0;
-  line-height: 1.5;
-  max-width: 400px;
-  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
-  transition: color 0.3s ease, text-shadow 0.3s ease;
-}
-
-/* Light mode - ensure description is highly readable */
-.light .sermon-description {
-  color: rgba(255, 255, 255, 1) !important;
-  text-shadow: 
-    0 3px 12px rgba(0, 0, 0, 0.5),
-    0 2px 6px rgba(0, 0, 0, 0.4),
-    0 1px 3px rgba(0, 0, 0, 0.3) !important;
-  font-weight: 500 !important;
-}
-
-.sermon-actions {
-  display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
-}
-
-.sermon-btn {
-  font-family: 'Poppins', sans-serif;
-  padding: 12px 24px;
-  border-radius: 10px;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 14px;
-  transition: all 0.3s ease;
-  border: 2px solid transparent;
-}
-
-.sermon-btn.primary {
-  background: var(--nbcfc-primary);
-  color: white;
-  border-color: var(--nbcfc-primary);
-}
-
-.sermon-btn.primary:hover {
-  background: var(--nbcfc-secondary);
-  border-color: var(--nbcfc-secondary);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(69, 135, 135, 0.3);
-}
-
-.sermon-btn.secondary {
-  background: transparent;
-  color: white;
-  border-color: rgba(255, 255, 255, 0.6);
-}
-
-.sermon-btn.secondary:hover {
-  background: rgba(255, 255, 255, 0.2);
-  color: white;
-  border-color: rgba(255, 255, 255, 0.9);
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(255, 255, 255, 0.2);
-}
-
-/* Light mode - black text with brand color border */
-.light .sermon-btn.secondary {
-  color: #1a1a1a !important;
-  border-color: var(--nbcfc-primary) !important;
-  border-width: 2.5px !important;
-  background: rgba(255, 255, 255, 0.95) !important;
-  text-shadow: none !important;
-  font-weight: 700 !important;
-}
-
-.light .sermon-btn.secondary:hover {
-  background: rgba(255, 255, 255, 1) !important;
-  color: #1a1a1a !important;
-  border-color: var(--nbcfc-secondary) !important;
-  border-width: 2.5px !important;
-  box-shadow: 0 8px 25px rgba(69, 135, 135, 0.3), 0 4px 12px rgba(93, 156, 126, 0.2) !important;
-  text-shadow: none !important;
-  transform: translateY(-2px);
-}
-
-.connect-navigation {
-  display: flex;
-  gap: 10px;
+/* Text Overlay */
+.connect .series-card__overlay {
   position: absolute;
-  right: 30px;
-  top: 50%;
-  transform: translateY(-50%);
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.7) 60%, transparent 100%);
+  text-align: center;
 }
 
-.nav-btn {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  background: rgba(69, 135, 135, 0.2);
-  border: 2px solid rgba(69, 135, 135, 0.3);
-  color: var(--nbcfc-primary);
-  font-size: 24px;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+.connect .series-card__title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: #ffffff;
+  margin: 0 0 4px 0;
+  line-height: 1.3;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
 }
 
-.nav-btn:hover {
-  background: rgba(69, 135, 135, 0.3);
-  border-color: rgba(69, 135, 135, 0.5);
-  transform: scale(1.05);
+.light .connect .series-card__title {
+  color: #ffffff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
 }
 
-/* Mobile Responsiveness – Elevation-style section spacing (72/56/48) */
-@media (max-width: 768px) {
-  .connect {
-    padding: 72px 0;
-  }
+.connect .series-card__subtitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+  line-height: 1.4;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+}
 
-  .connect-container {
-    padding: 0 15px;
-  }
+.light .connect .series-card__subtitle {
+  color: rgba(255, 255, 255, 0.95);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+}
 
-  .connect-banner {
-    height: auto;
-    min-height: 280px;
-    padding: 40px 20px;
-    flex-direction: column;
-    text-align: center;
-    gap: 24px;
-    width: 100%;
-    box-sizing: border-box;
-  }
-
-  .connect-banner-content {
-    flex-direction: column;
+/* Desktop - side by side cards */
+@media (min-width: 1024px) {
+  .home-series-row {
+    display: flex;
     gap: 20px;
-    align-items: center;
-    justify-content: center;
+    align-items: stretch;
   }
 
-  .washed-text h1 {
-    font-size: 60px;
+  .home-series-row .overflowing-love,
+  .home-series-row .connect {
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    padding: 0;
+    margin-bottom: 0;
   }
 
-  .connect-navigation {
-    position: relative;
-    right: auto;
-    top: auto;
-    transform: none;
-    margin-top: 20px;
+  .home-series-row .overflowing-love .series-card,
+  .home-series-row .connect .series-card {
+    flex: 1;
   }
 
-  .nav-btn {
-    width: 40px;
-    height: 40px;
-    font-size: 20px;
+  .home-series-row .connect .series-card__image-wrapper {
+    border-radius: 18px;
+    min-height: 420px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 481px) and (max-width: 1023px) {
+  .connect {
+    padding: 0 24px;
+    margin-bottom: 20px;
   }
 
-  .banner-description {
-    padding-left: 0;
-    padding-top: 20px;
+  .connect .series-card__image-wrapper {
+    border-radius: 14px;
+    min-height: 360px;
   }
 
-  .sermon-title {
-    font-size: 24px;
+  .connect .series-card__overlay {
+    padding: 24px;
   }
 
-  .sermon-description {
-    font-size: 14px;
-    max-width: 100%;
+  .connect .series-card__title {
+    font-size: 17px;
   }
 
-  .sermon-actions {
-    justify-content: center;
-    gap: 12px;
-  }
-
-  .sermon-btn {
-    padding: 10px 20px;
+  .connect .series-card__subtitle {
     font-size: 13px;
   }
 }
 
+/* Mobile */
 @media (max-width: 480px) {
   .connect {
-    padding: 56px 0;
+    padding: 0 16px;
+    margin-bottom: 16px;
   }
 
-  .connect-container {
-    padding: 0 12px;
+  .connect .series-card__image-wrapper {
+    border-radius: 12px;
+    min-height: 300px;
   }
 
-  .connect-banner {
-    padding: 32px 15px;
-    height: auto;
-    min-height: 260px;
+  .connect .series-card__overlay {
+    padding: 16px;
   }
 
-  .washed-text h1 {
-    font-size: 48px;
+  .connect .series-card__title {
+    font-size: 14px;
   }
 
-  .sermon-title {
-    font-size: 20px;
-  }
-}
-
-@media (max-width: 375px) {
-  .connect {
-    padding: 48px 0; /* Elevation-style small-screen section spacing */
-  }
-
-  .connect-container {
-    padding: 0 12px;
-  }
-
-  .connect-banner {
-    padding: 24px 12px;
-    min-height: 240px;
-  }
-
-  .washed-text h1 {
-    font-size: 40px;
-  }
-
-  .connect-title {
-    font-size: 24px;
-  }
-
-  .sermon-title {
-    font-size: 18px;
+  .connect .series-card__subtitle {
+    font-size: 11px;
   }
 }

@@ -11,14 +11,19 @@
   padding: 0 1.5rem;
 }
 
-/* ── Hero ───────────────────────────────────────────────────────── */
+/* ── Hero (Elevation-style) ─────────────────────────────────────── */
 .youth-page__hero {
   position: relative;
-  min-height: 72vh;
+  height: 90vh;
+  height: 90dvh;
+  min-height: 55vh;
+  max-height: 900px;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
   overflow: hidden;
+  padding: 0 0 clamp(3rem, 8vw, 5rem);
+  box-sizing: border-box;
 }
 
 .youth-page__hero-bg {
@@ -37,21 +42,58 @@
 .youth-page__hero-overlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    160deg,
-    rgba(0, 0, 0, 0.82) 0%,
-    rgba(0, 0, 0, 0.5) 45%,
-    rgba(0, 0, 0, 0.78) 100%
-  );
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.88) 100%);
   z-index: 1;
 }
 
 .youth-page__hero-content {
   position: relative;
   z-index: 2;
-  text-align: center;
-  padding: 0 1.5rem;
-  max-width: 680px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  text-align: left;
+  padding: 0 1.75rem;
+  max-width: 1200px;
+  width: 100%;
+}
+
+.youth-page__hero-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .youth-page__hero-content {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 767px) {
+  .youth-page__hero-content {
+    align-items: center;
+    text-align: center;
+  }
+
+  .youth-page__hero-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .youth-page__hero-buttons {
+    width: 100%;
+    justify-content: center;
+    gap: 0.75rem;
+  }
+
+  .youth-page__hero-btn {
+    width: 100%;
+    max-width: 280px;
+  }
 }
 
 .youth-page__hero-eyebrow {
@@ -85,7 +127,7 @@
   font-size: clamp(1rem, 2vw, 1.2rem);
   line-height: 1.6;
   color: rgba(255, 255, 255, 0.9);
-  margin: 0 0 2rem;
+  margin: 0;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }
 
@@ -93,7 +135,8 @@
   display: flex;
   flex-wrap: wrap;
   gap: 1rem;
-  justify-content: center;
+  justify-content: flex-end;
+  flex-shrink: 0;
 }
 
 .youth-page__hero-btn {
@@ -105,31 +148,35 @@
   font-family: 'Poppins', sans-serif;
   font-size: 0.95rem;
   font-weight: 600;
-  border-radius: 10px;
+  border-radius: 999px;
   text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
   transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .youth-page__hero-btn--primary {
+  background: #fff;
+  color: var(--nbcfc-primary);
+  border: none;
+}
+
+.youth-page__hero-btn--primary:hover {
+  filter: brightness(0.98);
+  transform: translateY(-1px);
+}
+
+.youth-page__hero-btn--secondary {
   background: var(--nbcfc-primary);
   color: #fff;
   border: none;
 }
 
-.youth-page__hero-btn--primary:hover {
+.youth-page__hero-btn--secondary:hover {
   filter: brightness(1.08);
   transform: translateY(-1px);
-}
-
-.youth-page__hero-btn--secondary {
-  background: transparent;
-  color: #fff;
-  border: 2px solid rgba(255, 255, 255, 0.7);
-}
-
-.youth-page__hero-btn--secondary:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: #fff;
 }
 
 .youth-page__hero-btn:focus-visible {
@@ -239,9 +286,11 @@
     grid-template-columns: 1fr;
     gap: 1.5rem;
   }
+
   .youth-page__leadership-content {
     padding: 1.75rem 1.5rem;
   }
+
   .youth-page__leadership-image-wrap {
     min-height: 260px;
   }
@@ -392,8 +441,9 @@
 .youth-page__gallery-img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   display: block;
+  background: #000;
 }
 
 .youth-page__gallery-btn {
@@ -425,8 +475,13 @@
   outline-offset: 2px;
 }
 
-.youth-page__gallery-btn--prev { left: 12px; }
-.youth-page__gallery-btn--next { right: 12px; }
+.youth-page__gallery-btn--prev {
+  left: 12px;
+}
+
+.youth-page__gallery-btn--next {
+  right: 12px;
+}
 
 .youth-page__gallery-dots {
   display: flex;
@@ -682,25 +737,36 @@
   .youth-page__hero {
     min-height: 65vh;
   }
+
   .youth-page__meet-card {
     flex-direction: column;
     align-items: center;
     text-align: center;
   }
+
   .youth-page__values li {
     flex-direction: column;
     align-items: flex-start;
   }
+
   .youth-page__gallery-btn {
     width: 40px;
     height: 40px;
   }
-  .youth-page__gallery-btn--prev { left: 8px; }
-  .youth-page__gallery-btn--next { right: 8px; }
+
+  .youth-page__gallery-btn--prev {
+    left: 8px;
+  }
+
+  .youth-page__gallery-btn--next {
+    right: 8px;
+  }
+
   .youth-page__social-links {
     flex-direction: column;
     align-items: center;
   }
+
   .youth-page__social-link {
     width: 100%;
     max-width: 280px;

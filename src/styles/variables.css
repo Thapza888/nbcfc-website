@@ -9,6 +9,10 @@
   --nbcfc-light: #8bb8b8;
   --nbcfc-primary-tint: rgba(69, 135, 135, 0.15);
   --nbcfc-primary-border: rgba(69, 135, 135, 0.4);
+  --nbcfc-on-primary: #ffffff;
+  --nbcfc-on-media: #ffffff;
+  --nbcfc-secondary-tint: rgba(93, 156, 126, 0.15);
+  --nbcfc-secondary-border: rgba(93, 156, 126, 0.4);
   
   /* Dark theme (default) */
   --bg-primary: #121212;

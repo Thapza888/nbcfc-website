@@ -13,7 +13,7 @@
     radial-gradient(ellipse at top left, rgba(69, 135, 135, 0.12) 0%, transparent 50%),
     radial-gradient(ellipse at bottom right, rgba(93, 156, 126, 0.1) 0%, transparent 50%),
     linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 30%, #0f0f0f 70%, #0a0a0a 100%);
-  padding: 100px 40px;
+  padding: 56px 32px;
   overflow: hidden;
   display: flex !important;
   align-items: center;
@@ -132,6 +132,16 @@
   gap: 100px;
   padding: 0 20px;
   box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .worship-showcase {
+    padding: 56px 20px;
+  }
+
+  .worship-container {
+    gap: 64px;
+  }
 }
 
 /* Music-Focused Header */
@@ -764,7 +774,7 @@
 /* Responsive Design – Elevation-style section spacing */
 @media (max-width: 1024px) {
   .worship-showcase {
-    padding: 80px 32px;
+    padding: 64px 28px;
   }
 
   .worship-container {
@@ -799,7 +809,7 @@
 
 @media (max-width: 768px) {
   .worship-showcase {
-    padding: 72px 24px;
+    padding: 56px 20px;
     min-height: auto;
   }
 
@@ -813,7 +823,7 @@
     max-width: 100%;
     padding: 0;
   }
-  
+
   .music-showcase-card {
     padding: 40px 28px;
     max-width: 100%;
@@ -831,7 +841,16 @@
     border-radius: 24px;
     max-width: 100%;
   }
-  
+
+  .music-info-section {
+    align-items: center;
+  }
+
+  .album-info,
+  .music-description {
+    text-align: center;
+  }
+
   .album-stats {
     flex-direction: column;
     gap: 24px;
@@ -861,7 +880,7 @@
 
 @media (max-width: 480px) {
   .worship-showcase {
-    padding: 56px 15px;
+    padding: 48px 14px;
   }
   
   .worship-container {
@@ -892,7 +911,7 @@
 
 @media (max-width: 375px) {
   .worship-showcase {
-    padding: 48px 12px;
+    padding: 40px 10px;
   }
   
   .light .worship-showcase {

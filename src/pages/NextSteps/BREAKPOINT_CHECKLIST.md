@@ -1,6 +1,6 @@
 # Growth Track Page – Breakpoint & Standards Checklist
 
-Use this when testing **http://localhost:3000/next-steps** in your browser (DevTools → Toggle device toolbar, or resize window).
+Use this when testing **http://localhost:3000/growth-track** in your browser (DevTools → Toggle device toolbar, or resize window).
 
 ## Breakpoints to test
 
@@ -51,7 +51,7 @@ Verified in CSS – hero uses the **same compact treatment** at every breakpoint
 
 ## Quick DevTools test
 
-1. Open **http://localhost:3000/next-steps**
+1. Open **http://localhost:3000/growth-track**
 2. **F12** → **Ctrl+Shift+M** (device toolbar).
 3. Test: **320px**, **375px**, **480px**, **768px**, **1024px**, **1440px**.
 4. Confirm: hero logo visible, no horizontal scroll, schedule text wraps, focus rings on Tab.

@@ -20,7 +20,9 @@ const PastorCard = ({ pastor, index, isReversed }) => (
           src={pastor.image}
           alt={pastor.name}
           className="pastor-card__image"
-          loading="lazy"
+          loading={index === 0 ? 'eager' : 'lazy'}
+          decoding="async"
+          fetchPriority={index === 0 ? 'high' : undefined}
         />
         <div className="pastor-card__image-overlay" aria-hidden="true" />
       </motion.div>
@@ -28,15 +30,17 @@ const PastorCard = ({ pastor, index, isReversed }) => (
     </div>
 
     <div className="pastor-card__content">
-      <motion.span
-        className="pastor-card__title"
-        initial={{ opacity: 0, x: isReversed ? 30 : -30 }}
-        whileInView={{ opacity: 1, x: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.5, delay: 0.3 }}
-      >
-        {pastor.title}
-      </motion.span>
+      {pastor.title && (
+        <motion.span
+          className="pastor-card__title"
+          initial={{ opacity: 0, x: isReversed ? 30 : -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+        >
+          {pastor.title}
+        </motion.span>
+      )}
 
       <motion.h3
         className="pastor-card__name"

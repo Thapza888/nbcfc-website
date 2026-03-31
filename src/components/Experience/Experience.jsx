@@ -13,6 +13,8 @@ const fadeInUp = {
 };
 import './Experience.css';
 
+const MotionLink = motion(Link);
+
 function Experience() {
   const experiences = [
     {
@@ -20,7 +22,7 @@ function Experience() {
       title: "Small Groups",
       description: "Connect with others in meaningful relationships and grow together in faith.",
       link: "Join a Group",
-      href: "/groups",
+      href: "/small-groups",
       icon: Users,
       gradient: "from-emerald-400 to-teal-500",
       pattern: "geometric-1",
@@ -32,7 +34,7 @@ function Experience() {
       title: "Growth Track",
       description: "Take your faith journey to the next level with our comprehensive programs.",
       link: "Get Started",
-      href: "/next-steps",
+      href: "/growth-track",
       icon: Zap,
       gradient: "from-cyan-400 to-blue-500",
       pattern: "geometric-2",
@@ -56,8 +58,8 @@ function Experience() {
       title: "New Here?",
       description: "Discover what makes NBCFC special and find your place in our community.",
       link: "Learn More",
-      href: "/about",
-      icon: Heart,
+      href: "/visit",
+      icon: Shield,
       gradient: "from-green-400 to-teal-500",
       pattern: "geometric-4",
       stats: "Welcome Gift",
@@ -127,10 +129,11 @@ function Experience() {
             {experiences.map((exp, index) => {
               const IconComponent = exp.icon;
               return (
-                <motion.div
+                <MotionLink
                   key={exp.id}
+                  href={exp.href}
                   className={`experience-card experience-card--robust experience-card--${exp.pattern}`}
-                  aria-label={`${exp.title} — ${exp.description}`}
+                  aria-label={`${exp.title} — ${exp.description}. ${exp.link}.`}
                   whileHover={{ y: -8, boxShadow: '0 25px 50px rgba(0,0,0,0.35)' }}
                   whileTap={{ scale: 0.98 }}
                   transition={{ duration: 0.25, ease: 'easeOut' }}
@@ -156,54 +159,20 @@ function Experience() {
                     </div>
                     
                     <div className="experience-card-footer">
-                      <Link href={exp.href} className="experience-card-cta">
+                      <span className="experience-card-cta">
                         {exp.link} <ArrowRight size={16} />
-                      </Link>
+                      </span>
                     </div>
                   </div>
                   
                   <div className="experience-card-glow"></div>
                   <div className="experience-card-border"></div>
-                </motion.div>
+                </MotionLink>
               );
             })}
           </motion.div>
         </div>
 
-        <motion.div
-          className="experience-cta"
-          variants={fadeInUp}
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, amount: 0.2 }}
-        >
-          <div className="experience-cta-content">
-            <h3 className="experience-cta-title">Join Our Community Today</h3>
-            <p className="experience-cta-description">
-              Join thousands of people who have found their home at NBCFC
-            </p>
-            <div className="experience-cta-buttons">
-              <motion.a 
-                href="/locations" 
-                className="view-locations-btn view-locations-btn--primary" 
-                aria-label="View locations near you"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                Find a Location
-              </motion.a>
-              <motion.a 
-                href="/contact" 
-                className="view-locations-btn view-locations-btn--secondary" 
-                aria-label="Contact us for more information"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                Contact Us
-              </motion.a>
-            </div>
-          </div>
-        </motion.div>
       </div>
     </motion.section>
   );

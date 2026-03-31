@@ -28,7 +28,7 @@ $nbcfc-dark: #121212;
 
 @mixin hover-lift {
   transition: transform 0.3s ease, box-shadow 0.3s ease;
-  
+
   &:hover {
     transform: translateY(-4px);
     box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
@@ -52,7 +52,7 @@ $nbcfc-dark: #121212;
   font-weight: 600;
   text-decoration: none;
   transition: all 0.3s ease;
-  
+
   &:hover {
     transform: translateY(-2px);
     box-shadow: 0 8px 20px rgba($nbcfc-primary, 0.3);
@@ -96,17 +96,17 @@ $nbcfc-dark: #121212;
   font-family: 'Montserrat', sans-serif;
   font-weight: 700;
   color: $nbcfc-primary;
-  
+
   @include mobile {
     font-size: 2rem;
     line-height: 2.5rem;
   }
-  
+
   @include tablet {
     font-size: 2.5rem;
     line-height: 3rem;
   }
-  
+
   @include desktop {
     font-size: 3rem;
     line-height: 3.5rem;
@@ -118,4 +118,1380 @@ $nbcfc-dark: #121212;
   font-weight: 400;
   color: $nbcfc-gray;
   line-height: 1.6;
+}
+
+/* -------------------------------------------------------------------------- */
+/* NBCFC Kids Page Styles (from deployed site) */
+/* -------------------------------------------------------------------------- */
+.kids {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary)
+}
+
+.kids__main {
+  width: 100%
+}
+
+.kids__container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem 4rem
+}
+
+.kids__section {
+  padding: 4.5rem 0
+}
+
+.kids__section+.kids__section {
+  border-top: 1px solid var(--border-color)
+}
+
+.kids__section-title {
+  font-family: Montserrat, sans-serif;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  font-weight: 800;
+  text-align: center;
+  margin: 0 0 1rem;
+  color: var(--nbcfc-primary)
+}
+
+.kids__section-intro {
+  font-family: Poppins, sans-serif;
+  font-size: clamp(.95rem, 1.8vw, 1.08rem);
+  line-height: 1.8;
+  color: var(--text-secondary);
+  max-width: 720px;
+  margin: 0 auto 2.5rem;
+  text-align: center
+}
+
+.kids__hero {
+  position: relative;
+  height: 90vh;
+  height: 90dvh;
+  min-height: 560px;
+  max-height: 900px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 0 clamp(3rem, 8vw, 5rem);
+  box-sizing: border-box
+}
+
+.kids__hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0
+}
+
+.kids__hero-img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+  object-fit: cover;
+  -o-object-position: center 30%;
+  object-position: center 30%
+}
+
+.kids__hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .2) 0, rgba(0, 0, 0, .5) 50%, rgba(0, 0, 0, .88));
+  z-index: 1
+}
+
+.kids__hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 1.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  text-align: left
+}
+
+@media (min-width:768px) {
+  .kids__hero-content {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem
+  }
+}
+
+@media (max-width:767px) {
+  .kids__hero-content {
+    align-items: center;
+    text-align: center;
+    gap: 1.25rem
+  }
+
+  .kids__hero-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center
+  }
+
+  .kids__hero-subtitle,
+  .kids__hero-title {
+    text-align: center
+  }
+
+  .kids__hero-cta {
+    width: 100%;
+    justify-content: center;
+    align-items: stretch
+  }
+}
+
+.kids__hero-text {
+  flex: 1 1 auto;
+  min-width: 0
+}
+
+.kids__hero-eyebrow {
+  display: inline-block;
+  font-family: Poppins, sans-serif;
+  font-size: .78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  padding: 5px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(93, 156, 126, .4);
+  background: rgba(93, 156, 126, .1);
+  color: var(--nbcfc-secondary);
+  backdrop-filter: blur(6px);
+  margin-bottom: 1.1rem
+}
+
+.kids__hero-title {
+  font-family: Montserrat, sans-serif;
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0 0 1rem;
+  color: #fff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, .5)
+}
+
+.kids__hero-title-accent {
+  display: block;
+  color: var(--nbcfc-secondary)
+}
+
+.kids__hero-subtitle {
+  font-family: Poppins, sans-serif;
+  font-size: clamp(.98rem, 2.1vw, 1.18rem);
+  line-height: 1.8;
+  color: rgba(255, 255, 255, .9);
+  margin: 0
+}
+
+.kids__hero-cta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: flex-start;
+  flex-shrink: 0
+}
+
+@media (min-width:768px) {
+  .kids__hero-cta {
+    justify-content: flex-end
+  }
+}
+
+.kids__hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 28px;
+  border-radius: 999px;
+  font-family: Poppins, sans-serif;
+  font-size: .95rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  transition: transform .2s ease, background .2s ease, border-color .2s ease, color .2s ease
+}
+
+.kids__hero-btn--primary {
+  background: #ffffff;
+  color: var(--nbcfc-primary);
+  border: 2px solid #ffffff
+}
+
+.kids__hero-btn--primary:hover {
+  background: #f0f0f0;
+  border-color: #f0f0f0;
+  color: var(--nbcfc-primary);
+  transform: translateY(-2px)
+}
+
+.kids__hero-btn--secondary {
+  background: var(--nbcfc-primary);
+  color: #ffffff;
+  border: 2px solid var(--nbcfc-primary)
+}
+
+.kids__hero-btn--secondary:hover {
+  background: var(--nbcfc-secondary);
+  border-color: var(--nbcfc-secondary);
+  color: #ffffff;
+  transform: translateY(-2px)
+}
+
+.kids__hero-btn:focus-visible {
+  outline: 2px solid var(--nbcfc-primary);
+  outline-offset: 3px
+}
+
+.kids__age-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem
+}
+
+.kids__age-card {
+  background: var(--card-bg);
+  border-radius: 18px;
+  border: 1px solid var(--card-border);
+  padding: 1.75rem 1.6rem 1.4rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .18)
+}
+
+.kids__age-card:before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: repeating-linear-gradient(90deg, var(--nbcfc-primary) 0, var(--nbcfc-primary) 14px, var(--nbcfc-secondary) 14px, var(--nbcfc-secondary) 28px, var(--nbcfc-primary) 28px, var(--nbcfc-primary) 42px)
+}
+
+.kids__age-card-top {
+  display: flex;
+  flex-direction: column;
+  gap: .75rem
+}
+
+.kids__age-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Poppins, sans-serif;
+  font-size: .72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .09em;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(107, 190, 162, .15);
+  color: var(--nbcfc-primary)
+}
+
+.kids__age-title {
+  font-family: Montserrat, sans-serif;
+  font-size: 1.12rem;
+  font-weight: 800;
+  margin: 0
+}
+
+.kids__age-description {
+  font-family: Poppins, sans-serif;
+  font-size: .9rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0
+}
+
+.kids__age-footer {
+  margin-top: 1.1rem
+}
+
+.kids__age-badge {
+  display: inline-block;
+  font-family: Poppins, sans-serif;
+  font-size: .78rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(69, 135, 135, .15);
+  color: var(--nbcfc-primary)
+}
+
+.kids__steps {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1.5rem
+}
+
+.kids__step {
+  background: var(--card-bg);
+  border-radius: 16px;
+  border: 1px solid var(--card-border);
+  padding: 1.5rem 1.4rem;
+  display: flex;
+  gap: .9rem
+}
+
+.kids__step-indicator {
+  flex-shrink: 0
+}
+
+.kids__step-number {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--nbcfc-primary), var(--nbcfc-secondary));
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Montserrat, sans-serif;
+  font-weight: 800;
+  font-size: .95rem;
+  color: #fff
+}
+
+.kids__step-title {
+  font-family: Montserrat, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 .35rem
+}
+
+.kids__step-text {
+  font-family: Poppins, sans-serif;
+  font-size: .88rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0
+}
+
+.kids__section--safety {
+  background: linear-gradient(135deg, rgba(69, 135, 135, .08), rgba(93, 156, 126, .06));
+  border-radius: 22px;
+  padding: 3.5rem 2.75rem
+}
+
+.kids__safety-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem 1.75rem
+}
+
+.kids__safety-item {
+  display: flex;
+  align-items: flex-start;
+  gap: .6rem
+}
+
+.kids__safety-icon {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 2px solid var(--nbcfc-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: .8rem;
+  color: var(--nbcfc-primary)
+}
+
+.kids__safety-text {
+  font-family: Poppins, sans-serif;
+  font-size: .9rem;
+  color: var(--text-secondary);
+  line-height: 1.7
+}
+
+.kids__section--nursing {
+  padding-top: 0;
+  margin-top: 20px
+}
+
+.kids__nursing-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem
+}
+
+.kids__nursing-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.4fr);
+  gap: 1.75rem;
+  align-items: stretch;
+  background: var(--card-bg);
+  border-radius: 20px;
+  border: 1px solid var(--card-border);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .28);
+  overflow: hidden
+}
+
+.kids__nursing-media {
+  position: relative;
+  overflow: hidden
+}
+
+.kids__nursing-img {
+  width: 100%;
+  height: 100%;
+  max-height: 320px;
+  -o-object-fit: cover;
+  object-fit: cover
+}
+
+.kids__nursing-body {
+  padding: 2rem 2.1rem
+}
+
+.kids__nursing-title {
+  font-family: Montserrat, sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  margin: 0 0 .9rem;
+  color: var(--nbcfc-primary)
+}
+
+.kids__nursing-text {
+  font-family: Poppins, sans-serif;
+  font-size: .94rem;
+  line-height: 1.9;
+  color: var(--text-secondary);
+  margin: 0
+}
+
+.kids__nursing-highlight {
+  margin-top: 1.4rem;
+  padding: .9rem 1.4rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--nbcfc-primary), var(--nbcfc-secondary));
+  color: #fff;
+  font-family: Poppins, sans-serif;
+  font-size: .9rem;
+  font-weight: 600;
+  text-align: center
+}
+
+.kids__section--dedication {
+  padding-top: 0;
+  margin-top: 20px
+}
+
+.kids__dedication-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.4fr);
+  gap: 2rem;
+  align-items: stretch
+}
+
+.kids__dedication-media {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, .35)
+}
+
+.kids__dedication-img {
+  width: 100%;
+  height: 100%;
+  max-height: 340px;
+  -o-object-fit: cover;
+  object-fit: cover
+}
+
+.kids__section-title--left {
+  text-align: left
+}
+
+.kids__dedication-content {
+  background: var(--card-bg);
+  border-radius: 20px;
+  border: 1px solid var(--card-border);
+  padding: 2.1rem 2.2rem;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, .28)
+}
+
+.kids__dedication-subheading {
+  font-family: Montserrat, sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 .85rem;
+  color: var(--nbcfc-primary)
+}
+
+.kids__dedication-text {
+  font-family: Poppins, sans-serif;
+  font-size: .94rem;
+  line-height: 1.9;
+  color: var(--text-secondary);
+  margin: 0 0 .9rem
+}
+
+.kids__dedication-text:last-of-type {
+  margin-bottom: 0
+}
+
+.kids__dedication-btn {
+  margin-top: 1.25rem
+}
+
+.kids__modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 40
+}
+
+.kids__modal {
+  background: var(--card-bg, #111);
+  border-radius: 16px;
+  padding: 2rem 2.25rem;
+  max-width: 420px;
+  width: calc(100% - 2.5rem);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, .6);
+  text-align: center;
+  border: 1px solid var(--card-border, rgba(255, 255, 255, .08))
+}
+
+.kids__modal-title {
+  font-family: Montserrat, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 800;
+  margin: 0 0 .75rem;
+  color: var(--nbcfc-primary)
+}
+
+.kids__modal-text {
+  font-family: Poppins, sans-serif;
+  font-size: .95rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0 0 1.5rem
+}
+
+.kids__modal-close {
+  width: 100%
+}
+
+.kids__section--bricks {
+  padding: 3rem 0
+}
+
+.kids__bricks-inner {
+  border-radius: 20px;
+  padding: 2.4rem 2rem;
+  background-image: linear-gradient(135deg, rgba(69, 135, 135, .3), rgba(93, 156, 126, .35)), radial-gradient(circle at 0 0, rgba(107, 190, 162, .45), transparent 55%), radial-gradient(circle at 100% 100%, rgba(77, 208, 225, .4), transparent 55%);
+  box-shadow: 0 16px 50px rgba(0, 0, 0, .4);
+  position: relative;
+  overflow: hidden
+}
+
+.kids__bricks-title {
+  font-family: Montserrat, sans-serif;
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 800;
+  margin: 0 0 .75rem;
+  color: #fff
+}
+
+.kids__bricks-text {
+  font-family: Poppins, sans-serif;
+  font-size: .96rem;
+  color: rgba(255, 255, 255, .9);
+  line-height: 1.8;
+  max-width: 620px;
+  margin: 0
+}
+
+.kids__resources-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem
+}
+
+.kids__resource-card {
+  background: var(--card-bg);
+  border-radius: 18px;
+  border: 1px solid var(--card-border);
+  padding: 1.8rem 1.6rem 1.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem
+}
+
+.kids__resource-tag {
+  display: inline-block;
+  font-family: Poppins, sans-serif;
+  font-size: .7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .12em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .06);
+  color: var(--text-tertiary)
+}
+
+.kids__resource-title {
+  font-family: Montserrat, sans-serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  margin: 0
+}
+
+.kids__resource-description {
+  font-family: Poppins, sans-serif;
+  font-size: .9rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin: 0;
+  flex: 1
+}
+
+.kids__resource-link {
+  font-family: Poppins, sans-serif;
+  font-size: .9rem;
+  font-weight: 600;
+  color: var(--nbcfc-primary);
+  text-decoration: none;
+  margin-top: .5rem
+}
+
+.kids__resource-link:hover {
+  text-decoration: underline;
+  text-underline-offset: .2em
+}
+
+.kids__section--faq {
+  padding-bottom: 3.5rem
+}
+
+.kids__faq-list {
+  max-width: 780px;
+  margin: 0 auto
+}
+
+.kids__faq-item+.kids__faq-item {
+  margin-top: .75rem
+}
+
+.kids__faq-trigger {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--card-bg);
+  border-radius: 12px;
+  border: 1px solid var(--card-border);
+  padding: .95rem 1.2rem;
+  cursor: pointer;
+  text-align: left;
+  font-family: Poppins, sans-serif;
+  color: var(--text-primary)
+}
+
+.kids__faq-question {
+  font-size: .95rem;
+  font-weight: 600
+}
+
+.kids__faq-icon {
+  font-size: 1.2rem;
+  transform: rotate(0deg);
+  transition: transform .2s ease
+}
+
+.kids__faq-icon--open {
+  transform: rotate(45deg)
+}
+
+.kids__faq-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .3s ease;
+  background: rgba(0, 0, 0, .25);
+  border-radius: 0 0 12px 12px;
+  border: 1px solid var(--card-border);
+  border-top: none
+}
+
+.kids__faq-content--open {
+  max-height: 280px
+}
+
+.kids__faq-answer {
+  font-family: Poppins, sans-serif;
+  font-size: .9rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0;
+  padding: .85rem 1.2rem 1.1rem
+}
+
+.kids__section--cta {
+  padding-top: 0
+}
+
+.kids__cta-inner {
+  border-radius: 22px;
+  background: linear-gradient(135deg, var(--nbcfc-primary), var(--nbcfc-secondary));
+  padding: 3rem 2.4rem;
+  text-align: center;
+  box-shadow: 0 18px 54px rgba(0, 0, 0, .35)
+}
+
+.kids__cta-title {
+  font-family: Montserrat, sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.1rem);
+  font-weight: 800;
+  margin: 0 0 .85rem;
+  color: #fff
+}
+
+.kids__cta-text {
+  font-family: Poppins, sans-serif;
+  font-size: .96rem;
+  line-height: 1.8;
+  color: rgba(255, 255, 255, .9);
+  max-width: 580px;
+  margin: 0 auto 2rem
+}
+
+.kids__cta-buttons {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap
+}
+
+.kids__cta-btn {
+  font-family: Poppins, sans-serif;
+  font-size: .95rem;
+  font-weight: 600;
+  border-radius: 10px;
+  padding: 12px 28px;
+  min-height: 48px;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid transparent;
+  transition: transform .2s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease
+}
+
+.kids__cta-btn--primary {
+  background: linear-gradient(135deg, var(--nbcfc-primary), var(--nbcfc-secondary));
+  color: #ffffff
+}
+
+.kids__cta-btn--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .45)
+}
+
+.kids__cta-btn--secondary {
+  background: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, .8)
+}
+
+.kids__cta-btn--secondary:hover {
+  background: rgba(255, 255, 255, .08);
+  transform: translateY(-2px)
+}
+
+.kids__cta-btn:focus-visible {
+  outline: 2px solid var(--nbcfc-primary);
+  outline-offset: 3px
+}
+
+@media (max-width:1024px) {
+  .kids__container {
+    padding: 0 1.75rem 3.5rem
+  }
+
+  .kids__age-grid,
+  .kids__resources-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+
+  .kids__dedication-grid {
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  .kids__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+
+  .kids__section--safety {
+    padding: 3rem 2.25rem
+  }
+}
+
+@media (max-width:768px) {
+  .kids__container {
+    padding: 0 1.5rem 3rem
+  }
+
+  .kids__section {
+    padding: 3.25rem 0
+  }
+
+  .kids__age-grid,
+  .kids__resources-grid {
+    grid-template-columns: 1fr
+  }
+
+  .kids__nursing-card {
+    grid-template-columns: minmax(0, 1fr)
+  }
+
+  .kids__nursing-img {
+    max-height: 260px
+  }
+
+  .kids__nursing-body {
+    padding: 1.75rem 1.7rem
+  }
+
+  .kids__dedication-img {
+    max-height: 260px
+  }
+
+  .kids__steps {
+    grid-template-columns: 1fr 1fr
+  }
+
+  .kids__section--safety {
+    padding: 2.75rem 1.9rem
+  }
+}
+
+@media (max-width:600px) {
+  .kids__container {
+    padding: 0 1.25rem 2.75rem
+  }
+
+  .kids__section {
+    padding: 2.75rem 0
+  }
+
+  .kids__safety-list,
+  .kids__steps {
+    grid-template-columns: 1fr
+  }
+
+  .kids__dedication-content {
+    padding: 1.9rem 1.7rem
+  }
+
+  .kids__cta-inner {
+    padding: 2.5rem 1.75rem
+  }
+
+  .kids__hero-content {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem
+  }
+
+  .kids__hero-cta {
+    flex-direction: column;
+    width: 100%;
+    max-width: 100%
+  }
+
+  .kids__hero-btn {
+    width: 100%;
+    max-width: none
+  }
+
+  .kids__cta-buttons {
+    flex-direction: column;
+    align-items: stretch
+  }
+
+  .kids__cta-btn {
+    width: 100%
+  }
+}
+
+@media (max-width:375px) {
+  .kids__container {
+    padding: 0 1rem 2.5rem
+  }
+
+  .kids__hero-content {
+    padding: 0 1.1rem
+  }
+
+  .kids__section-intro {
+    font-size: .9rem
+  }
+
+  .kids__age-card {
+    padding: 1.5rem 1.4rem 1.25rem
+  }
+
+  .kids__section--safety {
+    padding: 2.4rem 1.4rem
+  }
+
+  .kids__bricks-inner {
+    padding: 2rem 1.5rem
+  }
+
+  .kids__cta-inner {
+    padding: 2.2rem 1.4rem
+  }
+}
+
+/* -------------------------------------------------------------------------- */
+/* NBCFC Contact Page Styles (from deployed site) */
+/* -------------------------------------------------------------------------- */
+.contact {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary)
+}
+
+.contact__main {
+  width: 100%
+}
+
+.contact__hero {
+  position: relative;
+  height: 90vh;
+  height: 90dvh;
+  min-height: 540px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 0 clamp(3rem, 8vw, 5rem);
+  box-sizing: border-box
+}
+
+.contact__hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0
+}
+
+.contact__hero-img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: cover;
+  object-fit: cover;
+  -o-object-position: center 30%;
+  object-position: center 30%
+}
+
+.contact__hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, .25) 0, rgba(0, 0, 0, .6) 60%, rgba(0, 0, 0, .85));
+  z-index: 1
+}
+
+.contact__hero-content {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 1.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  text-align: left
+}
+
+@media (min-width:768px) {
+  .contact__hero-content {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem
+  }
+}
+
+@media (max-width:767px) {
+  .contact__hero-content {
+    align-items: center;
+    text-align: center;
+    gap: 1.25rem
+  }
+}
+
+.contact__hero-eyebrow {
+  display: inline-block;
+  font-family: Poppins, sans-serif;
+  font-size: .78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  padding: 5px 16px;
+  border-radius: 999px;
+  border: 1px solid rgba(93, 156, 126, .4);
+  background: rgba(93, 156, 126, .1);
+  color: var(--nbcfc-secondary);
+  backdrop-filter: blur(6px);
+  margin-bottom: 1.1rem
+}
+
+.contact__hero-title {
+  font-family: Montserrat, sans-serif;
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0 0 1rem;
+  color: #fff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, .5)
+}
+
+.contact__hero-subtitle {
+  font-family: Poppins, sans-serif;
+  font-size: clamp(.98rem, 2.1vw, 1.18rem);
+  line-height: 1.8;
+  color: rgba(255, 255, 255, .9);
+  margin: 0
+}
+
+.contact__container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 2rem 4rem
+}
+
+.contact__section {
+  padding: 4.5rem 0
+}
+
+.contact__section+.contact__section {
+  border-top: 1px solid var(--border-color)
+}
+
+.contact__section-eyebrow {
+  display: inline-block;
+  font-family: Poppins, sans-serif;
+  font-size: .78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .16em;
+  padding: 5px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(93, 156, 126, .4);
+  background: rgba(93, 156, 126, .1);
+  color: var(--nbcfc-secondary);
+  margin-bottom: 1rem
+}
+
+.contact__section-title {
+  font-family: Montserrat, sans-serif;
+  font-size: clamp(1.7rem, 4vw, 2.5rem);
+  font-weight: 800;
+  margin: 0 0 1rem;
+  color: var(--nbcfc-primary)
+}
+
+.contact__section-intro {
+  font-family: Poppins, sans-serif;
+  font-size: clamp(.95rem, 1.8vw, 1.08rem);
+  line-height: 1.8;
+  color: var(--text-secondary);
+  max-width: 760px;
+  margin: 0 auto 2.5rem;
+  text-align: center
+}
+
+.contact__accent-line {
+  display: block;
+  width: 70px;
+  height: 4px;
+  background: linear-gradient(135deg, var(--nbcfc-primary), var(--nbcfc-secondary));
+  border-radius: 999px;
+  margin: 1.25rem auto
+}
+
+.contact__cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.75rem
+}
+
+.contact__card {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 18px;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .2)
+}
+
+.contact__card-title {
+  font-family: Montserrat, sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  margin: 0;
+  color: var(--nbcfc-primary)
+}
+
+.contact__card-text {
+  font-family: Poppins, sans-serif;
+  font-size: .95rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+  margin: 0
+}
+
+.contact__card-btn {
+  margin-top: auto;
+  align-self: flex-start;
+  padding: .9rem 1.4rem;
+  border-radius: 999px;
+  font-family: Poppins, sans-serif;
+  font-weight: 700;
+  color: #fff;
+  background: linear-gradient(135deg, var(--nbcfc-primary), var(--nbcfc-secondary));
+  text-decoration: none;
+  transition: transform .2s ease, box-shadow .2s ease
+}
+
+.contact__card-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .3)
+}
+
+.contact__whatsapp-chatbot {
+  border: 1px solid var(--card-border);
+  border-radius: 22px;
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+  background: var(--card-bg)
+}
+
+.contact__whatsapp-label {
+  font-family: Montserrat, sans-serif;
+  font-weight: 800;
+  color: var(--nbcfc-primary)
+}
+
+.contact__whatsapp-number {
+  font-family: Montserrat, sans-serif;
+  font-weight: 700;
+  color: var(--nbcfc-secondary);
+  text-decoration: none
+}
+
+.contact__whatsapp-instruction {
+  font-family: Poppins, sans-serif;
+  font-size: .95rem;
+  color: var(--text-secondary);
+  margin: 0
+}
+
+.contact__details-block {
+  margin-top: 2rem;
+  border-top: 1px solid var(--border-color);
+  padding-top: 2rem
+}
+
+.contact__details-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: .85rem 0;
+  border-bottom: 1px solid var(--border-color)
+}
+
+.contact__details-label {
+  font-family: Montserrat, sans-serif;
+  font-weight: 700;
+  color: var(--nbcfc-primary)
+}
+
+.contact__details-link {
+  font-family: Poppins, sans-serif;
+  color: var(--text-secondary);
+  text-decoration: none
+}
+
+.contact__details-link:hover {
+  text-decoration: underline
+}
+
+.contact__form-wrap {
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .18)
+}
+
+.contact__form {
+  display: grid;
+  gap: 1.5rem
+}
+
+.contact__form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem
+}
+
+.contact__form-row {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem
+}
+
+.contact__form-label {
+  font-family: Montserrat, sans-serif;
+  font-weight: 700;
+  color: var(--nbcfc-primary)
+}
+
+.contact__form-input,
+.contact__form-textarea {
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  padding: 1rem;
+  font-family: Poppins, sans-serif;
+  font-size: 1rem;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  outline: none;
+  transition: border-color .2s ease
+}
+
+.contact__form-input:focus,
+.contact__form-textarea:focus {
+  border-color: var(--nbcfc-primary)
+}
+
+.contact__form-submit {
+  align-self: flex-start;
+  padding: 1rem 1.6rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--nbcfc-primary), var(--nbcfc-secondary));
+  color: #fff;
+  font-family: Poppins, sans-serif;
+  font-weight: 700;
+  cursor: pointer;
+  border: none;
+  transition: transform .2s ease, box-shadow .2s ease
+}
+
+.contact__form-submit:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, .2)
+}
+
+.contact__map-wrap {
+  margin-top: 2.5rem;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .2)
+}
+
+.contact__map-iframe {
+  width: 100%;
+  height: 460px;
+  border: 0
+}
+
+.contact__quick-links {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem
+}
+
+.contact__quick-link {
+  display: block;
+  padding: 1.3rem 1.4rem;
+  border-radius: 18px;
+  background: var(--card-bg);
+  border: 1px solid var(--card-border);
+  text-decoration: none;
+  color: var(--text-primary);
+  font-family: Poppins, sans-serif;
+  font-weight: 700;
+  transition: transform .2s ease, box-shadow .2s ease
+}
+
+.contact__quick-link:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(0, 0, 0, .24)
+}
+
+@media (max-width:1024px) {
+  .contact__cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+
+  .contact__quick-links {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
+  }
+}
+
+@media (max-width:768px) {
+  .contact__hero-content {
+    align-items: center;
+    text-align: center
+  }
+
+  .contact__container {
+    padding: 0 1.5rem 3rem
+  }
+
+  .contact__cards {
+    grid-template-columns: 1fr
+  }
+
+  .contact__form-grid {
+    grid-template-columns: 1fr
+  }
+
+  .contact__map-iframe {
+    height: 360px
+  }
+}
+
+@media (max-width:600px) {
+  .contact__container {
+    padding: 0 1.25rem 2.5rem
+  }
+
+  .contact__hero-content {
+    padding-left: 1.25rem;
+    padding-right: 1.25rem
+  }
+
+  .contact__quick-links {
+    grid-template-columns: 1fr
+  }
 }

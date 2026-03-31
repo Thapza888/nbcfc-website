@@ -8,7 +8,7 @@
 
 .experience {
   background: linear-gradient(135deg, var(--bg-tertiary) 0%, var(--bg-primary) 50%, var(--bg-secondary) 100%);
-  padding: 100px 0;
+  padding: 72px 0;
   position: relative;
   overflow: hidden;
   opacity: 1 !important; /* Fallback if animation fails */
@@ -101,6 +101,16 @@
   margin-bottom: 60px;
 }
 
+@media (max-width: 768px) {
+  .experience {
+    padding: 56px 0;
+  }
+
+  .experience-header {
+    margin-bottom: 40px;
+  }
+}
+
 .experience-grid--robust {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -110,7 +120,8 @@
 
 .experience-card--robust {
   position: relative;
-  height: 420px;
+  height: auto;
+  min-height: 420px;
   border-radius: 24px;
   overflow: hidden;
   cursor: pointer;
@@ -119,6 +130,16 @@
   background: rgba(255, 255, 255, 0.02);
   backdrop-filter: blur(20px);
   border: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+}
+
+a.experience-card--robust:hover,
+a.experience-card--robust:focus {
+  color: inherit;
+  text-decoration: none;
 }
 
 /* Light mode - professional card styling */
@@ -158,6 +179,12 @@
 /* Light mode - subtle pattern */
 .light .experience-card-pattern {
   opacity: 0.15;
+}
+
+/* Dark mode - remove geometric textures behind cards */
+.dark .experience-card-pattern {
+  opacity: 0;
+  background-image: none;
 }
 
 /* Geometric patterns for each card */
@@ -249,6 +276,7 @@
 
 .experience-card-footer {
   margin-top: auto;
+  padding-top: 4px;
 }
 
 .experience-card-icon {
@@ -321,6 +349,14 @@
   border-radius: 8px;
 }
 
+@media (max-width: 480px) {
+  .experience-card-cta {
+    width: 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+
 .experience-card-cta svg {
   transition: transform 0.3s ease;
 }
@@ -378,28 +414,8 @@
   transform: scale(1.05);
 }
 
-.experience-card--robust:hover .experience-card-category {
-  /* No color changes */
-}
-
-.experience-card--robust:hover .experience-card-stats {
-  /* No color changes */
-}
-
-.experience-card--robust:hover .experience-card-cta {
-  /* No color changes */
-}
-
 .experience-card--robust:hover .experience-card-cta svg {
   transform: translateX(4px);
-}
-
-.experience-card--robust:hover .experience-card-glow {
-  /* No color changes */
-}
-
-.experience-card--robust:hover .experience-card-border {
-  /* No color changes */
 }
 
 /* Enhanced CTA Section */
@@ -525,7 +541,8 @@
   }
   
   .experience-card--robust {
-    height: 400px;
+    height: auto;
+    min-height: 400px;
   }
 }
 
@@ -549,7 +566,8 @@
   }
   
   .experience-card--robust {
-    height: 320px;
+    height: auto;
+    min-height: 320px;
   }
   
   .experience-card-content {

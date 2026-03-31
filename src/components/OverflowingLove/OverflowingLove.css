@@ -1,0 +1,107 @@
+/* =====================================
+   OVERFLOWING LOVE SECTION STYLES
+   Purpose: Styles for the Overflowing Love series card
+   Scope: OverflowingLove component only
+   ===================================== */
+
+.overflowing-love {
+  background-color: var(--bg-secondary);
+  padding: 0 16px;
+  margin-bottom: 16px;
+  color: var(--text-primary);
+  opacity: 1 !important;
+  visibility: visible !important;
+  display: block !important;
+  transition: background-color 0.3s ease;
+}
+
+/* Light mode */
+.light .overflowing-love {
+  background-color: var(--bg-primary);
+}
+
+/* Series Card */
+.overflowing-love .series-card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.overflowing-love .series-card__image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 5;
+  min-height: 340px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--bg-secondary, #1a1f2e);
+  border: 1px solid rgba(148, 163, 184, 0.45);
+}
+
+.light .overflowing-love .series-card__image-wrapper {
+  background: #ffffff;
+  border-color: rgba(148, 163, 184, 0.35);
+}
+
+.overflowing-love .series-card__image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+}
+
+/* Desktop - side by side cards */
+@media (min-width: 1024px) {
+  .home-series-row {
+    display: flex;
+    gap: 20px;
+    align-items: stretch;
+  }
+
+  .home-series-row .overflowing-love,
+  .home-series-row .connect {
+    flex: 1;
+    display: flex;
+    align-items: stretch;
+    padding: 0;
+    margin-bottom: 0;
+  }
+
+  .home-series-row .overflowing-love .series-card,
+  .home-series-row .connect .series-card {
+    flex: 1;
+  }
+
+  .home-series-row .overflowing-love .series-card__image-wrapper {
+    border-radius: 18px;
+    min-height: 420px;
+  }
+}
+
+/* Tablet */
+@media (min-width: 481px) and (max-width: 1023px) {
+  .overflowing-love {
+    padding: 0 24px;
+    margin-bottom: 20px;
+  }
+
+  .overflowing-love .series-card__image-wrapper {
+    border-radius: 14px;
+    min-height: 360px;
+  }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .overflowing-love {
+    padding: 0 16px;
+    margin-bottom: 16px;
+  }
+
+  .overflowing-love .series-card__image-wrapper {
+    border-radius: 12px;
+    min-height: 300px;
+  }
+}

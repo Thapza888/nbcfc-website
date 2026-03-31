@@ -1,11 +1,11 @@
-// Programmer by Thapza
 import React from 'react';
 import { Metadata } from 'next';
 import Giving from '../../pages/Giving/Giving';
 
 export const metadata: Metadata = {
-  title: 'Giving • NBCFC',
-  description: 'Support the NBCFC mission through your generosity.',
+  title: 'Give • NBCFC',
+  description: 'Support the NBCFC mission through your generosity. Give online, by EFT, or in person. Your giving helps ministries, outreach, and the church.',
+  keywords: 'give, giving, donate, NBCFC, Boksburg, church, EFT, SnapScan, PayFast, online giving, annual report',
 };
 
 export default function GivingPage() {

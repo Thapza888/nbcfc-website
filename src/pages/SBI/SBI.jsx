@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { fadeInUp, staggerContainer, fadeInLeft, fadeInRight } from '../../components/Animations/Animations';
 import './SBI.css';
@@ -71,11 +72,16 @@ const faqs = [
 ];
 
 const galleryImages = [
-  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:best,ar_16:9,c_fill,w_1200,dpr_2.0/v1756278170/1E6A7656_yzkt5m.webp', alt: 'SBI students in class' },
-  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:best,ar_16:9,c_fill,w_1200,dpr_2.0/v1753692235/1E6A1297_qrjcbi.webp', alt: 'SBI students praying together' },
-  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:best,ar_16:9,c_fill,w_1200,dpr_2.0/v1756278171/1E6A7552_s25hba.webp', alt: 'SBI ministry training' },
-  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:best,ar_16:9,c_fill,w_1200,dpr_2.0/v1756278171/1E6A7590_da5gek.webp', alt: 'SBI practical ministry' },
-  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:best,ar_16:9,c_fill,w_1200,dpr_2.0/v1753692237/1E6A1370_ydfpsn.webp', alt: 'SBI Bible study session' },
+  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772880680/624169659_1283278547158208_2874631657658794235_n_xbcqdr.jpg', alt: 'SBI gallery' },
+  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772880665/625947307_1283278387158224_1991757199194853797_n_aj36ul.jpg', alt: 'SBI gallery' },
+  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772880658/624324973_1283278347158228_1249072648550186108_n_emousn.jpg', alt: 'SBI gallery' },
+  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772880651/623365738_1283278293824900_3035687175050706264_n_wvzbbm.jpg', alt: 'SBI gallery' },
+  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772880645/626019963_1283277680491628_9014482703064244568_n_h43016.jpg', alt: 'SBI gallery' },
+  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772880639/626411427_1283277650491631_6799509444296229867_n_cmtdfp.jpg', alt: 'SBI gallery' },
+  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772880629/626054731_1283277610491635_6311457479144508988_n_zn8k3z.jpg', alt: 'SBI gallery' },
+  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772880619/624643385_1283277410491655_5697466294623665683_n_yinnxb.jpg', alt: 'SBI gallery' },
+  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772880580/624548435_1283277453824984_2106995651103458845_n_rursio.jpg', alt: 'SBI gallery' },
+  { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772880624/625055286_1283277413824988_3182250127626290504_n_pxjg6w.jpg', alt: 'SBI gallery' },
 ];
 
 function GallerySlider({ images }) {
@@ -128,14 +134,14 @@ function GallerySlider({ images }) {
 
   return (
     <div className="sbi__gallery-slider">
-      <div 
+      <div
         className="sbi__gallery-slider-container"
         ref={sliderRef}
         onTouchStart={handleTouchStart}
         onTouchMove={handleTouchMove}
         onTouchEnd={handleTouchEnd}
       >
-        <motion.div 
+        <motion.div
           className="sbi__gallery-slider-track"
           key={currentSlide}
           initial={{ opacity: 0, x: 50 }}
@@ -145,14 +151,14 @@ function GallerySlider({ images }) {
           {visibleImages.map((img, i) => (
             <div key={currentSlide + i} className="sbi__gallery-slide">
               <div className="sbi__gallery-slide-wrapper">
-                <img 
-                  src={img.src} 
+                <Image
+                  src={img.src}
                   alt={img.alt}
                   className="sbi__gallery-slide-image"
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  loading="lazy"
                 />
-                <div className="sbi__gallery-slide-overlay">
-                  <p className="sbi__gallery-slide-caption">{img.alt}</p>
-                </div>
               </div>
             </div>
           ))}
@@ -216,10 +222,14 @@ function SBI() {
       {/* Hero */}
       <section className="sbi__hero">
         <div className="sbi__hero-background">
-          <img
-            src="https://res.cloudinary.com/dzqygyvhx/image/upload/w_1920,h_1080,c_fill,q_auto:best,f_auto,dpr_2.0/v1753357652/1E6A1323_bzgwbg.webp"
+          <Image
+            src="https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_95,w_3200/v1772880645/626019963_1283277680491628_9014482703064244568_n_h43016.jpg"
             alt=""
             className="sbi__hero-image"
+            fill
+            priority
+            quality={95}
+            sizes="(max-width: 480px) 960px, (max-width: 768px) 1536px, (max-width: 1440px) 2880px, 3200px"
           />
           <div className="sbi__hero-overlay" />
         </div>
@@ -230,40 +240,41 @@ function SBI() {
             animate={heroContentTransition.animate}
             transition={heroContentTransition.transition}
           >
-            <img
+            <Image
               src="https://res.cloudinary.com/dzqygyvhx/image/upload/v1771312849/download_dtcmya_us5rj3_owxlll.png"
               alt="SBI"
               className="sbi__hero-badge-img"
+              width={180}
+              height={64}
+              priority
             />
             <h1 className="sbi__hero-title">Raising a Remnant<br />of Revivalists</h1>
             <p className="sbi__hero-subtitle">
               Supernatural Bible Institute (SBI) is dedicated to equipping men and women with the fire of revival, biblical truth, and practical ministry skills to impact nations for the Kingdom of God.
             </p>
-            <div className="sbi__hero-buttons">
-              <motion.a
-                href={APPLY_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="sbi__hero-btn sbi__hero-btn--primary"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                Apply Now
-              </motion.a>
-              <motion.a
-                href="#programs"
-                className="sbi__hero-btn sbi__hero-btn--secondary"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToSection('programs');
-                }}
-              >
-                Watch Preview
-              </motion.a>
-            </div>
           </motion.div>
+          <div className="sbi__hero-buttons">
+            <motion.button
+              type="button"
+              className="sbi__hero-btn sbi__hero-btn--primary"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+            >
+              Application Closed
+            </motion.button>
+            <motion.a
+              href="#promo"
+              className="sbi__hero-btn sbi__hero-btn--secondary"
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection('promo');
+              }}
+            >
+              Watch Preview
+            </motion.a>
+          </div>
         </div>
       </section>
 
@@ -322,7 +333,7 @@ function SBI() {
                 <ul className="sbi__training-features">
                   <li className="sbi__training-feature">
                     <span className="sbi__feature-check" aria-hidden="true">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                     </span>
                     <div className="sbi__feature-text">
                       <strong>TACI-Accredited</strong>
@@ -331,7 +342,7 @@ function SBI() {
                   </li>
                   <li className="sbi__training-feature">
                     <span className="sbi__feature-check" aria-hidden="true">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                     </span>
                     <div className="sbi__feature-text">
                       <strong>Certificate of Completion</strong>
@@ -340,7 +351,7 @@ function SBI() {
                   </li>
                   <li className="sbi__training-feature">
                     <span className="sbi__feature-check" aria-hidden="true">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                     </span>
                     <div className="sbi__feature-text">
                       <strong>Real-Life Ministry</strong>
@@ -349,7 +360,7 @@ function SBI() {
                   </li>
                   <li className="sbi__training-feature">
                     <span className="sbi__feature-check" aria-hidden="true">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                     </span>
                     <div className="sbi__feature-text">
                       <strong>Revival Fire</strong>
@@ -378,15 +389,15 @@ function SBI() {
               <h2 className="sbi__section-title">Life at SBI</h2>
               <p className="sbi__intro">Experience the vibrant community, powerful worship, and hands-on ministry training that defines life at Supernatural Bible Institute.</p>
             </div>
-            
+
             <GallerySlider images={galleryImages} />
 
             {/* Call to Action */}
             <div className="sbi__gallery-cta">
               <p>Want to be part of this journey?</p>
-              <a href={APPLY_URL} target="_blank" rel="noopener noreferrer" className="sbi__btn sbi__btn--primary">
-                Apply to SBI Today
-              </a>
+              <button type="button" className="sbi__btn sbi__btn--primary">
+                Application Closed
+              </button>
             </div>
           </motion.section>
 
@@ -519,9 +530,9 @@ function SBI() {
             <div className="sbi__promo-cta">
               <h3>Ready to Start Your Journey?</h3>
               <p>Join our graduates who are impacting nations for the Kingdom of God</p>
-              <a href={APPLY_URL} target="_blank" rel="noopener noreferrer" className="sbi__btn sbi__btn--primary sbi__btn--large">
-                Apply to SBI Today
-              </a>
+              <button type="button" className="sbi__btn sbi__btn--primary sbi__btn--large">
+                Application Closed
+              </button>
             </div>
           </motion.section>
 
@@ -532,9 +543,9 @@ function SBI() {
               <p className="sbi__intro">
                 SBI is a full-time, in-person program in Johannesburg, South Africa. We welcome passionate believers ready to pursue revival and ministry.
               </p>
-              <div className="sbi__deadline-badge" role="status" aria-label="Application deadline 12 January 2026">
+              <div className="sbi__deadline-badge" role="status" aria-label="Application deadline to be announced">
                 <span className="sbi__deadline-label">Application Deadline</span>
-                <span className="sbi__deadline-date">12 January 2026</span>
+                <span className="sbi__deadline-date">To be announced</span>
               </div>
             </div>
 
@@ -602,9 +613,9 @@ function SBI() {
                     </div>
                   </div>
                   <div className="sbi__admissions-actions">
-                    <a href={APPLY_URL} target="_blank" rel="noopener noreferrer" className="sbi__btn sbi__btn--primary">
-                      Apply Now (Ages 18–30)
-                    </a>
+                    <button type="button" className="sbi__btn sbi__btn--primary">
+                      Application Closed
+                    </button>
                     <a href="mailto:sbi@nbcfc.org.za?subject=Admissions%20Question" className="sbi__btn sbi__btn--secondary">
                       Email Admissions
                     </a>
@@ -622,7 +633,7 @@ function SBI() {
                   <div className="sbi__requirements-grid">
                     <div className="sbi__requirement-item">
                       <span className="sbi__requirement-check" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                       </span>
                       <div className="sbi__requirement-text">
                         <strong>Passion for Ministry</strong>
@@ -631,7 +642,7 @@ function SBI() {
                     </div>
                     <div className="sbi__requirement-item">
                       <span className="sbi__requirement-check" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                       </span>
                       <div className="sbi__requirement-text">
                         <strong>Biblical Foundation</strong>
@@ -640,7 +651,7 @@ function SBI() {
                     </div>
                     <div className="sbi__requirement-item">
                       <span className="sbi__requirement-check" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                       </span>
                       <div className="sbi__requirement-text">
                         <strong>Age Range</strong>
@@ -649,7 +660,7 @@ function SBI() {
                     </div>
                     <div className="sbi__requirement-item">
                       <span className="sbi__requirement-check" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                       </span>
                       <div className="sbi__requirement-text">
                         <strong>Interview</strong>
@@ -658,7 +669,7 @@ function SBI() {
                     </div>
                     <div className="sbi__requirement-item">
                       <span className="sbi__requirement-check" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                       </span>
                       <div className="sbi__requirement-text">
                         <strong>Reference</strong>
@@ -681,9 +692,9 @@ function SBI() {
               <p className="sbi__intro">
                 SBI offers scholarships to eligible students. Review the guidelines below and complete the application process.
               </p>
-              <div className="sbi__scholarship-deadline-badge" role="status" aria-label="Scholarship deadline 5 December 2025">
+              <div className="sbi__scholarship-deadline-badge" role="status" aria-label="Scholarship deadline to be announced">
                 <span className="sbi__deadline-label">Scholarship Deadline</span>
-                <span className="sbi__deadline-date">5 December 2025</span>
+                <span className="sbi__deadline-date">To be announced</span>
               </div>
             </div>
 
@@ -696,7 +707,7 @@ function SBI() {
                   <ul className="sbi__guidelines-list">
                     <li className="sbi__guideline-item">
                       <span className="sbi__guideline-check" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                       </span>
                       <div className="sbi__guideline-content">
                         <strong>Spiritual Growth and Commitment</strong>
@@ -705,7 +716,7 @@ function SBI() {
                     </li>
                     <li className="sbi__guideline-item">
                       <span className="sbi__guideline-check" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                       </span>
                       <div className="sbi__guideline-content">
                         <strong>Age Requirement</strong>
@@ -714,7 +725,7 @@ function SBI() {
                     </li>
                     <li className="sbi__guideline-item">
                       <span className="sbi__guideline-check" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                       </span>
                       <div className="sbi__guideline-content">
                         <strong>Academic Performance</strong>
@@ -723,7 +734,7 @@ function SBI() {
                     </li>
                     <li className="sbi__guideline-item">
                       <span className="sbi__guideline-check" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                       </span>
                       <div className="sbi__guideline-content">
                         <strong>Attendance</strong>
@@ -732,7 +743,7 @@ function SBI() {
                     </li>
                     <li className="sbi__guideline-item">
                       <span className="sbi__guideline-check" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                       </span>
                       <div className="sbi__guideline-content">
                         <strong>Awards</strong>
@@ -741,7 +752,7 @@ function SBI() {
                     </li>
                     <li className="sbi__guideline-item">
                       <span className="sbi__guideline-check" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                       </span>
                       <div className="sbi__guideline-content">
                         <strong>Conditions</strong>
@@ -781,9 +792,9 @@ function SBI() {
                     </li>
                   </ol>
                   <div className="sbi__apply-action">
-                    <a href={SCHOLARSHIP_FORM} target="_blank" rel="noopener noreferrer" className="sbi__btn sbi__btn--primary">
-                      Start Your Application
-                    </a>
+                    <button type="button" className="sbi__btn sbi__btn--primary">
+                      Application Closed
+                    </button>
                   </div>
                 </div>
               </motion.div>
@@ -816,7 +827,7 @@ function SBI() {
                   <ul className="sbi__impact-list">
                     <li className="sbi__impact-item">
                       <span className="sbi__impact-check" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                       </span>
                       <div className="sbi__impact-content">
                         <strong>Full Year Coverage</strong>
@@ -825,7 +836,7 @@ function SBI() {
                     </li>
                     <li className="sbi__impact-item">
                       <span className="sbi__impact-check" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                       </span>
                       <div className="sbi__impact-content">
                         <strong>Practical Ministry</strong>
@@ -834,7 +845,7 @@ function SBI() {
                     </li>
                     <li className="sbi__impact-item">
                       <span className="sbi__impact-check" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                       </span>
                       <div className="sbi__impact-content">
                         <strong>Leadership Development</strong>
@@ -843,7 +854,7 @@ function SBI() {
                     </li>
                     <li className="sbi__impact-item">
                       <span className="sbi__impact-check" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
                       </span>
                       <div className="sbi__impact-content">
                         <strong>Kingdom Impact</strong>
@@ -919,21 +930,21 @@ function SBI() {
               <motion.div className="sbi__contact-card" variants={fadeInUp} whileHover={{ y: -6 }}>
                 <div className="sbi__contact-icon" aria-hidden="true">
                   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="12" cy="12" r="10"/>
-                    <polyline points="12 6 12 12 16 14"/>
+                    <circle cx="12" cy="12" r="10" />
+                    <polyline points="12 6 12 12 16 14" />
                   </svg>
                 </div>
                 <div className="sbi__contact-content">
                   <h3>Hours</h3>
-                  <p>Monday–Thursday<br/>8am–4pm</p>
+                  <p>Monday–Thursday<br />8am–4pm</p>
                 </div>
               </motion.div>
 
               <motion.div className="sbi__contact-card" variants={fadeInUp} whileHover={{ y: -6 }}>
                 <div className="sbi__contact-icon" aria-hidden="true">
                   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
-                    <polyline points="22,6 12,13 2,6"/>
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                    <polyline points="22,6 12,13 2,6" />
                   </svg>
                 </div>
                 <div className="sbi__contact-content">
@@ -945,8 +956,8 @@ function SBI() {
               <motion.div className="sbi__contact-card" variants={fadeInUp} whileHover={{ y: -6 }}>
                 <div className="sbi__contact-icon" aria-hidden="true">
                   <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
-                    <circle cx="12" cy="10" r="3"/>
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                    <circle cx="12" cy="10" r="3" />
                   </svg>
                 </div>
                 <div className="sbi__contact-content">
@@ -960,7 +971,9 @@ function SBI() {
 
             <div className="sbi__contact-cta">
               <p>Ready to take the next step?</p>
-              <a href={APPLY_URL} target="_blank" rel="noopener noreferrer" className="sbi__btn sbi__btn--primary sbi__btn--large">Apply Now</a>
+              <button type="button" className="sbi__btn sbi__btn--primary sbi__btn--large">
+                Application Closed
+              </button>
             </div>
           </motion.section>
         </motion.div>
