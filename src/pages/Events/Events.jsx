@@ -214,7 +214,8 @@ function EventsHero() {
 }
 
 function EventsChurchNews() {
-  const [showVideo, setShowVideo] = useState(false);
+  // Show the embedded player directly (do not render thumbnail + play button)
+  const [showVideo, setShowVideo] = useState(true);
   const videoId = getYouTubeEmbedId(CHURCH_NEWS_VIDEO_URL);
   const embedUrl = videoId
     ? `https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1`
