@@ -473,6 +473,9 @@ function EventsCalendarStrip() {
     return acc;
   }, {});
 
+  const marchEntries = Object.entries(groupedMarchItems);
+  const aprilEntries = Object.entries(groupedAprilItems);
+
   return (
     <motion.section className="events__calendar-wrap" variants={fadeInUp} initial="initial" whileInView="animate" viewport={{ once: true, margin: '-100px' }} aria-labelledby="calendar-heading">
       <h2 id="calendar-heading" className="events__calendar-heading">
@@ -483,118 +486,122 @@ function EventsCalendarStrip() {
       </p>
 
       {/* March Calendar */}
-      <div className="events__calendar">
-        <div className="events__calendar-month">
-          <div className="events__calendar-month-icon">
-            <CalendarMonthIcon />
+      {marchEntries.length > 0 && (
+        <div className="events__calendar">
+          <div className="events__calendar-month">
+            <div className="events__calendar-month-icon">
+              <CalendarMonthIcon />
+            </div>
+            <span className="events__calendar-month-name">MARCH</span>
+            <span className="events__calendar-year">2026</span>
           </div>
-          <span className="events__calendar-month-name">MARCH</span>
-          <span className="events__calendar-year">2026</span>
-        </div>
-        <ul className="events__calendar-list">
-          {Object.entries(groupedMarchItems).map(([date, items]) => {
-            const eventCount = items.filter((item) => item.title?.toLowerCase() !== 'note').length;
+          <ul className="events__calendar-list">
+            {marchEntries.map(([date, items]) => {
+              const eventCount = items.filter((item) => item.title?.toLowerCase() !== 'note').length;
 
-            return (
-              <li key={date} className={`events__calendar-item ${eventCount > 1 ? 'events__calendar-item--multi' : ''}`}>
-                <div className="events__calendar-date">
-                  <span className="events__calendar-date-day">{new Date(date).getDate()}</span>
-                  <span className="events__calendar-date-month">MAR</span>
-                  {eventCount > 1 && <span className="events__calendar-count-badge">{eventCount}</span>}
-                </div>
-                <div className="events__calendar-content">
-                  {items.map((item) => {
-                    const isNote = item.title?.toLowerCase() === 'note';
+              return (
+                <li key={date} className={`events__calendar-item ${eventCount > 1 ? 'events__calendar-item--multi' : ''}`}>
+                  <div className="events__calendar-date">
+                    <span className="events__calendar-date-day">{new Date(date).getDate()}</span>
+                    <span className="events__calendar-date-month">MAR</span>
+                    {eventCount > 1 && <span className="events__calendar-count-badge">{eventCount}</span>}
+                  </div>
+                  <div className="events__calendar-content">
+                    {items.map((item) => {
+                      const isNote = item.title?.toLowerCase() === 'note';
 
-                    return (
-                      <div key={`${item.date}-${item.title}-${item.subtitle || ''}`} className={`events__calendar-entry ${isNote ? 'events__calendar-entry--note' : ''}`}>
-                        {isNote ? (
-                          <div className="events__calendar-note" role="note">
-                            <span className="events__calendar-note-label">NOTE</span>
-                            <span className="events__calendar-note-text">{item.subtitle || item.title}</span>
-                          </div>
-                        ) : (
-                          <>
-                            <span className="events__calendar-entry-dot" aria-hidden="true" />
-                            <div className="events__calendar-entry-text">
-                              <span className="events__calendar-title">{item.title}</span>
-                              {item.subtitle && <span className="events__calendar-sub">- {item.subtitle}</span>}
-                              {item.times && (
-                                <div className="events__calendar-times">
-                                  {item.times.map((t) => (
-                                    <span key={t} className="events__calendar-time-chip">{t}</span>
-                                  ))}
-                                </div>
-                              )}
+                      return (
+                        <div key={`${item.date}-${item.title}-${item.subtitle || ''}`} className={`events__calendar-entry ${isNote ? 'events__calendar-entry--note' : ''}`}>
+                          {isNote ? (
+                            <div className="events__calendar-note" role="note">
+                              <span className="events__calendar-note-label">NOTE</span>
+                              <span className="events__calendar-note-text">{item.subtitle || item.title}</span>
                             </div>
-                          </>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+                          ) : (
+                            <>
+                              <span className="events__calendar-entry-dot" aria-hidden="true" />
+                              <div className="events__calendar-entry-text">
+                                <span className="events__calendar-title">{item.title}</span>
+                                {item.subtitle && <span className="events__calendar-sub">- {item.subtitle}</span>}
+                                {item.times && (
+                                  <div className="events__calendar-times">
+                                    {item.times.map((t) => (
+                                      <span key={t} className="events__calendar-time-chip">{t}</span>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            </>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
 
       {/* April Calendar */}
-      <div className="events__calendar">
-        <div className="events__calendar-month">
-          <div className="events__calendar-month-icon">
-            <CalendarMonthIcon />
+      {aprilEntries.length > 0 && (
+        <div className="events__calendar">
+          <div className="events__calendar-month">
+            <div className="events__calendar-month-icon">
+              <CalendarMonthIcon />
+            </div>
+            <span className="events__calendar-month-name">APRIL</span>
+            <span className="events__calendar-year">2026</span>
           </div>
-          <span className="events__calendar-month-name">APRIL</span>
-          <span className="events__calendar-year">2026</span>
-        </div>
-        <ul className="events__calendar-list">
-          {Object.entries(groupedAprilItems).map(([date, items]) => {
-            const eventCount = items.filter((item) => item.title?.toLowerCase() !== 'note').length;
+          <ul className="events__calendar-list">
+            {aprilEntries.map(([date, items]) => {
+              const eventCount = items.filter((item) => item.title?.toLowerCase() !== 'note').length;
 
-            return (
-              <li key={date} className={`events__calendar-item ${eventCount > 1 ? 'events__calendar-item--multi' : ''}`}>
-                <div className="events__calendar-date">
-                  <span className="events__calendar-date-day">{new Date(date).getDate()}</span>
-                  <span className="events__calendar-date-month">APR</span>
-                  {eventCount > 1 && <span className="events__calendar-count-badge">{eventCount}</span>}
-                </div>
-                <div className="events__calendar-content">
-                  {items.map((item) => {
-                    const isNote = item.title?.toLowerCase() === 'note';
+              return (
+                <li key={date} className={`events__calendar-item ${eventCount > 1 ? 'events__calendar-item--multi' : ''}`}>
+                  <div className="events__calendar-date">
+                    <span className="events__calendar-date-day">{new Date(date).getDate()}</span>
+                    <span className="events__calendar-date-month">APR</span>
+                    {eventCount > 1 && <span className="events__calendar-count-badge">{eventCount}</span>}
+                  </div>
+                  <div className="events__calendar-content">
+                    {items.map((item) => {
+                      const isNote = item.title?.toLowerCase() === 'note';
 
-                    return (
-                      <div key={`${item.date}-${item.title}-${item.subtitle || ''}`} className={`events__calendar-entry ${isNote ? 'events__calendar-entry--note' : ''}`}>
-                        {isNote ? (
-                          <div className="events__calendar-note" role="note">
-                            <span className="events__calendar-note-label">NOTE</span>
-                            <span className="events__calendar-note-text">{item.subtitle || item.title}</span>
-                          </div>
-                        ) : (
-                          <>
-                            <span className="events__calendar-entry-dot" aria-hidden="true" />
-                            <div className="events__calendar-entry-text">
-                              <span className="events__calendar-title">{item.title}</span>
-                              {item.subtitle && <span className="events__calendar-sub">- {item.subtitle}</span>}
-                              {item.times && (
-                                <div className="events__calendar-times">
-                                  {item.times.map((t) => (
-                                    <span key={t} className="events__calendar-time-chip">{t}</span>
-                                  ))}
-                                </div>
-                              )}
+                      return (
+                        <div key={`${item.date}-${item.title}-${item.subtitle || ''}`} className={`events__calendar-entry ${isNote ? 'events__calendar-entry--note' : ''}`}>
+                          {isNote ? (
+                            <div className="events__calendar-note" role="note">
+                              <span className="events__calendar-note-label">NOTE</span>
+                              <span className="events__calendar-note-text">{item.subtitle || item.title}</span>
                             </div>
-                          </>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      </div>
+                          ) : (
+                            <>
+                              <span className="events__calendar-entry-dot" aria-hidden="true" />
+                              <div className="events__calendar-entry-text">
+                                <span className="events__calendar-title">{item.title}</span>
+                                {item.subtitle && <span className="events__calendar-sub">- {item.subtitle}</span>}
+                                {item.times && (
+                                  <div className="events__calendar-times">
+                                    {item.times.map((t) => (
+                                      <span key={t} className="events__calendar-time-chip">{t}</span>
+                                    ))}
+                                  </div>
+                                )}
+                              </div>
+                            </>
+                          )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      )}
     </motion.section>
   );
 }

@@ -1,0 +1,102 @@
+.survey-popup-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 9999;
+  padding: 20px;
+}
+
+.survey-popup {
+  width: min(760px, 96%);
+  background: var(--bg-secondary, #ffffff);
+  color: var(--text-primary, #0b0b0b);
+  border-radius: 12px;
+  padding: 20px 22px;
+  box-shadow: 0 24px 48px rgba(2, 6, 23, 0.48);
+  position: relative;
+}
+
+.survey-popup-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  border: 0;
+  background: transparent;
+  color: var(--text-secondary, #4a5568);
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.survey-popup-title {
+  margin: 0 0 6px 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.survey-popup-desc {
+  margin: 0;
+  color: var(--text-secondary, #4a5568);
+  font-size: 14px;
+}
+
+.survey-popup-actions {
+  margin-top: 14px;
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.survey-popup-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--nbcfc-primary, #458787);
+  color: #fff;
+  padding: 10px 18px;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+.survey-popup-later {
+  background: transparent;
+  color: var(--text-secondary, #4a5568);
+  padding: 9px 14px;
+  border-radius: 8px;
+  border: 2px solid rgba(0,0,0,0.06);
+  cursor: pointer;
+}
+
+/* Small screens: bottom sheet style */
+@media (max-width: 600px) {
+  .survey-popup-overlay {
+    align-items: flex-end;
+    background: linear-gradient(rgba(0,0,0,0.12), rgba(0,0,0,0.5));
+    padding: 0;
+  }
+
+  .survey-popup {
+    width: 100%;
+    border-radius: 12px 12px 0 0;
+    padding: 16px;
+    box-shadow: 0 -6px 40px rgba(0,0,0,0.2);
+  }
+
+  .survey-popup-actions {
+    flex-direction: column;
+    gap: 10px;
+    justify-content: stretch;
+  }
+
+  .survey-popup-cta,
+  .survey-popup-later {
+    width: 100%;
+    justify-content: center;
+  }
+}

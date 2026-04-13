@@ -162,9 +162,9 @@ const Baptism = () => {
             <div className="baptism__service-card">
               <div className="baptism__service-date">
                 <div className="baptism__service-date-inner">
-                  <span className="baptism__service-day">5</span>
+                  <span className="baptism__service-day">24</span>
                   <div className="baptism__service-month-year">
-                    <span className="baptism__service-month">April</span>
+                    <span className="baptism__service-month">May</span>
                     <span className="baptism__service-year">2026</span>
                   </div>
                 </div>

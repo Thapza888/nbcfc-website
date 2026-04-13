@@ -1,4 +1,81 @@
-'use client';
+
+"use client";
+
+// --- Interest Sign-Up Form ---
+function InterestSignupForm() {
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [website, setWebsite] = useState("");
+  const [submitted, setSubmitted] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+    try {
+      const res = await fetch("/api/sbi-interest", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, email, website }),
+      });
+      const data = await res.json();
+      if (res.ok && data.success) {
+        setSubmitted(true);
+      } else {
+        setError(data.error || "Something went wrong. Please try again later.");
+      }
+    } catch (err) {
+      setError("Could not submit. Please try again later.");
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  if (submitted) {
+    return <div className="sbi__interest-success">Thank you! We'll remind you when applications open.</div>;
+  }
+
+  return (
+    <form className="sbi__interest-form" onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+      <input
+        type="text"
+        name="website"
+        value={website}
+        onChange={e => setWebsite(e.target.value)}
+        autoComplete="off"
+        tabIndex={-1}
+        aria-hidden="true"
+        style={{ display: 'none' }}
+      />
+      <label>
+        Name
+        <input
+          type="text"
+          value={name}
+          onChange={e => setName(e.target.value)}
+          required
+          className="sbi__interest-input"
+        />
+      </label>
+      <label>
+        Email
+        <input
+          type="email"
+          value={email}
+          onChange={e => setEmail(e.target.value)}
+          required
+          className="sbi__interest-input"
+        />
+      </label>
+      <button type="submit" className="sbi__btn sbi__btn--secondary" disabled={loading}>
+        {loading ? "Submitting..." : "Remind Me / Register Interest"}
+      </button>
+      {error && <div style={{ color: 'red', fontSize: 14 }}>{error}</div>}
+    </form>
+  );
+}
 
 import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
@@ -260,7 +337,7 @@ function SBI() {
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              Application Closed
+              Application open on 04 October 2026
             </motion.button>
             <motion.a
               href="#promo"
@@ -394,11 +471,20 @@ function SBI() {
 
             {/* Call to Action */}
             <div className="sbi__gallery-cta">
-              <p>Want to be part of this journey?</p>
-              <button type="button" className="sbi__btn sbi__btn--primary">
-                Application Closed
-              </button>
+              <div className="sbi__gallery-cta-left">
+                <p>Want to be part of this journey?</p>
+                <button type="button" className="sbi__btn sbi__btn--primary" style={{ marginTop: 16 }}>
+                  Application open on 04 October 2026
+                </button>
+              </div>
+              <div className="sbi__gallery-cta-right">
+                <InterestSignupForm />
+              </div>
             </div>
+
+
+
+
           </motion.section>
 
           {/* Programs */}
@@ -531,7 +617,7 @@ function SBI() {
               <h3>Ready to Start Your Journey?</h3>
               <p>Join our graduates who are impacting nations for the Kingdom of God</p>
               <button type="button" className="sbi__btn sbi__btn--primary sbi__btn--large">
-                Application Closed
+                Application open on 04 October 2026
               </button>
             </div>
           </motion.section>
@@ -614,7 +700,7 @@ function SBI() {
                   </div>
                   <div className="sbi__admissions-actions">
                     <button type="button" className="sbi__btn sbi__btn--primary">
-                      Application Closed
+                      Application open on 04 October 2026
                     </button>
                     <a href="mailto:sbi@nbcfc.org.za?subject=Admissions%20Question" className="sbi__btn sbi__btn--secondary">
                       Email Admissions
@@ -780,88 +866,7 @@ function SBI() {
                         </a>
                       </div>
                     </li>
-                    <li className="sbi__apply-step">
-                      <span className="sbi__apply-step-number" aria-hidden="true">2</span>
-                      <div className="sbi__apply-step-content">
-                        <h4>Submit Your 1-Minute Video</h4>
-                        <p>Record a short video sharing your passion for ministry</p>
-                        <a href="mailto:sbi@nbcfc.org.za?subject=Scholarship Video Submission" className="sbi__apply-link">
-                          Email to sbi@nbcfc.org.za →
-                        </a>
-                      </div>
-                    </li>
                   </ol>
-                  <div className="sbi__apply-action">
-                    <button type="button" className="sbi__btn sbi__btn--primary">
-                      Application Closed
-                    </button>
-                  </div>
-                </div>
-              </motion.div>
-            </div>
-
-            <motion.div className="sbi__scholarship-info" variants={fadeInUp}>
-              <p><strong>Scholarship Awards:</strong> Scholarship amounts are determined by the SBI Scholarship Review Committee and may increase up to full tuition coverage based on financial need and merit.</p>
-            </motion.div>
-          </motion.section>
-
-          {/* Sponsor */}
-          <motion.section id="sponsor" className="sbi__section sbi__section--sponsor" variants={fadeInUp}>
-            <div className="sbi__sponsor-header">
-              <h2 className="sbi__section-title">Sponsor a Revivalist</h2>
-              <p className="sbi__intro">
-                Make a lasting impact by sponsoring a student&apos;s tuition for a year. SBI will allocate sponsorships to selected students.
-              </p>
-              <div className="sbi__sponsor-amount-badge">
-                <span className="sbi__sponsor-amount-label">Full Year Sponsorship</span>
-                <span className="sbi__sponsor-amount-value">R 14,750</span>
-              </div>
-            </div>
-
-            <div className="sbi__sponsor-main">
-              <motion.div className="sbi__sponsor-impact-card" variants={fadeInLeft} whileHover={{ y: -4 }}>
-                <div className="sbi__sponsor-card-accent" aria-hidden="true" />
-                <div className="sbi__sponsor-card-inner">
-                  <span className="sbi__sponsor-card-number">01</span>
-                  <h3>Your Impact</h3>
-                  <ul className="sbi__impact-list">
-                    <li className="sbi__impact-item">
-                      <span className="sbi__impact-check" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-                      </span>
-                      <div className="sbi__impact-content">
-                        <strong>Full Year Coverage</strong>
-                        <span>Your support covers a complete year of tuition and ministry training for one student</span>
-                      </div>
-                    </li>
-                    <li className="sbi__impact-item">
-                      <span className="sbi__impact-check" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-                      </span>
-                      <div className="sbi__impact-content">
-                        <strong>Practical Ministry</strong>
-                        <span>Students participate weekly in outreach and hands-on ministry experience</span>
-                      </div>
-                    </li>
-                    <li className="sbi__impact-item">
-                      <span className="sbi__impact-check" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-                      </span>
-                      <div className="sbi__impact-content">
-                        <strong>Leadership Development</strong>
-                        <span>Comprehensive leadership training with strong biblical foundations</span>
-                      </div>
-                    </li>
-                    <li className="sbi__impact-item">
-                      <span className="sbi__impact-check" aria-hidden="true">
-                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-                      </span>
-                      <div className="sbi__impact-content">
-                        <strong>Kingdom Impact</strong>
-                        <span>Equipping revivalists who will impact nations for the Kingdom of God</span>
-                      </div>
-                    </li>
-                  </ul>
                 </div>
               </motion.div>
 
@@ -972,7 +977,7 @@ function SBI() {
             <div className="sbi__contact-cta">
               <p>Ready to take the next step?</p>
               <button type="button" className="sbi__btn sbi__btn--primary sbi__btn--large">
-                Application Closed
+                Application open on 04 October 2026
               </button>
             </div>
           </motion.section>

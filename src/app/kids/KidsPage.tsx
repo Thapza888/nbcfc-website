@@ -9,7 +9,7 @@ import './Kids.css';
 const FAQ_ITEMS = [
     {
         question: 'What ages are included in NBCFC Kids?',
-        answer: 'NBCFC Kids welcomes children from 1 year through Grade 7. We group kids by similar ages so teaching and activities are always age-appropriate.',
+        answer: 'NBCFC Kids welcomes children ages 3 - 12. We group kids by similar ages so teaching and activities are always age-appropriate.',
     },
     {
         question: 'Can my child stay with me in the main service?',
@@ -332,12 +332,14 @@ export default function KidsPage() {
                             <p className="kids-dedication-desc">
                                 Child Dedication is a meaningful moment where parents publicly commit to raising their child in God's ways. Our pastors pray over your family, asking for God's guidance and blessing over your little one's life.
                             </p>
-                            <button
+                            <a
                                 className="kids-dedication-btn"
-                                onClick={() => alert('Registrations are currently closed.')}
+                                href="https://nbcfc.churchcenter.com/registrations/events/3546991"
+                                target="_blank"
+                                rel="noopener noreferrer"
                             >
                                 Register for Child Dedication
-                            </button>
+                            </a>
                         </div>
                         <div className="kids-dedication-image-wrapper">
                             <img
@@ -443,7 +445,6 @@ export default function KidsPage() {
                         <h2 className="kids-cta-title">Ready for your child to love church?</h2>
                         <p className="kids-cta-text">We can't wait to welcome your family. Let us know you're coming and our team will be ready for you at check-in.</p>
                         <div className="kids-cta-buttons">
-                            <LegoButton size="lg" color="yellow" onClick={() => scrollToSection('programs')}>Plan Your Kid's Visit</LegoButton>
                             <LegoButton size="lg" color="blue" href="/contact">Ask a Question</LegoButton>
                         </div>
                     </div>

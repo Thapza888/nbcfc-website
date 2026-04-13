@@ -1,254 +1,266 @@
 .series-survey-root {
+    --accent: #5bd3a6;
+    --accent-strong: #2eb989;
+    --surface: rgba(16, 22, 22, 0.9);
+    --surface-strong: rgba(18, 28, 28, 0.96);
+    --text: #eaf3f1;
+    --muted: #b9c8c4;
+    --border: rgba(104, 170, 154, 0.22);
     min-height: 100vh;
-    background: linear-gradient(135deg, #458787 0%, #5d9c7e 100%);
+    background:
+        radial-gradient(900px 520px at 8% -10%, rgba(91, 211, 166, 0.25), transparent 55%),
+        radial-gradient(700px 420px at 95% 8%, rgba(63, 140, 135, 0.25), transparent 55%),
+        linear-gradient(160deg, #0b1111 0%, #111c1b 55%, #0c1111 100%);
     display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 48px 8px 32px 8px;
-    transition: background 0.5s cubic-bezier(.4, 0, .2, 1);
+    justify-content: center;
+    padding: 56px 16px 72px;
+    font-family: 'Poppins', 'Montserrat', sans-serif;
+    color: var(--text);
 }
 
 .light .series-survey-root {
-    background: linear-gradient(135deg, #f8fafc 0%, #e6f4f1 100%);
+    --accent: #2e9f8d;
+    --accent-strong: #1c7d6e;
+    --surface: rgba(255, 255, 255, 0.92);
+    --surface-strong: rgba(255, 255, 255, 0.98);
+    --text: #142321;
+    --muted: #4b5f5c;
+    --border: rgba(20, 70, 66, 0.14);
+    background:
+        radial-gradient(900px 520px at 10% -10%, rgba(79, 175, 161, 0.28), transparent 55%),
+        radial-gradient(700px 420px at 92% 12%, rgba(132, 205, 186, 0.22), transparent 55%),
+        linear-gradient(160deg, #f6fbfa 0%, #eef6f4 55%, #f7fbfa 100%);
+    color: var(--text);
 }
 
 .series-survey-container {
     width: 100%;
-    max-width: 700px;
-    background: rgba(255, 255, 255, 0.97);
-    border-radius: 24px;
-    box-shadow: 0 8px 32px rgba(69, 135, 135, 0.08);
-    padding: 40px 32px 32px 32px;
-    animation: fadeInUp 0.7s cubic-bezier(.4, 0, .2, 1);
-    transition: background 0.5s cubic-bezier(.4, 0, .2, 1);
+    max-width: 760px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    padding: 40px 34px 36px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.35);
+    backdrop-filter: blur(10px);
 }
 
-.dark .series-survey-container {
-    background: rgba(24, 32, 32, 0.98);
-    box-shadow: 0 8px 32px rgba(69, 135, 135, 0.18);
+.light .series-survey-container {
+    box-shadow: 0 24px 60px rgba(16, 42, 40, 0.12);
 }
 
 .series-survey-title {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 2.5rem;
+    font-family: 'Montserrat', 'Poppins', sans-serif;
+    font-size: 2.4rem;
     font-weight: 800;
-    color: #458787;
     text-align: center;
-    margin-bottom: 8px;
-    letter-spacing: -1px;
-    transition: color 0.3s;
-}
-
-.dark .series-survey-title {
-    color: #8bb8b8;
+    letter-spacing: -0.8px;
+    margin-bottom: 10px;
+    color: var(--text);
 }
 
 .series-survey-desc {
-    color: #6b7280;
+    color: var(--muted);
     text-align: center;
-    margin-bottom: 32px;
-    transition: color 0.3s;
-}
-
-.dark .series-survey-desc {
-    color: #b0c4c4;
+    font-size: 1.05rem;
+    max-width: 540px;
+    margin: 0 auto 32px;
+    line-height: 1.6;
 }
 
 .series-survey-form {
     display: flex;
     flex-direction: column;
-    gap: 28px;
-    animation: fadeInUp 1.1s cubic-bezier(.4, 0, .2, 1);
+    gap: 22px;
 }
 
-.series-survey-qblock label {
+.series-survey-qblock {
+    background: var(--surface-strong);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.18);
+}
+
+.light .series-survey-qblock {
+    box-shadow: 0 12px 30px rgba(19, 45, 42, 0.08);
+}
+
+.series-survey-qblock>label {
     font-weight: 600;
-    color: #222;
-    margin-bottom: 6px;
+    font-size: 1.05rem;
+    color: var(--text);
     display: block;
-    transition: color 0.3s;
+    margin-bottom: 10px;
 }
 
-.dark .series-survey-qblock label {
-    color: #e6f4f1;
+.series-survey-qblock p {
+    color: var(--muted);
+    line-height: 1.6;
 }
 
 .series-survey-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.series-survey-options label {
     display: flex;
-    flex-wrap: wrap;
-    gap: 16px 32px;
-    margin-top: 6px;
-    transition: gap 0.3s;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border-radius: 14px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text);
+    cursor: pointer;
+    transition: border 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.series-survey-qblock textarea,
-.series-survey-discussion-answer {
+.light .series-survey-options label {
+    border: 1px solid rgba(20, 70, 66, 0.12);
+    background: rgba(255, 255, 255, 0.7);
+}
+
+.series-survey-options label:hover {
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.16);
+}
+
+.series-survey-options input[type="radio"] {
+    accent-color: var(--accent);
+    transform: scale(1.05);
+}
+
+.series-survey-qblock textarea {
     width: 100%;
-    border-radius: 10px;
-    border: 1px solid #8bb8b8;
-    padding: 8px 12px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    padding: 10px 12px;
     font-size: 1rem;
-    font-family: 'Poppins', sans-serif;
-    margin-top: 6px;
+    font-family: 'Poppins', 'Montserrat', sans-serif;
+    background: rgba(12, 18, 18, 0.6);
+    color: var(--text);
+    transition: border 0.2s ease, box-shadow 0.2s ease;
     resize: vertical;
-    background: #f8fafc;
-    color: #222;
-    transition: background 0.3s, color 0.3s, border 0.3s;
 }
 
-.dark .series-survey-qblock textarea,
-.dark .series-survey-discussion-answer {
-    background: #1a2323;
-    color: #e6f4f1;
-    border: 1px solid #458787;
+.light .series-survey-qblock textarea {
+    background: #f7fbfa;
+}
+
+.series-survey-qblock textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(91, 211, 166, 0.2);
 }
 
 .series-survey-submit {
     display: flex;
     justify-content: center;
-    margin-top: 12px;
+    gap: 12px;
+    margin-top: 8px;
+    flex-wrap: wrap;
+}
+
+.series-survey-submit button,
+.series-survey-visit-btn {
+    border-radius: 999px;
+    padding: 10px 26px;
+    font-weight: 700;
+    font-size: 1rem;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .series-survey-submit button {
-    background: #458787;
-    color: #fff;
-    font-weight: 700;
-    font-size: 1.1rem;
-    border: none;
-    border-radius: 999px;
-    padding: 10px 36px;
-    cursor: pointer;
-    transition: background 0.2s, color 0.2s;
-    box-shadow: 0 2px 12px rgba(69, 135, 135, 0.08);
+    background: linear-gradient(120deg, var(--accent), var(--accent-strong));
+    color: #0b1514;
+    box-shadow: 0 14px 30px rgba(46, 185, 137, 0.25);
 }
 
 .series-survey-submit button:hover {
-    background: #5d9c7e;
-    color: #fff;
-    transform: translateY(-2px) scale(1.03);
-    box-shadow: 0 6px 24px rgba(69, 135, 135, 0.18);
+    transform: translateY(-1px);
+    box-shadow: 0 18px 36px rgba(46, 185, 137, 0.35);
+}
+
+.series-survey-submit button:disabled {
+    opacity: 0.65;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.series-survey-visit-btn {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--text);
+}
+
+.series-survey-visit-btn:hover {
+    background: rgba(91, 211, 166, 0.12);
+    transform: translateY(-1px);
 }
 
 .series-survey-thankyou {
-    color: #458787;
-    font-size: 1.3rem;
-    font-weight: 700;
     text-align: center;
-    padding: 48px 0;
-    animation: fadeInUp 0.7s cubic-bezier(.4, 0, .2, 1);
-}
-
-.dark .series-survey-thankyou {
-    color: #8bb8b8;
+    padding: 44px 18px;
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: var(--text);
+    border-radius: 18px;
+    background: var(--surface-strong);
+    border: 1px solid var(--border);
+    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.2);
 }
 
 .series-survey-discussion {
     margin-top: 48px;
-    animation: fadeInUp 1.2s cubic-bezier(.4, 0, .2, 1);
 }
 
 .series-survey-discussion h2 {
-    font-family: 'Montserrat', sans-serif;
-    font-size: 1.6rem;
+    font-family: 'Montserrat', 'Poppins', sans-serif;
+    font-size: 1.5rem;
     font-weight: 700;
-    color: #458787;
-    margin-bottom: 16px;
     text-align: center;
-    letter-spacing: -0.5px;
-    transition: color 0.3s;
-}
-
-.dark .series-survey-discussion h2 {
-    color: #8bb8b8;
+    color: var(--text);
+    margin-bottom: 16px;
 }
 
 .series-survey-discussion ol {
-    color: #333;
-    font-size: 1.05rem;
+    color: var(--muted);
+    font-size: 1.02rem;
     padding-left: 18px;
     line-height: 1.7;
-    transition: color 0.3s;
 }
 
-.dark .series-survey-discussion ol {
-    color: #e6f4f1;
-}
-
-@media (max-width: 600px) {
-    .series-survey-root {
-        padding: 16px 2px 16px 2px;
-    }
-
+@media (max-width: 720px) {
     .series-survey-container {
-        padding: 10px 2vw 10px 2vw;
-        max-width: 100vw;
-        border-radius: 12px;
-        box-shadow: 0 2px 8px rgba(69, 135, 135, 0.08);
+        padding: 28px 20px 26px;
+        border-radius: 20px;
     }
 
     .series-survey-title {
-        font-size: 1.3rem;
-        margin-bottom: 4px;
+        font-size: 1.9rem;
     }
 
     .series-survey-desc {
         font-size: 0.98rem;
-        margin-bottom: 18px;
-    }
-
-    .series-survey-form {
-        gap: 16px;
-    }
-
-    .series-survey-qblock label {
-        font-size: 0.98rem;
-        margin-bottom: 2px;
     }
 
     .series-survey-options {
-        flex-direction: column;
-        gap: 8px;
-    }
-
-    .series-survey-qblock textarea,
-    .series-survey-discussion-answer {
-        font-size: 0.98rem;
-        padding: 7px 8px;
-    }
-
-    .series-survey-submit button {
-        font-size: 1rem;
-        padding: 8px 18px;
-    }
-
-    .series-survey-thankyou {
-        font-size: 1.05rem;
-        padding: 32px 0;
-    }
-
-    .series-survey-discussion {
-        margin-top: 28px;
-    }
-
-    .series-survey-discussion h2 {
-        font-size: 1.1rem;
-        margin-bottom: 8px;
-    }
-
-    .series-survey-discussion ol {
-        font-size: 0.98rem;
-        padding-left: 10px;
+        grid-template-columns: 1fr;
     }
 }
 
-@keyframes fadeInUp {
-    from {
-        opacity: 0;
-        transform: translateY(32px);
+@media (max-width: 520px) {
+    .series-survey-root {
+        padding: 36px 12px 48px;
     }
 
-    to {
-        opacity: 1;
-        transform: translateY(0);
+    .series-survey-qblock {
+        padding: 16px 16px;
     }
 }

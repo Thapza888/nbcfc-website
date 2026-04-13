@@ -16,12 +16,15 @@ const initialState = {
     preferSeries: '',
     topics: '',
     recommend: '',
+    website: '',
 };
 
 
 export default function Page() {
     const [form, setForm] = useState(initialState);
     const [submitted, setSubmitted] = useState(false);
+    const [submitting, setSubmitting] = useState(false);
+    const [error, setError] = useState('');
 
     const handleChange = (e) => {
         const { name, value } = e.target;
@@ -30,6 +33,8 @@ export default function Page() {
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        setSubmitting(true);
+        setError('');
         try {
             const res = await fetch('/api/survey-email', {
                 method: 'POST',
@@ -37,13 +42,15 @@ export default function Page() {
                 body: JSON.stringify(form),
             });
             const result = await res.json();
-            if (result.success) {
+            if (res.ok && result.success) {
                 setSubmitted(true);
             } else {
-                alert('Failed to send. Please try again.');
+                setError(result.error || 'Failed to send. Please try again.');
             }
         } catch (err) {
-            alert('Failed to send. Please try again.');
+            setError('Failed to send. Please try again.');
+        } finally {
+            setSubmitting(false);
         }
     };
 
@@ -52,11 +59,21 @@ export default function Page() {
             <div className="series-survey-root">
                 <div className="series-survey-container">
                     <h1 className="series-survey-title">Series Discussions Survey</h1>
-                    <p className="series-survey-desc">We value your feedback! Please take a moment to share your thoughts about our recent sermon series.</p>
+                    <p className="series-survey-desc">We value your feedback! Please take a moment to share your thoughts about our recent Easter sermon series, Who Is This Man?.</p>
                     {submitted ? (
                         <div className="series-survey-thankyou">Thank you for your feedback! 🙏</div>
                     ) : (
                         <form className="series-survey-form" onSubmit={handleSubmit}>
+                            <input
+                                type="text"
+                                name="website"
+                                value={form.website}
+                                onChange={handleChange}
+                                autoComplete="off"
+                                tabIndex={-1}
+                                aria-hidden="true"
+                                style={{ display: 'none' }}
+                            />
                             {/* Q1 */}
                             <div className="series-survey-qblock">
                                 <label>How long have you been a part of our church?</label>
@@ -80,6 +97,7 @@ export default function Page() {
                                 <div className="series-survey-qblock">
                                     <p>Thank you for your response! We invite you to join us for an upcoming Sunday service.</p>
                                     <div className="series-survey-submit">
+                                        <button type="submit" disabled={submitting}>{submitting ? 'Submitting...' : 'Submit Response'}</button>
                                         <a href="/visit" className="series-survey-visit-btn">Visit Us</a>
                                     </div>
                                 </div>
@@ -101,7 +119,7 @@ export default function Page() {
                                         <>
                                             {/* Q4 */}
                                             <div className="series-survey-qblock">
-                                                <label>How helpful was the series for your real-life relationships?</label>
+                                                <label>Was this sermon series helpful to your relationship with God?</label>
                                                 <div className="series-survey-options">
                                                     <label><input type="radio" name="helpful" value="Extremely helpful" checked={form.helpful === 'Extremely helpful'} onChange={handleChange} /> Extremely helpful</label>
                                                     <label><input type="radio" name="helpful" value="Helpful" checked={form.helpful === 'Helpful'} onChange={handleChange} /> Helpful</label>
@@ -109,11 +127,7 @@ export default function Page() {
                                                     <label><input type="radio" name="helpful" value="Not helpful" checked={form.helpful === 'Not helpful'} onChange={handleChange} /> Not helpful</label>
                                                 </div>
                                             </div>
-                                            {/* Q5 */}
-                                            <div className="series-survey-qblock">
-                                                <label>What did you enjoy most about the series?</label>
-                                                <textarea name="enjoyMost" value={form.enjoyMost} onChange={handleChange} rows={2} placeholder="Your answer..." />
-                                            </div>
+                                            {/* Q5 removed per request */}
                                         </>
                                     )}
                                     {/* Q6 */}
@@ -156,10 +170,11 @@ export default function Page() {
                                         </div>
                                     </div>
                                     <div className="series-survey-submit">
-                                        <button type="submit">Submit</button>
+                                        <button type="submit" disabled={submitting}>{submitting ? 'Submitting...' : 'Submit'}</button>
                                     </div>
                                 </>
                             )}
+                            {error && <div style={{ color: '#c62828', marginTop: 12, fontWeight: 600 }}>{error}</div>}
                             {/* If attendedMarch is No, don't show the rest */}
                             {form.attendedMarch === 'No' && null}
                             {/* Only show submit button at the end for full survey */}

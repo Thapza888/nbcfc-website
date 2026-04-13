@@ -45,6 +45,11 @@ const NextStepsComponent = () => {
     const now = new Date();
     const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
     const todayMs = today.getTime();
+    const stepOneHoldUntil = new Date(2026, 3, 12).getTime(); // 12 Apr 2026 (month is 0-based)
+    const isStepOnePinnedWindow =
+      today.getFullYear() === 2026
+      && today.getMonth() === 3
+      && todayMs <= stepOneHoldUntil;
 
     const getNthSunday = (n) => {
       const firstDay = new Date(today.getFullYear(), today.getMonth(), 1);
@@ -68,23 +73,44 @@ const NextStepsComponent = () => {
     const sun2Ms = sun2.getTime();
     const sun3Ms = sun3.getTime();
 
-    const nextUpcomingIndex =
+    const computedUpcomingIndex =
       todayMs < sun1Ms ? 0
         : todayMs < sun2Ms ? 1
           : todayMs < sun3Ms ? 2
             : 0; // On or after 3rd Sunday → Step 1 next month
 
+    // Temporary campaign override: keep pointer on Step 1 through 12 Apr 2026.
+    // Allow a temporary override to force which step is shown as "upcoming".
+    // Set `FORCE_UPCOMING_INDEX` below to `0|1|2` to pin the timeline to a specific step.
+    // Force the timeline to highlight Step 2 (Discover Your Design)
+    const FORCE_UPCOMING_INDEX = 1;
+
+    const nextUpcomingIndexRaw = isStepOnePinnedWindow ? 0 : computedUpcomingIndex;
+    const nextUpcomingIndex = typeof FORCE_UPCOMING_INDEX === 'number' && !Number.isNaN(FORCE_UPCOMING_INDEX)
+      ? FORCE_UPCOMING_INDEX
+      : nextUpcomingIndexRaw;
+
     const nextUpcomingDate =
-      nextUpcomingIndex === 0 ? sun1
-        : nextUpcomingIndex === 1 ? sun2
-          : sun3;
+      isStepOnePinnedWindow ? new Date(2026, 3, 12)
+        : nextUpcomingIndex === 0 ? sun1
+          : nextUpcomingIndex === 1 ? sun2
+            : sun3;
 
     const isCompleted = (stepIndex) => {
+      if (isStepOnePinnedWindow) {
+        if (stepIndex === 0) return todayMs > stepOneHoldUntil;
+        return false;
+      }
+
       const thatSunday = getNthSunday(stepIndex + 1);
       return todayMs > thatSunday.getTime();
     };
 
     const isTodayStep = (stepIndex) => {
+      if (isStepOnePinnedWindow) {
+        return stepIndex === 0 && todayMs === stepOneHoldUntil;
+      }
+
       const thatSunday = getNthSunday(stepIndex + 1);
       return todayMs === thatSunday.getTime();
     };

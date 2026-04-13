@@ -408,12 +408,14 @@ const Kids = () => {
               <p className="kids-dedication-desc">
                 Child Dedication is a meaningful moment where parents publicly commit to raising their child in God's ways. Our pastors pray over your family, asking for God's guidance and blessing over your little one's life.
               </p>
-              <button
+              <a
                 className="kids-dedication-btn"
-                onClick={() => alert('Registrations are currently closed.')}
+                href="https://nbcfc.churchcenter.com/registrations/events/3546991"
+                target="_blank"
+                rel="noopener noreferrer"
               >
                 Register for Child Dedication
-              </button>
+              </a>
             </div>
             <div className="kids-dedication-image-wrapper">
               <img

@@ -27,10 +27,26 @@ export default function ContactPage() {
         setForm((current) => ({ ...current, [name]: value }));
     };
 
-    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+    const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        setSubmitted(true);
-        setForm({ name: '', email: '', subject: '', message: '' });
+        try {
+            const res = await fetch('/api/contact-email', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(form),
+            });
+            const json = await res.json();
+            if (json.success) {
+                setSubmitted(true);
+                setForm({ name: '', email: '', subject: '', message: '' });
+            } else {
+                console.error('Contact send failed', json);
+                alert('Failed to send message. Please try again later.');
+            }
+        } catch (err) {
+            console.error('Contact submit error', err);
+            alert('Failed to send message. Please check your connection and try again.');
+        }
     };
 
 

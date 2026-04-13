@@ -2,7 +2,11 @@
   "version": 2,
   "framework": "nextjs",
   "buildCommand": "prisma generate && next build",
-  "installCommand": "npm install"
+  "installCommand": "npm install",
+  "crons": [
+    {
+      "path": "/api/sbi-interest/reminders",
+      "schedule": "0 7 * * *"
+    }
+  ]
 }
-
-

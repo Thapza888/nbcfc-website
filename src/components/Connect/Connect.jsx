@@ -10,7 +10,7 @@ function Connect() {
       <div className="series-card">
         <div className="series-card__image-wrapper">
           <Image
-            src="https://res.cloudinary.com/dzqygyvhx/image/upload/v1774940219/WhatsApp_Image_2026-03-30_at_14.30.57_ci0dv0.jpg"
+            src="https://res.cloudinary.com/dzqygyvhx/image/upload/v1776070242/WhatsApp_Image_2026-04-02_at_07.56.38_uiflgg.jpg"
             alt="2026 New Series artwork"
             className="series-card__image"
             fill

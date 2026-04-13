@@ -1,3 +1,93 @@
+.sbi__gallery-cta-left,
+.sbi__gallery-cta-right {
+  flex: 1 1 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.sbi__gallery-cta-left {
+  min-width: 320px;
+  max-width: 420px;
+}
+
+.sbi__gallery-cta-right {
+
+  min-width: 320px;
+  max-width: 420px;
+}
+
+@media (max-width: 900px) {
+  .sbi__gallery-cta {
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .sbi__gallery-cta-left,
+  .sbi__gallery-cta-right {
+    max-width: 100%;
+    min-width: 0;
+  }
+}
+
+/* --- Interest Sign-Up Form --- */
+.sbi__interest-form {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  margin: 0 auto;
+  max-width: 340px;
+  background: rgba(30, 58, 95, 0.08);
+  border-radius: 12px;
+  padding: 1.5rem 1.5rem 1.25rem 1.5rem;
+  border: 1.5px solid var(--sbi-accent);
+  box-shadow: 0 2px 12px 0 rgba(30, 58, 95, 0.07);
+}
+
+.sbi__interest-form label {
+  width: 100%;
+  color: #fff;
+  font-weight: 500;
+  font-size: 1rem;
+  margin-bottom: 0.25rem;
+}
+
+.sbi__interest-input {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1.5px solid var(--sbi-accent);
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 1rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0.5rem;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.sbi__interest-input:focus {
+  border-color: var(--sbi-accent-light);
+  background: rgba(255, 255, 255, 0.13);
+}
+
+.sbi__interest-success {
+  color: var(--sbi-accent);
+  font-weight: 600;
+  font-size: 1.1rem;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .sbi__interest-form {
+    padding: 1rem 0.75rem 0.75rem 0.75rem;
+    max-width: 100%;
+  }
+}
+
 /* Programmer by Thapza - SBI Page Styles */
 /* SBI Colors: Navy #1e3a5f, Gold #c9a227 */
 /* Soccer League College font: https://www.dafont.com/soccer-league.font */
@@ -33,12 +123,18 @@
   overflow-x: hidden;
 }
 
-.sbi__main { width: 100%; }
+.sbi__main {
+  width: 100%;
+}
 
-.sbi section[id] { scroll-margin-top: 5rem; }
+.sbi section[id] {
+  scroll-margin-top: 5rem;
+}
 
 /* Timeline Nav (extra‑large desktop only to avoid overlap) */
-.sbi-timeline-nav { display: none; }
+.sbi-timeline-nav {
+  display: none;
+}
 
 @media (min-width: 1600px) {
   .sbi-timeline-nav {
@@ -54,24 +150,36 @@
     pointer-events: none;
     transition: opacity 0.25s ease, visibility 0.25s ease;
   }
+
   .sbi-timeline-nav--visible {
     opacity: 1;
     visibility: visible;
     pointer-events: auto;
   }
+
   .sbi-timeline-nav__title {
     font-family: 'Montserrat', sans-serif;
     font-size: 1.25rem;
     color: var(--sbi-accent);
     margin-bottom: 1rem;
   }
+
   .sbi-timeline-nav__line {
     height: 2px;
     background: rgba(201, 162, 39, 0.3);
     margin-bottom: 1rem;
   }
-  .sbi-timeline-nav__list { list-style: none; margin: 0; padding: 0; }
-  .sbi-timeline-nav__item { margin-bottom: 0.5rem; }
+
+  .sbi-timeline-nav__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .sbi-timeline-nav__item {
+    margin-bottom: 0.5rem;
+  }
+
   .sbi-timeline-nav__link {
     background: none;
     border: none;
@@ -83,8 +191,15 @@
     padding: 0.25rem 0;
     transition: color 0.2s ease;
   }
-  .sbi-timeline-nav__link:hover { color: var(--sbi-accent); }
-  .sbi-timeline-nav__link--active { color: var(--sbi-accent); font-weight: 600; }
+
+  .sbi-timeline-nav__link:hover {
+    color: var(--sbi-accent);
+  }
+
+  .sbi-timeline-nav__link--active {
+    color: var(--sbi-accent);
+    font-weight: 600;
+  }
 }
 
 .sbi__container {
@@ -112,7 +227,10 @@
 
 .sbi__hero-background {
   position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   z-index: 1;
 }
 
@@ -129,6 +247,7 @@
     height: 70vh;
     height: 70dvh;
   }
+
   .sbi__hero-image {
     object-position: center 75%;
   }
@@ -137,7 +256,10 @@
 
 .sbi__hero-overlay {
   position: absolute;
-  top: 0; left: 0; right: 0; bottom: 0;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.88) 100%);
   z-index: 2;
 }
@@ -174,13 +296,22 @@
     align-items: center;
     text-align: center;
   }
+
   .sbi__hero-text {
     display: flex;
     flex-direction: column;
     align-items: center;
   }
-  .sbi__hero-badge-img { margin-left: auto; margin-right: auto; }
-  .sbi__hero-buttons { width: 100%; justify-content: center; }
+
+  .sbi__hero-badge-img {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .sbi__hero-buttons {
+    width: 100%;
+    justify-content: center;
+  }
 }
 
 .sbi__hero-badge-img {
@@ -278,7 +409,8 @@ h1.sbi__hero-title {
   paint-order: stroke fill;
 }
 
-.sbi__section h3, .sbi__section h4 {
+.sbi__section h3,
+.sbi__section h4 {
   font-family: 'Montserrat', sans-serif;
   font-weight: 700;
   letter-spacing: 2px;
@@ -286,9 +418,14 @@ h1.sbi__hero-title {
   color: var(--sbi-accent);
 }
 
-.light .sbi__section h3, .light .sbi__section h4 { color: var(--sbi-primary); }
+.light .sbi__section h3,
+.light .sbi__section h4 {
+  color: var(--sbi-primary);
+}
 
-.sbi__section { margin-bottom: 4rem; }
+.sbi__section {
+  margin-bottom: 4rem;
+}
 
 .sbi__intro {
   max-width: 700px;
@@ -298,7 +435,9 @@ h1.sbi__hero-title {
   line-height: 1.6;
 }
 
-.light .sbi__intro { color: var(--text-secondary); }
+.light .sbi__intro {
+  color: var(--text-secondary);
+}
 
 /* Buttons */
 .sbi__btn {
@@ -334,7 +473,10 @@ h1.sbi__hero-title {
   background: rgba(201, 162, 39, 0.2);
 }
 
-.sbi__btn--large { padding: 16px 32px; font-size: 1.1rem; }
+.sbi__btn--large {
+  padding: 16px 32px;
+  font-size: 1.1rem;
+}
 
 /* About */
 .sbi__about-header {
@@ -343,7 +485,9 @@ h1.sbi__hero-title {
   margin: 0 auto 2.5rem;
 }
 
-.sbi__about-header .sbi__section-title { margin-bottom: 1rem; }
+.sbi__about-header .sbi__section-title {
+  margin-bottom: 1rem;
+}
 
 .sbi__about-header .sbi__intro {
   margin-bottom: 0;
@@ -508,7 +652,11 @@ h1.sbi__hero-title {
   text-align: center;
 }
 
-.sbi__quote-content { position: relative; max-width: 700px; margin: 0 auto; }
+.sbi__quote-content {
+  position: relative;
+  max-width: 700px;
+  margin: 0 auto;
+}
 
 .sbi__quote-mark {
   position: absolute;
@@ -544,7 +692,10 @@ h1.sbi__hero-title {
   margin: 0 auto 3rem;
 }
 
-.sbi__gallery-slider { position: relative; margin-bottom: 3rem; }
+.sbi__gallery-slider {
+  position: relative;
+  margin-bottom: 3rem;
+}
 
 .sbi__gallery-slider-container {
   overflow: hidden;
@@ -585,7 +736,9 @@ h1.sbi__hero-title {
   transition: transform 0.4s ease;
 }
 
-.sbi__gallery-slide-wrapper:hover .sbi__gallery-slide-image { transform: scale(1.08); }
+.sbi__gallery-slide-wrapper:hover .sbi__gallery-slide-image {
+  transform: scale(1.08);
+}
 
 .sbi__gallery-dots {
   display: flex;
@@ -605,19 +758,72 @@ h1.sbi__hero-title {
   padding: 0;
 }
 
-.sbi__gallery-dot:hover { background: rgba(201, 162, 39, 0.6); transform: scale(1.2); }
-.sbi__gallery-dot--active { background: var(--sbi-accent); width: 32px; border-radius: 6px; }
+.sbi__gallery-dot:hover {
+  background: rgba(201, 162, 39, 0.6);
+  transform: scale(1.2);
+}
 
+.sbi__gallery-dot--active {
+  background: var(--sbi-accent);
+  width: 32px;
+  border-radius: 6px;
+}
+
+/* Responsive two-column CTA */
 .sbi__gallery-cta {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: stretch;
+  gap: 2.5rem;
   text-align: center;
   padding: 2.5rem;
   background: linear-gradient(135deg, rgba(201, 162, 39, 0.15), rgba(30, 58, 95, 0.15));
   border-radius: 16px;
   border: 2px solid var(--sbi-accent);
   margin-top: 3rem;
+  width: 100%;
+  box-sizing: border-box;
 }
 
-.sbi__gallery-cta p { margin: 0 0 1.5rem; font-size: 1.25rem; color: rgba(255, 255, 255, 0.95); font-weight: 600; }
+@media (max-width: 900px) {
+  .sbi__gallery-cta {
+    flex-direction: column;
+    align-items: center;
+    gap: 2rem;
+    padding: 1.5rem 0.5rem;
+  }
+
+  .sbi__gallery-cta-left,
+  .sbi__gallery-cta-right {
+    max-width: 100%;
+    min-width: 0;
+    width: 100%;
+    align-items: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .sbi__gallery-cta {
+    padding: 1rem 0.25rem;
+    gap: 1.25rem;
+  }
+
+  .sbi__gallery-cta-left,
+  .sbi__gallery-cta-right {
+    padding: 0;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+}
+
+.sbi__gallery-cta p {
+  margin: 0 0 1.5rem;
+  font-size: 1.25rem;
+  color: rgba(255, 255, 255, 0.95);
+  font-weight: 600;
+}
 
 /* Programs */
 .sbi__programs-header {
@@ -626,8 +832,14 @@ h1.sbi__hero-title {
   margin: 0 auto 2.5rem;
 }
 
-.sbi__programs-header .sbi__section-title { margin-bottom: 1rem; }
-.sbi__programs-header .sbi__intro { margin-bottom: 0; line-height: 1.7; }
+.sbi__programs-header .sbi__section-title {
+  margin-bottom: 1rem;
+}
+
+.sbi__programs-header .sbi__intro {
+  margin-bottom: 0;
+  line-height: 1.7;
+}
 
 .sbi__programs-years {
   display: grid;
@@ -660,7 +872,9 @@ h1.sbi__hero-title {
   border-radius: 0 4px 4px 0;
 }
 
-.sbi__year-card-inner { padding: 2rem; }
+.sbi__year-card-inner {
+  padding: 2rem;
+}
 
 .sbi__year-card-header {
   margin-bottom: 1.5rem;
@@ -696,13 +910,17 @@ h1.sbi__hero-title {
   color: var(--sbi-accent);
 }
 
-.sbi__year-content { padding: 0; }
+.sbi__year-content {
+  padding: 0;
+}
 
 .sbi__curriculum-category {
   margin-bottom: 1.25rem;
 }
 
-.sbi__curriculum-category:last-child { margin-bottom: 0; }
+.sbi__curriculum-category:last-child {
+  margin-bottom: 0;
+}
 
 .sbi__curriculum-category-title {
   margin: 0 0 0.5rem;
@@ -749,18 +967,56 @@ h1.sbi__hero-title {
   align-items: center;
 }
 
-.sbi__practical-content h3 { margin: 0 0 0.5rem; }
-.sbi__practical-content p { margin: 0; color: rgba(255, 255, 255, 0.9); }
-.sbi__practical-stats { display: flex; gap: 1rem; flex-wrap: wrap; }
-.sbi__stat-item { text-align: center; padding: 1rem; background: rgba(255, 255, 255, 0.05); border-radius: 10px; }
-.sbi__stat-value { font-size: 1.1rem; font-weight: 700; color: var(--sbi-accent); margin-bottom: 0.25rem; }
-.sbi__stat-label { font-size: 0.85rem; color: rgba(255, 255, 255, 0.8); }
+.sbi__practical-content h3 {
+  margin: 0 0 0.5rem;
+}
+
+.sbi__practical-content p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.sbi__practical-stats {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.sbi__stat-item {
+  text-align: center;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+}
+
+.sbi__stat-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--sbi-accent);
+  margin-bottom: 0.25rem;
+}
+
+.sbi__stat-label {
+  font-size: 0.85rem;
+  color: rgba(255, 255, 255, 0.8);
+}
 
 /* Promo */
-.sbi__promo-header { text-align: center; max-width: 800px; margin: 0 auto 3rem; }
-.sbi__promo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-bottom: 3rem; }
+.sbi__promo-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 3rem;
+}
 
-.sbi__promo-main, .sbi__promo-testimony {
+.sbi__promo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.sbi__promo-main,
+.sbi__promo-testimony {
   background: rgba(201, 162, 39, 0.05);
   border: 2px solid rgba(201, 162, 39, 0.2);
   border-radius: 16px;
@@ -768,7 +1024,8 @@ h1.sbi__hero-title {
   transition: all 0.3s ease;
 }
 
-.sbi__promo-main:hover, .sbi__promo-testimony:hover {
+.sbi__promo-main:hover,
+.sbi__promo-testimony:hover {
   border-color: rgba(201, 162, 39, 0.5);
   box-shadow: 0 12px 32px rgba(201, 162, 39, 0.3);
   transform: translateY(-4px);
@@ -784,26 +1041,62 @@ h1.sbi__hero-title {
 
 .sbi__video-iframe {
   position: absolute;
-  top: 0; left: 0;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100%;
   border: none;
 }
 
-.sbi__video-info { padding: 1.5rem; }
-.sbi__video-info h3 { margin: 0 0 0.5rem; color: var(--sbi-accent); font-size: 1.25rem; font-weight: 700; font-family: 'Montserrat', sans-serif; text-transform: none; letter-spacing: normal; }
-.sbi__video-info p { margin: 0; color: rgba(255, 255, 255, 0.85); font-size: 0.95rem; }
-
-.sbi__promo-cta {
-  text-align: center;
-  padding: 3rem 2rem;
-  background: linear-gradient(135deg, rgba(201, 162, 39, 0.15), rgba(30, 58, 95, 0.15));
-  border: 2px solid var(--sbi-accent);
-  border-radius: 16px;
+.sbi__video-info {
+  padding: 1.5rem;
 }
 
-.sbi__promo-cta h3 { margin: 0 0 0.75rem; color: var(--sbi-accent); font-size: 1.75rem; font-weight: 700; font-family: 'Montserrat', sans-serif; text-transform: none; letter-spacing: normal; }
-.sbi__promo-cta p { margin: 0 0 2rem; font-size: 1.2rem; color: rgba(255, 255, 255, 0.95); }
+.sbi__video-info h3 {
+  margin: 0 0 0.5rem;
+  color: var(--sbi-accent);
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.sbi__video-info p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.95rem;
+}
+
+.sbi__promo-cta {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 3rem;
+  text-align: center;
+  padding: 2.5rem;
+  background: linear-gradient(135deg, rgba(201, 162, 39, 0.15), rgba(30, 58, 95, 0.15));
+  border-radius: 16px;
+  border: 2px solid var(--sbi-accent);
+  margin-top: 3rem;
+}
+
+.sbi__promo-cta h3 {
+  margin: 0 0 0.75rem;
+  color: var(--sbi-accent);
+  font-size: 1.75rem;
+  font-weight: 700;
+  font-family: 'Montserrat', sans-serif;
+  text-transform: none;
+  letter-spacing: normal;
+}
+
+.sbi__promo-cta p {
+  margin: 0 0 2rem;
+  font-size: 1.2rem;
+  color: rgba(255, 255, 255, 0.95);
+}
 
 /* Admissions */
 .sbi__admissions-header {
@@ -812,7 +1105,10 @@ h1.sbi__hero-title {
   margin: 0 auto 2.5rem;
 }
 
-.sbi__admissions-header .sbi__section-title { margin-bottom: 1rem; }
+.sbi__admissions-header .sbi__section-title {
+  margin-bottom: 1rem;
+}
+
 .sbi__admissions-header .sbi__intro {
   margin-bottom: 1rem;
   line-height: 1.7;
@@ -848,25 +1144,36 @@ h1.sbi__hero-title {
   border-radius: 50px;
 }
 
-.sbi__deadline-text strong, .sbi__deadline-text span { display: block; }
+.sbi__deadline-text strong,
+.sbi__deadline-text span {
+  display: block;
+}
 
 .sbi__admissions-main {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  margin-bottom: 2rem;
+  gap: 2.5rem;
+  margin: 0 auto 2.5rem auto;
+  max-width: 900px;
+  background: none;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+  overflow: visible;
+  transition: none;
 }
 
-.sbi__journey-card, .sbi__tuition-card {
-  position: relative;
-  background: rgba(255, 255, 255, 0.04);
-  border-radius: 20px;
-  border: 2px solid rgba(201, 162, 39, 0.25);
-  overflow: hidden;
-  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+@media (max-width: 900px) {
+  .sbi__admissions-main {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    max-width: 100%;
+    padding: 0 0.5rem;
+  }
 }
 
-.sbi__journey-card:hover, .sbi__tuition-card:hover {
+.sbi__journey-card:hover,
+.sbi__tuition-card:hover {
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
   border-color: rgba(201, 162, 39, 0.5);
 }
@@ -894,7 +1201,8 @@ h1.sbi__hero-title {
   margin-bottom: 0.5rem;
 }
 
-.sbi__journey-card h3, .sbi__tuition-card h3 {
+.sbi__journey-card h3,
+.sbi__tuition-card h3 {
   margin: 0 0 1.25rem;
   font-size: 1.35rem;
   color: var(--sbi-accent);
@@ -912,7 +1220,9 @@ h1.sbi__hero-title {
   margin-bottom: 1rem;
 }
 
-.sbi__timeline-step:last-child { margin-bottom: 0; }
+.sbi__timeline-step:last-child {
+  margin-bottom: 0;
+}
 
 .sbi__step-number {
   width: 32px;
@@ -928,10 +1238,21 @@ h1.sbi__hero-title {
   flex-shrink: 0;
 }
 
-.sbi__step-content h4 { margin: 0 0 0.25rem; font-size: 1rem; }
-.sbi__step-content p { margin: 0; font-size: 0.9rem; color: rgba(255, 255, 255, 0.85); }
+.sbi__step-content h4 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
 
-.sbi__tuition-breakdown { margin-top: 0; }
+.sbi__step-content p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.sbi__tuition-breakdown {
+  margin-top: 0;
+}
+
 .sbi__tuition-item {
   display: flex;
   justify-content: space-between;
@@ -939,10 +1260,25 @@ h1.sbi__hero-title {
   padding: 0.5rem 0;
 }
 
-.sbi__tuition-label { font-size: 0.95rem; color: rgba(255, 255, 255, 0.9); }
-.sbi__tuition-amount { font-weight: 700; color: var(--sbi-accent); }
-.sbi__tuition-divider { height: 1px; background: rgba(201, 162, 39, 0.3); margin: 0.75rem 0; }
-.sbi__tuition-item--total .sbi__tuition-amount { font-size: 1.25rem; }
+.sbi__tuition-label {
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.sbi__tuition-amount {
+  font-weight: 700;
+  color: var(--sbi-accent);
+}
+
+.sbi__tuition-divider {
+  height: 1px;
+  background: rgba(201, 162, 39, 0.3);
+  margin: 0.75rem 0;
+}
+
+.sbi__tuition-item--total .sbi__tuition-amount {
+  font-size: 1.25rem;
+}
 
 .sbi__admissions-actions {
   display: flex;
@@ -951,7 +1287,9 @@ h1.sbi__hero-title {
   flex-wrap: wrap;
 }
 
-.sbi__requirements-wrapper { margin-top: 0; }
+.sbi__requirements-wrapper {
+  margin-top: 0;
+}
 
 .sbi__requirements-card {
   position: relative;
@@ -1024,7 +1362,12 @@ h1.sbi__hero-title {
   border-left: 4px solid var(--sbi-accent);
 }
 
-.sbi__disclaimer-card p { margin: 0; font-size: 0.9rem; color: rgba(255, 255, 255, 0.85); line-height: 1.6; }
+.sbi__disclaimer-card p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.6;
+}
 
 /* Scholarship */
 .sbi__scholarship-header {
@@ -1033,7 +1376,10 @@ h1.sbi__hero-title {
   margin: 0 auto 2.5rem;
 }
 
-.sbi__scholarship-header .sbi__section-title { margin-bottom: 1rem; }
+.sbi__scholarship-header .sbi__section-title {
+  margin-bottom: 1rem;
+}
+
 .sbi__scholarship-header .sbi__intro {
   margin-bottom: 1rem;
   line-height: 1.7;
@@ -1069,7 +1415,11 @@ h1.sbi__hero-title {
   border-bottom: 1px solid rgba(201, 162, 39, 0.25);
 }
 
-.sbi__card-header h3 { margin: 0; font-size: 1.25rem; color: var(--sbi-accent); }
+.sbi__card-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  color: var(--sbi-accent);
+}
 
 .sbi__scholarship-main {
   display: grid;
@@ -1104,7 +1454,9 @@ h1.sbi__hero-title {
   border-radius: 0 4px 4px 0;
 }
 
-.sbi__scholarship-card-inner { padding: 2rem; }
+.sbi__scholarship-card-inner {
+  padding: 2rem;
+}
 
 .sbi__scholarship-card-number {
   display: block;
@@ -1135,7 +1487,9 @@ h1.sbi__hero-title {
   margin-bottom: 1rem;
 }
 
-.sbi__guideline-item:last-child { margin-bottom: 0; }
+.sbi__guideline-item:last-child {
+  margin-bottom: 0;
+}
 
 .sbi__guideline-check {
   flex-shrink: 0;
@@ -1188,7 +1542,9 @@ h1.sbi__hero-title {
   margin-bottom: 1.25rem;
 }
 
-.sbi__apply-step:last-child { margin-bottom: 0; }
+.sbi__apply-step:last-child {
+  margin-bottom: 0;
+}
 
 .sbi__apply-step-number {
   width: 32px;
@@ -1204,17 +1560,31 @@ h1.sbi__hero-title {
   flex-shrink: 0;
 }
 
-.sbi__apply-step-content h4 { margin: 0 0 0.25rem; font-size: 1rem; }
-.sbi__apply-step-content p { margin: 0 0 0.5rem; font-size: 0.9rem; color: rgba(255, 255, 255, 0.85); }
+.sbi__apply-step-content h4 {
+  margin: 0 0 0.25rem;
+  font-size: 1rem;
+}
+
+.sbi__apply-step-content p {
+  margin: 0 0 0.5rem;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
 .sbi__apply-link {
   color: var(--sbi-accent);
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
 }
-.sbi__apply-link:hover { text-decoration: underline; }
 
-.sbi__apply-action { margin-top: 1.5rem; }
+.sbi__apply-link:hover {
+  text-decoration: underline;
+}
+
+.sbi__apply-action {
+  margin-top: 1.5rem;
+}
 
 .sbi__scholarship-info {
   padding: 1.5rem 2rem;
@@ -1224,7 +1594,12 @@ h1.sbi__hero-title {
   border-left: 4px solid var(--sbi-accent);
 }
 
-.sbi__scholarship-info p { margin: 0; font-size: 0.9rem; color: rgba(255, 255, 255, 0.85); line-height: 1.6; }
+.sbi__scholarship-info p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.6;
+}
 
 /* Sponsor */
 .sbi__sponsor-header {
@@ -1233,7 +1608,10 @@ h1.sbi__hero-title {
   margin: 0 auto 2.5rem;
 }
 
-.sbi__sponsor-header .sbi__section-title { margin-bottom: 1rem; }
+.sbi__sponsor-header .sbi__section-title {
+  margin-bottom: 1rem;
+}
+
 .sbi__sponsor-header .sbi__intro {
   margin-bottom: 1rem;
   line-height: 1.7;
@@ -1296,7 +1674,9 @@ h1.sbi__hero-title {
   border-radius: 0 4px 4px 0;
 }
 
-.sbi__sponsor-card-inner { padding: 2rem; }
+.sbi__sponsor-card-inner {
+  padding: 2rem;
+}
 
 .sbi__sponsor-card-number {
   display: block;
@@ -1327,7 +1707,9 @@ h1.sbi__hero-title {
   margin-bottom: 1rem;
 }
 
-.sbi__impact-item:last-child { margin-bottom: 0; }
+.sbi__impact-item:last-child {
+  margin-bottom: 0;
+}
 
 .sbi__impact-check {
   flex-shrink: 0;
@@ -1383,7 +1765,9 @@ h1.sbi__hero-title {
   font-family: 'Monaco', 'Consolas', monospace;
 }
 
-.sbi__banking-info { margin-bottom: 1.5rem; }
+.sbi__banking-info {
+  margin-bottom: 1.5rem;
+}
 
 .sbi__banking-item {
   display: flex;
@@ -1412,7 +1796,9 @@ h1.sbi__hero-title {
   color: var(--sbi-accent);
 }
 
-.sbi__sponsor-cta { margin-top: 0; }
+.sbi__sponsor-cta {
+  margin-top: 0;
+}
 
 .sbi__sponsor-notice {
   padding: 1.5rem 2rem;
@@ -1422,10 +1808,19 @@ h1.sbi__hero-title {
   border-left: 4px solid var(--sbi-accent);
 }
 
-.sbi__sponsor-notice p { margin: 0; font-size: 0.9rem; color: rgba(255, 255, 255, 0.85); line-height: 1.6; }
+.sbi__sponsor-notice p {
+  margin: 0;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.85);
+  line-height: 1.6;
+}
 
 /* FAQ */
-.sbi__faq-list { max-width: 800px; margin: 0 auto; }
+.sbi__faq-list {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
 .sbi__faq-item {
   padding: 1rem;
   background: rgba(255, 255, 255, 0.05);
@@ -1434,13 +1829,37 @@ h1.sbi__hero-title {
   margin-bottom: 0.75rem;
 }
 
-.sbi__faq-question { cursor: pointer; font-weight: 600; list-style: none; }
-.sbi__faq-question::-webkit-details-marker { display: none; }
-.sbi__faq-answer { margin: 1rem 0 0; padding-top: 1rem; border-top: 1px solid rgba(255, 255, 255, 0.1); color: rgba(255, 255, 255, 0.9); font-size: 0.95rem; }
+.sbi__faq-question {
+  cursor: pointer;
+  font-weight: 600;
+  list-style: none;
+}
+
+.sbi__faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.sbi__faq-answer {
+  margin: 1rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 0.95rem;
+}
 
 /* Contact */
-.sbi__contact-header { text-align: center; max-width: 700px; margin: 0 auto 3rem; }
-.sbi__contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-bottom: 3rem; }
+.sbi__contact-header {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 3rem;
+}
+
+.sbi__contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
 
 .sbi__contact-card {
   display: flex;
@@ -1471,9 +1890,28 @@ h1.sbi__hero-title {
   color: var(--sbi-dark);
 }
 
-.sbi__contact-content h3 { font-size: 1rem; font-weight: 700; color: var(--sbi-accent); margin: 0 0 0.5rem; font-family: 'Montserrat', sans-serif; text-transform: uppercase; letter-spacing: 1px; }
-.sbi__contact-content p, .sbi__contact-content a { margin: 0; color: rgba(255, 255, 255, 0.95); font-size: 1.05rem; line-height: 1.6; text-decoration: none; }
-.sbi__contact-content a:hover { color: var(--sbi-accent); }
+.sbi__contact-content h3 {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--sbi-accent);
+  margin: 0 0 0.5rem;
+  font-family: 'Montserrat', sans-serif;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.sbi__contact-content p,
+.sbi__contact-content a {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  text-decoration: none;
+}
+
+.sbi__contact-content a:hover {
+  color: var(--sbi-accent);
+}
 
 .sbi__contact-cta {
   text-align: center;
@@ -1483,36 +1921,90 @@ h1.sbi__hero-title {
   border-radius: 20px;
 }
 
-.sbi__contact-cta p { margin: 0 0 1.5rem; font-size: 1.2rem; font-weight: 600; color: rgba(255, 255, 255, 0.95); }
+.sbi__contact-cta p {
+  margin: 0 0 1.5rem;
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.95);
+}
 
-.sbi__cta { text-align: center; }
+.sbi__cta {
+  text-align: center;
+}
 
 /* Responsive */
 @media (max-width: 900px) {
-  .sbi__about-content, .sbi__admissions-main, .sbi__scholarship-main, .sbi__sponsor-main { grid-template-columns: 1fr; }
-  .sbi__about-mission-card, .sbi__training-box { padding: 1.5rem; }
-  .sbi__admissions-header { flex-direction: column; }
-  .sbi__admissions-card-inner { padding: 1.5rem; }
+
+  .sbi__about-content,
+  .sbi__admissions-main,
+  .sbi__scholarship-main,
+  .sbi__sponsor-main {
+    grid-template-columns: 1fr;
+  }
+
+  .sbi__about-mission-card,
+  .sbi__training-box {
+    padding: 1.5rem;
+  }
+
+  .sbi__admissions-header {
+    flex-direction: column;
+  }
+
+  .sbi__admissions-card-inner {
+    padding: 1.5rem;
+  }
+
   .sbi__scholarship-card-inner,
-  .sbi__sponsor-card-inner { padding: 1.5rem; }
-  .sbi__requirements-grid { grid-template-columns: 1fr; }
-  .sbi__programs-years { grid-template-columns: 1fr; }
-  .sbi__year-card-inner { padding: 1.5rem; }
-  .sbi__practical-banner { grid-template-columns: 1fr; }
-  .sbi__promo-grid { grid-template-columns: 1fr; }
-  .sbi__contact-grid { grid-template-columns: 1fr; }
-  .sbi__gallery-slider-track { grid-template-columns: 1fr; }
-  .sbi__gallery-slide-wrapper { height: 280px; }
+  .sbi__sponsor-card-inner {
+    padding: 1.5rem;
+  }
+
+  .sbi__requirements-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sbi__programs-years {
+    grid-template-columns: 1fr;
+  }
+
+  .sbi__year-card-inner {
+    padding: 1.5rem;
+  }
+
+  .sbi__practical-banner {
+    grid-template-columns: 1fr;
+  }
+
+  .sbi__promo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sbi__contact-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .sbi__gallery-slider-track {
+    grid-template-columns: 1fr;
+  }
+
+  .sbi__gallery-slide-wrapper {
+    height: 280px;
+  }
 }
 
 @media (max-width: 768px) {
-  .sbi__container { padding: 1.5rem; }
+  .sbi__container {
+    padding: 1.5rem;
+  }
+
   .sbi__hero-buttons {
     flex-direction: column;
     align-items: center;
     gap: 0.75rem;
     width: 100%;
   }
+
   .sbi__hero-btn {
     display: flex;
     align-items: center;
@@ -1523,26 +2015,55 @@ h1.sbi__hero-title {
     padding: 14px 24px;
     font-size: 0.95rem;
   }
-  .sbi__gallery-slide-wrapper { height: 220px; }
-  .sbi__section-title { font-size: 40px; }
-  .sbi__contact-card { padding: 1.5rem; }
-  .sbi__contact-cta { padding: 2rem 1.5rem; }
+
+  .sbi__gallery-slide-wrapper {
+    height: 220px;
+  }
+
+  .sbi__section-title {
+    font-size: 40px;
+  }
+
+  .sbi__contact-card {
+    padding: 1.5rem;
+  }
+
+  .sbi__contact-cta {
+    padding: 2rem 1.5rem;
+  }
 }
 
 @media (max-width: 480px) {
-  .sbi__container { padding: 1rem; }
-  .sbi__section { margin-bottom: 3rem; }
-  .sbi__section-title { font-size: 36px; }
+  .sbi__container {
+    padding: 1rem;
+  }
+
+  .sbi__section {
+    margin-bottom: 3rem;
+  }
+
+  .sbi__section-title {
+    font-size: 36px;
+  }
+
   .sbi__hero {
     min-height: 360px;
     height: 65vh;
     height: 65dvh;
   }
+
   .sbi__hero-image {
     object-position: center 70%;
   }
-  .sbi__hero-content { padding: 0 1rem; }
-  .sbi__hero-buttons { gap: 0.625rem; }
+
+  .sbi__hero-content {
+    padding: 0 1rem;
+  }
+
+  .sbi__hero-buttons {
+    gap: 0.625rem;
+  }
+
   .sbi__hero-btn {
     width: 100%;
     max-width: none;
@@ -1550,34 +2071,84 @@ h1.sbi__hero-title {
     padding: 14px 20px;
     font-size: 0.95rem;
   }
-  .sbi__gallery-slide-wrapper { height: 200px; }
-  .sbi__contact-card { flex-direction: column; align-items: center; text-align: center; }
-  .sbi__contact-cta { padding: 1.5rem 1rem; }
-  .sbi__about-mission-card, .sbi__training-box { padding: 1.25rem; }
-  .sbi__year-card-inner { padding: 1.25rem; }
-  .sbi__admissions-card-inner { padding: 1.25rem; }
+
+  .sbi__gallery-slide-wrapper {
+    height: 200px;
+  }
+
+  .sbi__contact-card {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .sbi__contact-cta {
+    padding: 1.5rem 1rem;
+  }
+
+  .sbi__about-mission-card,
+  .sbi__training-box {
+    padding: 1.25rem;
+  }
+
+  .sbi__year-card-inner {
+    padding: 1.25rem;
+  }
+
+  .sbi__admissions-card-inner {
+    padding: 1.25rem;
+  }
+
   .sbi__scholarship-card-inner,
-  .sbi__sponsor-card-inner { padding: 1.25rem; }
+  .sbi__sponsor-card-inner {
+    padding: 1.25rem;
+  }
+
   .sbi__scholarship-info,
-  .sbi__sponsor-notice { padding: 1.25rem 1.5rem; }
-  .sbi__quote-banner { padding: 1.5rem 1.25rem; }
-  .sbi__quote-banner blockquote { font-size: 1.1rem; }
+  .sbi__sponsor-notice {
+    padding: 1.25rem 1.5rem;
+  }
+
+  .sbi__quote-banner {
+    padding: 1.5rem 1.25rem;
+  }
+
+  .sbi__quote-banner blockquote {
+    font-size: 1.1rem;
+  }
 }
 
 /* Light mode */
-.light .sbi { background: linear-gradient(135deg, #f8fafc 0%, #e8f0f5 50%, #f0f4f8 100%); }
+.light .sbi {
+  background: linear-gradient(135deg, #f8fafc 0%, #e8f0f5 50%, #f0f4f8 100%);
+}
+
 .light .sbi__section-title {
   color: #1c4fab;
   text-shadow: -3px -3px 0 #e0b84c, 3px -3px 0 #e0b84c, -3px 3px 0 #e0b84c, 3px 3px 0 #e0b84c;
   -webkit-text-stroke: 2px #e0b84c;
 }
-.light .sbi__hero-title { color: white; }
+
+.light .sbi__hero-title {
+  color: white;
+}
 
 /* Timeline nav - dark text on light page */
-.light .sbi-timeline-nav__link { color: rgba(30, 58, 95, 0.7); }
-.light .sbi-timeline-nav__link:hover { color: var(--sbi-primary); }
-.light .sbi-timeline-nav__link--active { color: var(--sbi-primary); }
-.light .sbi-timeline-nav__line { background: rgba(30, 58, 95, 0.25); }
+.light .sbi-timeline-nav__link {
+  color: rgba(30, 58, 95, 0.7);
+}
+
+.light .sbi-timeline-nav__link:hover {
+  color: var(--sbi-primary);
+}
+
+.light .sbi-timeline-nav__link--active {
+  color: var(--sbi-primary);
+}
+
+.light .sbi-timeline-nav__line {
+  background: rgba(30, 58, 95, 0.25);
+}
 
 /* Cards */
 .light .sbi__about-mission-card,
@@ -1590,16 +2161,34 @@ h1.sbi__hero-title {
   border-color: #e0b84c;
 }
 
-.light .sbi__requirement-text strong { color: var(--sbi-primary); }
-.light .sbi__requirement-text span { color: var(--text-secondary); }
-.light .sbi__tuition-label { color: var(--text-secondary); }
-.light .sbi__tuition-amount { color: var(--sbi-primary); }
-.light .sbi__step-content p { color: var(--text-secondary); }
+.light .sbi__requirement-text strong {
+  color: var(--sbi-primary);
+}
+
+.light .sbi__requirement-text span {
+  color: var(--text-secondary);
+}
+
+.light .sbi__tuition-label {
+  color: var(--text-secondary);
+}
+
+.light .sbi__tuition-amount {
+  color: var(--sbi-primary);
+}
+
+.light .sbi__step-content p {
+  color: var(--text-secondary);
+}
+
 .light .sbi__disclaimer-card {
   background: linear-gradient(135deg, rgba(201, 162, 39, 0.12), rgba(30, 58, 95, 0.12));
   border-color: #e0b84c;
 }
-.light .sbi__disclaimer-card p { color: var(--text-secondary); }
+
+.light .sbi__disclaimer-card p {
+  color: var(--text-secondary);
+}
 
 .light .sbi__scholarship-guidelines-card,
 .light .sbi__scholarship-apply-card {
@@ -1607,14 +2196,26 @@ h1.sbi__hero-title {
   border-color: #e0b84c;
 }
 
-.light .sbi__guideline-content strong { color: var(--sbi-primary); }
-.light .sbi__guideline-content span { color: var(--text-secondary); }
-.light .sbi__apply-step-content p { color: var(--text-secondary); }
+.light .sbi__guideline-content strong {
+  color: var(--sbi-primary);
+}
+
+.light .sbi__guideline-content span {
+  color: var(--text-secondary);
+}
+
+.light .sbi__apply-step-content p {
+  color: var(--text-secondary);
+}
+
 .light .sbi__scholarship-info {
   background: linear-gradient(135deg, rgba(201, 162, 39, 0.12), rgba(30, 58, 95, 0.12));
   border-color: #e0b84c;
 }
-.light .sbi__scholarship-info p { color: var(--text-secondary); }
+
+.light .sbi__scholarship-info p {
+  color: var(--text-secondary);
+}
 
 .light .sbi__sponsor-impact-card,
 .light .sbi__sponsor-banking-card {
@@ -1622,62 +2223,130 @@ h1.sbi__hero-title {
   border-color: #e0b84c;
 }
 
-.light .sbi__impact-content strong { color: var(--sbi-primary); }
-.light .sbi__impact-content span { color: var(--text-secondary); }
-.light .sbi__banking-label { color: var(--text-secondary); }
-.light .sbi__banking-value { color: var(--text-primary); }
-.light .sbi__banking-item--highlight .sbi__banking-value { color: var(--sbi-primary); }
-.light .sbi__reference-value { color: var(--text-primary); }
+.light .sbi__impact-content strong {
+  color: var(--sbi-primary);
+}
+
+.light .sbi__impact-content span {
+  color: var(--text-secondary);
+}
+
+.light .sbi__banking-label {
+  color: var(--text-secondary);
+}
+
+.light .sbi__banking-value {
+  color: var(--text-primary);
+}
+
+.light .sbi__banking-item--highlight .sbi__banking-value {
+  color: var(--sbi-primary);
+}
+
+.light .sbi__reference-value {
+  color: var(--text-primary);
+}
+
 .light .sbi__sponsor-notice {
   background: linear-gradient(135deg, rgba(201, 162, 39, 0.12), rgba(30, 58, 95, 0.12));
   border-color: #e0b84c;
 }
-.light .sbi__sponsor-notice p { color: var(--text-secondary); }
+
+.light .sbi__sponsor-notice p {
+  color: var(--text-secondary);
+}
 
 .light .sbi__mission-lead,
 .light .sbi__mission-detail {
   color: var(--text-secondary);
 }
 
-.light .sbi__feature-text strong { color: var(--sbi-primary); }
-.light .sbi__feature-text span { color: var(--text-secondary); }
+.light .sbi__feature-text strong {
+  color: var(--sbi-primary);
+}
+
+.light .sbi__feature-text span {
+  color: var(--text-secondary);
+}
 
 .light .sbi__quote-banner {
   background: linear-gradient(135deg, rgba(201, 162, 39, 0.12), rgba(30, 58, 95, 0.12));
   border-color: #e0b84c;
 }
-.light .sbi__quote-banner blockquote { color: var(--text-secondary); }
-.light .sbi__quote-banner cite { color: var(--sbi-primary); }
+
+.light .sbi__quote-banner blockquote {
+  color: var(--text-secondary);
+}
+
+.light .sbi__quote-banner cite {
+  color: var(--sbi-primary);
+}
 
 /* Gallery CTA */
 .light .sbi__gallery-cta {
   background: linear-gradient(135deg, rgba(201, 162, 39, 0.18), rgba(30, 58, 95, 0.12));
   border-color: #e0b84c;
 }
-.light .sbi__gallery-cta p { color: var(--text-primary); }
+
+.light .sbi__gallery-cta p {
+  color: var(--text-primary);
+}
 
 /* Programs & Curriculum - text colours for light mode */
-.light .sbi__year-number { color: rgba(30, 58, 95, 0.2); }
+.light .sbi__year-number {
+  color: rgba(30, 58, 95, 0.2);
+}
+
 .light .sbi__year-label {
   color: var(--sbi-primary);
   background: rgba(30, 58, 95, 0.12);
 }
-.light .sbi__year-card-header h3 { color: var(--sbi-primary); }
-.light .sbi__year-card-header { border-bottom-color: #e0b84c; }
-.light .sbi__curriculum-category-title { color: var(--sbi-primary); }
-.light .sbi__subject-list li { color: var(--text-secondary); }
-.light .sbi__subject-list li::before { background: rgba(30, 58, 95, 0.5); }
+
+.light .sbi__year-card-header h3 {
+  color: var(--sbi-primary);
+}
+
+.light .sbi__year-card-header {
+  border-bottom-color: #e0b84c;
+}
+
+.light .sbi__curriculum-category-title {
+  color: var(--sbi-primary);
+}
+
+.light .sbi__subject-list li {
+  color: var(--text-secondary);
+}
+
+.light .sbi__subject-list li::before {
+  background: rgba(30, 58, 95, 0.5);
+}
 
 /* Practical banner */
 .light .sbi__practical-banner {
   background: linear-gradient(135deg, rgba(201, 162, 39, 0.18), rgba(30, 58, 95, 0.12));
   border-color: #e0b84c;
 }
-.light .sbi__practical-content h3 { color: var(--sbi-primary); }
-.light .sbi__practical-content p { color: var(--text-secondary); }
-.light .sbi__stat-item { background: rgba(30, 58, 95, 0.06); }
-.light .sbi__stat-value { color: var(--sbi-primary); }
-.light .sbi__stat-label { color: var(--text-secondary); }
+
+.light .sbi__practical-content h3 {
+  color: var(--sbi-primary);
+}
+
+.light .sbi__practical-content p {
+  color: var(--text-secondary);
+}
+
+.light .sbi__stat-item {
+  background: rgba(30, 58, 95, 0.06);
+}
+
+.light .sbi__stat-value {
+  color: var(--sbi-primary);
+}
+
+.light .sbi__stat-label {
+  color: var(--text-secondary);
+}
 
 /* Promo cards & CTA */
 .light .sbi__promo-main,
@@ -1685,21 +2354,38 @@ h1.sbi__hero-title {
   background: rgba(30, 58, 95, 0.06);
   border-color: #e0b84c;
 }
-.light .sbi__video-info h3 { color: var(--sbi-primary); }
-.light .sbi__video-info p { color: var(--text-secondary); }
+
+.light .sbi__video-info h3 {
+  color: var(--sbi-primary);
+}
+
+.light .sbi__video-info p {
+  color: var(--text-secondary);
+}
+
 .light .sbi__promo-cta {
   background: linear-gradient(135deg, rgba(201, 162, 39, 0.18), rgba(30, 58, 95, 0.12));
   border-color: #e0b84c;
 }
-.light .sbi__promo-cta h3 { color: var(--sbi-primary); }
-.light .sbi__promo-cta p { color: var(--text-primary); }
+
+.light .sbi__promo-cta h3 {
+  color: var(--sbi-primary);
+}
+
+.light .sbi__promo-cta p {
+  color: var(--text-primary);
+}
 
 /* FAQ */
 .light .sbi__faq-item {
   background: rgba(30, 58, 95, 0.06);
   border-color: #e0b84c;
 }
-.light .sbi__faq-question { color: var(--text-primary); }
+
+.light .sbi__faq-question {
+  color: var(--text-primary);
+}
+
 .light .sbi__faq-answer {
   color: var(--text-secondary);
   border-top-color: #e0b84c;
@@ -1710,9 +2396,29 @@ h1.sbi__hero-title {
   background: linear-gradient(145deg, rgba(30, 58, 95, 0.06) 0%, rgba(30, 58, 95, 0.03) 100%);
   border-color: #e0b84c;
 }
-.light .sbi__contact-icon { background: linear-gradient(135deg, var(--sbi-primary), #2a4a75); color: white; }
-.light .sbi__contact-content h3 { color: var(--sbi-primary); }
-.light .sbi__contact-content p, .light .sbi__contact-content a { color: var(--text-secondary); }
-.light .sbi__contact-content a:hover { color: var(--sbi-primary); }
-.light .sbi__contact-cta { border-color: #e0b84c; }
-.light .sbi__contact-cta p { color: var(--sbi-primary); }
+
+.light .sbi__contact-icon {
+  background: linear-gradient(135deg, var(--sbi-primary), #2a4a75);
+  color: white;
+}
+
+.light .sbi__contact-content h3 {
+  color: var(--sbi-primary);
+}
+
+.light .sbi__contact-content p,
+.light .sbi__contact-content a {
+  color: var(--text-secondary);
+}
+
+.light .sbi__contact-content a:hover {
+  color: var(--sbi-primary);
+}
+
+.light .sbi__contact-cta {
+  border-color: #e0b84c;
+}
+
+.light .sbi__contact-cta p {
+  color: var(--sbi-primary);
+}

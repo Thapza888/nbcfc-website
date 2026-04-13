@@ -109,3 +109,30 @@ enum GivingCategory {
   BUILDING
   SPECIAL
 }
+
+model Survey {
+  id        String   @id @default(cuid())
+  duration  String?
+  attended  String?
+  enjoyed   String?
+  createdAt DateTime @default(now())
+
+  @@map("surveys")
+}
+
+model SbiInterest {
+  id              String   @id @default(cuid())
+  name            String
+  email           String
+  normalizedEmail String   @unique
+  sourceIp        String?
+  userAgent       String?
+  notifyAttempts  Int      @default(0)
+  lastNotifyError String?
+  notifiedAt      DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([notifiedAt, createdAt])
+  @@map("sbi_interest")
+}

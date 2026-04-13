@@ -3,13 +3,12 @@
 
 'use client';
 
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useMemo, useState, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { fadeInUp, staggerContainer } from '../../components/Animations/Animations';
-import { fetchYouTubeVideos } from '../../lib/cms';
-import { Play, Calendar, Youtube, ExternalLink, X, Clock } from 'lucide-react';
+import { Play, Calendar, Youtube, ExternalLink, X } from 'lucide-react';
 import './Sermons.css';
 
 /* Same hero transition as Our Story: fade up, 0.9s, 0.2s delay, easeOut */
@@ -24,23 +23,64 @@ const SERMON_KEYWORDS = [
   'pastor nicky van der westhuizen',
   'apostle nicky van der westhuizen',
   'ps nicky van der westhuizen',
+  'pastor nicky van der',
+  'apostle nicky van der',
+  'ps nicky van der',
   'pastor andrew walton',
   'ps andrew walton',
   'pastor tshepiso malahlela',
   'ps tshepiso malahlela',
 ];
 
-const SERMON_EXCLUDE_PATTERNS = ['#', 'worship', 'experience easter', 'trailer', 'teaser', 'announcement'];
+const SERMON_EXCLUDE_PATTERNS = [
+  '#',
+  'shorts',
+  're-broadcast',
+  'rebroadcast',
+  'worship',
+  'experience easter',
+  'trailer',
+  'teaser',
+  'announcement',
+  'holy week',
+  'morning live prayer',
+  'sermonrecap',
+  'why did jesus curse the fig tree',
+];
+
+// Manual content curation list: excludes non-sermon uploads from Latest Sermon and grids.
+const SERMON_EXCLUDE_VIDEO_IDS = new Set([
+  '2Z5b9FiidEo', // Copy of Dealing with Betrayal
+  '04F9JoJ050s', // Dealing with Betrayal
+  'PzoP1IJbUAk', // Why did Jesus curse the fig tree?
+  'D22wSTEEhVY', // Holy Week Devotional
+  'JndaeATaaJk', // Morning Live Prayer
+]);
+
+function getVideoId(video) {
+  if (!video) return '';
+  if (video.id && !String(video.id).startsWith('fallback-')) return String(video.id);
+  return extractId(video.videoUrl) || '';
+}
+
+function isCopyUploadTitle(title) {
+  return /^\s*copy of\b/i.test(title || '');
+}
 
 function isSermonOnly(v) {
   const title = `${v?.title || ''}`.toLowerCase();
   const text = `${v?.title || ''} ${v?.description || ''}`.toLowerCase();
 
+  if (SERMON_EXCLUDE_VIDEO_IDS.has(getVideoId(v))) return false;
+  if (isCopyUploadTitle(v?.title)) return false;
   if (SERMON_EXCLUDE_PATTERNS.some((word) => title.includes(word))) return false;
   if (SERMON_KEYWORDS.some((word) => text.includes(word))) return true;
 
   // Many current uploads use "Ps ..." plus a pipe-delimited sermon title.
-  return (title.includes('|') && (title.includes(' ps ') || title.startsWith('ps ')));
+  if (title.includes('|') && (title.includes(' ps ') || title.startsWith('ps '))) return true;
+
+  // Keep latest uploads visible unless explicitly excluded above.
+  return true;
 }
 
 function byNewestFirst(a, b) {
@@ -58,11 +98,33 @@ function extractId(url) {
   return m ? m[1] : null;
 }
 
-function thumbUrl(video) {
-  if (!video) return null;
+function getThumbCandidates(video) {
+  if (!video) return [];
+
   const id = video.id && !String(video.id).startsWith('fallback-') ? video.id : extractId(video.videoUrl);
-  if (id) return video.thumbnail?.includes('ytimg') ? video.thumbnail : `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
-  return video.thumbnail || null;
+  const rawThumb = typeof video.thumbnail === 'string' ? video.thumbnail.trim() : '';
+  const isYouTubeThumb = /(?:i\.ytimg\.com|img\.youtube\.com)/i.test(rawThumb);
+
+  if (id) {
+    const candidates = [
+      `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`,
+      `https://i.ytimg.com/vi/${id}/sddefault.jpg`,
+      `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+      `https://i.ytimg.com/vi/${id}/mqdefault.jpg`,
+      `https://i.ytimg.com/vi/${id}/default.jpg`,
+    ];
+
+    return (rawThumb && !isYouTubeThumb)
+      ? [rawThumb, ...candidates]
+      : candidates;
+  }
+
+  return rawThumb ? [rawThumb] : [];
+}
+
+function thumbUrl(video) {
+  const candidates = getThumbCandidates(video);
+  return candidates[0] || video?.thumbnail || null;
 }
 
 function sortVideos(arr, by) {
@@ -78,34 +140,17 @@ const PLACEHOLDER_THUMB = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/20
 
 const FALLBACK_VIDEOS = [
   { id: 'fallback-1', title: 'Activating the Supernatural Power of God', description: 'Learn how to walk in the miraculous power of God in your daily life.', thumbnail: PLACEHOLDER_THUMB, videoUrl: 'https://www.youtube.com/@NBCFConline', publishedAt: new Date().toISOString(), duration: '50:30' },
-  { id: 'fallback-2', title: 'Living in Freedom Through Christ', description: 'Discover the freedom that comes from walking with Jesus.', thumbnail: PLACEHOLDER_THUMB, videoUrl: 'https://www.youtube.com/@NBCFConline', publishedAt: new Date(Date.now() - 7*864e5).toISOString(), duration: '45:15' },
-  { id: 'fallback-3', title: 'Discovering Your God-Given Purpose', description: "Find your unique calling and purpose in God's kingdom.", thumbnail: PLACEHOLDER_THUMB, videoUrl: 'https://www.youtube.com/@NBCFConline', publishedAt: new Date(Date.now() - 14*864e5).toISOString(), duration: '48:20' },
-  { id: 'fallback-4', title: 'Making a Difference in Your Community', description: 'How to impact your world for Christ and make a lasting difference.', thumbnail: PLACEHOLDER_THUMB, videoUrl: 'https://www.youtube.com/@NBCFConline', publishedAt: new Date(Date.now() - 21*864e5).toISOString(), duration: '52:10' },
-  { id: 'fallback-5', title: 'Encountering God in Worship', description: 'Experience the presence of God through authentic worship.', thumbnail: PLACEHOLDER_THUMB, videoUrl: 'https://www.youtube.com/@NBCFConline', publishedAt: new Date(Date.now() - 28*864e5).toISOString(), duration: '46:45' },
-  { id: 'fallback-6', title: 'Walking in Faith and Miracles', description: 'Understanding faith and how to see miracles in your life.', thumbnail: PLACEHOLDER_THUMB, videoUrl: 'https://www.youtube.com/@NBCFConline', publishedAt: new Date(Date.now() - 35*864e5).toISOString(), duration: '49:30' },
+  { id: 'fallback-2', title: 'Living in Freedom Through Christ', description: 'Discover the freedom that comes from walking with Jesus.', thumbnail: PLACEHOLDER_THUMB, videoUrl: 'https://www.youtube.com/@NBCFConline', publishedAt: new Date(Date.now() - 7 * 864e5).toISOString(), duration: '45:15' },
+  { id: 'fallback-3', title: 'Discovering Your God-Given Purpose', description: "Find your unique calling and purpose in God's kingdom.", thumbnail: PLACEHOLDER_THUMB, videoUrl: 'https://www.youtube.com/@NBCFConline', publishedAt: new Date(Date.now() - 14 * 864e5).toISOString(), duration: '48:20' },
+  { id: 'fallback-4', title: 'Making a Difference in Your Community', description: 'How to impact your world for Christ and make a lasting difference.', thumbnail: PLACEHOLDER_THUMB, videoUrl: 'https://www.youtube.com/@NBCFConline', publishedAt: new Date(Date.now() - 21 * 864e5).toISOString(), duration: '52:10' },
+  { id: 'fallback-5', title: 'Encountering God in Worship', description: 'Experience the presence of God through authentic worship.', thumbnail: PLACEHOLDER_THUMB, videoUrl: 'https://www.youtube.com/@NBCFConline', publishedAt: new Date(Date.now() - 28 * 864e5).toISOString(), duration: '46:45' },
+  { id: 'fallback-6', title: 'Walking in Faith and Miracles', description: 'Understanding faith and how to see miracles in your life.', thumbnail: PLACEHOLDER_THUMB, videoUrl: 'https://www.youtube.com/@NBCFConline', publishedAt: new Date(Date.now() - 35 * 864e5).toISOString(), duration: '49:30' },
 ];
 
 /* ─── main component ─── */
 function Sermons() {
   const [playingVideo, setPlayingVideo] = useState(null);
-  const [latestSermon, setLatestSermon] = useState(null);
   const playerCloseRef = useRef(null);
-
-  // Fetch latest sermon for spotlight
-  useEffect(() => {
-    let mounted = true;
-    (async () => {
-      try {
-        const res = await fetch('/api/youtube?action=latest&source=rss&maxResults=20', { cache: 'no-store' });
-        const data = await res.json();
-        if (mounted && data.videos?.length) {
-          const newestSermons = getNewestSermons(data.videos);
-          setLatestSermon(newestSermons[0] || null);
-        }
-      } catch (_) {}
-    })();
-    return () => { mounted = false; };
-  }, []);
 
   // Close modal on Escape
   useEffect(() => {
@@ -121,10 +166,6 @@ function Sermons() {
     if (id) setPlayingVideo({ videoId: id, title: item.title || 'Sermon' });
     else window.open(item.videoUrl || 'https://www.youtube.com/@NBCFConline', '_blank', 'noopener,noreferrer');
   };
-
-  const spotlightThumb = latestSermon
-    ? (thumbUrl(latestSermon) || PLACEHOLDER_THUMB)
-    : PLACEHOLDER_THUMB;
 
   return (
     <div className="sermons">
@@ -193,87 +234,6 @@ function Sermons() {
         </div>
       </section>
 
-      {/* ══════════════ SPOTLIGHT — LATEST SERMON ══════════════ */}
-      <motion.section
-        className="sermons__spotlight"
-        variants={fadeInUp} initial="initial" animate="animate"
-        aria-labelledby="spotlight-title"
-      >
-        <div className="sermons__container">
-          <div className="sermons__spotlight-inner">
-            {/* Thumbnail side */}
-            <div
-              className="sermons__spotlight-media"
-              onClick={() => latestSermon ? handlePlay(latestSermon) : window.open('https://www.youtube.com/@NBCFConline', '_blank', 'noopener,noreferrer')}
-              role="button"
-              tabIndex={0}
-              aria-label={latestSermon ? `Play: ${latestSermon.title}` : 'Visit NBCFC YouTube'}
-              onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); latestSermon ? handlePlay(latestSermon) : window.open('https://www.youtube.com/@NBCFConline', '_blank'); } }}
-            >
-              <Image
-                src={spotlightThumb}
-                alt={latestSermon?.title || 'Latest sermon'}
-                className="sermons__spotlight-thumb"
-                width={1280}
-                height={720}
-                priority
-                sizes="(max-width: 768px) 100vw, 600px"
-              />
-              <div className="sermons__spotlight-play">
-                <div className="sermons__spotlight-play-btn">
-                  <Play className="sermons__spotlight-play-icon" />
-                </div>
-              </div>
-            </div>
-
-            {/* Text side */}
-            <div className="sermons__spotlight-text">
-              <span className="sermons__spotlight-badge">Latest Sermon</span>
-              <h2 id="spotlight-title" className="sermons__spotlight-title">
-                {latestSermon?.title || 'Supernatural Power'}
-              </h2>
-              <p className="sermons__spotlight-desc">
-                {latestSermon?.description
-                  ? latestSermon.description.substring(0, 200) + (latestSermon.description.length > 200 ? '…' : '')
-                  : "Activate this generation in the supernatural power of God. This message will help you understand and walk in the miraculous every day."}
-              </p>
-              <div className="sermons__spotlight-meta">
-                {latestSermon?.publishedAt && (
-                  <span className="sermons__spotlight-meta-item">
-                    <Calendar className="sermons__spotlight-meta-icon" />
-                    {new Date(latestSermon.publishedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
-                  </span>
-                )}
-                {latestSermon?.duration && (
-                  <span className="sermons__spotlight-meta-item">
-                    <Clock className="sermons__spotlight-meta-icon" />
-                    {latestSermon.duration}
-                  </span>
-                )}
-              </div>
-              <div className="sermons__spotlight-actions">
-                <button
-                  type="button"
-                  className="sermons__spotlight-btn sermons__spotlight-btn--primary"
-                  onClick={() => latestSermon ? handlePlay(latestSermon) : document.getElementById('latest-sermons')?.scrollIntoView({ behavior: 'smooth' })}
-                >
-                  <Play className="sermons__spotlight-btn-icon" />
-                  Watch Now
-                </button>
-                <a
-                  href="https://www.youtube.com/@NBCFConline"
-                  target="_blank" rel="noopener noreferrer"
-                  className="sermons__spotlight-btn sermons__spotlight-btn--outline"
-                >
-                  <Youtube className="sermons__spotlight-btn-icon" />
-                  Full Channel
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </motion.section>
-
       {/* ══════════════ LATEST SERMONS GRID ══════════════ */}
       <motion.section
         id="latest-sermons"
@@ -283,29 +243,11 @@ function Sermons() {
       >
         <div className="sermons__container">
           <div className="sermons__section-head">
-            <span className="sermons__section-label">Fresh Every Sunday</span>
             <h2 id="latest-sermons-title" className="sermons__section-title">Latest Sermons</h2>
             <p className="sermons__section-subtitle">New messages uploaded weekly straight from our Sunday services</p>
           </div>
 
           <LatestSermonsGrid onPlay={handlePlay} />
-        </div>
-      </motion.section>
-
-      {/* ══════════════ FEATURED MESSAGES ══════════════ */}
-      <motion.section
-        className="sermons__featured-section"
-        variants={staggerContainer} initial="initial" animate="animate"
-        aria-labelledby="featured-title"
-      >
-        <div className="sermons__container">
-          <div className="sermons__section-head">
-            <span className="sermons__section-label">Must-Watch</span>
-            <h2 id="featured-title" className="sermons__section-title">Featured Messages</h2>
-            <p className="sermons__section-subtitle">Powerful sermons that have impacted our community</p>
-          </div>
-
-          <FeaturedGrid onPlay={handlePlay} />
         </div>
       </motion.section>
 
@@ -382,18 +324,34 @@ function LatestSermonsGrid({ onPlay }) {
     (async () => {
       setLoading(true);
       try {
-        const result = await fetchYouTubeVideos({
-          maxResults: 12,
-          action: 'latest',
-        });
+        let sourceVideos = [];
+
+        // Prefer RSS source for stable published dates and channel ordering.
+        const rssRes = await fetch('/api/youtube?action=latest&source=rss&maxResults=24', { cache: 'no-store' });
+        const rssData = await rssRes.json();
+        if (Array.isArray(rssData?.videos) && rssData.videos.length) {
+          sourceVideos = rssData.videos;
+        }
+
+        // Fallback to default latest endpoint when RSS has no results.
+        if (sourceVideos.length === 0) {
+          const latestRes = await fetch('/api/youtube?action=latest&maxResults=24', { cache: 'no-store' });
+          const latestData = await latestRes.json();
+          if (Array.isArray(latestData?.videos) && latestData.videos.length) {
+            sourceVideos = latestData.videos;
+          }
+        }
+
         if (cancelled) return;
-        if (result.videos?.length) {
-          const clean = getNewestSermons(result.videos).map(v => ({
+
+        if (sourceVideos.length) {
+          const clean = getNewestSermons(sourceVideos).map(v => ({
             ...v,
             thumbnail: thumbUrl(v) || PLACEHOLDER_THUMB,
             videoUrl: v.videoUrl || (v.id ? `https://www.youtube.com/watch?v=${v.id}` : 'https://www.youtube.com/@NBCFConline'),
           }));
-          setVideos(clean.length ? clean : FALLBACK_VIDEOS);
+
+          setVideos(clean.length ? clean.slice(0, 12) : FALLBACK_VIDEOS);
         } else {
           setVideos(FALLBACK_VIDEOS);
         }
@@ -501,24 +459,22 @@ function FeaturedGrid({ onPlay }) {
    REUSABLE SERMON CARD
 ───────────────────────────────────── */
 function SermonCard({ video, index, onPlay }) {
-  const [imgSrc, setImgSrc] = useState(thumbUrl(video) || PLACEHOLDER_THUMB);
+  const thumbCandidates = useMemo(() => {
+    const candidates = getThumbCandidates(video);
+    return candidates.length ? [...candidates, PLACEHOLDER_THUMB] : [PLACEHOLDER_THUMB];
+  }, [video?.id, video?.videoUrl, video?.thumbnail]);
+
+  const [imgCandidateIndex, setImgCandidateIndex] = useState(0);
+  const imgSrc = thumbCandidates[Math.min(imgCandidateIndex, thumbCandidates.length - 1)];
+
+  useEffect(() => {
+    setImgCandidateIndex(0);
+  }, [video?.id, video?.videoUrl, video?.thumbnail]);
 
   const handleClick = () => onPlay(video);
 
   const handleImgError = () => {
-    const id = video.id && !String(video.id).startsWith('fallback-') ? video.id : extractId(video.videoUrl);
-    if (id) {
-      const fallbacks = [
-        `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
-        `https://i.ytimg.com/vi/${id}/mqdefault.jpg`,
-        `https://i.ytimg.com/vi/${id}/default.jpg`,
-        PLACEHOLDER_THUMB,
-      ];
-      const next = fallbacks.find(u => u !== imgSrc);
-      if (next) setImgSrc(next);
-    } else {
-      setImgSrc(PLACEHOLDER_THUMB);
-    }
+    setImgCandidateIndex((prev) => Math.min(prev + 1, thumbCandidates.length - 1));
   };
 
   const dateStr = video.publishedAt

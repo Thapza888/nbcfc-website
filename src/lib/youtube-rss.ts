@@ -88,7 +88,7 @@ function parseRssFeed(xml: string, maxResults: number): YouTubeVideoFromRSS[] {
       id: videoId,
       title: title || 'Sermon',
       description: '',
-      thumbnail: `https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`,
+      thumbnail: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
       publishedAt: published,
       duration: '',
       viewCount: '',

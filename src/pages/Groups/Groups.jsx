@@ -18,7 +18,7 @@ const fadeUp = {
 };
 
 const HERO_IMAGE =
-  'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/924eda06-7d4c-4525-bb49-c9af708edcaa/616947359_1270823261737070_1450798166060801454_n.jpg?content-type=image%2Fjpeg';
+  'https://res.cloudinary.com/dzqygyvhx/image/upload/v1775129970/649124273_1310851751067554_1020972567060477500_n_avfip1.jpg';
 
 const BENEFITS = [
   {
@@ -108,41 +108,6 @@ const HOW_IT_WORKS = [
   },
 ];
 
-const LEADER_TRAINING_CARDS = [
-  {
-    title: 'Training Overview',
-    description: 'Vision and values, care structure, facilitation skills, safety, and spiritual leadership.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-        <rect x="3" y="4" width="18" height="16" rx="2" ry="2" />
-        <path d="M7 8h10" />
-        <path d="M7 12h6" />
-        <path d="M7 16h4" />
-      </svg>
-    ),
-  },
-  {
-    title: 'When & Format',
-    description: 'Quarterly intensives and information. Flexible sessions designed for new leaders.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-        <circle cx="12" cy="12" r="9" />
-        <polyline points="12 7 12 12 15 14" />
-      </svg>
-    ),
-  },
-  {
-    title: 'Requirements',
-    description: 'NBCFC member, growing in faith, willing to care for people, and completed next steps.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-        <path d="M20 6L9 17l-5-5" />
-        <rect x="3" y="4" width="18" height="16" rx="2" ry="2" />
-      </svg>
-    ),
-  },
-];
-
 const FAQ_ITEMS = [
   {
     question: 'What are Small Groups?',
@@ -189,11 +154,38 @@ const STORIES_OF_LIFE_CHANGE = [
   },
 ];
 
-const QUICK_LINKS = [
-  { label: 'Visit', href: '/visit' },
-  { label: 'Growth Track', href: '/growth-track' },
-  { label: 'Events', href: '/events' },
-  { label: 'Contact', href: '/contact' },
+const LEADER_TRAINING_CARDS = [
+  {
+    title: 'Vision & Values',
+    description: 'Understand NBCFC vision, values, and how they shape healthy group life.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <circle cx="12" cy="12" r="10" />
+        <path d="M8 12h8" />
+        <path d="M8 16h8" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Facilitation Skills',
+    description: 'Practical techniques for leading discussion, prayer, and group rhythms well.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <rect x="3" y="4" width="18" height="16" rx="2" ry="2" />
+        <path d="M7 8h10" />
+        <path d="M7 12h6" />
+      </svg>
+    ),
+  },
+  {
+    title: 'Safety & Care',
+    description: 'Guidelines for safeguarding, pastoral care, and creating safe spaces.',
+    icon: (
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+        <path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z" />
+      </svg>
+    ),
+  },
 ];
 
 const SECTION_IDS = [
@@ -205,7 +197,6 @@ const SECTION_IDS = [
   'stories-of-life-change',
   'faq',
   'get-started',
-  'groups-quick-links',
 ];
 
 const SECTION_NAV_ITEMS = [
@@ -217,7 +208,6 @@ const SECTION_NAV_ITEMS = [
   { id: 'stories-of-life-change', label: 'Stories' },
   { id: 'faq', label: 'FAQs' },
   { id: 'get-started', label: 'Get Started' },
-  { id: 'groups-quick-links', label: 'Quick Links' },
 ];
 
 function Groups() {
@@ -290,7 +280,7 @@ function Groups() {
             className="groups__hero-img"
             decoding="async"
             initial={{ scale: 1.08, opacity: 0 }}
-            animate={{ scale: 1, opacity: 0.4 }}
+            animate={{ scale: 1, opacity: 0.88 }}
             transition={{ duration: 1.2, ease: 'easeOut' }}
           />
           <div className="groups__hero-overlay" />
@@ -301,17 +291,38 @@ function Groups() {
           animate={heroContentTransition.animate}
           transition={heroContentTransition.transition}
         >
-          <div className="groups__hero-text">
-            <span className="groups__hero-eyebrow">Community & Fellowship</span>
+          <div className="groups__hero-left">
+            
             <h1 className="groups__hero-title">Small Groups</h1>
             <p className="groups__hero-subtitle">
               Life is better together. Join a group, build real relationships, and grow in faith with others at NBCFC.
             </p>
+            <div className="groups__hero-actions">
+              <Link href="#find-your-group" className="groups__hero-btn groups__hero-btn--primary">
+                Find a Group
+              </Link>
+              <Link href="#how-it-works" className="groups__hero-btn groups__hero-btn--secondary">
+                How It Works
+              </Link>
+            </div>
+            <div className="groups__hero-metrics" aria-hidden>
+              {/* hero metrics removed */}
+            </div>
           </div>
-          <div className="groups__hero-cta">
-            <Link href="#find-your-group" className="groups__hero-btn groups__hero-btn--primary">
-              Find a Group
-            </Link>
+          <div className="groups__hero-right">
+            <div className="groups__hero-media">
+              <img
+                src={HERO_IMAGE}
+                alt="Small groups at NBCFC"
+                className="groups__hero-media-img"
+                loading="eager"
+                decoding="async"
+              />
+              <span className="groups__hero-media-label">Community Stories</span>
+            </div>
+            <div className="groups__hero-quote">
+              <p>Small groups are where church becomes family.</p>
+            </div>
           </div>
         </motion.div>
       </section>
@@ -356,11 +367,8 @@ function Groups() {
           viewport={{ once: true, amount: 0.3 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
         >
-          <div className="groups__announcement-inner">
-            <span className="groups__announcement-pill">Small group open</span>
-            <p className="groups__announcement-quote">
-              Registration for Quarter 1 is now open.
-            </p>
+            <div className="groups__announcement-inner">
+            {/* announcement pill removed */}
           </div>
         </motion.section>
 
@@ -374,14 +382,25 @@ function Groups() {
           whileInView="animate"
           viewport={{ once: true, amount: 0.15 }}
         >
-          <div className="groups__container">
-            <h2 id="groups-intro-title" className="groups__section-title">
-              Community at NBCFC
-            </h2>
-            <p className="groups__section-intro">
-              Small groups are the heartbeat of connection at NBCFC. Whether you’re new or have been around for years,
-              there’s a place for you to belong, grow, and serve alongside others who care about you.
-            </p>
+          <div className="groups__container groups__intro-grid">
+            <div className="groups__intro-main">
+              <h2 id="groups-intro-title" className="groups__section-title">
+                Community at NBCFC
+              </h2>
+              <p className="groups__section-intro">
+                Small groups are the heartbeat of connection at NBCFC. Whether you’re new or have been around for years,
+                there’s a place for you to belong, grow, and serve alongside others who care about you.
+              </p>
+            </div>
+            <aside className="groups__intro-card" aria-label="Quarter opening">
+              <span className="groups__intro-card-label">Quarter 2</span>
+              {/* <p className="groups__intro-card-text">
+                Registration opens April 13. Join a group that fits your season and schedule.
+              </p> */}
+              <Link href="#find-your-group" className="groups__intro-card-link">
+                Explore group types
+              </Link>
+            </aside>
           </div>
         </motion.section>
 
@@ -410,6 +429,7 @@ function Groups() {
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.08 }}
                 >
+                  <span className="groups__benefit-index">0{i + 1}</span>
                   <h3 className="groups__benefit-title">{item.title}</h3>
                   <p className="groups__benefit-desc">{item.description}</p>
                 </motion.li>
@@ -524,7 +544,7 @@ function Groups() {
                   target="_blank"
                   rel="noreferrer"
                 >
-                  Sign Up for Small Groups
+                  Sign Up for Groups
                 </a>
               </div>
             </div>
@@ -663,25 +683,6 @@ function Groups() {
           </div>
         </motion.section>
 
-        {/* Quick links */}
-        <section id="groups-quick-links" className="groups__section groups__quick-links" aria-labelledby="groups-quick-title">
-          <div className="groups__container">
-            <h2 id="groups-quick-title" className="groups__section-title groups__quick-title">
-              Explore NBCFC
-            </h2>
-            <nav className="groups__quick-nav" aria-label="Explore NBCFC">
-              <ul className="groups__quick-list">
-                {QUICK_LINKS.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href} className="groups__quick-link">
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </nav>
-          </div>
-        </section>
       </div>
     </div>
   );

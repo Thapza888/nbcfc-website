@@ -6,7 +6,7 @@ import Image from 'next/image';
 import './LatestMessage.css';
 
 const LATEST_SERMON_KEYWORD = 'Sunday Celebration | NBCFC';
-const PREFERRED_LATEST_VIDEO_ID = '6SlxTBnx-mc';
+const PREFERRED_LATEST_VIDEO_ID = '1EAW3NFSG0g';
 const SERMON_EXCLUDE_PATTERNS = ['#', 'worship', 'experience easter', 'trailer', 'teaser', 'announcement'];
 
 const FALLBACK_LATEST = {
@@ -101,11 +101,11 @@ export default function LatestMessage() {
   useEffect(() => {
     // Update to the latest sermon details
     setLatest({
-      title: 'Jesus, The Gracious Provider | Part 4 | Apostle Nicky van der Westhuizen',
-      description: 'Watch the latest sermon: Jesus, The Gracious Provider | Part 4, exclusively on our YouTube channel.',
-      publishedAt: '2026-03-30',
-      videoUrl: 'https://www.youtube.com/watch?v=F6a8ScQZZfA',
-      thumbnail: 'https://i.ytimg.com/vi/F6a8ScQZZfA/maxresdefault.jpg',
+      title: 'Catch Our Latest Sermon',
+      description: '',
+      publishedAt: '2026-04-12',
+      videoUrl: 'https://www.youtube.com/watch?v=1EAW3NFSG0g',
+      thumbnail: 'https://i.ytimg.com/vi/1EAW3NFSG0g/maxresdefault.jpg',
     });
     setHasLoaded(true);
   }, []);
@@ -188,7 +188,11 @@ export default function LatestMessage() {
 
             <h3 className="latest-sermon-card__title">{title}</h3>
 
-            <p className="latest-sermon-card__description">{description}</p>
+            {description && (
+              <p className="latest-sermon-card__description">{description}</p>
+            )}
+
+            <p className="latest-sermon-card__cta">Help us improve future sermon series — take a short, 2‑minute survey to share your feedback.</p>
 
             <div className="latest-sermon-card__actions">
               {isExternal ? (
@@ -205,6 +209,9 @@ export default function LatestMessage() {
                   Watch latest sermon
                 </Link>
               )}
+              <Link href="/SeriesDiscussionsSurvey" className="latest-sermon-card__secondary" aria-label="Take the Series Survey">
+                Take the Series Survey
+              </Link>
             </div>
           </div>
         </div>
