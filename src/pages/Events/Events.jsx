@@ -180,20 +180,7 @@ const MotionImage = motion(Image);
 function EventsHero() {
   return (
     <section className="events__hero" aria-label="Events">
-      <div className="events__hero-background">
-        <MotionImage
-          src={HERO_IMAGE}
-          alt=""
-          className="events__hero-image"
-          fill
-          priority
-          sizes="100vw"
-          initial={{ scale: 1.1, opacity: 0 }}
-          animate={{ scale: 1, opacity: 0.35 }}
-          transition={{ duration: 1.2, ease: 'easeOut' }}
-        />
-        <div className="events__hero-overlay" />
-      </div>
+      {/* Hero background image removed per request */}
       <motion.div
         className="events__hero-content"
         initial={heroContentTransition.initial}
