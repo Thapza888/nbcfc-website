@@ -26,8 +26,8 @@ const FALLBACK_IMAGE = 'https://images.squarespace-cdn.com/content/66866fed2ede4
 const CHURCH_NEWS_VIDEO_URL = 'https://www.youtube.com/watch?v=VczpfHHXE_s';
 // Thumbnail for Church News: leave empty to use YouTube thumbnail, or set to a custom image URL.
 const CHURCH_NEWS_THUMBNAIL_URL = '';
-// Optional ad image URL shown on Events page under Church News
-const CHURCH_NEWS_AD_URL = 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1776165442/GROWTH_TRACK_april_19.jpg_xg7zi4.jpg';
+// Optional ad image URL shown on Events page (placed in Upcoming Events)
+const EVENTS_AD_URL = 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1776165442/GROWTH_TRACK_april_19.jpg_xg7zi4.jpg';
 
 function getYouTubeEmbedId(urlOrId) {
   if (!urlOrId || typeof urlOrId !== 'string') return null;
@@ -269,18 +269,6 @@ function EventsChurchNews() {
         <p className="events__news-text">
           Stay connected with our latest church news, upcoming events, and ministry highlights. Join us as we continue to grow in faith and community together.
         </p>
-        {CHURCH_NEWS_AD_URL && (
-          <div className="events__news-ad">
-            <a href="/growth-track" className="events__news-ad-link">
-              <img
-                src={CHURCH_NEWS_AD_URL}
-                alt="Growth Track — Discover Your Design"
-                className="events__news-ad-img"
-                loading="lazy"
-              />
-            </a>
-          </div>
-        )}
       </div>
     </motion.section>
   );
@@ -344,6 +332,19 @@ function EventsUpcoming() {
           <h3>No upcoming events</h3>
           <p>Check back soon for new events in this category.</p>
         </div>
+      {EVENTS_AD_URL && (
+        <div className="events__upcoming-ad" style={{ margin: '1.5rem 0' }}>
+          <a href="/growth-track" className="events__upcoming-ad-link">
+            <img
+              src={EVENTS_AD_URL}
+              alt="Growth Track — Discover Your Design"
+              className="events__upcoming-ad-img"
+              loading="lazy"
+              style={{ width: '100%', borderRadius: '8px' }}
+            />
+          </a>
+        </div>
+      )}
       ) : (
         <div className="events__grid">
           {filtered.map((ev, index) => (
