@@ -292,6 +292,23 @@ function EventsUpcoming() {
     ? upcomingItems
     : upcomingItems.filter((ev) => (ev.category || '').toLowerCase() === category);
 
+    // If an events ad image is configured, render it as an event-style card first
+    const displayItems = (() => {
+      if (!EVENTS_AD_URL) return filtered;
+      const adEvent = {
+        id: 'growth-track-ad',
+        name: 'Growth Track — Discover Your Design',
+        date: '2026-04-19',
+        time: '',
+        location: '',
+        image: EVENTS_AD_URL,
+        badge: 'in-person',
+        linkHref: '/growth-track',
+        ctaText: 'Learn more',
+      };
+      return [adEvent, ...filtered];
+    })();
+
   const categoryIcons = {
     'all': FilterAllIcon,
     '418-youth': YouthIcon,
@@ -347,7 +364,7 @@ function EventsUpcoming() {
         </div>
       ) : (
         <div className="events__grid">
-          {filtered.map((ev, index) => (
+            {displayItems.map((ev, index) => (
             <EventCard key={ev.id} event={ev} index={index} />
           ))}
         </div>
