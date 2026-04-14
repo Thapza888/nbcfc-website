@@ -26,8 +26,7 @@ const FALLBACK_IMAGE = 'https://images.squarespace-cdn.com/content/66866fed2ede4
 const CHURCH_NEWS_VIDEO_URL = 'https://www.youtube.com/watch?v=VczpfHHXE_s';
 // Thumbnail for Church News: leave empty to use YouTube thumbnail, or set to a custom image URL.
 const CHURCH_NEWS_THUMBNAIL_URL = '';
-// Optional ad image URL shown on Events page (placed in Upcoming Events)
-const EVENTS_AD_URL = 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1776165442/GROWTH_TRACK_april_19.jpg_xg7zi4.jpg';
+// EVENTS_AD_URL removed — growth track ad no longer displayed on Events page
 
 function getYouTubeEmbedId(urlOrId) {
   if (!urlOrId || typeof urlOrId !== 'string') return null;
@@ -279,22 +278,7 @@ function EventsUpcoming() {
     ? upcomingItems
     : upcomingItems.filter((ev) => (ev.category || '').toLowerCase() === category);
 
-    // If an events ad image is configured, render it as an event-style card first
-    const displayItems = (() => {
-      if (!EVENTS_AD_URL) return filtered;
-      const adEvent = {
-        id: 'growth-track-ad',
-        name: 'Growth Track — Discover Your Design',
-        date: '2026-04-19',
-        time: '',
-        location: '',
-        image: EVENTS_AD_URL,
-        badge: 'in-person',
-        linkHref: '/growth-track',
-        ctaText: 'Learn more',
-      };
-      return [adEvent, ...filtered];
-    })();
+    const displayItems = filtered;
 
   const categoryIcons = {
     'all': FilterAllIcon,
@@ -328,19 +312,7 @@ function EventsUpcoming() {
           );
         })}
       </div>
-      {EVENTS_AD_URL && (
-        <div className="events__upcoming-ad" style={{ margin: '1.5rem 0' }}>
-          <a href="/growth-track" className="events__upcoming-ad-link">
-            <img
-              src={EVENTS_AD_URL}
-              alt="Growth Track — Discover Your Design"
-              className="events__upcoming-ad-img"
-              loading="lazy"
-              style={{ width: '100%', borderRadius: '8px' }}
-            />
-          </a>
-        </div>
-      )}
+      {/* Growth Track ad removed */}
       {filtered.length === 0 ? (
         <div className="events__empty">
           <div className="events__empty-icon">
