@@ -26,7 +26,8 @@ const FALLBACK_IMAGE = 'https://images.squarespace-cdn.com/content/66866fed2ede4
 const CHURCH_NEWS_VIDEO_URL = 'https://www.youtube.com/watch?v=VczpfHHXE_s';
 // Thumbnail for Church News: leave empty to use YouTube thumbnail, or set to a custom image URL.
 const CHURCH_NEWS_THUMBNAIL_URL = '';
-// EVENTS_AD_URL removed — growth track ad no longer displayed on Events page
+// Optional ad image URL shown on Events page (inserted as a regular EventCard next to Men's Night)
+const EVENTS_AD_URL = 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1776165442/GROWTH_TRACK_april_19.jpg_xg7zi4.jpg';
 
 function getYouTubeEmbedId(urlOrId) {
   if (!urlOrId || typeof urlOrId !== 'string') return null;
@@ -278,7 +279,35 @@ function EventsUpcoming() {
     ? upcomingItems
     : upcomingItems.filter((ev) => (ev.category || '').toLowerCase() === category);
 
-    const displayItems = filtered;
+    // Insert Growth Track ad next to "Men's Night" if configured
+    const displayItems = (() => {
+      if (!EVENTS_AD_URL) return filtered;
+      const adEvent = {
+        id: 'growth-track-ad',
+        name: 'Growth Track — Discover Your Design',
+        date: '2026-04-19',
+        time: '',
+        location: '',
+        image: EVENTS_AD_URL,
+        badge: 'in-person',
+        linkHref: '/growth-track',
+        ctaText: 'Learn more',
+      };
+
+      const menIndex = filtered.findIndex((ev) => {
+        const name = (ev?.name || '').toLowerCase();
+        return name.includes("men's night") || name.includes('mens night') || name.includes("men's");
+      });
+
+      if (menIndex === -1) {
+        // if Men's Night not found, prepend the ad
+        return [adEvent, ...filtered];
+      }
+
+      const itemsCopy = [...filtered];
+      itemsCopy.splice(menIndex + 1, 0, adEvent);
+      return itemsCopy;
+    })();
 
   const categoryIcons = {
     'all': FilterAllIcon,
