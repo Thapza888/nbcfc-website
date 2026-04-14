@@ -324,14 +324,6 @@ function EventsUpcoming() {
           );
         })}
       </div>
-      {filtered.length === 0 ? (
-        <div className="events__empty">
-          <div className="events__empty-icon">
-            <EmptyCalendarIcon />
-          </div>
-          <h3>No upcoming events</h3>
-          <p>Check back soon for new events in this category.</p>
-        </div>
       {EVENTS_AD_URL && (
         <div className="events__upcoming-ad" style={{ margin: '1.5rem 0' }}>
           <a href="/growth-track" className="events__upcoming-ad-link">
@@ -345,6 +337,14 @@ function EventsUpcoming() {
           </a>
         </div>
       )}
+      {filtered.length === 0 ? (
+        <div className="events__empty">
+          <div className="events__empty-icon">
+            <EmptyCalendarIcon />
+          </div>
+          <h3>No upcoming events</h3>
+          <p>Check back soon for new events in this category.</p>
+        </div>
       ) : (
         <div className="events__grid">
           {filtered.map((ev, index) => (
