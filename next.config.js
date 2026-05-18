@@ -5,6 +5,8 @@ const path = require('path');
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
+    loader: 'custom',
+    loaderFile: './cloudinary-loader.js',
     formats: ['image/avif', 'image/webp'],
     remotePatterns: [
       {
@@ -34,6 +36,14 @@ const nextConfig = {
     // Warning: Dangerously allow production builds to successfully complete even if
     // your project has type errors. This is not recommended.
     ignoreBuildErrors: true,
+  },
+  async redirects() {
+    return [
+      { source: '/new-believer', destination: '/new-believers', permanent: true },
+      { source: '/newbelievers', destination: '/new-believers', permanent: true },
+      { source: '/NewBelievers', destination: '/new-believers', permanent: true },
+      { source: '/NewBelievers/NewBelievers', destination: '/new-believers', permanent: true },
+    ];
   },
 }
 

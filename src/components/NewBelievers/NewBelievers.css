@@ -1,0 +1,479 @@
+/* New Believers — matches NBCFC Cares / Baptism page shell and theme tokens */
+
+.newbelievers {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Ambient background (same pattern as nbcfc-cares) */
+.newbelievers::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 0%, rgba(13, 148, 136, 0.07) 0%, transparent 50%),
+    radial-gradient(ellipse at 80% 100%, rgba(69, 135, 135, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.newbelievers__main {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.newbelievers--loaded .newbelievers__main {
+  animation: newbelievers-fade-in 0.45s ease-out both;
+}
+
+@keyframes newbelievers-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ─── Hero ─── */
+.newbelievers__hero {
+  position: relative;
+  min-height: 58vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  margin-bottom: clamp(2rem, 5vw, 3.5rem);
+}
+
+.newbelievers__hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.newbelievers__hero-img {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.newbelievers__hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    180deg,
+    rgba(5, 8, 22, 0.72) 0%,
+    rgba(5, 8, 22, 0.88) 55%,
+    rgba(5, 8, 22, 0.95) 100%
+  );
+}
+
+.newbelievers__hero-content {
+  position: relative;
+  z-index: 3;
+  max-width: 42rem;
+  padding: clamp(2.5rem, 7vw, 4rem) 1.25rem;
+}
+
+.newbelievers__hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  padding: 0.5rem 1.25rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--nbcfc-light, #8bb8b8);
+  background: rgba(13, 148, 136, 0.22);
+  border: 1px solid rgba(13, 148, 136, 0.35);
+  border-radius: 50px;
+}
+
+.newbelievers__hero-title {
+  margin: 0 0 1rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2.25rem, 6vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--nbcfc-on-media, #ffffff);
+}
+
+.newbelievers__hero-subtitle {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1rem, 2.5vw, 1.2rem);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.88);
+  max-width: 36rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* ─── Sections ─── */
+.newbelievers__section {
+  position: relative;
+  z-index: 1;
+  padding: clamp(2.75rem, 5vw, 4rem) 0;
+}
+
+.newbelievers__section--form {
+  background: var(--bg-secondary);
+}
+
+.newbelievers__section--whatsapp {
+  background: var(--bg-primary);
+}
+
+.newbelievers__section--steps {
+  background: var(--bg-secondary);
+}
+
+.newbelievers__section--booklet {
+  background: var(--bg-primary);
+  border-top: 1px solid var(--border-color);
+}
+
+.newbelievers__container {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2rem);
+}
+
+.newbelievers__container--narrow {
+  max-width: 42rem;
+}
+
+.newbelievers__section-eyebrow {
+  display: block;
+  text-align: center;
+  margin-bottom: 0.65rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--nbcfc-primary, #458787);
+}
+
+.newbelievers__section-title {
+  margin: 0 0 1rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.65rem, 3.8vw, 2.35rem);
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.newbelievers__section-text {
+  margin: 0 0 1.15rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1rem, 2vw, 1.0625rem);
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.newbelievers__section-text:last-child {
+  margin-bottom: 0;
+}
+
+.newbelievers__section-text--center {
+  text-align: center;
+  max-width: 40rem;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Intro card */
+.newbelievers__intro-card {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: clamp(1.75rem, 4vw, 2.25rem);
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
+  text-align: center;
+}
+
+.newbelievers__intro-icon {
+  width: 42px;
+  height: 42px;
+  margin: 0 auto 1rem;
+  color: var(--nbcfc-primary);
+}
+
+/* Planning Center embed — light surface for form readability on any theme */
+.newbelievers__embed-wrap {
+  margin-top: 1.5rem;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.12);
+  background: #ffffff;
+}
+
+.newbelievers__embed {
+  width: 100%;
+  min-height: 720px;
+  border: 0;
+  display: block;
+}
+
+.newbelievers__embed-fallback {
+  text-align: center;
+  padding: 2rem 1.25rem;
+  border-radius: 16px;
+  border: 1px dashed var(--nbcfc-primary-border);
+  background: var(--card-bg);
+}
+
+.newbelievers__code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.85em;
+  padding: 0.15rem 0.4rem;
+  border-radius: 6px;
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-primary);
+}
+
+/* WhatsApp block */
+.newbelievers__wa-card {
+  text-align: center;
+  padding: clamp(1.75rem, 4vw, 2.5rem);
+  border-radius: 20px;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  box-shadow: 0 16px 44px rgba(0, 0, 0, 0.1);
+}
+
+.newbelievers__wa-icon {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 0.75rem;
+  color: #25d366;
+}
+
+.newbelievers__wa-title {
+  margin: 0 0 0.75rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.newbelievers__fine-print {
+  margin: 1.25rem 0 0;
+  font-size: 0.8125rem;
+  line-height: 1.55;
+  color: var(--text-tertiary);
+}
+
+/*
+ * CTAs named `newbelievers__cta` on purpose: global.css forces border-radius on
+ * any class containing "btn", which broke pill styling.
+ */
+.newbelievers__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px !important;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.newbelievers__cta--primary {
+  background: var(--nbcfc-primary);
+  color: var(--nbcfc-on-primary);
+  border: none;
+}
+
+.newbelievers__cta--primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(69, 135, 135, 0.4);
+}
+
+.newbelievers__cta--outline {
+  background: transparent;
+  color: var(--nbcfc-primary);
+  border: 2px solid var(--nbcfc-primary-border);
+}
+
+.newbelievers__cta--outline:hover {
+  background: var(--nbcfc-primary-tint);
+}
+
+.newbelievers__cta--whatsapp {
+  background: #25d366;
+  color: #0b1410;
+  border: none;
+}
+
+.newbelievers__cta--whatsapp:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgba(37, 211, 102, 0.35);
+}
+
+/* Video */
+.newbelievers__video-shell {
+  margin-top: 1.5rem;
+}
+
+.newbelievers__video-ratio {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.15);
+}
+
+.newbelievers__video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.newbelievers__video-fallback {
+  margin-top: 1rem;
+  padding: 2rem 1.25rem;
+  text-align: center;
+  border-radius: 16px;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+}
+
+.newbelievers__fallback-icon {
+  width: 40px;
+  height: 40px;
+  margin: 0 auto 0.75rem;
+  color: var(--nbcfc-primary);
+}
+
+/* Step cards */
+.newbelievers__steps-grid {
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 1.35rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 720px) {
+  .newbelievers__steps-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.newbelievers__step-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  height: 100%;
+  padding: 1.5rem;
+  border-radius: 18px;
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.newbelievers__step-card:hover {
+  border-color: var(--nbcfc-primary-border);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 40px rgba(13, 148, 136, 0.12);
+}
+
+.newbelievers__step-icon-wrap {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: var(--nbcfc-primary-tint);
+  color: var(--nbcfc-primary);
+  margin-bottom: 0.85rem;
+}
+
+.newbelievers__step-title {
+  margin: 0 0 0.5rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+
+.newbelievers__step-desc {
+  margin: 0 0 1rem;
+  flex: 1;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.newbelievers__step-link {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--nbcfc-primary);
+  text-decoration: none;
+}
+
+.newbelievers__step-link:hover {
+  text-decoration: underline;
+}
+
+/* Good News */
+.newbelievers__book-icon {
+  width: 38px;
+  height: 38px;
+  margin: 0 auto 0.85rem;
+  display: block;
+  color: var(--nbcfc-primary);
+}
+
+/* Mobile tight spacing */
+@media (max-width: 700px) {
+  .newbelievers__hero {
+    min-height: 52vh;
+    margin-bottom: 1.5rem;
+  }
+
+  .newbelievers__section {
+    padding: 2rem 0;
+  }
+}

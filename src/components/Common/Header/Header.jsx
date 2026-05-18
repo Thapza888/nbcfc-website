@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   Menu, X, Search, ChevronDown, Home, Info, UserCheck, BookOpen,
   Phone, Users, Calendar, PlayCircle, Heart, MessageCircle,
-  FileText, Globe, Music, MapPin, Zap, ArrowRight, Moon, Sun, Building2, Droplets
+  FileText, Globe, Music, MapPin, Zap, ArrowRight, Moon, Sun, Building2, Droplets, Sparkles
 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import ThemeSwitcher from '../ThemeSwitcher/ThemeSwitcher';
@@ -35,6 +35,7 @@ const NAV_ITEMS = [
     label: 'Get Connected',
     href: '#',
     dropdown: [
+      { label: 'New Believers', href: '/new-believers', icon: Sparkles, desc: 'Welcome & next steps' },
       { label: 'Small Groups', href: '/small-groups', icon: Users, desc: 'Community & fellowship' },
       { label: 'Growth Track', href: '/growth-track', icon: ArrowRight, desc: 'Discover your purpose' },
       { label: 'Sermons', href: '/sermons', icon: PlayCircle, desc: 'Watch & listen' },
@@ -50,6 +51,7 @@ const NAV_ITEMS = [
 /* ─── quick links for search palette ─── */
 const QUICK_LINKS = [
   { label: 'Home', href: '/', icon: Home },
+  { label: 'New Believers', href: '/new-believers', icon: Sparkles },
   { label: 'Sermons', href: '/sermons', icon: PlayCircle },
   { label: 'Growth Track', href: '/growth-track', icon: ArrowRight },
   { label: 'Small Groups', href: '/small-groups', icon: Users },
@@ -59,6 +61,7 @@ const QUICK_LINKS = [
   { label: 'Giving', href: '/giving', icon: Heart },
   { label: '418 Youth', href: '/youth', icon: Calendar },
   { label: 'Events', href: '/events', icon: Calendar },
+  { label: 'Beyond Conference', href: '/promo', icon: Calendar },
   { label: 'Contact', href: '/contact', icon: Phone },
   { label: 'Our Pastors', href: '/about/pastors', icon: UserCheck },
 ];
@@ -298,6 +301,15 @@ export default function Header() {
               {NAV_ITEMS.map((item, idx) => (
                 <DrawerSection key={item.label} item={item} idx={idx} onClose={() => setMobileOpen(false)} />
               ))}
+              <a
+                href="/promo"
+                className="drawer__link drawer__link--top"
+                onClick={() => setMobileOpen(false)}
+                style={{ animationDelay: `${NAV_ITEMS.length * 0.05}s` }}
+              >
+                Beyond Conference
+                <ArrowRight className="drawer__link-arrow" />
+              </a>
 
               {/* Give CTA */}
               <a href="/giving" className="drawer__give" onClick={() => setMobileOpen(false)}>
@@ -308,7 +320,7 @@ export default function Header() {
               <div className="drawer__extras">
                 <a href="/nbcfc-cares" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><MessageCircle size={15} /> Prayer Request</a>
                 <a href="/privacy-policy" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><FileText size={15} /> Privacy Policy</a>
-                <a href="/SeriesDiscussionsSurvey" className="drawer__extra-link font-bold text-nbcfc-primary" onClick={() => setMobileOpen(false)}><FileText size={15} /> Series Survey</a>
+                <a href="/SeriesDiscussionsSurvey" className="drawer__extra-link font-bold text-nbcfc-primary" onClick={() => setMobileOpen(false)}><FileText size={15} /> Survey Closed</a>
                 <a href="/visit" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><MapPin size={15} /> Visit Us</a>
               </div>
 
