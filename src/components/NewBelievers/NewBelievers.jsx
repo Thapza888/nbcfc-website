@@ -3,7 +3,6 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import {
-  Heart,
   Droplets,
   Users,
   UserCheck,
@@ -13,6 +12,9 @@ import {
   ExternalLink,
 } from 'lucide-react';
 import './NewBelievers.css';
+
+const HERO_IMAGE =
+  'https://res.cloudinary.com/drto6ifro/image/upload/f_auto,q_auto:good,c_fill,w_1920/v1745498902/8_ygbhin.webp';
 
 function getPlanningCenterEmbedSrc() {
   const direct = process.env.NEXT_PUBLIC_NEW_BELIEVERS_FORM_EMBED_URL;
@@ -71,7 +73,7 @@ export default function NewBelievers() {
       <section className="newbelievers__hero" aria-labelledby="newbelievers-hero-title">
         <div className="newbelievers__hero-bg" aria-hidden="true">
           <img
-            src="https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,c_fill,w_1920/v1772988826/611992520_1260425426110187_1785263160865154572_n_cgzvpn.jpg"
+            src={HERO_IMAGE}
             alt=""
             className="newbelievers__hero-img"
           />
@@ -92,7 +94,6 @@ export default function NewBelievers() {
       <section className="newbelievers__section" aria-labelledby="newbelievers-intro-title">
         <div className="newbelievers__container">
           <div className="newbelievers__intro-card">
-            <Heart className="newbelievers__intro-icon" aria-hidden />
             <h2 id="newbelievers-intro-title" className="newbelievers__section-title">
               Welcome home
             </h2>
