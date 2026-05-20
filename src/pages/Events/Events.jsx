@@ -16,18 +16,19 @@ const heroContentTransition = {
 };
 import { fetchEvents } from '../../lib/cms';
 import { useAnalytics } from '../../hooks/useAnalytics';
-import { EVENT_CATEGORIES, february2026Calendar, april2026Calendar, events as defaultEvents } from '../../data/events';
+import { EVENT_CATEGORIES, february2026Calendar, april2026Calendar, may2026Calendar, june2026Calendar, july2026Calendar, events as defaultEvents } from '../../data/events';
 
 const HERO_IMAGE = 'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/5b82b8ba-90ce-44b9-a38d-7c1e004edc5c/587985719_1228157499336980_4944276221889954886_n.jpg?content-type=image%2Fjpeg';
 
 const FALLBACK_IMAGE = 'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/ff8c2cf3-913b-4bf7-baeb-1958d23656fe/logo_brand_500x500_transparent.png?content-type=image%2Fpng';
 
 // Church News video: set to a YouTube URL or video ID (e.g. 'https://youtu.be/VIDEO_ID' or 'VIDEO_ID'). Set to empty string to hide.
-const CHURCH_NEWS_VIDEO_URL = 'https://www.youtube.com/watch?v=VczpfHHXE_s';
+const CHURCH_NEWS_VIDEO_URL = 'https://youtu.be/a2b-l7mI7uI';
 // Thumbnail for Church News: leave empty to use YouTube thumbnail, or set to a custom image URL.
 const CHURCH_NEWS_THUMBNAIL_URL = '';
 // Optional ad image URL shown on Events page (inserted as a regular EventCard next to Men's Night)
-const EVENTS_AD_URL = 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1776165442/GROWTH_TRACK_april_19.jpg_xg7zi4.jpg';
+const EVENTS_AD_URL =
+  'https://res.cloudinary.com/dzqygyvhx/image/upload/v1778485588/a84f1d6b-7dba-454c-9cd6-6898cfec2f79_c1mlrb.jpg';
 
 function getYouTubeEmbedId(urlOrId) {
   if (!urlOrId || typeof urlOrId !== 'string') return null;
@@ -232,7 +233,7 @@ function EventsChurchNews() {
           Church News
         </span>
         <h2 id="church-news-heading" className="events__news-title">
-          March 2026 Church Updates
+          May 2026 Church Updates
         </h2>
         <p className="events__news-headline">Latest Update</p>
         {embedUrl && (
@@ -242,11 +243,11 @@ function EventsChurchNews() {
                 type="button"
                 className="events__news-thumbnail"
                 onClick={() => setShowVideo(true)}
-                aria-label="Play March 2026 Church Updates video"
+                aria-label="Play May 2026 Church Updates video"
               >
                 <img
                   src={thumbnailUrl}
-                  alt="March 2026 Church News thumbnail"
+                  alt="May 2026 Church News thumbnail"
                   className="events__news-thumbnail-img"
                   loading="lazy"
                 />
@@ -258,7 +259,7 @@ function EventsChurchNews() {
               <iframe
                 className="events__news-video"
                 src={embedUrl}
-                title="NBCFC Church News – March 2026 Updates"
+                title="NBCFC Church News – May 2026 Updates"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                 allowFullScreen
                 loading="lazy"
@@ -278,48 +279,66 @@ function EventsUpcoming() {
   const [category, setCategory] = useState('all');
   const items = Array.isArray(defaultEvents) ? defaultEvents : [];
 
-  // Only show events that are today or in the future
+  // Only show events whose calendar date is today or later (past dates are hidden).
   const now = new Date();
   const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
   const upcomingItems = items.filter((ev) => {
+    if (ev?.hidden) return false;
     if (!ev?.date) return false;
     const eventDate = new Date(ev.date);
     if (Number.isNaN(eventDate.getTime())) return false;
     return eventDate >= startOfToday;
   });
 
+  const baseList = upcomingItems;
+
   const filtered = category === 'all'
-    ? upcomingItems
-    : upcomingItems.filter((ev) => (ev.category || '').toLowerCase() === category);
+    ? baseList
+    : baseList.filter((ev) => (ev.category || '').toLowerCase() === category);
 
     // Insert Growth Track ad next to "Men's Night" if configured
     const displayItems = (() => {
-      if (!EVENTS_AD_URL) return filtered;
+      const sortByDate = (list) =>
+        [...list].sort((a, b) => {
+          const ta = a?.date ? new Date(a.date).getTime() : 0;
+          const tb = b?.date ? new Date(b.date).getTime() : 0;
+          return ta - tb;
+        });
+
+      if (!EVENTS_AD_URL) return sortByDate(filtered);
       const adEvent = {
         id: 'growth-track-ad',
-        name: 'Growth Track — Discover Your Design',
-        date: '2026-04-19',
-        time: '',
-        location: '',
+        name: 'Growth Track Step 3 — Join the Team',
+        date: '2026-05-17',
+        time: '8:30 AM · 10:30 AM · 5:00 PM',
+        location: '5 Huckleberry Road, Freeway Park, Boksburg',
+        category: 'growth-track',
         image: EVENTS_AD_URL,
         badge: 'in-person',
         linkHref: '/growth-track',
         ctaText: 'Learn more',
       };
 
+      const adDate = new Date(adEvent.date);
+      if (Number.isNaN(adDate.getTime()) || adDate < startOfToday) {
+        return sortByDate(filtered);
+      }
+
       const menIndex = filtered.findIndex((ev) => {
         const name = (ev?.name || '').toLowerCase();
         return name.includes("men's night") || name.includes('mens night') || name.includes("men's");
       });
 
-      if (menIndex === -1) {
-        // if Men's Night not found, prepend the ad
-        return [adEvent, ...filtered];
-      }
+      const withAd =
+        menIndex === -1
+          ? [...filtered, adEvent]
+          : (() => {
+              const itemsCopy = [...filtered];
+              itemsCopy.splice(menIndex + 1, 0, adEvent);
+              return itemsCopy;
+            })();
 
-      const itemsCopy = [...filtered];
-      itemsCopy.splice(menIndex + 1, 0, adEvent);
-      return itemsCopy;
+      return sortByDate(withAd);
     })();
 
   const categoryIcons = {
@@ -355,7 +374,7 @@ function EventsUpcoming() {
         })}
       </div>
       {/* Growth Track ad removed */}
-      {filtered.length === 0 ? (
+      {displayItems.length === 0 ? (
         <div className="events__empty">
           <div className="events__empty-icon">
             <EmptyCalendarIcon />
@@ -469,46 +488,131 @@ function EventCard({ event: ev, index }) {
   );
 }
 
+/** Normalize "8 AM" / "7 PM" → "8:00 AM" / "7:00 PM" for consistent calendar copy. */
+function normalizeCalendarTime(time) {
+  const trimmed = time.trim();
+  const match = trimmed.match(/^(\d{1,2})(?::(\d{2}))?\s*(AM|PM)$/i);
+  if (!match) return trimmed;
+  const hour = match[1];
+  const minutes = match[2] ?? '00';
+  return `${hour}:${minutes} ${match[3].toUpperCase()}`;
+}
+
+const WORSHIP_SERVICE_TIME = /^(8:00\s*AM|8:30\s*AM|9:45\s*AM|10:30\s*AM|11:30\s*AM|5:00\s*PM)$/i;
+
+function isWorshipServiceTime(time, title = '') {
+  const normalized = normalizeCalendarTime(time);
+  if (WORSHIP_SERVICE_TIME.test(normalized)) return true;
+  const titleLower = title.toLowerCase();
+  return /^7:00\s*PM$/i.test(normalized) && /service|baptism|good friday|ascension|pentecost|revival|dedication/.test(titleLower);
+}
+
+function formatCalendarTimeLabel(time, title = '') {
+  const normalized = normalizeCalendarTime(time);
+  if (isWorshipServiceTime(time, title)) {
+    return `${normalized} Service`;
+  }
+  return normalized;
+}
+
+function formatCalendarNoteText(text) {
+  if (!text) return text;
+  return text.replace(/\bno\s+5\s*pm\s+service\b/i, 'No 5:00 PM Service');
+}
+
+function filterUpcomingCalendarItems(items, startOfToday) {
+  return items.filter((item) => {
+    if (!item?.date) return false;
+    const d = new Date(item.date);
+    if (Number.isNaN(d.getTime())) return false;
+    return d >= startOfToday;
+  });
+}
+
+function groupCalendarByDate(items) {
+  const grouped = items.reduce((acc, item) => {
+    if (!acc[item.date]) acc[item.date] = [];
+    acc[item.date].push(item);
+    return acc;
+  }, {});
+  return Object.entries(grouped);
+}
+
+function EventsCalendarMonth({ monthName, monthAbbr, entries }) {
+  if (!entries.length) return null;
+
+  return (
+    <div className="events__calendar">
+      <div className="events__calendar-month">
+        <div className="events__calendar-month-icon">
+          <CalendarMonthIcon />
+        </div>
+        <span className="events__calendar-month-name">{monthName}</span>
+        <span className="events__calendar-year">2026</span>
+      </div>
+      <ul className="events__calendar-list">
+        {entries.map(([date, items]) => {
+          const eventCount = items.filter((item) => item.title?.toLowerCase() !== 'note').length;
+
+          return (
+            <li key={date} className={`events__calendar-item ${eventCount > 1 ? 'events__calendar-item--multi' : ''}`}>
+              <div className="events__calendar-date">
+                <span className="events__calendar-date-day">{new Date(date).getDate()}</span>
+                <span className="events__calendar-date-month">{monthAbbr}</span>
+                {eventCount > 1 && <span className="events__calendar-count-badge">{eventCount}</span>}
+              </div>
+              <div className="events__calendar-content">
+                {items.map((item) => {
+                  const isNote = item.title?.toLowerCase() === 'note';
+
+                  return (
+                    <div key={`${item.date}-${item.title}-${item.subtitle || ''}`} className={`events__calendar-entry ${isNote ? 'events__calendar-entry--note' : ''}`}>
+                      {isNote ? (
+                        <div className="events__calendar-note" role="note">
+                          <span className="events__calendar-note-label">NOTE</span>
+                          <span className="events__calendar-note-text">{formatCalendarNoteText(item.subtitle || item.title)}</span>
+                        </div>
+                      ) : (
+                        <>
+                          <span className="events__calendar-entry-dot" aria-hidden="true" />
+                          <div className="events__calendar-entry-text">
+                            <span className="events__calendar-title">{item.title}</span>
+                            {item.subtitle && (
+                              <span className="events__calendar-sub">{formatCalendarNoteText(item.subtitle)}</span>
+                            )}
+                            {item.times && (
+                              <div className="events__calendar-times">
+                                {item.times.map((t) => (
+                                  <span key={t} className="events__calendar-time-chip">
+                                    {formatCalendarTimeLabel(t, item.title)}
+                                  </span>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+                        </>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
 function EventsCalendarStrip() {
   const now = new Date();
   const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
-  const upcomingMarchItems = february2026Calendar.filter((item) => {
-    if (!item?.date) return false;
-    const d = new Date(item.date);
-    if (Number.isNaN(d.getTime())) return false;
-    return d >= startOfToday;
-  });
-
-  const upcomingAprilItems = april2026Calendar.filter((item) => {
-    if (!item?.date) return false;
-    const d = new Date(item.date);
-    if (Number.isNaN(d.getTime())) return false;
-    return d >= startOfToday;
-  });
-
-  // Group March items by date
-  const groupedMarchItems = upcomingMarchItems.reduce((acc, item) => {
-    const dateKey = item.date;
-    if (!acc[dateKey]) {
-      acc[dateKey] = [];
-    }
-    acc[dateKey].push(item);
-    return acc;
-  }, {});
-
-  // Group April items by date
-  const groupedAprilItems = upcomingAprilItems.reduce((acc, item) => {
-    const dateKey = item.date;
-    if (!acc[dateKey]) {
-      acc[dateKey] = [];
-    }
-    acc[dateKey].push(item);
-    return acc;
-  }, {});
-
-  const marchEntries = Object.entries(groupedMarchItems);
-  const aprilEntries = Object.entries(groupedAprilItems);
+  const marchEntries = groupCalendarByDate(filterUpcomingCalendarItems(february2026Calendar, startOfToday));
+  const aprilEntries = groupCalendarByDate(filterUpcomingCalendarItems(april2026Calendar, startOfToday));
+  const mayEntries = groupCalendarByDate(filterUpcomingCalendarItems(may2026Calendar, startOfToday));
+  const juneEntries = groupCalendarByDate(filterUpcomingCalendarItems(june2026Calendar, startOfToday));
+  const julyEntries = groupCalendarByDate(filterUpcomingCalendarItems(july2026Calendar, startOfToday));
 
   return (
     <motion.section className="events__calendar-wrap" variants={fadeInUp} initial="initial" whileInView="animate" viewport={{ once: true, margin: '-100px' }} aria-labelledby="calendar-heading">
@@ -516,126 +620,14 @@ function EventsCalendarStrip() {
         Key Dates
       </h2>
       <p className="events__calendar-tagline">
-        Mark your calendar for these important church events and gatherings in March and April.
+        Mark your calendar for these important church events and gatherings from March through July 2026.
       </p>
 
-      {/* March Calendar */}
-      {marchEntries.length > 0 && (
-        <div className="events__calendar">
-          <div className="events__calendar-month">
-            <div className="events__calendar-month-icon">
-              <CalendarMonthIcon />
-            </div>
-            <span className="events__calendar-month-name">MARCH</span>
-            <span className="events__calendar-year">2026</span>
-          </div>
-          <ul className="events__calendar-list">
-            {marchEntries.map(([date, items]) => {
-              const eventCount = items.filter((item) => item.title?.toLowerCase() !== 'note').length;
-
-              return (
-                <li key={date} className={`events__calendar-item ${eventCount > 1 ? 'events__calendar-item--multi' : ''}`}>
-                  <div className="events__calendar-date">
-                    <span className="events__calendar-date-day">{new Date(date).getDate()}</span>
-                    <span className="events__calendar-date-month">MAR</span>
-                    {eventCount > 1 && <span className="events__calendar-count-badge">{eventCount}</span>}
-                  </div>
-                  <div className="events__calendar-content">
-                    {items.map((item) => {
-                      const isNote = item.title?.toLowerCase() === 'note';
-
-                      return (
-                        <div key={`${item.date}-${item.title}-${item.subtitle || ''}`} className={`events__calendar-entry ${isNote ? 'events__calendar-entry--note' : ''}`}>
-                          {isNote ? (
-                            <div className="events__calendar-note" role="note">
-                              <span className="events__calendar-note-label">NOTE</span>
-                              <span className="events__calendar-note-text">{item.subtitle || item.title}</span>
-                            </div>
-                          ) : (
-                            <>
-                              <span className="events__calendar-entry-dot" aria-hidden="true" />
-                              <div className="events__calendar-entry-text">
-                                <span className="events__calendar-title">{item.title}</span>
-                                {item.subtitle && <span className="events__calendar-sub">- {item.subtitle}</span>}
-                                {item.times && (
-                                  <div className="events__calendar-times">
-                                    {item.times.map((t) => (
-                                      <span key={t} className="events__calendar-time-chip">{t}</span>
-                                    ))}
-                                  </div>
-                                )}
-                              </div>
-                            </>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
-
-      {/* April Calendar */}
-      {aprilEntries.length > 0 && (
-        <div className="events__calendar">
-          <div className="events__calendar-month">
-            <div className="events__calendar-month-icon">
-              <CalendarMonthIcon />
-            </div>
-            <span className="events__calendar-month-name">APRIL</span>
-            <span className="events__calendar-year">2026</span>
-          </div>
-          <ul className="events__calendar-list">
-            {aprilEntries.map(([date, items]) => {
-              const eventCount = items.filter((item) => item.title?.toLowerCase() !== 'note').length;
-
-              return (
-                <li key={date} className={`events__calendar-item ${eventCount > 1 ? 'events__calendar-item--multi' : ''}`}>
-                  <div className="events__calendar-date">
-                    <span className="events__calendar-date-day">{new Date(date).getDate()}</span>
-                    <span className="events__calendar-date-month">APR</span>
-                    {eventCount > 1 && <span className="events__calendar-count-badge">{eventCount}</span>}
-                  </div>
-                  <div className="events__calendar-content">
-                    {items.map((item) => {
-                      const isNote = item.title?.toLowerCase() === 'note';
-
-                      return (
-                        <div key={`${item.date}-${item.title}-${item.subtitle || ''}`} className={`events__calendar-entry ${isNote ? 'events__calendar-entry--note' : ''}`}>
-                          {isNote ? (
-                            <div className="events__calendar-note" role="note">
-                              <span className="events__calendar-note-label">NOTE</span>
-                              <span className="events__calendar-note-text">{item.subtitle || item.title}</span>
-                            </div>
-                          ) : (
-                            <>
-                              <span className="events__calendar-entry-dot" aria-hidden="true" />
-                              <div className="events__calendar-entry-text">
-                                <span className="events__calendar-title">{item.title}</span>
-                                {item.subtitle && <span className="events__calendar-sub">- {item.subtitle}</span>}
-                                {item.times && (
-                                  <div className="events__calendar-times">
-                                    {item.times.map((t) => (
-                                      <span key={t} className="events__calendar-time-chip">{t}</span>
-                                    ))}
-                                  </div>
-                                )}
-                              </div>
-                            </>
-                          )}
-                        </div>
-                      );
-                    })}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      )}
+      <EventsCalendarMonth monthName="MARCH" monthAbbr="MAR" entries={marchEntries} />
+      <EventsCalendarMonth monthName="APRIL" monthAbbr="APR" entries={aprilEntries} />
+      <EventsCalendarMonth monthName="MAY" monthAbbr="MAY" entries={mayEntries} />
+      <EventsCalendarMonth monthName="JUNE" monthAbbr="JUN" entries={juneEntries} />
+      <EventsCalendarMonth monthName="JULY" monthAbbr="JUL" entries={julyEntries} />
     </motion.section>
   );
 }

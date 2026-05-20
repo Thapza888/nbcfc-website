@@ -26,11 +26,11 @@
   position: relative;
   width: 100%;
   aspect-ratio: 1;
-  border: var(--lego-border);
-  border-radius: 20px;
-  box-shadow: var(--lego-shadow-lg);
-  background: #fff;
-  overflow: hidden;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
 }
 
 .kids-floating-promo__img {
@@ -41,6 +41,7 @@
   object-fit: contain;
   object-position: center bottom;
   display: block;
+  filter: drop-shadow(3px 4px 0 rgba(26, 26, 26, 0.9));
 }
 
 @media (prefers-reduced-motion: reduce) {

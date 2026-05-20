@@ -4,13 +4,16 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
 import './KidsFloatingPromo.css';
 
-/** Add Cloudinary optimizations for the small floating asset */
+/** Transparent cutout + size cap for the corner character */
 function optimizeFloatingSrc(url) {
   if (typeof url !== 'string' || !url.includes('res.cloudinary.com') || !url.includes('/upload/')) {
     return url;
   }
-  if (url.includes('f_auto') || url.includes('q_auto')) return url;
-  return url.replace('/upload/', '/upload/f_auto,q_auto,c_limit,w_380/');
+  if (url.includes('e_background_removal')) return url;
+  return url.replace(
+    '/upload/',
+    '/upload/e_background_removal,f_png,q_auto:good,c_limit,w_420/'
+  );
 }
 
 /** Two poses for the Lego-style character — alternates with a crossfade */

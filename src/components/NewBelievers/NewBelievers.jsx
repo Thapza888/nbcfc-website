@@ -13,8 +13,15 @@ import {
 } from 'lucide-react';
 import './NewBelievers.css';
 
-const HERO_IMAGE =
-  'https://res.cloudinary.com/drto6ifro/image/upload/f_auto,q_auto:good,c_fill,w_1920/v1745498902/8_ygbhin.webp';
+const CLD = 'https://res.cloudinary.com/dzqygyvhx/image/upload';
+const NB_HERO_ID = 'v1779282542/IMG_0050_cugazv';
+
+/** Mobile: full frame (c_fit). Tablet/desktop: edge-to-edge banner (c_fill + g_auto:faces). */
+const NEW_BELIEVERS_HERO = {
+  mobile: `${CLD}/c_fit,ar_3:4,w_900,b_rgb:050816,q_auto:good,f_auto/${NB_HERO_ID}`,
+  tablet: `${CLD}/c_fill,g_auto:faces,w_1400,h_640,q_auto:good,f_auto/${NB_HERO_ID}`,
+  desktop: `${CLD}/c_fill,g_auto:faces,w_1920,h_680,q_auto:good,f_auto/${NB_HERO_ID}`,
+};
 
 function getPlanningCenterEmbedSrc() {
   const direct = process.env.NEXT_PUBLIC_NEW_BELIEVERS_FORM_EMBED_URL;
@@ -72,11 +79,16 @@ export default function NewBelievers() {
       <div className="newbelievers__main">
       <section className="newbelievers__hero" aria-labelledby="newbelievers-hero-title">
         <div className="newbelievers__hero-bg" aria-hidden="true">
-          <img
-            src={HERO_IMAGE}
-            alt=""
-            className="newbelievers__hero-img"
-          />
+          <picture>
+            <source media="(min-width: 1024px)" srcSet={NEW_BELIEVERS_HERO.desktop} />
+            <source media="(min-width: 768px)" srcSet={NEW_BELIEVERS_HERO.tablet} />
+            <img
+              src={NEW_BELIEVERS_HERO.mobile}
+              alt="Two women smiling together at NBCFC"
+              className="newbelievers__hero-img"
+              fetchPriority="high"
+            />
+          </picture>
         </div>
         <div className="newbelievers__hero-overlay" aria-hidden="true" />
         <div className="newbelievers__hero-content">

@@ -6,6 +6,16 @@ import React, { useEffect, useRef, useState } from 'react';
 import { BookOpen, Clock, MapPin, Calendar } from 'lucide-react';
 import './Baptism.css';
 
+const CLD = 'https://res.cloudinary.com/dzqygyvhx/image/upload';
+const BAPTISM_HERO_ID = 'v1779280270/1E6A0572_qfdkxd';
+
+/** Per-breakpoint Cloudinary crops (g_auto:subject) match hero aspect ratios in CSS */
+const BAPTISM_HERO = {
+  mobile: `${CLD}/c_fill,g_auto:subject,ar_3:4,w_900,q_auto:good,f_auto/${BAPTISM_HERO_ID}`,
+  tablet: `${CLD}/c_fill,g_auto:subject,ar_5:4,w_1200,q_auto:good,f_auto/${BAPTISM_HERO_ID}`,
+  desktop: `${CLD}/c_fill,g_auto:subject,ar_4:3,w_1920,q_auto:good,f_auto/${BAPTISM_HERO_ID}`,
+};
+
 const Baptism = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isPageReady, setIsPageReady] = useState(false);
@@ -46,11 +56,16 @@ const Baptism = () => {
       <div className="baptism__main">
         <section className="baptism__hero" aria-label="Water Baptism">
           <div className="baptism__hero-bg" aria-hidden="true">
-            <img
-              src="https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/4baea0f2-d134-4ec5-b18f-453ba49e14f1/611588049_1260425696110160_5808525004247790526_n.jpg?content-type=image%2Fjpeg"
-              alt=""
-              className="baptism__hero-img"
-            />
+            <picture>
+              <source media="(min-width: 1024px)" srcSet={BAPTISM_HERO.desktop} />
+              <source media="(min-width: 768px)" srcSet={BAPTISM_HERO.tablet} />
+              <img
+                src={BAPTISM_HERO.mobile}
+                alt="NBCFC water baptism — a volunteer helping someone rise from the baptism pool"
+                className="baptism__hero-img"
+                fetchPriority="high"
+              />
+            </picture>
           </div>
           <div className="baptism__hero-overlay" aria-hidden="true" />
           <div className="baptism__hero-content">
@@ -177,7 +192,7 @@ const Baptism = () => {
                   </div>
                   <div className="baptism__service-detail-content">
                     <span className="baptism__service-detail-label">Service Times</span>
-                    <span className="baptism__service-detail-value">8:30 AM & 10:30 AM</span>
+                    <span className="baptism__service-detail-value">8:30 AM · 10:30 AM · 5:00 PM</span>
                   </div>
                 </div>
                 <div className="baptism__service-detail">
