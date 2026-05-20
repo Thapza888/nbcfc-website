@@ -2,9 +2,16 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Baby, HeartPulse, Heart, Church, Clock, MapPin, Mail, Phone, MessageCircle, Star } from 'lucide-react';
+import { Baby, HeartPulse, Heart, Church, MessageCircle, Star } from 'lucide-react';
 import { LegoButton, LegoCard, StudDivider } from '../../components/Common/LegoComponents/LegoComponents';
+import KidsScriptureSplit from '../../components/Kids/KidsScriptureSplit';
+import KidsFloatingPromo from '../../components/Kids/KidsFloatingPromo';
+import KidsAmbientLego from '../../components/Kids/KidsAmbientLego';
 import './Kids.css';
+
+const KIDS_WHATSAPP_URL = 'https://wa.me/27824888582?text=Hi';
+const KIDS_CONTACT_IMAGE =
+  'https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:best,w_1200,c_limit/v1779195066/1E6A7952_g23upd.jpg';
 
 const fadeIn = {
   hidden: { opacity: 0, y: 20 },
@@ -12,13 +19,6 @@ const fadeIn = {
 };
 
 const Kids = () => {
-  const scrollToSection = (id) => {
-    const element = document.getElementById(id);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
-
   return (
     <div className="kids-page">
 
@@ -38,14 +38,6 @@ const Kids = () => {
               <div className="kids-hero-subtitle-box">
                 <p>A safe, fun, and faith-filled space for your little ones!</p>
               </div>
-              <div className="kids-hero-buttons">
-                <LegoButton size="xl" color="yellow" onClick={() => scrollToSection('programs')}>
-                  Our Programs
-                </LegoButton>
-                <LegoButton size="xl" color="blue" onClick={() => scrollToSection('times')}>
-                  Join Us Sunday
-                </LegoButton>
-              </div>
             </div>
 
             {/* Image */}
@@ -57,7 +49,7 @@ const Kids = () => {
             >
               <div className="kids-hero-image-shadow"></div>
               <img
-                src="https://res.cloudinary.com/dzqygyvhx/image/upload/v1773232889/500090238_1081488930670505_8687612555472537811_n_gymldz.jpg"
+                src="https://res.cloudinary.com/dzqygyvhx/image/upload/v1779190854/IMG_9982_i7vf5l.jpg"
                 alt="NBCFC Kids — a joyful, faith-filled environment for children"
                 className="kids-hero-image"
               />
@@ -81,6 +73,7 @@ const Kids = () => {
       {/* Age Groups Section */}
       <section id="age-groups" className="kids-age-section">
         <div className="kids-section-pattern"></div>
+        <KidsAmbientLego tone="blue" />
         <div className="kids-section-container">
           <motion.div
             initial="hidden"
@@ -184,10 +177,13 @@ const Kids = () => {
         </div>
       </section>
 
+      <KidsScriptureSplit />
+
       <StudDivider color="red" />
 
       {/* What a Sunday Looks Like */}
       <section id="sunday" className="kids-sunday-section">
+        <KidsAmbientLego tone="light" />
         <div className="kids-section-container">
           <motion.div
             initial="hidden"
@@ -212,7 +208,7 @@ const Kids = () => {
               <LegoCard color="red" className="kids-step-card">
                 <div className="kids-step-number">1</div>
                 <h3 className="kids-step-title">Check-In & Name Tag</h3>
-                <p className="kids-step-desc">Arrive 30 minutes before service so you and your child can check in, receive matching security tags, and get settled.</p>
+                <p className="kids-step-desc">Arrive a little early so you and your child can check in, receive matching security tags, and get settled.</p>
               </LegoCard>
             </motion.div>
 
@@ -266,6 +262,7 @@ const Kids = () => {
       {/* Safe, Secure & Fun */}
       <section id="safety" className="kids-safety-section">
         <div className="kids-section-pattern"></div>
+        <KidsAmbientLego tone="yellow" />
         <div className="kids-section-container kids-section-container--narrow">
           <motion.div
             initial="hidden"
@@ -323,7 +320,7 @@ const Kids = () => {
             className="kids-section-header"
           >
             <h2 className="kids-section-title kids-section-title--dark">
-              Care & Milestone Spaces
+              Our Spaces at NBCFC Kids
               <span className="kids-title-underline"></span>
             </h2>
             <p className="kids-section-subtitle kids-section-subtitle--dark">
@@ -408,19 +405,11 @@ const Kids = () => {
               <p className="kids-dedication-desc">
                 Child Dedication is a meaningful moment where parents publicly commit to raising their child in God's ways. Our pastors pray over your family, asking for God's guidance and blessing over your little one's life.
               </p>
-              <a
-                className="kids-dedication-btn"
-                href="https://nbcfc.churchcenter.com/registrations/events/3546991"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Register for Child Dedication
-              </a>
             </div>
             <div className="kids-dedication-image-wrapper">
               <img
-                src="https://res.cloudinary.com/dzqygyvhx/image/upload/v1772632493/484358941_1026354589517273_7501544510214573687_n_rib2ic.jpg"
-                alt="Child Dedication ceremony at NBCFC"
+                src="https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:best,c_limit,w_1200/v1779266299/1E6A8157_n8rfn1.jpg"
+                alt="Family celebrating child dedication at NBCFC"
                 className="kids-dedication-image"
               />
             </div>
@@ -428,114 +417,68 @@ const Kids = () => {
         </div>
       </section>
 
-      <StudDivider color="blue" />
-
-      {/* Service Times Section */}
-      <section id="times" className="kids-times-section">
-        <div className="kids-section-pattern"></div>
-        <div className="kids-section-container kids-section-container--narrow">
-          <div className="kids-times-card">
-            <Clock size={64} className="kids-times-icon" />
-            <h2 className="kids-times-title">Join Us Every Sunday</h2>
-            <p className="kids-times-subtitle">Kids programs run during all our Sunday gatherings</p>
-            <div className="kids-times-grid">
-              <div className="kids-times-item">8:30 AM</div>
-              <div className="kids-times-item">10:30 AM</div>
-              <div className="kids-times-item">5:00 PM</div>
-            </div>
-            <p className="kids-times-tz">CAT (Central Africa Time)</p>
-          </div>
-        </div>
-      </section>
-
       <StudDivider color="green" />
 
-      {/* Contact Section */}
-      <section id="contact" className="kids-contact-section">
-        <div className="kids-section-container">
+      {/* Get in touch */}
+      <section id="contact" className="kids-contact-section" aria-labelledby="kids-contact-heading">
+        <div className="kids-contact-split">
           <motion.div
+            className="kids-contact-split__panel kids-contact-split__panel--content"
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: '-100px' }}
+            viewport={{ once: true, margin: '-60px' }}
             variants={fadeIn}
-            className="kids-section-header"
           >
-            <h2 className="kids-section-title kids-section-title--dark">Get In Touch</h2>
-            <p className="kids-section-subtitle kids-section-subtitle--dark">
-              Have questions about our kids programs? We'd love to hear from you.
-            </p>
+            <div className="kids-get-in-touch">
+              <h2 id="kids-contact-heading" className="kids-section-title kids-section-title--dark kids-get-in-touch__title">
+                Get In Touch
+              </h2>
+              <p className="kids-section-subtitle kids-section-subtitle--dark kids-get-in-touch__lede">
+                Questions about NBCFC Kids, check-in, or your first visit? Chat with us on WhatsApp — we are happy to help.
+              </p>
+              <a
+                href={KIDS_WHATSAPP_URL}
+                className="kids-get-in-touch__phone"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Open NBCFC Kids WhatsApp chatbot"
+              >
+                <span className="kids-get-in-touch__phone-icon" aria-hidden="true">
+                  <MessageCircle size={28} />
+                </span>
+                <span className="kids-get-in-touch__phone-text">
+                  <span className="kids-get-in-touch__phone-label">WhatsApp chatbot</span>
+                  <span className="kids-get-in-touch__phone-number">+27 82 488 8582</span>
+                </span>
+              </a>
+              <p className="kids-get-in-touch__hint">Text <strong>Hi</strong> to start a conversation.</p>
+              <div className="kids-get-in-touch__actions">
+                <LegoButton size="lg" color="blue" href="/contact">
+                  Get in touch
+                </LegoButton>
+              </div>
+            </div>
           </motion.div>
-
-          <div className="kids-contact-grid">
-            <motion.a
-              href="mailto:admin@nbcfc.org.za"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeIn}
-              className="kids-contact-card"
-            >
-              <div className="kids-contact-icon kids-contact-icon--red">
-                <Mail size={24} />
-              </div>
-              <p className="kids-contact-label">Email Us</p>
-              <p className="kids-contact-value">admin@nbcfc.org.za</p>
-            </motion.a>
-
-            <motion.a
-              href="tel:+27824888582"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeIn}
-              transition={{ delay: 0.1 }}
-              className="kids-contact-card"
-            >
-              <div className="kids-contact-icon kids-contact-icon--blue">
-                <Phone size={24} />
-              </div>
-              <p className="kids-contact-label">Call Us</p>
-              <p className="kids-contact-value">+27 82 488 8582</p>
-            </motion.a>
-
-            <motion.a
-              href="https://wa.me/27824888582"
-              target="_blank"
-              rel="noopener noreferrer"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeIn}
-              transition={{ delay: 0.2 }}
-              className="kids-contact-card"
-            >
-              <div className="kids-contact-icon kids-contact-icon--green">
-                <MessageCircle size={24} />
-              </div>
-              <p className="kids-contact-label">WhatsApp</p>
-              <p className="kids-contact-value">Chat with us</p>
-            </motion.a>
-
-            <motion.a
-              href="https://maps.google.com/?q=Cnr+Elim+and+Brabant+Street,+Freeway+Park,+Boksburg"
-              target="_blank"
-              rel="noopener noreferrer"
-              initial="hidden"
-              whileInView="visible"
-              viewport={{ once: true }}
-              variants={fadeIn}
-              transition={{ delay: 0.3 }}
-              className="kids-contact-card"
-            >
-              <div className="kids-contact-icon kids-contact-icon--yellow">
-                <MapPin size={24} />
-              </div>
-              <p className="kids-contact-label">Visit Us</p>
-              <p className="kids-contact-value">Cnr Elim & Brabant St, Freeway Park</p>
-            </motion.a>
-          </div>
+          <motion.div
+            className="kids-contact-split__panel kids-contact-split__panel--image"
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: '-60px' }}
+            variants={fadeIn}
+            transition={{ delay: 0.1 }}
+          >
+            <img
+              src={KIDS_CONTACT_IMAGE}
+              alt="NBCFC Kids outdoor playground with slides and play structures"
+              className="kids-contact-split__image"
+              loading="lazy"
+              decoding="async"
+            />
+          </motion.div>
         </div>
       </section>
+
+      <KidsFloatingPromo />
 
     </div>
   );

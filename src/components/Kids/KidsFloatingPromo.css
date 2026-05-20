@@ -1,0 +1,50 @@
+/* Fixed corner promo — stays on screen while scrolling /kids */
+.kids-floating-promo {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  z-index: 40;
+  pointer-events: none;
+  width: min(44vw, 168px);
+}
+
+@media (min-width: 768px) {
+  .kids-floating-promo {
+    right: max(20px, env(safe-area-inset-right));
+    bottom: max(20px, env(safe-area-inset-bottom));
+    width: min(32vw, 200px);
+  }
+}
+
+@media (min-width: 1024px) {
+  .kids-floating-promo {
+    width: 220px;
+  }
+}
+
+.kids-floating-promo__frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border: var(--lego-border);
+  border-radius: 20px;
+  box-shadow: var(--lego-shadow-lg);
+  background: #fff;
+  overflow: hidden;
+}
+
+.kids-floating-promo__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+  display: block;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kids-floating-promo {
+    transition: none;
+  }
+}

@@ -1,8 +1,4 @@
-/* =====================================
-   OVERFLOWING LOVE SECTION STYLES
-   Purpose: Styles for the Overflowing Love series card
-   Scope: OverflowingLove component only
-   ===================================== */
+/* OverflowingLove – Our 2026 Theme (image-only card inside home-series-row) */
 
 .overflowing-love {
   background-color: var(--bg-secondary);
@@ -15,12 +11,10 @@
   transition: background-color 0.3s ease;
 }
 
-/* Light mode */
 .light .overflowing-love {
   background-color: var(--bg-primary);
 }
 
-/* Series Card */
 .overflowing-love .series-card {
   width: 100%;
   height: 100%;
@@ -36,12 +30,12 @@
   min-height: 340px;
   border-radius: 16px;
   overflow: hidden;
-  background: var(--bg-secondary, #1a1f2e);
+  background: var(--bg-secondary, #f4f7f9);
   border: 1px solid rgba(148, 163, 184, 0.45);
 }
 
 .light .overflowing-love .series-card__image-wrapper {
-  background: #ffffff;
+  background: #f8fafc;
   border-color: rgba(148, 163, 184, 0.35);
 }
 
@@ -49,51 +43,10 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+  object-position: center center;
   display: block;
 }
 
-/* Desktop - side by side cards */
-@media (min-width: 1024px) {
-  .home-series-row {
-    display: flex;
-    gap: 20px;
-    align-items: stretch;
-  }
-
-  .home-series-row .overflowing-love,
-  .home-series-row .connect {
-    flex: 1;
-    display: flex;
-    align-items: stretch;
-    padding: 0;
-    margin-bottom: 0;
-  }
-
-  .home-series-row .overflowing-love .series-card,
-  .home-series-row .connect .series-card {
-    flex: 1;
-  }
-
-  .home-series-row .overflowing-love .series-card__image-wrapper {
-    border-radius: 18px;
-    min-height: 420px;
-  }
-}
-
-/* Tablet */
-@media (min-width: 481px) and (max-width: 1023px) {
-  .overflowing-love {
-    padding: 0 24px;
-    margin-bottom: 20px;
-  }
-
-  .overflowing-love .series-card__image-wrapper {
-    border-radius: 14px;
-    min-height: 360px;
-  }
-}
-
-/* Mobile */
 @media (max-width: 480px) {
   .overflowing-love {
     padding: 0 16px;

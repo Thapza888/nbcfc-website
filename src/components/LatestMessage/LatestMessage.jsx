@@ -1,12 +1,12 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import './LatestMessage.css';
 
 const LATEST_SERMON_KEYWORD = 'Sunday Celebration | NBCFC';
-const PREFERRED_LATEST_VIDEO_ID = '1EAW3NFSG0g';
+const PREFERRED_LATEST_VIDEO_ID = 'Uh1WWmkOVx0';
 const SERMON_EXCLUDE_PATTERNS = ['#', 'worship', 'experience easter', 'trailer', 'teaser', 'announcement'];
 
 const FALLBACK_LATEST = {
@@ -97,15 +97,18 @@ export default function LatestMessage() {
   const [latest, setLatest] = useState(null);
   const [hasLoaded, setHasLoaded] = useState(false);
   const [thumbIndex, setThumbIndex] = useState(0);
+  /** Ignore duplicate onError for the same thumbnail URL (avoids skipping past a working fallback). */
+  const lastFailedThumbUrlRef = useRef(null);
 
   useEffect(() => {
     // Update to the latest sermon details
     setLatest({
-      title: 'Catch Our Latest Sermon',
+      id: PREFERRED_LATEST_VIDEO_ID,
+      title: 'Sunday Celebration',
       description: '',
-      publishedAt: '2026-04-12',
-      videoUrl: 'https://www.youtube.com/watch?v=1EAW3NFSG0g',
-      thumbnail: 'https://i.ytimg.com/vi/1EAW3NFSG0g/maxresdefault.jpg',
+      publishedAt: '',
+      videoUrl: 'https://youtu.be/Uh1WWmkOVx0',
+      thumbnail: 'https://i.ytimg.com/vi/Uh1WWmkOVx0/maxresdefault.jpg',
     });
     setHasLoaded(true);
   }, []);
@@ -115,9 +118,17 @@ export default function LatestMessage() {
   const safeThumbIndex = Math.min(thumbIndex, thumbnailCandidates.length - 1);
   const thumbUrl = thumbnailCandidates[safeThumbIndex] || PLACEHOLDER_THUMB;
 
+  const videoIdentityKey =
+    displayVideo?.videoUrl ||
+    displayVideo?.thumbnail ||
+    (displayVideo?.id != null ? String(displayVideo.id) : '') ||
+    displayVideo?.title ||
+    '';
+
   useEffect(() => {
     setThumbIndex(0);
-  }, [displayVideo?.videoUrl, displayVideo?.thumbnail, displayVideo?.title]);
+    lastFailedThumbUrlRef.current = null;
+  }, [videoIdentityKey]);
 
   if (!hasLoaded) {
     return (
@@ -131,13 +142,15 @@ export default function LatestMessage() {
                 className="latest-sermon-card__media-img"
                 fill
                 sizes="(max-width: 768px) 100vw, 50vw"
-                loading="lazy"
+                unoptimized
               />
             </div>
 
             <div className="latest-sermon-card__content">
               <div className="latest-sermon-card__meta">
-                <span className="latest-sermon-card__label">Latest Message</span>
+                <span className="latest-sermon-card__label">
+                  Latest Message
+                </span>
                 <span className="latest-sermon-card__date">Loading latest sermon...</span>
               </div>
 
@@ -158,33 +171,68 @@ export default function LatestMessage() {
   const dateLabel = formatDate(displayVideo.publishedAt);
   const watchUrl = displayVideo.videoUrl || '/sermons';
   const isExternal = watchUrl.startsWith('http');
+  const videoId = extractVideoIdFromUrl(displayVideo.videoUrl);
+  const mediaContent = (
+    <>
+      <Image
+        key={thumbUrl}
+        src={thumbUrl}
+        alt="Thumbnail for the latest NBCFC message"
+        className="latest-sermon-card__media-img"
+        fill
+        sizes="(max-width: 768px) 100vw, 50vw"
+        priority
+        unoptimized
+        onError={() => {
+          const list = getThumbnailCandidates(displayVideo);
+          setThumbIndex((current) => {
+            const failedUrl = list[current];
+            if (!failedUrl || lastFailedThumbUrlRef.current === failedUrl) return current;
+            lastFailedThumbUrlRef.current = failedUrl;
+            return current < list.length - 1 ? current + 1 : current;
+          });
+        }}
+      />
+      <div className="latest-sermon-card__media-overlay" />
+      {videoId && (
+        <div className="latest-sermon-card__play" aria-hidden="true">
+          <span className="latest-sermon-card__play-icon">▶</span>
+        </div>
+      )}
+    </>
+  );
 
   return (
     <section className="latest-message" aria-label="Latest sermon highlight">
       <div className="latest-message__container container">
         <div className="latest-sermon-card">
-          <div className="latest-sermon-card__media" aria-hidden="true">
-            <Image
-              src={thumbUrl}
-              alt=""
-              className="latest-sermon-card__media-img"
-              fill
-              sizes="(max-width: 768px) 100vw, 50vw"
-              loading="lazy"
-              onError={() => {
-                setThumbIndex((current) => {
-                  if (current < thumbnailCandidates.length - 1) return current + 1;
-                  return current;
-                });
-              }}
-            />
-          </div>
+          {isExternal ? (
+            <a
+              href={watchUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="latest-sermon-card__media"
+              aria-label="Watch this Sunday's message on YouTube"
+            >
+              {mediaContent}
+            </a>
+          ) : (
+            <Link
+              href={watchUrl}
+              className="latest-sermon-card__media"
+              aria-label="Watch this Sunday's message"
+            >
+              {mediaContent}
+            </Link>
+          )}
 
           <div className="latest-sermon-card__content">
-            <div className="latest-sermon-card__meta">
-              <span className="latest-sermon-card__label">Latest Message</span>
-              <span className="latest-sermon-card__date">{dateLabel}</span>
-            </div>
+                  <div className="latest-sermon-card__meta">
+                    <span className="latest-sermon-card__label">
+                      Latest Message
+                    </span>
+                    <span className="latest-sermon-card__date">{dateLabel}</span>
+                  </div>
 
             <h3 className="latest-sermon-card__title">{title}</h3>
 
@@ -192,7 +240,11 @@ export default function LatestMessage() {
               <p className="latest-sermon-card__description">{description}</p>
             )}
 
-            <p className="latest-sermon-card__cta">Help us improve future sermon series — take a short, 2‑minute survey to share your feedback.</p>
+            {!description && (
+              <p className="latest-sermon-card__description">
+                Receive a fresh word from this week&apos;s Sunday celebration and stay connected to what God is saying at NBCFC.
+              </p>
+            )}
 
             <div className="latest-sermon-card__actions">
               {isExternal ? (
@@ -202,15 +254,15 @@ export default function LatestMessage() {
                   rel="noopener noreferrer"
                   className="latest-sermon-card__primary"
                 >
-                  Watch latest sermon
+                  Watch Message
                 </a>
               ) : (
                 <Link href={watchUrl} className="latest-sermon-card__primary">
-                  Watch latest sermon
+                  Watch Message
                 </Link>
               )}
-              <Link href="/SeriesDiscussionsSurvey" className="latest-sermon-card__secondary" aria-label="Take the Series Survey">
-                Take the Series Survey
+              <Link href="/sermons" className="latest-sermon-card__secondary" aria-label="View all sermons">
+                View All Sermons
               </Link>
             </div>
           </div>

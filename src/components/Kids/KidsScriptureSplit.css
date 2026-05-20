@@ -1,0 +1,152 @@
+/* Side-by-side image + scripture — NBCFC Lego theme */
+.kids-scripture-split {
+  width: 100%;
+  padding: 0;
+}
+
+.kids-scripture-split__grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+@media (min-width: 768px) {
+  .kids-scripture-split__grid {
+    grid-template-columns: 1fr 1fr;
+    min-height: 340px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .kids-scripture-split__grid {
+    min-height: 400px;
+  }
+}
+
+.kids-scripture-split__panel {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 280px;
+  overflow: hidden;
+}
+
+.kids-scripture-split__panel--image {
+  background-color: #f5f5f5;
+  border-bottom: var(--lego-border);
+  padding: 0;
+}
+
+@media (min-width: 768px) {
+  .kids-scripture-split__panel--image {
+    border-bottom: none;
+    border-right: var(--lego-border);
+  }
+}
+
+.kids-scripture-split__panel-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+@media (min-width: 768px) {
+  .kids-scripture-split__panel-image {
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    object-fit: contain;
+    object-position: center;
+  }
+}
+
+.kids-scripture-split__panel--verse {
+  background-color: var(--lego-blue);
+  padding: clamp(2rem, 5vw, 3rem) clamp(1.25rem, 4vw, 2.5rem);
+}
+
+.kids-scripture-split__card {
+  width: 100%;
+  max-width: 420px;
+  background: var(--lego-white);
+  border: var(--lego-border);
+  border-radius: var(--lego-radius);
+  box-shadow: var(--lego-shadow-lg);
+  padding: clamp(1.5rem, 4vw, 2rem);
+}
+
+.kids-scripture-split__quote {
+  margin: 0;
+}
+
+.kids-scripture-split__quote p {
+  margin: 0;
+  font-size: clamp(1.05rem, 2.5vw, 1.25rem);
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--lego-black);
+}
+
+.kids-scripture-split__card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 2px solid rgba(0, 0, 0, 0.08);
+}
+
+.kids-scripture-split__ref {
+  font-family: 'LegoThick', sans-serif;
+  font-size: clamp(0.875rem, 2vw, 1rem);
+  font-weight: 800;
+  font-style: normal;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--lego-black);
+}
+
+.kids-scripture-split__studs {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.kids-scripture-split__stud {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  border: 2px solid var(--lego-black);
+  box-shadow: 1px 1px 0 var(--lego-black);
+}
+
+.kids-scripture-split__stud--yellow {
+  background-color: var(--lego-yellow);
+}
+
+.kids-scripture-split__stud--green {
+  background-color: var(--lego-green);
+}
+
+.kids-scripture-split__stud--blue {
+  background-color: var(--lego-blue);
+}
+
+.kids-scripture-split__stud--red {
+  background-color: var(--lego-red);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kids-scripture-split__panel {
+    opacity: 1;
+    transform: none;
+  }
+}

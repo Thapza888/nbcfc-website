@@ -6,24 +6,44 @@ import Image from 'next/image';
 import './GetInvolved.css';
 
 // Memoized Card Component for better performance
-const ProgramCard = memo(function ProgramCard({ imageUrl, title, description, href, alt }) {
+const ProgramCard = memo(function ProgramCard({
+  imageUrl,
+  title,
+  description,
+  href,
+  alt,
+  label,
+  ageGroup,
+}) {
   return (
-    <div className="get-involved__card">
-      <Image
-        src={imageUrl}
-        alt={alt}
-        className="get-involved__card-image"
-        width={1200}
-        height={800}
-        sizes="(max-width: 768px) 100vw, 50vw"
-        loading="lazy"
-      />
-      <h3 className="get-involved__card-title">{title}</h3>
-      <p className="get-involved__card-description">{description}</p>
-      <Link href={href} className="get-involved__card-link">
-        Learn more
-      </Link>
-    </div>
+    <article className="get-involved__card">
+      <div className="get-involved__card-media">
+        <Image
+          src={imageUrl}
+          alt={alt}
+          className="get-involved__card-image"
+          width={1200}
+          height={800}
+          sizes="(max-width: 768px) 100vw, 50vw"
+          loading="lazy"
+        />
+        <div className="get-involved__card-overlay" aria-hidden="true" />
+        {(label || ageGroup) && (
+          <div className="get-involved__card-badges">
+            {label && <span className="get-involved__card-label">{label}</span>}
+            {ageGroup && <span className="get-involved__card-age">{ageGroup}</span>}
+          </div>
+        )}
+      </div>
+
+      <div className="get-involved__card-body">
+        <h3 className="get-involved__card-title">{title}</h3>
+        <p className="get-involved__card-description">{description}</p>
+        <Link href={href} className="get-involved__card-link">
+          Learn more
+        </Link>
+      </div>
+    </article>
   );
 });
 
@@ -43,12 +63,21 @@ const SocialButton = memo(function SocialButton({ href, className, children }) {
 
 function GetInvolved() {
   return (
-    <section className="get-involved">
+    <section className="get-involved" aria-labelledby="get-involved-title">
       <div className="get-involved__container container">
-        <h2 className="get-involved__title">Next Gen Programs</h2>
-        <p className="get-involved__subtitle">
-          Discover programs designed to nurture and grow every member of your family.
-        </p>
+        <div className="get-involved__intro">
+          <span className="get-involved__eyebrow">
+            Kids &amp; Youth
+          </span>
+          <h2 id="get-involved-title" className="get-involved__title">
+            Growing the next generation in faith and purpose.
+          </h2>
+          <p className="get-involved__subtitle">
+            We are creating spaces where children and young people can belong,
+            encounter God, build real friendships, and grow into all He has
+            called them to be.
+          </p>
+        </div>
 
         <div className="get-involved__cards">
           <ProgramCard
@@ -62,42 +91,68 @@ function GetInvolved() {
             imageUrl="https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_1200/v1773232878/518306714_1117486480404083_228670603915786544_n_fvmkgp.jpg"
             alt="418 Youth ministry"
             title="418 Youth"
-            description="Our 418 Youth ministry creates an environment where young people can discover their identity in Christ."
+            description="Our 418 Youth ministry creates an environment where young people can discover their purpose."
             href="/youth"
           />
         </div>
 
         <div className="get-involved__cta">
-          <h3 className="get-involved__cta-title">Follow Our Journey</h3>
-          <p>Stay updated with our latest events, sermons, and community news.</p>
+          <div className="get-involved__cta-main">
+            <div className="get-involved__cta-copy">
+              <span className="get-involved__cta-eyebrow">
+                Stay Connected
+              </span>
+              <h3 className="get-involved__cta-title">Stay close to what God is doing at NBCFC.</h3>
+              <p>Follow along for updates, messages, moments from church life, and the next steps available for your family.</p>
+            </div>
 
-          <div className="social-media">
-            <SocialButton
-              href="https://www.instagram.com/Nbcfc/"
-              className="instagram"
-            >
-              Follow on Instagram
-            </SocialButton>
-            <SocialButton
-              href="https://www.facebook.com/nbcfccitychurch"
-              className="facebook"
-            >
-              Follow on Facebook
-            </SocialButton>
-            <SocialButton
-              href="https://www.youtube.com/@NBCFConline"
-              className="youtube"
-            >
-              Follow on YouTube
-            </SocialButton>
+            <div className="social-media">
+              <SocialButton
+                href="https://www.instagram.com/Nbcfc/"
+                className="instagram"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="social-icon">
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+                Instagram
+              </SocialButton>
+              <SocialButton
+                href="https://www.facebook.com/nbcfccitychurch"
+                className="facebook"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="social-icon">
+                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+                </svg>
+                Facebook
+              </SocialButton>
+              <SocialButton
+                href="https://www.youtube.com/@NBCFConline"
+                className="youtube"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="social-icon">
+                  <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.42a2.78 2.78 0 0 0-1.94 2C1 8.16 1 12 1 12s0 3.84.46 5.58a2.78 2.78 0 0 0 1.94 2C5.12 20 12 20 12 20s6.88 0 8.6-.42a2.78 2.78 0 0 0 1.94-2C23 15.84 23 12 23 12s0-3.84-.46-5.58z"></path>
+                  <polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02"></polygon>
+                </svg>
+                YouTube
+              </SocialButton>
+            </div>
           </div>
 
           <div className="get-involved__stay-connected">
-            <h4>Stay Connected</h4>
-            <p>Questions? Reach out — our team is ready to help you get connected.</p>
-            <Link href="/contact#contact-details" className="social-btn instagram">
-              Stay Connected
-            </Link>
+            <div className="get-involved__stay-connected-copy">
+              <h4>Need help getting connected?</h4>
+              <p>Our team would love to help you find the right next step for you or your family.</p>
+            </div>
+            <div className="get-involved__stay-connected-actions">
+              <Link href="/visit" className="get-involved__secondary-link">
+                Plan Your Visit
+              </Link>
+              <Link href="/contact#contact-details" className="get-involved__primary-link">
+                Contact Our Team
+              </Link>
+            </div>
           </div>
         </div>
       </div>

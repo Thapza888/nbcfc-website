@@ -4,18 +4,23 @@ import React from 'react';
 import Image from 'next/image';
 import './OverflowingLove.css';
 
+const THEME_ART_URL =
+  'https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_1200/v1778495091/Copilot_20260511_122355_wigsmw.png';
+
 function OverflowingLove() {
   return (
-    <section className="overflowing-love" aria-label="Overflowing Love series">
+    <section className="overflowing-love" aria-label="2026 Overflowing Love theme">
       <div className="series-card">
         <div className="series-card__image-wrapper">
           <Image
-            src="https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/50637130-99f5-44a5-94a7-d8605d5958bf/1+new+Overflowing+Love+2026_Artwork+2.jpg?content-type=image%2Fjpeg"
-            alt="Overflowing Love 2026 - The Year Of Love"
+            src={THEME_ART_URL}
+            alt="2026 – Year of love overflowing — 1 Thessalonians 3:12"
             className="series-card__image"
             fill
             sizes="(max-width: 1023px) 100vw, 50vw"
             loading="lazy"
+            unoptimized
+            style={{ objectPosition: 'center center' }}
           />
         </div>
       </div>

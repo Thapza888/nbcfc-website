@@ -1,0 +1,148 @@
+/* Subtle drifting LEGO-inspired decor — not for critical UI */
+.kids-ambient-lego {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+@keyframes kids-ambient-drift-1 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(-6deg);
+  }
+  50% {
+    transform: translate3d(-8px, -12px, 0) rotate(-3deg);
+  }
+}
+
+@keyframes kids-ambient-drift-2 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(5deg);
+  }
+  50% {
+    transform: translate3d(10px, 14px, 0) rotate(2deg);
+  }
+}
+
+@keyframes kids-ambient-drift-3 {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-12px, 8px, 0) scale(1.06);
+  }
+}
+
+/* --- Bricks (rounded + “studs” ring) --- */
+.kids-ambient-lego__brick {
+  position: absolute;
+  border-radius: 10px;
+  border: 2px solid rgba(26, 26, 26, 0.14);
+  opacity: 0.22;
+}
+
+.kids-ambient-lego__brick::before,
+.kids-ambient-lego__brick::after {
+  content: '';
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  top: -9px;
+  border-radius: 50%;
+  border: 2px solid rgba(26, 26, 26, 0.12);
+  background: inherit;
+  opacity: 0.9;
+}
+
+.kids-ambient-lego__brick::before {
+  left: 14%;
+}
+
+.kids-ambient-lego__brick::after {
+  right: 14%;
+}
+
+.kids-ambient-lego__brick--w1 {
+  width: 76px;
+  height: 38px;
+  top: 14%;
+  left: 6%;
+  animation: kids-ambient-drift-1 19s ease-in-out infinite;
+}
+
+.kids-ambient-lego__brick--w2 {
+  width: 58px;
+  height: 34px;
+  bottom: 18%;
+  right: 8%;
+  animation: kids-ambient-drift-2 23s ease-in-out infinite;
+  animation-delay: -4s;
+}
+
+/* --- Loose studs (lighter) --- */
+.kids-ambient-lego__stud {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(26, 26, 26, 0.12);
+  opacity: 0.2;
+}
+
+.kids-ambient-lego__stud--s1 {
+  top: 42%;
+  right: 14%;
+  animation: kids-ambient-drift-3 16s ease-in-out infinite;
+  animation-delay: -2s;
+}
+
+.kids-ambient-lego__stud--s2 {
+  bottom: 36%;
+  left: 12%;
+  animation: kids-ambient-drift-2 21s ease-in-out infinite;
+  animation-delay: -7s;
+}
+
+.kids-ambient-lego__stud--s3 {
+  top: 22%;
+  right: 28%;
+  animation: kids-ambient-drift-1 25s ease-in-out infinite;
+  animation-delay: -11s;
+}
+
+/* Tones: pick fills that read softly on each section */
+.kids-ambient-lego--tone-blue .kids-ambient-lego__brick,
+.kids-ambient-lego--tone-blue .kids-ambient-lego__stud {
+  background: rgba(255, 190, 11, 0.55);
+}
+
+.kids-ambient-lego--tone-blue .kids-ambient-lego__stud {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+.kids-ambient-lego--tone-light .kids-ambient-lego__brick {
+  background: rgba(230, 57, 70, 0.32);
+}
+
+.kids-ambient-lego--tone-light .kids-ambient-lego__stud {
+  background: rgba(58, 134, 255, 0.38);
+}
+
+.kids-ambient-lego--tone-yellow .kids-ambient-lego__brick {
+  background: rgba(6, 214, 160, 0.4);
+}
+
+.kids-ambient-lego--tone-yellow .kids-ambient-lego__stud {
+  background: rgba(58, 134, 255, 0.42);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kids-ambient-lego__brick,
+  .kids-ambient-lego__stud {
+    animation: none !important;
+  }
+}

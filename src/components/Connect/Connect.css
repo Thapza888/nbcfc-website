@@ -93,34 +93,6 @@
   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
 }
 
-/* Desktop - side by side cards */
-@media (min-width: 1024px) {
-  .home-series-row {
-    display: flex;
-    gap: 20px;
-    align-items: stretch;
-  }
-
-  .home-series-row .overflowing-love,
-  .home-series-row .connect {
-    flex: 1;
-    display: flex;
-    align-items: stretch;
-    padding: 0;
-    margin-bottom: 0;
-  }
-
-  .home-series-row .overflowing-love .series-card,
-  .home-series-row .connect .series-card {
-    flex: 1;
-  }
-
-  .home-series-row .connect .series-card__image-wrapper {
-    border-radius: 18px;
-    min-height: 420px;
-  }
-}
-
 /* Tablet */
 @media (min-width: 481px) and (max-width: 1023px) {
   .connect {
