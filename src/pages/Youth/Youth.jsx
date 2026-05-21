@@ -3,16 +3,16 @@
 import React, { useState, useCallback } from 'react';
 import { Check } from 'lucide-react';
 import { useAnalytics } from '../../hooks/useAnalytics';
-import { useScrollReveal } from './hooks/useScrollReveal';
-import { useHeroParallax } from './hooks/useHeroParallax';
-import YouthHero from './components/YouthHero';
-import YouthMarquee from './components/YouthMarquee';
-import YouthAbout from './components/YouthAbout';
-import YouthLeadership from './components/YouthLeadership';
-import YouthPillars from './components/YouthPillars';
-import YouthExperience from './components/YouthExperience';
-import YouthGallery from './components/YouthGallery';
-import YouthPartner from './components/YouthPartner';
+import { useScrollReveal } from './_hooks/useScrollReveal';
+import { useHeroParallax } from './_hooks/useHeroParallax';
+import YouthHero from './_components/YouthHero';
+import YouthMarquee from './_components/YouthMarquee';
+import YouthAbout from './_components/YouthAbout';
+import YouthLeadership from './_components/YouthLeadership';
+import YouthPillars from './_components/YouthPillars';
+import YouthExperience from './_components/YouthExperience';
+import YouthGallery from './_components/YouthGallery';
+import YouthPartner from './_components/YouthPartner';
 import './Youth.css';
 
 function Youth() {

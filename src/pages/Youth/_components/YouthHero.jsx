@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Calendar, Clock, MapPin } from 'lucide-react';
-import { HERO_IMAGE, YOUTH_IMAGE_SIZES } from '../constants';
+import { HERO_IMAGE, YOUTH_IMAGE_SIZES } from '../_constants';
 import YouthFillImage from './YouthFillImage';
 
 export default function YouthHero() {

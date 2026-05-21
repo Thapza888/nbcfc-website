@@ -1,6 +1,6 @@
 'use client';
 
-import { PILLARS } from '../constants';
+import { PILLARS } from '../_constants';
 
 export default function YouthPillars() {
   return (
