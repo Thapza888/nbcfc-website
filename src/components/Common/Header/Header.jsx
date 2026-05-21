@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   Menu, X, Search, ChevronDown, Home, Info, UserCheck, BookOpen,
   Phone, Users, Calendar, PlayCircle, Heart, MessageCircle,
-  FileText, Globe, Music, MapPin, Zap, ArrowRight, Moon, Sun, Building2, Droplets, Sparkles
+  FileText, Globe, Music, MapPin, Zap, ArrowRight, Moon, Sun, Building2, Droplets
 } from 'lucide-react';
 import { usePathname } from 'next/navigation';
 import ThemeSwitcher from '../ThemeSwitcher/ThemeSwitcher';
@@ -19,8 +19,6 @@ const NAV_ITEMS = [
     dropdown: [
       { label: 'Our Pastors', href: '/about/pastors', icon: UserCheck, desc: 'Meet our leadership team' },
       { label: 'Our Story', href: '/about/story', icon: BookOpen, desc: 'The NBCFC journey' },
-      { label: 'Bible Institute', href: '/supernatural-bible-institute', icon: Zap, desc: 'Supernatural Bible Institute' },
-      { label: 'Contact Us', href: '/contact', icon: Phone, desc: 'Get in touch with us' },
     ],
   },
   {
@@ -35,9 +33,9 @@ const NAV_ITEMS = [
     label: 'Get Connected',
     href: '#',
     dropdown: [
-      { label: 'New Believers', href: '/new-believers', icon: Sparkles, desc: 'Welcome & next steps' },
       { label: 'Small Groups', href: '/small-groups', icon: Users, desc: 'Community & fellowship' },
       { label: 'Growth Track', href: '/growth-track', icon: ArrowRight, desc: 'Discover your purpose' },
+      { label: 'Bible Institute', href: '/supernatural-bible-institute', icon: Zap, desc: 'Supernatural Bible Institute' },
       { label: 'Sermons', href: '/sermons', icon: PlayCircle, desc: 'Watch & listen' },
       { label: 'Events', href: '/events', icon: Calendar, desc: 'Upcoming events' },
       { label: 'NBCFC Worship', href: '/worship', icon: Music, desc: 'Our worship music' },
@@ -46,12 +44,12 @@ const NAV_ITEMS = [
     ],
   },
   { label: 'New Building', href: '/new-building-project' },
+  { label: 'Contact Us', href: '/contact' },
 ];
 
 /* ─── quick links for search palette ─── */
 const QUICK_LINKS = [
   { label: 'Home', href: '/', icon: Home },
-  { label: 'New Believers', href: '/new-believers', icon: Sparkles },
   { label: 'Sermons', href: '/sermons', icon: PlayCircle },
   { label: 'Growth Track', href: '/growth-track', icon: ArrowRight },
   { label: 'Small Groups', href: '/small-groups', icon: Users },
@@ -62,7 +60,7 @@ const QUICK_LINKS = [
   { label: '418 Youth', href: '/youth', icon: Calendar },
   { label: 'Events', href: '/events', icon: Calendar },
   { label: 'Beyond Conference', href: '/promo', icon: Calendar },
-  { label: 'Contact', href: '/contact', icon: Phone },
+  { label: 'Contact Us', href: '/contact', icon: Phone },
   { label: 'Our Pastors', href: '/about/pastors', icon: UserCheck },
 ];
 
