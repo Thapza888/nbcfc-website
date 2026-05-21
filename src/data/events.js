@@ -150,8 +150,8 @@ export const events = [
     location: '5 Huckleberry Road, Freeway Park, Boksburg',
     category: '418-youth',
     badge: 'in-person',
-    ctaText: 'Learn more',
-    registerUrl: '',
+    ctaText: 'Register',
+    registerUrl: 'https://www.quicket.co.za/events/376600-beyond-youth-conference#/',
     linkHref: '/promo',
     description:
       '418 YTH presents Beyond Youth Conference — Friday 3 July 2026 for ages 12–18. Choose the 2:00 PM or 7:00 PM session. R100 per person. With Pastor Kabelo Mabalane (guest), Pastor Nicky van der Westhuizen, and Pastor Tshepiso Malahlela.',

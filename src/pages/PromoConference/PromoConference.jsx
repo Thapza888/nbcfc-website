@@ -6,17 +6,24 @@ import Link from 'next/link';
 import Image from 'next/image';
 import './PromoConference.css';
 
-const HERO_CLOUD_PUBLIC_ID = 'v1778672717/drilldown_bfrbc5.jpg';
+const HERO_MOBILE_PUBLIC_ID = 'v1778672717/drilldown_bfrbc5.jpg';
+const HERO_DESKTOP_PUBLIC_ID = 'v1777968611/Gemini_Generated_Image_q0a5czq0a5czq0a5_gdppue.png';
 
 /** Sharp hero URLs — explicit widths + q_auto:best (avoids soft srcset from generic loader). */
-function promoHeroImageUrl(width) {
-  return `https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:best,c_limit,w_${width},dpr_auto/${HERO_CLOUD_PUBLIC_ID}`;
+function promoHeroImageUrl(publicId, width) {
+  return `https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:best,c_limit,w_${width},dpr_auto/${publicId}`;
 }
 
-const HERO_SRC = promoHeroImageUrl(2560);
-const HERO_SRC_SET = [828, 1280, 1920, 2560]
-  .map((w) => `${promoHeroImageUrl(w)} ${w}w`)
-  .join(', ');
+function promoHeroSrcSet(publicId) {
+  return [828, 1280, 1920, 2560]
+    .map((w) => `${promoHeroImageUrl(publicId, w)} ${w}w`)
+    .join(', ');
+}
+
+const HERO_MOBILE_SRC = promoHeroImageUrl(HERO_MOBILE_PUBLIC_ID, 2560);
+const HERO_MOBILE_SRC_SET = promoHeroSrcSet(HERO_MOBILE_PUBLIC_ID);
+const HERO_DESKTOP_SRC = promoHeroImageUrl(HERO_DESKTOP_PUBLIC_ID, 2560);
+const HERO_DESKTOP_SRC_SET = promoHeroSrcSet(HERO_DESKTOP_PUBLIC_ID);
 
 const SPEAKER_FELIX_PORTRAIT =
   'https://res.cloudinary.com/dzqygyvhx/image/upload/v1778672997/Eloise_Memorial-1.jpg_1_cl71ez.webp';
@@ -27,9 +34,12 @@ const SPEAKER_APOSTLE_NICKY_PORTRAIT =
 const SPEAKER_CHRIS_MATHEBULA_PORTRAIT =
   'https://res.cloudinary.com/drto6ifro/image/upload/f_auto,q_auto,c_fill,g_face,ar_4:5,w_800,h_1000/v1779099226/1E6A5319_hwgsmw.jpg';
 
-/** Youth night guest portrait (Cloudinary). */
+/** Youth night guest portrait — sharp 3:4 delivery (matches card aspect ratio). */
 const YOUTH_GUEST_SPEAKER_PORTRAIT =
-  'https://res.cloudinary.com/dzqygyvhx/image/upload/v1778590635/SUN_PICS_160325-82.jpg_b9qpmn.webp';
+  'https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:best,c_fill,g_auto,ar_3:4,w_1200,h_1600,dpr_auto/v1778590635/SUN_PICS_160325-82.jpg_b9qpmn.webp';
+
+const YOUTH_CONFERENCE_REGISTER_URL =
+  'https://www.quicket.co.za/events/376600-beyond-youth-conference#/';
 
 /** Full YouTube URL or 11-character video ID. Or set `NEXT_PUBLIC_PROMO_YOUTUBE_VIDEO_ID` in `.env.local` (overrides this). Leave empty to hide this block until the link is ready. */
 const PROMO_VIDEO_YOUTUBE_INPUT = 'https://youtu.be/bWnckP3aiuM';
@@ -137,18 +147,27 @@ export default function PromoConference() {
     <div className={`promo-conference${isPageReady ? ' promo-conference--loaded' : ''}`}>
       <h1 className="promo-conference__sr-only">Beyond Conference</h1>
       <section className="promo-conference__hero" aria-label="Conference promotion">
-        <div className="promo-conference__hero-media" aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={HERO_SRC}
-            srcSet={HERO_SRC_SET}
-            sizes="100vw"
-            alt=""
-            className="promo-conference__hero-img"
-            fetchPriority="high"
-            decoding="async"
-          />
-          <div className="promo-conference__hero-overlay" />
+        <div className="promo-conference__hero-artwork">
+          <div className="promo-conference__hero-media" aria-hidden="true">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <picture>
+              <source
+                media="(min-width: 768px)"
+                srcSet={HERO_DESKTOP_SRC_SET}
+                sizes="100vw"
+              />
+              <img
+                src={HERO_MOBILE_SRC}
+                srcSet={HERO_MOBILE_SRC_SET}
+                sizes="100vw"
+                alt=""
+                className="promo-conference__hero-img"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </picture>
+            <div className="promo-conference__hero-overlay" />
+          </div>
         </div>
         <div className="promo-conference__hero-content container">
           <div className="promo-conference__lead-card">
@@ -418,11 +437,16 @@ export default function PromoConference() {
                   parent someone who is), lock this date in now.
                 </p>
                 <div className="promo-conference__youth-actions">
-                  <Link href="/youth" className="promo-conference__btn promo-conference__btn--primary">
+                  <a
+                    href={YOUTH_CONFERENCE_REGISTER_URL}
+                    className="promo-conference__btn promo-conference__btn--primary"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Register now
+                  </a>
+                  <Link href="/youth" className="promo-conference__btn promo-conference__btn--ghost">
                     Youth at NBCFC
-                  </Link>
-                  <Link href="/events" className="promo-conference__btn promo-conference__btn--ghost">
-                    More events
                   </Link>
                 </div>
               </div>
@@ -433,9 +457,9 @@ export default function PromoConference() {
                     alt="Pastor Kabelo Mabalane, guest speaker at the Youth conference"
                     fill
                     className="promo-conference__youth-img"
-                    sizes="(max-width: 899px) min(92vw, 420px), 280px"
-                    quality={88}
-                    unoptimized={YOUTH_GUEST_SPEAKER_PORTRAIT.endsWith('.svg')}
+                    sizes="(max-width: 899px) min(92vw, 480px), 680px"
+                    quality={95}
+                    unoptimized
                   />
                   <div className="promo-conference__youth-overlay" />
                 </div>
