@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { LEADERS_IMAGE, YOUTH_IMAGE_SIZES } from '../_constants';
+import { LEADERS_IMAGE, YOUTH_IMAGE_SIZES } from './constants';
 
 export default function YouthLeadership() {
   return (

@@ -3,16 +3,16 @@
 import React, { useState, useCallback } from 'react';
 import { Check } from 'lucide-react';
 import { useAnalytics } from '../../hooks/useAnalytics';
-import { useScrollReveal } from './_hooks/useScrollReveal';
-import { useHeroParallax } from './_hooks/useHeroParallax';
-import YouthHero from './_components/YouthHero';
-import YouthMarquee from './_components/YouthMarquee';
-import YouthAbout from './_components/YouthAbout';
-import YouthLeadership from './_components/YouthLeadership';
-import YouthPillars from './_components/YouthPillars';
-import YouthExperience from './_components/YouthExperience';
-import YouthGallery from './_components/YouthGallery';
-import YouthPartner from './_components/YouthPartner';
+import { useScrollReveal } from '../../components/YouthPage/hooks/useScrollReveal';
+import { useHeroParallax } from '../../components/YouthPage/hooks/useHeroParallax';
+import YouthHero from '../../components/YouthPage/YouthHero';
+import YouthMarquee from '../../components/YouthPage/YouthMarquee';
+import YouthAbout from '../../components/YouthPage/YouthAbout';
+import YouthLeadership from '../../components/YouthPage/YouthLeadership';
+import YouthPillars from '../../components/YouthPage/YouthPillars';
+import YouthExperience from '../../components/YouthPage/YouthExperience';
+import YouthGallery from '../../components/YouthPage/YouthGallery';
+import YouthPartner from '../../components/YouthPage/YouthPartner';
 import './Youth.css';
 
 function Youth() {

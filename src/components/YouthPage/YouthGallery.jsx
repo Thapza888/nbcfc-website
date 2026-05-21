@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
-import { GALLERY_IMAGES, YOUTH_IMAGE_SIZES } from '../_constants';
+import { GALLERY_IMAGES, YOUTH_IMAGE_SIZES } from './constants';
 import YouthFillImage from './YouthFillImage';
 
 export default function YouthGallery() {

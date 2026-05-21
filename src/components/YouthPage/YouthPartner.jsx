@@ -3,7 +3,7 @@
 import { useState, useCallback } from 'react';
 import Link from 'next/link';
 import { Copy, Check, MapPin, Clock, Instagram, Youtube, MessageCircle } from 'lucide-react';
-import { BANKING, SOCIAL_LINKS } from '../_constants';
+import { BANKING, SOCIAL_LINKS } from './constants';
 
 function SocialIcon({ type }) {
   if (type === 'instagram') return <Instagram aria-hidden="true" />;

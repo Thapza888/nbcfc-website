@@ -1,7 +1,7 @@
 'use client';
 
 import { BookOpen } from 'lucide-react';
-import { EXPERIENCE_COMMUNITY_IMAGE, EXPERIENCE_WORSHIP_IMAGE, YOUTH_IMAGE_SIZES } from '../_constants';
+import { EXPERIENCE_COMMUNITY_IMAGE, EXPERIENCE_WORSHIP_IMAGE, YOUTH_IMAGE_SIZES } from './constants';
 import YouthFillImage from './YouthFillImage';
 
 export default function YouthExperience() {

@@ -1,6 +1,6 @@
 'use client';
 
-import { ABOUT_IMAGE, YOUTH_IMAGE_SIZES } from '../_constants';
+import { ABOUT_IMAGE, YOUTH_IMAGE_SIZES } from './constants';
 import YouthFillImage from './YouthFillImage';
 
 export default function YouthAbout() {
