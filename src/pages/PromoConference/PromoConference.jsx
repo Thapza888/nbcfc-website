@@ -29,7 +29,7 @@ const SPEAKER_FELIX_PORTRAIT =
   'https://res.cloudinary.com/dzqygyvhx/image/upload/v1778672997/Eloise_Memorial-1.jpg_1_cl71ez.webp';
 
 const SPEAKER_APOSTLE_NICKY_PORTRAIT =
-  'https://res.cloudinary.com/drto6ifro/image/upload/f_auto,q_auto:good,c_fill,g_face,ar_4:5,w_800,h_1000/v1744102423/488482893_18495245254060936_2196709384250862169_n_ph79ui.jpg';
+  'https://res.cloudinary.com/dzqygyvhx/image/upload/v1773840001/1E6A1663.jpg_woaaoe.jpg';
 
 const SPEAKER_CHRIS_MATHEBULA_PORTRAIT =
   'https://res.cloudinary.com/drto6ifro/image/upload/f_auto,q_auto,c_fill,g_face,ar_4:5,w_800,h_1000/v1779099226/1E6A5319_hwgsmw.jpg';
@@ -326,17 +326,17 @@ export default function PromoConference() {
                 <div className="promo-conference__lineup-photo">
                   <Image
                     src={SPEAKER_APOSTLE_NICKY_PORTRAIT}
-                    alt="Apostle Nicky van der Westhuizen, guest speaker at Beyond Conference"
+                    alt="Dr Nicky and Ps Lillian van der Westhuizen, hosts at Beyond Conference"
                     fill
-                    unoptimized
                     className="promo-conference__lineup-img"
                     sizes="(max-width: 767px) 92vw, 33vw"
+                    quality={88}
                   />
                   <div className="promo-conference__lineup-overlay" />
                 </div>
                 <div className="promo-conference__lineup-body">
-                  <p className="promo-conference__lineup-role">Guest speaker</p>
-                  <p className="promo-conference__lineup-name">Apostle Nicky van der Westhuizen</p>
+                  <p className="promo-conference__lineup-role">Host</p>
+                  <p className="promo-conference__lineup-name">Ps Lillian and Dr Nicky van der Westhuizen</p>
                 </div>
               </article>
             </li>
@@ -443,7 +443,7 @@ export default function PromoConference() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    Register now
+                    Purchase Ticket
                   </a>
                   <Link href="/youth" className="promo-conference__btn promo-conference__btn--ghost">
                     Youth at NBCFC
