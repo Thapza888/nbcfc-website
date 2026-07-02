@@ -1,7 +1,5 @@
 // Programmer by Thapza
-// NBCFC YouTube API Service
-
-import { google } from 'googleapis';
+// NBCFC YouTube API Service (googleapis loaded on first API call only)
 
 export interface YouTubeVideo {
   id: string;
@@ -16,12 +14,11 @@ export interface YouTubeVideo {
 }
 
 export class YouTubeService {
-  private youtube: any;
+  private youtube: any = null;
 
   constructor() {
-    // Use server-side environment variable (not NEXT_PUBLIC)
     const apiKey = process.env.YOUTUBE_API_KEY || process.env.NEXT_PUBLIC_YOUTUBE_API_KEY;
-    
+
     if (!apiKey) {
       console.warn('⚠️ YouTube API key not found. YouTube integration will not work.');
       console.warn('💡 Add YOUTUBE_API_KEY to your .env.local file');
@@ -31,21 +28,35 @@ export class YouTubeService {
       console.warn(`   Format: Should start with "AIza"`);
       console.warn('💡 Get a valid API key from Google Cloud Console');
     }
-    
+  }
+
+  private async getClient(): Promise<any | null> {
+    if (this.youtube) return this.youtube;
+
+    const apiKey = process.env.YOUTUBE_API_KEY || process.env.NEXT_PUBLIC_YOUTUBE_API_KEY;
+    if (!apiKey || apiKey.length < 30 || !apiKey.startsWith('AIza')) {
+      return null;
+    }
+
+    const { google } = await import('googleapis');
     this.youtube = google.youtube({
       version: 'v3',
       auth: apiKey,
     });
+    return this.youtube;
   }
 
   // Resolve channel handle to channel ID
   private async resolveChannelId(handle: string): Promise<string | null> {
     try {
+      const youtube = await this.getClient();
+      if (!youtube) return null;
+
       // Remove @ if present
       const cleanHandle = handle.replace('@', '');
       
       // Try to get channel by handle
-      const response = await this.youtube.search.list({
+      const response = await youtube.search.list({
         part: ['snippet'],
         q: cleanHandle,
         type: ['channel'],
@@ -66,10 +77,13 @@ export class YouTubeService {
   // Get channel ID from handle using channels.list
   private async getChannelIdFromHandle(handle: string): Promise<string | null> {
     try {
+      const youtube = await this.getClient();
+      if (!youtube) return null;
+
       const cleanHandle = handle.replace('@', '');
       
       // Use channels.list with forUsername (deprecated but might work) or search
-      const response = await this.youtube.channels.list({
+      const response = await youtube.channels.list({
         part: ['id'],
         forUsername: cleanHandle,
         maxResults: 1,
@@ -80,7 +94,7 @@ export class YouTubeService {
       }
       
       // Fallback: try search
-      const searchResponse = await this.youtube.search.list({
+      const searchResponse = await youtube.search.list({
         part: ['snippet'],
         q: cleanHandle,
         type: ['channel'],
@@ -101,6 +115,11 @@ export class YouTubeService {
   // Get latest videos from NBCFC channel
   async getLatestVideos(maxResults: number = 10): Promise<YouTubeVideo[]> {
     try {
+      const youtube = await this.getClient();
+      if (!youtube) {
+        return [];
+      }
+
       // Check if API key is available and valid
       const apiKey = process.env.YOUTUBE_API_KEY || process.env.NEXT_PUBLIC_YOUTUBE_API_KEY;
       if (!apiKey) {
@@ -150,7 +169,7 @@ export class YouTubeService {
         console.log('🔍 Searching for videos with query: NBCFC sermon');
       }
       
-      const response = await this.youtube.search.list(searchParams);
+      const response = await youtube.search.list(searchParams);
       
       console.log(`📡 YouTube API Search Response:`, {
         itemsFound: response.data.items?.length || 0,
@@ -191,7 +210,7 @@ export class YouTubeService {
       console.log(`🔍 Fetching details for ${videoIds.length} videos...`);
       
       // Get detailed video information
-      const videoDetails = await this.youtube.videos.list({
+      const videoDetails = await youtube.videos.list({
         part: ['snippet', 'statistics', 'contentDetails'],
         id: videoIds.join(','),
       });
@@ -237,7 +256,10 @@ export class YouTubeService {
   // Get specific video by ID
   async getVideoById(videoId: string): Promise<YouTubeVideo | null> {
     try {
-      const response = await this.youtube.videos.list({
+      const youtube = await this.getClient();
+      if (!youtube) return null;
+
+      const response = await youtube.videos.list({
         part: ['snippet', 'statistics', 'contentDetails'],
         id: videoId,
       });
@@ -274,6 +296,9 @@ export class YouTubeService {
   // Search videos by keyword
   async searchVideos(query: string, maxResults: number = 10): Promise<YouTubeVideo[]> {
     try {
+      const youtube = await this.getClient();
+      if (!youtube) return [];
+
       const channelIdentifier = process.env.YOUTUBE_CHANNEL_ID || '@NBCFConline';
       
       const searchParams: any = {
@@ -291,11 +316,11 @@ export class YouTubeService {
         searchParams.channelId = channelIdentifier;
       }
       
-      const response = await this.youtube.search.list(searchParams);
+      const response = await youtube.search.list(searchParams);
 
       const videoIds = response.data.items.map((item: any) => item.id.videoId).join(',');
       
-      const videoDetails = await this.youtube.videos.list({
+      const videoDetails = await youtube.videos.list({
         part: ['snippet', 'statistics', 'contentDetails'],
         id: videoIds,
       });
@@ -330,10 +355,8 @@ export class YouTubeService {
   // Check if channel has an active live stream
   async hasLiveStream(): Promise<boolean> {
     try {
-      const apiKey = process.env.YOUTUBE_API_KEY || process.env.NEXT_PUBLIC_YOUTUBE_API_KEY;
-      if (!apiKey || apiKey.length < 30 || !apiKey.startsWith('AIza')) {
-        return false;
-      }
+      const youtube = await this.getClient();
+      if (!youtube) return false;
 
       let channelId = process.env.YOUTUBE_CHANNEL_ID || process.env.NEXT_PUBLIC_YOUTUBE_CHANNEL_ID;
       if (!channelId) {
@@ -344,7 +367,7 @@ export class YouTubeService {
         return false;
       }
 
-      const response = await this.youtube.search.list({
+      const response = await youtube.search.list({
         part: ['snippet'],
         channelId,
         type: ['video'],

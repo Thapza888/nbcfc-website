@@ -11,6 +11,14 @@ export const metadata = {
         url: 'https://nbcfc.co.za/contact',
         siteName: 'NBCFC',
         type: 'website',
+        images: [
+            {
+                url: 'https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:good,c_fill,g_auto,w_1200,h_630/v1780314870/IMG_1998_sgpjbb.jpg',
+                width: 1200,
+                height: 630,
+                alt: 'Contact NBCFC',
+            },
+        ],
     },
 };
 

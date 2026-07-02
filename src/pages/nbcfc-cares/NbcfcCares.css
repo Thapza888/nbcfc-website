@@ -179,7 +179,6 @@
 }
 
 .nbcfc-cares__card:hover {
-    transform: translateY(-8px);
     border-color: rgba(13, 148, 136, 0.4);
     box-shadow: 0 20px 50px rgba(13, 148, 136, 0.12);
 }
@@ -242,9 +241,13 @@
 }
 
 .nbcfc-cares__card-btn:hover {
-    transform: translateY(-2px);
     box-shadow: 0 8px 25px rgba(13, 148, 136, 0.4);
     background: linear-gradient(135deg, var(--nbcfc-primary-light, #14b8a6) 0%, var(--nbcfc-primary) 100%);
+}
+
+.nbcfc-cares__card-btn:focus-visible {
+    outline: 3px solid rgba(45, 212, 191, 0.7);
+    outline-offset: 3px;
 }
 
 /* Video Section */

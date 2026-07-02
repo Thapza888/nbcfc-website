@@ -1,6 +1,7 @@
 'use client';
 
 import Image from 'next/image';
+import { pastorPhotoAlt } from '../../lib/image-alt';
 import { LEADERS_IMAGE, YOUTH_IMAGE_SIZES } from './constants';
 
 export default function YouthLeadership() {
@@ -29,7 +30,7 @@ export default function YouthLeadership() {
           <div className="youth-418__avatar">
             <Image
               src={LEADERS_IMAGE}
-              alt="Ps Tshepiso and Khanyi Malahlela — 418 Youth pastors"
+              alt={`${pastorPhotoAlt('Ps Tshepiso Malahlela')} and ${pastorPhotoAlt('Ps Khanyi Malahlela')} — 418 Youth pastors`}
               width={320}
               height={320}
               quality={92}

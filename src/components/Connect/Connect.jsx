@@ -2,29 +2,44 @@
 
 import React from 'react';
 import Image from 'next/image';
+import { eventFlyerAlt } from '../../lib/image-alt';
 import './Connect.css';
 
-/** This Sunday series art — optimized CDN delivery. */
-const THIS_SUNDAY_SERIES_IMAGE =
-  'https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,c_limit,w_1600/v1779270545/WhatsApp_Image_2026-05-20_at_10.42.26_1_r7l8za.jpg';
+const SUNDAY_SERIES_IMAGE =
+  'https://res.cloudinary.com/dzqygyvhx/image/upload/v1779802896/New_Beyond_Conference_FEED_ad_hlw4cj.jpg';
+
+const CONNECT_TICKETS_URL =
+  'https://www.quicket.co.za/events/376600-beyond-youth-conference#/';
+
+const CONNECT_IMAGE_ALT = eventFlyerAlt(
+  'Beyond Youth Conference',
+  'Friday 3 July 2026 — 2pm to 7pm at NBCFC Boksburg. R100 per ticket. Ages 12–21.',
+);
 
 function Connect() {
   return (
-    <section className="connect" aria-label="This Sunday at NBCFC — The Helper, Pentecost Sunday">
+    <section className="connect" aria-label="Beyond Youth Conference at NBCFC">
       <div className="series-card">
-        <div className="series-card__image-wrapper">
-          <Image
-            src={THIS_SUNDAY_SERIES_IMAGE}
-            alt="The Helper — Pentecost Sunday at NBCFC, 24 May, services at 8:30 AM, 10:30 AM, and 5:00 PM, 5 Huckleberry Road, Freeway Park, Boksburg"
-            className="series-card__image"
-            fill
-            sizes="(max-width: 1023px) 100vw, 50vw"
-            priority
-            unoptimized
-            style={{ objectPosition: 'center center' }}
-          />
-          {/* Overlay removed as requested */}
-        </div>
+        <a
+          href={CONNECT_TICKETS_URL}
+          className="series-card__link"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Buy tickets for Beyond Youth Conference — Friday 3 July at NBCFC"
+        >
+          <div className="series-card__image-wrapper">
+            <Image
+              src={SUNDAY_SERIES_IMAGE}
+              alt={CONNECT_IMAGE_ALT}
+              className="series-card__image"
+              fill
+              sizes="(max-width: 1023px) 100vw, 50vw"
+              priority
+              unoptimized
+              style={{ objectPosition: 'center center' }}
+            />
+          </div>
+        </a>
       </div>
     </section>
   );

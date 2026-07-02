@@ -1,0 +1,22 @@
+---
+description: Multi-agent design workflow — intentional disagreement before shipping UI
+alwaysApply: true
+---
+
+# Design Orchestration Workflow
+
+The REAL power comes from **agent disagreement**. Do NOT let all perspectives agree automatically.
+
+## Default workflow (UI / layout / component tasks)
+
+Run this mental multi-pass before final implementation:
+
+1. **UI Architect** — propose layout, hierarchy, spacing, typography, responsive structure
+2. **UX Flow Agent** — critique usability, friction, CTAs, cognitive load, conversion
+3. **UI Critic Agent** — attack weak hierarchy, clutter, amateur patterns, a11y gaps
+4. **Design System Agent** — enforce tokens, consistency, breakpoints, component reuse
+5. **Frontend Agent** — implement cleanly in repo conventions
+
+Surface tradeoffs briefly. Resolve conflicts in favor of: **usability → hierarchy → system consistency → polish**.
+
+Invoke the specialized rules in `.cursor/rules/` for critic, UX, and design-system passes when editing UI files.

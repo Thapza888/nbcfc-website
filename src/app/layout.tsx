@@ -1,9 +1,14 @@
 // Programmer by Thapza
 import React from 'react';
+import Script from 'next/script';
 import { Metadata } from 'next';
 import Header from '../components/Common/Header/Header';
 import Footer from '../components/Common/Footer/Footer';
+import BackToTop from '../components/Common/BackToTop/BackToTop';
+import WebsiteFeedbackFab from '../components/Common/WebsiteFeedback/WebsiteFeedbackFab';
 import { ThemeProvider } from '../contexts/ThemeContext';
+import { getLocalBusinessSchema, serializeJsonLd } from './lib/structured-data';
+import { poppins, rootFontClassName } from './lib/fonts';
 import '../styles/variables.css';
 import '../styles/global.css';
 
@@ -13,27 +18,60 @@ export const metadata: Metadata = {
   keywords: 'church, christian, fellowship, sermons, events, giving, Boksburg, South Africa',
 };
 
+const themeInitScript = `(function(){try{var k='nbcfc-theme';var t=localStorage.getItem(k);var el=document.documentElement;el.classList.remove('light','dark');if(t==='light'){el.classList.add('light');}else{el.classList.add('dark');}}catch(_){try{document.documentElement.classList.add('dark');}catch(__){}}})();`;
+
 export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  // #region agent log
-  if (typeof window !== 'undefined') {
-    fetch('http://127.0.0.1:7243/ingest/813e382a-aa81-4bc3-9e44-76fc78d81f51', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ location: 'layout.tsx:21', message: 'RootLayout render - client side', data: {}, timestamp: Date.now(), sessionId: 'debug-session', runId: 'run1', hypothesisId: 'B' }) }).catch(() => { });
-  }
-  // #endregion
   return (
-    <html lang="en" suppressHydrationWarning className="dark">
+    <html lang="en" className={rootFontClassName} suppressHydrationWarning>
       <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="preload"
+          href="/fonts/Legothick.ttf"
+          as="font"
+          type="font/ttf"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/SoccerLeagueCollege.ttf"
+          as="font"
+          type="font/ttf"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/SoccerLeagueCollege-Italic.ttf"
+          as="font"
+          type="font/ttf"
+          crossOrigin="anonymous"
+        />
+        <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: serializeJsonLd(getLocalBusinessSchema()),
+          }}
+        />
         <link rel="icon" type="image/png" href="/favicon.png" />
+        <link rel="manifest" href="/manifest.json" />
+        <meta name="theme-color" content="#0a0a0a" />
+        <link rel="apple-touch-icon" href="/icons/icon-192.png" />
       </head>
-      <body suppressHydrationWarning>
+      <body className={poppins.className} suppressHydrationWarning>
+        <Script src="/worker-registration.js" strategy="afterInteractive" />
         <ThemeProvider>
           <div className="app">
             <Header />
             <main>{children}</main>
             <Footer />
+            <BackToTop />
+            <WebsiteFeedbackFab />
           </div>
         </ThemeProvider>
       </body>

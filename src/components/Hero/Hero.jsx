@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef, memo } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import './Hero.css';
 
@@ -53,8 +54,8 @@ const HeroVideo = memo(function HeroVideo({ onError, shouldLoadVideo }) {
             muted
             loop
             playsInline
-            preload="none" // Changed from auto - only load when needed
-            loading="lazy"
+            preload="metadata"
+            poster="/hero-poster.jpg"
             onError={onError}
           />
         </motion.div>
@@ -76,7 +77,6 @@ const LiveButton = memo(function LiveButton() {
       whileTap={{ scale: 0.95 }}
       transition={{ duration: 0.2 }}
     >
-      <span className="hero__live-dot" aria-hidden="true" />
       LIVE NOW
     </motion.a>
   );
@@ -86,6 +86,7 @@ function Hero() {
   const [isLive, setIsLive] = useState(FORCE_LIVE_FOR_TESTING);
   const [isInView, setIsInView] = useState(false);
   const [allowVideo, setAllowVideo] = useState(true);
+  const [videoFailed, setVideoFailed] = useState(false);
   const sectionRef = useRef(null);
 
   useEffect(() => {
@@ -131,14 +132,14 @@ function Hero() {
   }, []);
 
   const handleVideoError = () => {
-    // Video failed to load; we intentionally do not render a fallback image.
-    // This keeps the hero background clean and avoids showing the old poster/backup.
+    setVideoFailed(true);
   };
 
   return (
     <section className="hero" ref={sectionRef}>
       <div className="hero__background">
         <HeroVideo onError={handleVideoError} shouldLoadVideo={isInView && allowVideo} />
+        {videoFailed && <div className="hero__fallback" />}
       </div>
 
       <motion.div
@@ -149,20 +150,31 @@ function Hero() {
       >
         <div className="hero__text">
           <h1 className="hero__title">Welcome to NBCFC</h1>
-          <p className="hero__subtitle">We're so glad you're here.</p>
+          <span className="hero__eyebrow">
+            We're so glad you're here
+          </span>
         </div>
 
         <div className="hero__buttons">
           {isLive && <LiveButton />}
-          <motion.a
-            href="/about"
-            className="hero__button hero__button--secondary"
-            whileHover={{ scale: 1.03, y: -2 }}
+          <motion.div
+            whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
             transition={{ duration: 0.2 }}
           >
-            Learn About Us
-          </motion.a>
+            <Link href="/visit" className="hero__button hero__button--primary">
+              Plan Your Visit
+            </Link>
+          </motion.div>
+          <motion.div
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.97 }}
+            transition={{ duration: 0.2 }}
+          >
+            <Link href="#latest-message" className="hero__button hero__button--secondary">
+              Watch Latest Message
+            </Link>
+          </motion.div>
         </div>
       </motion.div>
     </section>

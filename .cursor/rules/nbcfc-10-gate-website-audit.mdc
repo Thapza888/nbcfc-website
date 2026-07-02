@@ -1,0 +1,63 @@
+---
+description: NBCFC 10-gate website audit framework and trigger phrase
+alwaysApply: true
+---
+
+# NBCFC 10-Gate Website Audit
+
+When the user says **"10 GATE WEBSITE RULE PROMPT"**, treat it as an instruction to audit the requested page using this framework.
+
+## Audit gates
+
+1. **First Impression**
+   - Is the purpose of the page clear in 5 seconds?
+   - Is the primary action obvious?
+   - Does the page feel premium and intentional?
+
+2. **Hierarchy & Clarity**
+   - Is there a clear heading structure?
+   - Is the most important content visually dominant?
+   - Is the layout easy to scan?
+
+3. **Navigation & UX**
+   - Can the user reach the next step easily?
+   - Are labels clear and human?
+   - Are there dead ends or confusing flows?
+
+4. **Mobile Experience**
+   - Does the page work well on small screens?
+   - Are tap targets, spacing, and cropping handled well?
+   - Is there any overflow, overlap, or cramped layout?
+
+5. **Visual Quality**
+   - Are spacing, typography, imagery, and color polished and consistent?
+   - Are visuals professional, not generic, gimmicky, childish, or amateur?
+   - Are unnecessary decorative icons avoided?
+
+6. **Content & Messaging**
+   - Is the copy clear, accurate, current, and aligned with NBCFC tone?
+   - Are dates, labels, CTAs, and factual details correct?
+
+7. **Trust & Credibility**
+   - Does the page feel legitimate and dependable?
+   - Are there broken images, placeholder elements, or weak trust signals?
+
+8. **Accessibility**
+   - Is contrast strong enough?
+   - Are semantics, alt text, keyboard use, and focus states acceptable?
+
+9. **Performance & Technical Polish**
+   - Are there visible frontend issues, console errors, hydration issues, or asset problems?
+   - Does the page feel smooth and production-ready?
+
+10. **Conversion / Ministry Goal**
+   - Does the page clearly support its main purpose?
+   - Does it guide the user toward the right next action?
+
+## How to respond when auditing
+
+- Lead with the most important problems first.
+- Be direct and professional.
+- Call out anything that feels amateur, cluttered, AI-looking, or visually off-brand.
+- Mention what already passes, but prioritize what needs fixing.
+- Give a clear verdict such as: **Pass**, **Needs Work**, or **Fail**.

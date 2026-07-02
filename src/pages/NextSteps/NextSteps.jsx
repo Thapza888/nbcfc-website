@@ -82,8 +82,8 @@ const NextStepsComponent = () => {
     // Temporary campaign override: keep pointer on Step 1 through 12 Apr 2026.
     // Allow a temporary override to force which step is shown as "upcoming".
     // Set `FORCE_UPCOMING_INDEX` below to `0|1|2` to pin the timeline to a specific step.
-    // Force the timeline to highlight Step 2 (Discover Your Design)
-    const FORCE_UPCOMING_INDEX = 1;
+    // Current campaign override: keep the journey highlight on Step 3 (Join a Dream).
+    const FORCE_UPCOMING_INDEX = 2;
 
     const nextUpcomingIndexRaw = isStepOnePinnedWindow ? 0 : computedUpcomingIndex;
     const nextUpcomingIndex = typeof FORCE_UPCOMING_INDEX === 'number' && !Number.isNaN(FORCE_UPCOMING_INDEX)
@@ -234,9 +234,9 @@ const NextStepsComponent = () => {
     },
     {
       id: 3,
-      title: 'Join a Team',
+      title: 'Join a Dream',
       subtitle: 'Step 3',
-      description: 'Step 3 is where you step in and make a difference. Discover the different serving opportunities at our church and find the team that\'s right for you. This is your moment to use your gifts, serve others, and become part of the Dream Team. Step 3 happens every third Sunday of the month.',
+      description: 'Step 3 is where you step in and make a difference. Discover the different serving opportunities at our church and find the place where your gifts can come alive. This is your moment to serve others, build the house, and become part of the Dream Team. Step 3 happens every third Sunday of the month.',
       icon: stepIcons[2],
       color: '#5d9c7e',
       features: [],
@@ -356,48 +356,7 @@ const NextStepsComponent = () => {
             <div className="timeline-header">
               <p className="timeline-eyebrow">Your Journey</p>
               <h2 id="timeline-heading" className="timeline-title">3 Steps to Purpose</h2>
-              <p className="timeline-subtitle">Grow in your relationship with God, discover your design, and join a team</p>
-            </div>
-
-            {/* Journey Progress Bar */}
-            <div className="journey-progress" aria-label="Journey progress">
-              {steps.map((step, index) => {
-                const isStepCompleted = journeyState.isCompleted(index);
-                const isCurrentStep = index === journeyState.nextUpcomingIndex;
-                const isTodayStep = journeyState.isTodayStep(index);
-                const progressState = isStepCompleted ? 'done' : (isCurrentStep || isTodayStep) ? 'now' : 'ahead';
-                return (
-                  <React.Fragment key={step.id}>
-                    <div className={`journey-progress__step journey-progress__step--${progressState}`}>
-                      <div className="journey-progress__icon">
-                        {isStepCompleted ? (
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                            <path d="M20 6L9 17L4 12" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                          </svg>
-                        ) : (
-                          <span>{step.id}</span>
-                        )}
-                      </div>
-                      <span className="journey-progress__label">{step.title}</span>
-                      {(isCurrentStep || isTodayStep) && <span className="journey-progress__pulse" aria-hidden="true" />}
-                    </div>
-                    {index < steps.length - 1 && (
-                      <div className={`journey-progress__connector ${isStepCompleted ? 'journey-progress__connector--done' : ''}`} aria-hidden="true" />
-                    )}
-                  </React.Fragment>
-                );
-              })}
-            </div>
-
-            {/* Current month badge */}
-            <div className="timeline-month-badge">
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <rect x="3" y="4" width="18" height="18" rx="2" stroke="currentColor" strokeWidth="2" />
-                <line x1="16" y1="2" x2="16" y2="6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                <line x1="8" y1="2" x2="8" y2="6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                <line x1="3" y1="10" x2="21" y2="10" stroke="currentColor" strokeWidth="2" />
-              </svg>
-              <span>Step {journeyState.nextUpcomingIndex + 1}: <strong>{steps[journeyState.nextUpcomingIndex]?.title}</strong></span>
+              <p className="timeline-subtitle">Grow in your relationship with God, discover your design, and join a dream</p>
             </div>
 
             <div className="timeline-container">
@@ -540,9 +499,8 @@ const NextStepsComponent = () => {
                 { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="2" /><path d="M16.24 7.76L14.12 14.12L7.76 16.24L9.88 9.88L16.24 7.76Z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /><circle cx="12" cy="12" r="1.5" fill="currentColor" /></svg>, label: 'Discover Your Purpose', desc: 'Uncover your spiritual gifts and understand how God made you.' },
                 { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /><circle cx="9" cy="7" r="4" stroke="currentColor" strokeWidth="2" /><path d="M23 21v-2a4 4 0 0 0-3-3.87" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /><path d="M16 3.13a4 4 0 0 1 0 7.75" stroke="currentColor" strokeWidth="2" strokeLinecap="round" /></svg>, label: 'Join the Family', desc: 'Become an official member and connect with the NBCFC community.' },
                 { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /><path d="M2 17l10 5 10-5" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /><path d="M2 12l10 5 10-5" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" /></svg>, label: 'Make an Impact', desc: 'Find your place to serve and leave an eternal mark on others.' },
-                { icon: <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" fill="currentColor" /></svg>, label: 'Get Equipped', desc: 'Walk away with practical tools and resources for your journey.' },
               ].map((item, i) => (
-                <div key={i} className="why-card" data-index={i}>
+                <div key={item.label} className="why-card" data-index={i}>
                   <span className="why-card__bg-num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                   <div className="why-card__icon">{item.icon}</div>
                   <div className="why-card__body">

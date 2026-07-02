@@ -1,5 +1,7 @@
-export const HERO_IMAGE =
-  'https://res.cloudinary.com/dzqygyvhx/image/upload/v1773305383/581991209_1222695866549810_4158613758572962893_n_ahly7o.jpg';
+const HERO_PUBLIC_ID = 'v1752497343/1E6A1283_q9gosr.webp';
+
+/** Pre-transformed for sharp full-bleed hero (fill + dpr); loader leaves URL unchanged */
+export const HERO_IMAGE = `https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:best,c_fill,g_auto:faces,w_1920,h_1200,dpr_auto/${HERO_PUBLIC_ID}`;
 
 export const ABOUT_IMAGE =
   'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772721311/634052792_1293419002810829_2471137089335118502_n_scgxh4.jpg';
@@ -11,8 +13,9 @@ export const LEADERS_IMAGE =
 export const EXPERIENCE_WORSHIP_IMAGE =
   'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772721311/636030042_1294825929336803_8649256477691605068_n_dhwaxs.jpg';
 
+/** Community bento — full frame (contain); loader leaves pre-transformed URL unchanged */
 export const EXPERIENCE_COMMUNITY_IMAGE =
-  'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772721311/634052974_1293418992810830_1565594234861054047_n_a9gcz0.jpg';
+  'https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:best,c_limit,w_2400,dpr_auto/v1780566276/1E6A5669_kjgpvd.jpg';
 
 /** Sharp gallery delivery — loader leaves pre-transformed URLs unchanged */
 const GALLERY_CDN =
@@ -56,7 +59,7 @@ export const GALLERY_IMAGES = [
 
 /** Responsive `sizes` hints — let cloudinary-loader.js apply width/quality transforms */
 export const YOUTH_IMAGE_SIZES = {
-  hero: '100vw',
+  hero: '(max-width: 480px) 1080px, (max-width: 767px) 1400px, (max-width: 1279px) 1600px, 1920px',
   about: '(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 640px',
   avatar: '160px',
   bentoLarge: '(max-width: 767px) 100vw, (max-width: 1023px) 100vw, 66vw',

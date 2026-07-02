@@ -1,0 +1,1307 @@
+/* WorshipModern - Interactive Catalog UI */
+
+:root {
+  --worship-dark-bg: #0b0f19;
+  --worship-card-bg: #121926;
+  --worship-border: rgba(255, 255, 255, 0.1);
+  --worship-text-primary: #ffffff;
+  --worship-text-secondary: rgba(255, 255, 255, 0.7);
+  /* Use site-wide accent color to match brand */
+  --worship-accent: var(--accent-color, #458787);
+  --worship-accent-hover: color-mix(in srgb, var(--worship-accent) 80%, #ffffff 20%);
+}
+
+/* Root Container */
+.worship-modern {
+  background: var(--worship-dark-bg);
+  color: var(--worship-text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Hero Section */
+.worship-modern-hero {
+  position: relative;
+  width: 100%;
+  height: clamp(300px, 50vh, 600px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.worship-modern-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  background: var(--worship-dark-bg);
+}
+
+.worship-modern-hero-img {
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Desktop/laptop: show full frame (no crop zoom); loader delivers up to 2560px wide */
+@media (min-width: 768px) {
+  .worship-modern-hero {
+    height: clamp(400px, 48vh, 580px);
+  }
+
+  .worship-modern-hero-img {
+    object-fit: contain;
+    object-position: center center;
+  }
+}
+
+.worship-modern-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(11, 15, 25, 0.85) 0%,
+    rgba(11, 15, 25, 0.6) 50%,
+    rgba(11, 15, 25, 0.85) 100%
+  );
+  z-index: 2;
+}
+
+.worship-modern-hero-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  /* Hero sits on a dark photo — always light text (site light theme overrides --worship-text-*). */
+  color: #ffffff;
+}
+
+.worship-modern-hero-icon {
+  color: var(--worship-accent);
+  animation: worship-pulse 2s ease-in-out infinite;
+}
+
+.worship-modern-hero-title {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
+  color: #ffffff;
+  text-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+}
+
+.worship-modern-hero-subtitle {
+  font-size: clamp(1rem, 2vw, 1.25rem);
+  color: rgba(255, 255, 255, 0.88);
+  margin: 0;
+  max-width: 500px;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+@keyframes worship-pulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.1); opacity: 0.8; }
+}
+
+/* Featured new release — compact strip between hero and catalog */
+.worship-featured-release {
+  margin: 0 0 clamp(2.5rem, 5vw, 3.5rem);
+}
+
+.worship-featured-release__card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1.25rem, 3vw, 2rem);
+  align-items: center;
+  padding: clamp(1.25rem, 3vw, 1.75rem);
+  border-radius: 20px;
+  border: 1px solid var(--worship-border);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--worship-card-bg) 92%, var(--worship-accent) 8%) 0%,
+    var(--worship-card-bg) 55%,
+    color-mix(in srgb, var(--worship-card-bg) 96%, #000 4%) 100%
+  );
+  box-shadow:
+    0 20px 50px rgba(0, 0, 0, 0.28),
+    0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+}
+
+@media (min-width: 720px) {
+  .worship-featured-release__card {
+    grid-template-columns: minmax(160px, 220px) minmax(0, 1fr);
+    gap: clamp(1.5rem, 3vw, 2.5rem);
+    padding: clamp(1.5rem, 3vw, 2rem);
+  }
+}
+
+.worship-featured-release__art {
+  display: block;
+  width: min(100%, 220px);
+  margin: 0 auto;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+}
+
+@media (min-width: 720px) {
+  .worship-featured-release__art {
+    width: 100%;
+    margin: 0;
+  }
+}
+
+.worship-featured-release__art:hover {
+  transform: translateY(-3px) scale(1.02);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.5);
+}
+
+.worship-featured-release__art:focus-visible {
+  outline: 2px solid var(--worship-accent);
+  outline-offset: 4px;
+}
+
+.worship-featured-release__img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.worship-featured-release__body {
+  text-align: center;
+}
+
+@media (min-width: 720px) {
+  .worship-featured-release__body {
+    text-align: left;
+  }
+}
+
+.worship-featured-release__eyebrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  margin: 0 0 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--worship-text-secondary);
+}
+
+@media (min-width: 720px) {
+  .worship-featured-release__eyebrow {
+    justify-content: flex-start;
+  }
+}
+
+.worship-featured-release__badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--worship-accent) 22%, transparent);
+  color: var(--worship-accent);
+  border: 1px solid color-mix(in srgb, var(--worship-accent) 45%, transparent);
+  letter-spacing: 0.14em;
+}
+
+.worship-featured-release__title {
+  margin: 0 0 0.35rem;
+  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+  color: var(--worship-text-primary);
+}
+
+.worship-featured-release__artist {
+  margin: 0 0 1rem;
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--worship-text-secondary);
+}
+
+.worship-featured-release__copy {
+  margin: 0 0 1.35rem;
+  max-width: 38rem;
+  font-size: clamp(0.9375rem, 1.8vw, 1.0625rem);
+  line-height: 1.65;
+  color: var(--worship-text-secondary);
+}
+
+@media (min-width: 720px) {
+  .worship-featured-release__copy {
+    margin-left: 0;
+    margin-right: 0;
+  }
+}
+
+.worship-featured-release__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+}
+
+@media (min-width: 720px) {
+  .worship-featured-release__actions {
+    justify-content: flex-start;
+  }
+}
+
+.worship-featured-release__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.75rem 1.35rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: filter 0.2s ease, background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.worship-featured-release__cta--primary {
+  background: var(--worship-accent);
+  color: var(--worship-dark-bg);
+  border: 1px solid transparent;
+}
+
+.worship-featured-release__cta--primary:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.worship-featured-release__cta--ghost {
+  background: transparent;
+  color: var(--worship-text-primary);
+  border: 1px solid var(--worship-border);
+}
+
+.worship-featured-release__cta--ghost:hover {
+  border-color: var(--worship-accent);
+  color: var(--worship-accent);
+}
+
+.worship-featured-release__cta:focus-visible {
+  outline: 2px solid var(--worship-accent);
+  outline-offset: 3px;
+}
+
+.worship-featured-release__date {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0.75rem 1.35rem;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--worship-text-primary);
+  background: color-mix(in srgb, var(--worship-accent) 14%, var(--worship-card-bg));
+  border: 1px solid color-mix(in srgb, var(--worship-accent) 35%, transparent);
+}
+
+.light .worship-featured-release__card {
+  box-shadow:
+    0 16px 40px rgba(15, 23, 42, 0.08),
+    0 0 0 1px rgba(15, 23, 42, 0.06) inset;
+}
+
+/* Main Container */
+.worship-modern-main {
+  flex: 1;
+  padding: 0 1rem calc(6.75rem + env(safe-area-inset-bottom, 0));
+}
+
+.worship-modern-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem 0 0.5rem;
+}
+
+.worship-modern-section {
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.worship-modern-section:last-child {
+  margin-bottom: 0;
+}
+
+.worship-modern-section-title {
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  font-weight: 700;
+  margin-bottom: 2rem;
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+
+/* Filter Grid */
+.worship-filter-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.worship-filter-buttons {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--worship-border);
+}
+
+.worship-filter-btn {
+  padding: 0.65rem 1.25rem;
+  background: transparent;
+  color: var(--worship-text-secondary);
+  border: 1px solid var(--worship-border);
+  border-radius: 24px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.worship-filter-btn:hover {
+  color: var(--worship-accent);
+  border-color: var(--worship-accent);
+}
+
+.worship-filter-btn--active {
+  background: var(--worship-accent);
+  color: var(--worship-dark-bg);
+  border-color: var(--worship-accent);
+}
+
+/* Album Grid */
+.worship-album-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+  padding: 1rem 0;
+}
+
+@media (max-width: 768px) {
+  .worship-album-grid {
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 1rem;
+  }
+}
+
+/* Album Card */
+.worship-album-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  background: transparent;
+  border: none;
+  padding: 0;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+}
+
+.worship-album-card:hover {
+  transform: translateY(-6px);
+}
+
+.worship-album-card--selected .worship-album-cover-wrap {
+  border-color: var(--worship-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--worship-accent) 35%, transparent),
+    0 16px 40px rgba(0, 0, 0, 0.28);
+}
+
+.worship-album-card--selected .worship-album-title {
+  color: var(--worship-accent);
+}
+
+.worship-album-card:focus-visible {
+  outline: 2px solid var(--worship-accent);
+  outline-offset: 4px;
+  border-radius: 14px;
+}
+
+.worship-album-cover-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--worship-card-bg);
+  border: 1px solid var(--worship-border);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.worship-album-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.worship-album-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.worship-album-card:hover .worship-album-overlay {
+  opacity: 1;
+}
+
+.worship-album-play-btn {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--worship-accent);
+  color: var(--worship-dark-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.3s ease;
+}
+
+.worship-album-play-btn:hover {
+  transform: scale(1.1);
+}
+
+.worship-album-meta {
+  flex: 1;
+}
+
+.worship-album-title {
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+  line-height: 1.4;
+}
+
+.worship-album-category {
+  font-size: 0.8rem;
+  color: var(--worship-text-secondary);
+  margin: 0;
+}
+
+/* Album Details */
+.worship-album-panel {
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.worship-album-details {
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 24px;
+  padding: 2rem;
+  display: grid;
+  gap: 1.75rem;
+}
+
+.worship-album-details-head {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+.worship-album-details-cover {
+  width: 100%;
+  border-radius: 18px;
+  object-fit: cover;
+  aspect-ratio: 1 / 1;
+}
+
+.worship-album-details-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.worship-album-details-label {
+  display: inline-block;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--worship-text-secondary);
+}
+
+.worship-album-details-title {
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  margin: 0;
+}
+
+.worship-album-details-subtitle {
+  margin: 0;
+  color: var(--worship-text-secondary);
+}
+
+.worship-album-details-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.worship-album-details-play,
+.worship-album-link {
+  padding: 0.9rem 1.35rem;
+  border-radius: 999px;
+  font-weight: 700;
+  cursor: pointer;
+  text-decoration: none;
+  transition: filter 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  font-size: 0.875rem;
+}
+
+.worship-album-details-play {
+  border: none;
+  background: var(--worship-accent);
+  color: var(--worship-dark-bg);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.worship-album-link--ghost {
+  background: transparent;
+  color: var(--worship-text-primary);
+  border: 1px solid var(--worship-border);
+}
+
+.worship-album-details-play:hover,
+.worship-album-link--ghost:hover {
+  filter: brightness(1.08);
+  border-color: var(--worship-accent);
+  color: var(--worship-accent);
+}
+
+.worship-album-details--empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  min-height: 220px;
+  text-align: center;
+  color: var(--worship-text-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed var(--worship-border);
+  border-radius: 24px;
+  padding: 2rem;
+}
+
+.worship-album-details-tracklist {
+  display: grid;
+  gap: 1rem;
+}
+
+.worship-album-details-tracklist-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.worship-album-details-tracklist-header h3 {
+  margin: 0;
+  font-size: 1.1rem;
+  color: var(--worship-text-primary);
+}
+
+.worship-album-details-loading {
+  color: var(--worship-text-secondary);
+  font-size: 0.95rem;
+}
+
+.worship-track-item {
+  width: 100%;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.4rem;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--worship-text-primary);
+  cursor: pointer;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+  text-align: left;
+  position: relative;
+}
+
+.worship-track-item-index {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--worship-text-secondary);
+  min-width: 1.75rem;
+}
+
+.worship-track-item-main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.worship-track-item-badge {
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 0.2rem 0.45rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--worship-accent) 18%, transparent);
+  color: var(--worship-accent);
+  font-weight: 700;
+}
+
+.worship-track-item:hover {
+  transform: translateY(-2px);
+  border-color: var(--worship-accent);
+  background: rgba(69, 135, 135, 0.12);
+}
+
+.worship-track-item--active {
+  background: linear-gradient(135deg, rgba(69, 135, 135, 0.2), rgba(69, 135, 135, 0.12));
+  border-color: var(--worship-accent);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+.worship-track-item--active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-top-left-radius: 18px;
+  border-bottom-left-radius: 18px;
+  background: var(--worship-accent);
+}
+
+.worship-track-item-title {
+  font-weight: 700;
+  line-height: 1.3;
+  min-width: 0;
+  white-space: normal;
+}
+
+.worship-track-item-meta {
+  color: var(--worship-text-secondary);
+  font-size: 0.9rem;
+  min-width: auto;
+  white-space: nowrap;
+  opacity: 0.92;
+}
+
+.worship-album-details-empty {
+  color: var(--worship-text-secondary);
+}
+
+@media (max-width: 900px) {
+  .worship-album-details-head {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Floating Player */
+.worship-floating-player {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: var(--worship-card-bg);
+  border-top: 1px solid var(--worship-border);
+  backdrop-filter: blur(8px);
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  overflow: visible;
+  padding-bottom: env(safe-area-inset-bottom, 0);
+}
+
+.worship-player-visualizer {
+  width: 100%;
+  height: 40px;
+  overflow: hidden;
+  border-bottom: 1px solid var(--worship-border);
+}
+
+.worship-visualizer-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(2px, 0.35vw, 4px);
+  width: 100%;
+  height: 100%;
+  padding: 6px 14px;
+  box-sizing: border-box;
+}
+
+.worship-visualizer-bar {
+  --bar-level: 0.18;
+  flex: 1;
+  max-width: 7px;
+  height: calc(var(--bar-level) * 100%);
+  min-height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--worship-accent) 70%, #ffffff 30%) 0%,
+    var(--worship-accent) 100%
+  );
+  opacity: 0.9;
+  transform-origin: bottom center;
+  transition: height 0.07s ease-out;
+  will-change: height;
+}
+
+.worship-player-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  min-height: 0;
+}
+
+.worship-player-track-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+  min-width: 200px;
+}
+
+.worship-player-cover-mini {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.worship-player-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.worship-player-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.worship-player-meta {
+  font-size: 0.75rem;
+  color: var(--worship-text-secondary);
+}
+
+.worship-player-buttons {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.worship-player-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: transparent;
+  border: 1px solid var(--worship-border);
+  color: var(--worship-text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.worship-player-btn:hover:not(:disabled) {
+  background: var(--worship-accent);
+  color: var(--worship-dark-bg);
+  border-color: var(--worship-accent);
+}
+
+.worship-player-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.worship-player-btn--play {
+  background: var(--worship-accent);
+  color: var(--worship-dark-bg);
+  border-color: var(--worship-accent);
+}
+
+.worship-player-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.worship-player-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  font-size: 0.75rem;
+  padding: 0.45rem 0.85rem;
+  background: rgba(56, 189, 248, 0.1);
+  color: var(--worship-accent);
+  border: 1px solid var(--worship-accent);
+  border-radius: 999px;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: all 0.3s ease;
+}
+
+.worship-player-link:hover {
+  background: var(--worship-accent);
+  color: var(--worship-dark-bg);
+}
+
+/* Lyrics Panel */
+.worship-lyrics-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 50;
+  animation: worship-fade-in 0.3s ease;
+}
+
+.worship-lyrics-panel {
+  position: fixed;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  width: min(500px, 90vw);
+  background: var(--worship-dark-bg);
+  border-left: 1px solid var(--worship-border);
+  z-index: 51;
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  animation: worship-slide-in 0.3s ease;
+}
+
+@keyframes worship-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes worship-slide-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+.worship-lyrics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5rem;
+  border-bottom: 1px solid var(--worship-border);
+  position: sticky;
+  top: 0;
+  background: var(--worship-dark-bg);
+  z-index: 52;
+}
+
+.worship-lyrics-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.worship-lyrics-close {
+  background: transparent;
+  border: none;
+  color: var(--worship-text-secondary);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.worship-lyrics-close:hover {
+  color: var(--worship-accent);
+}
+
+.worship-lyrics-content {
+  flex: 1;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.worship-lyrics-cover-wrap {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.worship-lyrics-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.worship-lyrics-meta {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.worship-lyrics-category,
+.worship-lyrics-year {
+  font-size: 0.85rem;
+  color: var(--worship-text-secondary);
+}
+
+.worship-lyrics-streaming {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.worship-stream-link {
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: 600;
+  text-align: center;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.worship-stream-link--spotify {
+  background: #1DB954;
+  color: white;
+}
+
+.worship-stream-link--spotify:hover {
+  opacity: 0.9;
+}
+
+.worship-stream-link--apple {
+  background: transparent;
+  color: var(--worship-accent);
+  border-color: var(--worship-accent);
+}
+
+.worship-stream-link--apple:hover {
+  background: var(--worship-accent);
+  color: var(--worship-dark-bg);
+}
+
+.worship-lyrics-text {
+  flex: 1;
+}
+
+.worship-lyrics-heading {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.worship-lyrics-body {
+  font-size: 0.9rem;
+  line-height: 1.8;
+  color: var(--worship-text-secondary);
+  white-space: pre-line;
+}
+
+/* Command Palette */
+.worship-cmd-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 60;
+  animation: worship-fade-in 0.2s ease;
+}
+
+.worship-cmd-palette {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(600px, 90vw);
+  max-height: 70vh;
+  background: var(--worship-card-bg);
+  border: 1px solid var(--worship-border);
+  border-radius: 12px;
+  z-index: 61;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: worship-cmd-pop 0.3s ease;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+@keyframes worship-cmd-pop {
+  from {
+    transform: translate(-50%, -50%) scale(0.95);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+.worship-cmd-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem;
+  border-bottom: 1px solid var(--worship-border);
+  background: var(--worship-dark-bg);
+}
+
+.worship-cmd-input-icon {
+  color: var(--worship-text-secondary);
+  flex-shrink: 0;
+}
+
+.worship-cmd-input {
+  flex: 1;
+  background: transparent;
+  border: none;
+  color: var(--worship-text-primary);
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.worship-cmd-input::placeholder {
+  color: var(--worship-text-secondary);
+}
+
+.worship-cmd-results {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.5rem 0;
+}
+
+.worship-cmd-result {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: transparent;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  color: var(--worship-text-primary);
+}
+
+.worship-cmd-result:hover {
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.worship-cmd-result-cover {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.worship-cmd-result-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.worship-cmd-result-title {
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.worship-cmd-result-category {
+  font-size: 0.75rem;
+  color: var(--worship-text-secondary);
+}
+
+.worship-cmd-empty {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--worship-text-secondary);
+  font-size: 0.9rem;
+}
+
+.worship-cmd-hint {
+  padding: 0.75rem 1rem;
+  font-size: 0.75rem;
+  color: var(--worship-text-secondary);
+  border-top: 1px solid var(--worship-border);
+  background: var(--worship-dark-bg);
+  text-align: right;
+}
+
+.worship-cmd-hint kbd {
+  background: var(--worship-border);
+  padding: 0.25rem 0.5rem;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+/* Loading skeleton */
+.worship-catalog-loading__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.worship-catalog-skeleton {
+  aspect-ratio: 1;
+  border-radius: 12px;
+  background: linear-gradient(
+    110deg,
+    rgba(255, 255, 255, 0.04) 8%,
+    rgba(255, 255, 255, 0.1) 18%,
+    rgba(255, 255, 255, 0.04) 33%
+  );
+  background-size: 200% 100%;
+  animation: worship-shimmer 1.4s linear infinite;
+}
+
+@keyframes worship-shimmer {
+  to { background-position-x: -200%; }
+}
+
+/* Light theme */
+.light .worship-modern {
+  --worship-dark-bg: var(--bg-primary, #f5f7f9);
+  --worship-card-bg: #ffffff;
+  --worship-border: rgba(15, 23, 42, 0.1);
+  --worship-text-primary: var(--text-primary, #0f172a);
+  --worship-text-secondary: var(--text-secondary, rgba(15, 23, 42, 0.65));
+}
+
+.light .worship-album-details,
+.light .worship-floating-player,
+.light .worship-cmd-palette {
+  background: #ffffff;
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+.light .worship-track-item {
+  background: rgba(15, 23, 42, 0.02);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+.light .worship-track-item--active {
+  background: color-mix(in srgb, var(--worship-accent) 12%, #ffffff);
+}
+
+/* Scrollbar styling */
+.worship-lyrics-panel::-webkit-scrollbar,
+.worship-cmd-results::-webkit-scrollbar {
+  width: 8px;
+}
+
+.worship-lyrics-panel::-webkit-scrollbar-track,
+.worship-cmd-results::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.worship-lyrics-panel::-webkit-scrollbar-thumb,
+.worship-cmd-results::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.3);
+  border-radius: 4px;
+}
+
+.worship-lyrics-panel::-webkit-scrollbar-thumb:hover,
+.worship-cmd-results::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.5);
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .worship-modern-main {
+    padding-bottom: calc(8.25rem + env(safe-area-inset-bottom, 0));
+  }
+
+  .worship-player-controls {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      'track track'
+      'links buttons';
+    gap: 0.65rem 0.75rem;
+    padding: 0.75rem 1rem;
+    align-items: center;
+  }
+
+  .worship-player-track-info {
+    grid-area: track;
+    width: 100%;
+    min-width: 0;
+  }
+
+  .worship-player-links {
+    grid-area: links;
+    justify-self: start;
+  }
+
+  .worship-player-buttons {
+    grid-area: buttons;
+    justify-self: end;
+    flex-shrink: 0;
+  }
+
+  .worship-lyrics-panel {
+    width: 100%;
+  }
+
+  .worship-cmd-palette {
+    width: calc(100vw - 2rem);
+  }
+
+  .worship-filter-buttons {
+    gap: 0.5rem;
+  }
+
+  .worship-filter-btn {
+    padding: 0.5rem 1rem;
+    font-size: 0.75rem;
+  }
+}

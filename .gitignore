@@ -19,6 +19,7 @@ node_modules/
 
 # Misc
 .DS_Store
+._*
 *.pem
 
 # Debug
@@ -39,3 +40,4 @@ next-env.d.ts
 
 .vercel
 .env*.local
+.env*

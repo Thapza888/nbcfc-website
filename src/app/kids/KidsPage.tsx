@@ -2,12 +2,12 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Baby, HeartPulse, Heart, Church, MessageCircle, Star } from 'lucide-react';
+import { Baby, HeartPulse, Heart, Church, MessageCircle, Star, Clock } from 'lucide-react';
 import { LegoButton, LegoCard, StudDivider } from '../../components/Common/LegoComponents/LegoComponents';
 import KidsScriptureSplit from '../../components/Kids/KidsScriptureSplit';
 import KidsFloatingPromo from '../../components/Kids/KidsFloatingPromo';
 import KidsAmbientLego from '../../components/Kids/KidsAmbientLego';
-import './Kids.css';
+import '../../pages/Kids/Kids.css';
 
 const KIDS_WHATSAPP_URL = 'https://wa.me/27824888582?text=Hi';
 const KIDS_CONTACT_IMAGE =
@@ -148,6 +148,44 @@ export default function KidsPage() {
             </section>
 
             <KidsScriptureSplit />
+
+            <StudDivider color="blue" />
+
+            {/* Check-In Times */}
+            <section id="check-in-times" className="kids-times-section" aria-labelledby="kids-times-heading">
+                <div className="kids-section-container">
+                    <motion.div
+                        initial="hidden"
+                        whileInView="visible"
+                        viewport={{ once: true, margin: '-100px' }}
+                        variants={fadeIn}
+                        className="kids-times-card"
+                    >
+                        <Clock size={48} className="kids-times-icon" aria-hidden="true" />
+                        <h2 id="kids-times-heading" className="kids-times-title">
+                            Check-In Times
+                        </h2>
+                        <p className="kids-times-subtitle">
+                            NBCFC Kids is open every Sunday. Arrive a few minutes early so your child can check in, receive a matching security tag, and get settled.
+                        </p>
+                        <div className="kids-times-grid" role="list" aria-label="Sunday check-in times">
+                            <div className="kids-times-item" role="listitem">
+                                <span className="kids-times-item-service">AM 1</span>
+                                <span className="kids-times-item-open">8:00 AM</span>
+                            </div>
+                            <div className="kids-times-item" role="listitem">
+                                <span className="kids-times-item-service">AM 2</span>
+                                <span className="kids-times-item-open">10:10 AM</span>
+                            </div>
+                            <div className="kids-times-item" role="listitem">
+                                <span className="kids-times-item-service">PM</span>
+                                <span className="kids-times-item-open">4:30 PM</span>
+                            </div>
+                        </div>
+                        <span className="kids-times-tz">SAST · Sundays</span>
+                    </motion.div>
+                </div>
+            </section>
 
             <StudDivider color="red" />
 

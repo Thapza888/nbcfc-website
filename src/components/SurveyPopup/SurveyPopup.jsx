@@ -4,16 +4,34 @@ import React, { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
 import './SurveyPopup.css';
 
-export default function SurveyPopup({ delay = 5000 }) {
+const SURVEY_DISMISSED_KEY = 'nbcfc-beyond-survey-dismissed';
+const SURVEY_PATH = '/Beyond-survey';
+
+export default function SurveyPopup({ delay = 8000 }) {
   const [visible, setVisible] = useState(false);
 
+  const dismissPopup = useCallback(() => {
+    try {
+      sessionStorage.setItem(SURVEY_DISMISSED_KEY, '1');
+    } catch {
+      // ignore
+    }
+    setVisible(false);
+  }, []);
+
   useEffect(() => {
+    try {
+      if (sessionStorage.getItem(SURVEY_DISMISSED_KEY)) return;
+    } catch {
+      // sessionStorage unavailable — still allow popup
+    }
+
     const t = setTimeout(() => setVisible(true), delay);
     return () => clearTimeout(t);
   }, [delay]);
 
-  const handleClose = useCallback(() => setVisible(false), []);
-  const handleTake = useCallback(() => setVisible(false), []);
+  const handleClose = useCallback(() => dismissPopup(), [dismissPopup]);
+  const handleTake = useCallback(() => dismissPopup(), [dismissPopup]);
 
   useEffect(() => {
     if (!visible) return;
@@ -27,15 +45,23 @@ export default function SurveyPopup({ delay = 5000 }) {
   if (!visible) return null;
 
   return (
-    <div className="survey-popup-overlay" role="dialog" aria-modal="true" aria-label="Series survey invitation">
-      <div className="survey-popup">
+    <div
+      className="survey-popup-overlay"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Beyond Conference survey invitation"
+      onClick={handleClose}
+    >
+      <div className="survey-popup" onClick={(e) => e.stopPropagation()}>
         <button className="survey-popup-close" onClick={handleClose} aria-label="Close survey invitation">×</button>
         <div className="survey-popup-content">
-          <h3 className="survey-popup-title">Share your feedback — Series survey</h3>
-          <p className="survey-popup-desc">Help us improve future sermon series. The survey takes about 2 minutes and your responses are anonymous.</p>
+          <h3 className="survey-popup-title">Share your Beyond Conference feedback</h3>
+          <p className="survey-popup-desc">
+            Help us improve next year&apos;s conference. The survey takes about 5 minutes.
+          </p>
 
           <div className="survey-popup-actions">
-            <Link href="/SeriesDiscussionsSurvey" className="survey-popup-cta" onClick={handleTake}>
+            <Link href={SURVEY_PATH} className="survey-popup-cta" onClick={handleTake}>
               Take the Survey
             </Link>
 

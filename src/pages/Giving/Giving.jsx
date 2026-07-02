@@ -10,13 +10,14 @@ const fadeUp = {
   animate: { opacity: 1, y: 0, transition: { duration: 0.65, ease: 'easeOut' } },
 };
 
-const PAYFAST_URL = 'https://payment.payfast.io/eng/process/payment/716ce109-5110-460d-8c3c-5fba3ff01064';
+/** NBCFC PayFast payment page (PayFast Network short link) */
+const PAYFAST_URL = 'https://payf.st/3suye';
 const SNAPSCAN_URL = 'https://pos.snapscan.io/qr/PXMP4148';
 const PAYFAST_LOGO = 'https://payment.payfast.io/eng/images/payfast-network-logo.png';
 const SNAPSCAN_LOGO = 'https://pos.snapscan.io/images/qr/titlebar_logo.png';
 
 const HERO_IMAGE =
-  'https://res.cloudinary.com/drto6ifro/image/upload/v1728909814/1E6A4724_portrait_jwofmz.webp';
+  'https://res.cloudinary.com/dzqygyvhx/image/upload/v1780559205/1E6A7406_vll1dv.jpg';
 
 const BANKING = {
   bank: 'FNB',
@@ -63,7 +64,6 @@ const IMPACT_AREAS = [
 const QUICK_LINKS = [
   { label: 'About NBCFC', href: '/about' },
   { label: 'Events', href: '/events' },
-  { label: 'Watch Live', href: '/streaming' },
   { label: 'Growth Track', href: '/growth-track' },
   { label: 'Small Groups', href: '/small-groups' },
   { label: 'Contact Us', href: '/contact' },
@@ -73,7 +73,7 @@ const ADDITIONAL_RESOURCES = [
   {
     title: 'Budgeting Tool',
     description: 'Download our monthly budget template',
-    href: '/updated%20Monthly%20Budget%20Template.xlsx',
+    href: '/Monthly%20Budget%20Template.xlsx',
     icon: 'budget',
     ariaLabel: 'Download monthly budget template',
     download: true,
@@ -203,6 +203,14 @@ function Giving() {
             <p className="giving__hero-subtitle">
               Your generosity helps us reach people, support ministries, and make a difference in our community and beyond.
             </p>
+            <div className="giving__hero-actions">
+              <a href="#give-online" className="giving__hero-btn giving__hero-btn--primary">
+                Give Online
+              </a>
+              <a href="#banking-details" className="giving__hero-btn giving__hero-btn--ghost">
+                Bank transfer
+              </a>
+            </div>
           </motion.div>
         </section>
 
@@ -239,7 +247,6 @@ function Giving() {
             whileInView="animate"
             viewport={{ once: true, amount: 0.1 }}
           >
-            <span className="giving__impact-eyebrow">Your Impact</span>
             <h2 id="giving-impact-title" className="giving__section-title giving__impact-title">Where Your Giving Goes</h2>
             <span className="giving__accent-line giving__accent-line--center" aria-hidden="true" />
             <p className="giving__section-intro giving__impact-intro">
@@ -296,12 +303,13 @@ function Giving() {
             whileInView="animate"
             viewport={{ once: true, amount: 0.1 }}
           >
-            <span className="giving__section-eyebrow">How to Give</span>
-            <h2 id="giving-ways-title" className="giving__section-title">Ways to Give</h2>
-            <span className="giving__accent-line" aria-hidden="true" />
-            <p className="giving__section-intro">
-              Choose the option that works best for you.
-            </p>
+            <div className="giving__section-head">
+              <h2 id="giving-ways-title" className="giving__section-title">Ways to Give</h2>
+              <span className="giving__accent-line giving__accent-line--center" aria-hidden="true" />
+              <p className="giving__section-intro giving__section-intro--center">
+                Choose the option that works best for you.
+              </p>
+            </div>
             <div className="giving__cards">
               <motion.div className="giving__card" variants={fadeUp} whileHover={{ y: -4 }}>
                 <h3 className="giving__card-title">Give Online</h3>
@@ -347,12 +355,13 @@ function Giving() {
             whileInView="animate"
             viewport={{ once: true, amount: 0.15 }}
           >
-            <span className="giving__section-eyebrow">EFT / Direct Transfer</span>
-            <h2 id="giving-banking-title" className="giving__section-title">Banking Information</h2>
-            <span className="giving__accent-line" aria-hidden="true" />
-            <p className="giving__section-intro">
-              For EFT or direct deposit. Use the reference so we can identify your gift.
-            </p>
+            <div className="giving__section-head">
+              <h2 id="giving-banking-title" className="giving__section-title">Banking Information</h2>
+              <span className="giving__accent-line giving__accent-line--center" aria-hidden="true" />
+              <p className="giving__section-intro giving__section-intro--center">
+                For EFT or direct deposit. Use the reference so we can identify your gift.
+              </p>
+            </div>
             <div className="giving__banking-card">
               <div className="giving__banking-card-header">
                 <span className="giving__banking-card-icon" aria-hidden="true">
@@ -408,12 +417,13 @@ function Giving() {
             whileInView="animate"
             viewport={{ once: true, amount: 0.1 }}
           >
-            <span className="giving__section-eyebrow" style={{ display: 'block', textAlign: 'center' }}>Secure &amp; Easy</span>
-            <h2 id="giving-online-title" className="giving__section-title giving__section-title--center">Give Online</h2>
-            <span className="giving__accent-line giving__accent-line--center" aria-hidden="true" />
-            <p className="giving__section-intro giving__section-intro--center">
-              Choose how you want to give. Secure giving via SnapScan or PayFast.
-            </p>
+            <div className="giving__section-head">
+              <h2 id="giving-online-title" className="giving__section-title">Give Online</h2>
+              <span className="giving__accent-line giving__accent-line--center" aria-hidden="true" />
+              <p className="giving__section-intro giving__section-intro--center">
+                Choose how you want to give. Secure giving via SnapScan or PayFast.
+              </p>
+            </div>
             <div className="giving__payment-cards">
               <motion.div className="giving__payment-card" variants={fadeUp} whileHover={{ y: -4 }}>
                 <img
@@ -492,9 +502,10 @@ function Giving() {
             whileInView="animate"
             viewport={{ once: true, amount: 0.1 }}
           >
-            <span className="giving__section-eyebrow">Grow &amp; Plan</span>
-            <h2 id="giving-resources-title" className="giving__section-title">Additional Resources</h2>
-            <span className="giving__accent-line" aria-hidden="true" />
+            <div className="giving__section-head">
+              <h2 id="giving-resources-title" className="giving__section-title">Additional Resources</h2>
+              <span className="giving__accent-line giving__accent-line--center" aria-hidden="true" />
+            </div>
             <div className="giving__resources">
               {ADDITIONAL_RESOURCES.map(({ title, description, href, icon, ariaLabel, download: isDownload }) => (
                 <motion.a
@@ -541,8 +552,8 @@ function Giving() {
             viewport={{ once: true, amount: 0.1 }}
           >
             <div className="giving__confessions-head">
-              <span className="giving__confessions-eyebrow">Speak life</span>
               <h2 id="giving-confessions-title" className="giving__section-title giving__confessions-title">Confessions for Finances</h2>
+              <span className="giving__accent-line giving__accent-line--center" aria-hidden="true" />
               <p className="giving__confessions-intro">
                 Speak these financial confessions over your life and trust God for abundance and provision.
               </p>
@@ -630,9 +641,10 @@ function Giving() {
             whileInView="animate"
             viewport={{ once: true, amount: 0.2 }}
           >
-            <span className="giving__section-eyebrow" style={{ display: 'block', textAlign: 'center' }}>Transparency &amp; Stewardship</span>
-            <h2 id="giving-overview-title" className="giving__section-title giving__section-title--center">2025 Ministry Overview</h2>
-            <span className="giving__accent-line giving__accent-line--center" aria-hidden="true" />
+            <div className="giving__section-head">
+              <h2 id="giving-overview-title" className="giving__section-title">2025 Ministry Overview</h2>
+              <span className="giving__accent-line giving__accent-line--center" aria-hidden="true" />
+            </div>
             <p className="giving__overview-intro">
               In 2025, our ministry experienced remarkable growth—welcoming new members, launching impactful ministries, and deepening our spiritual reach in the community. With faithful stewardship, we managed tithes, offerings, and building projects transparently, ensuring every resource served God&apos;s purpose. Through mission work, events, and hands-on outreach, we witnessed lives transformed and the love of Christ powerfully demonstrated beyond our walls.
             </p>
@@ -661,9 +673,10 @@ function Giving() {
             whileInView="animate"
             viewport={{ once: true, amount: 0.2 }}
           >
-            <span className="giving__section-eyebrow">Get Connected</span>
-            <h2 id="giving-quick-title" className="giving__section-title">Explore NBCFC</h2>
-            <span className="giving__accent-line" aria-hidden="true" />
+            <div className="giving__section-head">
+              <h2 id="giving-quick-title" className="giving__section-title">Explore NBCFC</h2>
+              <span className="giving__accent-line giving__accent-line--center" aria-hidden="true" />
+            </div>
             <div className="giving__quick-links">
               {QUICK_LINKS.map(({ label, href }) => (
                 <a key={label} href={href} className="giving__quick-link">{label}</a>

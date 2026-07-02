@@ -35,14 +35,17 @@ export default function YouthExperience() {
             </div>
           </div>
 
-          <div className="youth-418__bento-tile reveal-up" style={{ transitionDelay: '200ms' }}>
-            <div className="youth-418__bento-media">
+          <div
+            className="youth-418__bento-tile youth-418__bento-tile--fit reveal-up"
+            style={{ transitionDelay: '200ms' }}
+          >
+            <div className="youth-418__bento-media youth-418__bento-media--contain">
               <YouthFillImage
                 src={EXPERIENCE_COMMUNITY_IMAGE}
                 alt="418 Youth community"
                 sizes={YOUTH_IMAGE_SIZES.bentoSmall}
                 quality={90}
-                objectPosition="center 25%"
+                objectFit="contain"
               />
             </div>
             <div className="youth-418__bento-overlay" aria-hidden="true" />

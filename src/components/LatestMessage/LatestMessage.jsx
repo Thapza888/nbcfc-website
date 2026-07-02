@@ -3,20 +3,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { sermonThumbnailAlt } from '../../lib/image-alt';
 import './LatestMessage.css';
 
-const LATEST_SERMON_KEYWORD = 'Sunday Celebration | NBCFC';
-const PREFERRED_LATEST_VIDEO_ID = 'Uh1WWmkOVx0';
-const SERMON_EXCLUDE_PATTERNS = ['#', 'worship', 'experience easter', 'trailer', 'teaser', 'announcement'];
-
-const FALLBACK_LATEST = {
-  title: 'Latest sermon from NBCFC',
-  description:
-    'Watch the newest Sunday Celebration message as soon as it is available on our YouTube channel.',
-  publishedAt: '',
-  videoUrl: '/sermons',
-  thumbnail: '',
-};
+const PREFERRED_LATEST_VIDEO_ID = '-A4LAdHTPeY';
 
 const PLACEHOLDER_THUMB =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'%3E%3Crect fill='%23e5e7eb' width='640' height='360'/%3E%3C/svg%3E";
@@ -56,64 +46,21 @@ function getThumbnailCandidates(video) {
   return [PLACEHOLDER_THUMB];
 }
 
-function matchesLegacyKeyword(title) {
-  return (title || '').toLowerCase().includes(LATEST_SERMON_KEYWORD.toLowerCase());
-}
-
-function isLikelySermonTitle(title) {
-  const normalizedTitle = (title || '').toLowerCase();
-  if (!normalizedTitle) return false;
-  if (SERMON_EXCLUDE_PATTERNS.some((pattern) => normalizedTitle.includes(pattern))) return false;
-
-  return (
-    normalizedTitle.includes('pastor') ||
-    normalizedTitle.includes('apostle') ||
-    normalizedTitle.includes(' ps ') ||
-    normalizedTitle.startsWith('ps ') ||
-    normalizedTitle.includes('|')
-  );
-}
-
-function pickLatestSermon(videos) {
-  if (!Array.isArray(videos) || videos.length === 0) return null;
-
-  const preferredMatch = videos.find((video) => {
-    if (!video) return false;
-    if (video.id === PREFERRED_LATEST_VIDEO_ID) return true;
-    return (video.videoUrl || '').includes(PREFERRED_LATEST_VIDEO_ID);
-  });
-  if (preferredMatch) return preferredMatch;
-
-  const exactMatch = videos.find((video) => matchesLegacyKeyword(video?.title));
-  if (exactMatch) return exactMatch;
-
-  const sermonLike = videos.find((video) => isLikelySermonTitle(video?.title));
-  if (sermonLike) return sermonLike;
-
-  return videos[0] || null;
-}
+const LATEST_SERMON = {
+  id: PREFERRED_LATEST_VIDEO_ID,
+  title: 'Sunday Celebration | NBCFC',
+  description: '',
+  publishedAt: '2026-06-28',
+  videoUrl: 'https://www.youtube.com/watch?v=-A4LAdHTPeY',
+  thumbnail: 'https://i.ytimg.com/vi/-A4LAdHTPeY/maxresdefault.jpg',
+};
 
 export default function LatestMessage() {
-  const [latest, setLatest] = useState(null);
-  const [hasLoaded, setHasLoaded] = useState(false);
   const [thumbIndex, setThumbIndex] = useState(0);
   /** Ignore duplicate onError for the same thumbnail URL (avoids skipping past a working fallback). */
   const lastFailedThumbUrlRef = useRef(null);
 
-  useEffect(() => {
-    // Update to the latest sermon details
-    setLatest({
-      id: PREFERRED_LATEST_VIDEO_ID,
-      title: 'Sunday Celebration',
-      description: '',
-      publishedAt: '',
-      videoUrl: 'https://youtu.be/Uh1WWmkOVx0',
-      thumbnail: 'https://i.ytimg.com/vi/Uh1WWmkOVx0/maxresdefault.jpg',
-    });
-    setHasLoaded(true);
-  }, []);
-
-  const displayVideo = latest || FALLBACK_LATEST;
+  const displayVideo = LATEST_SERMON;
   const thumbnailCandidates = getThumbnailCandidates(displayVideo);
   const safeThumbIndex = Math.min(thumbIndex, thumbnailCandidates.length - 1);
   const thumbUrl = thumbnailCandidates[safeThumbIndex] || PLACEHOLDER_THUMB;
@@ -130,42 +77,6 @@ export default function LatestMessage() {
     lastFailedThumbUrlRef.current = null;
   }, [videoIdentityKey]);
 
-  if (!hasLoaded) {
-    return (
-      <section className="latest-message" aria-label="Latest sermon highlight">
-        <div className="latest-message__container container">
-          <div className="latest-sermon-card">
-            <div className="latest-sermon-card__media" aria-hidden="true">
-              <Image
-                src={PLACEHOLDER_THUMB}
-                alt=""
-                className="latest-sermon-card__media-img"
-                fill
-                sizes="(max-width: 768px) 100vw, 50vw"
-                unoptimized
-              />
-            </div>
-
-            <div className="latest-sermon-card__content">
-              <div className="latest-sermon-card__meta">
-                <span className="latest-sermon-card__label">
-                  Latest Message
-                </span>
-                <span className="latest-sermon-card__date">Loading latest sermon...</span>
-              </div>
-
-              <h3 className="latest-sermon-card__title">Fetching the newest Sunday Celebration message</h3>
-
-              <p className="latest-sermon-card__description">
-                We are pulling the newest sermon directly from the NBCFC YouTube RSS feed.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-    );
-  }
-
   const title = displayVideo.title;
   const description = displayVideo.description;
   const dateLabel = formatDate(displayVideo.publishedAt);
@@ -177,10 +88,10 @@ export default function LatestMessage() {
       <Image
         key={thumbUrl}
         src={thumbUrl}
-        alt="Thumbnail for the latest NBCFC message"
+        alt={sermonThumbnailAlt(displayVideo.title)}
         className="latest-sermon-card__media-img"
         fill
-        sizes="(max-width: 768px) 100vw, 50vw"
+        sizes="(max-width: 768px) 100vw, (max-width: 1240px) 60vw, 700px"
         priority
         unoptimized
         onError={() => {
@@ -203,7 +114,7 @@ export default function LatestMessage() {
   );
 
   return (
-    <section className="latest-message" aria-label="Latest sermon highlight">
+    <section id="latest-message" className="latest-message" aria-label="Latest sermon highlight">
       <div className="latest-message__container container">
         <div className="latest-sermon-card">
           {isExternal ? (

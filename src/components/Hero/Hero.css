@@ -83,6 +83,16 @@
   transform: translateZ(0);
 }
 
+.hero__fallback {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(135deg, #0d1f1f 0%, #141c24 30%, #1a1520 60%, #0d1117 100%),
+    radial-gradient(circle at 30% 50%, rgba(69, 135, 134, 0.3) 0%, transparent 60%),
+    radial-gradient(circle at 70% 80%, rgba(93, 156, 126, 0.2) 0%, transparent 50%);
+  z-index: 0;
+}
+
 .hero__content {
   position: relative;
   z-index: 2 !important;

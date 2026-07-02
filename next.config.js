@@ -37,12 +37,24 @@ const nextConfig = {
     // your project has type errors. This is not recommended.
     ignoreBuildErrors: true,
   },
+  async headers() {
+    return [
+      {
+        source: '/sw.js',
+        headers: [
+          { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' },
+          { key: 'Service-Worker-Allowed', value: '/' },
+        ],
+      },
+    ];
+  },
   async redirects() {
     return [
+      { source: '/manifest.json', destination: '/manifest.webmanifest', permanent: false },
       { source: '/new-believer', destination: '/new-believers', permanent: true },
       { source: '/newbelievers', destination: '/new-believers', permanent: true },
       { source: '/NewBelievers', destination: '/new-believers', permanent: true },
-      { source: '/NewBelievers/NewBelievers', destination: '/new-believers', permanent: true },
+      { source: '/SeriesDiscussionsSurvey', destination: '/Beyond-survey', permanent: true },
     ];
   },
 }

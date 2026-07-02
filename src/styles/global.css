@@ -1,6 +1,4 @@
-/* Global styles */
-/* Import Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+/* Global styles — Montserrat & Poppins loaded via next/font in app/layout.tsx */
 
 /* Tailwind entrypoints (safe to keep at top; if Tailwind not installed, these lines are ignored by the browser) */
 @tailwind base;
@@ -15,7 +13,7 @@
 }
 
 body {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-poppins), 'Poppins', sans-serif;
   margin: 0;
   padding: 0;
   background-color: var(--bg-primary);
@@ -27,12 +25,12 @@ body {
 
 /* Global Typography */
 h1, h2, h3, h4, h5, h6 {
-  font-family: 'Montserrat', sans-serif;
+  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
   font-weight: 700;
 }
 
 p, span, div, a {
-  font-family: 'Poppins', sans-serif;
+  font-family: var(--font-poppins), 'Poppins', sans-serif;
 }
 
 /* Elevation Church-Inspired Responsive System */
@@ -106,15 +104,6 @@ html, body {
   overflow-x: hidden;
 }
 
-/* Global Button Border Radius - All buttons must have 10px border-radius */
-button,
-input[type="button"],
-input[type="submit"],
-a[class*="btn"]:not([class*="dropdown"]):not([class*="menu"]),
-a[class*="button"]:not([class*="dropdown"]):not([class*="menu"]),
-[class*="btn"]:not([class*="dropdown"]):not([class*="menu"]):not([class*="card"]):not([class*="container"]),
-[class*="button"]:not([class*="dropdown"]):not([class*="menu"]):not([class*="card"]):not([class*="container"]) {
-  border-radius: 10px !important;
-}
+
 
 /* Add more global styles as needed */

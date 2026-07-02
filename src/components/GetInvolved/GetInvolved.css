@@ -570,23 +570,6 @@ html.dark .get-involved__stay-connected,
   }
 }
 
-@media (max-width: 900px) {
-  .get-involved__cards {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-}
-
-@media (min-width: 641px) and (max-width: 1023px) {
-  .get-involved__intro {
-    margin-bottom: clamp(1.5rem, 4vw, 2rem);
-  }
-
-  .get-involved__cards {
-    margin-bottom: clamp(1.5rem, 4vw, 2.5rem);
-  }
-}
-
 @media (max-width: 768px) {
   .get-involved {
     padding-bottom: clamp(2rem, 5vw, 3rem);

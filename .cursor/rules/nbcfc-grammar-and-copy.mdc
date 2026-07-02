@@ -1,0 +1,25 @@
+---
+description: Fix user grammar in NBCFC copy; use proper English and say when you corrected it
+alwaysApply: true
+---
+
+# NBCFC grammar and copy (user preference)
+
+When the user supplies **website copy**, **headings**, **labels**, **CTAs**, **alt text**, **commit messages** (if they ask you to write them), or other **published English text** for this workspace:
+
+## Always do
+
+1. **Use proper English** — correct spelling, grammar, punctuation, and natural phrasing for a professional church website.
+2. **Fix poor grammar silently in the implementation** — apply the corrected wording in code/content files without leaving errors in the shipped text.
+3. **Tell the user when you changed their wording for grammar or clarity** — briefly note what you fixed (e.g. “Changed ‘In June at NBCFC’ → ‘This Sunday at NBCFC’” or “Corrected spelling: grammar, not ‘grammer’”). Keep this note short; do not lecture.
+4. **Preserve intent** — do not rewrite marketing meaning unless clarity requires a small tweak; ask if a change would alter doctrine, dates, or facts.
+
+## Scope
+
+- Applies to **English user-facing strings** and docs the user asks you to write or edit.
+- Does **not** require commenting on every casual chat message from the user — only when their text is being **used in the product** or they explicitly ask for grammar help.
+
+## Tone
+
+- Professional, warm, clear — aligned with NBCFC (not overly formal, not slang).
+- Title case or uppercase only when existing component styles already dictate it (e.g. kickers with `text-transform: uppercase`).

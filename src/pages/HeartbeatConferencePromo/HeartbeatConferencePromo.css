@@ -1,0 +1,1123 @@
+/* Heartbeat Conference Promo hero — poster-led editorial direction */
+
+html:has(.heartbeat-conference) {
+  scroll-padding-top: clamp(5rem, 10vw, 6.5rem);
+}
+
+.heartbeat-conference {
+  --heartbeat-paper: #f5ede1;
+  --heartbeat-paper-deep: #eadfce;
+  --heartbeat-ink: #111111;
+  --heartbeat-ink-soft: rgba(17, 17, 17, 0.72);
+  --heartbeat-pink: #f8b4db;
+  --heartbeat-pink-deep: #d96eb8;
+  --heartbeat-blue: #6f95b6;
+  --heartbeat-blue-deep: #314866;
+  --heartbeat-blue-soft: #507396;
+  --heartbeat-white: #fffaf5;
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: clip;
+  background:
+    radial-gradient(circle at top left, rgba(239, 127, 209, 0.16) 0%, transparent 28%),
+    radial-gradient(circle at 100% 0%, rgba(111, 149, 182, 0.18) 0%, transparent 26%),
+    linear-gradient(180deg, var(--heartbeat-paper) 0%, var(--heartbeat-paper-deep) 100%);
+  color: var(--heartbeat-ink);
+}
+
+.heartbeat-conference__hero {
+  position: relative;
+  padding: clamp(4.25rem, 9vw, 7rem) 0 clamp(2.5rem, 6vw, 4.25rem);
+  isolation: isolate;
+}
+
+.heartbeat-conference__hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.heartbeat-conference__hero-paper,
+.heartbeat-conference__hero-art,
+.heartbeat-conference__hero-pink-ribbon,
+.heartbeat-conference__hero-blue-slope,
+.heartbeat-conference__hero-grain {
+  position: absolute;
+}
+
+.heartbeat-conference__hero-paper {
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgba(255, 250, 245, 0.95) 0%, rgba(245, 237, 225, 0.94) 100%),
+    radial-gradient(circle at 20% 30%, rgba(0, 0, 0, 0.02) 0%, transparent 32%);
+}
+
+.heartbeat-conference__hero-art {
+  right: -8%;
+  top: clamp(2rem, 7vw, 4rem);
+  width: min(60vw, 920px);
+  aspect-ratio: 16 / 10;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  border-radius: 0;
+  box-shadow: 0 26px 50px rgba(49, 72, 102, 0.12);
+  opacity: 0.34;
+  transform: rotate(-4deg);
+}
+
+.heartbeat-conference__hero-pink-ribbon {
+  top: 18%;
+  right: -10%;
+  width: min(54vw, 820px);
+  height: min(20vw, 250px);
+  background:
+    linear-gradient(135deg, rgba(239, 127, 209, 0.92) 0%, rgba(217, 110, 184, 0.86) 100%);
+  transform: rotate(7deg);
+  opacity: 0.24;
+}
+
+.heartbeat-conference__hero-blue-slope {
+  left: -6%;
+  right: -10%;
+  bottom: 0;
+  height: min(18vw, 240px);
+  background: linear-gradient(135deg, rgba(80, 115, 150, 0.94) 0%, rgba(49, 72, 102, 0.98) 100%);
+  clip-path: polygon(0 44%, 100% 0, 100% 100%, 0 100%);
+  opacity: 0.96;
+}
+
+.heartbeat-conference__hero-grain {
+  inset: 0;
+  opacity: 0.16;
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(0, 0, 0, 0.16) 0.6px, transparent 0.6px),
+    radial-gradient(circle at 80% 30%, rgba(0, 0, 0, 0.14) 0.6px, transparent 0.6px),
+    radial-gradient(circle at 50% 70%, rgba(0, 0, 0, 0.12) 0.7px, transparent 0.7px);
+  background-size: 18px 18px, 22px 22px, 16px 16px;
+  mix-blend-mode: multiply;
+}
+
+.heartbeat-conference__hero-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.heartbeat-conference__hero-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.2rem;
+  max-width: 36rem;
+}
+
+.heartbeat-conference__eyebrow {
+  margin: 0;
+  padding: 0.5rem 0.95rem;
+  border-radius: 999px;
+  background: rgba(17, 17, 17, 0.06);
+  border: 1px solid rgba(17, 17, 17, 0.12);
+  color: var(--heartbeat-ink);
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.heartbeat-conference__title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15em;
+  max-width: 10ch;
+  color: var(--heartbeat-ink);
+  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  font-size: clamp(2.8rem, 7.2vw, 6.3rem);
+  font-weight: 900;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  text-transform: uppercase;
+}
+
+.heartbeat-conference__title-script {
+  display: inline-block;
+  color: var(--heartbeat-blue-deep);
+  font-family: 'Times New Roman', Georgia, serif;
+  font-size: 0.62em;
+  font-style: italic;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  transform: translateX(0.08em);
+}
+
+.heartbeat-conference__hero-dates {
+  margin: 0;
+  color: var(--heartbeat-blue-deep);
+  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.heartbeat-conference__lead {
+  margin: 0;
+  max-width: 58ch;
+  color: var(--heartbeat-ink-soft);
+  font-size: clamp(1rem, 1.9vw, 1.13rem);
+  line-height: 1.8;
+}
+
+.heartbeat-conference__venue-line {
+  margin: 0;
+  max-width: 58ch;
+  color: var(--heartbeat-ink-soft);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.heartbeat-conference__hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 40rem;
+}
+
+.heartbeat-conference__hero-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.85rem 1.5rem;
+  border-radius: 999px;
+  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  font-size: 0.82rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.heartbeat-conference__hero-btn--primary {
+  background: var(--heartbeat-blue-deep);
+  color: var(--heartbeat-white);
+  border: 1px solid var(--heartbeat-blue-deep);
+}
+
+.heartbeat-conference__hero-btn--secondary {
+  background: transparent;
+  color: var(--heartbeat-ink);
+  border: 1px solid rgba(17, 17, 17, 0.2);
+}
+
+.heartbeat-conference__meta-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  width: 100%;
+  max-width: 40rem;
+  padding-top: 0.5rem;
+}
+
+.heartbeat-conference__meta-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-height: 104px;
+  padding: 1rem 1.1rem;
+  border: 1px solid rgba(17, 17, 17, 0.1);
+  background: rgba(255, 250, 245, 0.82);
+  box-shadow: 0 18px 30px rgba(17, 17, 17, 0.06);
+}
+
+.heartbeat-conference__meta-card--soft {
+  background: linear-gradient(135deg, rgba(111, 149, 182, 0.16) 0%, rgba(239, 127, 209, 0.14) 100%);
+}
+
+.heartbeat-conference__meta-label {
+  color: rgba(17, 17, 17, 0.64);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.heartbeat-conference__meta-value {
+  color: var(--heartbeat-ink);
+  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.45;
+}
+
+.heartbeat-conference__meta-value--stacked {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.heartbeat-conference__meta-value--stacked span {
+  font-weight: 700;
+}
+
+.heartbeat-conference__hero-stage {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.heartbeat-conference__poster-frame {
+  position: relative;
+  width: min(100%, 760px);
+  aspect-ratio: 16 / 10;
+  padding: clamp(0.9rem, 2vw, 1.25rem);
+  background: rgba(255, 250, 245, 0.56);
+  box-shadow: 0 28px 65px rgba(49, 72, 102, 0.18);
+  transform: rotate(-1.75deg);
+  overflow: hidden;
+}
+
+.heartbeat-conference__poster-frame::before,
+.heartbeat-conference__poster-frame::after {
+  content: '';
+  position: absolute;
+  inset: auto;
+  pointer-events: none;
+}
+
+.heartbeat-conference__poster-frame::before {
+  top: -16px;
+  left: 30px;
+  width: 28%;
+  height: 18px;
+  background: rgba(111, 149, 182, 0.7);
+  transform: rotate(-3deg);
+}
+
+.heartbeat-conference__poster-frame::after {
+  right: 34px;
+  bottom: -14px;
+  width: 34%;
+  height: 18px;
+  background: rgba(239, 127, 209, 0.42);
+  transform: rotate(4deg);
+}
+
+.heartbeat-conference__poster-image-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 12rem;
+  background: var(--heartbeat-paper);
+}
+
+.heartbeat-conference__poster-image {
+  object-fit: contain;
+  box-shadow: inset 0 0 0 1px rgba(17, 17, 17, 0.08);
+}
+
+/* SECTION HEADERS (SHARED) */
+.heartbeat-conference__section-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 42rem;
+  margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+}
+
+.heartbeat-conference__section-eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--heartbeat-blue-soft);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.heartbeat-conference__section-title {
+  margin: 0 0 1rem;
+  color: var(--heartbeat-ink);
+  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  font-size: clamp(2rem, 4.5vw, 3.25rem);
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+}
+
+.heartbeat-conference__section-lead {
+  margin: 0;
+  color: var(--heartbeat-ink-soft);
+  font-size: clamp(1rem, 1.8vw, 1.125rem);
+  line-height: 1.7;
+}
+
+/* PROMO VIDEO SECTION */
+.heartbeat-conference__video-section,
+.heartbeat-conference__schedule-section,
+.heartbeat-conference__register-section {
+  scroll-margin-top: clamp(5rem, 10vw, 6.5rem);
+}
+
+.heartbeat-conference__video-section {
+  position: relative;
+  padding: clamp(4rem, 8vw, 6rem) 0;
+  background: rgba(234, 223, 206, 0.4);
+  border-top: 1px solid rgba(17, 17, 17, 0.05);
+  border-bottom: 1px solid rgba(17, 17, 17, 0.05);
+}
+
+.heartbeat-conference__video-inner {
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.heartbeat-conference__video-player-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000000;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 24px 50px rgba(49, 72, 102, 0.15);
+  border: 1px solid rgba(17, 17, 17, 0.1);
+}
+
+.heartbeat-conference__video-placeholder {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  margin: 0;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+
+.heartbeat-conference__video-thumbnail {
+  position: absolute;
+  inset: 0;
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: contain;
+  background-color: #000;
+  filter: brightness(0.85);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.heartbeat-conference__video-placeholder:hover .heartbeat-conference__video-thumbnail {
+  transform: scale(1.03);
+}
+
+.heartbeat-conference__video-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgba(17, 17, 17, 0.5) 100%);
+}
+
+.heartbeat-conference__play-btn {
+  position: relative;
+  z-index: 2;
+  width: clamp(4.5rem, 8vw, 6rem);
+  height: clamp(4.5rem, 8vw, 6rem);
+  border-radius: 50%;
+  background: var(--heartbeat-white);
+  color: var(--heartbeat-blue-deep);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+  pointer-events: none;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, color 0.3s ease;
+}
+
+.heartbeat-conference__video-placeholder:hover .heartbeat-conference__play-btn {
+  transform: scale(1.1);
+  background: var(--heartbeat-pink);
+  color: var(--heartbeat-white);
+}
+
+.heartbeat-conference__play-icon {
+  width: 2.25rem;
+  height: 2.25rem;
+  transform: translateX(2px);
+}
+
+.heartbeat-conference__video-iframe-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.heartbeat-conference__video-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.heartbeat-conference__inline-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem 1.5rem;
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+  padding-top: clamp(1.5rem, 3vw, 2rem);
+  border-top: 1px solid rgba(17, 17, 17, 0.08);
+}
+
+.heartbeat-conference__inline-cta-text {
+  margin: 0;
+  color: var(--heartbeat-ink-soft);
+  font-size: 1rem;
+  font-weight: 600;
+}
+
+.heartbeat-conference__inline-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  background: var(--heartbeat-blue-deep);
+  color: var(--heartbeat-white);
+  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.heartbeat-conference__inline-cta-btn:hover {
+  background: var(--heartbeat-pink-deep);
+  color: var(--heartbeat-white);
+}
+
+/* EVENT SCHEDULE & DETAILS */
+.heartbeat-conference__schedule-section {
+  position: relative;
+  padding: clamp(5rem, 10vw, 8rem) 0;
+}
+
+.heartbeat-conference__schedule-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: clamp(3rem, 6vw, 5rem);
+  align-items: start;
+}
+
+.heartbeat-conference__schedule-intro {
+  position: sticky;
+  top: clamp(6rem, 10vw, 8rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.heartbeat-conference__schedule-intro .heartbeat-conference__section-eyebrow {
+  text-align: left;
+}
+
+.heartbeat-conference__schedule-intro .heartbeat-conference__section-title {
+  text-align: left;
+  margin-bottom: 1.25rem;
+}
+
+.heartbeat-conference__schedule-text {
+  margin: 0 0 2rem;
+  color: var(--heartbeat-ink-soft);
+  font-size: 1.05rem;
+  line-height: 1.75;
+}
+
+.heartbeat-conference__schedule-note {
+  display: flex;
+  gap: 1rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 12px;
+  background: rgba(111, 149, 182, 0.08);
+  border: 1px solid rgba(111, 149, 182, 0.15);
+  color: var(--heartbeat-blue-deep);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.heartbeat-conference__note-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  flex-shrink: 0;
+  color: var(--heartbeat-blue-soft);
+}
+
+/* Timeline Layout */
+.heartbeat-conference__timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.heartbeat-conference__timeline-day {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.heartbeat-conference__timeline-day-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 2px solid rgba(17, 17, 17, 0.06);
+  padding-bottom: 0.75rem;
+}
+
+.heartbeat-conference__day-badge {
+  padding: 0.3rem 0.75rem;
+  border-radius: 6px;
+  background: var(--heartbeat-pink);
+  color: var(--heartbeat-white);
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.heartbeat-conference__day-title {
+  margin: 0;
+  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--heartbeat-ink);
+}
+
+.heartbeat-conference__timeline-events {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-left: 1rem;
+}
+
+.heartbeat-conference__timeline-events::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: rgba(17, 17, 17, 0.08);
+}
+
+.heartbeat-conference__timeline-item {
+  display: grid;
+  grid-template-columns: 100px 1fr;
+  gap: 1.5rem;
+  position: relative;
+  padding: 1.25rem 0;
+}
+
+.heartbeat-conference__timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -1rem;
+  top: 1.85rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--heartbeat-paper);
+  border: 2px solid var(--heartbeat-blue-soft);
+  transform: translateX(-4px);
+  z-index: 1;
+}
+
+.heartbeat-conference__time {
+  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--heartbeat-blue-deep);
+  padding-top: 0.15rem;
+}
+
+.heartbeat-conference__event-details {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.heartbeat-conference__event-title {
+  margin: 0;
+  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--heartbeat-ink);
+}
+
+.heartbeat-conference__event-desc {
+  margin: 0;
+  color: var(--heartbeat-ink-soft);
+  font-size: 0.925rem;
+  line-height: 1.6;
+}
+
+/* REGISTRATION / QUICKET CTA */
+.heartbeat-conference__register-section {
+  position: relative;
+  padding: 0 0 clamp(5rem, 10vw, 8rem);
+}
+
+.heartbeat-conference__register-card {
+  position: relative;
+  max-width: 960px;
+  margin: 0 auto;
+  border-radius: 24px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--heartbeat-blue-deep) 0%, #1e2d42 100%);
+  color: var(--heartbeat-white);
+  box-shadow: 0 30px 70px rgba(30, 45, 66, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.heartbeat-conference__register-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 20%, rgba(239, 127, 209, 0.15) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.heartbeat-conference__register-content {
+  position: relative;
+  z-index: 1;
+  padding: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 5vw, 4rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.heartbeat-conference__register-eyebrow {
+  color: var(--heartbeat-pink);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+}
+
+.heartbeat-conference__register-title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  font-size: clamp(1.75rem, 4.5vw, 3rem);
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.heartbeat-conference__register-lead {
+  margin: 0 auto 2.5rem;
+  max-width: 58ch;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(1rem, 1.8vw, 1.1rem);
+  line-height: 1.75;
+}
+
+.heartbeat-conference__register-actions {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.heartbeat-conference__register-btn,
+.heartbeat-conference__hero-btn {
+  cursor: pointer;
+}
+
+.heartbeat-conference__register-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1.1rem 2.25rem;
+  border-radius: 999px;
+  background: var(--heartbeat-pink);
+  color: var(--heartbeat-white);
+  font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+  font-size: 1rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  box-shadow: 0 10px 25px rgba(239, 127, 209, 0.35);
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, box-shadow 0.3s ease;
+}
+
+.heartbeat-conference__register-btn:hover {
+  transform: translateY(-3px);
+  background: var(--heartbeat-white);
+  color: var(--heartbeat-blue-deep);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.heartbeat-conference__modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(0, 0, 0, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.heartbeat-conference__modal {
+  width: min(100%, 520px);
+  max-height: min(100%, 90vh);
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 35px 80px rgba(17, 17, 17, 0.16);
+  padding: 2rem;
+  position: relative;
+}
+
+.heartbeat-conference__modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  border: none;
+  background: transparent;
+  color: #314866;
+  font-size: 1.5rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.heartbeat-conference__modal h2 {
+  margin: 0 0 1rem;
+  color: #314866;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.heartbeat-conference__modal p {
+  margin: 0 0 1.5rem;
+  color: #5f6d82;
+  line-height: 1.7;
+}
+
+.heartbeat-conference__modal-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.heartbeat-conference__modal-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.heartbeat-conference__modal-row label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: #314866;
+}
+
+.heartbeat-conference__modal-row input {
+  border: 1px solid #d8d8df;
+  border-radius: 12px;
+  padding: 0.95rem 1rem;
+  font-size: 1rem;
+  color: #111111;
+}
+
+.heartbeat-conference__modal-row input:focus {
+  outline: 2px solid #f8b4db;
+  border-color: #f8b4db;
+}
+
+.heartbeat-conference__modal-status {
+  padding: 1rem 1.1rem;
+  border-radius: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.heartbeat-conference__modal-status--success {
+  background: #e7f8f4;
+  color: #1f714d;
+}
+
+.heartbeat-conference__modal-status--error {
+  background: #ffe7e7;
+  color: #922b2b;
+}
+
+.heartbeat-conference__modal-submit {
+  width: 100%;
+  border: none;
+  border-radius: 999px;
+  padding: 1rem 1.25rem;
+  background: #314866;
+  color: #fffaf5;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.heartbeat-conference__modal-submit:hover:not(:disabled) {
+  transform: translateY(-1px);
+  background: #233d5b;
+}
+
+.heartbeat-conference__modal-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.heartbeat-conference__btn-arrow {
+  width: 1.25rem;
+  height: 1.25rem;
+  transition: transform 0.3s ease;
+}
+
+.heartbeat-conference__register-btn:hover .heartbeat-conference__btn-arrow {
+  transform: translateX(4px);
+}
+
+.heartbeat-conference__register-note {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 0.85rem;
+}
+
+.heartbeat-conference__register-contact {
+  margin: 1.25rem 0 0;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.heartbeat-conference__register-contact a {
+  color: var(--heartbeat-white);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.heartbeat-conference__register-contact a:hover {
+  color: var(--heartbeat-pink);
+}
+
+/* FOCUS & REDUCED MOTION */
+.heartbeat-conference__hero-btn:focus-visible,
+.heartbeat-conference__video-placeholder:focus-visible,
+.heartbeat-conference__inline-cta-btn:focus-visible,
+.heartbeat-conference__register-btn:focus-visible,
+.heartbeat-conference__register-contact a:focus-visible {
+  outline: 2px solid var(--heartbeat-pink);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heartbeat-conference__video-thumbnail,
+  .heartbeat-conference__play-btn,
+  .heartbeat-conference__register-btn,
+  .heartbeat-conference__btn-arrow {
+    transition: none;
+  }
+
+  .heartbeat-conference__video-placeholder:hover .heartbeat-conference__video-thumbnail,
+  .heartbeat-conference__video-placeholder:hover .heartbeat-conference__play-btn,
+  .heartbeat-conference__register-btn:hover,
+  .heartbeat-conference__register-btn:hover .heartbeat-conference__btn-arrow {
+    transform: none;
+  }
+}
+
+/* LIGHT MODE OVERRIDES */
+.light .heartbeat-conference {
+  color: var(--heartbeat-ink);
+}
+
+.light .heartbeat-conference__video-section {
+  background: rgba(234, 223, 206, 0.3);
+}
+
+.light .heartbeat-conference__timeline-item::before {
+  background: var(--heartbeat-white);
+}
+
+/* RESPONSIVENESS */
+@media (max-width: 1100px) {
+  .heartbeat-conference__hero-inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+  }
+
+  .heartbeat-conference__hero-copy {
+    max-width: 100%;
+  }
+
+  .heartbeat-conference__hero-stage {
+    justify-content: center;
+  }
+
+  .heartbeat-conference__hero-art {
+    width: 78vw;
+    right: -18%;
+    top: 7%;
+  }
+}
+
+@media (max-width: 1024px) {
+  .heartbeat-conference__schedule-grid {
+    grid-template-columns: 1fr;
+    gap: 4rem;
+  }
+
+  .heartbeat-conference__schedule-intro {
+    position: relative;
+    top: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .heartbeat-conference__hero {
+    padding-top: clamp(3.75rem, 10vw, 5rem);
+  }
+
+  .heartbeat-conference__hero-pink-ribbon {
+    width: 100vw;
+    top: 18%;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%) rotate(7deg);
+    height: 24vw;
+    opacity: 0.28;
+  }
+
+  .heartbeat-conference__hero-blue-slope {
+    left: -10%;
+    right: -10%;
+    height: 24vw;
+    clip-path: polygon(0 50%, 100% 12%, 100% 100%, 0 100%);
+  }
+
+  .heartbeat-conference__hero-art {
+    width: 112vw;
+    left: 50%;
+    right: auto;
+    top: 16%;
+    transform: translateX(-50%) rotate(-3deg);
+    opacity: 0.24;
+    background-position: center top;
+  }
+
+  .heartbeat-conference__title {
+    max-width: none;
+    font-size: clamp(2.35rem, 11vw, 4.6rem);
+  }
+
+  .heartbeat-conference__meta-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .heartbeat-conference__poster-frame {
+    width: min(100%, 540px);
+    transform: none;
+  }
+}
+
+@media (max-width: 520px) {
+  .heartbeat-conference__hero-inner {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .heartbeat-conference__hero-stage {
+    justify-content: center;
+    grid-row: 2;
+  }
+
+  .heartbeat-conference__hero-copy {
+    gap: 1rem;
+  }
+
+  .heartbeat-conference__hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .heartbeat-conference__eyebrow {
+    font-size: 0.68rem;
+  }
+
+  .heartbeat-conference__lead,
+  .heartbeat-conference__body {
+    line-height: 1.7;
+  }
+
+  .heartbeat-conference__meta-card {
+    min-height: auto;
+  }
+
+  .heartbeat-conference__poster-frame::before,
+  .heartbeat-conference__poster-frame::after {
+    display: none;
+  }
+
+  .heartbeat-conference__hero-art {
+    width: 120vw;
+    right: -16%;
+    top: 4%;
+    opacity: 0.18;
+    background-position: center top;
+  }
+
+  .heartbeat-conference__hero-pink-ribbon {
+    width: 100vw;
+    right: -15%;
+    top: 16%;
+    height: 24vw;
+  }
+
+  .heartbeat-conference__hero-blue-slope {
+    left: -5%;
+    right: -5%;
+    height: 24vw;
+    clip-path: polygon(0 50%, 100% 12%, 100% 100%, 0 100%);
+  }
+
+  .heartbeat-conference__timeline-item {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+    padding-left: 0.5rem;
+  }
+
+  .heartbeat-conference__timeline-item::before {
+    left: -1.5rem;
+  }
+
+  .heartbeat-conference__timeline-events {
+    padding-left: 1.5rem;
+  }
+}

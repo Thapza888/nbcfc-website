@@ -136,7 +136,7 @@
 .ministry-card {
   position: relative;
   flex: 0 0 clamp(280px, 85vw, 360px);
-  min-height: clamp(400px, 60vh, 500px);
+  min-height: clamp(320px, 50vh, 440px);
   border-radius: 24px;
   overflow: hidden;
   text-decoration: none;

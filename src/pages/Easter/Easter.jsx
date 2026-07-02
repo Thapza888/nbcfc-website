@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import { eventFlyerAlt } from '../../lib/image-alt';
 import './Easter.css';
 
 export default function Easter() {
@@ -10,7 +11,7 @@ export default function Easter() {
                 <div className="easter-hero__container">
                     <div className="easter-hero__content">
                         <div className="easter-hero__badge">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                                 <path d="M12 3v18M5.5 8.5l13 7M5.5 15.5l13-7"/>
                             </svg>
                             Easter 2026 at NBCFC
@@ -68,7 +69,7 @@ export default function Easter() {
                             <div className="easter-event-card__image-wrapper">
                                 <img 
                                     src="https://res.cloudinary.com/dzqygyvhx/image/upload/v1773313579/GOOD_FRIDAY_2._03-04-26jpg.jpg_shttbp.jpg" 
-                                    alt="Good Friday - Who Is This Man?"
+                                    alt={eventFlyerAlt('Good Friday', 'A powerful reflection on the cross and the finished work of Jesus.')}
                                     className="easter-event-card__image"
                                 />
                                 <div className="easter-event-card__overlay">
@@ -87,7 +88,7 @@ export default function Easter() {
                             <div className="easter-event-card__image-wrapper">
                                 <img 
                                     src="https://res.cloudinary.com/dzqygyvhx/image/upload/v1773313580/1RESURRECTION_SUNDAY_05-04-26_FB_jpg.jpg_jntja9.jpg" 
-                                    alt="Resurrection Sunday - He Is Risen"
+                                    alt={eventFlyerAlt('Resurrection Sunday', 'Celebrate the resurrection of Jesus with us.')}
                                     className="easter-event-card__image"
                                 />
                                 <div className="easter-event-card__overlay">

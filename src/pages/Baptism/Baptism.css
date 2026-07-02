@@ -8,16 +8,19 @@
   max-width: 100%;
   overflow-x: clip;
   --baptism-inline-pad: clamp(1rem, 4vw, 2rem);
-  --baptism-section-pad: clamp(2.5rem, 6vw, 4rem);
-  --baptism-section-pad-tight: clamp(2rem, 5vw, 3rem);
+  /* One rhythm token for gaps between hero + all sections (avoids double padding-stack) */
+  --baptism-section-gap: clamp(2.5rem, 5.5vw, 4.25rem);
+  --baptism-page-bottom: clamp(3rem, 7vw, 5rem);
 }
 
 .baptism__main {
   flex: 1;
   display: flex;
   flex-direction: column;
+  gap: var(--baptism-section-gap);
   width: 100%;
   min-width: 0;
+  padding-bottom: var(--baptism-page-bottom);
 }
 
 .baptism__hero {
@@ -120,25 +123,13 @@
 }
 
 .baptism__section {
-  padding-block: var(--baptism-section-pad);
+  padding-block: 0;
   opacity: 0;
   transform: translateY(40px);
   transition: opacity 0.8s ease, transform 0.8s ease;
   text-align: center;
   width: 100%;
   min-width: 0;
-}
-
-.baptism__section--cards {
-  padding-top: var(--baptism-section-pad-tight);
-}
-
-.baptism__section--service {
-  padding-block: var(--baptism-section-pad-tight);
-}
-
-.baptism__section--contact-cta {
-  padding-bottom: clamp(3rem, 7vw, 4.5rem);
 }
 
 .baptism--loaded .baptism__section {
@@ -183,6 +174,15 @@
   opacity: 0.92;
 }
 
+.baptism__hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: clamp(1.25rem, 3vw, 1.75rem);
+}
+
 .baptism__hero-btn {
   display: inline-flex;
   align-items: center;
@@ -208,6 +208,32 @@
   }
 }
 
+.baptism__hero-btn--ghost {
+  color: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+@media (hover: hover) {
+  .baptism__hero-btn--ghost:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  }
+}
+
+.baptism__section--service {
+  background: color-mix(in srgb, var(--nbcfc-primary) 6%, var(--bg-primary, #fff));
+  border-block: 1px solid var(--border-color);
+  padding-block: clamp(2rem, 4.5vw, 3rem);
+  margin-inline: 0;
+  box-sizing: border-box;
+}
+
+.baptism__section--service .baptism__container {
+  max-width: 920px;
+}
+
 .baptism__container {
   width: 100%;
   max-width: 820px;
@@ -223,12 +249,12 @@
   text-transform: uppercase;
   color: var(--nbcfc-secondary);
   opacity: 0.85;
-  margin-bottom: 1rem;
+  margin: 0 0 clamp(0.65rem, 1.5vw, 0.85rem);
 }
 
 .baptism__section-title {
   font-size: clamp(1.75rem, 5vw, 2.75rem);
-  margin-bottom: clamp(0.75rem, 2vw, 1.25rem);
+  margin: 0 0 clamp(0.75rem, 2vw, 1.125rem);
   color: var(--text-primary);
   text-align: center;
   line-height: 1.15;
@@ -245,11 +271,15 @@
 
 .baptism__section-intro {
   max-width: 65ch;
-  margin: 0 auto clamp(1.5rem, 4vw, 2.5rem);
+  margin: 0 auto clamp(1.25rem, 3vw, 2rem);
   font-size: clamp(1rem, 2.2vw, 1.125rem);
   line-height: 1.75;
   color: var(--text-secondary);
   text-align: center;
+}
+
+.baptism__section-intro:last-child {
+  margin-bottom: 0;
 }
 
 .baptism__verse {
@@ -290,8 +320,8 @@
 .baptism__cards {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(1.25rem, 3vw, 2.5rem);
-  margin-top: clamp(2rem, 4vw, 3.5rem);
+  gap: clamp(1.25rem, 3vw, 2rem);
+  margin-top: clamp(1.5rem, 3.5vw, 2.5rem);
   width: 100%;
 }
 
@@ -362,7 +392,7 @@
 }
 
 .baptism__cta-wrap {
-  margin-top: clamp(1.75rem, 4vw, 2.5rem);
+  margin-top: clamp(1.5rem, 3.5vw, 2.25rem);
   display: flex;
   justify-content: center;
 }
@@ -427,6 +457,20 @@
   pointer-events: auto;
   opacity: 1;
   visibility: visible;
+}
+
+.baptism__modal-success {
+  margin: 0;
+  padding: 1rem 0 0.5rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  text-align: center;
+}
+
+.baptism__form-submit:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
 }
 
 .baptism__modal-overlay {
@@ -543,6 +587,7 @@
   display: grid;
   gap: clamp(1.25rem, 3vw, 1.75rem);
   width: 100%;
+  margin-top: clamp(1.25rem, 3vw, 2rem);
   background: var(--card-bg);
   border-radius: 20px;
   padding: clamp(1.5rem, 4vw, 2.5rem);
@@ -551,6 +596,10 @@
   grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
   align-items: center;
   box-sizing: border-box;
+}
+
+.baptism__section--contact-cta .baptism__section-intro {
+  margin-bottom: clamp(1.5rem, 3.5vw, 2.25rem);
 }
 
 .baptism__service-date {
@@ -643,15 +692,18 @@
   }
 }
 
-@media (max-width: 1024px) {
+@media (max-width: 1023px) {
   .baptism__cards {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 420px;
+    margin-inline: auto;
   }
 }
 
 @media (max-width: 768px) {
   .baptism {
-    --baptism-section-pad: clamp(2rem, 5vw, 3rem);
+    --baptism-section-gap: clamp(2rem, 4.5vw, 3rem);
+    --baptism-page-bottom: clamp(2.5rem, 6vw, 3.5rem);
   }
 
   .baptism__hero {
@@ -661,18 +713,23 @@
     aspect-ratio: 3 / 4;
   }
 
-  .baptism__cards {
-    grid-template-columns: minmax(0, 1fr);
-    max-width: 420px;
-    margin-inline: auto;
-  }
-
   .baptism__service-day {
     font-size: 3rem;
   }
 }
 
+@media (min-width: 1024px) {
+  .baptism {
+    --baptism-section-gap: clamp(3rem, 5vw, 4.5rem);
+    --baptism-page-bottom: clamp(3.5rem, 6vw, 5.5rem);
+  }
+}
+
 @media (max-width: 480px) {
+  .baptism {
+    --baptism-section-gap: clamp(1.75rem, 4vw, 2.5rem);
+  }
+
   .baptism__hero {
     min-height: clamp(320px, 75vw, 440px);
   }

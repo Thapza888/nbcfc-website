@@ -1,39 +1,49 @@
 /* Programmer by Thapza */
-.theme-switcher {
-  display: flex;
+/* Use button + html theme prefix so UA dark styling and load order never win */
+button.theme-switcher,
+html.dark button.theme-switcher,
+html.light button.theme-switcher {
+  display: inline-flex;
   align-items: center;
   gap: 8px;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  /* Solid white — avoids macOS/iOS “dark” system button paint on dark pages */
+  background-color: #ffffff !important;
+  background-image: none !important;
+  border: 1px solid rgba(0, 0, 0, 0.12) !important;
   border-radius: 20px;
   padding: 8px 14px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   font-family: 'Poppins', sans-serif;
   font-size: 0.9rem;
   font-weight: 500;
-  color: #ffffff;
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
+  color: #121212 !important;
+  color-scheme: light;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
-.theme-switcher:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.25);
+button.theme-switcher:hover,
+html.dark button.theme-switcher:hover,
+html.light button.theme-switcher:hover {
+  background-color: #f5f5f5 !important;
+  border-color: rgba(0, 0, 0, 0.16) !important;
   transform: scale(1.02);
 }
 
-.theme-switcher:active {
+button.theme-switcher:active,
+html.dark button.theme-switcher:active,
+html.light button.theme-switcher:active {
   transform: scale(0.98);
 }
-
 .theme-switcher__icon {
   width: 18px;
   height: 18px;
   transition: transform 0.3s ease;
   flex-shrink: 0;
+  color: #121212;
+  stroke: #121212;
 }
-
 .theme-switcher:hover .theme-switcher__icon {
   transform: rotate(15deg);
 }
@@ -43,18 +53,27 @@
   font-weight: 500;
 }
 
-/* Light theme styles */
-.light .theme-switcher {
-  background: rgba(0, 0, 0, 0.05);
-  border-color: rgba(0, 0, 0, 0.1);
-  color: #212529;
+/* Light theme header: teal-tint pill so it doesn’t disappear on white bars (e.g. /youth) */
+html.light button.theme-switcher,
+.light button.theme-switcher {
+  background-color: #e5f4f2 !important;
+  border: 1px solid rgba(69, 135, 135, 0.38) !important;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  color: #0f1f1e !important;
 }
 
-.light .theme-switcher:hover {
-  background: rgba(0, 0, 0, 0.08);
-  border-color: rgba(0, 0, 0, 0.15);
+html.light button.theme-switcher:hover,
+.light button.theme-switcher:hover {
+  background-color: #d6efec !important;
+  border-color: rgba(69, 135, 135, 0.45) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
 }
 
+html.light .theme-switcher__icon,
+.light .theme-switcher__icon {
+  color: #0f1f1e;
+  stroke: #0f1f1e;
+}
 /* Mobile responsive */
 @media (max-width: 768px) {
   .theme-switcher {
@@ -85,12 +104,11 @@
   }
 }
 
-/* Focus styles for accessibility */
+button.theme-switcher:focus-visible,
 .theme-switcher:focus-visible {
   outline: 2px solid var(--nbcfc-primary);
   outline-offset: 2px;
 }
-
 
 
 

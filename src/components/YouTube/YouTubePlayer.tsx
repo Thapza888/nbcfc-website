@@ -4,6 +4,7 @@
 'use client';
 
 import React from 'react';
+import { sermonThumbnailAlt } from '../../lib/image-alt';
 import { Play, ExternalLink } from 'lucide-react';
 
 interface YouTubePlayerProps {
@@ -107,14 +108,14 @@ export function YouTubeVideoCard({ video, onClick, className = "" }: YouTubeVide
       <div className="youtube-video-card__thumbnail">
         <img 
           src={video.thumbnail} 
-          alt={video.title}
+          alt={sermonThumbnailAlt(video.title)}
           className="youtube-video-card__image"
         />
         <div className="youtube-video-card__duration">
           {video.duration}
         </div>
         <div className="youtube-video-card__play-button">
-          <Play size={24} />
+          <Play size={24} aria-hidden="true" />
         </div>
       </div>
       

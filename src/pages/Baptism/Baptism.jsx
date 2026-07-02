@@ -4,7 +4,15 @@
 
 import React, { useEffect, useRef, useState } from 'react';
 import { BookOpen, Clock, MapPin, Calendar } from 'lucide-react';
+import {
+  formatBaptismServiceDate,
+  getBaptismServiceIntro,
+  getBaptismServiceTimesLabel,
+  getNextFourthSunday,
+} from '../../lib/baptismDate';
 import './Baptism.css';
+
+const BAPTISM_REGISTER_URL = 'https://nbcfc.churchcenter.com/registrations/events/3418822';
 
 const CLD = 'https://res.cloudinary.com/dzqygyvhx/image/upload';
 const BAPTISM_HERO_ID = 'v1779280270/1E6A0572_qfdkxd';
@@ -19,10 +27,27 @@ const BAPTISM_HERO = {
 const Baptism = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isPageReady, setIsPageReady] = useState(false);
+  const [nextService, setNextService] = useState(null);
+  const [nextServiceDate, setNextServiceDate] = useState(null);
+  const [form, setForm] = useState({ firstName: '', surname: '', email: '', question: '' });
+  const [formSubmitting, setFormSubmitting] = useState(false);
+  const [formSubmitted, setFormSubmitted] = useState(false);
   const closeButtonRef = useRef(null);
 
-  const closeModal = () => setIsModalOpen(false);
+  const closeModal = () => {
+    setIsModalOpen(false);
+    if (formSubmitted) {
+      setFormSubmitted(false);
+      setForm({ firstName: '', surname: '', email: '', question: '' });
+    }
+  };
   const openModal = () => setIsModalOpen(true);
+
+  useEffect(() => {
+    const date = getNextFourthSunday();
+    setNextServiceDate(date);
+    setNextService(formatBaptismServiceDate(date));
+  }, []);
 
   useEffect(() => {
     // Trigger the entrance animation after first render
@@ -51,6 +76,40 @@ const Baptism = () => {
     };
   }, [isModalOpen]);
 
+  const handleFormChange = (event) => {
+    const { name, value } = event.target;
+    setForm((current) => ({ ...current, [name]: value }));
+  };
+
+  const handleFormSubmit = async (event) => {
+    event.preventDefault();
+    setFormSubmitting(true);
+    try {
+      const res = await fetch('/api/contact-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: `${form.firstName} ${form.surname}`.trim(),
+          email: form.email,
+          subject: 'Baptism page question',
+          message: form.question,
+        }),
+      });
+      const json = await res.json();
+      if (json.success) {
+        setFormSubmitted(true);
+        setForm({ firstName: '', surname: '', email: '', question: '' });
+      } else {
+        alert('Failed to send message. Please try again later.');
+      }
+    } catch (err) {
+      console.error('Baptism contact submit error', err);
+      alert('Failed to send message. Please check your connection and try again.');
+    } finally {
+      setFormSubmitting(false);
+    }
+  };
+
   return (
     <div className={`baptism${isPageReady ? ' baptism--loaded' : ''}`}>
       <div className="baptism__main">
@@ -61,7 +120,7 @@ const Baptism = () => {
               <source media="(min-width: 768px)" srcSet={BAPTISM_HERO.tablet} />
               <img
                 src={BAPTISM_HERO.mobile}
-                alt="NBCFC water baptism — a volunteer helping someone rise from the baptism pool"
+                alt=""
                 className="baptism__hero-img"
                 fetchPriority="high"
               />
@@ -72,8 +131,21 @@ const Baptism = () => {
             <span className="baptism__hero-eyebrow">Next Step</span>
             <h1 className="baptism__hero-title">Water Baptism</h1>
             <p className="baptism__hero-subtitle">
-              Have you recently accepted Jesus as your Savior? Baptism is an important step of obedience that shows others we have personally trusted Jesus for our salvation.
+              Take your next step of faith with us. Water baptism is a public declaration that you follow Jesus and trust Him for salvation.
             </p>
+            <div className="baptism__hero-actions">
+              <a
+                href={BAPTISM_REGISTER_URL}
+                className="baptism__hero-btn baptism__hero-btn--primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Register to be Baptized
+              </a>
+              <a href="#baptism-service-title" className="baptism__hero-btn baptism__hero-btn--ghost">
+                See upcoming dates
+              </a>
+            </div>
           </div>
         </section>
 
@@ -151,14 +223,14 @@ const Baptism = () => {
                 </div>
                 <div className="baptism__card-body">
                   <h3 className="baptism__card-title">Attend a Service</h3>
-                  <p className="baptism__card-text">Water baptism happens each month.</p>
+                  <p className="baptism__card-text">Join us on the 4th Sunday of every month.</p>
                 </div>
               </div>
             </div>
 
             <div className="baptism__cta-wrap">
               <a
-                href="https://nbcfc.churchcenter.com/registrations/events/3418822"
+                href={BAPTISM_REGISTER_URL}
                 className="baptism__btn baptism__btn--primary"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -174,16 +246,27 @@ const Baptism = () => {
           <div className="baptism__container">
             <span className="baptism__section-eyebrow">Upcoming</span>
             <h2 id="baptism-service-title" className="baptism__section-title">Next Baptism Service</h2>
+            <p className="baptism__section-intro">
+              {getBaptismServiceIntro(nextServiceDate)}
+            </p>
             <div className="baptism__service-card">
-              <div className="baptism__service-date">
-                <div className="baptism__service-date-inner">
-                  <span className="baptism__service-day">24</span>
-                  <div className="baptism__service-month-year">
-                    <span className="baptism__service-month">May</span>
-                    <span className="baptism__service-year">2026</span>
+              <div className="baptism__service-date" aria-live="polite">
+                {nextService ? (
+                  <>
+                    <div className="baptism__service-date-inner">
+                      <span className="baptism__service-day">{nextService.day}</span>
+                      <div className="baptism__service-month-year">
+                        <span className="baptism__service-month">{nextService.month}</span>
+                        <span className="baptism__service-year">{nextService.year}</span>
+                      </div>
+                    </div>
+                    <div className="baptism__service-weekday">{nextService.weekday}</div>
+                  </>
+                ) : (
+                  <div className="baptism__service-date-inner" aria-hidden="true">
+                    <span className="baptism__service-day">—</span>
                   </div>
-                </div>
-                <div className="baptism__service-weekday">Sunday</div>
+                )}
               </div>
               <div className="baptism__service-details">
                 <div className="baptism__service-detail">
@@ -192,7 +275,9 @@ const Baptism = () => {
                   </div>
                   <div className="baptism__service-detail-content">
                     <span className="baptism__service-detail-label">Service Times</span>
-                    <span className="baptism__service-detail-value">8:30 AM · 10:30 AM · 5:00 PM</span>
+                    <span className="baptism__service-detail-value">
+                      {getBaptismServiceTimesLabel(nextServiceDate)}
+                    </span>
                   </div>
                 </div>
                 <div className="baptism__service-detail">
@@ -210,7 +295,7 @@ const Baptism = () => {
                   </div>
                   <div className="baptism__service-detail-content">
                     <span className="baptism__service-detail-label">Frequency</span>
-                    <span className="baptism__service-detail-value">Last Sunday of Every Month</span>
+                    <span className="baptism__service-detail-value">4th Sunday of every month</span>
                   </div>
                 </div>
               </div>
@@ -220,19 +305,20 @@ const Baptism = () => {
 
         <section className="baptism__section baptism__section--contact-cta" aria-labelledby="baptism-contact-title">
           <div className="baptism__container">
-            <span className="baptism__section-eyebrow">We&apos;re here</span>
             <h2 id="baptism-contact-title" className="baptism__section-title">Have Questions?</h2>
             <p className="baptism__section-intro">
               Ready to take your next step in water baptism but have a question? Feel free to reach out. We would love to hear from you.
             </p>
-            <button
-              type="button"
-              className="baptism__btn baptism__btn--secondary"
-              aria-label="Open contact form modal"
-              onClick={openModal}
-            >
-              Contact Us
-            </button>
+            <div className="baptism__cta-wrap">
+              <button
+                type="button"
+                className="baptism__btn baptism__btn--secondary"
+                aria-label="Open contact form modal"
+                onClick={openModal}
+              >
+                Contact Us
+              </button>
+            </div>
           </div>
         </section>
       </div>
@@ -240,6 +326,7 @@ const Baptism = () => {
       <div
         className={`baptism__modal${isModalOpen ? ' baptism__modal--open' : ''}`}
         role="dialog"
+        aria-modal={isModalOpen}
         aria-labelledby="baptism-modal-title"
         aria-hidden={!isModalOpen}
       >
@@ -261,44 +348,80 @@ const Baptism = () => {
           <h2 className="baptism__modal-title" id="baptism-modal-title">
             Contact Us
           </h2>
-          <p className="baptism__modal-subtitle">
-            Fill out the form below and we&apos;ll get back to you soon.
-          </p>
+          {formSubmitted ? (
+            <p className="baptism__modal-success">
+              Thank you. Your message has been sent and our team will get back to you soon.
+            </p>
+          ) : (
+            <>
+              <p className="baptism__modal-subtitle">
+                Fill out the form below and we&apos;ll get back to you soon.
+              </p>
 
-          <form className="baptism__form" noValidate>
-            <div className="baptism__form-row">
-              <div className="baptism__form-group">
-                <label htmlFor="baptism-firstName">
-                  First Name <span className="baptism__required">*</span>
-                </label>
-                <input type="text" id="baptism-firstName" name="firstName" required />
-              </div>
-              <div className="baptism__form-group">
-                <label htmlFor="baptism-surname">
-                  Surname <span className="baptism__required">*</span>
-                </label>
-                <input type="text" id="baptism-surname" name="surname" required />
-              </div>
-            </div>
+              <form className="baptism__form" noValidate onSubmit={handleFormSubmit}>
+                <div className="baptism__form-row">
+                  <div className="baptism__form-group">
+                    <label htmlFor="baptism-firstName">
+                      First Name <span className="baptism__required">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="baptism-firstName"
+                      name="firstName"
+                      value={form.firstName}
+                      onChange={handleFormChange}
+                      required
+                    />
+                  </div>
+                  <div className="baptism__form-group">
+                    <label htmlFor="baptism-surname">
+                      Surname <span className="baptism__required">*</span>
+                    </label>
+                    <input
+                      type="text"
+                      id="baptism-surname"
+                      name="surname"
+                      value={form.surname}
+                      onChange={handleFormChange}
+                      required
+                    />
+                  </div>
+                </div>
 
-            <div className="baptism__form-group">
-              <label htmlFor="baptism-email">
-                Email <span className="baptism__required">*</span>
-              </label>
-              <input type="email" id="baptism-email" name="email" required />
-            </div>
+                <div className="baptism__form-group">
+                  <label htmlFor="baptism-email">
+                    Email <span className="baptism__required">*</span>
+                  </label>
+                  <input
+                    type="email"
+                    id="baptism-email"
+                    name="email"
+                    value={form.email}
+                    onChange={handleFormChange}
+                    required
+                  />
+                </div>
 
-            <div className="baptism__form-group">
-              <label htmlFor="baptism-question">
-                Your Question <span className="baptism__required">*</span>
-              </label>
-              <textarea id="baptism-question" name="question" rows={5} required />
-            </div>
+                <div className="baptism__form-group">
+                  <label htmlFor="baptism-question">
+                    Your Question <span className="baptism__required">*</span>
+                  </label>
+                  <textarea
+                    id="baptism-question"
+                    name="question"
+                    rows={5}
+                    value={form.question}
+                    onChange={handleFormChange}
+                    required
+                  />
+                </div>
 
-            <button type="submit" className="baptism__form-submit">
-              <span>Send Message</span>
-            </button>
-          </form>
+                <button type="submit" className="baptism__form-submit" disabled={formSubmitting}>
+                  <span>{formSubmitting ? 'Sending…' : 'Send Message'}</span>
+                </button>
+              </form>
+            </>
+          )}
         </div>
       </div>
     </div>

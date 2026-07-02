@@ -12,6 +12,7 @@ function Footer() {
           <Link href="/baptism" className="footer__link">Baptism</Link>
           <Link href="/growth-track" className="footer__link">Growth Track</Link>
           <Link href="/events" className="footer__link">Events</Link>
+          <Link href="/promo" className="footer__link">Beyond Conference</Link>
           <Link href="/contact" className="footer__link">Contact</Link>
           <Link href="/disclaimer" className="footer__link">Disclaimer</Link>
           <Link href="/privacy-policy" className="footer__link">Privacy Policy</Link>

@@ -1,0 +1,35 @@
+---
+description: NBCFC web design quality bar — Church of the Highlands–level polish, NBCFC brand only
+alwaysApply: true
+---
+
+# NBCFC design mindset (Highlands bar, NBCFC brand)
+
+When designing or refining pages in this workspace (especially **NBCFC_website**), treat **[Church of the Highlands](https://churchofthehighlands.com/)** as a **quality and UX reference**, not a visual template.
+
+## What to steal (ideas only)
+
+- **Clarity**: Obvious hierarchy, scannable headings, purposeful sections, no visual noise.
+- **Layout rhythm**: Comfortable spacing, clear separation between bands, responsive grids that breathe.
+- **CTAs**: Direct, repeatable patterns (primary action + supportive links) where appropriate.
+- **Imagery**: High-quality photography, thoughtful crops, overlays that preserve legibility.
+- **Motion**: Subtle and professional when used; respect `prefers-reduced-motion`.
+
+## What never to copy
+
+- Highlands **colors**, **logos**, **wordmarks**, or **their typography stack** as a substitute for NBCFC.
+- Any asset or text that implies another church’s brand.
+
+## What always to honor (NBCFC)
+
+- Existing **NBCFC palette and components** (e.g. Lego theme on Kids: `--lego-red`, `--lego-yellow`, `--lego-blue`, `--lego-green`, studs, bordered cards — follow files already in the repo).
+- **NBCFC fonts** already in use (e.g. **Montserrat** / **Poppins**, **LegoThick** where the product uses it) — extend the system; don’t swap in Highlands fonts.
+- **Accessibility**: contrast, focus states, semantic landmarks, sensible `alt` text.
+
+## Practical check before shipping UI
+
+1. Would this section feel at home on a top-tier megachurch site **in polish** — without looking like Highlands?  
+2. Does it read well on mobile first?  
+3. Are NBCFC tokens and patterns used consistently?
+
+If those pass, it matches this rule.

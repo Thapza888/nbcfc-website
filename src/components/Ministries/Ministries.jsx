@@ -92,6 +92,7 @@ const MinistryCard = memo(function MinistryCard({ ministry, index }) {
               fill
               sizes="(max-width: 767px) 80vw, 260px"
               loading="lazy"
+              unoptimized
             />
           </div>
         )}

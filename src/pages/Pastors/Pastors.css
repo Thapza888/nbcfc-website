@@ -15,16 +15,22 @@
   display: flex;
   align-items: flex-end;
   justify-content: center;
-  background:
-    radial-gradient(circle at top left, rgba(93, 156, 126, 0.32), transparent 60%),
-    radial-gradient(circle at bottom right, rgba(15, 148, 136, 0.25), transparent 55%),
-    linear-gradient(135deg, #020617 0%, #020b17 45%, #020617 100%);
   padding: 0 1.75rem clamp(2rem, 5vw, 3rem);
   box-sizing: border-box;
   overflow: hidden;
 }
 
-.pastors-page__hero::before {
+.pastors-page__hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(circle at top left, rgba(93, 156, 126, 0.32), transparent 60%),
+    radial-gradient(circle at bottom right, rgba(15, 148, 136, 0.25), transparent 55%),
+    linear-gradient(135deg, #020617 0%, #020b17 45%, #020617 100%);
+}
+
+.pastors-page__hero-bg::before {
   content: '';
   position: absolute;
   inset: -40px;
@@ -35,13 +41,11 @@
   opacity: 0.3;
   mix-blend-mode: soft-light;
   pointer-events: none;
-  z-index: 0;
 }
 
 .pastors-page__hero-overlay {
   position: absolute;
   inset: 0;
-  z-index: 1;
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.5) 50%, rgba(0, 0, 0, 0.75) 100%);
   pointer-events: none;
 }
@@ -998,4 +1002,16 @@
     padding: 0 0.5rem;
     font-size: 0.8rem;
   }
+}
+
+/* ========== DARK MODE OVERRIDES ========== */
+.dark .pastors-page__profile-image-wrapper {
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.8);
+}
+.dark .pastors-page__profile-smi {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.1);
+}
+.dark .pastors-page__profile-smi-link {
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
 }

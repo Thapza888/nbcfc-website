@@ -11,18 +11,18 @@ export default function YouthHero() {
       <div id="youth-hero-parallax" className="youth-418__hero-media">
         <YouthFillImage
           src={HERO_IMAGE}
-          alt=""
+          alt="418 Youth — smiling students at NBCFC"
           priority
           sizes={YOUTH_IMAGE_SIZES.hero}
-          quality={90}
-          objectPosition="center 35%"
+          quality={95}
+          objectPosition="center 30%"
         />
       </div>
 
       <div className="youth-418__hero-content">
         <div className="youth-418__hero-badge reveal-up">
           <span className="youth-418__hero-badge-dot" aria-hidden="true" />
-          Ages 12–18 • NBCFC Next Gen
+          Ages 12–21 • NBCFC Next Gen
         </div>
 
         <h1 className="youth-418__hero-title reveal-up" style={{ transitionDelay: '100ms' }}>

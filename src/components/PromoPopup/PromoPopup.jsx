@@ -3,18 +3,22 @@
 import React, { useEffect, useState, useCallback } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { eventFlyerAlt } from '../../lib/image-alt';
+import { useIsClient } from '../../hooks/useIsClient';
 import './PromoPopup.css';
 
 const PROMO_POPUP_IMAGE =
-  'https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,c_limit,w_800/v1778672717/drilldown_bfrbc5.jpg';
+  'https://res.cloudinary.com/drto6ifro/image/upload/f_auto,q_auto,c_limit,w_800/v1782119512/d017cc93-d8b5-4b96-8ca7-fe902cbc087a_rng75g.jpg';
 
 export default function PromoPopup({ delay = 5000 }) {
+  const isClient = useIsClient();
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    if (!isClient) return;
     const t = setTimeout(() => setVisible(true), delay);
     return () => clearTimeout(t);
-  }, [delay]);
+  }, [delay, isClient]);
 
   const handleClose = useCallback(() => setVisible(false), []);
   const handleTake = useCallback(() => setVisible(false), []);
@@ -28,7 +32,7 @@ export default function PromoPopup({ delay = 5000 }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [visible, handleClose]);
 
-  if (!visible) return null;
+  if (!isClient || !visible) return null;
 
   return (
     <div className="promo-popup-overlay" role="dialog" aria-modal="true" aria-label="Beyond Conference Promo">
@@ -38,8 +42,9 @@ export default function PromoPopup({ delay = 5000 }) {
           <div className="promo-popup-image-container">
             <Image
               src={PROMO_POPUP_IMAGE}
-              alt="Beyond Conference"
-              fill
+              alt={eventFlyerAlt('Beyond Conference', 'Join us for Beyond Conference at NBCFC.')}
+              width={1080}
+              height={1350}
               unoptimized
               className="promo-popup-image"
               sizes="(max-width: 768px) 90vw, 400px"
@@ -47,7 +52,10 @@ export default function PromoPopup({ delay = 5000 }) {
           </div>
           <div className="promo-popup-body">
             <h3 className="promo-popup-title">Beyond Conference</h3>
-            <p className="promo-popup-desc">Join us for an unforgettable week of worship, teaching, and impartation. Don't miss out!</p>
+            <p className="promo-popup-desc">
+              30 June – 2 July at NBCFC. Three evenings of worship, teaching, and impartation with Apostle Nicky
+              and Ps Lillian, plus guest speakers. Free event — registration required.
+            </p>
             <div className="promo-popup-actions">
               <Link href="/promo" className="promo-popup-cta" onClick={handleTake}>
                 Learn More

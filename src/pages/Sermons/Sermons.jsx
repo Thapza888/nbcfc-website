@@ -3,13 +3,20 @@
 
 'use client';
 
-import React, { useEffect, useMemo, useState, useRef } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import dynamic from 'next/dynamic';
 import { motion } from 'framer-motion';
 import { fadeInUp, staggerContainer } from '../../components/Animations/Animations';
-import { Play, Calendar, Youtube, ExternalLink, X } from 'lucide-react';
+import { Play, Calendar, Youtube, ExternalLink } from 'lucide-react';
+import { sermonThumbnailAlt } from '../../lib/image-alt';
 import './Sermons.css';
+
+const SermonPlayerModal = dynamic(() => import('./SermonPlayerModal'), {
+  ssr: false,
+  loading: () => null,
+});
 
 /* Same hero transition as Our Story: fade up, 0.9s, 0.2s delay, easeOut */
 const heroContentTransition = {
@@ -37,6 +44,8 @@ const SERMON_EXCLUDE_PATTERNS = [
   'shorts',
   're-broadcast',
   'rebroadcast',
+  'manhood gone wrong',
+  'ways to get it back',
   'worship',
   'experience easter',
   'trailer',
@@ -150,16 +159,6 @@ const FALLBACK_VIDEOS = [
 /* ─── main component ─── */
 function Sermons() {
   const [playingVideo, setPlayingVideo] = useState(null);
-  const playerCloseRef = useRef(null);
-
-  // Close modal on Escape
-  useEffect(() => {
-    if (!playingVideo) return;
-    const handler = (e) => { if (e.key === 'Escape') setPlayingVideo(null); };
-    window.addEventListener('keydown', handler);
-    playerCloseRef.current?.focus();
-    return () => window.removeEventListener('keydown', handler);
-  }, [playingVideo]);
 
   const handlePlay = (item) => {
     const id = item.id && !String(item.id).startsWith('fallback-') ? item.id : extractId(item.videoUrl);
@@ -278,36 +277,9 @@ function Sermons() {
         </div>
       </motion.section>
 
-      {/* ══════════════ VIDEO MODAL ══════════════ */}
-      {playingVideo && (
-        <div
-          className="sermons__player-backdrop"
-          role="dialog" aria-modal="true" aria-label="Video player"
-          onClick={() => setPlayingVideo(null)}
-        >
-          <div className="sermons__player-modal" onClick={(e) => e.stopPropagation()}>
-            <button
-              ref={playerCloseRef}
-              type="button"
-              className="sermons__player-close"
-              onClick={() => setPlayingVideo(null)}
-              aria-label="Close video"
-            >
-              <X className="sermons__player-close-icon" />
-            </button>
-            <div className="sermons__player-embed-wrap">
-              <iframe
-                title={playingVideo.title}
-                src={`https://www.youtube.com/embed/${playingVideo.videoId}?autoplay=1`}
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowFullScreen
-                className="sermons__player-iframe"
-              />
-            </div>
-            <p className="sermons__player-title">{playingVideo.title}</p>
-          </div>
-        </div>
-      )}
+      {playingVideo ? (
+        <SermonPlayerModal playingVideo={playingVideo} onClose={() => setPlayingVideo(null)} />
+      ) : null}
     </div>
   );
 }
@@ -513,7 +485,7 @@ function SermonCard({ video, index, onPlay }) {
         ) : (
           <Image
             src={imgSrc}
-            alt={video.title}
+            alt={sermonThumbnailAlt(video.title)}
             className="sermons__card-img"
             onError={handleImgError}
             loading="lazy"
@@ -524,7 +496,7 @@ function SermonCard({ video, index, onPlay }) {
         )}
         <div className="sermons__card-overlay">
           <div className="sermons__card-play-btn">
-            <Play className="sermons__card-play-icon" />
+            <Play className="sermons__card-play-icon" aria-hidden="true" />
           </div>
         </div>
         {video.duration && (

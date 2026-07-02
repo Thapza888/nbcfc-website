@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useCallback, memo } from 'react';
+import React, { useEffect, useState } from 'react';
 import Hero from '../../components/Hero/Hero';
 import ServiceTimesStrip from '../../components/ServiceTimesStrip/ServiceTimesStrip';
 import LatestMessage from '../../components/LatestMessage/LatestMessage';
@@ -9,34 +9,50 @@ import Connect from '../../components/Connect/Connect';
 import Ministries from '../../components/Ministries/Ministries';
 import GetInvolved from '../../components/GetInvolved/GetInvolved';
 import PromoPopup from '../../components/PromoPopup/PromoPopup';
+import HeartbeatPromoPopup from '../../components/HeartbeatPromoPopup/HeartbeatPromoPopup';
 import './Home.css';
 
-// Memoized Back to Top button
-const BackToTop = memo(function BackToTop() {
-  const scrollToTop = useCallback(() => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }, []);
-
-  return (
-    <button
-      type="button"
-      className="back-to-top"
-      onClick={scrollToTop}
-      aria-label="Scroll back to top"
-    >
-      ↑
-    </button>
-  );
-});
-
 const HOME_VISION_PILLARS = [
-  { number: '01', label: 'Encounter God' },
-  { number: '02', label: 'Live in Freedom' },
-  { number: '03', label: 'Discover Purpose' },
-  { number: '04', label: 'Make a Difference' },
+  {
+    id: 'encounter',
+    label: 'Encounter God',
+    subtitle: 'Weekend Services',
+    desc: 'Join us on Sundays for worship, teaching, and an atmosphere where people can meet God and take their next step in faith.',
+    color: 'var(--nbcfc-primary, #458787)'
+  },
+  {
+    id: 'freedom',
+    label: 'Live in Freedom',
+    subtitle: 'Small Groups',
+    desc: 'Real life change happens in meaningful relationships. Find community, healing, and discipleship—because life is better together.',
+    color: 'var(--nbcfc-secondary, #5d9c7e)'
+  },
+  {
+    id: 'purpose',
+    label: 'Discover Purpose',
+    subtitle: 'Growth Track',
+    desc: 'Discover your God-given gifts, grow in your calling, and find your place to serve in the church and community.',
+    color: 'var(--nbcfc-primary, #458787)'
+  },
+  {
+    id: 'difference',
+    label: 'Make a Difference',
+    subtitle: 'The Dream Team',
+    desc: 'Use your gifts to serve others, create welcoming spaces, and help people experience the love of Christ through practical care.',
+    color: 'var(--nbcfc-secondary, #5d9c7e)'
+  },
 ];
 
 function Home() {
+  const [showHeartbeatPopup, setShowHeartbeatPopup] = useState(false);
+  const [popupReady, setPopupReady] = useState(false);
+
+  useEffect(() => {
+    // Force heartbeat popup to be visible immediately (live now)
+    setShowHeartbeatPopup(true);
+    setPopupReady(true);
+  }, []);
+
   return (
     <div className="home">
       <Hero />
@@ -57,11 +73,22 @@ function Home() {
           </header>
 
           <div className="home-series-showcase__pillars" role="list" aria-label="NBCFC vision pillars">
-            {HOME_VISION_PILLARS.map((pillar) => (
-              <div key={pillar.number} className="home-series-showcase__pillar" role="listitem">
-                <span className="home-series-showcase__pillar-label">{pillar.label}</span>
-              </div>
-            ))}
+            {HOME_VISION_PILLARS.map((pillar) => {
+              return (
+                <div
+                  key={pillar.id}
+                  className="home-series-showcase__pillar"
+                  role="listitem"
+                  style={{ '--accent-color': pillar.color }}
+                >
+                  <div className="home-series-showcase__pillar-content">
+                    <span className="home-series-showcase__pillar-subtitle">{pillar.subtitle}</span>
+                    <h3 className="home-series-showcase__pillar-label">{pillar.label}</h3>
+                    <p className="home-series-showcase__pillar-desc">{pillar.desc}</p>
+                  </div>
+                </div>
+              );
+            })}
           </div>
 
           <blockquote
@@ -83,7 +110,7 @@ function Home() {
             <OverflowingLove />
           </div>
           <span className="home-series-row__kicker home-series-row__kicker--sunday">
-            This Sunday at NBCFC
+            Friday 3 July at NBCFC
           </span>
           <div className="home-series-row__panel home-series-row__panel--sunday">
             <Connect />
@@ -93,8 +120,7 @@ function Home() {
       <LatestMessage />
       <Ministries />
       <GetInvolved />
-      <BackToTop />
-      <PromoPopup delay={5000} />
+      {popupReady ? (showHeartbeatPopup ? <HeartbeatPromoPopup /> : <PromoPopup />) : null}
     </div>
   );
 }

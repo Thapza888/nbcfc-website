@@ -1,9 +1,20 @@
 // Programmer by Thapza
 'use client';
 import React from 'react';
+import dynamic from 'next/dynamic';
+import Image from 'next/image';
 import { sermons } from '../../data/sermons';
 import { useAnalytics } from '../../hooks/useAnalytics';
-import YouTubePlayer from '../../components/YouTube/YouTubePlayer';
+import { sermonThumbnailAlt } from '../../lib/image-alt';
+
+const YouTubePlayer = dynamic(() => import('../../components/YouTube/YouTubePlayer'), {
+  ssr: false,
+  loading: () => (
+    <div className="sermons__video-loading" role="status" aria-live="polite">
+      Loading player…
+    </div>
+  ),
+});
 
 function SermonDetail({ params }) {
   const { id } = params || {};
@@ -60,7 +71,15 @@ function SermonDetail({ params }) {
           ) : (
             <div className="sermons__no-video">
               {sermon.thumbnail ? (
-                <img src={sermon.thumbnail} alt={sermon.title} className="sermons__thumb" loading="eager" />
+                <Image
+                  src={sermon.thumbnail}
+                  alt={sermonThumbnailAlt(sermon.title)}
+                  className="sermons__thumb"
+                  width={1280}
+                  height={720}
+                  priority
+                  sizes="(max-width: 768px) 100vw, 800px"
+                />
               ) : (
                 <div className="sermons__placeholder">
                   <h3>Video Coming Soon</h3>

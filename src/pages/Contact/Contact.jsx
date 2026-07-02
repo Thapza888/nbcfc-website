@@ -9,12 +9,15 @@ import './Contact.css';
 
 const Contact = () => {
   const [formData, setFormData] = useState({
-    name: '',
+    firstName: '',
+    surname: '',
     email: '',
     phone: '',
     subject: '',
     message: ''
   });
+  const [status, setStatus] = useState({ type: '', message: '' });
+  const [submitting, setSubmitting] = useState(false);
 
   const handleChange = (e) => {
     setFormData({
@@ -23,16 +26,49 @@ const Contact = () => {
     });
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert('Thank you for your message! We will get back to you soon.');
-    setFormData({
-      name: '',
-      email: '',
-      phone: '',
-      subject: '',
-      message: ''
-    });
+    setSubmitting(true);
+    setStatus({ type: '', message: '' });
+
+    const fullName = [formData.firstName, formData.surname].filter(Boolean).join(' ');
+
+    try {
+      const res = await fetch('/api/contact-email', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: fullName || 'N/A',
+          email: formData.email,
+          phone: formData.phone,
+          subject: formData.subject || 'Heartbeat Conference Waiting List',
+          message: formData.message || ''
+        })
+      });
+
+      const json = await res.json();
+
+      if (!res.ok) {
+        throw new Error(json.error || 'Unable to send your message. Please email admin@nbcfc.org.za.');
+      }
+
+      setStatus({ type: 'success', message: 'Thank you for your message! We will get back to you soon.' });
+      setFormData({
+        firstName: '',
+        surname: '',
+        email: '',
+        phone: '',
+        subject: '',
+        message: ''
+      });
+    } catch (error) {
+      setStatus({
+        type: 'error',
+        message: error instanceof Error ? error.message : 'An unexpected error occurred. Please email admin@nbcfc.org.za.'
+      });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -87,19 +123,32 @@ const Contact = () => {
               <h2>Send Us a Message</h2>
               <p>Fill out the form below and we'll get back to you as soon as possible.</p>
             </div>
-            <form className="contact-form" onSubmit={handleSubmit}>
+            <form id="contact-form" className="contact-form" onSubmit={handleSubmit}>
               <div className="form-row">
                 <div className="form-group">
-                  <label htmlFor="name">Name *</label>
+                  <label htmlFor="firstName">Name *</label>
                   <input
                     type="text"
-                    id="name"
-                    name="name"
-                    value={formData.name}
+                    id="firstName"
+                    name="firstName"
+                    value={formData.firstName}
                     onChange={handleChange}
                     required
                   />
                 </div>
+                <div className="form-group">
+                  <label htmlFor="surname">Surname *</label>
+                  <input
+                    type="text"
+                    id="surname"
+                    name="surname"
+                    value={formData.surname}
+                    onChange={handleChange}
+                    required
+                  />
+                </div>
+              </div>
+              <div className="form-row">
                 <div className="form-group">
                   <label htmlFor="email">Email *</label>
                   <input
@@ -111,18 +160,19 @@ const Contact = () => {
                     required
                   />
                 </div>
-              </div>
-              <div className="form-row">
                 <div className="form-group">
-                  <label htmlFor="phone">Phone</label>
+                  <label htmlFor="phone">Cellphone Number *</label>
                   <input
                     type="tel"
                     id="phone"
                     name="phone"
                     value={formData.phone}
                     onChange={handleChange}
+                    required
                   />
                 </div>
+              </div>
+              <div className="form-row">
                 <div className="form-group">
                   <label htmlFor="subject">Subject *</label>
                   <select
@@ -133,30 +183,35 @@ const Contact = () => {
                     required
                   >
                     <option value="">Select a subject</option>
-                    <option value="general">General Inquiry</option>
-                    <option value="prayer">Prayer Request</option>
-                    <option value="counseling">Counseling</option>
-                    <option value="groups">Small Groups</option>
-                    <option value="kids">Kids Ministry</option>
-                    <option value="youth">Youth Ministry</option>
-                    <option value="volunteer">Volunteering</option>
-                    <option value="other">Other</option>
+                    <option value="Heartbeat Conference Waiting List">Heartbeat Conference Waiting List</option>
+                    <option value="General Inquiry">General Inquiry</option>
+                    <option value="Prayer Request">Prayer Request</option>
+                    <option value="Counseling">Counseling</option>
+                    <option value="Small Groups">Small Groups</option>
+                    <option value="Kids Ministry">Kids Ministry</option>
+                    <option value="Youth Ministry">Youth Ministry</option>
+                    <option value="Volunteering">Volunteering</option>
+                    <option value="Other">Other</option>
                   </select>
                 </div>
               </div>
               <div className="form-group">
-                <label htmlFor="message">Message *</label>
+                <label htmlFor="message">Message</label>
                 <textarea
                   id="message"
                   name="message"
                   value={formData.message}
                   onChange={handleChange}
                   rows="6"
-                  required
                 ></textarea>
               </div>
-              <button type="submit" className="submit-button">
-                Send Message <Send size={20} />
+              {status.message && (
+                <div className={`form-status form-status--${status.type}`}>
+                  {status.message}
+                </div>
+              )}
+              <button type="submit" className="submit-button" disabled={submitting}>
+                {submitting ? 'Sending…' : 'Send Message'} <Send size={20} />
               </button>
             </form>
           </div>

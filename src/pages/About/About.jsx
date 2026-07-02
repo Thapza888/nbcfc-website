@@ -124,8 +124,9 @@ export default function About() {
         <div className="about__hero-background">
           <motion.img
             src="https://res.cloudinary.com/dzqygyvhx/image/upload/v1751467275/1E6A4271_m6kodl.webp"
-            alt="NBCFC Community"
+            alt=""
             className="about__hero-image"
+            aria-hidden="true"
             initial={{ scale: 1.08, opacity: 0 }}
             animate={{ scale: 1, opacity: 0.35 }}
             transition={{ duration: 1.3, ease: 'easeOut' }}

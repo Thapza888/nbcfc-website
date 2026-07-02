@@ -10,18 +10,26 @@ import {
   BookOpen,
   Sparkles,
   ExternalLink,
+  Sprout,
 } from 'lucide-react';
 import './NewBelievers.css';
 
 const CLD = 'https://res.cloudinary.com/dzqygyvhx/image/upload';
-const NB_HERO_ID = 'v1779282542/IMG_0050_cugazv';
+const NB_HERO_ID = process.env.NEXT_PUBLIC_NEW_BELIEVERS_HERO_ID?.trim() || 'v1779877032/Gemini_Generated_Image_knryy5knryy5knry_xhtvs6.png';
 
-/** Mobile: full frame (c_fit). Tablet/desktop: edge-to-edge banner (c_fill + g_auto:faces). */
+/** Mobile: full-frame HD. Tablet/desktop: edge-to-edge HD banner (c_fill + g_auto:faces). */
 const NEW_BELIEVERS_HERO = {
-  mobile: `${CLD}/c_fit,ar_3:4,w_900,b_rgb:050816,q_auto:good,f_auto/${NB_HERO_ID}`,
-  tablet: `${CLD}/c_fill,g_auto:faces,w_1400,h_640,q_auto:good,f_auto/${NB_HERO_ID}`,
-  desktop: `${CLD}/c_fill,g_auto:faces,w_1920,h_680,q_auto:good,f_auto/${NB_HERO_ID}`,
+  mobile: NB_HERO_ID.startsWith('http') ? NB_HERO_ID : `${CLD}/c_fill,ar_3:4,g_auto:faces,w_2200,dpr_auto,b_rgb:050816,q_auto:best,f_auto/${NB_HERO_ID}`,
+  tablet: NB_HERO_ID.startsWith('http') ? NB_HERO_ID : `${CLD}/c_fill,g_auto:faces,w_2200,h_1120,dpr_auto,q_auto:best,f_auto/${NB_HERO_ID}`,
+  desktop: NB_HERO_ID.startsWith('http') ? NB_HERO_ID : `${CLD}/c_fill,g_auto:faces,w_3200,h_1140,dpr_auto,q_auto:best,f_auto/${NB_HERO_ID}`,
 };
+
+function getYouTubeVideoId(urlOrId) {
+  if (!urlOrId || typeof urlOrId !== 'string') return null;
+  const s = urlOrId.trim();
+  const match = s.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/live\/)([^&\n?#]+)/);
+  return match ? match[1] : s.length <= 20 ? s : null;
+}
 
 function getPlanningCenterEmbedSrc() {
   const direct = process.env.NEXT_PUBLIC_NEW_BELIEVERS_FORM_EMBED_URL;
@@ -38,11 +46,26 @@ function getPlanningCenterEmbedSrc() {
 
 const WHATSAPP_SAVE_HREF =
   process.env.NEXT_PUBLIC_NEW_BELIEVERS_WHATSAPP_SAVE_URL ||
-  'https://wa.me/27824888582?text=SAVE';
+  'https://wa.me/27824888582?text=SAVED';
 
-const SERMON_VIDEO_ID = process.env.NEXT_PUBLIC_NEW_BELIEVERS_SERMON_YOUTUBE_ID?.trim() || '';
+const SERMON_VIDEO_RAW =
+  process.env.NEXT_PUBLIC_NEW_BELIEVERS_SERMON_YOUTUBE_ID?.trim() ||
+  'https://www.youtube.com/live/1EAW3NFSG0g';
+const SERMON_VIDEO_ID = getYouTubeVideoId(SERMON_VIDEO_RAW) || '1EAW3NFSG0g';
 
-const GOOD_NEWS_PDF = process.env.NEXT_PUBLIC_GOOD_NEWS_BOOKLET_PDF_URL?.trim() || '';
+const GOOD_NEWS_PDF = process.env.NEXT_PUBLIC_GOOD_NEWS_BOOKLET_PDF_URL?.trim() || '/Good-news-booklet.pdf';
+
+const FRESH_START_GROUP_URL =
+  'https://nbcfc.churchcenter.com/groups/unique?enrollment=open_signup%2Crequest_to_join&filter=enrollment%2Ctag&tag_id=2005648';
+
+const FRESH_START_BG_BASE =
+  process.env.NEXT_PUBLIC_NEW_BELIEVERS_FRESH_START_BG_IMAGE?.trim() ||
+  'v1780306274/1E6A1115_hevjju.jpg';
+
+/** Full frame from Cloudinary — layout controls crop, not aggressive c_fill zoom */
+const FRESH_START_BG_IMAGE = FRESH_START_BG_BASE.startsWith('http')
+  ? FRESH_START_BG_BASE
+  : `${CLD}/f_auto,q_auto,w_1200,c_limit/${FRESH_START_BG_BASE}`;
 
 const NEXT_STEPS = [
   {
@@ -66,16 +89,21 @@ const NEXT_STEPS = [
 ];
 
 export default function NewBelievers() {
-  const [ready, setReady] = useState(false);
+  const [isPageReady, setIsPageReady] = useState(false);
   const embedSrc = getPlanningCenterEmbedSrc();
 
   useEffect(() => {
-    const id = requestAnimationFrame(() => setReady(true));
-    return () => cancelAnimationFrame(id);
+    if (typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setIsPageReady(true);
+      return;
+    }
+
+    const raf = requestAnimationFrame(() => setIsPageReady(true));
+    return () => cancelAnimationFrame(raf);
   }, []);
 
   return (
-    <div className={`newbelievers${ready ? ' newbelievers--loaded' : ''}`}>
+    <div className={`newbelievers${isPageReady ? ' newbelievers--loaded' : ''}`}>
       <div className="newbelievers__main">
       <section className="newbelievers__hero" aria-labelledby="newbelievers-hero-title">
         <div className="newbelievers__hero-bg" aria-hidden="true">
@@ -84,7 +112,7 @@ export default function NewBelievers() {
             <source media="(min-width: 768px)" srcSet={NEW_BELIEVERS_HERO.tablet} />
             <img
               src={NEW_BELIEVERS_HERO.mobile}
-              alt="Two women smiling together at NBCFC"
+              alt=""
               className="newbelievers__hero-img"
               fetchPriority="high"
             />
@@ -92,14 +120,9 @@ export default function NewBelievers() {
         </div>
         <div className="newbelievers__hero-overlay" aria-hidden="true" />
         <div className="newbelievers__hero-content">
-          <span className="newbelievers__hero-eyebrow">New Believers</span>
           <h1 id="newbelievers-hero-title" className="newbelievers__hero-title">
-            I have decided
+            New Believers
           </h1>
-          <p className="newbelievers__hero-subtitle">
-            All of heaven is celebrating with you. If you have just prayed to receive Jesus—or you are coming back to
-            Him—we want to walk with you. Tell us below so we can celebrate and help you take your next steps.
-          </p>
         </div>
       </section>
 
@@ -140,16 +163,75 @@ export default function NewBelievers() {
             </div>
           ) : (
             <div className="newbelievers__embed-fallback">
-              <p className="newbelievers__section-text">
-                The online form will appear here once your team adds the Planning Center embed in environment variables
-                (see <code className="newbelievers__code">NEXT_PUBLIC_NEW_BELIEVERS_FORM_ID</code> or{' '}
-                <code className="newbelievers__code">NEXT_PUBLIC_NEW_BELIEVERS_FORM_EMBED_URL</code>).
-              </p>
-              <Link href="/contact" className="newbelievers__cta newbelievers__cta--primary">
-                Contact NBCFC
-              </Link>
+              <a
+                href="https://nbcfc.churchcenter.com/people/forms/883713"
+                className="newbelievers__cta newbelievers__cta--primary"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                New Believer
+              </a>
             </div>
           )}
+        </div>
+      </section>
+
+      <section
+        className="newbelievers__section newbelievers__section--fresh-start"
+        aria-labelledby="newbelievers-fresh-start-title"
+      >
+        <div className="newbelievers__container">
+          <div className="newbelievers__fresh-start-grid">
+            <article className="newbelievers__fresh-start-card newbelievers__fresh-start-card--join">
+              <div className="newbelievers__fresh-start-join-layout">
+                <div className="newbelievers__fresh-start-content">
+                  <span className="newbelievers__fresh-start-eyebrow">Community</span>
+                  <h2 id="newbelievers-fresh-start-title" className="newbelievers__fresh-start-title">
+                    Join a Fresh Start Group
+                  </h2>
+                  <p className="newbelievers__fresh-start-lead">
+                    You do not have to grow alone. Fresh Start is a welcoming space for new believers to learn, ask
+                    questions, and build friendships with others who are starting the same journey with Jesus.
+                  </p>
+                  <a
+                    href={FRESH_START_GROUP_URL}
+                    className="newbelievers__cta newbelievers__cta--primary newbelievers__fresh-start-cta"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Join Fresh Start
+                    <ExternalLink size={16} aria-hidden />
+                  </a>
+                </div>
+                {FRESH_START_BG_IMAGE ? (
+                  <div className="newbelievers__fresh-start-media">
+                    <img
+                      src={FRESH_START_BG_IMAGE}
+                      alt="People embracing in community at NBCFC"
+                      className="newbelievers__fresh-start-media-img"
+                      loading="lazy"
+                      decoding="async"
+                    />
+                  </div>
+                ) : null}
+              </div>
+            </article>
+
+            <article className="newbelievers__fresh-start-card newbelievers__fresh-start-card--about">
+              <div className="newbelievers__fresh-start-icon-wrap" aria-hidden>
+                <Sprout size={24} />
+              </div>
+              <h3 className="newbelievers__fresh-start-about-title">What is Fresh Start?</h3>
+              <p className="newbelievers__fresh-start-text">
+                Fresh Start is a group designed for new believers who want to grow in their relationship with Jesus and
+                confidently navigate their new journey of faith.
+              </p>
+              <p className="newbelievers__fresh-start-text">
+                Through biblical teaching, real conversations, and community, you&apos;ll discover what it means to follow
+                Christ and build a strong foundation in Him.
+              </p>
+            </article>
+          </div>
         </div>
       </section>
 
@@ -158,11 +240,11 @@ export default function NewBelievers() {
           <div className="newbelievers__wa-card">
             <MessageCircle className="newbelievers__wa-icon" aria-hidden />
             <h2 id="newbelievers-wa-title" className="newbelievers__wa-title">
-              WhatsApp &quot;SAVE&quot;
+              Get devotions on WhatsApp
             </h2>
             <p className="newbelievers__section-text">
-              Message our church number with the word <strong>SAVE</strong> to receive devotional content and follow-up
-              resources on WhatsApp (including the Good News journey where configured).
+              Message our church number with the word <strong>SAVED</strong> to receive devotional content and helpful
+              follow-up resources on WhatsApp.
             </p>
             <a
               href={WHATSAPP_SAVE_HREF}
@@ -171,12 +253,8 @@ export default function NewBelievers() {
               rel="noopener noreferrer"
             >
               <MessageCircle size={18} aria-hidden />
-              Open WhatsApp — type SAVE
+              Open WhatsApp — type SAVED
             </a>
-            <p className="newbelievers__fine-print">
-              Church teams: confirm the SAVE auto-reply sends the <strong>new</strong> devotion PDF, and supply that PDF
-              to whoever manages the SAVE line so guests always get the updated version.
-            </p>
           </div>
         </div>
       </section>
@@ -211,10 +289,15 @@ export default function NewBelievers() {
                 Set <code className="newbelievers__code">NEXT_PUBLIC_NEW_BELIEVERS_SERMON_YOUTUBE_ID</code> to a YouTube
                 video ID to embed your chosen sermon, or browse recent messages below.
               </p>
-              <Link href="/sermons" className="newbelievers__cta newbelievers__cta--outline">
+              <a
+                href="https://www.youtube.com/live/1EAW3NFSG0g"
+                className="newbelievers__cta newbelievers__cta--outline"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 Browse sermons
                 <ExternalLink size={16} aria-hidden />
-              </Link>
+              </a>
             </div>
           )}
         </div>
@@ -253,16 +336,13 @@ export default function NewBelievers() {
             Good News booklet
           </h2>
           <p className="newbelievers__section-text">
-            We use the <strong>Good News</strong> booklet to help brand-new believers understand their new life in
-            Christ. When the final PDF is ready, you will be able to download it here; until then, use WhatsApp SAVE for
-            devotions where available.
+            The <strong>Good News</strong> booklet helps brand-new believers understand their new life in Christ. Download
+            a copy below, or text <strong>SAVED</strong> on WhatsApp for devotional follow-up.
           </p>
-          {GOOD_NEWS_PDF ? (
-            <a href={GOOD_NEWS_PDF} className="newbelievers__cta newbelievers__cta--outline" target="_blank" rel="noopener noreferrer">
-              Download Good News (PDF)
-              <ExternalLink size={16} aria-hidden />
-            </a>
-          ) : null}
+          <a href={GOOD_NEWS_PDF} className="newbelievers__cta newbelievers__cta--outline" download="good-news-booklet.pdf" rel="noopener noreferrer">
+            Download Good News (PDF)
+            <ExternalLink size={16} aria-hidden />
+          </a>
         </div>
       </section>
       </div>

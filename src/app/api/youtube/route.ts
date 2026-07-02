@@ -2,7 +2,6 @@
 // NBCFC YouTube – API when key set, else RSS (no API key required)
 
 import { NextRequest, NextResponse } from 'next/server';
-import { youtubeService } from '../../../lib/youtube';
 import { fetchYouTubeVideosFromRSS } from '../../../lib/youtube-rss';
 
 export const dynamic = 'force-dynamic';
@@ -12,6 +11,15 @@ function hasApiKey(): boolean {
   const key = process.env.YOUTUBE_API_KEY || process.env.NEXT_PUBLIC_YOUTUBE_API_KEY;
   return !!key && key.length >= 30 && key.startsWith('AIza');
 }
+
+async function getYoutubeService() {
+  const { youtubeService } = await import('../../../lib/youtube');
+  return youtubeService;
+}
+
+const noStoreHeaders = {
+  'Cache-Control': 'no-store, max-age=0, must-revalidate',
+};
 
 export async function GET(request: NextRequest) {
   try {
@@ -26,48 +34,28 @@ export async function GET(request: NextRequest) {
 
     if (action === 'live') {
       if (hasApiKey()) {
+        const youtubeService = await getYoutubeService();
         const isLive = await youtubeService.hasLiveStream();
-        return NextResponse.json({ isLive }, {
-          headers: {
-            'Cache-Control': 'no-store, max-age=0, must-revalidate',
-          },
-        });
+        return NextResponse.json({ isLive }, { headers: noStoreHeaders });
       }
-      return NextResponse.json({ isLive: false }, {
-        headers: {
-          'Cache-Control': 'no-store, max-age=0, must-revalidate',
-        },
-      });
+      return NextResponse.json({ isLive: false }, { headers: noStoreHeaders });
     }
 
     if (action === 'video') {
       if (!videoId) {
         return NextResponse.json(
           { error: 'videoId parameter is required' },
-          {
-            status: 400,
-            headers: {
-              'Cache-Control': 'no-store, max-age=0, must-revalidate',
-            },
-          }
+          { status: 400, headers: noStoreHeaders },
         );
       }
       if (hasApiKey()) {
+        const youtubeService = await getYoutubeService();
         const video = await youtubeService.getVideoById(videoId);
-        return NextResponse.json(video, {
-          headers: {
-            'Cache-Control': 'no-store, max-age=0, must-revalidate',
-          },
-        });
+        return NextResponse.json(video, { headers: noStoreHeaders });
       }
       return NextResponse.json(
         { error: 'Single video requires YOUTUBE_API_KEY' },
-        {
-          status: 400,
-          headers: {
-            'Cache-Control': 'no-store, max-age=0, must-revalidate',
-          },
-        }
+        { status: 400, headers: noStoreHeaders },
       );
     }
 
@@ -75,19 +63,16 @@ export async function GET(request: NextRequest) {
       if (!query) {
         return NextResponse.json(
           { error: 'Query parameter is required for search' },
-          {
-            status: 400,
-            headers: {
-              'Cache-Control': 'no-store, max-age=0, must-revalidate',
-            },
-          }
+          { status: 400, headers: noStoreHeaders },
         );
       }
       if (hasApiKey()) {
+        const youtubeService = await getYoutubeService();
         videos = await youtubeService.searchVideos(query, maxResults);
       }
     } else if (action === 'latest') {
       if (hasApiKey() && source !== 'rss') {
+        const youtubeService = await getYoutubeService();
         videos = await youtubeService.getLatestVideos(maxResults);
       }
       if (videos.length === 0) {
@@ -99,18 +84,15 @@ export async function GET(request: NextRequest) {
     } else {
       return NextResponse.json(
         { error: 'Invalid action parameter' },
-        {
-          status: 400,
-          headers: {
-            'Cache-Control': 'no-store, max-age=0, must-revalidate',
-          },
-        }
+        { status: 400, headers: noStoreHeaders },
       );
     }
 
     if (query) {
       const normalizedQuery = query.toLowerCase();
-      videos = videos.filter((video) => (video?.title || '').toLowerCase().includes(normalizedQuery));
+      videos = videos.filter((video) =>
+        (video?.title || '').toLowerCase().includes(normalizedQuery),
+      );
     }
 
     return NextResponse.json(
@@ -118,26 +100,18 @@ export async function GET(request: NextRequest) {
         success: videos.length > 0,
         count: videos.length,
         videos,
-        message: videos.length === 0
-          ? 'No videos. Add YOUTUBE_CHANNEL_ID to .env for RSS (no API key), or YOUTUBE_API_KEY for search.'
-          : undefined,
+        message:
+          videos.length === 0
+            ? 'No videos. Add YOUTUBE_CHANNEL_ID to .env for RSS (no API key), or YOUTUBE_API_KEY for search.'
+            : undefined,
       },
-      {
-        headers: {
-          'Cache-Control': 'no-store, max-age=0, must-revalidate',
-        },
-      }
+      { headers: noStoreHeaders },
     );
   } catch (error: any) {
     console.error('❌ YouTube error:', error?.message || error);
     return NextResponse.json(
       { success: false, error: error?.message || 'Failed to fetch YouTube data', videos: [] },
-      {
-        status: 500,
-        headers: {
-          'Cache-Control': 'no-store, max-age=0, must-revalidate',
-        },
-      }
+      { status: 500, headers: noStoreHeaders },
     );
   }
 }

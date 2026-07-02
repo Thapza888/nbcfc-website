@@ -92,8 +92,9 @@ function OurStoryHero() {
       <div className="our-story__hero-bg">
         <MotionImage
           src={HERO_IMAGE}
-          alt="NBCFC church community"
+          alt=""
           className="our-story__hero-image"
+          aria-hidden="true"
           fill
           priority
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 1600px"

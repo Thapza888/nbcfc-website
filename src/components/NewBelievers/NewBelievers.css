@@ -39,19 +39,6 @@
   min-width: 0;
 }
 
-.newbelievers--loaded .newbelievers__main {
-  animation: newbelievers-fade-in 0.45s ease-out both;
-}
-
-@keyframes newbelievers-fade-in {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-
 /* ─── Hero ─── */
 .newbelievers__hero {
   position: relative;
@@ -86,14 +73,46 @@
   min-height: 100%;
   object-fit: contain;
   object-position: center center;
+  opacity: 0.9;
+  transform: scale(1.04);
+  transition: transform 0.8s ease, opacity 0.8s ease;
 }
 
-/* Mobile: portrait frame, full photo visible */
+.newbelievers--loaded .newbelievers__hero-img {
+  opacity: 0.9;
+  transform: scale(1);
+}
+
+/* Mobile: portrait frame — aspect-ratio capped so 600–767px widths don't produce ~1000px heroes */
 @media (max-width: 767px) {
   .newbelievers__hero {
-    min-height: clamp(420px, 72vh, 640px);
-    max-height: none;
     aspect-ratio: 3 / 4;
+    width: 100%;
+    height: auto;
+    min-height: clamp(360px, 50vh, 520px);
+    max-height: min(72vh, 560px);
+  }
+
+  .newbelievers__hero-img {
+    object-fit: cover;
+    object-position: center center;
+  }
+}
+
+/* Landscape phones: keep hero to roughly one screen */
+@media (max-width: 767px) and (orientation: landscape) and (max-height: 500px) {
+  .newbelievers__hero {
+    aspect-ratio: unset;
+    min-height: 0;
+    height: min(88vh, 300px);
+    max-height: min(88vh, 300px);
+  }
+}
+
+/* Large phones near tablet breakpoint */
+@media (min-width: 600px) and (max-width: 767px) {
+  .newbelievers__hero {
+    max-height: min(68vh, 520px);
   }
 }
 
@@ -108,11 +127,13 @@
     height: clamp(440px, 60vh, 640px);
     min-height: 440px;
     max-height: 640px;
+    align-items: flex-end;
+    padding-bottom: clamp(3rem, 8vw, 5rem);
   }
 
   .newbelievers__hero-img {
     object-fit: cover;
-    object-position: center center;
+    object-position: center 25%; /* shift image up so headline avoids faces */
   }
 }
 
@@ -165,54 +186,37 @@
 .newbelievers__hero-content {
   position: relative;
   z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
   width: 100%;
-  max-width: 42rem;
+  max-width: 1200px;
   padding: clamp(1.5rem, 5vw, 4rem) var(--nb-inline-pad);
+  margin: 0 auto;
   box-sizing: border-box;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
 }
 
-.newbelievers__hero-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 1rem;
-  padding: 0.5rem 1.25rem;
-  font-family: 'Montserrat', sans-serif;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--nbcfc-on-primary, #ffffff);
-  background: var(--nbcfc-primary, #458787);
-  border: 1px solid rgba(255, 255, 255, 0.28);
-  box-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.35),
-    0 8px 24px rgba(0, 0, 0, 0.25);
-  border-radius: 50px;
+.newbelievers--loaded .newbelievers__hero-content {
+  opacity: 1;
+  transform: translateY(0);
 }
+
 
 .newbelievers__hero-title {
-  margin: 0 0 1rem;
+  margin: 0 0 1.1rem;
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(2.25rem, 6vw, 3.25rem);
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.02em;
-  color: var(--nbcfc-on-media, #ffffff);
-  text-shadow:
-    0 1px 2px rgba(0, 0, 0, 0.35),
-    0 6px 28px rgba(0, 0, 0, 0.4);
+  color: #ffffff;
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
 }
 
-.newbelievers__hero-subtitle {
-  margin: 0 auto;
-  font-family: 'Poppins', sans-serif;
-  font-size: clamp(1rem, 2.5vw, 1.2rem);
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.92);
-  max-width: 36rem;
-  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.45);
-}
 
 /* ─── Sections ─── */
 .newbelievers__section {
@@ -221,10 +225,50 @@
   width: 100%;
   min-width: 0;
   padding-block: var(--nb-section-pad);
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.newbelievers--loaded .newbelievers__section {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.newbelievers__main > .newbelievers__section:nth-of-type(2) {
+  transition-delay: 0.08s;
+}
+
+.newbelievers__main > .newbelievers__section:nth-of-type(3) {
+  transition-delay: 0.14s;
+}
+
+.newbelievers__main > .newbelievers__section:nth-of-type(4) {
+  transition-delay: 0.2s;
+}
+
+.newbelievers__main > .newbelievers__section:nth-of-type(5) {
+  transition-delay: 0.26s;
+}
+
+.newbelievers__main > .newbelievers__section:nth-of-type(6) {
+  transition-delay: 0.32s;
+}
+
+.newbelievers__main > .newbelievers__section:nth-of-type(7) {
+  transition-delay: 0.38s;
+}
+
+.newbelievers__main > .newbelievers__section:nth-of-type(8) {
+  transition-delay: 0.44s;
 }
 
 .newbelievers__section--form {
   background: var(--bg-secondary);
+}
+
+.newbelievers__section--fresh-start {
+  background: var(--bg-primary);
 }
 
 .newbelievers__section--whatsapp {
@@ -335,6 +379,181 @@
   box-shadow: var(--nb-card-shadow);
 }
 
+/* Fresh Start — side-by-side cards */
+.newbelievers__fresh-start-grid {
+  display: grid;
+  gap: clamp(1rem, 2.5vw, 1.35rem);
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+
+@media (min-width: 768px) {
+  .newbelievers__fresh-start-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+  }
+}
+
+.newbelievers__fresh-start-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-width: 0;
+  min-height: 100%;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  border-radius: 20px;
+  border: 1px solid var(--nb-card-border);
+  background: var(--nb-card-surface);
+  box-shadow: var(--nb-card-shadow);
+  box-sizing: border-box;
+  position: relative;
+  overflow: hidden;
+  transition:
+    border-color 0.25s ease,
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* Join card — split layout: copy + photo (no full-bleed zoom) */
+.newbelievers__fresh-start-card--join {
+  padding: 0;
+  border-color: rgba(69, 135, 135, 0.28);
+}
+
+.newbelievers__fresh-start-join-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  width: 100%;
+  min-height: 0;
+}
+
+.newbelievers__fresh-start-card--join .newbelievers__fresh-start-content {
+  order: 1;
+  padding: clamp(1.5rem, 4vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.newbelievers__fresh-start-media {
+  order: 2;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  background: #e2e8e8;
+}
+
+.newbelievers__fresh-start-media-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center center;
+}
+
+@media (min-width: 640px) {
+  .newbelievers__fresh-start-media {
+    aspect-ratio: 16 / 10;
+  }
+}
+
+/* Side-by-side copy + photo only when the join card is wide enough (not squeezed in 2-col tablet grid) */
+@media (min-width: 1024px) {
+  .newbelievers__fresh-start-join-layout {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    grid-template-rows: 1fr;
+    min-height: clamp(16rem, 22vw, 20rem);
+  }
+
+  .newbelievers__fresh-start-card--join .newbelievers__fresh-start-content {
+    order: 0;
+    padding: clamp(1.5rem, 3vw, 2rem);
+  }
+
+  .newbelievers__fresh-start-media {
+    order: 0;
+    aspect-ratio: auto;
+    height: 100%;
+    min-height: clamp(16rem, 22vw, 20rem);
+  }
+}
+
+.newbelievers__fresh-start-content {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.newbelievers__fresh-start-eyebrow {
+  display: block;
+  margin-bottom: 0.65rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--nbcfc-primary, #458787);
+}
+
+.newbelievers__fresh-start-title {
+  margin: 0 0 clamp(0.75rem, 2vw, 1rem);
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.5rem, 3.2vw, 2rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.newbelievers__fresh-start-lead {
+  margin: 0 0 clamp(1.25rem, 3vw, 1.5rem);
+  flex: 1;
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1rem, 2vw, 1.0625rem);
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+.newbelievers__fresh-start-cta {
+  margin-top: auto;
+}
+
+.newbelievers__fresh-start-icon-wrap {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 1rem;
+  border-radius: 12px;
+  background: var(--nbcfc-primary-tint);
+  color: var(--nbcfc-primary);
+  flex-shrink: 0;
+}
+
+.newbelievers__fresh-start-about-title {
+  margin: 0 0 0.85rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.15rem, 2.5vw, 1.35rem);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text-primary);
+}
+
+.newbelievers__fresh-start-text {
+  margin: 0 0 1rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1rem, 2vw, 1.0625rem);
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+.newbelievers__fresh-start-text:last-child {
+  margin-bottom: 0;
+}
+
 .newbelievers__code {
   font-family: ui-monospace, monospace;
   font-size: 0.85em;
@@ -426,6 +645,12 @@
   }
 
   .newbelievers__step-card:hover {
+    border-color: var(--nbcfc-primary-border);
+    transform: translateY(-3px);
+    box-shadow: 0 18px 40px rgba(13, 148, 136, 0.12);
+  }
+
+  .newbelievers__fresh-start-card:hover {
     border-color: var(--nbcfc-primary-border);
     transform: translateY(-3px);
     box-shadow: 0 18px 40px rgba(13, 148, 136, 0.12);
@@ -585,13 +810,9 @@
   color: var(--nbcfc-primary);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 767px) {
   .newbelievers {
     --nb-section-pad: clamp(2rem, 5vw, 2.75rem);
-  }
-
-  .newbelievers__hero {
-    min-height: clamp(380px, 68vh, 560px);
   }
 
   .newbelievers__embed {
@@ -606,9 +827,12 @@
 
   .newbelievers__cta {
     width: 100%;
-    max-width: 320px;
+    max-width: min(100%, 20rem);
+    box-sizing: border-box;
   }
 
+  .newbelievers__wa-card .newbelievers__cta--whatsapp,
+  .newbelievers__section--booklet .newbelievers__cta,
   .newbelievers__embed-fallback .newbelievers__cta,
   .newbelievers__video-fallback .newbelievers__cta {
     width: 100%;
@@ -617,11 +841,28 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .newbelievers--loaded .newbelievers__main {
-    animation: none;
+  .newbelievers__hero-img,
+  .newbelievers__hero-content,
+  .newbelievers__section {
+    transition: none;
+  }
+
+  .newbelievers--loaded .newbelievers__hero-img {
+    opacity: 0.9;
+    transform: scale(1);
+  }
+
+  .newbelievers--loaded .newbelievers__hero-content,
+  .newbelievers--loaded .newbelievers__section {
+    opacity: 1;
+    transform: none;
   }
 
   .newbelievers__step-card {
+    transition: border-color 0.25s ease;
+  }
+
+  .newbelievers__fresh-start-card {
     transition: border-color 0.25s ease;
   }
 }
@@ -677,6 +918,12 @@ html.dark .newbelievers__embed-wrap,
     box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(69, 135, 135, 0.2);
   }
 
+  html.dark .newbelievers__fresh-start-card:hover,
+  .dark .newbelievers__fresh-start-card:hover {
+    border-color: rgba(139, 184, 184, 0.45);
+    box-shadow: 0 20px 44px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(69, 135, 135, 0.2);
+  }
+
   html.dark .newbelievers__cta--outline:hover,
   .dark .newbelievers__cta--outline:hover {
     background: rgba(69, 135, 135, 0.18);
@@ -711,9 +958,19 @@ html.light .newbelievers__embed-wrap,
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.08);
 }
 
+html.light .newbelievers__fresh-start-media,
+.light .newbelievers__fresh-start-media {
+  background: #e8eeed;
+}
+
 @media (hover: hover) {
   html.light .newbelievers__step-card:hover,
   .light .newbelievers__step-card:hover {
+    box-shadow: 0 18px 40px rgba(13, 148, 136, 0.1);
+  }
+
+  html.light .newbelievers__fresh-start-card:hover,
+  .light .newbelievers__fresh-start-card:hover {
     box-shadow: 0 18px 40px rgba(13, 148, 136, 0.1);
   }
 }

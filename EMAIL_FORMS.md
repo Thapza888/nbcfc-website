@@ -12,7 +12,16 @@ Files added/updated
 
 Environment variables
 ---------------------
-Add the following to your `.env.local` (Vercel environment variables or local `.env.local`) and replace values with your SMTP provider and recipient email:
+**Recommended: Resend** (replaces Mailgun sandbox limits). Add to `.env.local` and Vercel:
+
+- `RESEND_API_KEY` — from [Resend API Keys](https://resend.com/api-keys)
+- `RESEND_FROM` — e.g. `NBCFC Website <onboarding@resend.dev>` until `nbcfc.co.za` is verified in Resend
+- `EMAIL_RECIPIENT` — default inbox for forms
+- `WEBSITE_FEEDBACK_RECIPIENT` — “Rate our website” tab (default: same as `EMAIL_RECIPIENT`)
+
+When `RESEND_API_KEY` is set, all routes using `sendEmail` use Resend first. SMTP is only used if Resend is not configured.
+
+**Legacy SMTP (optional fallback):**
 
 - `SMTP_HOST` — SMTP hostname (e.g., `smtp.sendgrid.net`, `smtp.gmail.com`)
 - `SMTP_PORT` — SMTP port (587 recommended)
@@ -21,6 +30,7 @@ Add the following to your `.env.local` (Vercel environment variables or local `.
 - `SMTP_PASS` — SMTP password
 - `FROM_EMAIL` — optional From address (defaults to `SMTP_USER`)
 - `EMAIL_RECIPIENT` — the address that all form responses will be sent to
+- `SBI_INTEREST_RECIPIENT` — dedicated recipient for `/api/sbi-interest` (fallback: `sbi@nbcfc.org.za`)
 - `SERIES_SURVEY_RECIPIENT` — optional dedicated recipient for `/api/survey-email` (fallback: `admin@nbcfc.org.za`)
 - `SBI_APPLICATION_OPEN_DATE` — optional ISO date/time for reminder activation (default: `2026-10-04T00:00:00+02:00`)
 - `SBI_APPLICATION_URL` — optional URL included in reminder emails (default: `https://www.nbcfc.co.za/sbi-form`)
@@ -51,7 +61,7 @@ async function submitForm(data) {
 
 Notes and recommendations
 -------------------------
-- If you already have per-form API endpoints (like `sbi-interest`), they were updated to use the shared helper and will send to `EMAIL_RECIPIENT`.
+- `sbi-interest` sends admin notifications to `SBI_INTEREST_RECIPIENT` (default `sbi@nbcfc.org.za`), not the global `EMAIL_RECIPIENT`.
 - For production, using a reliable transactional email provider (SendGrid, Postmark, Mailgun) is recommended. Use their SMTP credentials or an API-based integration.
 - If you expect high volume, consider a provider with webhooks and retry logic.
 - `sbi-interest` now stores signups in the database and deduplicates by normalized email so reminder runs can be safely retried.

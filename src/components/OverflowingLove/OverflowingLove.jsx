@@ -18,7 +18,7 @@ function OverflowingLove() {
             className="series-card__image"
             fill
             sizes="(max-width: 1023px) 100vw, 50vw"
-            loading="lazy"
+            priority
             unoptimized
             style={{ objectPosition: 'center center' }}
           />

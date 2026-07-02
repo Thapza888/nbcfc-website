@@ -5,6 +5,7 @@
   padding: clamp(2rem, 5vw, 3.5rem) 0 clamp(1.5rem, 4vw, 2.5rem);
   background: var(--bg-primary, #ffffff);
   overflow: hidden;
+  scroll-margin-top: 5rem;
 }
 
 .latest-message::before {
@@ -27,14 +28,14 @@
 
 .latest-sermon-card {
   display: grid;
-  grid-template-columns: minmax(0, 56%) minmax(0, 44%);
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: 0;
   border-radius: 32px;
   overflow: hidden;
   border: 1px solid rgba(69, 135, 134, 0.15);
   background: var(--card-bg, #ffffff);
   box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
-  align-items: stretch;
+  align-items: center;
   position: relative;
   transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -58,9 +59,9 @@
   position: relative;
   display: block;
   min-width: 0;
-  min-height: 100%;
-  height: 100%;
-  aspect-ratio: auto;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  height: auto;
   overflow: hidden;
   text-decoration: none;
   color: inherit;
@@ -69,12 +70,9 @@
 }
 
 .latest-sermon-card__media-img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
+  object-fit: cover;
   object-position: center center;
   transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  z-index: 0;
 }
 
 .latest-sermon-card:hover .latest-sermon-card__media-img {
@@ -341,17 +339,12 @@ html.dark .latest-sermon-card__secondary:hover,
   .latest-sermon-card {
     grid-template-columns: 1fr;
     grid-template-rows: auto 1fr;
+    align-items: stretch;
   }
 
   .latest-sermon-card__media {
     aspect-ratio: 16 / 9;
-    height: auto;
     max-height: min(52vh, 420px);
-  }
-
-  .latest-sermon-card__media-img {
-    object-fit: cover;
-    object-position: center center;
   }
 
   .latest-sermon-card__title {

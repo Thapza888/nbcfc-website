@@ -124,8 +124,12 @@ export async function POST(req: Request) {
 <p>This contact has been saved for a future applications-open reminder.</p>
 `;
 
+            const sbiRecipient =
+                process.env.SBI_INTEREST_RECIPIENT || 'sbi@nbcfc.org.za';
+
             try {
                 await sendEmail({
+                    to: sbiRecipient,
                     subject: 'New SBI Interest Sign-Up',
                     html,
                     text: `SBI Interest Sign-Up\nName: ${name}\nEmail: ${email}\nIP: ${ip}\nInterest ID: ${interestId}`,

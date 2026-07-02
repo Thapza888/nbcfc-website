@@ -49,14 +49,17 @@
 }
 
 .promo-popup-image-container {
-  position: relative;
   width: 100%;
-  aspect-ratio: 16 / 9;
   background: #000;
+  line-height: 0;
 }
 
 .promo-popup-image {
-  object-fit: cover;
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  object-position: center top;
 }
 
 .promo-popup-body {

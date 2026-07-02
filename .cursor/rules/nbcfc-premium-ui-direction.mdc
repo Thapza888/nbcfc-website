@@ -1,0 +1,25 @@
+---
+description: Premium NBCFC UI direction — avoid amateur visual choices and keep design human, polished, and professional
+alwaysApply: true
+---
+
+# NBCFC Premium UI Direction
+
+For all design, frontend, and content presentation work in this workspace:
+
+- Aim for a premium, human-crafted, professional result at all times.
+- Do not introduce childish, cartoonish, gimmicky, or amateur-looking icons, illustrations, decorations, or visual motifs unless the user explicitly requests them.
+- Avoid generic "AI-looking" UI patterns, noisy styling, random flair, or novelty design choices.
+- Prefer clean hierarchy, strong spacing rhythm, refined typography, restrained color use, and polished interactions.
+- Use iconography only when it clearly improves comprehension; keep it minimal, consistent, and mature.
+- Treat the site like a production church website reviewed by a senior designer and a senior frontend engineer.
+- When multiple visual approaches are possible, choose the most timeless, elegant, and brand-appropriate option rather than the most flashy one.
+
+## Practical Standard
+
+Before shipping UI changes, check:
+
+1. Does this feel premium and intentional?
+2. Does it look designed by an experienced human, not a template or AI?
+3. Are the visuals restrained, modern, and appropriate for NBCFC?
+4. Have unnecessary decorative icons or amateur graphics been avoided?

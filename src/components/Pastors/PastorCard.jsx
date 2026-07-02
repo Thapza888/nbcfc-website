@@ -1,6 +1,7 @@
 // Programmer by Thapza
 import React from 'react';
 import { motion } from 'framer-motion';
+import { pastorPhotoAlt } from '../../lib/image-alt';
 
 const PastorCard = ({ pastor, index, isReversed }) => (
   <motion.div
@@ -18,7 +19,7 @@ const PastorCard = ({ pastor, index, isReversed }) => (
       >
         <img
           src={pastor.image}
-          alt={pastor.name}
+          alt={pastorPhotoAlt(pastor.name)}
           className="pastor-card__image"
           loading={index === 0 ? 'eager' : 'lazy'}
           decoding="async"

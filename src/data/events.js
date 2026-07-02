@@ -123,6 +123,27 @@ export const events = [
       'https://res.cloudinary.com/dzqygyvhx/image/upload/v1779271266/WhatsApp_Image_2026-05-20_at_10.42.27_udzlc1.jpg',
   },
   {
+    id: 'growth-track-june-2026',
+    name: 'Growth Track',
+    slug: 'growth-track-june-2026',
+    date: '2026-06-07',
+    endDate: '2026-06-21',
+    dateRangeLabel: '7–21 Jun',
+    dateDisplay: 'Sun 7, 14 & 21 Jun 2026',
+    time: '8:30 AM · 10:30 AM · 5:00 PM',
+    timeShort: '8:30 AM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'growth-track',
+    badge: 'in-person',
+    ctaText: 'Learn more',
+    registerUrl: '',
+    linkHref: '/growth-track',
+    description:
+      'Join us for Growth Track this June — three Sundays at NBCFC. 7 June: Become a Member · 14 June: Discover Your Design · 21 June: Join a Team. Services at 8:30 AM, 10:30 AM, and 5:00 PM.',
+    image:
+      'https://res.cloudinary.com/dzqygyvhx/image/upload/v1781784695/WhatsApp_Image_2026-06-18_at_11.42.19_unmx6g.jpg',
+  },
+  {
     id: 'beyond-conference-2026-06-30',
     name: 'Beyond Conference',
     slug: 'beyond-conference-2026-06-30',
@@ -138,7 +159,25 @@ export const events = [
     description:
       'Three evenings at NBCFC — 30 June to 2 July 2026, every night at 7:00 PM. Free admission. Everyone is welcome; bring a friend and come expecting God to move.',
     image:
-      'https://res.cloudinary.com/dzqygyvhx/image/upload/v1778672717/drilldown_bfrbc5.jpg',
+      'https://res.cloudinary.com/dzqygyvhx/image/upload/v1780387005/beyond_conference_fb_design_nmqaej.jpg',
+  },
+  {
+    id: 'beyond-kids-conference-2026-06-30',
+    name: 'Beyond Kids Conference',
+    slug: 'beyond-kids-conference-2026-06-30',
+    date: '2026-06-30',
+    time: 'Tue–Thu 7:00 PM',
+    timeShort: '7:00 PM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'nbcfc-kids',
+    badge: 'in-person',
+    ctaText: 'Register',
+    registerUrl: 'https://www.quicket.co.za/events/378276-beyond-kids-conference/#/',
+    linkHref: '/promo',
+    description:
+      'Beyond Kids Conference — 30 June to 2 July 2026 during the main Beyond Conference evenings. Ages 3 and up. R100 per child; registration covers all three nights. Fun programme for kids while parents attend the evening sessions.',
+    image:
+      'https://res.cloudinary.com/dzqygyvhx/image/upload/v1781075281/PR_BYEOND_KIDS_CONFERENCE_qfbqqp.jpg',
   },
   {
     id: 'beyond-youth-conference-2026-07-03',
@@ -156,11 +195,10 @@ export const events = [
     description:
       '418 YTH presents Beyond Youth Conference — Friday 3 July 2026 for ages 12–18. Choose the 2:00 PM or 7:00 PM session. R100 per person. With Pastor Kabelo Mabalane (guest), Pastor Nicky van der Westhuizen, and Pastor Tshepiso Malahlela.',
     image:
-      'https://res.cloudinary.com/drto6ifro/image/upload/v1779182702/WhatsApp_Image_2026-05-14_at_14.09.31_hcwbp7.jpg',
+      'https://res.cloudinary.com/dzqygyvhx/image/upload/v1779802896/New_Beyond_Conference_FEED_ad_hlw4cj.jpg',
   },
   {
     id: 'heartbeat-womens-conference-2026-08-28',
-    hidden: true, // Set to false when ready to publish on /events
     name: "Heartbeat Women's Conference",
     slug: 'heartbeat-womens-conference-2026-08-28',
     date: '2026-08-28',
@@ -175,7 +213,7 @@ export const events = [
     description:
       "Two-day women's conference: Friday 28 and Saturday 29 August 2026. Friday 7:00 PM and Saturday 9:00 AM. With Pastor Lillian van der Westhuizen (host) and guest speaker Dr. Pearl Kupe. All women welcome.",
     image:
-      'https://res.cloudinary.com/dzqygyvhx/image/upload/v1778067869/53daa68e-9c98-4e02-80d0-a126a84fdeef_bfdexo.jpg',
+      'https://res.cloudinary.com/drto6ifro/image/upload/v1782631607/HB_26_fb_nlxfzr.jpg',
   },
 ];
 
@@ -222,19 +260,31 @@ export const may2026Calendar = [
 
 // June 2026 calendar key dates for the calendar strip
 export const june2026Calendar = [
+  { date: '2026-06-07', title: 'Growth Track', subtitle: 'Step 1 - Become a Member', times: ['8:30 AM', '10:30 AM', '5:00 PM'] },
   { date: '2026-06-07', title: 'Communion Sunday', subtitle: 'AM & PM' },
   { date: '2026-06-07', title: 'The Helper', subtitle: 'Part 4' },
   { date: '2026-06-07', title: 'Roots Album Launch' },
+  { date: '2026-06-14', title: 'Growth Track', subtitle: 'Step 2 - Discover Your Design', times: ['8:30 AM', '10:30 AM', '5:00 PM'] },
   { date: '2026-06-20', title: 'All Leaders Meeting', times: ['9:00 AM', '10:00 AM'] },
+  { date: '2026-06-21', title: 'Growth Track', subtitle: 'Step 3 - Join a Team', times: ['8:30 AM', '10:30 AM', '5:00 PM'] },
   { date: '2026-06-21', title: "Father's Day", times: ['8:30 AM', '10:30 AM'] },
   { date: '2026-06-21', title: 'Note', subtitle: 'No 5PM Service' },
   { date: '2026-06-22', title: 'Small Group Shutdown Week' },
   { date: '2026-06-28', title: 'Baptism Sunday' },
   { date: '2026-06-28', title: 'Legacy Sunday' },
   { date: '2026-06-30', title: 'Beyond Conference', subtitle: '30 June – 2 July', times: ['7:00 PM'] },
+  { date: '2026-06-30', title: 'Beyond Kids Conference', subtitle: '30 June – 2 July · Ages 3+', times: ['7:00 PM'] },
 ];
 
 // July 2026 calendar key dates for the calendar strip
 export const july2026Calendar = [
+  { date: '2026-07-01', title: 'Beyond Kids Conference', subtitle: 'Night 2', times: ['7:00 PM'] },
+  { date: '2026-07-02', title: 'Beyond Kids Conference', subtitle: 'Night 3', times: ['7:00 PM'] },
   { date: '2026-07-03', title: 'Beyond Youth Conference', times: ['2:00 PM', '7:00 PM'] },
+];
+
+// August 2026 calendar key dates for the calendar strip
+export const august2026Calendar = [
+  { date: '2026-08-28', title: "Heartbeat Women's Conference", subtitle: 'Night 1', times: ['7:00 PM'] },
+  { date: '2026-08-29', title: "Heartbeat Women's Conference", subtitle: 'Day 2', times: ['9:00 AM'] },
 ];

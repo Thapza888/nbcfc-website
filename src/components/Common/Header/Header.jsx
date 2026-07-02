@@ -4,11 +4,35 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   Menu, X, Search, ChevronDown, Home, Info, UserCheck, BookOpen,
   Phone, Users, Calendar, PlayCircle, Heart, MessageCircle,
-  FileText, Globe, Music, MapPin, Zap, ArrowRight, Moon, Sun, Building2, Droplets
+  FileText, Globe, Music, MapPin, Zap, ArrowRight, Moon, Sun, Building2, Droplets, Sparkles,
+  Mail, Facebook, Instagram, Youtube
 } from 'lucide-react';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import ThemeSwitcher from '../ThemeSwitcher/ThemeSwitcher';
+import { NBCFC_LOGO_ALT } from '../../../lib/image-alt';
+import { isBeyondSurveyOpen } from '../../../lib/beyondSurveySchedule';
 import './Header.css';
+
+const NBCFC_LOGO_SRC =
+  'https://res.cloudinary.com/drto6ifro/image/upload/f_auto,q_auto,c_limit,w_96/v1742385115/logo_white_500x500_transparent_zbgcp0.png';
+
+const DRAWER_WHATSAPP_URL = 'https://wa.me/27824888582?text=Hi%20NBCFC';
+const DRAWER_WHATSAPP_DISPLAY = '+27 82 488 8582';
+
+function WhatsAppIcon({ size = 16, className = '' }) {
+  return (
+    <svg
+      className={className}
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.435 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg>
+  );
+}
 
 /* ─── nav structure ─── */
 const NAV_ITEMS = [
@@ -31,8 +55,9 @@ const NAV_ITEMS = [
   },
   {
     label: 'Get Connected',
-    href: '#',
+    menuOnly: true,
     dropdown: [
+      { label: 'New Believers', href: '/new-believers', icon: Sparkles, desc: 'Welcome & next steps' },
       { label: 'Small Groups', href: '/small-groups', icon: Users, desc: 'Community & fellowship' },
       { label: 'Growth Track', href: '/growth-track', icon: ArrowRight, desc: 'Discover your purpose' },
       { label: 'Bible Institute', href: '/supernatural-bible-institute', icon: Zap, desc: 'Supernatural Bible Institute' },
@@ -47,24 +72,175 @@ const NAV_ITEMS = [
   { label: 'Contact Us', href: '/contact' },
 ];
 
-/* ─── quick links for search palette ─── */
-const QUICK_LINKS = [
-  { label: 'Home', href: '/', icon: Home },
-  { label: 'Sermons', href: '/sermons', icon: PlayCircle },
-  { label: 'Growth Track', href: '/growth-track', icon: ArrowRight },
-  { label: 'Small Groups', href: '/small-groups', icon: Users },
-  { label: 'New Building Project', href: '/new-building-project', icon: Building2 },
-  { label: 'NBCFC Kids', href: '/kids', icon: Users },
-  { label: 'Baptism', href: '/baptism', icon: Droplets },
-  { label: 'Giving', href: '/giving', icon: Heart },
-  { label: '418 Youth', href: '/youth', icon: Calendar },
-  { label: 'Events', href: '/events', icon: Calendar },
-  { label: 'Beyond Conference', href: '/promo', icon: Calendar },
-  { label: 'Contact Us', href: '/contact', icon: Phone },
-  { label: 'Our Pastors', href: '/about/pastors', icon: UserCheck },
+/* ─── Search Highlight function ─── */
+function highlightText(text, highlight) {
+  if (!highlight || !highlight.trim()) {
+    return <span>{text}</span>;
+  }
+  const regex = new RegExp(`(${highlight.replace(/[-\/\\^$*+?.()|[\]{}]/g, '\\$&')})`, 'gi');
+  const parts = text.split(regex);
+  return (
+    <span>
+      {parts.map((part, i) =>
+        regex.test(part) ? (
+          <mark key={i} className="search-palette__highlight">{part}</mark>
+        ) : (
+          part
+        )
+      )}
+    </span>
+  );
+}
+
+/* ─── Search Database ─── */
+const SEARCH_DATABASE = [
+  {
+    label: 'Home',
+    href: '/',
+    icon: Home,
+    desc: 'Welcome to NBCFC - Encounter God, Live in Freedom, Discover Purpose.',
+    category: 'Pages',
+    keywords: ['home', 'main', 'welcome', 'church', 'start']
+  },
+  {
+    label: 'Our Pastors',
+    href: '/about/pastors',
+    icon: UserCheck,
+    desc: 'Meet Dr. Nicky and Pastor Lillian van der Westhuizen.',
+    category: 'About',
+    keywords: ['pastor', 'leader', 'nicky', 'lillian', 'founders', 'leadership', 'team']
+  },
+  {
+    label: 'Our Story',
+    href: '/about/story',
+    icon: BookOpen,
+    desc: 'The history, journey, vision, and mission of NBCFC.',
+    category: 'About',
+    keywords: ['history', 'story', 'journey', 'about', 'vision', 'mission', 'who we are']
+  },
+  {
+    label: 'Sermons',
+    href: '/sermons',
+    icon: PlayCircle,
+    desc: 'Watch live or catch up on recent Sunday celebration messages.',
+    category: 'Resources',
+    keywords: ['sermon', 'watch', 'message', 'video', 'youtube', 'preach', 'teach', 'media', 'online']
+  },
+  {
+    label: 'Growth Track',
+    href: '/growth-track',
+    icon: ArrowRight,
+    desc: 'Discover your purpose and take your next step with us.',
+    category: 'Get Connected',
+    keywords: ['growth', 'track', 'steps', 'purpose', 'class', 'belong', 'partner', 'membership']
+  },
+  {
+    label: 'Small Groups',
+    href: '/small-groups',
+    icon: Users,
+    desc: 'Find community, build relationships, and grow in faith together.',
+    category: 'Get Connected',
+    keywords: ['group', 'cell', 'community', 'fellowship', 'friends', 'connect', 'join', 'home cell']
+  },
+  {
+    label: 'New Believers',
+    href: '/new-believers',
+    icon: Sparkles,
+    desc: 'Resources and next steps for those new to faith in Jesus.',
+    category: 'Get Connected',
+    keywords: ['believer', 'saved', 'salvation', 'jesus', 'christian', 'faith', 'start', 'beginner']
+  },
+  {
+    label: 'Water Baptism',
+    href: '/baptism',
+    icon: Droplets,
+    desc: 'Take your next step and celebrate your new life in Christ.',
+    category: 'Get Connected',
+    keywords: ['baptism', 'water', 'baptised', 'baptized', 'celebrate', 'step', 'sacrament']
+  },
+  {
+    label: 'Giving & Tithing',
+    href: '/giving',
+    icon: Heart,
+    desc: 'Support our mission with convenient online tithes and offerings.',
+    category: 'Resources',
+    keywords: ['giving', 'give', 'money', 'tithe', 'offering', 'donate', 'support', 'contribution', 'banking', 'eft']
+  },
+  {
+    label: 'NBCFC Kids',
+    href: '/kids',
+    icon: Users,
+    desc: 'A fun, faith-filled environment for children (from toddlers to pre-teens).',
+    category: 'Ministries',
+    keywords: ['kids', 'children', 'sunday school', 'toddlers', 'baby', 'family', 'ministry']
+  },
+  {
+    label: '418 Youth',
+    href: '/youth',
+    icon: Calendar,
+    desc: 'Empowering young people to influence culture and walk in purpose.',
+    category: 'Ministries',
+    keywords: ['youth', 'teen', 'student', '418', 'young', 'high school', 'friday']
+  },
+  {
+    label: 'Bible Institute (SBI)',
+    href: '/supernatural-bible-institute',
+    icon: Zap,
+    desc: 'Equipping you in the Word of God and supernatural ministry.',
+    category: 'Ministries',
+    keywords: ['sbi', 'bible', 'school', 'institute', 'college', 'study', 'class', 'learn', 'theology', 'supernatural']
+  },
+  {
+    label: 'NBCFC Worship',
+    href: '/worship',
+    icon: Music,
+    desc: 'Listen to our worship music, original releases, and stream on Spotify.',
+    category: 'Ministries',
+    keywords: ['worship', 'music', 'song', 'sing', 'band', 'praise', 'album', 'spotify', 'worship team']
+  },
+  {
+    label: 'Events & Conferences',
+    href: '/events',
+    icon: Calendar,
+    desc: 'See what is coming up at NBCFC and register for activities.',
+    category: 'Resources',
+    keywords: ['events', 'calendar', 'schedule', 'upcoming', 'register', 'conference', 'meeting', 'what\'s on']
+  },
+  {
+    label: 'Beyond Conference',
+    href: '/promo',
+    icon: Sparkles,
+    desc: 'Our annual flagship conference for spiritual growth and impartation.',
+    category: 'Resources',
+    keywords: ['beyond', 'conference', 'promo', 'register', 'ticket', 'speakers', 'limitless', 'beyond conference']
+  },
+  {
+    label: 'NBCFC Cares',
+    href: '/nbcfc-cares',
+    icon: Heart,
+    desc: 'Submit prayer requests, ask for pastoral care, and get support.',
+    category: 'Connect & Support',
+    keywords: ['cares', 'care', 'prayer', 'request', 'help', 'support', 'counsel', 'hospital', 'pastoral care']
+  },
+  {
+    label: 'New Building Project',
+    href: '/new-building-project',
+    icon: Building2,
+    desc: 'Follow our journey and partner with us in building our new home.',
+    category: 'Resources',
+    keywords: ['building', 'new', 'project', 'construction', 'partner', 'future', 'home', 'expansion']
+  },
+  {
+    label: 'Contact & Location',
+    href: '/contact',
+    icon: Phone,
+    desc: 'Find our physical address, phone numbers, email, and service times.',
+    category: 'Connect & Support',
+    keywords: ['contact', 'office', 'phone', 'email', 'number', 'address', 'whatsapp', 'location', 'times', 'directions', 'map', 'hours']
+  }
 ];
 
-
+const SEARCH_CATEGORIES = ['All', 'About', 'Get Connected', 'Ministries', 'Resources', 'Connect & Support'];
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -72,7 +248,11 @@ export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
+  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedIndex, setSelectedIndex] = useState(0);
+
   const pathname = usePathname();
+  const router = useRouter();
   const dropdownTimer = useRef(null);
   const searchInputRef = useRef(null);
 
@@ -99,8 +279,13 @@ export default function Header() {
 
   /* focus search input when palette opens */
   useEffect(() => {
-    if (searchOpen) setTimeout(() => searchInputRef.current?.focus(), 50);
-    else setSearchQuery('');
+    if (searchOpen) {
+      setTimeout(() => searchInputRef.current?.focus(), 50);
+    } else {
+      setSearchQuery('');
+      setSelectedCategory('All');
+      setSelectedIndex(0);
+    }
   }, [searchOpen]);
 
   /* keyboard shortcuts */
@@ -117,10 +302,68 @@ export default function Header() {
   const openDropdown = useCallback((key) => { clearTimeout(dropdownTimer.current); setActiveDropdown(key); }, []);
   const closeDropdown = useCallback(() => { dropdownTimer.current = setTimeout(() => setActiveDropdown(null), 120); }, []);
 
+  const toggleDropdown = useCallback((key) => {
+    clearTimeout(dropdownTimer.current);
+    setActiveDropdown((prev) => (prev === key ? null : key));
+  }, []);
+
+  const toggleMobileNav = useCallback(() => {
+    setMobileOpen((prev) => !prev);
+    setActiveDropdown(null);
+  }, []);
+
+  const handleNavTriggerKeyDown = useCallback((e, label) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      toggleDropdown(label);
+    }
+    if (e.key === 'Escape') {
+      setActiveDropdown(null);
+    }
+  }, [toggleDropdown]);
+
+  const isMenuOnlyItem = (item) => item.menuOnly || !item.href || item.href === '#';
+
   /* filtered search results */
-  const searchResults = searchQuery.trim()
-    ? QUICK_LINKS.filter(l => l.label.toLowerCase().includes(searchQuery.toLowerCase()))
-    : QUICK_LINKS;
+  const filteredResults = SEARCH_DATABASE.filter(item => {
+    // category filter
+    if (selectedCategory !== 'All' && item.category !== selectedCategory) return false;
+    
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) return true;
+
+    const labelMatch = item.label.toLowerCase().includes(query);
+    const descMatch = item.desc.toLowerCase().includes(query);
+    const categoryMatch = item.category.toLowerCase().includes(query);
+    const keywordMatch = item.keywords.some(kw => kw.toLowerCase().includes(query));
+    return labelMatch || descMatch || categoryMatch || keywordMatch;
+  });
+
+  const handleSearchChange = (val) => {
+    setSearchQuery(val);
+    setSelectedIndex(0);
+  };
+
+  const handleCategorySelect = (category) => {
+    setSelectedCategory(category);
+    setSelectedIndex(0);
+  };
+
+  const handleSearchKeyDown = (e) => {
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      setSelectedIndex((prev) => (filteredResults.length > 0 ? (prev + 1) % filteredResults.length : 0));
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      setSelectedIndex((prev) => (filteredResults.length > 0 ? (prev - 1 + filteredResults.length) % filteredResults.length : 0));
+    } else if (e.key === 'Enter') {
+      e.preventDefault();
+      if (filteredResults.length > 0 && filteredResults[selectedIndex]) {
+        router.push(filteredResults[selectedIndex].href);
+        setSearchOpen(false);
+      }
+    }
+  };
 
   return (
     <>
@@ -130,10 +373,12 @@ export default function Header() {
           {/* ── LEFT: hamburger + logo ── */}
           <div className="header__left">
             <button
+              type="button"
               className="header__hamburger"
-              onClick={() => setMobileOpen(true)}
-              aria-label="Open menu"
+              onClick={toggleMobileNav}
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation-drawer"
             >
               <span className="header__hamburger-bar" />
               <span className="header__hamburger-bar" />
@@ -142,8 +387,8 @@ export default function Header() {
 
             <a href="/" className="header__logo" aria-label="NBCFC Home">
               <img
-                src="https://res.cloudinary.com/drto6ifro/image/upload/f_auto,q_auto,c_limit,w_96/v1742385115/logo_white_500x500_transparent_zbgcp0.png"
-                alt="NBCFC Logo"
+                src={NBCFC_LOGO_SRC}
+                alt={NBCFC_LOGO_ALT}
                 className="header__logo-img"
               />
             </a>
@@ -159,31 +404,50 @@ export default function Header() {
                   onMouseEnter={() => openDropdown(item.label)}
                   onMouseLeave={closeDropdown}
                 >
-                  <a
-                    href={item.href}
-                    className={`header__nav-link ${isActive(item.href) && item.href !== '#' ? 'header__nav-link--active' : ''}`}
-                    aria-haspopup="true"
-                    aria-expanded={activeDropdown === item.label}
-                  >
-                    {item.label}
-                    <ChevronDown className={`header__nav-chevron ${activeDropdown === item.label ? 'header__nav-chevron--open' : ''}`} />
-                  </a>
+                  {isMenuOnlyItem(item) ? (
+                    <button
+                      type="button"
+                      className="header__nav-link header__nav-trigger"
+                      aria-label={`${item.label} menu`}
+                      aria-haspopup="true"
+                      aria-expanded={activeDropdown === item.label}
+                      onClick={() => toggleDropdown(item.label)}
+                      onKeyDown={(e) => handleNavTriggerKeyDown(e, item.label)}
+                    >
+                      {item.label}
+                      <ChevronDown className={`header__nav-chevron ${activeDropdown === item.label ? 'header__nav-chevron--open' : ''}`} aria-hidden="true" />
+                    </button>
+                  ) : (
+                    <a
+                      href={item.href}
+                      className={`header__nav-link ${isActive(item.href) ? 'header__nav-link--active' : ''}`}
+                      aria-haspopup="true"
+                      aria-expanded={activeDropdown === item.label}
+                    >
+                      {item.label}
+                      <ChevronDown className={`header__nav-chevron ${activeDropdown === item.label ? 'header__nav-chevron--open' : ''}`} aria-hidden="true" />
+                    </a>
+                  )}
 
-                  {/* Mega menu */}
-                  <div className={`header__mega ${activeDropdown === item.label ? 'header__mega--open' : ''}`} role="menu">
+                  {/* Mega menu (desktop) */}
+                  <div
+                    className={`header__mega ${activeDropdown === item.label ? 'header__mega--open' : ''}`}
+                    role="menu"
+                    aria-label={`${item.label} submenu`}
+                  >
                     <div className="header__mega-grid">
                       {item.dropdown.map((sub) => {
                         const Icon = sub.icon;
                         return (
                           <a key={sub.label} href={sub.href} className="header__mega-item" role="menuitem">
                             <span className="header__mega-icon-wrap">
-                              <Icon className="header__mega-icon" />
+                              <Icon className="header__mega-icon" aria-hidden="true" />
                             </span>
                             <span className="header__mega-text">
                               <span className="header__mega-label">{sub.label}</span>
                               <span className="header__mega-desc">{sub.desc}</span>
                             </span>
-                            <ArrowRight className="header__mega-arrow" />
+                            <ArrowRight className="header__mega-arrow" aria-hidden="true" />
                           </a>
                         );
                       })}
@@ -210,7 +474,7 @@ export default function Header() {
               onClick={() => setSearchOpen(true)}
               aria-label="Open search"
             >
-              <Search className="header__search-icon" />
+              <Search className="header__search-icon" aria-hidden="true" />
               <span className="header__search-label">Search</span>
               <kbd className="header__search-kbd">⌘K</kbd>
             </button>
@@ -229,47 +493,123 @@ export default function Header() {
         <div className="search-overlay" onClick={() => setSearchOpen(false)} role="dialog" aria-label="Search" aria-modal="true">
           <div className="search-palette" onClick={(e) => e.stopPropagation()}>
             <div className="search-palette__bar">
-              <Search className="search-palette__icon" />
+              <Search className="search-palette__icon" aria-hidden="true" />
               <input
                 ref={searchInputRef}
                 type="text"
                 className="search-palette__input"
-                placeholder="Search pages, sermons, events…"
+                placeholder="Search pages, sermons, events, keywords…"
                 value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                aria-label="Search"
+                onChange={(e) => handleSearchChange(e.target.value)}
+                onKeyDown={handleSearchKeyDown}
+                aria-label="Search input"
               />
               {searchQuery && (
-                <button className="search-palette__clear" onClick={() => setSearchQuery('')} aria-label="Clear search">
-                  <X className="search-palette__clear-icon" />
+                <button className="search-palette__clear" onClick={() => handleSearchChange('')} aria-label="Clear search">
+                  <X className="search-palette__clear-icon" aria-hidden="true" />
                 </button>
               )}
               <kbd className="search-palette__esc">ESC</kbd>
             </div>
 
+            {/* Category Pills / Quick Filters */}
+            <div className="search-palette__categories">
+              {SEARCH_CATEGORIES.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  className={`search-palette__category-pill ${selectedCategory === cat ? 'search-palette__category-pill--active' : ''}`}
+                  onClick={() => handleCategorySelect(cat)}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+
             <div className="search-palette__results">
-              <p className="search-palette__hint">{searchQuery ? 'Results' : 'Quick Links'}</p>
-              {searchResults.map((item, i) => {
-                const Icon = item.icon;
-                return (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    className="search-palette__result"
-                    onClick={() => setSearchOpen(false)}
-                    style={{ animationDelay: `${i * 0.03}s` }}
-                  >
-                    <span className="search-palette__result-icon-wrap">
-                      <Icon className="search-palette__result-icon" />
-                    </span>
-                    <span className="search-palette__result-label">{item.label}</span>
-                    <ArrowRight className="search-palette__result-arrow" />
-                  </a>
-                );
-              })}
-              {searchResults.length === 0 && (
-                <p className="search-palette__no-results">No pages found for "{searchQuery}"</p>
+              {/* Popular searches when query is empty and category is 'All' */}
+              {!searchQuery.trim() && selectedCategory === 'All' && (
+                <div className="search-palette__popular">
+                  <p className="search-palette__hint">Popular Searches</p>
+                  <div className="search-palette__popular-tags">
+                    {[
+                      { label: 'Growth Track', href: '/growth-track' },
+                      { label: 'Sermons', href: '/sermons' },
+                      { label: 'Giving', href: '/giving' },
+                      { label: 'NBCFC Kids', href: '/kids' }
+                    ].map((tag) => (
+                      <button
+                        key={tag.label}
+                        type="button"
+                        className="search-palette__popular-tag"
+                        onClick={() => {
+                          router.push(tag.href);
+                          setSearchOpen(false);
+                        }}
+                      >
+                        {tag.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               )}
+
+              <p className="search-palette__hint">
+                {searchQuery.trim() ? 'Search Results' : `${selectedCategory} Directory`}
+              </p>
+
+              <div className="search-palette__results-list">
+                {filteredResults.map((item, i) => {
+                  const Icon = item.icon;
+                  const isActive = selectedIndex === i;
+                  return (
+                    <a
+                      key={item.href}
+                      href={item.href}
+                      className={`search-palette__result ${isActive ? 'search-palette__result--active' : ''}`}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        router.push(item.href);
+                        setSearchOpen(false);
+                      }}
+                      onMouseEnter={() => setSelectedIndex(i)}
+                      style={{ animationDelay: `${i * 0.02}s` }}
+                    >
+                      <span className="search-palette__result-icon-wrap">
+                        <Icon className="search-palette__result-icon" aria-hidden="true" />
+                      </span>
+                      <span className="search-palette__result-content">
+                        <span className="search-palette__result-label">
+                          {highlightText(item.label, searchQuery)}
+                        </span>
+                        <span className="search-palette__result-desc">
+                          {highlightText(item.desc, searchQuery)}
+                        </span>
+                      </span>
+                      <ArrowRight className="search-palette__result-arrow" aria-hidden="true" />
+                    </a>
+                  );
+                })}
+              </div>
+
+              {filteredResults.length === 0 && (
+                <p className="search-palette__no-results">
+                  No pages found matching "{searchQuery}" in {selectedCategory}
+                </p>
+              )}
+            </div>
+
+            {/* Interactive Keyboard Help Footer */}
+            <div className="search-palette__footer">
+              <span className="search-palette__footer-item">
+                <kbd className="search-palette__kbd">↑↓</kbd> to navigate
+              </span>
+              <span className="search-palette__footer-item">
+                <kbd className="search-palette__kbd">↵</kbd> to select
+              </span>
+              <span className="search-palette__footer-item">
+                <kbd className="search-palette__kbd">esc</kbd> to close
+              </span>
             </div>
           </div>
         </div>
@@ -279,19 +619,36 @@ export default function Header() {
       {mobileOpen && (
         <>
           <div className="drawer-overlay" onClick={() => setMobileOpen(false)} aria-hidden="true" />
-          <aside className="drawer" aria-label="Mobile navigation" role="dialog" aria-modal="true">
+          <aside
+            id="mobile-navigation-drawer"
+            className="drawer"
+            aria-label="Mobile navigation"
+            role="dialog"
+            aria-modal="true"
+          >
 
             {/* Drawer header */}
             <div className="drawer__head">
-              <img
-                src="https://res.cloudinary.com/drto6ifro/image/upload/f_auto,q_auto,c_limit,w_96/v1742385115/logo_white_500x500_transparent_zbgcp0.png"
-                alt="NBCFC"
-                className="drawer__logo"
-              />
-              <span className="drawer__title">NBCFC</span>
+              <a
+                href="/"
+                className="drawer__brand"
+                onClick={() => setMobileOpen(false)}
+                aria-label="NBCFC Home"
+              >
+                <span className="drawer__brand-orbit" aria-hidden="true">
+                  <span className="drawer__brand-glow" />
+                  <span className="drawer__brand-ring" />
+                </span>
+                <img
+                  src={NBCFC_LOGO_SRC}
+                  alt={NBCFC_LOGO_ALT}
+                  className="drawer__brand-logo"
+                />
+              </a>
               <button className="drawer__close" onClick={() => setMobileOpen(false)} aria-label="Close menu">
-                <X className="drawer__close-icon" />
+                <X className="drawer__close-icon" aria-hidden="true" />
               </button>
+              <div className="drawer__head-rule" aria-hidden="true" />
             </div>
 
             {/* Scrollable nav */}
@@ -306,7 +663,7 @@ export default function Header() {
                 style={{ animationDelay: `${NAV_ITEMS.length * 0.05}s` }}
               >
                 Beyond Conference
-                <ArrowRight className="drawer__link-arrow" />
+                <ArrowRight className="drawer__link-arrow" aria-hidden="true" />
               </a>
 
               {/* Give CTA */}
@@ -318,8 +675,76 @@ export default function Header() {
               <div className="drawer__extras">
                 <a href="/nbcfc-cares" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><MessageCircle size={15} /> Prayer Request</a>
                 <a href="/privacy-policy" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><FileText size={15} /> Privacy Policy</a>
-                <a href="/SeriesDiscussionsSurvey" className="drawer__extra-link font-bold text-nbcfc-primary" onClick={() => setMobileOpen(false)}><FileText size={15} /> Survey Closed</a>
+                {isBeyondSurveyOpen() && (
+                  <a href="/Beyond-survey" className="drawer__extra-link font-bold text-nbcfc-primary" onClick={() => setMobileOpen(false)}><FileText size={15} /> Beyond Survey</a>
+                )}
                 <a href="/visit" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><MapPin size={15} /> Visit Us</a>
+              </div>
+
+              {/* Contact & Socials Section */}
+              <div className="drawer__contact">
+                <h4 className="drawer__contact-heading">Get in Touch</h4>
+                <div className="drawer__contact-items">
+                  <a
+                    href="https://www.google.com/maps/search/?api=1&query=5+Huckleberry+Road+Freeway+Park+Boksburg+South+Africa"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="drawer__contact-item"
+                  >
+                    <MapPin className="drawer__contact-icon" size={16} />
+                    <span className="drawer__contact-text">
+                      5 Huckleberry Road, Freeway Park, Boksburg, 1459, South Africa
+                    </span>
+                  </a>
+                  <a
+                    href={DRAWER_WHATSAPP_URL}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="drawer__contact-item drawer__contact-item--whatsapp"
+                    aria-label={`Chat with NBCFC on WhatsApp at ${DRAWER_WHATSAPP_DISPLAY}`}
+                  >
+                    <WhatsAppIcon size={16} className="drawer__contact-icon drawer__contact-icon--whatsapp" />
+                    <span className="drawer__contact-text">
+                      <span className="drawer__contact-whatsapp-label">WhatsApp</span>
+                      {DRAWER_WHATSAPP_DISPLAY}
+                    </span>
+                  </a>
+                  <a href="mailto:admin@nbcfc.org.za" className="drawer__contact-item">
+                    <Mail className="drawer__contact-icon" size={16} />
+                    <span className="drawer__contact-text">admin@nbcfc.org.za</span>
+                  </a>
+                </div>
+
+                {/* Social Media Links */}
+                <div className="drawer__socials">
+                  <a
+                    href="https://www.facebook.com/nbcfccitychurch"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="drawer__social-link"
+                    aria-label="Facebook"
+                  >
+                    <Facebook size={18} />
+                  </a>
+                  <a
+                    href="https://www.instagram.com/Nbcfc/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="drawer__social-link"
+                    aria-label="Instagram"
+                  >
+                    <Instagram size={18} />
+                  </a>
+                  <a
+                    href="https://www.youtube.com/@NBCFConline"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="drawer__social-link"
+                    aria-label="YouTube"
+                  >
+                    <Youtube size={18} />
+                  </a>
+                </div>
               </div>
 
               {/* Theme */}
@@ -337,6 +762,18 @@ export default function Header() {
 /* ─── Drawer accordion section ─── */
 function DrawerSection({ item, idx, onClose }) {
   const [open, setOpen] = useState(false);
+  const [showAllLinks, setShowAllLinks] = useState(false);
+  const sectionId = `drawer-section-${item.label.toLowerCase().replace(/\s+/g, '-')}`;
+  const isLargeMenu = item.label === 'Get Connected';
+  const menuOnly = item.menuOnly || !item.href || item.href === '#';
+
+  const handleTriggerKeyDown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      setOpen((prev) => !prev);
+      if (!open) setShowAllLinks(false);
+    }
+  };
 
   if (!item.dropdown) {
     return (
@@ -347,24 +784,59 @@ function DrawerSection({ item, idx, onClose }) {
         style={{ animationDelay: `${idx * 0.05}s` }}
       >
         {item.label}
-        <ArrowRight className="drawer__link-arrow" />
+        <ArrowRight className="drawer__link-arrow" aria-hidden="true" />
       </a>
     );
   }
 
   return (
     <div className="drawer__section" style={{ animationDelay: `${idx * 0.05}s` }}>
-      <button className="drawer__section-trigger" onClick={() => setOpen(!open)} aria-expanded={open}>
+      <button
+        type="button"
+        className="drawer__section-trigger"
+        onClick={() => {
+          setOpen((prev) => !prev);
+          if (open) setShowAllLinks(false);
+        }}
+        onKeyDown={handleTriggerKeyDown}
+        aria-expanded={open}
+        aria-controls={sectionId}
+        aria-label={menuOnly ? `${item.label} menu` : undefined}
+      >
         {item.label}
-        <ChevronDown className={`drawer__section-chevron ${open ? 'drawer__section-chevron--open' : ''}`} />
+        <ChevronDown className={`drawer__section-chevron ${open ? 'drawer__section-chevron--open' : ''}`} aria-hidden="true" />
       </button>
-      {open && (
-        <div className="drawer__section-items">
+
+      {open && isLargeMenu && !showAllLinks && (
+        <div className="drawer__section-preview">
+          <p className="drawer__section-preview-text">
+            {item.dropdown.length} ways to connect — sermons, groups, events, and more.
+          </p>
+          <button
+            type="button"
+            className="drawer__view-all-btn"
+            onClick={() => setShowAllLinks(true)}
+            aria-expanded={showAllLinks}
+            aria-controls={sectionId}
+          >
+            View all
+            <ArrowRight className="drawer__view-all-icon" aria-hidden="true" />
+          </button>
+        </div>
+      )}
+
+      {open && (!isLargeMenu || showAllLinks) && (
+        <div
+          id={sectionId}
+          className={`drawer__section-items ${isLargeMenu ? 'drawer__section-items--scrollable' : ''}`}
+          role="region"
+          aria-label={`${item.label} links`}
+        >
           {item.dropdown.map((sub) => {
             const Icon = sub.icon;
             return (
               <a key={sub.href} href={sub.href} className="drawer__sub-link" onClick={onClose}>
-                <Icon className="drawer__sub-icon" />
+                <Icon className="drawer__sub-icon" aria-hidden="true" />
                 {sub.label}
               </a>
             );
