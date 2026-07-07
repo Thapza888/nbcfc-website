@@ -136,3 +136,43 @@ model SbiInterest {
   @@index([notifiedAt, createdAt])
   @@map("sbi_interest")
 }
+model HeartbeatWaitlist {
+  id         String   @id @default(cuid())
+  firstName  String
+  surname    String
+  email      String
+  phone      String
+  sourceIp   String?
+  userAgent  String?
+  emailSent  Boolean  @default(false)
+  emailError String?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("heartbeat_waitlist")
+}
+
+model BeyondSurvey {
+  id                   String   @id @default(cuid())
+  attendedConference   String
+  sessionsAttended     String?
+  overallRating        String?
+  inviteLikelihood     String?
+  mostImpactedSession  String?
+  ratingWorship        String?
+  ratingAtmosphere     String?
+  ratingFriendliness   String?
+  ratingCleanliness    String?
+  ratingAudioVisual    String?
+  infoCommunicated     String?
+  improvements         String?
+  speakersTopics       String?
+  sourceIp             String?
+  userAgent            String?
+  emailSent            Boolean  @default(false)
+  emailError           String?
+  createdAt            DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("beyond_survey")
+}
