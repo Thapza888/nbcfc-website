@@ -157,8 +157,8 @@ export default function Resources() {
                   <li><b>Masterpiece</b> — you are God's work of art — Ephesians 2:10</li>
                   <li><b>Eternal</b> — the prize is in eternity — Philippians 3:14</li>
                 </ul>
-                <a href="/Discovering%20your%20Purpose%20-%20Ps%20Nicky.docx" className="res-card__link" download>
-                  Download Notes
+                <a href="/Discussion%20guide.pdf" className="res-card__link" download>
+                  Download discussion guide
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
                 </a>
               </div>
