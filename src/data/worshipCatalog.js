@@ -32,6 +32,7 @@ export const WORSHIP_FEATURED_RELEASE = {
   status: 'upcoming',
   releaseDate: '2026-06-07',
   releaseDateLabel: '7 June 2026',
+  appleCollectionId: '6772036549',
   tagline:
     'Our next album arrives soon. Save the date — full streaming on Spotify and Apple Music from launch day.',
   taglineLive:
@@ -39,7 +40,7 @@ export const WORSHIP_FEATURED_RELEASE = {
   coverUrl:
     'https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:best,c_limit,w_960,dpr_auto/v1780401981/ROOTS_ALBUM_DESIGN_zvfago.jpg',
   spotify: spotifySearch('Roots NBCFC Worship'),
-  apple: 'https://music.apple.com/za/search?term=Roots%20NBCFC%20Worship',
+  apple: 'https://music.apple.com/za/album/roots-live/6772036549',
   lyrics:
     'Roots — NBCFC Worship\nA new collection of songs — stream the full album on Spotify and Apple Music.',
   chordHz: [196.0, 246.94, 293.66, 392.0],
@@ -57,6 +58,7 @@ function featuredReleaseToCatalogEntry(featured) {
     itemType: 'album',
     category: 'Album',
     year,
+    appleCollectionId: featured.appleCollectionId,
     coverUrl: featured.coverUrl,
     spotify: featured.spotify,
     apple: featured.apple,

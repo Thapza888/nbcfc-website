@@ -1,6 +1,6 @@
 // Programmer by Thapza
 "use client";
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
@@ -38,6 +38,7 @@ const NextStepsComponent = () => {
   const [isPastHero, setIsPastHero] = useState(false);
   const [openFaq, setOpenFaq] = useState(null);
   const [activeDetailStep, setActiveDetailStep] = useState(0);
+  const heroRef = useRef(null);
 
   // Growth Track: Step 1 = 1st Sunday, Step 2 = 2nd Sunday, Step 3 = 3rd Sunday of the month.
   // Computed once per render to avoid hydration mismatch and ensure consistent state.
@@ -156,6 +157,35 @@ const NextStepsComponent = () => {
     return () => observer.disconnect();
   }, []);
 
+  // Hero parallax — subtle vertical shift on the hero photo layer via translateY
+  useEffect(() => {
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    let rafId = null;
+
+    const handleScroll = () => {
+      if (rafId) return;
+      rafId = requestAnimationFrame(() => {
+        rafId = null;
+        if (!heroRef.current) return;
+        // Apply translateY to the hero section so the background shifts with depth
+        const scrolled = window.scrollY;
+        const heroHeight = heroRef.current.offsetHeight;
+        const heroTop = heroRef.current.offsetTop;
+        const progress = Math.min(Math.max((scrolled - heroTop) / heroHeight, 0), 1);
+        const shift = progress * 30; // 30px max shift
+        heroRef.current.style.setProperty('--hero-parallax', `${shift}px`);
+      });
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      if (rafId) cancelAnimationFrame(rafId);
+    };
+  }, []);
+
   // Smooth scroll to timeline function
   const scrollToTimeline = () => {
     const timelineSection = document.querySelector('.timeline-section');
@@ -271,7 +301,7 @@ const NextStepsComponent = () => {
   return (
     <div className="next-steps-container">
       {/* ── Growth Track Hero ───────────────────────────── */}
-      <section className="next-steps-hero" aria-label="Growth Track">
+      <section ref={heroRef} className="next-steps-hero" aria-label="Growth Track">
         {/* Base gradient + logo with glow & watermark */}
         <div className="hero-background" role="img" aria-label="Growth Track logo" />
 
@@ -356,7 +386,7 @@ const NextStepsComponent = () => {
             <div className="timeline-header">
               <p className="timeline-eyebrow">Your Journey</p>
               <h2 id="timeline-heading" className="timeline-title">3 Steps to Purpose</h2>
-              <p className="timeline-subtitle">Grow in your relationship with God, discover your design, and join a dream</p>
+              <p className="timeline-subtitle">Grow in your relationship with God, discover your design, and join a dream team</p>
             </div>
 
             <div className="timeline-container">
@@ -548,7 +578,9 @@ const NextStepsComponent = () => {
                     </span>
                   </button>
                   <div className="faq-item__body">
-                    <p className="faq-item__answer">{item.a}</p>
+                    <div className="faq-item__body-inner">
+                      <p className="faq-item__answer">{item.a}</p>
+                    </div>
                   </div>
                 </div>
               ))}

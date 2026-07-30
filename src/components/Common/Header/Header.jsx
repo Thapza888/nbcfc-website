@@ -4,7 +4,8 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
   Menu, X, Search, ChevronDown, Home, Info, UserCheck, BookOpen,
   Phone, Users, Calendar, PlayCircle, Heart, MessageCircle,
-  FileText, Globe, Music, MapPin, Zap, ArrowRight, Moon, Sun, Building2, Droplets, Sparkles,
+  FileText, Globe, Music, MapPin, Zap, ArrowRight, Moon, Sun,
+  Building2, Droplets, Sparkles, Shield, ShoppingBag, Eye,
   Mail, Facebook, Instagram, Youtube
 } from 'lucide-react';
 import { usePathname, useRouter } from 'next/navigation';
@@ -41,6 +42,7 @@ const NAV_ITEMS = [
     label: 'About',
     href: '/about',
     dropdown: [
+      { label: 'Who We Are', href: '/about', icon: Info, desc: 'About NBCFC' },
       { label: 'Our Pastors', href: '/about/pastors', icon: UserCheck, desc: 'Meet our leadership team' },
       { label: 'Our Story', href: '/about/story', icon: BookOpen, desc: 'The NBCFC journey' },
     ],
@@ -62,6 +64,7 @@ const NAV_ITEMS = [
       { label: 'Growth Track', href: '/growth-track', icon: ArrowRight, desc: 'Discover your purpose' },
       { label: 'Bible Institute', href: '/supernatural-bible-institute', icon: Zap, desc: 'Supernatural Bible Institute' },
       { label: 'Sermons', href: '/sermons', icon: PlayCircle, desc: 'Watch & listen' },
+      { label: 'Resources', href: '/resources', icon: BookOpen, desc: 'Tools, guides & content' },
       { label: 'Events', href: '/events', icon: Calendar, desc: 'Upcoming events' },
       { label: 'NBCFC Worship', href: '/worship', icon: Music, desc: 'Our worship music' },
       { label: 'Baptism', href: '/baptism', icon: Droplets, desc: 'Water baptism' },
@@ -92,155 +95,58 @@ function highlightText(text, highlight) {
   );
 }
 
-/* ─── Search Database ─── */
+/* ─── Search Database — every page on the site ─── */
 const SEARCH_DATABASE = [
-  {
-    label: 'Home',
-    href: '/',
-    icon: Home,
-    desc: 'Welcome to NBCFC - Encounter God, Live in Freedom, Discover Purpose.',
-    category: 'Pages',
-    keywords: ['home', 'main', 'welcome', 'church', 'start']
-  },
-  {
-    label: 'Our Pastors',
-    href: '/about/pastors',
-    icon: UserCheck,
-    desc: 'Meet Dr. Nicky and Pastor Lillian van der Westhuizen.',
-    category: 'About',
-    keywords: ['pastor', 'leader', 'nicky', 'lillian', 'founders', 'leadership', 'team']
-  },
-  {
-    label: 'Our Story',
-    href: '/about/story',
-    icon: BookOpen,
-    desc: 'The history, journey, vision, and mission of NBCFC.',
-    category: 'About',
-    keywords: ['history', 'story', 'journey', 'about', 'vision', 'mission', 'who we are']
-  },
-  {
-    label: 'Sermons',
-    href: '/sermons',
-    icon: PlayCircle,
-    desc: 'Watch live or catch up on recent Sunday celebration messages.',
-    category: 'Resources',
-    keywords: ['sermon', 'watch', 'message', 'video', 'youtube', 'preach', 'teach', 'media', 'online']
-  },
-  {
-    label: 'Growth Track',
-    href: '/growth-track',
-    icon: ArrowRight,
-    desc: 'Discover your purpose and take your next step with us.',
-    category: 'Get Connected',
-    keywords: ['growth', 'track', 'steps', 'purpose', 'class', 'belong', 'partner', 'membership']
-  },
-  {
-    label: 'Small Groups',
-    href: '/small-groups',
-    icon: Users,
-    desc: 'Find community, build relationships, and grow in faith together.',
-    category: 'Get Connected',
-    keywords: ['group', 'cell', 'community', 'fellowship', 'friends', 'connect', 'join', 'home cell']
-  },
-  {
-    label: 'New Believers',
-    href: '/new-believers',
-    icon: Sparkles,
-    desc: 'Resources and next steps for those new to faith in Jesus.',
-    category: 'Get Connected',
-    keywords: ['believer', 'saved', 'salvation', 'jesus', 'christian', 'faith', 'start', 'beginner']
-  },
-  {
-    label: 'Water Baptism',
-    href: '/baptism',
-    icon: Droplets,
-    desc: 'Take your next step and celebrate your new life in Christ.',
-    category: 'Get Connected',
-    keywords: ['baptism', 'water', 'baptised', 'baptized', 'celebrate', 'step', 'sacrament']
-  },
-  {
-    label: 'Giving & Tithing',
-    href: '/giving',
-    icon: Heart,
-    desc: 'Support our mission with convenient online tithes and offerings.',
-    category: 'Resources',
-    keywords: ['giving', 'give', 'money', 'tithe', 'offering', 'donate', 'support', 'contribution', 'banking', 'eft']
-  },
-  {
-    label: 'NBCFC Kids',
-    href: '/kids',
-    icon: Users,
-    desc: 'A fun, faith-filled environment for children (from toddlers to pre-teens).',
-    category: 'Ministries',
-    keywords: ['kids', 'children', 'sunday school', 'toddlers', 'baby', 'family', 'ministry']
-  },
-  {
-    label: '418 Youth',
-    href: '/youth',
-    icon: Calendar,
-    desc: 'Empowering young people to influence culture and walk in purpose.',
-    category: 'Ministries',
-    keywords: ['youth', 'teen', 'student', '418', 'young', 'high school', 'friday']
-  },
-  {
-    label: 'Bible Institute (SBI)',
-    href: '/supernatural-bible-institute',
-    icon: Zap,
-    desc: 'Equipping you in the Word of God and supernatural ministry.',
-    category: 'Ministries',
-    keywords: ['sbi', 'bible', 'school', 'institute', 'college', 'study', 'class', 'learn', 'theology', 'supernatural']
-  },
-  {
-    label: 'NBCFC Worship',
-    href: '/worship',
-    icon: Music,
-    desc: 'Listen to our worship music, original releases, and stream on Spotify.',
-    category: 'Ministries',
-    keywords: ['worship', 'music', 'song', 'sing', 'band', 'praise', 'album', 'spotify', 'worship team']
-  },
-  {
-    label: 'Events & Conferences',
-    href: '/events',
-    icon: Calendar,
-    desc: 'See what is coming up at NBCFC and register for activities.',
-    category: 'Resources',
-    keywords: ['events', 'calendar', 'schedule', 'upcoming', 'register', 'conference', 'meeting', 'what\'s on']
-  },
-  {
-    label: 'Beyond Conference',
-    href: '/promo',
-    icon: Sparkles,
-    desc: 'Our annual flagship conference for spiritual growth and impartation.',
-    category: 'Resources',
-    keywords: ['beyond', 'conference', 'promo', 'register', 'ticket', 'speakers', 'limitless', 'beyond conference']
-  },
-  {
-    label: 'NBCFC Cares',
-    href: '/nbcfc-cares',
-    icon: Heart,
-    desc: 'Submit prayer requests, ask for pastoral care, and get support.',
-    category: 'Connect & Support',
-    keywords: ['cares', 'care', 'prayer', 'request', 'help', 'support', 'counsel', 'hospital', 'pastoral care']
-  },
-  {
-    label: 'New Building Project',
-    href: '/new-building-project',
-    icon: Building2,
-    desc: 'Follow our journey and partner with us in building our new home.',
-    category: 'Resources',
-    keywords: ['building', 'new', 'project', 'construction', 'partner', 'future', 'home', 'expansion']
-  },
-  {
-    label: 'Contact & Location',
-    href: '/contact',
-    icon: Phone,
-    desc: 'Find our physical address, phone numbers, email, and service times.',
-    category: 'Connect & Support',
-    keywords: ['contact', 'office', 'phone', 'email', 'number', 'address', 'whatsapp', 'location', 'times', 'directions', 'map', 'hours']
-  }
+  // ── Pages ──
+  { label: 'Home',                href: '/',                              icon: Home,        desc: 'Welcome to NBCFC — Encounter God, Live in Freedom, Discover Purpose.',                              category: 'Pages',             keywords: ['home','main','welcome','church','start','landing'] },
+  { label: 'About NBCFC',         href: '/about',                         icon: Info,        desc: 'Who we are, what we believe, and our vision for the future.',                                        category: 'About',             keywords: ['about','who we are','vision','mission','beliefs','what we believe','church'] },
+
+  // ── About ──
+  { label: 'Our Pastors',         href: '/about/pastors',                 icon: UserCheck,   desc: 'Meet Dr. Nicky and Pastor Lillian van der Westhuizen — our founding pastors.',                        category: 'About',             keywords: ['pastor','leader','nicky','lillian','van der westhuizen','founders','leadership','team','senior pastor'] },
+  { label: 'Our Story',           href: '/about/story',                   icon: BookOpen,    desc: 'The history, journey, vision, and mission of NBCFC from the beginning.',                             category: 'About',             keywords: ['history','story','journey','about','vision','mission','how we started','founded'] },
+  { label: 'Statement of Faith',  href: '/statement-of-faith',            icon: BookOpen,    desc: 'What we believe — the core doctrines and biblical foundation of NBCFC.',                             category: 'About',             keywords: ['beliefs','doctrine','faith','statement','theology','biblical','foundation','creed','what we believe'] },
+  { label: 'Locations',           href: '/locations',                     icon: MapPin,      desc: 'Find our physical address, campus map, and service venue information.',                              category: 'About',             keywords: ['location','address','directions','map','campus','venue','where','find us','service times'] },
+
+  // ── Get Connected ──
+  { label: 'Plan Your Visit',     href: '/visit',                         icon: Eye,         desc: 'Know what to expect — service times, parking, kids check-in, and what to wear.',                     category: 'Get Connected',     keywords: ['visit','first time','new','plan','expect','guest','visitor','service times','what to expect','parking','directions'] },
+  { label: 'Next Steps',          href: '/next-steps',                    icon: ArrowRight,  desc: 'Your journey at NBCFC starts here — discover your next step of faith.',                              category: 'Get Connected',     keywords: ['next','steps','journey','path','start','begin','new','follow','growth'] },
+  { label: 'New Believers',       href: '/new-believers',                 icon: Sparkles,    desc: 'Just gave your life to Christ? Start here with resources and next steps for new faith.',             category: 'Get Connected',     keywords: ['believer','new','saved','salvation','jesus','christian','faith','start','beginner','born again'] },
+  { label: 'Growth Track',        href: '/growth-track',                  icon: ArrowRight,  desc: 'Discover your purpose and take your next step — membership, design, and team.',                      category: 'Get Connected',     keywords: ['growth','track','steps','purpose','class','belong','membership','partner','discover','design','team'] },
+  { label: 'Small Groups',        href: '/small-groups',                  icon: Users,       desc: 'Find community, build relationships, and grow in faith together in a small group.',                 category: 'Get Connected',     keywords: ['group','cell','community','fellowship','friends','connect','join','home cell','small group','bible study'] },
+  { label: 'Water Baptism',       href: '/baptism',                       icon: Droplets,    desc: 'Take your next step — celebrate your new life in Christ through water baptism.',                     category: 'Get Connected',     keywords: ['baptism','water','baptised','baptized','celebrate','step','sacrament','declaration','public'] },
+  { label: 'Bible Institute SBI', href: '/supernatural-bible-institute',  icon: Zap,         desc: 'Supernatural Bible Institute — equipping you in the Word and supernatural ministry.',                 category: 'Get Connected',     keywords: ['sbi','bible','school','institute','college','study','class','learn','theology','supernatural','word','ministry','equip'] },
+  { label: 'Serving',             href: '/serving',                       icon: Heart,       desc: 'Find your place to serve at NBCFC — use your gifts to make a difference.',                          category: 'Get Connected',     keywords: ['serve','serving','volunteer','team','ministry','gifts','talents','help','outreach'] },
+
+  // ── Ministries ──
+  { label: 'NBCFC Kids',          href: '/kids',                          icon: Users,       desc: 'A fun, faith-filled environment for children — toddlers to pre-teens — every Sunday.',              category: 'Ministries',        keywords: ['kids','children','sunday school','toddlers','baby','family','ministry','nursery','pre-teen'] },
+  { label: '418 Youth',           href: '/youth',                         icon: Calendar,    desc: 'Empowering young people (ages 12–18) to influence culture and walk in purpose.',                    category: 'Ministries',        keywords: ['youth','teen','student','418','young','high school','friday','youth ministry','teenager'] },
+  { label: 'NBCFC Worship',       href: '/worship',                       icon: Music,       desc: 'Our worship music — original releases, albums, and stream on Spotify.',                             category: 'Ministries',        keywords: ['worship','music','song','sing','band','praise','album','spotify','worship team','sound','original'] },
+  { label: 'NBCFC Cares',         href: '/nbcfc-cares',                   icon: MessageCircle,desc: 'Submit prayer requests, ask for pastoral care, and get the support you need.',                     category: 'Ministries',        keywords: ['cares','care','prayer','request','help','support','counsel','hospital','pastoral care','pray'] },
+
+  // ── Resources ──
+  { label: 'Sermons',             href: '/sermons',                       icon: PlayCircle,  desc: 'Watch live or catch up on recent Sunday celebration messages and sermon series.',                   category: 'Resources',         keywords: ['sermon','watch','message','video','youtube','preach','teach','media','online','live','series','sunday'] },
+  { label: 'Giving & Tithing',    href: '/giving',                        icon: Heart,       desc: 'Support the mission — convenient online tithes, offerings, and giving options.',                    category: 'Resources',         keywords: ['giving','give','money','tithe','offering','donate','support','contribution','banking','eft','online giving'] },
+  { label: 'Resources Library',   href: '/resources',                     icon: BookOpen,    desc: 'Tools, guides, PDFs, and content to help you grow in your faith and daily walk.',                   category: 'Resources',         keywords: ['resources','guides','tools','faith','content','download','library','material','pdf','read'] },
+  { label: 'Events',              href: '/events',                        icon: Calendar,    desc: 'See what is coming up at NBCFC — register for events, conferences, and activities.',                category: 'Resources',         keywords: ['events','calendar','schedule','upcoming','register','conference','meeting','what\'s on','activities'] },
+  { label: 'Beyond Conference',   href: '/promo',                         icon: Sparkles,    desc: 'Our annual flagship conference — three nights of spiritual impartation and breakthrough.',           category: 'Resources',         keywords: ['beyond','conference','promo','register','ticket','speakers','limitless','annual','breakthrough','impartation'] },
+  { label: 'Heartbeat Conference', href: '/heartbeat-conference-promo',   icon: Heart,       desc: 'Women\'s conference — a gathering for every woman to encounter God and find her heartbeat.',           category: 'Resources',         keywords: ['heartbeat','women','conference','ladies','women\'s','gathering','sister','pearl kupe','lillian'] },
+  { label: 'Easter at NBCFC',     href: '/easter',                        icon: Sparkles,    desc: 'Easter services, events, and celebrations — experience the resurrection power of Jesus.',           category: 'Resources',         keywords: ['easter','resurrection','jesus','good friday','sunday','spring','celebration','holy week'] },
+  { label: 'Streaming',           href: '/streaming',                     icon: Globe,       desc: 'Watch NBCFC services live online — YouTube, Facebook, and our streaming platform.',                 category: 'Resources',         keywords: ['streaming','live','watch','online','youtube','facebook','tv','broadcast','virtual'] },
+  { label: 'New Building Project', href: '/new-building-project',         icon: Building2,   desc: 'Follow our journey as we build a new home for the church — partner with us.',                       category: 'Resources',         keywords: ['building','new','project','construction','partner','future','home','expansion','develop','growth'] },
+  { label: 'Store',               href: '/store',                         icon: ShoppingBag, desc: 'Shop NBCFC merchandise, books, and resources online.',                                           category: 'Resources',         keywords: ['store','shop','merchandise','book','buy','online store','products','gear','apparel'] },
+  { label: 'Products',            href: '/products',                      icon: ShoppingBag, desc: 'Browse our digital and physical products — sermons, books, and ministry resources.',              category: 'Resources',         keywords: ['products','shop','buy','digital','download','sermon','book','resource','merchandise'] },
+
+  // ── Connect & Support ──
+  { label: 'Contact Us',          href: '/contact',                       icon: Phone,       desc: 'Get in touch — phone, email, WhatsApp, and physical address.',                                     category: 'Connect & Support', keywords: ['contact','office','phone','email','number','address','whatsapp','reach','call','message'] },
+  { label: 'Prayer Requests',     href: '/nbcfc-cares',                   icon: MessageCircle,desc: 'Submit a prayer request — our team will stand with you in faith.',                               category: 'Connect & Support', keywords: ['prayer','request','pray','praying','intercession','need','healing','breakthrough'] },
+  { label: 'Give Online',         href: '/giving',                        icon: Heart,       desc: 'Quick and secure online giving — tithes, offerings, and building fund.',                           category: 'Connect & Support', keywords: ['give','online','donate','payment','secure','tithe','offering','now'] },
+
+  // ── Legal / Info ──
+  { label: 'Privacy Policy',      href: '/privacy-policy',                icon: Shield,      desc: 'How we collect, use, and protect your personal information.',                                     category: 'Legal',             keywords: ['privacy','policy','data','gdpr','personal','information','cookies','legal','protection'] },
+  { label: 'Disclaimer',          href: '/disclaimer',                    icon: FileText,    desc: 'Terms of use, disclaimers, and legal information for the NBCFC website.',                          category: 'Legal',             keywords: ['disclaimer','terms','legal','conditions','use','copyright','policy'] },
 ];
 
-const SEARCH_CATEGORIES = ['All', 'About', 'Get Connected', 'Ministries', 'Resources', 'Connect & Support'];
+const SEARCH_CATEGORIES = ['All', 'About', 'Get Connected', 'Ministries', 'Resources', 'Connect & Support', 'Legal'];
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
@@ -385,7 +291,11 @@ export default function Header() {
               <span className="header__hamburger-bar" />
             </button>
 
-            <a href="/" className="header__logo" aria-label="NBCFC Home">
+            <a
+              href="/"
+              className={`header__logo${mobileOpen ? ' header__logo--shimmer' : ''}`}
+              aria-label="NBCFC Home"
+            >
               <img
                 src={NBCFC_LOGO_SRC}
                 alt={NBCFC_LOGO_ALT}
@@ -509,7 +419,15 @@ export default function Header() {
                   <X className="search-palette__clear-icon" aria-hidden="true" />
                 </button>
               )}
-              <kbd className="search-palette__esc">ESC</kbd>
+              <button
+                type="button"
+                className="search-palette__cancel"
+                onClick={() => setSearchOpen(false)}
+                aria-label="Close search"
+              >
+                <span className="search-palette__cancel-text">Cancel</span>
+                <kbd className="search-palette__cancel-kbd">ESC</kbd>
+              </button>
             </div>
 
             {/* Category Pills / Quick Filters */}
@@ -533,10 +451,14 @@ export default function Header() {
                   <p className="search-palette__hint">Popular Searches</p>
                   <div className="search-palette__popular-tags">
                     {[
-                      { label: 'Growth Track', href: '/growth-track' },
                       { label: 'Sermons', href: '/sermons' },
+                      { label: 'Growth Track', href: '/growth-track' },
+                      { label: 'Plan Your Visit', href: '/visit' },
                       { label: 'Giving', href: '/giving' },
-                      { label: 'NBCFC Kids', href: '/kids' }
+                      { label: 'NBCFC Kids', href: '/kids' },
+                      { label: 'Events', href: '/events' },
+                      { label: 'Prayer Request', href: '/nbcfc-cares' },
+                      { label: 'New Building', href: '/new-building-project' },
                     ].map((tag) => (
                       <button
                         key={tag.label}
@@ -554,48 +476,113 @@ export default function Header() {
                 </div>
               )}
 
-              <p className="search-palette__hint">
-                {searchQuery.trim() ? 'Search Results' : `${selectedCategory} Directory`}
-              </p>
+              {/* Results count indicator */}
+              {searchQuery.trim() && (
+                <p className="search-palette__hint search-palette__hint--count">
+                  {filteredResults.length}{' '}
+                  {filteredResults.length === 1 ? 'result' : 'results'}
+                  {selectedCategory !== 'All' ? ` in ${selectedCategory}` : ''}
+                </p>
+              )}
 
+              {/* No query, category selected — show category heading */}
+              {!searchQuery.trim() && selectedCategory !== 'All' && (
+                <p className="search-palette__hint">{selectedCategory}</p>
+              )}
+
+              {/* Grouped results with category dividers */}
               <div className="search-palette__results-list">
-                {filteredResults.map((item, i) => {
-                  const Icon = item.icon;
-                  const isActive = selectedIndex === i;
-                  return (
-                    <a
-                      key={item.href}
-                      href={item.href}
-                      className={`search-palette__result ${isActive ? 'search-palette__result--active' : ''}`}
-                      onClick={(e) => {
-                        e.preventDefault();
-                        router.push(item.href);
-                        setSearchOpen(false);
-                      }}
-                      onMouseEnter={() => setSelectedIndex(i)}
-                      style={{ animationDelay: `${i * 0.02}s` }}
-                    >
-                      <span className="search-palette__result-icon-wrap">
-                        <Icon className="search-palette__result-icon" aria-hidden="true" />
-                      </span>
-                      <span className="search-palette__result-content">
-                        <span className="search-palette__result-label">
-                          {highlightText(item.label, searchQuery)}
-                        </span>
-                        <span className="search-palette__result-desc">
-                          {highlightText(item.desc, searchQuery)}
-                        </span>
-                      </span>
-                      <ArrowRight className="search-palette__result-arrow" aria-hidden="true" />
-                    </a>
-                  );
-                })}
+                {(() => {
+                  // Group results by category, preserving display order
+                  const categoryOrder = ['About', 'Get Connected', 'Ministries', 'Resources', 'Connect & Support', 'Pages', 'Legal'];
+                  const grouped = {};
+                  filteredResults.forEach((item) => {
+                    if (!grouped[item.category]) grouped[item.category] = [];
+                    grouped[item.category].push(item);
+                  });
+
+                  const sortedCategories = categoryOrder.filter((cat) => grouped[cat]);
+                  const globalIndexRef = { current: 0 };
+
+                  return sortedCategories.map((cat) => {
+                    const items = grouped[cat];
+                    const sectionStartIndex = globalIndexRef.current;
+                    globalIndexRef.current += items.length;
+
+                    return (
+                      <div key={cat} className="search-palette__category-group">
+                        {/* Show category divider only when search has results across categories */}
+                        {(selectedCategory === 'All' || searchQuery.trim()) && (
+                          <span className="search-palette__category-divider">{cat}</span>
+                        )}
+                        {items.map((item, itemIndex) => {
+                          const Icon = item.icon;
+                          const idx = sectionStartIndex + itemIndex;
+                          const isActive = selectedIndex === idx;
+                          return (
+                            <a
+                              key={item.href + cat}
+                              href={item.href}
+                              className={`search-palette__result ${isActive ? 'search-palette__result--active' : ''}`}
+                              onClick={(e) => {
+                                e.preventDefault();
+                                router.push(item.href);
+                                setSearchOpen(false);
+                              }}
+                              onMouseEnter={() => setSelectedIndex(idx)}
+                              style={{ animationDelay: `${idx * 0.02}s` }}
+                            >
+                              <span className="search-palette__result-icon-wrap">
+                                <Icon className="search-palette__result-icon" aria-hidden="true" />
+                              </span>
+                              <span className="search-palette__result-content">
+                                <span className="search-palette__result-label">
+                                  {highlightText(item.label, searchQuery)}
+                                </span>
+                                <span className="search-palette__result-desc">
+                                  {highlightText(item.desc, searchQuery)}
+                                </span>
+                              </span>
+                              <ArrowRight className="search-palette__result-arrow" aria-hidden="true" />
+                            </a>
+                          );
+                        })}
+                      </div>
+                    );
+                  });
+                })()}
               </div>
 
-              {filteredResults.length === 0 && (
-                <p className="search-palette__no-results">
-                  No pages found matching "{searchQuery}" in {selectedCategory}
-                </p>
+              {/* Empty state with suggestions */}
+              {filteredResults.length === 0 && searchQuery.trim() && (
+                <div className="search-palette__no-results">
+                  <p className="search-palette__no-results-text">
+                    No pages found for "<strong>{searchQuery}</strong>"
+                    {selectedCategory !== 'All' ? ` in ${selectedCategory}` : ''}
+                  </p>
+                  <p className="search-palette__no-results-hint">Try searching for:</p>
+                  <div className="search-palette__no-results-tags">
+                    {[
+                      { label: 'Sermons', href: '/sermons' },
+                      { label: 'Events', href: '/events' },
+                      { label: 'Giving', href: '/giving' },
+                      { label: 'Baptism', href: '/baptism' },
+                      { label: 'Youth', href: '/youth' },
+                    ].map((tag) => (
+                      <button
+                        key={tag.label}
+                        type="button"
+                        className="search-palette__popular-tag"
+                        onClick={() => {
+                          router.push(tag.href);
+                          setSearchOpen(false);
+                        }}
+                      >
+                        {tag.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
               )}
             </div>
 
@@ -642,7 +629,7 @@ export default function Header() {
                 <img
                   src={NBCFC_LOGO_SRC}
                   alt={NBCFC_LOGO_ALT}
-                  className="drawer__brand-logo"
+                  className="drawer__brand-logo drawer__brand-logo--shimmer"
                 />
               </a>
               <button className="drawer__close" onClick={() => setMobileOpen(false)} aria-label="Close menu">
@@ -675,9 +662,7 @@ export default function Header() {
               <div className="drawer__extras">
                 <a href="/nbcfc-cares" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><MessageCircle size={15} /> Prayer Request</a>
                 <a href="/privacy-policy" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><FileText size={15} /> Privacy Policy</a>
-                {isBeyondSurveyOpen() && (
-                  <a href="/Beyond-survey" className="drawer__extra-link font-bold text-nbcfc-primary" onClick={() => setMobileOpen(false)}><FileText size={15} /> Beyond Survey</a>
-                )}
+                <a href="/Beyond-survey" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><FileText size={15} /> Beyond Survey (Closed)</a>
                 <a href="/visit" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><MapPin size={15} /> Visit Us</a>
               </div>
 

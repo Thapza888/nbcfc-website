@@ -198,6 +198,60 @@ export const events = [
       'https://res.cloudinary.com/dzqygyvhx/image/upload/v1779802896/New_Beyond_Conference_FEED_ad_hlw4cj.jpg',
   },
   {
+    id: 'growth-track-step-3-2026-07-19',
+    name: 'Growth Track - Step 3',
+    slug: 'growth-track-step-3-2026-07-19',
+    date: '2026-07-19',
+    time: '8:30 AM · 10:30 AM · 5:00 PM',
+    timeShort: '8:30 AM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'growth-track',
+    badge: 'in-person',
+    ctaText: 'Register Now',
+    registerUrl: '/growth-track',
+    linkHref: '/growth-track',
+    description:
+      'Growth Track Step 3 - join a team and take your next step. Register online and join us at NBCFC.',
+    image:
+      'https://res.cloudinary.com/drto6ifro/image/upload/v1784205703/GROWTH_TRACK_FB_19-07-26_xiofo9.jpg',
+  },
+  {
+    id: 'small-group-leaders-training-2026-07-19',
+    name: 'Small Group Leaders Meeting Training',
+    slug: 'small-group-leaders-training-2026-07-19',
+    date: '2026-07-19',
+    time: '10:30 AM – 12:00 PM',
+    timeShort: '10:30 AM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'services',
+    badge: 'in-person',
+    ctaText: 'Register',
+    registerUrl: 'https://nbcfc.churchcenter.com/registrations/events/3742192',
+    linkHref: '',
+    description:
+      'Small Group Leaders Meeting Training — Sunday 19 July 2026 from 10:30 AM to 12:00 PM at NBCFC. Equip yourself to lead a small group effectively.',
+    image:
+      'https://res.cloudinary.com/drto6ifro/image/upload/v1784205819/SMALL_GROUP_leaders_fb__rekioc.png',
+  },
+  {
+    id: 'baptism-sunday-2026-07-26',
+    name: 'Baptism Sunday',
+    slug: 'baptism-sunday-2026-07-26',
+    date: '2026-07-26',
+    time: '10:30 AM – 4:30 PM',
+    timeShort: '10:30 AM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'services',
+    badge: 'in-person',
+    ctaText: 'Learn more',
+    registerUrl: '',
+    linkHref: '/baptism',
+    description:
+      'Take your next step in faith with water baptism. Join us Sunday 26 July 2026 from 10:30 AM to 4:30 PM at NBCFC.',
+    image:
+      'https://res.cloudinary.com/drto6ifro/image/upload/v1784619904/BAPTISM_SUNDAY_AD_FB_qglsbq.jpg',
+  },
+  {
     id: 'heartbeat-womens-conference-2026-08-28',
     name: "Heartbeat Women's Conference",
     slug: 'heartbeat-womens-conference-2026-08-28',
@@ -209,11 +263,83 @@ export const events = [
     badge: 'in-person',
     ctaText: 'Learn more',
     registerUrl: '',
-    linkHref: '/visit',
+    linkHref: 'https://www.nbcfc.co.za/heartbeat-conference-promo',
     description:
       "Two-day women's conference: Friday 28 and Saturday 29 August 2026. Friday 7:00 PM and Saturday 9:00 AM. With Pastor Lillian van der Westhuizen (host) and guest speaker Dr. Pearl Kupe. All women welcome.",
     image:
-      'https://res.cloudinary.com/drto6ifro/image/upload/v1782631607/HB_26_fb_nlxfzr.jpg',
+      'https://res.cloudinary.com/drto6ifro/image/upload/f_auto,q_auto,c_limit,w_800/v1782811627/OFFICIAL_HEARTBEAT_DESIGN_yoipxg.jpg',
+  },
+  {
+    id: 'growth-track-step-1-2026-08-02',
+    name: 'Growth Track - Step 1',
+    slug: 'growth-track-step-1-2026-08-02',
+    date: '2026-08-02',
+    time: '8:30 AM · 10:30 AM · 5:00 PM',
+    timeShort: '8:30 AM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'growth-track',
+    badge: 'in-person',
+    ctaText: 'Learn More',
+    registerUrl: '',
+    linkHref: '/growth-track',
+    description:
+      'Growth Track Step 1 - become a member and take your next step at NBCFC. Services at 8:30 AM, 10:30 AM, and 5:00 PM.',
+    image:
+      'https://res.cloudinary.com/dzqygyvhx/image/upload/v1785147595/WhatsApp_Image_2026-07-23_at_14.57.07_ilom83.jpg',
+  },
+  {
+    id: 'communion-sunday-2026-08-02',
+    name: 'Communion Sunday',
+    slug: 'communion-sunday-2026-08-02',
+    date: '2026-08-02',
+    time: '8:30 AM \u00B7 10:30 AM',
+    timeShort: '8:30 AM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'services',
+    badge: 'in-person',
+    ctaText: 'Learn more',
+    registerUrl: '',
+    linkHref: '/visit',
+    description:
+      'Join us for Communion Sunday on 2 August 2026 at 8:30 AM and 10:30 AM at NBCFC. A special time of worship and communion together.',
+    image:
+      'https://res.cloudinary.com/drto6ifro/image/upload/v1785404034/WhatsApp_Image_2026-07-30_at_09.30.29_zkfyut.jpg',
+  },
+  {
+    id: '418-tribes-2026-07-31',
+    name: '418 Tribes',
+    slug: '418-tribes-2026-07-31',
+    date: '2026-07-31',
+    time: '7:00 PM',
+    timeShort: '7:00 PM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: '418-youth',
+    badge: 'in-person',
+    ctaText: 'Learn more',
+    registerUrl: '',
+    linkHref: '/youth',
+    description:
+      'Join us for 418 Tribes on Friday 31 July 2026 at 7:00 PM at NBCFC. A powerful night of worship and community for the youth.',
+    image:
+      'https://res.cloudinary.com/drto6ifro/image/upload/v1785404034/WhatsApp_Image_2026-07-30_at_09.30.28_expl5u.jpg',
+  },
+  {
+    id: 'revival-service-2026-08-02',
+    name: 'Revival Service',
+    slug: 'revival-service-2026-08-02',
+    date: '2026-08-02',
+    time: '5:00 PM',
+    timeShort: '5:00 PM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'services',
+    badge: 'in-person',
+    ctaText: 'Learn more',
+    registerUrl: '',
+    linkHref: '/visit',
+    description:
+      'Join us for Revival Service on Sunday 2 August 2026 at 5:00 PM at NBCFC. Come expecting a powerful time of worship and the Holy Spirit.',
+    image:
+      'https://res.cloudinary.com/drto6ifro/image/upload/v1785404034/WhatsApp_Image_2026-07-30_at_09.30.30_ahka7l.jpg',
   },
 ];
 
@@ -278,13 +404,22 @@ export const june2026Calendar = [
 
 // July 2026 calendar key dates for the calendar strip
 export const july2026Calendar = [
-  { date: '2026-07-01', title: 'Beyond Kids Conference', subtitle: 'Night 2', times: ['7:00 PM'] },
-  { date: '2026-07-02', title: 'Beyond Kids Conference', subtitle: 'Night 3', times: ['7:00 PM'] },
-  { date: '2026-07-03', title: 'Beyond Youth Conference', times: ['2:00 PM', '7:00 PM'] },
+  { date: '2026-07-19', title: 'Growth Track', subtitle: 'Step 3' },
+  { date: '2026-07-19', title: 'Small Group Leaders Meeting Training' },
+  { date: '2026-07-20', title: 'SBI Term 3' },
+  { date: '2026-07-26', title: 'Baptism Sunday' },
+  { date: '2026-07-27', title: 'Small Group Quarter 3 Launch' },
+  { date: '2026-07-31', title: '418 Tribes', times: ['7:00 PM'] },
 ];
 
 // August 2026 calendar key dates for the calendar strip
 export const august2026Calendar = [
+  { date: '2026-08-02', title: 'Communion Sunday', times: ['8:30 AM', '10:30 AM'] },
+  { date: '2026-08-02', title: 'Growth Track', subtitle: 'Step 1 - Become a Member' },
+  { date: '2026-08-02', title: 'Revival Service', times: ['5:00 PM'] },
+  { date: '2026-08-03', title: 'Small Groups Quarter 3 Start' },
+  { date: '2026-08-16', title: 'Child Dedication' },
+  { date: '2026-08-23', title: 'Baptism Sunday' },
   { date: '2026-08-28', title: "Heartbeat Women's Conference", subtitle: 'Night 1', times: ['7:00 PM'] },
   { date: '2026-08-29', title: "Heartbeat Women's Conference", subtitle: 'Day 2', times: ['9:00 AM'] },
 ];

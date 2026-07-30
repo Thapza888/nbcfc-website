@@ -135,6 +135,9 @@ async function playTrack(trackOrId) {
         const preview = track.previewUrl || await fetchPreviewForTrack(track);
         if (preview) {
             if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            if (audioCtx.state === 'suspended') {
+                try { await audioCtx.resume(); } catch (_) {}
+            }
             audioEl = new Audio(preview);
             audioEl.crossOrigin = 'anonymous';
             audioEl.onended = () => { isPlaying = false; };

@@ -6,6 +6,7 @@ import Header from '../components/Common/Header/Header';
 import Footer from '../components/Common/Footer/Footer';
 import BackToTop from '../components/Common/BackToTop/BackToTop';
 import WebsiteFeedbackFab from '../components/Common/WebsiteFeedback/WebsiteFeedbackFab';
+
 import { ThemeProvider } from '../contexts/ThemeContext';
 import { getLocalBusinessSchema, serializeJsonLd } from './lib/structured-data';
 import { poppins, rootFontClassName } from './lib/fonts';
@@ -28,8 +29,12 @@ export default function RootLayout({
   return (
     <html lang="en" className={rootFontClassName} suppressHydrationWarning>
       <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="preload"
+          as="video"
+          href="/hero-timeline.mp4"
+          type="video/mp4"
+        />
         <link
           rel="preload"
           href="/fonts/Legothick.ttf"

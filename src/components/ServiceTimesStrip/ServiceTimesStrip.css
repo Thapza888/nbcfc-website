@@ -171,7 +171,10 @@ html.dark .service-times-strip__link:hover,
 
   .service-times-strip__times {
     font-size: 0.85rem;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.06em;
+    overflow-wrap: break-word;
+    word-break: break-word;
+    text-align: center;
   }
   
   .service-times-strip__address {

@@ -1,0 +1,464 @@
+'use client';
+
+import React, { useEffect, useRef, useState, useCallback } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Play, Clock, User, X, Youtube } from 'lucide-react';
+import LatestMessage from '../../components/LatestMessage/LatestMessage';
+import { evangelizeVideos, youtubeThumbnail } from '../../data/evangelizeVideos';
+import './Resources.css';
+
+const fadeInUp = {
+  initial: { opacity: 0, y: 32 },
+  animate: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.16, 1, 0.3, 1] } },
+};
+
+const staggerChildren = {
+  animate: { transition: { staggerChildren: 0.1 } },
+};
+
+const cardReveal = {
+  initial: { opacity: 0, y: 24 },
+  animate: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
+};
+
+const HERO_BG = 'https://res.cloudinary.com/drto6ifro/image/upload/v1784443594/742215293_27751653101190744_4317350788617782987_n_pmpvvx.jpg';
+
+export default function Resources() {
+  const [mounted, setMounted] = useState(false);
+  const [showImageModal, setShowImageModal] = useState(false);
+  const [showVideoModal, setShowVideoModal] = useState(false);
+  const [activeEvangelizeVideo, setActiveEvangelizeVideo] = useState(null);
+
+  // Ref to the "How to Evangelize" section so we can scroll to it from elsewhere.
+  const evangelizeRef = useRef(null);
+
+  useEffect(() => { setMounted(true); }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = (showImageModal || showVideoModal || activeEvangelizeVideo) ? 'hidden' : '';
+    return () => { document.body.style.overflow = ''; };
+  }, [showImageModal, showVideoModal, activeEvangelizeVideo]);
+
+  // Esc closes whichever modal is open
+  useEffect(() => {
+    const onKey = (e) => {
+      if (e.key !== 'Escape') return;
+      if (activeEvangelizeVideo) setActiveEvangelizeVideo(null);
+      else if (showVideoModal) setShowVideoModal(false);
+      else if (showImageModal) setShowImageModal(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [activeEvangelizeVideo, showImageModal, showVideoModal]);
+
+  const handleSaveImage = useCallback(() => {
+    const a = document.createElement('a');
+    a.href = '/you%20are%20invited.jpg';
+    a.download = 'you are invited.jpg';
+    a.click();
+  }, []);
+
+  const handleSaveVideo = useCallback(() => {
+    const a = document.createElement('a');
+    a.href = '/New%20Invite%20Video.mp4';
+    a.download = 'New Invite Video.mp4';
+    a.click();
+  }, []);
+
+  // Smooth-scroll the user from the Soul Winning card down to the video section.
+  const scrollToEvangelize = useCallback(() => {
+    evangelizeRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
+
+  // 3D tilt + mouse spotlight for cards
+  const handleCardMouseMove = useCallback((e) => {
+    const card = e.currentTarget;
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateY = ((x - centerX) / centerX) * 6;
+    const rotateX = -((y - centerY) / centerY) * 6;
+    card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+    card.style.setProperty('--mouse-x', `${(x / rect.width) * 100}%`);
+    card.style.setProperty('--mouse-y', `${(y / rect.height) * 100}%`);
+  }, []);
+
+  const handleCardMouseLeave = useCallback((e) => {
+    const card = e.currentTarget;
+    card.style.transform = '';
+  }, []);
+
+  // Modal mouse tilt
+  const handleModalMouseMove = useCallback((e) => {
+    const modal = e.currentTarget;
+    const rect = modal.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+    const rotateY = ((x - centerX) / centerX) * 3;
+    const rotateX = -((y - centerY) / centerY) * 3;
+    modal.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
+  }, []);
+
+  const handleModalMouseLeave = useCallback((e) => {
+    e.currentTarget.style.transform = '';
+  }, []);
+
+  const content = (
+    <div className="resources-page">
+
+      {/* ═══ HERO ═══ */}
+      <section className="res-hero">
+        <div className="res-hero__img" style={{ backgroundImage: `url(${HERO_BG})` }} aria-hidden="true" />
+        <div className="res-hero__shade" aria-hidden="true" />
+        <div className="res-hero__cell">
+          <h1 className="res-hero__title">Resources</h1>
+          <p className="res-hero__sub">Tools, guides, and content to help you grow in your faith and navigate your journey with Christ.</p>
+        </div>
+      </section>
+
+      {/* ═══ CARDS ═══ */}
+      <section className="res-cards">
+        <div className="res-cards__wrap">
+          <motion.div
+            className="res-cards__header"
+            variants={fadeInUp}
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true }}
+          >
+            <h2 className="res-cards__title">Make an internal impact</h2>
+            <p className="res-cards__subtitle">Equip yourself with tools and content designed to shape your gospel and deepen your walk with God.</p>
+          </motion.div>
+
+          <motion.div className="res-cards__grid" variants={staggerChildren} initial="initial" whileInView="animate" viewport={{ once: true, amount: 0.1 }}>
+
+            {/* Sermon Notes — Discovering Your Purpose */}
+            <motion.div
+              className="res-card"
+              variants={cardReveal}
+              onMouseMove={handleCardMouseMove}
+              onMouseLeave={handleCardMouseLeave}
+            >
+              <div className="res-card__top">
+                <div className="res-card__dot" />
+                <svg className="res-card__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+              </div>
+              <div className="res-card__body">
+                <span className="res-card__series">Let's Make It Count — Series</span>
+                <h3 className="res-card__title">Discovering Your Purpose</h3>
+                <p className="res-card__desc">Sermon notes for Ps Nicky's message on finding your God-given purpose and making your life count for eternity.</p>
+                <ul className="res-card__notes">
+                  <li><b>Vision</b> brings focus and fulfillment — Proverbs 29:18</li>
+                  <li><b>Purpose</b> is God's original intent for your life — Romans 8:28</li>
+                  <li><b>Masterpiece</b> — you are God's work of art — Ephesians 2:10</li>
+                  <li><b>Eternal</b> — the prize is in eternity — Philippians 3:14</li>
+                </ul>
+                <a href="/Discovering%20your%20Purpose%20-%20Ps%20Nicky.docx" className="res-card__link" download>
+                  Download Notes
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+              </div>
+            </motion.div>
+
+            {/* Soul Winning Script */}
+            <motion.div
+              className="res-card"
+              variants={cardReveal}
+              onMouseMove={handleCardMouseMove}
+              onMouseLeave={handleCardMouseLeave}
+            >
+              <div className="res-card__top res-card__top--green">
+                <div className="res-card__dot" />
+                <svg className="res-card__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+              </div>
+              <div className="res-card__body">
+                <h3 className="res-card__title">Soul Winning Script</h3>
+                <p className="res-card__desc">A simple, Spirit-led guide to confidently share the gospel in everyday conversations and outreach.</p>
+                <a href="/Soul%20winning%20script.pdf" className="res-card__link" download>
+                  Get the Script
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                </a>
+                <button
+                  type="button"
+                  className="res-card__secondary"
+                  onClick={scrollToEvangelize}
+                >
+                  <Play size={13} fill="currentColor" />
+                  Watch How to Evangelize
+                </button>
+              </div>
+            </motion.div>
+
+            {/* Digital Invites */}
+            <motion.div
+              className="res-card"
+              variants={cardReveal}
+              onMouseMove={handleCardMouseMove}
+              onMouseLeave={handleCardMouseLeave}
+            >
+              <div className="res-card__top res-card__top--mix">
+                <div className="res-card__dot" />
+                <svg className="res-card__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              </div>
+              <div className="res-card__body">
+                <h3 className="res-card__title">Digital Invites</h3>
+                <p className="res-card__desc">Share a welcome video or beautiful invite card with friends and family.</p>
+                <div className="res-card__btns">
+                  <button type="button" className="res-card__btn" onClick={() => setShowImageModal(true)}>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                    Invite Card
+                  </button>
+                  <button type="button" className="res-card__btn res-card__btn--solid" onClick={() => setShowVideoModal(true)}>
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                    Watch Video
+                  </button>
+                </div>
+              </div>
+            </motion.div>
+
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ═══ HOW TO EVANGELIZE ═══ */}
+      <section ref={evangelizeRef} className="res-evangelize">
+        <div className="res-evangelize__wrap">
+          <motion.div
+            className="res-evangelize__header"
+            variants={fadeInUp}
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true }}
+          >
+            <h2 className="res-evangelize__title">How to Evangelize</h2>
+            <p className="res-evangelize__subtitle">Watch these practical guides to help you share your faith with confidence and love.</p>
+          </motion.div>
+
+          <motion.div
+            className="res-vgrid"
+            variants={staggerChildren}
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true, amount: 0.1 }}
+          >
+            {evangelizeVideos.map((video) => (
+              <motion.button
+                key={video.id}
+                type="button"
+                className="res-vcard"
+                variants={cardReveal}
+                onClick={() => video.youtubeId && setActiveEvangelizeVideo(video)}
+                aria-label={`Play ${video.title}`}
+                disabled={!video.youtubeId}
+              >
+                <div className="res-vcard__media">
+                  {video.youtubeId ? (
+                    <img
+                      src={youtubeThumbnail(video.youtubeId, 'hq')}
+                      alt={video.title}
+                      loading="lazy"
+                      onError={(e) => { e.currentTarget.src = youtubeThumbnail(video.youtubeId, 'mq'); }}
+                    />
+                  ) : (
+                    <div className="res-vcard__placeholder">
+                      <Play size={40} />
+                    </div>
+                  )}
+
+                  <span className="res-vcard__play" aria-hidden="true">
+                    <Play size={20} fill="currentColor" />
+                  </span>
+
+                  {video.duration && (
+                    <span className="res-vcard__duration">
+                      <Clock size={11} /> {video.duration}
+                    </span>
+                  )}
+                </div>
+
+                <div className="res-vcard__body">
+                  <h3 className="res-vcard__title">{video.title}</h3>
+                  {video.description && (
+                    <p className="res-vcard__desc">{video.description}</p>
+                  )}
+                  {video.speaker && (
+                    <span className="res-vcard__speaker">
+                      <User size={12} /> {video.speaker}
+                    </span>
+                  )}
+                </div>
+              </motion.button>
+            ))}
+          </motion.div>
+        </div>
+      </section>
+
+      <LatestMessage />
+
+      {/* ═══ MODALS ═══ */}
+      <AnimatePresence>
+        {showImageModal && (
+          <motion.div
+            className="res-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowImageModal(false)}
+          >
+            <motion.div
+              className="res-popup"
+              initial={{ opacity: 0, scale: 0.7, rotateX: 25, y: 60 }}
+              animate={{ opacity: 1, scale: 1, rotateX: 0, y: 0 }}
+              exit={{ opacity: 0, scale: 0.85, y: 30 }}
+              transition={{ type: 'spring', damping: 22, stiffness: 280, mass: 0.8 }}
+              onClick={e => e.stopPropagation()}
+              onMouseMove={handleModalMouseMove}
+              onMouseLeave={handleModalMouseLeave}
+            >
+              <span className="res-popup__corner res-popup__corner--tl" aria-hidden="true" />
+              <span className="res-popup__corner res-popup__corner--tr" aria-hidden="true" />
+              <span className="res-popup__corner res-popup__corner--bl" aria-hidden="true" />
+              <span className="res-popup__corner res-popup__corner--br" aria-hidden="true" />
+              <button className="res-popup__x" onClick={() => setShowImageModal(false)} aria-label="Close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+              <div className="res-popup__top">
+                <div className="res-popup__top-ico">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                </div>
+                <div>
+                  <h4 className="res-popup__heading">Invite Card</h4>
+                  <p className="res-popup__hint">A beautiful digital invite ready to share</p>
+                </div>
+              </div>
+              <div className="res-popup__media">
+                <img src="/you%20are%20invited.jpg" alt="Invite Card" />
+              </div>
+              <div className="res-popup__bar">
+                <button className="res-popup__btn res-popup__btn--fill" onClick={handleSaveImage}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+                  Save Image
+                </button>
+                <button className="res-popup__btn res-popup__btn--ghost" onClick={() => setShowImageModal(false)}>Close</button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {showVideoModal && (
+          <motion.div
+            className="res-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setShowVideoModal(false)}
+          >
+            <motion.div
+              className="res-popup res-popup--wide"
+              initial={{ opacity: 0, scale: 0.7, rotateX: 25, y: 60 }}
+              animate={{ opacity: 1, scale: 1, rotateX: 0, y: 0 }}
+              exit={{ opacity: 0, scale: 0.85, y: 30 }}
+              transition={{ type: 'spring', damping: 22, stiffness: 280, mass: 0.8 }}
+              onClick={e => e.stopPropagation()}
+              onMouseMove={handleModalMouseMove}
+              onMouseLeave={handleModalMouseLeave}
+            >
+              <span className="res-popup__corner res-popup__corner--tl" aria-hidden="true" />
+              <span className="res-popup__corner res-popup__corner--tr" aria-hidden="true" />
+              <span className="res-popup__corner res-popup__corner--bl" aria-hidden="true" />
+              <span className="res-popup__corner res-popup__corner--br" aria-hidden="true" />
+              <button className="res-popup__x" onClick={() => setShowVideoModal(false)} aria-label="Close">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+              </button>
+              <div className="res-popup__top">
+                <div className="res-popup__top-ico res-popup__top-ico--video">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                </div>
+                <div>
+                  <h4 className="res-popup__heading">Video Invite</h4>
+                  <p className="res-popup__hint">A short welcome to share with friends & family</p>
+                </div>
+              </div>
+              <div className="res-popup__media">
+                <video src="/New%20Invite%20Video.mp4" controls autoPlay />
+              </div>
+              <div className="res-popup__bar">
+                <button className="res-popup__btn res-popup__btn--fill" onClick={handleSaveVideo}>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+                  Save Video
+                </button>
+                <button className="res-popup__btn res-popup__btn--ghost" onClick={() => setShowVideoModal(false)}>Close</button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* ═══ EVANGELIZE VIDEO MODAL ═══ */}
+      <AnimatePresence>
+        {activeEvangelizeVideo && (
+          <motion.div
+            className="res-overlay"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            onClick={() => setActiveEvangelizeVideo(null)}
+          >
+            <motion.div
+              className="res-player"
+              initial={{ opacity: 0, scale: 0.92, y: 20 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.95, y: 10 }}
+              transition={{ type: 'spring', damping: 26, stiffness: 320 }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                className="res-player__close"
+                onClick={() => setActiveEvangelizeVideo(null)}
+                aria-label="Close video"
+              >
+                <X size={20} />
+              </button>
+              <div className="res-player__frame">
+                <iframe
+                  src={`https://www.youtube-nocookie.com/embed/${activeEvangelizeVideo.youtubeId}?autoplay=1&rel=0&modestbranding=1`}
+                  title={activeEvangelizeVideo.title}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                />
+              </div>
+              <div className="res-player__info">
+                <h3 className="res-player__title">{activeEvangelizeVideo.title}</h3>
+                {activeEvangelizeVideo.description && (
+                  <p className="res-player__desc">{activeEvangelizeVideo.description}</p>
+                )}
+                <a
+                  className="res-player__yt"
+                  href={`https://www.youtube.com/watch?v=${activeEvangelizeVideo.youtubeId}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  <Youtube size={16} /> Watch on YouTube
+                </a>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+    </div>
+  );
+
+  if (!mounted) return content;
+  return (
+    <motion.div variants={fadeInUp} initial="initial" animate="animate">
+      {content}
+    </motion.div>
+  );
+}

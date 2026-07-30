@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { sermonThumbnailAlt } from '../../lib/image-alt';
 import './LatestMessage.css';
 
-const PREFERRED_LATEST_VIDEO_ID = '-A4LAdHTPeY';
+const PREFERRED_LATEST_VIDEO_ID = '9pREvKN3JvA';
 
 const PLACEHOLDER_THUMB =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'%3E%3Crect fill='%23e5e7eb' width='640' height='360'/%3E%3C/svg%3E";
@@ -48,11 +48,11 @@ function getThumbnailCandidates(video) {
 
 const LATEST_SERMON = {
   id: PREFERRED_LATEST_VIDEO_ID,
-  title: 'Sunday Celebration | NBCFC',
+  title: 'Sunday Service | NBCFC',
   description: '',
-  publishedAt: '2026-06-28',
-  videoUrl: 'https://www.youtube.com/watch?v=-A4LAdHTPeY',
-  thumbnail: 'https://i.ytimg.com/vi/-A4LAdHTPeY/maxresdefault.jpg',
+  publishedAt: '2026-07-26',
+  videoUrl: 'https://youtu.be/9pREvKN3JvA',
+  thumbnail: 'https://i.ytimg.com/vi/9pREvKN3JvA/maxresdefault.jpg',
 };
 
 export default function LatestMessage() {

@@ -769,9 +769,19 @@
   margin-top: 0;
 }
 
+.giving__payment-cards--single {
+  max-width: 620px;
+  margin-inline: auto;
+  width: 100%;
+}
+
 @media (min-width: 600px) {
   .giving__payment-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .giving__payment-cards--single {
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 .giving__payment-card {
@@ -811,6 +821,15 @@
   transition: transform 0.22s, box-shadow 0.22s;
   align-self: stretch;
   box-sizing: border-box;
+}
+
+.giving__payment-cards--single .giving__payment-card {
+  align-items: center;
+  text-align: center;
+}
+
+.giving__payment-cards--single .giving__payment-logo-inline {
+  max-width: 140px;
 }
 .giving__payment-btn:hover {
   transform: translateY(-2px);

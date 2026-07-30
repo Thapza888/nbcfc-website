@@ -146,9 +146,6 @@ function GetInvolved() {
               <p>Our team would love to help you find the right next step for you or your family.</p>
             </div>
             <div className="get-involved__stay-connected-actions">
-              <Link href="/visit" className="get-involved__secondary-link">
-                Plan Your Visit
-              </Link>
               <Link href="/contact#contact-details" className="get-involved__primary-link">
                 Contact Our Team
               </Link>

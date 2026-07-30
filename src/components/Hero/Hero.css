@@ -148,6 +148,8 @@
   text-shadow: 0 12px 36px rgba(0, 0, 0, 0.6), 0 4px 12px rgba(0, 0, 0, 0.4);
   transform: translateZ(0);
   will-change: transform;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .hero__description {

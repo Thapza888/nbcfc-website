@@ -218,13 +218,6 @@ export default function HeartbeatConferencePromo() {
 
             <motion.div className="heartbeat-conference__hero-actions" variants={fadeInUp}>
               <a
-                href="#register"
-                className="heartbeat-conference__hero-btn heartbeat-conference__hero-btn--primary"
-                onClick={(event) => handleSectionLink(event, 'register')}
-              >
-                Join the waiting list
-              </a>
-              <a
                 href="#promo-video"
                 className="heartbeat-conference__hero-btn heartbeat-conference__hero-btn--secondary"
                 onClick={(event) => handleSectionLink(event, 'promo-video')}
@@ -454,30 +447,8 @@ export default function HeartbeatConferencePromo() {
                 Registration is Required.
               </h2>
               <p className="heartbeat-conference__register-lead">
-                Tickets are currently sold out on Quicket, but you can still join the waiting list now.
-                Fill the form below and we will contact you from admin@nbcfc.org.za if space becomes available.
-              </p>
-              <div className="heartbeat-conference__register-actions">
-                <button
-                  type="button"
-                  className="heartbeat-conference__register-btn"
-                  onClick={openModal}
-                >
-                  <span>Join the waiting list</span>
-                  <svg
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="2.5"
-                    className="heartbeat-conference__btn-arrow"
-                    aria-hidden="true"
-                  >
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                  </svg>
-                </button>
-              </div>
-              <p className="heartbeat-conference__register-note">
-                This form is for the waiting list only. We will email you from admin@nbcfc.org.za if a space opens.
+                Tickets are currently sold out on Quicket. We are unable to offer a waiting list at this time.
+                Please check back for future Heartbeat Conference dates or browse our other events.
               </p>
               <p className="heartbeat-conference__register-contact">
                 Questions? Email{' '}
@@ -489,82 +460,6 @@ export default function HeartbeatConferencePromo() {
         </div>
       </motion.section>
 
-      {isModalOpen && (
-        <div className="heartbeat-conference__modal-overlay" onClick={closeModal}>
-          <div
-            className="heartbeat-conference__modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="heartbeat-conference-modal-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <button
-              type="button"
-              className="heartbeat-conference__modal-close"
-              onClick={closeModal}
-              aria-label="Close waiting list form"
-            >
-              ×
-            </button>
-            <h2 id="heartbeat-conference-modal-title">Join the waiting list</h2>
-            <p>Complete this waiting list form and we will reach out from admin@nbcfc.org.za if space opens.</p>
-            <form className="heartbeat-conference__modal-form" onSubmit={handleModalSubmit}>
-              <div className="heartbeat-conference__modal-row">
-                <label htmlFor="modal-firstName">Name *</label>
-                <input
-                  id="modal-firstName"
-                  name="firstName"
-                  type="text"
-                  value={modalForm.firstName}
-                  onChange={handleModalChange}
-                  required
-                />
-              </div>
-              <div className="heartbeat-conference__modal-row">
-                <label htmlFor="modal-surname">Surname *</label>
-                <input
-                  id="modal-surname"
-                  name="surname"
-                  type="text"
-                  value={modalForm.surname}
-                  onChange={handleModalChange}
-                  required
-                />
-              </div>
-              <div className="heartbeat-conference__modal-row">
-                <label htmlFor="modal-email">Email *</label>
-                <input
-                  id="modal-email"
-                  name="email"
-                  type="email"
-                  value={modalForm.email}
-                  onChange={handleModalChange}
-                  required
-                />
-              </div>
-              <div className="heartbeat-conference__modal-row">
-                <label htmlFor="modal-phone">Cellphone Number *</label>
-                <input
-                  id="modal-phone"
-                  name="phone"
-                  type="tel"
-                  value={modalForm.phone}
-                  onChange={handleModalChange}
-                  required
-                />
-              </div>
-              {modalStatus.message && (
-                <div className={`heartbeat-conference__modal-status heartbeat-conference__modal-status--${modalStatus.type}`}>
-                  {modalStatus.message}
-                </div>
-              )}
-              <button type="submit" className="heartbeat-conference__modal-submit" disabled={modalSubmitting}>
-                {modalSubmitting ? 'Sending…' : 'Send request'}
-              </button>
-            </form>
-          </div>
-        </div>
-      )}
     </div>
   );
 }

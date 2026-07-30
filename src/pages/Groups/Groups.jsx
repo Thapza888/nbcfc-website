@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAnalytics } from '../../hooks/useAnalytics';
@@ -21,13 +21,48 @@ const fadeUp = {
 const HERO_IMAGE =
   'https://res.cloudinary.com/dzqygyvhx/image/upload/v1775129970/649124273_1310851751067554_1020972567060477500_n_avfip1.jpg';
 
+/**
+ * Single source of truth for small-group registration timing.
+ * The page reads `opensAt` on the client and automatically swaps between
+ * "closed / countdown" and "open / register" states.
+ */
 const REGISTRATION_STATUS = {
   quarterClosed: 2,
   quarterOpening: 3,
-  opensOnLabel: '3 August 2026',
-  opensOnShort: '3 August',
-  isRegistrationOpen: false,
+  // South Africa is UTC+2 (SAST). NBCFC is in Boksburg.
+  opensAt: new Date('2026-07-26T00:00:00+02:00'),
+  opensOnLabel: '26 July 2026',
+  opensOnShort: '26 July',
+  churchCenterUrl:
+    'https://nbcfc.churchcenter.com/groups/unique?enrollment=open_signup%2Crequest_to_join&filter=enrollment',
 };
+
+/**
+ * Live countdown to REGISTRATION_STATUS.opensAt. Returns null once the
+ * registration is open (target ms <= 0).
+ */
+function useCountdown(targetDate) {
+  const [now, setNow] = useState(() => Date.now());
+
+  useEffect(() => {
+    const id = setInterval(() => setNow(Date.now()), 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  const diff = targetDate.getTime() - now;
+  if (diff <= 0) return null;
+
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const minutes = Math.floor((diff / (1000 * 60)) % 60);
+  const seconds = Math.floor((diff / 1000) % 60);
+
+  return { days, hours, minutes, seconds, totalMs: diff };
+}
+
+function pad2(n) {
+  return n < 10 ? `0${n}` : String(n);
+}
 
 /** Face-aware Cloudinary crop for group cards; passes through non-Cloudinary URLs unchanged. */
 function getGroupCardImageUrl(rawUrl, width = 800) {
@@ -174,44 +209,6 @@ const HOW_IT_WORKS = [
   },
 ];
 
-const FAQ_ITEMS = [
-  {
-    question: 'When can I register for a Small Group?',
-    answer: `Quarter ${REGISTRATION_STATUS.quarterClosed} registration is now closed. Quarter ${REGISTRATION_STATUS.quarterOpening} registration opens on ${REGISTRATION_STATUS.opensOnLabel}. Browse group types on this page to find your fit—then return on ${REGISTRATION_STATUS.opensOnShort} to sign up on Church Center.`,
-  },
-  {
-    question: 'What are Small Groups?',
-    answer:
-      'Small Groups are gatherings of people who meet regularly to grow spiritually, build relationships, and live in freedom.',
-  },
-  {
-    question: 'How do I join a Small Group?',
-    answer: REGISTRATION_STATUS.isRegistrationOpen
-      ? 'You can join a Small Group by visiting our registration page, selecting a group that fits your interests and schedule, and signing up.'
-      : `Registration is currently closed for Quarter ${REGISTRATION_STATUS.quarterClosed}. Quarter ${REGISTRATION_STATUS.quarterOpening} sign-up opens on ${REGISTRATION_STATUS.opensOnLabel}. Until then, explore the group types below and note the one that fits you best.`,
-  },
-  {
-    question: 'What happens during a Small Group meeting?',
-    answer:
-      'Meetings typically include time for connection, Bible study or discussion, prayer, and encouragement. Each group has its own rhythm and focus.',
-  },
-  {
-    question: 'Can I start my own Small Group?',
-    answer:
-      'Yes, you can start any group if you are a member of our church and have attended small group leader training.',
-  },
-  {
-    question: 'Can anyone join a Small Group?',
-    answer:
-      'Absolutely! Small Groups are open to everyone, regardless of age, background, or experience.',
-  },
-  {
-    question: 'Are there age restrictions to Small Groups?',
-    answer:
-      'Most Small Groups are open to all ages, but some groups cater to specific age ranges or life stages (e.g., young adults, seniors, families).',
-  },
-];
-
 const STORIES_OF_LIFE_CHANGE = [
   {
     quote:
@@ -261,11 +258,23 @@ const LEADER_TRAINING_CARDS = [
 
 function Groups() {
   useAnalytics('Groups');
-  
+
   // States
   const [faqOpenIndex, setFaqOpenIndex] = useState(-1);
   const [activeCategory, setActiveCategory] = useState('All Groups');
   const [activeLeaderTab, setActiveLeaderTab] = useState(0);
+
+  // Mount-gate: prevents SSR/CSR hydration mismatch. Until we're on the
+  // client we render the closed state — same as the server output.
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  // Live registration state. Until mounted we treat it as closed so the
+  // server-rendered HTML matches the first client render exactly.
+  const isRegistrationOpen = mounted && Date.now() >= REGISTRATION_STATUS.opensAt.getTime();
+  const countdown = useCountdown(REGISTRATION_STATUS.opensAt);
 
   const categories = ['All Groups', 'Men', 'Women', 'Students', 'Family', 'Outreach'];
 
@@ -274,6 +283,47 @@ function Groups() {
       return activeCategory === 'All Groups' || group.category === activeCategory;
     });
   }, [activeCategory]);
+
+  // FAQ items — depends on registration state at render time
+  const faqItems = useMemo(() => {
+    const q3 = isRegistrationOpen
+      ? 'You can join a Small Group by visiting our Church Center registration page, selecting a group that fits your interests and schedule, and signing up.'
+      : `Registration is currently closed for Quarter ${REGISTRATION_STATUS.quarterClosed}. Quarter ${REGISTRATION_STATUS.quarterOpening} sign-up opens on ${REGISTRATION_STATUS.opensOnLabel}. Until then, explore the group types below and note the one that fits you best.`;
+
+    const q1 = isRegistrationOpen
+      ? `Quarter ${REGISTRATION_STATUS.quarterOpening} registration is now open. Browse the group types below to find your fit, then register on Church Center.`
+      : `Quarter ${REGISTRATION_STATUS.quarterClosed} registration is now closed. Quarter ${REGISTRATION_STATUS.quarterOpening} registration opens on ${REGISTRATION_STATUS.opensOnLabel}. Browse group types on this page to find your fit—then return on ${REGISTRATION_STATUS.opensOnShort} to sign up on Church Center.`;
+
+    return [
+      { question: 'When can I register for a Small Group?', answer: q1 },
+      {
+        question: 'What are Small Groups?',
+        answer:
+          'Small Groups are gatherings of people who meet regularly to grow spiritually, build relationships, and live in freedom.',
+      },
+      { question: 'How do I join a Small Group?', answer: q3 },
+      {
+        question: 'What happens during a Small Group meeting?',
+        answer:
+          'Meetings typically include time for connection, Bible study or discussion, prayer, and encouragement. Each group has its own rhythm and focus.',
+      },
+      {
+        question: 'Can I start my own Small Group?',
+        answer:
+          'Yes, you can start any group if you are a member of our church and have attended small group leader training.',
+      },
+      {
+        question: 'Can anyone join a Small Group?',
+        answer:
+          'Absolutely! Small Groups are open to everyone, regardless of age, background, or experience.',
+      },
+      {
+        question: 'Are there age restrictions to Small Groups?',
+        answer:
+          'Most Small Groups are open to all ages, but some groups cater to specific age ranges or life stages (e.g., young adults, seniors, families).',
+      },
+    ];
+  }, [isRegistrationOpen]);
 
   return (
     <div className="groups groups--modern">
@@ -323,50 +373,113 @@ function Groups() {
         <div className="groups__container">
           <div className="groups__registration-banner-inner">
             <div className="groups__registration-banner-copy">
-              <p className="groups__registration-banner-eyebrow">Registration update</p>
+              <p className="groups__registration-banner-eyebrow">
+                {isRegistrationOpen ? 'Registration open' : 'Registration update'}
+              </p>
               <h2 id="groups-registration-heading" className="groups__registration-banner-title">
-                Quarter {REGISTRATION_STATUS.quarterClosed} is closed — Quarter {REGISTRATION_STATUS.quarterOpening} opens soon
+                {isRegistrationOpen ? (
+                  <>Quarter {REGISTRATION_STATUS.quarterOpening} is open — register on Church Center</>
+                ) : (
+                  <>
+                    Quarter {REGISTRATION_STATUS.quarterClosed} is closed — Quarter {REGISTRATION_STATUS.quarterOpening} opens soon
+                  </>
+                )}
               </h2>
               <p className="groups__registration-banner-lede">
-                Small Group sign-up for Quarter {REGISTRATION_STATUS.quarterClosed} has ended. If you missed this window,
-                you can still explore group types below and get ready for Quarter {REGISTRATION_STATUS.quarterOpening}.
+                {isRegistrationOpen ? (
+                  <>
+                    Small Group sign-up for Quarter {REGISTRATION_STATUS.quarterOpening} is live. Browse the
+                    group types below, choose the community that fits you, then register on Church Center.
+                  </>
+                ) : (
+                  <>
+                    Small Group sign-up for Quarter {REGISTRATION_STATUS.quarterClosed} has ended. If you missed this window,
+                    you can still explore group types below and get ready for Quarter {REGISTRATION_STATUS.quarterOpening}.
+                  </>
+                )}
               </p>
             </div>
 
             <div className="groups__registration-banner-status" role="list" aria-label="Registration status">
-              <div className="groups__registration-status groups__registration-status--closed" role="listitem">
+              <div
+                className={`groups__registration-status ${isRegistrationOpen ? 'groups__registration-status--open' : 'groups__registration-status--closed'}`}
+                role="listitem"
+              >
                 <div className="groups__registration-status-body">
-                  <span className="groups__registration-status-pill groups__registration-status-pill--closed">
-                    Closed
-                  </span>
-                  <span className="groups__registration-status-label">Quarter {REGISTRATION_STATUS.quarterClosed}</span>
-                  <strong className="groups__registration-status-value">Registrations closed</strong>
-                  <p className="groups__registration-status-note">Sign-up for this quarter is no longer available.</p>
-                </div>
-              </div>
-
-              <div className="groups__registration-status groups__registration-status--upcoming" role="listitem">
-                <div className="groups__registration-status-body">
-                  <span className="groups__registration-status-pill groups__registration-status-pill--upcoming">
-                    Opens {REGISTRATION_STATUS.opensOnShort}
+                  <span
+                    className={`groups__registration-status-pill ${isRegistrationOpen ? 'groups__registration-status-pill--open' : 'groups__registration-status-pill--closed'}`}
+                  >
+                    {isRegistrationOpen ? 'Open Now' : 'Closed'}
                   </span>
                   <span className="groups__registration-status-label">Quarter {REGISTRATION_STATUS.quarterOpening}</span>
-                  <strong className="groups__registration-status-value">Registration opens {REGISTRATION_STATUS.opensOnLabel}</strong>
+                  <strong className="groups__registration-status-value">
+                    {isRegistrationOpen
+                      ? 'Registrations are open'
+                      : 'Registrations closed'}
+                  </strong>
                   <p className="groups__registration-status-note">
-                    Return on {REGISTRATION_STATUS.opensOnShort} to register on Church Center.
+                    {isRegistrationOpen
+                      ? 'Sign up any time while the window is open.'
+                      : 'Sign-up for this quarter is no longer available.'}
                   </p>
                 </div>
               </div>
+
+              {!isRegistrationOpen && (
+                <div className="groups__registration-status groups__registration-status--upcoming" role="listitem">
+                  <div className="groups__registration-status-body">
+                    <span className="groups__registration-status-pill groups__registration-status-pill--upcoming">
+                      Opens {REGISTRATION_STATUS.opensOnShort}
+                    </span>
+                    <span className="groups__registration-status-label">Quarter {REGISTRATION_STATUS.quarterOpening}</span>
+                    <strong className="groups__registration-status-value">Registration opens {REGISTRATION_STATUS.opensOnLabel}</strong>
+                    {countdown && (
+                      <div
+                        className="groups__registration-status-countdown"
+                        aria-label={`Time until registration opens: ${countdown.days} days, ${countdown.hours} hours, ${countdown.minutes} minutes, ${countdown.seconds} seconds`}
+                      >
+                        <span className="groups__registration-status-countdown-label">Opens in</span>
+                        <span className="groups__registration-status-countdown-value">
+                          {countdown.days}<small>d</small> {pad2(countdown.hours)}<small>h</small> {pad2(countdown.minutes)}<small>m</small> {pad2(countdown.seconds)}<small>s</small>
+                        </span>
+                      </div>
+                    )}
+                    <p className="groups__registration-status-note">
+                      Return on {REGISTRATION_STATUS.opensOnShort} to register on Church Center.
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
 
             <div className="groups__registration-banner-foot">
-              <p className="groups__registration-banner-tip">
-                <strong>What to do now:</strong> browse the group types below, choose the community that fits you,
-                then return on <strong>{REGISTRATION_STATUS.opensOnShort}</strong> to register on Church Center.
-              </p>
-              <Link href="#find-your-group" className="groups__registration-banner-cta">
-                Browse group types
-              </Link>
+              {isRegistrationOpen ? (
+                <>
+                  <p className="groups__registration-banner-tip">
+                    <strong>Ready to join?</strong> Registration is open. Pick a group from the list below or go
+                    straight to Church Center to sign up.
+                  </p>
+                  <a
+                    href={REGISTRATION_STATUS.churchCenterUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="groups__registration-banner-cta groups__registration-banner-cta--open"
+                  >
+                    Register on Church Center
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                  </a>
+                </>
+              ) : (
+                <>
+                  <p className="groups__registration-banner-tip">
+                    <strong>What to do now:</strong> browse the group types below, choose the community that fits you,
+                    then return on <strong>{REGISTRATION_STATUS.opensOnShort}</strong> to register on Church Center.
+                  </p>
+                  <Link href="#find-your-group" className="groups__registration-banner-cta">
+                    Browse group types
+                  </Link>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -392,17 +505,30 @@ function Groups() {
             </div>
             <aside className="groups__intro-card groups__intro-card--status">
               <div className="groups__intro-card-status">
-                <span className="groups__intro-card-label groups__intro-card-label--closed">
-                  Quarter {REGISTRATION_STATUS.quarterClosed} · Closed
+                <span
+                  className={`groups__intro-card-label ${isRegistrationOpen ? 'groups__intro-card-label--open' : 'groups__intro-card-label--closed'}`}
+                >
+                  Quarter {isRegistrationOpen ? REGISTRATION_STATUS.quarterOpening : REGISTRATION_STATUS.quarterClosed} ·{' '}
+                  {isRegistrationOpen ? 'Open' : 'Closed'}
                 </span>
                 <p className="groups__intro-card-text">
-                  Quarter {REGISTRATION_STATUS.quarterOpening} registration opens on{' '}
-                  <strong>{REGISTRATION_STATUS.opensOnLabel}</strong>.
+                  {isRegistrationOpen ? (
+                    <>
+                      Browse available groups and find your community. Sign up below.
+                    </>
+                  ) : (
+                    <>
+                      Quarter {REGISTRATION_STATUS.quarterOpening} opens on{' '}
+                      <strong>{REGISTRATION_STATUS.opensOnLabel}</strong>.
+                    </>
+                  )}
                 </p>
               </div>
-              <Link href="#groups-registration-heading" className="groups__intro-card-link">
-                See registration update
-              </Link>
+              {!isRegistrationOpen && (
+                <Link href="#groups-registration-heading" className="groups__intro-card-link">
+                  See registration update
+                </Link>
+              )}
             </aside>
           </div>
         </motion.section>
@@ -483,8 +609,17 @@ function Groups() {
             <div className="groups__find-heading">
               <h2 className="groups__section-title">Find Your Group</h2>
               <p className="groups__section-intro">
-                Browse group types below to find your fit. Registration for Quarter {REGISTRATION_STATUS.quarterOpening}{' '}
-                opens on <strong>{REGISTRATION_STATUS.opensOnLabel}</strong> — sign-up on Church Center will be available then.
+                {isRegistrationOpen ? (
+                  <>
+                    Browse group types below to find your fit. Quarter {REGISTRATION_STATUS.quarterOpening} registration
+                    is <strong>now open</strong>.
+                  </>
+                ) : (
+                  <>
+                    Browse group types below to find your fit. Registration for Quarter {REGISTRATION_STATUS.quarterOpening}{' '}
+                    opens on <strong>{REGISTRATION_STATUS.opensOnLabel}</strong> — sign-up on Church Center will be available then.
+                  </>
+                )}
               </p>
             </div>
 
@@ -535,23 +670,75 @@ function Groups() {
               )}
             </div>
 
-            <div className="groups__church-center-cta groups__church-center-cta--closed">
-              <div className="groups__church-center-closed" role="status">
-                <p className="groups__church-center-closed-title">
-                  Registration opens {REGISTRATION_STATUS.opensOnLabel}
-                </p>
-                <p className="groups__church-center-closed-text">
-                  Quarter {REGISTRATION_STATUS.quarterClosed} sign-up has closed. Church Center registration for
-                  Quarter {REGISTRATION_STATUS.quarterOpening} will be available from {REGISTRATION_STATUS.opensOnShort}.
+            {isRegistrationOpen ? (
+              <div className="groups__church-center-cta groups__church-center-cta--open">
+                <div className="groups__church-center-open" role="status">
+                  <span className="groups__church-center-open-pill">Open Now</span>
+                  <p className="groups__church-center-open-title">
+                    Quarter {REGISTRATION_STATUS.quarterOpening} registration is open
+                  </p>
+                  <p className="groups__church-center-open-text">
+                    Browse available groups and sign up on Church Center. Spots fill on a first-come basis, so don't wait.
+                  </p>
+                </div>
+                <a
+                  href={REGISTRATION_STATUS.churchCenterUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="groups__church-center-btn"
+                >
+                  Register on Church Center
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+                </a>
+                <p className="groups__church-center-note">
+                  You'll be taken to Church Center.
                 </p>
               </div>
-              <Link href="/contact" className="groups__church-center-btn groups__church-center-btn--secondary">
-                Questions? Contact us
-              </Link>
-              <p className="groups__church-center-note">
-                Need help choosing a group before registration opens? Our team is happy to point you in the right direction.
-              </p>
-            </div>
+            ) : (
+              <div className="groups__church-center-cta groups__church-center-cta--closed">
+                <div className="groups__church-center-closed" role="status">
+                  <p className="groups__church-center-closed-title">
+                    Registration opens {REGISTRATION_STATUS.opensOnLabel}
+                  </p>
+                  <p className="groups__church-center-closed-text">
+                    Quarter {REGISTRATION_STATUS.quarterClosed} sign-up has closed. Church Center registration for
+                    Quarter {REGISTRATION_STATUS.quarterOpening} will be available from {REGISTRATION_STATUS.opensOnShort}.
+                  </p>
+                  {countdown && (
+                    <div
+                      className="groups__church-center-countdown"
+                      aria-label={`Time until registration opens: ${countdown.days} days, ${countdown.hours} hours, ${countdown.minutes} minutes, ${countdown.seconds} seconds`}
+                    >
+                      <span className="groups__church-center-countdown-label">Opens in</span>
+                      <div className="groups__church-center-countdown-grid">
+                        <div className="groups__church-center-countdown-cell">
+                          <span className="groups__church-center-countdown-value">{countdown.days}</span>
+                          <span className="groups__church-center-countdown-unit">days</span>
+                        </div>
+                        <div className="groups__church-center-countdown-cell">
+                          <span className="groups__church-center-countdown-value">{pad2(countdown.hours)}</span>
+                          <span className="groups__church-center-countdown-unit">hrs</span>
+                        </div>
+                        <div className="groups__church-center-countdown-cell">
+                          <span className="groups__church-center-countdown-value">{pad2(countdown.minutes)}</span>
+                          <span className="groups__church-center-countdown-unit">min</span>
+                        </div>
+                        <div className="groups__church-center-countdown-cell">
+                          <span className="groups__church-center-countdown-value">{pad2(countdown.seconds)}</span>
+                          <span className="groups__church-center-countdown-unit">sec</span>
+                        </div>
+                      </div>
+                    </div>
+                  )}
+                </div>
+                <Link href="/contact" className="groups__church-center-btn groups__church-center-btn--secondary">
+                  Questions? Contact us
+                </Link>
+                <p className="groups__church-center-note">
+                  Need help choosing a group before registration opens? Our team is happy to point you in the right direction.
+                </p>
+              </div>
+            )}
           </div>
         </motion.section>
 
@@ -575,7 +762,7 @@ function Groups() {
                   <h3>Ready to Lead?</h3>
                   <p>Take the next step in your leadership journey by attending our next training session.</p>
                   <a
-                    href="https://nbcfc.churchcenter.com/registrations/events/3475371"
+                    href="https://nbcfc.churchcenter.com/registrations/events/3742192"
                     className="groups__portal-btn"
                     target="_blank"
                     rel="noreferrer"
@@ -660,7 +847,7 @@ function Groups() {
               Everything you need to know about joining our small groups.
             </p>
             <div className="groups__faq-list">
-              {FAQ_ITEMS.map((item, index) => {
+              {faqItems.map((item, index) => {
                 const isOpen = faqOpenIndex === index;
                 return (
                   <article key={item.question} className={`groups__faq-item ${isOpen ? 'groups__faq-item--open' : ''}`}>

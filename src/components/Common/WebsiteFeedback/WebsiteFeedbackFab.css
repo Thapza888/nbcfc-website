@@ -46,6 +46,10 @@
   outline-offset: 2px;
 }
 
+.website-feedback-fab--link .website-feedback-fab__tab {
+  text-decoration: none;
+}
+
 .website-feedback-fab--open .website-feedback-fab__tab {
   opacity: 0.85;
 }

@@ -8,6 +8,33 @@ import "./Ministries.css";
 // Memoized ministry data
 const MINISTRIES_DATA = [
   {
+    id: 9,
+    category: "Faith",
+    title: "New Believers",
+    description: "New to the faith? Start here with resources and guidance for your journey.",
+    link: "Start Here",
+    href: "/new-believers",
+    imageUrl: "https://res.cloudinary.com/drto6ifro/image/upload/v1784550454/712664188_1380591197426942_4083586685707969474_n_wwkacj.jpg"
+  },
+  {
+    id: 8,
+    category: "Community",
+    title: "Small Groups",
+    description: "Connect in community and grow together in a small group.",
+    link: "Find a Group",
+    href: "/groups",
+    imageUrl: "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_1000/v1773051761/641569304_1300866938732702_8690729292482294280_n_gt27wx.jpg"
+  },
+  {
+    id: 7,
+    category: "Growth",
+    title: "Growth Track",
+    description: "Discover your purpose and take your next step with us.",
+    link: "Get Started",
+    href: "/growth-track",
+    imageUrl: "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_1000/v1773306030/544635950_1163587079127356_7738841052693622248_n_jxckrw.jpg"
+  },
+  {
     id: 2,
     category: "Outreach",
     title: "NBCFC Cares",
@@ -33,24 +60,6 @@ const MINISTRIES_DATA = [
     link: "Learn More",
     href: "/baptism",
     imageUrl: "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_1000/v1773304038/596570652_1239892981496765_6857643777926085977_n_uofunc.jpg"
-  },
-  {
-    id: 7,
-    category: "Growth",
-    title: "Growth Track",
-    description: "Discover your purpose and take your next step with us.",
-    link: "Get Started",
-    href: "/growth-track",
-    imageUrl: "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_1000/v1773306030/544635950_1163587079127356_7738841052693622248_n_jxckrw.jpg"
-  },
-  {
-    id: 8,
-    category: "Community",
-    title: "Small Groups",
-    description: "Connect in community and grow together in a small group.",
-    link: "Find a Group",
-    href: "/groups",
-    imageUrl: "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_1000/v1773051761/641569304_1300866938732702_8690729292482294280_n_gt27wx.jpg"
   },
   {
     id: 4,
@@ -118,6 +127,8 @@ const MinistryCard = memo(function MinistryCard({ ministry, index }) {
 function Ministries() {
   const scrollRef = useRef(null);
   const currentIndexRef = useRef(0);
+  const autoTimerRef = useRef(null);
+  const pausedRef = useRef(false);
   const [isDesktop, setIsDesktop] = useState(true);
 
   const scrollToCard = useCallback((index) => {
@@ -140,7 +151,32 @@ function Ministries() {
   const handlePrev = useCallback(() => scrollToCard(currentIndexRef.current - 1), [scrollToCard]);
   const handleNext = useCallback(() => scrollToCard(currentIndexRef.current + 1), [scrollToCard]);
 
-  // Track screen size so we can disable auto-scroll on mobile (swipe only)
+  // Auto-slide: lightweight interval using native scrollTo (GPU-accelerated, no RAM overhead)
+  const startAutoSlide = useCallback(() => {
+    if (autoTimerRef.current) clearInterval(autoTimerRef.current);
+    autoTimerRef.current = setInterval(() => {
+      if (pausedRef.current) return;
+      scrollToCard(currentIndexRef.current + 1);
+    }, 3200);
+  }, [scrollToCard]);
+
+  const stopAutoSlide = useCallback(() => {
+    if (autoTimerRef.current) {
+      clearInterval(autoTimerRef.current);
+      autoTimerRef.current = null;
+    }
+  }, []);
+
+  const restartTimer = useCallback(() => {
+    stopAutoSlide();
+    startAutoSlide();
+  }, [stopAutoSlide, startAutoSlide]);
+
+  // Pause on hover / focus (saves resources, lets user interact)
+  const handlePointerEnter = useCallback(() => { pausedRef.current = true; }, []);
+  const handlePointerLeave = useCallback(() => { pausedRef.current = false; }, []);
+
+  // Track screen size so we only auto-slide on desktop (mobile uses native swipe)
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
@@ -154,10 +190,19 @@ function Ministries() {
       return () => mediaQuery.removeEventListener('change', handleChange);
     }
 
-    // Fallback for older browsers
     mediaQuery.addListener(handleChange);
     return () => mediaQuery.removeListener(handleChange);
   }, []);
+
+  // Start / stop auto-slide based on desktop state
+  useEffect(() => {
+    if (isDesktop) {
+      startAutoSlide();
+    } else {
+      stopAutoSlide();
+    }
+    return stopAutoSlide;
+  }, [isDesktop, startAutoSlide, stopAutoSlide]);
 
   return (
     <section className="ministries" aria-labelledby="ministries-title">
@@ -178,7 +223,7 @@ function Ministries() {
             <button
               type="button"
               className="ministries-nav__btn ministries-nav__btn--prev"
-              onClick={handlePrev}
+              onClick={() => { handlePrev(); restartTimer(); }}
               aria-label="Previous ministry"
             >
               ‹
@@ -186,7 +231,7 @@ function Ministries() {
             <button
               type="button"
               className="ministries-nav__btn ministries-nav__btn--next"
-              onClick={handleNext}
+              onClick={() => { handleNext(); restartTimer(); }}
               aria-label="Next ministry"
             >
               ›
@@ -198,6 +243,8 @@ function Ministries() {
           className="ministries-grid"
           role="list"
           ref={scrollRef}
+          onPointerEnter={handlePointerEnter}
+          onPointerLeave={handlePointerLeave}
         >
           {MINISTRIES_DATA.map((ministry, index) => (
             <MinistryCard

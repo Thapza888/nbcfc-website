@@ -8,7 +8,8 @@
   overflow-x: clip;
   background: var(--bg-primary);
   position: relative;
-  --events-section-gap: clamp(2rem, 5vw, 3rem);
+  /* Elevation's philosophy: 5rem (80px) on every major section */
+  --events-band-pad: 5rem;
   --events-section-gap-tight: clamp(1rem, 3vw, 1.5rem);
   --events-inline-pad: clamp(1rem, 4vw, 2rem);
 }
@@ -30,11 +31,11 @@
 .events__container {
   display: flex;
   flex-direction: column;
-  gap: var(--events-section-gap);
+  gap: 0;
   width: 100%;
   max-width: 1240px;
   margin: 0 auto;
-  padding: 0 var(--events-inline-pad) clamp(2rem, 5vw, 3rem);
+  padding: 0 var(--events-inline-pad) var(--events-band-pad);
   position: relative;
   z-index: 1;
   box-sizing: border-box;
@@ -137,6 +138,7 @@
 
 /* Church News Section */
 .events__news {
+  padding-block: var(--events-band-pad);
   margin-bottom: 0;
   scroll-margin-top: 6rem;
 }
@@ -261,6 +263,7 @@
 .events__upcoming {
   display: grid;
   gap: var(--events-section-gap-tight);
+  padding-block: var(--events-band-pad);
   margin-bottom: 0;
   scroll-margin-top: 6rem;
   width: 100%;
@@ -499,7 +502,7 @@
 
 .events__card-cta-row {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
   gap: 0.75rem;
   margin-top: auto;
 }
@@ -514,10 +517,14 @@
   font-family: 'Poppins', sans-serif;
   color: var(--nbcfc-primary, #0d9488);
   background: rgba(13, 148, 136, 0.1);
+  border: none;
   border-radius: 10px;
   text-decoration: none;
   transition: all 0.3s ease;
   min-height: 44px;
+  flex: 1;
+  text-align: center;
+  cursor: pointer;
 }
 
 .events__card-cta:hover {
@@ -535,6 +542,58 @@
 .events__card-cta--primary:hover {
   box-shadow: 0 8px 25px rgba(13, 148, 136, 0.45);
   transform: translateY(-2px);
+}
+
+/* Calendar button next to CTA in card — compact icon at desktop, text visible at mobile */
+.events__card-cta--calendar {
+  flex-shrink: 0;
+}
+
+.events__card-cta--calendar .events__calendar-dropdown-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: var(--text-secondary, #94a3b8);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-size: 0;
+}
+
+.events__card-cta--calendar .events__calendar-dropdown-btn .calendar-add-icon {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  font-size: initial;
+}
+
+.events__card-cta--calendar .events__calendar-dropdown-btn:hover {
+  background: rgba(13, 148, 136, 0.15);
+  border-color: rgba(13, 148, 136, 0.3);
+  color: var(--nbcfc-accent, #2dd4bf);
+  transform: translateY(-2px);
+}
+
+.events__card-cta--calendar .events__calendar-dropdown-menu {
+  right: 0;
+  left: auto;
+}
+
+.light .events__card-cta--calendar .events__calendar-dropdown-btn {
+  background: rgba(0, 0, 0, 0.02);
+  border-color: rgba(148, 163, 184, 0.25);
+  color: #64748b;
+}
+
+.light .events__card-cta--calendar .events__calendar-dropdown-btn:hover {
+  background: rgba(13, 148, 136, 0.08);
+  color: var(--nbcfc-primary, #0d9488);
 }
 
 /* Empty State */
@@ -579,6 +638,7 @@
   display: flex;
   flex-direction: column;
   gap: clamp(1rem, 2.5vw, 1.5rem);
+  padding-block: var(--events-band-pad);
   margin-bottom: 0;
   scroll-margin-top: 6rem;
   width: 100%;
@@ -857,7 +917,8 @@
 /* CTA Section */
 .events__cta {
   text-align: center;
-  padding: clamp(2.5rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 2rem);
+  padding-block: var(--events-band-pad);
+  padding-inline: clamp(1.5rem, 4vw, 2rem);
   background: linear-gradient(135deg, var(--nbcfc-primary) 0%, var(--nbcfc-secondary) 100%);
   border-radius: 24px;
   margin-bottom: 0;
@@ -1072,25 +1133,14 @@
   }
 }
 
-@media (min-width: 641px) and (max-width: 1023px) {
-  .events {
-    --events-section-gap: clamp(1.75rem, 4vw, 2.5rem);
-  }
-
-  .events__hero {
-    margin-bottom: clamp(1rem, 2.5vw, 1.5rem);
-  }
-}
-
 @media (max-width: 768px) {
   .events {
-    --events-section-gap: clamp(1.5rem, 4vw, 2.25rem);
     --events-section-gap-tight: clamp(0.875rem, 2.5vw, 1.25rem);
   }
 
   .events__container {
     padding-inline: max(1.25rem, var(--events-inline-pad));
-    padding-bottom: clamp(1.75rem, 4vw, 2.5rem);
+    padding-bottom: var(--events-band-pad);
   }
 
   .events--detail {
@@ -1156,7 +1206,8 @@
   }
 
   .events__cta {
-    padding: clamp(2rem, 5vw, 2.75rem) 1.5rem;
+    padding-block: var(--events-band-pad);
+    padding-inline: 1.5rem;
     border-radius: 20px;
   }
 
@@ -1176,13 +1227,9 @@
 }
 
 @media (max-width: 480px) {
-  .events {
-    --events-section-gap: clamp(1.25rem, 4vw, 1.75rem);
-  }
-
   .events__container {
     padding-inline: max(1rem, var(--events-inline-pad));
-    padding-bottom: clamp(1.5rem, 4vw, 2rem);
+    padding-bottom: var(--events-band-pad);
   }
 
   .events__detail {
@@ -1280,11 +1327,32 @@
     font-size: 0.85rem;
   }
 
+  .events__card-cta-row {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
   .events__card-cta {
     width: 100%;
     justify-content: center;
     padding: 0.6rem 1rem;
     font-size: 0.85rem;
+  }
+
+  .events__card-cta--calendar {
+    width: 100%;
+  }
+
+  .events__card-cta--calendar .events__calendar-dropdown-btn {
+    width: 100%;
+    font-size: 0.85rem;
+    padding: 0.6rem 1rem;
+    gap: 8px;
+  }
+
+  .events__card-cta--calendar .events__calendar-dropdown-btn .calendar-add-icon {
+    width: 18px;
+    height: 18px;
   }
 
   .events__empty-icon {
@@ -1332,7 +1400,8 @@
   }
 
   .events__cta {
-    padding: clamp(1.75rem, 5vw, 2.25rem) 1.25rem;
+    padding-block: var(--events-band-pad);
+    padding-inline: 1.25rem;
   }
 
   .events__cta-description {
@@ -1496,7 +1565,8 @@
   position: relative;
   border-radius: 24px;
   overflow: hidden;
-  padding: clamp(3rem, 8vw, 5rem) clamp(1.5rem, 6vw, 4rem);
+  padding-block: var(--events-band-pad);
+  padding-inline: clamp(1.5rem, 6vw, 4rem);
   background: linear-gradient(135deg, #1e112a 0%, #0f172a 100%); /* Deep spiritual grape/wine and dark slate gradient */
   border: 1px solid rgba(13, 148, 136, 0.2);
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
@@ -2143,6 +2213,10 @@
     grid-template-columns: 1.4fr 1fr;
     align-items: stretch;
   }
+
+  .events__news-video-wrap {
+    align-self: start;
+  }
 }
 
 .events__news-video-wrap {
@@ -2363,19 +2437,6 @@
 
 .events__card:hover .events__image {
   transform: scale(1.05);
-}
-
-.events__card-cta-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: 1.5rem;
-}
-
-.events__card-cta {
-  flex: 1;
-  text-align: center;
 }
 
 /* Calendar key date alignment */

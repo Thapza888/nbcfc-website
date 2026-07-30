@@ -3,12 +3,12 @@ import { Metadata } from 'next';
 import PromoConference from '../../pages/PromoConference/PromoConference';
 
 export const metadata: Metadata = {
-  title: 'Special Nights • NBCFC',
+  title: 'Beyond Conference • NBCFC',
   description:
-    'Join NBCFC for three free evening gatherings (30 June–2 July, 7pm), kids conference (R100, ages 3+), and Youth Conference on Friday 3 July with Pastor Kabelo Mabalane (R100, 2pm & 7pm).',
+    'The Beyond Conference has concluded. Watch this space for details on Beyond Conference 2026 — same heart, greater move.',
   openGraph: {
     title: 'Beyond Conference • NBCFC',
-    description: 'Three evenings together at NBCFC — open to everyone. Bring a friend and expect God to move.',
+    description: 'The Beyond Conference has concluded. Stay tuned for 2026.',
     images: [
       {
         url: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1778500259/Gemini_Generated_Image_gt0x59gt0x59gt0x_molbxf.png',

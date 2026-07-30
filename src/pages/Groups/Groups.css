@@ -575,6 +575,9 @@
   border-radius: 16px;
   border: 1px solid var(--groups-line);
   background: rgba(247, 245, 241, 0.65);
+  min-width: 0;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .groups__registration-status--closed {
@@ -610,6 +613,101 @@
   border: 1px solid rgba(69, 135, 135, 0.18);
 }
 
+/* Open-state registration pill — brand teal, animated live dot */
+.groups__registration-status--open {
+  border-color: rgba(69, 135, 135, 0.35);
+  background: linear-gradient(135deg, rgba(69, 135, 135, 0.08), rgba(69, 135, 135, 0.04));
+}
+
+/* Compact live countdown — registration banner's "upcoming" card */
+.groups__registration-status-countdown {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: 0.65rem 0 0.35rem;
+  padding: 0.6rem 0.85rem;
+  border-radius: 10px;
+  background: linear-gradient(135deg, rgba(69, 135, 135, 0.1), rgba(93, 156, 126, 0.06));
+  border: 1px solid rgba(69, 135, 135, 0.22);
+  font-variant-numeric: tabular-nums;
+}
+
+.groups__registration-status-countdown-label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(21, 37, 35, 0.6);
+  flex-shrink: 0;
+}
+
+.groups__registration-status-countdown-value {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--nbcfc-primary);
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.groups__registration-status-countdown-value small {
+  font-size: 0.7rem;
+  font-weight: 700;
+  margin-right: 0.35rem;
+  margin-left: 0.05rem;
+  color: rgba(21, 37, 35, 0.55);
+  font-family: 'Inter', sans-serif;
+  letter-spacing: 0.05em;
+  text-transform: lowercase;
+}
+
+@media (max-width: 480px) {
+  .groups__registration-status-countdown {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+  .groups__registration-status-countdown-value {
+    font-size: 1rem;
+  }
+}
+
+.dark .groups__registration-status-countdown {
+  background: linear-gradient(135deg, rgba(69, 135, 135, 0.18), rgba(93, 156, 126, 0.1));
+  border-color: rgba(69, 135, 135, 0.35);
+}
+
+.dark .groups__registration-status-countdown-label,
+.dark .groups__registration-status-countdown-value small {
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.dark .groups__registration-status-countdown-value {
+  color: #b8d4d4;
+}
+
+.groups__registration-status-pill--open {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #fff;
+  background: linear-gradient(135deg, #458787, #3a7272);
+  border: none;
+  box-shadow: 0 3px 10px rgba(69, 135, 135, 0.3);
+  position: relative;
+}
+
+.groups__registration-status-pill--open::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.85);
+  animation: openPulse 1.6s ease-in-out infinite;
+}
+
 .groups__registration-status-label {
   display: block;
   font-size: 0.68rem;
@@ -627,6 +725,9 @@
   line-height: 1.25;
   color: var(--groups-ink);
   margin-bottom: 0.35rem;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  hyphens: auto;
 }
 
 .groups__registration-status-note {
@@ -678,6 +779,33 @@
   }
 }
 
+/* Open-state banner CTA — solid brand teal with diagonal arrow */
+.groups__registration-banner-cta--open {
+  background: linear-gradient(135deg, #458787, #3a7272);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 12px 28px rgba(69, 135, 135, 0.35);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.groups__registration-banner-cta--open svg {
+  width: 16px;
+  height: 16px;
+  transition: transform 0.25s ease;
+}
+
+@media (hover: hover) {
+  .groups__registration-banner-cta--open:hover {
+    background: linear-gradient(135deg, #3a7272, #2d5c5c);
+    box-shadow: 0 18px 38px rgba(69, 135, 135, 0.45);
+  }
+  .groups__registration-banner-cta--open:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+
 .groups__intro-card--status {
   flex-direction: column;
   align-items: flex-start;
@@ -686,12 +814,50 @@
 .groups__intro-card-status {
   display: grid;
   gap: 0.65rem;
+  justify-items: center;
+  text-align: center;
 }
 
 .groups__intro-card-label--closed {
   background: rgba(21, 37, 35, 0.08);
   border-color: rgba(21, 37, 35, 0.14);
   color: rgba(21, 37, 35, 0.78);
+}
+
+/* Open-state intro card label — brand teal */
+.groups__intro-card-label--open {
+  background: linear-gradient(135deg, rgba(69, 135, 135, 0.12), rgba(69, 135, 135, 0.08));
+  border-color: rgba(69, 135, 135, 0.3);
+  color: #458787;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.groups__intro-card-label--open::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #458787;
+  box-shadow: 0 0 6px rgba(69, 135, 135, 0.6);
+  animation: openPulse 1.6s ease-in-out infinite;
+}
+
+/* Inline link used inside the intro card text */
+.groups__intro-card-inline-link {
+  color: var(--nbcfc-primary);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1.5px;
+  text-decoration-color: rgba(69, 135, 135, 0.4);
+  transition: text-decoration-color 0.2s ease, color 0.2s ease;
+}
+
+.groups__intro-card-inline-link:hover {
+  color: #0f766e;
+  text-decoration-color: currentColor;
 }
 
 .groups__intro-card-text {
@@ -705,6 +871,10 @@
   margin-top: 2rem;
 }
 
+.groups__church-center-cta--open {
+  margin-top: 2rem;
+}
+
 .groups__church-center-closed {
   width: min(100%, 40rem);
   padding: 1.15rem 1.25rem;
@@ -712,6 +882,145 @@
   border: 1px solid rgba(21, 37, 35, 0.1);
   background: rgba(247, 245, 241, 0.75);
   text-align: left;
+}
+
+/* Open-state container (mirrors .groups__church-center-closed) */
+.groups__church-center-open {
+  width: min(100%, 40rem);
+  padding: 1.35rem 1.5rem;
+  border-radius: 16px;
+  border: 1.5px solid rgba(69, 135, 135, 0.4);
+  background: linear-gradient(135deg, rgba(69, 135, 135, 0.08) 0%, rgba(69, 135, 135, 0.05) 100%);
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.groups__church-center-open::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(69, 135, 135, 0.12) 0%, transparent 65%);
+  pointer-events: none;
+}
+
+.groups__church-center-open > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* Live pulse dot for the "Open Now" pill */
+.groups__church-center-open-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 0.75rem;
+  padding: 0.32rem 0.85rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #fff;
+  background: linear-gradient(135deg, #458787, #3a7272);
+  box-shadow: 0 4px 14px rgba(69, 135, 135, 0.4);
+  position: relative;
+}
+
+.groups__church-center-open-pill::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.9);
+  animation: openPulse 1.6s ease-in-out infinite;
+}
+
+@keyframes openPulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.55; transform: scale(0.85); }
+}
+
+.groups__church-center-open-title {
+  margin: 0 0 0.5rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #458787;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.groups__church-center-open-text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgba(69, 135, 135, 0.78);
+}
+
+/* Live countdown (closed state) */
+.groups__church-center-countdown {
+  margin-top: 1.1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(21, 37, 35, 0.1);
+  text-align: center;
+}
+
+.groups__church-center-countdown-label {
+  display: block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(21, 37, 35, 0.6);
+  margin-bottom: 0.55rem;
+}
+
+.groups__church-center-countdown-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.groups__church-center-countdown-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.65rem 0.4rem;
+  border-radius: 10px;
+  background: rgba(69, 135, 135, 0.08);
+  border: 1px solid rgba(69, 135, 135, 0.18);
+  min-width: 0;
+}
+
+.groups__church-center-countdown-value {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.1rem, 3.5vw, 1.5rem);
+  font-weight: 800;
+  color: var(--nbcfc-primary);
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.groups__church-center-countdown-unit {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 0.62rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(21, 37, 35, 0.6);
+}
+
+@media (max-width: 480px) {
+  .groups__church-center-countdown-grid {
+    gap: 0.35rem;
+  }
+  .groups__church-center-countdown-cell {
+    padding: 0.5rem 0.25rem;
+  }
 }
 
 .groups__church-center-closed-title {
@@ -734,6 +1043,9 @@
   color: var(--nbcfc-primary);
   border: 2px solid rgba(69, 135, 135, 0.35);
   box-shadow: none;
+  padding: 0.6rem 1.35rem;
+  min-height: 42px;
+  font-size: 0.85rem;
 }
 
 @media (hover: hover) {
@@ -1210,19 +1522,27 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem;
-  padding: 1rem 2rem;
-  min-height: 54px;
+  gap: 0.3rem;
+  padding: 0.35rem 1rem;
+  min-height: 32px;
   border-radius: 999px;
   background: var(--nbcfc-primary);
   color: #fff;
   font-family: 'Inter', Montserrat, sans-serif;
-  font-size: 1rem;
+  font-size: 0.75rem;
   font-weight: 700;
   text-decoration: none;
   border: none;
-  box-shadow: 0 10px 25px rgba(69, 135, 135, 0.35);
+  box-shadow: 0 4px 12px rgba(69, 135, 135, 0.25);
   transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (max-width: 480px) {
+  .groups__church-center-btn {
+    padding: 0.25rem 0.85rem;
+    min-height: 28px;
+    font-size: 0.7rem;
+  }
 }
 
 @media (hover: hover) {
@@ -1470,6 +1790,12 @@
 
 .groups__portal-tab-inner {
   padding: 0 1.25rem 1.25rem 4.75rem;
+}
+
+@media (max-width: 480px) {
+  .groups__portal-tab-inner {
+    padding: 0 1rem 1.25rem 1rem;
+  }
 }
 
 .groups__portal-tab-inner p {
@@ -1907,6 +2233,15 @@
 }
 
 /* Responsive ─────────────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .groups__portal-vision .groups__section-title,
+  .groups__portal-vision .groups__section-intro {
+    text-align: center !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+
 @media (max-width: 767px) {
   .groups__section {
     padding: 3rem 0;
@@ -2068,7 +2403,8 @@
 
 .dark .groups__registration-banner-inner,
 .dark .groups__registration-status,
-.dark .groups__church-center-closed {
+.dark .groups__church-center-closed,
+.dark .groups__church-center-open {
   background: var(--card-bg);
   border-color: rgba(255, 255, 255, 0.12);
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
@@ -2077,6 +2413,7 @@
 .dark .groups__registration-banner-title,
 .dark .groups__registration-status-value,
 .dark .groups__church-center-closed-title,
+.dark .groups__church-center-open-title,
 .dark .groups__intro-card-text {
   color: #ffffff;
 }
@@ -2084,7 +2421,8 @@
 .dark .groups__registration-banner-lede,
 .dark .groups__registration-status-note,
 .dark .groups__registration-banner-tip,
-.dark .groups__church-center-closed-text {
+.dark .groups__church-center-closed-text,
+.dark .groups__church-center-open-text {
   color: rgba(255, 255, 255, 0.78);
 }
 
@@ -2095,6 +2433,17 @@
 
 .dark .groups__registration-status--upcoming {
   background: rgba(69, 135, 135, 0.12);
+}
+
+.dark .groups__registration-status--open {
+  background: linear-gradient(135deg, rgba(69, 135, 135, 0.18), rgba(69, 135, 135, 0.1));
+  border-color: rgba(69, 135, 135, 0.4);
+}
+
+.dark .groups__intro-card-label--open {
+  background: linear-gradient(135deg, rgba(69, 135, 135, 0.2), rgba(69, 135, 135, 0.12));
+  border-color: rgba(69, 135, 135, 0.4);
+  color: #b8d4d4;
 }
 
 .dark .groups__registration-status-pill--closed {

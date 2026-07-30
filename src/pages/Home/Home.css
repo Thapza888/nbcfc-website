@@ -11,23 +11,14 @@
     var(--bg-primary);
   background-attachment: scroll;
   /* Changed from fixed - much better performance */
-  /* Shared vertical rhythm between full-width home bands */
-  --home-band-pad: clamp(2rem, 5vw, 3.5rem);
-  --home-band-pad-tight: clamp(1.25rem, 3vw, 2rem);
-  --home-band-pad-end: clamp(2.5rem, 6vw, 4rem);
+  /* Elevation's philosophy: 5rem (80px) on every major section */
+  --home-band-pad: 5rem;
 }
 
-/* Prevent stacked 6rem padding between adjacent sections */
-.home .latest-message {
-  padding-block: var(--home-band-pad-tight);
-}
-
-.home .ministries {
-  padding-block: var(--home-band-pad-tight) var(--home-band-pad);
-}
-
+.home .latest-message,
+.home .ministries,
 .home .get-involved {
-  padding-block: var(--home-band-pad-tight) var(--home-band-pad-end);
+  padding-block: var(--home-band-pad);
 }
 
 .home>* {
@@ -193,6 +184,8 @@ html.dark .home-series-showcase__pillar:hover,
   font-weight: 700;
   line-height: 1.3;
   transition: color 0.3s ease;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 .home-series-showcase__pillar:hover .home-series-showcase__pillar-label {
@@ -205,6 +198,8 @@ html.dark .home-series-showcase__pillar:hover,
   font-family: 'Poppins', system-ui, sans-serif;
   font-size: 0.85rem;
   line-height: 1.45;
+  overflow-wrap: break-word;
+  word-break: break-word;
 }
 
 /* Mission — typographic statement: rules + hierarchy, no heavy chrome */
@@ -591,16 +586,10 @@ html.dark .home-series-row .overflowing-love .series-card__image-wrapper,
     padding-top: 0.5rem;
   }
 
-  .home .latest-message {
-    padding-block: clamp(1rem, 3vw, 1.5rem) clamp(1rem, 3vw, 1.25rem);
-  }
-
-  .home .ministries {
-    padding-block: clamp(1rem, 3vw, 1.5rem) clamp(2rem, 5vw, 2.5rem);
-  }
-
+  .home .latest-message,
+  .home .ministries,
   .home .get-involved {
-    padding-block: clamp(1rem, 3vw, 1.5rem) clamp(2rem, 6vw, 3rem);
+    padding-block: 5rem;
   }
 
   .home-series-row .connect,
@@ -661,16 +650,10 @@ html.dark .home-series-row .overflowing-love .series-card__image-wrapper,
     gap: clamp(1.75rem, 3.5vw, 2.5rem);
   }
 
-  .home .latest-message {
-    padding-block: clamp(1.5rem, 4vw, 2.25rem);
-  }
-
-  .home .ministries {
-    padding-block: clamp(1.5rem, 4vw, 2.25rem) clamp(2rem, 5vw, 3rem);
-  }
-
+  .home .latest-message,
+  .home .ministries,
   .home .get-involved {
-    padding-block: clamp(1.5rem, 4vw, 2.25rem) clamp(2.25rem, 5vw, 3.5rem);
+    padding-block: 5rem;
   }
 }
 

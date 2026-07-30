@@ -10,10 +10,8 @@ const fadeUp = {
   animate: { opacity: 1, y: 0, transition: { duration: 0.65, ease: 'easeOut' } },
 };
 
-/** NBCFC PayFast payment page (PayFast Network short link) */
-const PAYFAST_URL = 'https://payf.st/3suye';
+/** NBCFC online giving links */
 const SNAPSCAN_URL = 'https://pos.snapscan.io/qr/PXMP4148';
-const PAYFAST_LOGO = 'https://payment.payfast.io/eng/images/payfast-network-logo.png';
 const SNAPSCAN_LOGO = 'https://pos.snapscan.io/images/qr/titlebar_logo.png';
 
 const HERO_IMAGE =
@@ -127,7 +125,6 @@ const GIVING_SECTION_IDS = [
 
 function Giving() {
   useAnalytics('Giving');
-  const [payAmount, setPayAmount] = useState('50');
   const [openConfessionIndex, setOpenConfessionIndex] = useState(0);
   const [isPastHero, setIsPastHero] = useState(false);
   const [activeSectionId, setActiveSectionId] = useState('');
@@ -169,12 +166,6 @@ function Giving() {
       setCopiedField(field);
       setTimeout(() => setCopiedField(null), 2000);
     } catch (_) { }
-  };
-
-  const getSafePayAmount = (value) => {
-    const parsed = Number(value);
-    if (!Number.isFinite(parsed) || parsed < 1) return 1;
-    return Math.min(999999, Math.floor(parsed));
   };
 
   return (
@@ -314,7 +305,7 @@ function Giving() {
               <motion.div className="giving__card" variants={fadeUp} whileHover={{ y: -4 }}>
                 <h3 className="giving__card-title">Give Online</h3>
                 <p className="giving__card-text">
-                  Give with SnapScan or PayFast. Choose your preferred option below.
+                  Give securely with SnapScan. Open the payment link and complete your gift in seconds.
                 </p>
                 <a
                   href="#give-online"
@@ -421,10 +412,10 @@ function Giving() {
               <h2 id="giving-online-title" className="giving__section-title">Give Online</h2>
               <span className="giving__accent-line giving__accent-line--center" aria-hidden="true" />
               <p className="giving__section-intro giving__section-intro--center">
-                Choose how you want to give. Secure giving via SnapScan or PayFast.
+                Give securely via SnapScan.
               </p>
             </div>
-            <div className="giving__payment-cards">
+            <div className="giving__payment-cards giving__payment-cards--single">
               <motion.div className="giving__payment-card" variants={fadeUp} whileHover={{ y: -4 }}>
                 <img
                   src={SNAPSCAN_LOGO}
@@ -442,52 +433,6 @@ function Giving() {
                 >
                   Give with SnapScan
                 </a>
-              </motion.div>
-              <motion.div className="giving__payment-card" variants={fadeUp} whileHover={{ y: -4 }}>
-                <img
-                  src={PAYFAST_LOGO}
-                  alt="PayFast"
-                  className="giving__payment-logo-inline"
-                  width="120"
-                  height="40"
-                />
-                <div className="giving__payment-payfast">
-                  <label className="giving__payment-amount-label" htmlFor="giving-payfast-amount">
-                    AMOUNT
-                  </label>
-                  <div className="giving__payment-amount-row">
-                    <input
-                      id="giving-payfast-amount"
-                      type="number"
-                      min={1}
-                      max={999999}
-                      step={1}
-                      value={payAmount}
-                      onChange={(e) => {
-                        const rawValue = e.target.value;
-                        if (rawValue === '') {
-                          setPayAmount('');
-                          return;
-                        }
-                        if (/^\d+$/.test(rawValue)) {
-                          setPayAmount(rawValue);
-                        }
-                      }}
-                      onBlur={() => setPayAmount(String(getSafePayAmount(payAmount)))}
-                      className="giving__payment-amount-input"
-                      aria-label="Amount in Rand"
-                    />
-                    <a
-                      href={PAYFAST_URL}
-                      className="giving__payment-pay-now"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Give R${getSafePayAmount(payAmount)} now via PayFast – opens in new tab`}
-                    >
-                      GIVE NOW
-                    </a>
-                  </div>
-                </div>
               </motion.div>
             </div>
           </motion.section>

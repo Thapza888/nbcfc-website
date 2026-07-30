@@ -4,8 +4,6 @@ import React, { useEffect, useState } from 'react';
 import Hero from '../../components/Hero/Hero';
 import ServiceTimesStrip from '../../components/ServiceTimesStrip/ServiceTimesStrip';
 import LatestMessage from '../../components/LatestMessage/LatestMessage';
-import OverflowingLove from '../../components/OverflowingLove/OverflowingLove';
-import Connect from '../../components/Connect/Connect';
 import Ministries from '../../components/Ministries/Ministries';
 import GetInvolved from '../../components/GetInvolved/GetInvolved';
 import PromoPopup from '../../components/PromoPopup/PromoPopup';
@@ -102,19 +100,6 @@ function Home() {
               To activate this generation in the supernatural power of God.
             </p>
           </blockquote>
-        </div>
-
-        <div className="home-series-row">
-          <span className="home-series-row__kicker home-series-row__kicker--theme">Our 2026 Theme</span>
-          <div className="home-series-row__panel home-series-row__panel--theme">
-            <OverflowingLove />
-          </div>
-          <span className="home-series-row__kicker home-series-row__kicker--sunday">
-            Friday 3 July at NBCFC
-          </span>
-          <div className="home-series-row__panel home-series-row__panel--sunday">
-            <Connect />
-          </div>
         </div>
       </section>
       <LatestMessage />
