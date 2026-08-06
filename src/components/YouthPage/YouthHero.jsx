@@ -22,7 +22,7 @@ export default function YouthHero() {
       <div className="youth-418__hero-content">
         <div className="youth-418__hero-badge reveal-up">
           <span className="youth-418__hero-badge-dot" aria-hidden="true" />
-          Ages 12–21 • NBCFC Next Gen
+          Ages 12–18 • NBCFC Next Gen
         </div>
 
         <h1 className="youth-418__hero-title reveal-up" style={{ transitionDelay: '100ms' }}>

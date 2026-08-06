@@ -95,7 +95,7 @@ const NewBuilding = () => {
         >
           <div className="building__hero-text">
             <span className="building__hero-eyebrow">Our Future</span>
-            <h1 className="building__hero-title">New Building Project</h1>
+            <h1 className="building__hero-title">LEGACY PROJECT</h1>
             <p className="building__hero-subtitle">
               We’re building for the next generation. Partner with us to create a lasting home for our church family and community.
             </p>

@@ -386,7 +386,7 @@ const NextStepsComponent = () => {
             <div className="timeline-header">
               <p className="timeline-eyebrow">Your Journey</p>
               <h2 id="timeline-heading" className="timeline-title">3 Steps to Purpose</h2>
-              <p className="timeline-subtitle">Grow in your relationship with God, discover your design, and join a dream team</p>
+              <p className="timeline-subtitle">A 3-step process to get connected to the local church, discover your design, and learn to use it by serving others.</p>
             </div>
 
             <div className="timeline-container">
