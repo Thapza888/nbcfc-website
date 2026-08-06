@@ -22,7 +22,7 @@ const fadeRight = {
 const SECTION_IDS = ['vision-mission', 'values', 'visit-us', 'our-story'];
 
 const navItems = [
-  { id: 'vision-mission', label: 'Vision & Mission' },
+  { id: 'vision-mission', label: 'Our Mission' },
   { id: 'values',         label: 'Our Values' },
   { id: 'visit-us',       label: 'Visit Us' },
   { id: 'our-story',      label: 'Our Story' },
@@ -194,7 +194,7 @@ export default function About() {
             whileInView="animate"
             viewport={{ once: true, amount: 0.15 }}
           >
-            <h2 className="about__section-title">Our Vision &amp; Mission</h2>
+            <h2 className="about__section-title">Our Mission</h2>
             <p className="about__section-intro">
               We exist to help people encounter God, live in freedom, discover purpose, and make a difference.
             </p>
