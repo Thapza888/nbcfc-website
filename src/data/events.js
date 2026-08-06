@@ -341,6 +341,42 @@ export const events = [
     image:
       'https://res.cloudinary.com/drto6ifro/image/upload/v1785404034/WhatsApp_Image_2026-07-30_at_09.30.30_ahka7l.jpg',
   },
+  {
+    id: 'worship-night-2026-08-09',
+    name: 'Worship Night',
+    slug: 'worship-night-2026-08-09',
+    date: '2026-08-09',
+    time: '5:00 PM',
+    timeShort: '5:00 PM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'services',
+    badge: 'in-person',
+    ctaText: 'Learn more',
+    registerUrl: '',
+    linkHref: '/visit',
+    description:
+      'Join us for a powerful Worship Night on Sunday 9 August 2026 at 5:00 PM at NBCFC. A dedicated evening of praise, worship, and encountering the presence of God.',
+    image:
+      'https://res.cloudinary.com/drto6ifro/image/upload/v1786018123/Worship_Night_Invite_opaaey.jpg',
+  },
+  {
+    id: 'growth-track-step-2-2026-08-09',
+    name: 'Growth Track - Step 2',
+    slug: 'growth-track-step-2-2026-08-09',
+    date: '2026-08-09',
+    time: '8:30 AM · 10:30 AM · 5:00 PM',
+    timeShort: '8:30 AM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'growth-track',
+    badge: 'in-person',
+    ctaText: 'Learn More',
+    registerUrl: '',
+    linkHref: '/growth-track',
+    description:
+      'Growth Track Step 2 - Discover Your Design. Uncover how God has uniquely shaped you for purpose and ministry. Sunday 9 August 2026 at 8:30 AM, 10:30 AM, and 5:00 PM at NBCFC.',
+    image:
+      'https://res.cloudinary.com/dzqygyvhx/image/upload/v1785147595/WhatsApp_Image_2026-07-23_at_14.57.07_ilom83.jpg',
+  },
 ];
 
 // March 2026 calendar key dates for the calendar strip (Growth Track excluded – see /growth-track)
@@ -349,7 +385,6 @@ export const february2026Calendar = [
   { date: '2026-03-03', title: 'NBCFC Kids Parents Night' },
   { date: '2026-03-08', title: 'Who Is This Man?', subtitle: 'Series' },
   { date: '2026-03-14', title: 'All Leaders Meeting' },
-  { date: '2026-03-15', title: 'Child Dedication' },
   { date: '2026-03-23', title: 'Small Groups Quarter 1 Shutdown Week' },
   { date: '2026-03-29', title: 'Small Group Leader Training' },
 ];
@@ -377,7 +412,6 @@ export const may2026Calendar = [
   { date: '2026-05-09', title: 'All Leaders Meeting', times: ['8:30 AM', '10:30 AM'] },
   { date: '2026-05-10', title: 'Mother\'s Day Service', subtitle: 'No 5PM Service' },
   { date: '2026-05-14', title: 'Ascension Service', subtitle: 'In-Person', times: ['7 PM'] },
-  { date: '2026-05-17', title: 'Child Dedication', times: ['8:30 AM', '10:30 AM'] },
   { date: '2026-05-17', title: 'Growth Track', subtitle: 'Step 3' },
   { date: '2026-05-22', title: '418 Youth Nights', times: ['7 PM'] },
   { date: '2026-05-24', title: 'Baptism Sunday', times: ['8:30 AM', '10:30 AM', '5:00 PM'] },
@@ -418,7 +452,9 @@ export const august2026Calendar = [
   { date: '2026-08-02', title: 'Growth Track', subtitle: 'Step 1 - Become a Member' },
   { date: '2026-08-02', title: 'Revival Service', times: ['5:00 PM'] },
   { date: '2026-08-03', title: 'Small Groups Quarter 3 Start' },
-  { date: '2026-08-16', title: 'Child Dedication' },
+  { date: '2026-08-09', title: 'Growth Track', subtitle: 'Step 2 - Discover Your Design', times: ['8:30 AM', '10:30 AM', '5:00 PM'] },
+  { date: '2026-08-09', title: 'Worship Night', times: ['5:00 PM'] },
+  { date: '2026-08-15', title: 'All Leaders Meeting', times: ['9:00 AM'] },
   { date: '2026-08-23', title: 'Baptism Sunday' },
   { date: '2026-08-28', title: "Heartbeat Women's Conference", subtitle: 'Night 1', times: ['7:00 PM'] },
   { date: '2026-08-29', title: "Heartbeat Women's Conference", subtitle: 'Day 2', times: ['9:00 AM'] },

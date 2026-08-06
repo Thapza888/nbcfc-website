@@ -21,6 +21,61 @@ const cardReveal = {
   animate: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
 };
 
+/* ─── Scheduled release card ─── */
+function ScheduledCard({ releaseDate, pdfPath, series, title, description, downloadLabel, onMouseMove, onMouseLeave }) {
+  const [isReleased, setIsReleased] = useState(false);
+
+  useEffect(() => {
+    const check = () => setIsReleased(Date.now() >= releaseDate.getTime());
+    check();
+    const timer = setInterval(check, 60000); // re-check every minute
+    return () => clearInterval(timer);
+  }, [releaseDate]);
+
+  const day = releaseDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+  const time = releaseDate.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true });
+
+  return (
+    <motion.div
+      className="res-card"
+      variants={cardReveal}
+      onMouseMove={onMouseMove}
+      onMouseLeave={onMouseLeave}
+    >
+      <div className="res-card__top">
+        <div className="res-card__dot" />
+        <svg className="res-card__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+      </div>
+      <div className="res-card__body">
+        <span className="res-card__series">{series}</span>
+
+        {isReleased ? (
+          <>
+            <h3 className="res-card__title">{title}</h3>
+            <p className="res-card__desc">{description}</p>
+            <a href={pdfPath} className="res-card__link" download>
+              {downloadLabel}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+            </a>
+          </>
+        ) : (
+          <>
+            <div className="res-card__scheduled">
+              <svg className="res-card__clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              <p className="res-card__scheduled-label">FIND NOTES ON SUNDAY</p>
+              <p className="res-card__scheduled-date">{day} — {time}</p>
+            </div>
+            <button className="res-card__link res-card__link--locked" disabled>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+              Available {day}
+            </button>
+          </>
+        )}
+      </div>
+    </motion.div>
+  );
+}
+
 const HERO_BG = 'https://res.cloudinary.com/drto6ifro/image/upload/v1784443594/742215293_27751653101190744_4317350788617782987_n_pmpvvx.jpg';
 
 export default function Resources() {
@@ -136,33 +191,17 @@ export default function Resources() {
 
           <motion.div className="res-cards__grid" variants={staggerChildren} initial="initial" whileInView="animate" viewport={{ once: true, amount: 0.1 }}>
 
-            {/* Sermon Notes — Discovering Your Purpose */}
-            <motion.div
-              className="res-card"
-              variants={cardReveal}
+            {/* Sermon Notes — Designed to Make a Difference — Scheduled Release */}
+            <ScheduledCard
+              releaseDate={new Date('2026-08-09T19:00:00')}
+              pdfPath="/Designed%20to%20Make%20a%20Difference.pdf"
+              series="Let's Make It Count — Series"
+              title="Designed to Make a Difference"
+              description="Sermon notes for Ps Nicky's concluding message on how God has uniquely designed every believer with grace gifts to serve others, strengthen the church, and advance His Kingdom."
+              downloadLabel="Download discussion guide"
               onMouseMove={handleCardMouseMove}
               onMouseLeave={handleCardMouseLeave}
-            >
-              <div className="res-card__top">
-                <div className="res-card__dot" />
-                <svg className="res-card__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
-              </div>
-              <div className="res-card__body">
-                <span className="res-card__series">Let's Make It Count — Series</span>
-                <h3 className="res-card__title">Discovering Your Purpose</h3>
-                <p className="res-card__desc">Sermon notes for Ps Nicky's message on finding your God-given purpose and making your life count for eternity.</p>
-                <ul className="res-card__notes">
-                  <li><b>Vision</b> brings focus and fulfillment — Proverbs 29:18</li>
-                  <li><b>Purpose</b> is God's original intent for your life — Romans 8:28</li>
-                  <li><b>Masterpiece</b> — you are God's work of art — Ephesians 2:10</li>
-                  <li><b>Eternal</b> — the prize is in eternity — Philippians 3:14</li>
-                </ul>
-                <a href="/Discussion%20guide.pdf" className="res-card__link" download>
-                  Download discussion guide
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-              </div>
-            </motion.div>
+            />
 
             {/* Soul Winning Script */}
             <motion.div

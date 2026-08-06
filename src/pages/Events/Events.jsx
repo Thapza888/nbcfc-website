@@ -24,7 +24,7 @@ const HERO_IMAGE = 'https://images.squarespace-cdn.com/content/66866fed2ede463b0
 const FALLBACK_IMAGE = 'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/ff8c2cf3-913b-4bf7-baeb-1958d23656fe/logo_brand_500x500_transparent.png?content-type=image%2Fpng';
 
 // Church News video: set to a YouTube URL or video ID (e.g. 'https://youtu.be/VIDEO_ID' or 'VIDEO_ID'). Set to empty string to hide.
-const CHURCH_NEWS_VIDEO_URL = 'https://www.youtube.com/watch?v=17kvJ1bL3yE';
+const CHURCH_NEWS_VIDEO_URL = 'https://youtu.be/54y86aOZE0o';
 // Thumbnail for Church News: leave empty to use YouTube thumbnail, or set to a custom image URL.
 const CHURCH_NEWS_THUMBNAIL_URL = '';
 // Optional ad image URL shown on Events page (inserted as a regular EventCard next to Men's Night)
@@ -331,12 +331,12 @@ function EventsChurchNews() {
   const thumbnailUrl = getChurchNewsThumbnailUrl(videoId);
 
   const topics = [
-    { time: '0:00', seconds: 0, title: 'Opening - Make a Difference' },
-    { time: '0:20', seconds: 20, title: 'Growth Track - Step 1 (2 Aug)' },
-    { time: '1:38', seconds: 98, title: 'Communion Sunday (2 Aug)' },
-    { time: '1:52', seconds: 112, title: 'NBCFC Cares Initiative' },
-    { time: '2:20', seconds: 140, title: 'Upcoming Announcements' },
-    { time: '2:35', seconds: 155, title: 'Closing' },
+    { time: '0:00', seconds: 0, title: 'Opening & Welcome' },
+    { time: '0:15', seconds: 15, title: 'Growth Track Update' },
+    { time: '0:45', seconds: 45, title: 'Ministry Spotlights' },
+    { time: '1:15', seconds: 75, title: 'Upcoming Events' },
+    { time: '1:45', seconds: 105, title: 'Service Times & Locations' },
+    { time: '2:15', seconds: 135, title: 'Closing & Prayer' },
   ];
 
   const handleTopicClick = (seconds) => {
