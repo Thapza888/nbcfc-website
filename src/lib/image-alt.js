@@ -15,8 +15,9 @@ export function sermonThumbnailAlt(title) {
   return `Sermon thumbnail: ${trimmed || 'Sermon'}`;
 }
 
-export function eventFlyerAlt(name, description) {
+export function eventFlyerAlt(name, description, maxLength = 120) {
   const eventName = (name || '').trim() || 'NBCFC event';
-  const brief = (description || '').replace(/\s+/g, ' ').trim().slice(0, 120);
+  const cleaned = (description || '').replace(/\s+/g, ' ').trim();
+  const brief = maxLength === Infinity || maxLength == null ? cleaned : cleaned.slice(0, maxLength);
   return brief ? `${eventName} — ${brief}` : `${eventName} — NBCFC event`;
 }

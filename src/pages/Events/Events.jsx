@@ -17,16 +17,18 @@ const heroContentTransition = {
 };
 import { fetchEvents } from '../../lib/cms';
 import { useAnalytics } from '../../hooks/useAnalytics';
-import { EVENT_CATEGORIES, february2026Calendar, april2026Calendar, may2026Calendar, june2026Calendar, july2026Calendar, august2026Calendar, events as defaultEvents } from '../../data/events';
+import { EVENT_CATEGORIES, february2026Calendar, april2026Calendar, may2026Calendar, june2026Calendar, july2026Calendar, august2026Calendar, september2026Calendar, events as defaultEvents } from '../../data/events';
 
 const HERO_IMAGE = 'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/5b82b8ba-90ce-44b9-a38d-7c1e004edc5c/587985719_1228157499336980_4944276221889954886_n.jpg?content-type=image%2Fjpeg';
 
 const FALLBACK_IMAGE = 'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/ff8c2cf3-913b-4bf7-baeb-1958d23656fe/logo_brand_500x500_transparent.png?content-type=image%2Fpng';
 
 // Church News video: set to a YouTube URL or video ID (e.g. 'https://youtu.be/VIDEO_ID' or 'VIDEO_ID'). Set to empty string to hide.
-const CHURCH_NEWS_VIDEO_URL = 'https://youtu.be/54y86aOZE0o';
+const CHURCH_NEWS_VIDEO_URL = 'https://youtu.be/aGCKwyg1Ytg';
 // Thumbnail for Church News: leave empty to use YouTube thumbnail, or set to a custom image URL.
 const CHURCH_NEWS_THUMBNAIL_URL = '';
+// Freshness label shown beside the Church News headline.
+const CHURCH_NEWS_FRESH_LABEL = 'This Week';
 // Optional ad image URL shown on Events page (inserted as a regular EventCard next to Men's Night)
 const EVENTS_AD_URL = '';
 
@@ -304,16 +306,22 @@ function EventsHero() {
         animate={heroContentTransition.animate}
         transition={heroContentTransition.transition}
       >
-        <span className="events__hero-label">
-          <CalendarIcon />
-          Upcoming Events
-        </span>
         <h1 className="events__hero-title">
           What's Happening <span>at NBCFC</span>
         </h1>
         <p className="events__hero-subtitle">
           Discover upcoming events and gatherings at NBCFC where we come together to grow in faith and community.
         </p>
+        <div className="events__hero-meta">
+          <span className="events__hero-meta-chip">
+            <CalendarIcon />
+            Sundays · 8:30 AM · 10:30 AM · 5:00 PM
+          </span>
+          <span className="events__hero-meta-chip">
+            <MapPinIcon />
+            5 Huckleberry Road, Boksburg
+          </span>
+        </div>
       </motion.div>
     </section>
   );
@@ -330,14 +338,7 @@ function EventsChurchNews() {
     : null;
   const thumbnailUrl = getChurchNewsThumbnailUrl(videoId);
 
-  const topics = [
-    { time: '0:00', seconds: 0, title: 'Opening & Welcome' },
-    { time: '0:15', seconds: 15, title: 'Growth Track Update' },
-    { time: '0:45', seconds: 45, title: 'Ministry Spotlights' },
-    { time: '1:15', seconds: 75, title: 'Upcoming Events' },
-    { time: '1:45', seconds: 105, title: 'Service Times & Locations' },
-    { time: '2:15', seconds: 135, title: 'Closing & Prayer' },
-  ];
+  const topics = [];
 
   const handleTopicClick = (seconds) => {
     setStartTime(seconds);
@@ -355,70 +356,85 @@ function EventsChurchNews() {
           <h2 id="church-news-heading" className="events__news-title">
             Latest Church News Update
           </h2>
-          <p className="events__news-headline">Sunday Service & Church Updates</p>
-        </div>
-
-        <div className="events__news-layout">
-          {embedUrl && (
-            <div className="events__news-video-wrap">
-              {!showVideo && thumbnailUrl ? (
-                <button
-                  type="button"
-                  className="events__news-thumbnail"
-                  onClick={() => setShowVideo(true)}
-                  aria-label="Play latest church news update video"
-                >
-                  <Image
-                    src={thumbnailUrl}
-                    alt={eventFlyerAlt('Latest Church News Update', 'Latest church news and updates from NBCFC')}
-                    className="events__news-thumbnail-img"
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 650px"
-                    unoptimized
-                  />
-                  <span className="events__news-play-icon" aria-hidden="true">
-                    <PlayIcon />
-                  </span>
-                </button>
-              ) : (
-                <iframe
-                  key={embedUrl}
-                  className="events__news-video"
-                  src={embedUrl}
-                  title="NBCFC Church News - Latest Church News Update"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                  loading="lazy"
-                />
-              )}
-            </div>
-          )}
-
-          <div className="events__news-sidebar">
-            <h3 className="events__news-sidebar-title">Topics Covered</h3>
-            <ul className="events__news-topics-list">
-              {topics.map((topic) => (
-                <li key={topic.seconds}>
-                  <button
-                    type="button"
-                    className={`events__news-topic-btn ${startTime === topic.seconds && showVideo ? 'events__news-topic-btn--active' : ''}`}
-                    onClick={() => handleTopicClick(topic.seconds)}
-                  >
-                    <span className="events__news-topic-time">{topic.time}</span>
-                    <span className="events__news-topic-text">{topic.title}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
+          <div className="events__news-headline-row">
+            <p className="events__news-headline">Sunday Service & Church Updates</p>
+            {CHURCH_NEWS_FRESH_LABEL && (
+              <span className="events__news-fresh">{CHURCH_NEWS_FRESH_LABEL}</span>
+            )}
           </div>
         </div>
 
-        <p className="events__news-text">
-          Stay connected with our latest church news, upcoming events, and ministry highlights. Join us as we continue to grow in faith and community together.
-        </p>
-      </div>
-    </motion.section>
-  );
+        <div className="events__news-layout">
+          {embedUrl ? (
+            <>
+              <div className="events__news-video-wrap">
+                {!showVideo && thumbnailUrl ? (
+                  <button
+                    type="button"
+                    className="events__news-thumbnail"
+                    onClick={() => setShowVideo(true)}
+                    aria-label="Play latest church news update video"
+                  >
+                    <Image
+                      src={thumbnailUrl}
+                      alt={eventFlyerAlt('Latest Church News Update', 'Latest church news and updates from NBCFC')}
+                      className="events__news-thumbnail-img"
+                      fill
+                      sizes="(max-width: 1024px) 100vw, 650px"
+                      unoptimized
+                    />
+                    <span className="events__news-play-icon" aria-hidden="true">
+                      <PlayIcon />
+                    </span>
+                  </button>
+                ) : (
+                  <iframe
+                    key={embedUrl}
+                    className="events__news-video"
+                    src={embedUrl}
+                    title="NBCFC Church News - Latest Church News Update"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    loading="lazy"
+                  />
+                )}
+              </div>
+
+              {topics.length > 0 && (
+                <div className="events__news-sidebar">
+                  <h3 className="events__news-sidebar-title">Topics Covered</h3>
+                  <ul className="events__news-topics-list">
+                    {topics.map((topic) => (
+                      <li key={topic.seconds}>
+                        <button
+                          type="button"
+                          className={`events__news-topic-btn ${startTime === topic.seconds && showVideo ? 'events__news-topic-btn--active' : ''}`}
+                          onClick={() => handleTopicClick(topic.seconds)}
+                        >
+                          <span className="events__news-topic-time">{topic.time}</span>
+                          <span className="events__news-topic-text">{topic.title}</span>
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              )}
+            </>
+          ) : (
+            <div className="events__news-coming">
+              <span className="events__news-coming-icon" aria-hidden="true">
+                <PlayIcon />
+              </span>
+              <h3 className="events__news-coming-title">New Church News Update Coming Soon</h3>
+              <p className="events__news-coming-text">
+                We're preparing this week's church news update. Check back soon for the latest highlights, upcoming events, and ministry moments from NBCFC.
+              </p>
+            </div>
+          )}
+        </div>
+        </div>
+      </motion.section>
+    );
 }
 
 function AddCalendarDropdown({ event: ev, className = '', minimal = false }) {
@@ -639,6 +655,10 @@ function EventsUpcoming() {
   return (
     <motion.section className="events__upcoming" variants={staggerContainer} initial="initial" whileInView="animate" viewport={{ once: true, margin: '-100px' }} aria-labelledby="upcoming-events-heading">
       <div className="events__upcoming-header">
+        <div className="events__upcoming-eyebrow">
+          <span className="events__upcoming-eyebrow-label">What's on</span>
+          <span className="events__upcoming-count">{displayItems.length} {displayItems.length === 1 ? 'event' : 'events'} coming up</span>
+        </div>
         <h2 id="upcoming-events-heading" className="events__upcoming-heading">
           Upcoming Events
         </h2>
@@ -802,7 +822,7 @@ function EventCard({ event: ev, index }) {
           {hasImage && (
             <Image
               src={imageSrc}
-              alt={eventFlyerAlt(ev.name, ev.description)}
+alt={eventFlyerAlt(ev.name, ev.description, ev.altFull ? Infinity : 120)}
               className="events__image"
               loading="lazy"
               width={600}
@@ -999,6 +1019,7 @@ function EventsCalendarStrip() {
   const juneEntries = groupCalendarByDate(filterUpcomingCalendarItems(june2026Calendar, startOfToday));
   const julyEntries = groupCalendarByDate(filterUpcomingCalendarItems(july2026Calendar, startOfToday));
   const augustEntries = groupCalendarByDate(filterUpcomingCalendarItems(august2026Calendar, startOfToday));
+  const septemberEntries = groupCalendarByDate(filterUpcomingCalendarItems(september2026Calendar, startOfToday));
 
   // Determine which months have entries
   const months = [
@@ -1008,6 +1029,7 @@ function EventsCalendarStrip() {
     { id: 'JUN', name: 'JUNE', entries: juneEntries },
     { id: 'JUL', name: 'JULY', entries: julyEntries },
     { id: 'AUG', name: 'AUGUST', entries: augustEntries },
+    { id: 'SEP', name: 'SEPTEMBER', entries: septemberEntries },
   ].filter(m => m.entries.length > 0);
 
   // Default to June if available, otherwise first month

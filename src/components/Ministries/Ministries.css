@@ -71,7 +71,7 @@
   max-width: min(42rem, 100%);
   text-align: center;
   color: var(--text-secondary, rgba(15, 23, 42, 0.7));
-  font-family: 'Inter', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: clamp(1rem, 2vw, 1.125rem);
   line-height: 1.6;
 }
@@ -259,7 +259,7 @@
 .ministry-description {
   margin: 0 0 0.5rem;
   color: rgba(255, 255, 255, 0.85);
-  font-family: 'Inter', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 1rem;
   line-height: 1.6;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);

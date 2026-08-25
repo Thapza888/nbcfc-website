@@ -252,6 +252,24 @@ export const events = [
       'https://res.cloudinary.com/drto6ifro/image/upload/v1784619904/BAPTISM_SUNDAY_AD_FB_qglsbq.jpg',
   },
   {
+    id: 'baptism-sunday-2026-08-23',
+    name: 'Baptism Sunday',
+    slug: 'baptism-sunday-2026-08-23',
+    date: '2026-08-23',
+    time: '10:30 AM – 4:30 PM',
+    timeShort: '10:30 AM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'services',
+    badge: 'in-person',
+    ctaText: 'Learn more',
+    registerUrl: '',
+    linkHref: '/baptism',
+    description:
+      'Take your next step in faith with water baptism. Join us Sunday 23 August 2026 from 10:30 AM to 4:30 PM at NBCFC.',
+    image:
+      'https://res.cloudinary.com/drto6ifro/image/upload/v1787041074/BAPTISM_23-08-26_FB_-_text_removed_wnvzwi.jpg',
+  },
+  {
     id: 'heartbeat-womens-conference-2026-08-28',
     name: "Heartbeat Women's Conference",
     slug: 'heartbeat-womens-conference-2026-08-28',
@@ -266,8 +284,7 @@ export const events = [
     linkHref: 'https://www.nbcfc.co.za/heartbeat-conference-promo',
     description:
       "Two-day women's conference: Friday 28 and Saturday 29 August 2026. Friday 7:00 PM and Saturday 9:00 AM. With Pastor Lillian van der Westhuizen (host) and guest speaker Dr. Pearl Kupe. All women welcome.",
-    image:
-      'https://res.cloudinary.com/drto6ifro/image/upload/f_auto,q_auto,c_limit,w_800/v1782811627/OFFICIAL_HEARTBEAT_DESIGN_yoipxg.jpg',
+    image: '/HEARTBEAT_clean.jpg',
   },
   {
     id: 'growth-track-step-1-2026-08-02',
@@ -360,10 +377,10 @@ export const events = [
       'https://res.cloudinary.com/drto6ifro/image/upload/v1786018123/Worship_Night_Invite_opaaey.jpg',
   },
   {
-    id: 'growth-track-step-2-2026-08-09',
-    name: 'Growth Track - Step 2',
-    slug: 'growth-track-step-2-2026-08-09',
-    date: '2026-08-09',
+    id: 'growth-track-step-3-2026-08-16',
+    name: 'Growth Track - Step 3',
+    slug: 'growth-track-step-3-2026-08-16',
+    date: '2026-08-16',
     time: '8:30 AM · 10:30 AM · 5:00 PM',
     timeShort: '8:30 AM',
     location: '5 Huckleberry Road, Freeway Park, Boksburg',
@@ -373,9 +390,49 @@ export const events = [
     registerUrl: '',
     linkHref: '/growth-track',
     description:
-      'Growth Track Step 2 - Discover Your Design. Uncover how God has uniquely shaped you for purpose and ministry. Sunday 9 August 2026 at 8:30 AM, 10:30 AM, and 5:00 PM at NBCFC.',
+      'Growth Track Step 3 - Join a Team. Take your next step and find your place to serve at NBCFC. Sunday 16 August 2026 at 8:30 AM, 10:30 AM, and 5:00 PM at NBCFC.',
     image:
       'https://res.cloudinary.com/dzqygyvhx/image/upload/v1785147595/WhatsApp_Image_2026-07-23_at_14.57.07_ilom83.jpg',
+  },
+  {
+    id: 'kids-con-2026-08-28',
+    name: 'Kids Conference - I Am Loved',
+    slug: 'kids-con-2026-08-28',
+    date: '2026-08-28',
+    endDate: '2026-08-29',
+    dateRangeLabel: '28–29 Aug',
+    dateDisplay: 'Friday 28 Aug 7pm – 9pm & Saturday 29 Aug 9am – 12pm',
+    time: '7:00 PM / 9:00 AM',
+    timeShort: '7:00 PM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'nbcfc-kids',
+    badge: 'in-person',
+    ctaText: 'Get Tickets',
+    registerUrl: 'https://www.quicket.co.za/events/387909-heartbeat-kids-conference/?ref=events-list#/',
+    linkHref: '/kids',
+    altFull: true,
+    description:
+      'Kids Conference - I Am Loved is a two-day conference for all kids ages 3-12! A fun-filled weekend designed to help every child encounter God\u2019s love, make new friends, and grow in their faith through worship, games, and age-appropriate teaching. Friday 28 August 2026, 7:00 PM - 9:00 PM & Saturday 29 August 2026, 9:00 AM - 12:00 PM at NBCFC, 5 Huckleberry Road, Freeway Park, Boksburg. Tickets are R100 per child \u2014 secure your child\u2019s spot online via Quicket.',
+    image:
+      'https://res.cloudinary.com/drto6ifro/image/upload/v1786449059/kids_con_ad_fb_sqkvvb.jpg',
+  },
+  {
+    id: '418-youth-nights-2026-08-21',
+    name: '418 Youth Nights',
+    slug: '418-youth-nights-2026-08-21',
+    date: '2026-08-21',
+    time: '7:00 PM',
+    timeShort: '7:00 PM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: '418-youth',
+    badge: 'in-person',
+    ctaText: 'Learn more',
+    registerUrl: '',
+    linkHref: '/youth',
+    description:
+      'Join us for 418 Youth Nights — a powerful night for teens (ages 12–18) to encounter God, build friendships, and have fun together. Friday 21 August 2026 at 7:00 PM at NBCFC.',
+    image:
+      'https://res.cloudinary.com/drto6ifro/image/upload/v1787041079/418_ad_21-08-26_fb_-_text_removed_m5gvsv.jpg',
   },
 ];
 
@@ -452,10 +509,23 @@ export const august2026Calendar = [
   { date: '2026-08-02', title: 'Growth Track', subtitle: 'Step 1 - Become a Member' },
   { date: '2026-08-02', title: 'Revival Service', times: ['5:00 PM'] },
   { date: '2026-08-03', title: 'Small Groups Quarter 3 Start' },
-  { date: '2026-08-09', title: 'Growth Track', subtitle: 'Step 2 - Discover Your Design', times: ['8:30 AM', '10:30 AM', '5:00 PM'] },
   { date: '2026-08-09', title: 'Worship Night', times: ['5:00 PM'] },
+  { date: '2026-08-16', title: 'Growth Track', subtitle: 'Step 3 - Join a Team', times: ['8:30 AM', '10:30 AM', '5:00 PM'] },
   { date: '2026-08-15', title: 'All Leaders Meeting', times: ['9:00 AM'] },
   { date: '2026-08-23', title: 'Baptism Sunday' },
   { date: '2026-08-28', title: "Heartbeat Women's Conference", subtitle: 'Night 1', times: ['7:00 PM'] },
   { date: '2026-08-29', title: "Heartbeat Women's Conference", subtitle: 'Day 2', times: ['9:00 AM'] },
+];
+
+// September 2026 calendar key dates for the calendar strip
+export const september2026Calendar = [
+  { date: '2026-09-06', title: 'Communion Sunday', times: ['8:30 AM', '10:30 AM'] },
+  { date: '2026-09-14', title: 'Week of Prayer', subtitle: '14-18 September', times: ['6:30 AM - 7:00 AM'] },
+  { date: '2026-09-15', title: 'Week of Prayer', subtitle: '14-18 September', times: ['6:30 AM - 7:00 AM'] },
+  { date: '2026-09-16', title: 'Week of Prayer', subtitle: '14-18 September', times: ['6:30 AM - 7:00 AM'] },
+  { date: '2026-09-17', title: 'Week of Prayer', subtitle: '14-18 September', times: ['6:30 AM - 7:00 AM'] },
+  { date: '2026-09-18', title: 'Week of Prayer', subtitle: '14-18 September', times: ['6:30 AM - 7:00 AM'] },
+  { date: '2026-09-21', title: 'Small Groups Quarter 3 Break' },
+  { date: '2026-09-23', title: 'SBI Quarter 3 Closes' },
+  { date: '2026-09-27', title: 'Baptism Sunday' },
 ];

@@ -14,7 +14,7 @@ const MINISTRIES_DATA = [
     description: "New to the faith? Start here with resources and guidance for your journey.",
     link: "Start Here",
     href: "/new-believers",
-    imageUrl: "https://res.cloudinary.com/drto6ifro/image/upload/v1784550454/712664188_1380591197426942_4083586685707969474_n_wwkacj.jpg"
+    imageUrl: "https://res.cloudinary.com/drto6ifro/image/upload/v1786449677/756894656_1550327043252303_2501714087367523465_n_gg5xav.jpg"
   },
   {
     id: 8,

@@ -10,7 +10,7 @@ const fadeIn = {
 };
 
 const KIDS_IMAGE =
-  'https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:best,w_1200,c_limit/v1779195048/IMG_9983_gqyd49.jpg';
+  'https://res.cloudinary.com/drto6ifro/image/upload/v1786537294/762937620_1582391193520518_8372197982117121348_n_vmlec1.jpg';
 
 export default function KidsScriptureSplit() {
   return (

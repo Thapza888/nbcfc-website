@@ -22,9 +22,29 @@
   right: 0;
   bottom: 0;
   background:
-    radial-gradient(ellipse at 20% 0%, rgba(13, 148, 136, 0.08) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 100%, rgba(15, 118, 110, 0.06) 0%, transparent 50%);
+    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(69, 135, 135, 0.16) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 45% at 85% 100%, rgba(93, 156, 126, 0.13) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 35% at 100% 30%, rgba(139, 184, 184, 0.08) 0%, transparent 55%);
   pointer-events: none;
+  z-index: 0;
+}
+
+/* Page-level giant watermark — bleeds full viewport, scrolls with content */
+.events::after {
+  content: 'EVENTS';
+  position: absolute;
+  top: 52rem;
+  right: -4rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(8rem, 30vw, 24rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(69, 135, 135, 0.14);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
   z-index: 0;
 }
 
@@ -124,6 +144,36 @@
   color: #ffffff;
 }
 
+.events__hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+
+.events__hero-meta-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.events__hero-meta-chip svg {
+  width: 14px;
+  height: 14px;
+  color: var(--nbcfc-primary, #458787);
+}
+
 .events__hero-title span {
   color: var(--nbcfc-accent, #2dd4bf);
 }
@@ -138,7 +188,8 @@
 
 /* Church News Section */
 .events__news {
-  padding-block: var(--events-band-pad);
+  padding-top: 10px;
+  padding-bottom: 0;
   margin-bottom: 0;
   scroll-margin-top: 6rem;
 }
@@ -146,25 +197,15 @@
 .events__news-inner {
   display: grid;
   gap: clamp(0.75rem, 2vw, 1rem);
-  background: var(--card-bg, #0f172a);
-  border: 1px solid rgba(13, 148, 136, 0.15);
-  border-radius: 24px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
   padding: clamp(1.5rem, 4vw, 2.5rem);
   position: relative;
   overflow: hidden;
   width: 100%;
   min-width: 0;
   box-sizing: border-box;
-}
-
-.events__news-inner::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 3px;
-  background: linear-gradient(90deg, var(--nbcfc-primary), var(--nbcfc-accent), var(--nbcfc-secondary));
 }
 
 .events__news-badge {
@@ -197,6 +238,43 @@
   font-weight: 500;
   color: var(--text-secondary, #94a3b8);
   margin-bottom: 0;
+}
+
+.events__news-headline-row {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+@media (min-width: 1024px) {
+  .events__news-headline-row {
+    justify-content: flex-start;
+  }
+}
+
+.events__news-fresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgba(69, 135, 135, 0.12);
+  border: 1px solid rgba(69, 135, 135, 0.25);
+  color: var(--nbcfc-primary, #458787);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.events__news-fresh::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--nbcfc-primary, #458787);
 }
 
 .events__news-video-wrap {
@@ -259,15 +337,102 @@
   margin: 0;
 }
 
+/* Church News — coming soon placeholder */
+.events__news-coming {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 0.5rem;
+  padding: 3rem 1.5rem;
+  border: 1px dashed rgba(148, 163, 184, 0.25);
+  border-radius: 16px;
+  width: 100%;
+}
+
+.events__news-coming-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: rgba(69, 135, 135, 0.12);
+  color: var(--nbcfc-primary, #458787);
+  margin-bottom: 0.75rem;
+}
+
+.events__news-coming-icon svg {
+  width: 22px;
+  height: 22px;
+}
+
+.events__news-coming-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+  font-weight: 700;
+  color: var(--text-primary, #f8fafc);
+  margin: 0;
+}
+
+.events__news-coming-text {
+  font-size: clamp(0.9rem, 1.8vw, 1rem);
+  line-height: 1.65;
+  color: var(--text-secondary, #94a3b8);
+  max-width: 46ch;
+  margin: 0;
+}
+
 /* Upcoming Events Section */
 .events__upcoming {
+  position: relative;
   display: grid;
   gap: var(--events-section-gap-tight);
-  padding-block: var(--events-band-pad);
+  padding-top: 10px;
+  padding-bottom: var(--events-band-pad);
   margin-bottom: 0;
   scroll-margin-top: 6rem;
   width: 100%;
   min-width: 0;
+  isolation: isolate;
+}
+
+.events__upcoming-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 0.25rem;
+}
+
+.events__upcoming-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.4rem;
+}
+
+.events__upcoming-eyebrow-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--nbcfc-primary, #458787);
+}
+
+.events__upcoming-count {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(69, 135, 135, 0.12);
+  border: 1px solid rgba(69, 135, 135, 0.25);
+  color: var(--nbcfc-primary, #458787);
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .events__upcoming-heading {
@@ -374,7 +539,7 @@
   position: relative;
   text-decoration: none;
   color: inherit;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   background: var(--card-bg, #0f172a);
 }
@@ -395,16 +560,10 @@
   height: 100%;
   object-fit: contain;
   object-position: center;
-  transition: transform 0.5s ease;
+  transition: none;
   background: transparent;
   border: none;
   padding: 1px;
-}
-
-@media (hover: hover) {
-  .events__card:hover .events__image {
-    transform: scale(1.05);
-  }
 }
 
 .events__card-badge {
@@ -635,14 +794,51 @@
 
 /* Calendar Section */
 .events__calendar-wrap {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: clamp(1rem, 2.5vw, 1.5rem);
   padding-block: var(--events-band-pad);
   margin-bottom: 0;
   scroll-margin-top: 6rem;
-  width: 100%;
-  min-width: 0;
+  isolation: isolate;
+}
+
+/* DATES watermark — bleeds left, brand-tinted */
+.events__calendar-wrap::after {
+  content: 'DATES';
+  position: absolute;
+  z-index: -1;
+  top: 2rem;
+  left: -3rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(8rem, 28vw, 22rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(93, 156, 126, 0.14);
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* Dark mode — watermark strokes boost to brand light tone */
+html.dark .events::after,
+.dark .events::after,
+html.dark .events__calendar-wrap::after,
+.dark .events__calendar-wrap::after {
+  -webkit-text-stroke: 1px rgba(139, 184, 184, 0.16);
+}
+
+/* Large screens (1400px+) — stronger atmosphere */
+@media (min-width: 1400px) {
+  .events::before {
+    background:
+      radial-gradient(ellipse 65% 45% at 12% 0%, rgba(69, 135, 135, 0.2) 0%, transparent 58%),
+      radial-gradient(ellipse 55% 40% at 88% 100%, rgba(93, 156, 126, 0.16) 0%, transparent 58%),
+      radial-gradient(ellipse 45% 40% at 100% 25%, rgba(139, 184, 184, 0.1) 0%, transparent 58%);
+  }
 }
 
 .events__calendar-heading {
@@ -1437,8 +1633,20 @@
 
 .light .events::before {
   background:
-    radial-gradient(ellipse at 20% 0%, rgba(13, 148, 136, 0.05) 0%, transparent 50%),
-    radial-gradient(ellipse at 80% 100%, rgba(15, 118, 110, 0.03) 0%, transparent 50%);
+    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(69, 135, 135, 0.14) 0%, transparent 55%),
+    radial-gradient(ellipse 60% 45% at 85% 100%, rgba(93, 156, 126, 0.11) 0%, transparent 55%),
+    radial-gradient(ellipse 40% 35% at 100% 30%, rgba(139, 184, 184, 0.07) 0%, transparent 55%);
+}
+
+/* Large screens (1400px+) — stronger atmosphere (light mode) */
+@media (min-width: 1400px) {
+  .light .events::before,
+  html.light .events::before {
+    background:
+      radial-gradient(ellipse 65% 45% at 12% 0%, rgba(69, 135, 135, 0.2) 0%, transparent 58%),
+      radial-gradient(ellipse 55% 40% at 88% 100%, rgba(93, 156, 126, 0.16) 0%, transparent 58%),
+      radial-gradient(ellipse 45% 40% at 100% 25%, rgba(139, 184, 184, 0.1) 0%, transparent 58%);
+  }
 }
 
 .light .events__card {
@@ -1461,9 +1669,9 @@
 }
 
 .light .events__news-inner {
-  background: #ffffff;
-  border-color: rgba(13, 148, 136, 0.15);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  background: transparent;
+  border: none;
+  box-shadow: none;
 }
 
 .light .events__news-title {
@@ -1899,28 +2107,34 @@
 .events__spotlight-image-wrap {
   position: relative;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
   min-height: 260px;
   overflow: hidden;
   display: block;
+  background: rgba(15, 23, 42, 0.35);
 }
 
+.light .events__spotlight-image-wrap {
+  background: rgba(15, 23, 42, 0.06);
+}
+
+/* Desktop: the layout becomes a 2-column grid — let the image fill the whole column height */
 @media (min-width: 1024px) {
   .events__spotlight-image-wrap {
+    aspect-ratio: auto;
+    height: 100%;
     min-height: 100%;
+    background: rgba(15, 23, 42, 0.45);
   }
 }
 
 .events__spotlight-image {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center center;
-  transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.events__spotlight-inner:hover .events__spotlight-image {
-  transform: scale(1.05);
+  object-fit: cover;
+  object-position: center 20%;
+  transition: none;
 }
 
 .events__spotlight-badge {
@@ -2223,14 +2437,14 @@
   margin-bottom: 0 !important;
   border-radius: 16px;
   overflow: hidden;
-  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-  border: 1px solid rgba(255, 255, 255, 0.05);
+  box-shadow: none;
+  border: none;
 }
 
 .events__news-sidebar {
-  background: rgba(15, 23, 42, 0.35);
-  border: 1px solid rgba(148, 163, 184, 0.1);
-  border-radius: 16px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
   padding: 1.75rem;
   box-sizing: border-box;
   display: flex;
@@ -2238,8 +2452,8 @@
 }
 
 .light .events__news-sidebar {
-  background: rgba(0, 0, 0, 0.01);
-  border-color: rgba(148, 163, 184, 0.15);
+  background: transparent;
+  border: none;
 }
 
 .events__news-sidebar-title {
@@ -2429,14 +2643,6 @@
 
 .events__card-image-wrap {
   overflow: hidden;
-}
-
-.events__image {
-  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1) !important;
-}
-
-.events__card:hover .events__image {
-  transform: scale(1.05);
 }
 
 /* Calendar key date alignment */

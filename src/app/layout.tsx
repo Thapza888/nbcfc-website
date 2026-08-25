@@ -6,6 +6,7 @@ import Header from '../components/Common/Header/Header';
 import Footer from '../components/Common/Footer/Footer';
 import BackToTop from '../components/Common/BackToTop/BackToTop';
 import WebsiteFeedbackFab from '../components/Common/WebsiteFeedback/WebsiteFeedbackFab';
+import SmoothScroll from '../components/SmoothScroll';
 
 import { ThemeProvider } from '../contexts/ThemeContext';
 import { getLocalBusinessSchema, serializeJsonLd } from './lib/structured-data';
@@ -69,7 +70,10 @@ export default function RootLayout({
         <link rel="apple-touch-icon" href="/icons/icon-192.png" />
       </head>
       <body className={poppins.className} suppressHydrationWarning>
-        <Script src="/worker-registration.js" strategy="afterInteractive" />
+        {process.env.NODE_ENV === 'production' ? (
+          <Script src="/worker-registration.js" strategy="afterInteractive" />
+        ) : null}
+        <SmoothScroll />
         <ThemeProvider>
           <div className="app">
             <Header />

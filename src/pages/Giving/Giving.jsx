@@ -14,6 +14,11 @@ const fadeUp = {
 const SNAPSCAN_URL = 'https://pos.snapscan.io/qr/PXMP4148';
 const SNAPSCAN_LOGO = 'https://pos.snapscan.io/images/qr/titlebar_logo.png';
 
+const PAYFAST_RECEIVER = '10092253';
+const PAYFAST_RETURN_URL = 'https://nbcfc.co.za/giving/return';
+const PAYFAST_CANCEL_URL = 'https://nbcfc.co.za/giving/cancel';
+const PAYFAST_NOTIFY_URL = 'https://nbcfc.co.za/api/payfast/notify';
+
 const HERO_IMAGE =
   'https://res.cloudinary.com/dzqygyvhx/image/upload/v1780559205/1E6A7406_vll1dv.jpg';
 
@@ -85,7 +90,7 @@ const ADDITIONAL_RESOURCES = [
   },
 ];
 
-const CONFESSIONS_PDF_URL = 'https://gpt2office-media.s3.amazonaws.com/media/media/1a199546-def3-11ef-91d2-5e44e0a73e38.pdf';
+const CONFESSIONS_PDF_URL = '/Confessions-for-Finances.pdf';
 const ANNUAL_REPORT_2025_URL = '/Annual-Report-2026.pdf';
 
 const CONFESSIONS = [
@@ -412,10 +417,10 @@ function Giving() {
               <h2 id="giving-online-title" className="giving__section-title">Give Online</h2>
               <span className="giving__accent-line giving__accent-line--center" aria-hidden="true" />
               <p className="giving__section-intro giving__section-intro--center">
-                Give securely via SnapScan.
+                Give securely via SnapScan or PayFast.
               </p>
             </div>
-            <div className="giving__payment-cards giving__payment-cards--single">
+            <div className="giving__payment-cards">
               <motion.div className="giving__payment-card" variants={fadeUp} whileHover={{ y: -4 }}>
                 <img
                   src={SNAPSCAN_LOGO}
@@ -433,6 +438,48 @@ function Giving() {
                 >
                   Give with SnapScan
                 </a>
+              </motion.div>
+
+              <motion.div className="giving__payment-card" variants={fadeUp} whileHover={{ y: -4 }}>
+                <img
+                  src="https://res.cloudinary.com/drto6ifro/image/upload/v1785835017/pngfind.com-secure-checkout-png-2248166_g6u6hh.png"
+                  alt="Secure payment with PayFast"
+                  className="giving__payment-logo-inline giving__payment-logo-payfast"
+                  width="130"
+                  height="40"
+                />
+                <form
+                  name="PayFastPayNowForm"
+                  action="https://payment.payfast.io/eng/process"
+                  method="post"
+                  className="giving__payment-payfast"
+                >
+                  <input required type="hidden" name="cmd" value="_paynow" />
+                  <input required type="hidden" name="receiver" pattern="[0-9]" value={PAYFAST_RECEIVER} />
+                  <input type="hidden" name="return_url" value={PAYFAST_RETURN_URL} />
+                  <input type="hidden" name="cancel_url" value={PAYFAST_CANCEL_URL} />
+                  <input type="hidden" name="notify_url" value={PAYFAST_NOTIFY_URL} />
+                  <input required type="hidden" name="item_name" maxLength="255" value="Give with PayFast" />
+
+                  <span className="giving__payment-amount-label">Amount (ZAR)</span>
+                  <div className="giving__payment-amount-row">
+                    <input
+                      required
+                      id="PayFastAmount"
+                      type="number"
+                      step=".01"
+                      name="amount"
+                      min="5.00"
+                      placeholder="50.00"
+                      defaultValue="50"
+                      className="giving__payment-amount-input"
+                      aria-label="Donation amount in Rand"
+                    />
+                    <button type="submit" className="giving__payment-pay-now">
+                      Give with PayFast
+                    </button>
+                  </div>
+                </form>
               </motion.div>
             </div>
           </motion.section>

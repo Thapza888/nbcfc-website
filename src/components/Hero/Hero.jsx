@@ -162,16 +162,7 @@ function Hero() {
             whileTap={{ scale: 0.97 }}
             transition={{ duration: 0.2 }}
           >
-            <Link href="/visit" className="hero__button hero__button--primary">
-              Plan Your Visit
-            </Link>
-          </motion.div>
-          <motion.div
-            whileHover={{ scale: 1.03 }}
-            whileTap={{ scale: 0.97 }}
-            transition={{ duration: 0.2 }}
-          >
-            <Link href="#latest-message" className="hero__button hero__button--secondary">
+            <Link href="#latest-message" className="hero__button hero__button--primary">
               Watch Latest Message
             </Link>
           </motion.div>

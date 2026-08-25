@@ -27,7 +27,7 @@ html:has(.heartbeat-conference) {
 
 .heartbeat-conference__hero {
   position: relative;
-  padding: clamp(4.25rem, 9vw, 7rem) 0 clamp(2.5rem, 6vw, 4.25rem);
+  padding: clamp(3.5rem, 7vw, 5.5rem) 0 clamp(1.25rem, 2vw, 2rem);
   isolation: isolate;
 }
 
@@ -332,7 +332,7 @@ html:has(.heartbeat-conference) {
   align-items: center;
   text-align: center;
   max-width: 42rem;
-  margin: 0 auto clamp(2.5rem, 5vw, 4rem);
+  margin: 0 auto clamp(1.5rem, 3vw, 2.5rem);
 }
 
 .heartbeat-conference__section-eyebrow {
@@ -364,14 +364,13 @@ html:has(.heartbeat-conference) {
 
 /* PROMO VIDEO SECTION */
 .heartbeat-conference__video-section,
-.heartbeat-conference__schedule-section,
-.heartbeat-conference__register-section {
+.heartbeat-conference__schedule-section {
   scroll-margin-top: clamp(5rem, 10vw, 6.5rem);
 }
 
 .heartbeat-conference__video-section {
   position: relative;
-  padding: 5rem 0;
+  padding: clamp(1.75rem, 3vw, 2.5rem) 0;
   background: rgba(234, 223, 206, 0.4);
   border-top: 1px solid rgba(17, 17, 17, 0.05);
   border-bottom: 1px solid rgba(17, 17, 17, 0.05);
@@ -514,7 +513,7 @@ html:has(.heartbeat-conference) {
 /* EVENT SCHEDULE & DETAILS */
 .heartbeat-conference__schedule-section {
   position: relative;
-  padding: 5rem 0;
+  padding: clamp(1.75rem, 3vw, 2.5rem) 0;
 }
 
 .heartbeat-conference__schedule-grid {
@@ -675,33 +674,33 @@ html:has(.heartbeat-conference) {
   line-height: 1.6;
 }
 
-/* REGISTRATION / QUICKET CTA */
-.heartbeat-conference__register-section {
+/* WATCH PARTY CTA */
+.heartbeat-conference__watchparty-section {
   position: relative;
-  padding: 5rem 0;
+  padding: clamp(1.75rem, 3vw, 2.5rem) 0 clamp(2.25rem, 4vw, 3.5rem);
 }
 
-.heartbeat-conference__register-card {
+.heartbeat-conference__watchparty-card {
   position: relative;
   max-width: 960px;
   margin: 0 auto;
   border-radius: 24px;
   overflow: hidden;
-  background: linear-gradient(135deg, var(--heartbeat-blue-deep) 0%, #1e2d42 100%);
+  background: linear-gradient(135deg, var(--heartbeat-pink) 0%, var(--heartbeat-pink-deep) 55%, #7a2d63 100%);
   color: var(--heartbeat-white);
-  box-shadow: 0 30px 70px rgba(30, 45, 66, 0.25);
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 30px 70px rgba(239, 127, 209, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 
-.heartbeat-conference__register-card::before {
+.heartbeat-conference__watchparty-card::before {
   content: '';
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 80% 20%, rgba(239, 127, 209, 0.15) 0%, transparent 50%);
+  background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.18) 0%, transparent 50%);
   pointer-events: none;
 }
 
-.heartbeat-conference__register-content {
+.heartbeat-conference__watchparty-content {
   position: relative;
   z-index: 1;
   padding: clamp(2.5rem, 6vw, 4.5rem) clamp(2rem, 5vw, 4rem);
@@ -711,8 +710,8 @@ html:has(.heartbeat-conference) {
   text-align: center;
 }
 
-.heartbeat-conference__register-eyebrow {
-  color: var(--heartbeat-pink);
+.heartbeat-conference__watchparty-eyebrow {
+  color: rgba(255, 255, 255, 0.85);
   font-size: 0.75rem;
   font-weight: 800;
   letter-spacing: 0.2em;
@@ -720,59 +719,81 @@ html:has(.heartbeat-conference) {
   margin-bottom: 1rem;
 }
 
-.heartbeat-conference__register-title {
+.heartbeat-conference__watchparty-title {
   margin: 0 0 1.25rem;
   font-family: var(--font-montserrat), 'Montserrat', sans-serif;
-  font-size: clamp(1.75rem, 4.5vw, 3rem);
+  font-size: clamp(1.75rem, 4.5vw, 2.75rem);
   font-weight: 900;
   line-height: 1.15;
   letter-spacing: -0.03em;
   text-transform: uppercase;
 }
 
-.heartbeat-conference__register-lead {
+.heartbeat-conference__watchparty-lead {
   margin: 0 auto 2.5rem;
   max-width: 58ch;
-  color: rgba(255, 255, 255, 0.82);
+  color: rgba(255, 255, 255, 0.88);
   font-size: clamp(1rem, 1.8vw, 1.1rem);
   line-height: 1.75;
 }
 
-.heartbeat-conference__register-actions {
-  display: flex;
-  justify-content: center;
-  width: 100%;
-  margin-bottom: 1.5rem;
-}
-
-.heartbeat-conference__register-btn,
-.heartbeat-conference__hero-btn {
-  cursor: pointer;
-}
-
-.heartbeat-conference__register-btn {
+.heartbeat-conference__watchparty-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
   padding: 1.1rem 2.25rem;
   border-radius: 999px;
-  background: var(--heartbeat-pink);
-  color: var(--heartbeat-white);
+  background: var(--heartbeat-white);
+  color: var(--heartbeat-blue-deep);
   font-family: var(--font-montserrat), 'Montserrat', sans-serif;
   font-size: 1rem;
   font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.05em;
   text-decoration: none;
-  box-shadow: 0 10px 25px rgba(239, 127, 209, 0.35);
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
   transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, box-shadow 0.3s ease;
 }
 
-.heartbeat-conference__register-btn:hover {
+.heartbeat-conference__watchparty-btn svg {
+  width: 1.1rem;
+  height: 1.1rem;
+}
+
+.heartbeat-conference__watchparty-btn:hover {
   transform: translateY(-3px);
-  background: var(--heartbeat-white);
-  color: var(--heartbeat-blue-deep);
-  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+  background: var(--heartbeat-blue-deep);
+  color: var(--heartbeat-white);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+}
+
+.heartbeat-conference__watchparty-btn:focus-visible {
+  outline: 3px solid var(--heartbeat-white);
+  outline-offset: 3px;
+}
+
+.heartbeat-conference__watchparty-btn--locked {
+  background: rgba(255, 255, 255, 0.85);
+  color: rgba(30, 45, 66, 0.75);
+  cursor: not-allowed;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+  border: none;
+}
+
+.heartbeat-conference__watchparty-btn--locked:hover {
+  transform: none;
+  background: rgba(255, 255, 255, 0.85);
+  color: rgba(30, 45, 66, 0.75);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.heartbeat-conference__watchparty-btn--locked:focus-visible {
+  outline: 3px solid rgba(255, 255, 255, 0.6);
+  outline-offset: 3px;
+}
+
+.heartbeat-conference__hero-btn {
+  cursor: pointer;
 }
 
 .heartbeat-conference__modal-overlay {
@@ -893,46 +914,17 @@ html:has(.heartbeat-conference) {
   cursor: not-allowed;
 }
 
+/* WATCH PARTY CTA (continued) */
 .heartbeat-conference__btn-arrow {
   width: 1.25rem;
   height: 1.25rem;
   transition: transform 0.3s ease;
 }
 
-.heartbeat-conference__register-btn:hover .heartbeat-conference__btn-arrow {
-  transform: translateX(4px);
-}
-
-.heartbeat-conference__register-note {
-  margin: 0;
-  color: rgba(255, 255, 255, 0.6);
-  font-size: 0.85rem;
-}
-
-.heartbeat-conference__register-contact {
-  margin: 1.25rem 0 0;
-  color: rgba(255, 255, 255, 0.72);
-  font-size: 0.9rem;
-  line-height: 1.6;
-}
-
-.heartbeat-conference__register-contact a {
-  color: var(--heartbeat-white);
-  font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.heartbeat-conference__register-contact a:hover {
-  color: var(--heartbeat-pink);
-}
-
 /* FOCUS & REDUCED MOTION */
 .heartbeat-conference__hero-btn:focus-visible,
 .heartbeat-conference__video-placeholder:focus-visible,
-.heartbeat-conference__inline-cta-btn:focus-visible,
-.heartbeat-conference__register-btn:focus-visible,
-.heartbeat-conference__register-contact a:focus-visible {
+.heartbeat-conference__inline-cta-btn:focus-visible {
   outline: 2px solid var(--heartbeat-pink);
   outline-offset: 3px;
 }
@@ -940,15 +932,12 @@ html:has(.heartbeat-conference) {
 @media (prefers-reduced-motion: reduce) {
   .heartbeat-conference__video-thumbnail,
   .heartbeat-conference__play-btn,
-  .heartbeat-conference__register-btn,
   .heartbeat-conference__btn-arrow {
     transition: none;
   }
 
   .heartbeat-conference__video-placeholder:hover .heartbeat-conference__video-thumbnail,
-  .heartbeat-conference__video-placeholder:hover .heartbeat-conference__play-btn,
-  .heartbeat-conference__register-btn:hover,
-  .heartbeat-conference__register-btn:hover .heartbeat-conference__btn-arrow {
+  .heartbeat-conference__video-placeholder:hover .heartbeat-conference__play-btn {
     transform: none;
   }
 }

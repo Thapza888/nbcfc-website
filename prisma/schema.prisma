@@ -176,3 +176,29 @@ model BeyondSurvey {
   @@index([createdAt])
   @@map("beyond_survey")
 }
+
+model KidsChurchSurvey {
+  id                   String   @id @default(cuid())
+  childAgeGroup        String?
+  attendanceFrequency  String?
+  enjoyAttending       Int?
+  talksAboutLearning   Int?
+  spiritualGrowth      Int?
+  feelsSafe            Int?
+  teamCommunication    Int?
+  doingWell            String?
+  areasToImprove       String?
+  futureTopics         String?
+  parentSupport        String?
+  wantsResources       String?
+  resourceTypes        String[]
+  additionalComments   String?
+  interestedInServing  String?
+  overallRating        Int?
+  sourceIp             String?
+  userAgent            String?
+  createdAt            DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("kids_church_survey")
+}

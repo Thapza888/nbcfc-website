@@ -767,6 +767,10 @@
   grid-template-columns: minmax(0, 1fr);
   gap: clamp(1.25rem, 3vw, 1.5rem);
   margin-top: 0;
+  max-width: 900px;
+  margin-inline: auto;
+  width: 100%;
+  align-items: stretch;
 }
 
 .giving__payment-cards--single {
@@ -787,12 +791,17 @@
 .giving__payment-card {
   display: flex;
   flex-direction: column;
+  align-items: center;
+  text-align: center;
+  justify-content: space-between;
   gap: 1.5rem;
   background: var(--card-bg);
   border: 1px solid var(--border-color);
   border-radius: var(--giving-radius-md);
   padding: 2rem;
   transition: border-color 0.25s, box-shadow 0.25s;
+  height: 100%;
+  box-sizing: border-box;
 }
 .giving__payment-card:hover {
   border-color: rgba(69,135,135,0.35);
@@ -803,6 +812,8 @@
   height: auto;
   object-fit: contain;
 }
+.giving__payment-logo-payfast { filter: invert(1) brightness(2); }
+.light .giving__payment-logo-payfast { filter: none; }
 .giving__payment-btn {
   display: inline-flex;
   align-items: center;
@@ -823,14 +834,6 @@
   box-sizing: border-box;
 }
 
-.giving__payment-cards--single .giving__payment-card {
-  align-items: center;
-  text-align: center;
-}
-
-.giving__payment-cards--single .giving__payment-logo-inline {
-  max-width: 140px;
-}
 .giving__payment-btn:hover {
   transform: translateY(-2px);
   box-shadow: 0 10px 28px rgba(69,135,135,0.44);
@@ -839,7 +842,7 @@
   outline: 2px solid var(--nbcfc-primary);
   outline-offset: 2px;
 }
-.giving__payment-payfast { display: flex; flex-direction: column; gap: 0.75rem; }
+.giving__payment-payfast { display: flex; flex-direction: column; gap: 0.75rem; width: 100%; }
 .giving__payment-amount-label {
   display: block;
   font-family: 'Montserrat', sans-serif;
@@ -854,10 +857,10 @@
   display: flex;
   align-items: center;
   gap: 0.75rem;
-  flex-wrap: wrap;
 }
 .giving__payment-amount-input {
-  width: 5.5rem;
+  flex: 1;
+  min-width: 0;
   min-height: 48px;
   padding: 0 14px;
   font-family: 'Poppins', sans-serif;

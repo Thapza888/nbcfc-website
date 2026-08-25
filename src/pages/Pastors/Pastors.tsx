@@ -20,7 +20,7 @@ const COMBINED_PASTORS_IMAGE =
   'https://res.cloudinary.com/dzqygyvhx/image/upload/v1773840001/1E6A1663.jpg_woaaoe.jpg';
 
 const SENIOR_PASTORS_IMAGE =
-  'https://res.cloudinary.com/drto6ifro/image/upload/v1744799409/471971806_18476861125060936_5359010336205987878_n_vfgxy5.webp';
+  'https://res.cloudinary.com/dzqygyvhx/image/upload/q_auto,f_auto,w_1200,c_limit/v1786611340/WhatsApp_Image_2026-08-12_at_14.47.20_1_jlbtyx.jpg';
 
 const cardVariants = {
   hidden: { opacity: 0, y: 30 },

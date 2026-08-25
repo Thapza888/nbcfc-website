@@ -647,7 +647,7 @@ export default function Header() {
                 href="/promo"
                 className="drawer__link drawer__link--top"
                 onClick={() => setMobileOpen(false)}
-                style={{ animationDelay: `${NAV_ITEMS.length * 0.05}s` }}
+                style={{ animationDelay: `${NAV_ITEMS.length * 0.05}s`, display: 'none' }}
               >
                 Beyond Conference
                 <ArrowRight className="drawer__link-arrow" aria-hidden="true" />
@@ -662,7 +662,7 @@ export default function Header() {
               <div className="drawer__extras">
                 <a href="/nbcfc-cares" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><MessageCircle size={15} /> Prayer Request</a>
                 <a href="/privacy-policy" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><FileText size={15} /> Privacy Policy</a>
-                <a href="/Beyond-survey" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><FileText size={15} /> Beyond Survey (Closed)</a>
+                <a href="/kids-church-survey" className="drawer__extra-link" onClick={() => setMobileOpen(false)} style={{ display: 'none' }}><FileText size={15} /> Survey Closed</a>
                 <a href="/visit" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><MapPin size={15} /> Visit Us</a>
               </div>
 

@@ -370,6 +370,9 @@
   color: #181818;
   margin-bottom: 0.5rem;
   letter-spacing: -0.02em;
+  line-height: 1.35;
+  overflow-wrap: break-word;
+  word-break: break-word;
   transition: color 0.4s ease, transform 0.35s ease;
 }
 
@@ -1376,6 +1379,7 @@
   .res-card__top { height: 72px; }
   .res-card__ico { width: 28px; height: 28px; }
   .res-card__body { padding: 1.25rem 1.25rem 1.5rem; }
+  .res-card__title { font-size: 1.05rem; line-height: 1.35; }
   .res-card__btns { flex-direction: column; }
 
   .res-overlay { padding: 0.5rem; }

@@ -185,19 +185,19 @@ export default function Resources() {
             whileInView="animate"
             viewport={{ once: true }}
           >
-            <h2 className="res-cards__title">Make an internal impact</h2>
+            <h2 className="res-cards__title">Make an eternal impact</h2>
             <p className="res-cards__subtitle">Equip yourself with tools and content designed to shape your gospel and deepen your walk with God.</p>
           </motion.div>
 
           <motion.div className="res-cards__grid" variants={staggerChildren} initial="initial" whileInView="animate" viewport={{ once: true, amount: 0.1 }}>
 
-            {/* Sermon Notes — Designed to Make a Difference — Scheduled Release */}
+            {/* Sermon Notes — The Key to a Victorious Life — Part 2 — Scheduled Release */}
             <ScheduledCard
-              releaseDate={new Date('2026-08-09T19:00:00')}
-              pdfPath="/Designed%20to%20Make%20a%20Difference.pdf"
-              series="Let's Make It Count — Series"
-              title="Designed to Make a Difference"
-              description="Sermon notes for Ps Nicky's concluding message on how God has uniquely designed every believer with grace gifts to serve others, strengthen the church, and advance His Kingdom."
+              releaseDate={new Date('2026-08-23T07:00:00')}
+              pdfPath="/The%20Key%20to%20a%20Victorious%20Life%20-%20Part%202.pdf"
+              series="The Key to a Victorious Life — Series"
+              title="The Key to a Victorious Life Part 2"
+              description="Continue the journey — discover how to live from the victory Jesus purchased for you, with discussion questions for your small group."
               downloadLabel="Download discussion guide"
               onMouseMove={handleCardMouseMove}
               onMouseLeave={handleCardMouseLeave}

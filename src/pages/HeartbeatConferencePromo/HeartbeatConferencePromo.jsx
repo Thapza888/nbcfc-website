@@ -422,10 +422,11 @@ export default function HeartbeatConferencePromo() {
         </div>
       </motion.section>
 
+      {/* Watch Party CTA — Host a Heartbeat watch party */}
       <motion.section
-        id="register"
-        className="heartbeat-conference__register-section"
-        aria-labelledby="register-section-title"
+        id="watch-party"
+        className="heartbeat-conference__watchparty-section"
+        aria-labelledby="watchparty-section-title"
         variants={fadeInUp}
         initial="initial"
         whileInView="animate"
@@ -433,28 +434,32 @@ export default function HeartbeatConferencePromo() {
       >
         <div className="container">
           <motion.div
-            className="heartbeat-conference__register-card"
+            className="heartbeat-conference__watchparty-card"
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={scrollRevealViewport}
             transition={{ duration: 0.7, ease: 'easeOut' }}
           >
-            <div className="heartbeat-conference__register-content">
-              <span className="heartbeat-conference__register-eyebrow">Secure Your Spot</span>
-              <h2 id="register-section-title" className="heartbeat-conference__register-title">
-                Admission is Free.
-                <br />
-                Registration is Required.
+            <div className="heartbeat-conference__watchparty-content">
+              <span className="heartbeat-conference__watchparty-eyebrow">Host a Watch Party</span>
+              <h2 id="watchparty-section-title" className="heartbeat-conference__watchparty-title">
+                Want to host or join a Heartbeat watch party?
               </h2>
-              <p className="heartbeat-conference__register-lead">
-                Tickets are currently sold out on Quicket. We are unable to offer a waiting list at this time.
-                Please check back for future Heartbeat Conference dates or browse our other events.
+              <p className="heartbeat-conference__watchparty-lead">
+                Gather your friends, family, or small group and experience Heartbeat together wherever you are.
+                Register as a host and we'll equip you with everything you need.
               </p>
-              <p className="heartbeat-conference__register-contact">
-                Questions? Email{' '}
-                <a href="mailto:admin@nbcfc.org.za">admin@nbcfc.org.za</a> or{' '}
-                <Link href="/contact">contact NBCFC</Link>.
-              </p>
+              <a
+                href="https://heartbeat-port.vercel.app/"
+                className="heartbeat-conference__watchparty-btn"
+                target="_blank"
+                rel="noreferrer"
+              >
+                Sign up
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                  <path d="M7 17L17 7M17 7H8M17 7v9" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </a>
             </div>
           </motion.div>
         </div>

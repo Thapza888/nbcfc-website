@@ -66,7 +66,7 @@
   max-width: 62ch;
   justify-self: center;
   color: var(--text-secondary, rgba(15, 23, 42, 0.7));
-  font-family: 'Inter', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: clamp(1.0625rem, 2vw, 1.125rem);
   line-height: 1.6;
 }
@@ -200,7 +200,7 @@
 .get-involved__card-description {
   margin: 0 0 0.5rem;
   color: var(--text-secondary, rgba(15, 23, 42, 0.7));
-  font-family: 'Inter', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 1rem;
   line-height: 1.6;
 }
@@ -316,7 +316,7 @@
 .get-involved__cta p {
   margin: 0;
   color: var(--text-secondary, rgba(15, 23, 42, 0.7));
-  font-family: 'Inter', sans-serif;
+  font-family: 'Poppins', sans-serif;
   font-size: 1.0625rem;
   line-height: 1.6;
 }

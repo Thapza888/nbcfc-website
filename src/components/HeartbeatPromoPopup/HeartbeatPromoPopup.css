@@ -2,8 +2,7 @@
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: rgba(30, 70, 70, 0.9);
-  backdrop-filter: blur(6px);
+  background: rgba(69, 135, 135, 0.55);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -55,6 +54,7 @@
   aspect-ratio: 4 / 5;
   max-height: 50vh;
   overflow: hidden;
+  position: relative;
 }
 
 .heartbeat-promo-popup-body {
@@ -110,6 +110,35 @@
   transform: translateY(-2px);
 }
 
+/* Now Open badge — positioned on the flyer image */
+.heartbeat-promo-popup-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 5;
+  background: #f8b4db;
+  color: #314866;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.65rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* External portal CTA — pink pill on deep blue card */
+.heartbeat-promo-popup-cta--external {
+  background: #f8b4db;
+  color: #314866;
+}
+
+.heartbeat-promo-popup-cta--external:hover {
+  background: #ffffff;
+  color: #314866;
+}
+
 @keyframes promo-popup-fade-in {
   from {
     opacity: 0;
@@ -132,6 +161,12 @@
 
 /* Responsive adjustments */
 @media (max-width: 480px) {
+  .heartbeat-promo-popup-overlay {
+    align-items: flex-start;
+    padding-top: 2.5rem;
+    overflow-y: auto;
+  }
+
   .heartbeat-promo-popup {
     max-width: calc(100% - 32px);
     border-radius: 12px;
@@ -140,7 +175,7 @@
 
   .heartbeat-promo-popup-image-container {
     aspect-ratio: 4 / 5;
-    max-height: 40vh;
+    max-height: none;
   }
 
   .heartbeat-promo-popup-body {

@@ -16,28 +16,28 @@ const HOME_VISION_PILLARS = [
     label: 'Encounter God',
     subtitle: 'Weekend Services',
     desc: 'Join us on Sundays for worship, teaching, and an atmosphere where people can meet God and take their next step in faith.',
-    color: 'var(--nbcfc-primary, #458787)'
+    color: 'var(--nbcfc-primary, #458787)',
   },
   {
     id: 'freedom',
     label: 'Live in Freedom',
     subtitle: 'Small Groups',
     desc: 'Real life change happens in meaningful relationships. Find community, healing, and discipleship—because life is better together.',
-    color: 'var(--nbcfc-secondary, #5d9c7e)'
+    color: 'var(--nbcfc-secondary, #5d9c7e)',
   },
   {
     id: 'purpose',
     label: 'Discover Purpose',
     subtitle: 'Growth Track',
     desc: 'Discover your God-given gifts, grow in your calling, and find your place to serve in the church and community.',
-    color: 'var(--nbcfc-primary, #458787)'
+    color: 'var(--nbcfc-primary, #458787)',
   },
   {
     id: 'difference',
     label: 'Make a Difference',
     subtitle: 'The Dream Team',
     desc: 'Use your gifts to serve others, create welcoming spaces, and help people experience the love of Christ through practical care.',
-    color: 'var(--nbcfc-secondary, #5d9c7e)'
+    color: 'var(--nbcfc-secondary, #5d9c7e)',
   },
 ];
 
@@ -55,6 +55,7 @@ function Home() {
     <div className="home">
       <Hero />
       <ServiceTimesStrip />
+
       <section className="home-series-showcase" aria-labelledby="home-series-title">
         <div className="home-series-showcase__vision">
           <header className="home-series-showcase__masthead">
@@ -102,8 +103,75 @@ function Home() {
           </blockquote>
         </div>
       </section>
+
+      {/* Senior Pastors Leadership — mirrors Youth leadership section */}
+      <section
+        id="leadership"
+        className="home-leadership"
+        aria-labelledby="home-leadership-heading"
+      >
+        <div className="home-leadership__inner">
+          <div className="home-leadership__split">
+            <div className="home-leadership__frame">
+              <span className="home-leadership__frame-accent" aria-hidden="true" />
+              <div className="home-leadership__portrait">
+                <img
+                  src="https://res.cloudinary.com/drto6ifro/image/upload/q_auto:good,f_auto,w_1000,c_limit/v1786972198/1E6A4653_zijzdm.webp"
+                  alt="Ps Nicky & Ps Tyneal van der Westhuizen — Senior Pastors of NBCFC"
+                  className="home-leadership__photo"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </div>
+            </div>
+
+            <div className="home-leadership__copy">
+              <span className="home-leadership__eyebrow">Senior Pastors</span>
+              <h2 id="home-leadership-heading" className="home-leadership__title">
+                Meet our Senior Pastors
+              </h2>
+              <div className="home-leadership__rule" aria-hidden="true" />
+              <p className="home-leadership__lead">
+                Under the leadership of{' '}
+                <span className="home-leadership__highlight">Ps Nicky &amp; Ps Tyneal van der Westhuizen</span>, NBCFC is
+                committed to seeing every believer encounter God, live in freedom, discover their purpose, and make a
+                difference.
+              </p>
+              <div className="home-leadership__sig">
+                <p className="home-leadership__name">Ps Nicky &amp; Ps Tyneal</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
       <LatestMessage />
       <Ministries />
+
+      {/* Heartbeat Watch Party — event CTA */}
+      <section className="home-heartbeat-watchparty" aria-labelledby="home-heartbeat-watchparty-title">
+        <div className="home-heartbeat-watchparty__card">
+          <div className="home-heartbeat-watchparty__content">
+            <span className="home-heartbeat-watchparty__eyebrow">Heartbeat Conference</span>
+            <h2 id="home-heartbeat-watchparty-title" className="home-heartbeat-watchparty__title">
+              Want to host or join a Heartbeat watch party?
+            </h2>
+            <p className="home-heartbeat-watchparty__lead">
+              Gather your friends, family, or small group and experience Heartbeat together wherever you are.
+              Register as a host and we'll equip you with everything you need.
+            </p>
+            <a
+              href="/heartbeat-conference-promo"
+              className="home-heartbeat-watchparty__btn"
+            >
+              Learn more
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M7 17L17 7M17 7H8M17 7v9" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
       <GetInvolved />
       {popupReady ? (showHeartbeatPopup ? <HeartbeatPromoPopup /> : <PromoPopup />) : null}
     </div>

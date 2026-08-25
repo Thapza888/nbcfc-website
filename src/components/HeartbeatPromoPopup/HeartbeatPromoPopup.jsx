@@ -13,6 +13,7 @@ import './HeartbeatPromoPopup.css';
  */
 const POPUP_SCHEDULE = {
   swapAt: new Date('2026-07-26T00:00:00+02:00'),
+  portalShowAt: new Date('2026-08-12T00:00:00+02:00'),
 };
 
 /**
@@ -47,6 +48,19 @@ const POPUP_VARIANTS = {
     href: '/small-groups',
     cta: 'Sign Up',
   },
+  heartbeatPortal: {
+    image:
+      'https://res.cloudinary.com/drto6ifro/image/upload/v1786520679/WATCHPARTYDESIGN_fv88km.jpg',
+    imageWidth: 1080,
+    imageHeight: 1350,
+    alt: 'Host a Heartbeat watch party — register now',
+    title: '',
+    description: '',
+    href: 'https://heartbeat-port.vercel.app/',
+    external: true,
+    nowOpen: true,
+    cta: 'Sign up',
+  },
 };
 
 export default function HeartbeatPromoPopup({ delay = 5000 }) {
@@ -71,10 +85,10 @@ export default function HeartbeatPromoPopup({ delay = 5000 }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [visible, handleClose]);
 
-  // Pick the active variant client-side. Stays on the heartbeat variant
-  // until isClient, then swaps at POPUP_SCHEDULE.swapAt.
+  // Three-variant routing: portal → smallGroups → heartbeat (original)
   const variant = useMemo(() => {
-    if (!isClient) return POPUP_VARIANTS.heartbeat;
+    if (!isClient) return POPUP_VARIANTS.heartbeatPortal;
+    if (Date.now() >= POPUP_SCHEDULE.portalShowAt.getTime()) return POPUP_VARIANTS.heartbeatPortal;
     return Date.now() >= POPUP_SCHEDULE.swapAt.getTime()
       ? POPUP_VARIANTS.smallGroups
       : POPUP_VARIANTS.heartbeat;
@@ -93,6 +107,9 @@ export default function HeartbeatPromoPopup({ delay = 5000 }) {
         <button className="heartbeat-promo-popup-close" onClick={handleClose} aria-label="Close promo">×</button>
         <div className="promo-popup-content">
           <div className="heartbeat-promo-popup-image-container">
+            {variant.nowOpen && (
+              <span className="heartbeat-promo-popup-badge">Now Open</span>
+            )}
             <Image
               src={variant.image}
               alt={variant.alt}
@@ -104,12 +121,28 @@ export default function HeartbeatPromoPopup({ delay = 5000 }) {
             />
           </div>
           <div className="heartbeat-promo-popup-body">
-            <h3 className="heartbeat-promo-popup-title">{variant.title}</h3>
-            <p className="heartbeat-promo-popup-desc">{variant.description}</p>
+            {variant.title ? (
+              <h3 className="heartbeat-promo-popup-title">{variant.title}</h3>
+            ) : null}
+            {variant.description ? (
+              <p className="heartbeat-promo-popup-desc">{variant.description}</p>
+            ) : null}
             <div className="heartbeat-promo-popup-actions">
-              <Link href={variant.href} className="heartbeat-promo-popup-cta" onClick={handleTake}>
-                {variant.cta}
-              </Link>
+              {variant.external ? (
+                <a
+                  href={variant.href}
+                  className="heartbeat-promo-popup-cta heartbeat-promo-popup-cta--external"
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={handleTake}
+                >
+                  {variant.cta}
+                </a>
+              ) : (
+                <Link href={variant.href} className="heartbeat-promo-popup-cta" onClick={handleTake}>
+                  {variant.cta}
+                </Link>
+              )}
             </div>
           </div>
         </div>
