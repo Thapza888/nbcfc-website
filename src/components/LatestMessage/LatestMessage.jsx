@@ -105,8 +105,11 @@ export default function LatestMessage() {
         }}
       />
       <div className="latest-sermon-card__media-overlay" />
+      <div className="latest-sermon-card__scanline" aria-hidden="true" />
       {videoId && (
         <div className="latest-sermon-card__play" aria-hidden="true">
+          <span className="latest-sermon-card__play-ring" />
+          <span className="latest-sermon-card__play-ring latest-sermon-card__play-ring--slow" />
           <span className="latest-sermon-card__play-icon">▶</span>
         </div>
       )}
@@ -117,33 +120,47 @@ export default function LatestMessage() {
     <section id="latest-message" className="latest-message" aria-label="Latest sermon highlight">
       <div className="latest-message__container container">
         <div className="latest-sermon-card">
-          {isExternal ? (
-            <a
-              href={watchUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="latest-sermon-card__media"
-              aria-label="Watch this Sunday's message on YouTube"
-            >
-              {mediaContent}
-            </a>
-          ) : (
-            <Link
-              href={watchUrl}
-              className="latest-sermon-card__media"
-              aria-label="Watch this Sunday's message"
-            >
-              {mediaContent}
-            </Link>
-          )}
+          {/* Media — full-bleed cinematic backdrop */}
+          <div className="latest-sermon-card__media-wrap">
+            {isExternal ? (
+              <a
+                href={watchUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="latest-sermon-card__media"
+                aria-label="Watch this Sunday's message on YouTube"
+              >
+                {mediaContent}
+              </a>
+            ) : (
+              <Link
+                href={watchUrl}
+                className="latest-sermon-card__media"
+                aria-label="Watch this Sunday's message"
+              >
+                {mediaContent}
+              </Link>
+            )}
+          </div>
 
+          {/* Glass content panel */}
           <div className="latest-sermon-card__content">
-                  <div className="latest-sermon-card__meta">
-                    <span className="latest-sermon-card__label">
-                      Latest Message
-                    </span>
-                    <span className="latest-sermon-card__date">{dateLabel}</span>
-                  </div>
+            <span className="latest-sermon-card__tick latest-sermon-card__tick--tl" aria-hidden="true" />
+            <span className="latest-sermon-card__tick latest-sermon-card__tick--br" aria-hidden="true" />
+
+            <div className="latest-sermon-card__meta">
+              <span className="latest-sermon-card__label">
+                <span className="latest-message__live-dot" aria-hidden="true" />
+                Latest Message
+              </span>
+              <span className="latest-sermon-card__eq" aria-hidden="true">
+                <span className="latest-sermon-card__eq-bar" />
+                <span className="latest-sermon-card__eq-bar" />
+                <span className="latest-sermon-card__eq-bar" />
+                <span className="latest-sermon-card__eq-bar" />
+              </span>
+              <span className="latest-sermon-card__date">{dateLabel}</span>
+            </div>
 
             <h3 className="latest-sermon-card__title">{title}</h3>
 
@@ -175,6 +192,11 @@ export default function LatestMessage() {
               <Link href="/sermons" className="latest-sermon-card__secondary" aria-label="View all sermons">
                 View All Sermons
               </Link>
+            </div>
+
+            {/* Now-playing progress bar */}
+            <div className="latest-sermon-card__progress" aria-hidden="true">
+              <span className="latest-sermon-card__progress-fill" />
             </div>
           </div>
         </div>

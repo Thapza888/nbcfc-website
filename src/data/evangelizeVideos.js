@@ -15,7 +15,7 @@ export const evangelizeVideos = [
   {
     id: 'evangelize-ps-t',
     youtubeId: 'o-RQ19f50aI',
-    title: 'Tshepiso — How to Evangelize',
+    title: 'Ps Tshepiso — How to Evangelize',
     description: '',
     duration: '',
     speaker: 'Ps Tshepiso',

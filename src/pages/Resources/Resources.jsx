@@ -22,7 +22,7 @@ const cardReveal = {
 };
 
 /* ─── Scheduled release card ─── */
-function ScheduledCard({ releaseDate, pdfPath, series, title, description, downloadLabel, onMouseMove, onMouseLeave }) {
+function ScheduledCard({ releaseDate, pdfPath, title, description, downloadLabel, onMouseMove, onMouseLeave, thumbnail }) {
   const [isReleased, setIsReleased] = useState(false);
 
   useEffect(() => {
@@ -42,13 +42,28 @@ function ScheduledCard({ releaseDate, pdfPath, series, title, description, downl
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
     >
-      <div className="res-card__top">
-        <div className="res-card__dot" />
-        <svg className="res-card__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
-      </div>
+      {thumbnail ? (
+        <div className="res-card__thumb">
+          <img
+            src={thumbnail}
+            alt=""
+            className="res-card__thumb-img"
+            loading="lazy"
+            width={640}
+            height={360}
+          />
+          <div className="res-card__thumb-shade" aria-hidden="true" />
+          <div className="res-card__thumb-badge">
+            <svg className="res-card__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+          </div>
+        </div>
+      ) : (
+        <div className="res-card__top">
+          <div className="res-card__dot" />
+          <svg className="res-card__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+        </div>
+      )}
       <div className="res-card__body">
-        <span className="res-card__series">{series}</span>
-
         {isReleased ? (
           <>
             <h3 className="res-card__title">{title}</h3>
@@ -99,6 +114,9 @@ export default function Resources() {
 
   // Ref to the "How to Evangelize" section so we can scroll to it from elsewhere.
   const evangelizeRef = useRef(null);
+
+  // Resource cards — filter tags (derived from existing content).
+  const [activeFilter, setActiveFilter] = useState('All');
 
   useEffect(() => { setMounted(true); }, []);
 
@@ -274,6 +292,9 @@ export default function Resources() {
         </div>
       </section>
 
+      {/* ═══ LATEST MESSAGE — FEATURED ═══ */}
+      <LatestMessage />
+
       {/* ═══ CARDS ═══ */}
       <section className="res-cards">
         <div className="res-cards__wrap">
@@ -288,30 +309,66 @@ export default function Resources() {
             <p className="res-cards__subtitle">Equip yourself with tools and content designed to shape your gospel and deepen your walk with God.</p>
           </motion.div>
 
+          {/* Filter pills — browse by topic */}
+          <motion.div
+            className="res-cards__filters"
+            variants={fadeInUp}
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true }}
+            role="group"
+            aria-label="Filter resources by topic"
+          >
+            {['All', 'Sermon Notes', 'Evangelism', 'Invites'].map((filter) => (
+              <button
+                key={filter}
+                type="button"
+                className={`res-cards__filter${activeFilter === filter ? ' res-cards__filter--active' : ''}`}
+                aria-pressed={activeFilter === filter}
+                onClick={() => setActiveFilter(filter)}
+              >
+                {filter}
+              </button>
+            ))}
+          </motion.div>
+
           <motion.div className="res-cards__grid" variants={staggerChildren} initial="initial" whileInView="animate" viewport={{ once: true, amount: 0.1 }}>
 
             {/* Sermon Notes — The Key to a Victorious Life — Part 2 — Scheduled Release */}
+            {(activeFilter === 'All' || activeFilter === 'Sermon Notes') && (
             <ScheduledCard
               releaseDate={new Date('2026-08-23T07:00:00')}
               pdfPath="/The%20Key%20to%20a%20Victorious%20Life%20-%20Part%202.pdf"
-              series="The Key to a Victorious Life — Series"
               title="The Key to a Victorious Life Part 2"
               description="Continue the journey — discover how to live from the victory Jesus purchased for you, with discussion questions for your small group."
               downloadLabel="Download discussion guide"
+              thumbnail="https://i.ytimg.com/vi/K48TCsAWUT8/maxresdefault.jpg"
               onMouseMove={handleCardMouseMove}
               onMouseLeave={handleCardMouseLeave}
             />
+            )}
 
             {/* Soul Winning Script */}
+            {(activeFilter === 'All' || activeFilter === 'Evangelism') && (
             <motion.div
               className="res-card"
               variants={cardReveal}
               onMouseMove={handleCardMouseMove}
               onMouseLeave={handleCardMouseLeave}
             >
-              <div className="res-card__top res-card__top--green">
-                <div className="res-card__dot" />
-                <svg className="res-card__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+              <div className="res-card__thumb">
+                <img
+                  src={youtubeThumbnail('04iFttWbVYQ')}
+                  alt=""
+                  className="res-card__thumb-img"
+                  loading="lazy"
+                  width={640}
+                  height={360}
+                />
+                <div className="res-card__thumb-shade" aria-hidden="true" />
+                <div className="res-card__thumb-badge">
+                  <svg className="res-card__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4-4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+                </div>
               </div>
               <div className="res-card__body">
                 <h3 className="res-card__title">Soul Winning Script</h3>
@@ -330,17 +387,29 @@ export default function Resources() {
                 </button>
               </div>
             </motion.div>
+            )}
 
             {/* Digital Invites */}
+            {(activeFilter === 'All' || activeFilter === 'Invites') && (
             <motion.div
               className="res-card"
               variants={cardReveal}
               onMouseMove={handleCardMouseMove}
               onMouseLeave={handleCardMouseLeave}
             >
-              <div className="res-card__top res-card__top--mix">
-                <div className="res-card__dot" />
-                <svg className="res-card__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+              <div className="res-card__thumb">
+                <img
+                  src="/you%20are%20invited.jpg"
+                  alt=""
+                  className="res-card__thumb-img"
+                  loading="lazy"
+                  width={640}
+                  height={360}
+                />
+                <div className="res-card__thumb-shade" aria-hidden="true" />
+                <div className="res-card__thumb-badge">
+                  <svg className="res-card__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+                </div>
               </div>
               <div className="res-card__body">
                 <h3 className="res-card__title">Digital Invites</h3>
@@ -357,6 +426,7 @@ export default function Resources() {
                 </div>
               </div>
             </motion.div>
+            )}
 
           </motion.div>
         </div>
@@ -705,8 +775,6 @@ export default function Resources() {
           </motion.div>
         </div>
       </section>
-
-      <LatestMessage />
 
       {/* ═══ MODALS ═══ */}
       <AnimatePresence>
