@@ -152,6 +152,20 @@ model HeartbeatWaitlist {
   @@map("heartbeat_waitlist")
 }
 
+model PrayerRegistration {
+  id         String   @id @default(cuid())
+  firstName  String
+  lastName   String
+  email      String
+  cellphone  String
+  sourceIp   String?
+  userAgent  String?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("prayer_registration")
+}
+
 model BeyondSurvey {
   id                   String   @id @default(cuid())
   attendedConference   String

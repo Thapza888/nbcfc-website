@@ -1,0 +1,496 @@
+
+> nbcfc-website@1.0.0 predev
+> npm run clean:meta && npm run validate:assets
+
+
+> nbcfc-website@1.0.0 clean:meta
+> find src -name '._*' -type f -delete 2>/dev/null; true
+
+
+> nbcfc-website@1.0.0 validate:assets
+> node scripts/validate-assets.js
+
+
+Asset Guardian — scanned 88 files in public/
+
+WARNINGS (45):
+  ! macOS metadata file should not ship: ._.well-known
+  ! macOS metadata file should not ship: ._ANNUAL REPORT 2025 UPDATED-2.pdf
+  ! macOS metadata file should not ship: ._Annual-Report-2026.pdf
+  ! macOS metadata file should not ship: ._Apostle nivky 2.jpg
+  ! macOS metadata file should not ship: ._Confessions-for-Finances.pdf
+  ! macOS metadata file should not ship: ._Copilot_20260512_102635.png
+  ! macOS metadata file should not ship: ._Designed to Make a Difference.pdf
+  ! macOS metadata file should not ship: ._Discovering your Purpose - Ps Nicky.docx
+  ! macOS metadata file should not ship: ._Discussion guide.pdf
+  ! macOS metadata file should not ship: ._HEARTBEAT_clean.jpg
+  ! macOS metadata file should not ship: ._How to share your faith.docx
+  ! macOS metadata file should not ship: ._How_to_build_healthy_community.docx
+  ! macOS metadata file should not ship: ._Monthly Budget Template.xlsx
+  ! macOS metadata file should not ship: ._New Invite Video.mp4
+  ! macOS metadata file should not ship: ._PSN CHURCH REEL INVITE.mp4
+  ! macOS metadata file should not ship: ._Soul winning script.pdf
+  ! macOS metadata file should not ship: ._The Key to a Victorious Life - Part 1.pdf
+  ! macOS metadata file should not ship: ._The Key to a Victorious Life - Part 2.pdf
+  ! macOS metadata file should not ship: ._bimi
+  ! macOS metadata file should not ship: ._designed-to-make-a-difference.pdf
+  ! macOS metadata file should not ship: ._favicon.png
+  ! macOS metadata file should not ship: ._hero-poster.jpg
+  ! macOS metadata file should not ship: ._hero-timeline.mp4
+  ! macOS metadata file should not ship: ._nbcfc-kids.jpg
+  ! macOS metadata file should not ship: ._promo-conference-speaker-placeholder.svg
+  ! macOS metadata file should not ship: ._sw.js
+  ! macOS metadata file should not ship: ._updated Monthly Budget Template.xlsx
+  ! macOS metadata file should not ship: ._worker-registration.js
+  ! macOS metadata file should not ship: ._you are invited.jpg
+  ! macOS metadata file should not ship: .well-known/._mta-sts.txt
+  ! macOS metadata file should not ship: api/._events.json
+  ! macOS metadata file should not ship: api/._sermons.json
+  ! macOS metadata file should not ship: assets/js/._worship-engine.js
+  ! macOS metadata file should not ship: bimi/._logo.svg
+  ! macOS metadata file should not ship: fonts/._Legothick.ttf
+  ! macOS metadata file should not ship: fonts/._SoccerLeague-Italic.ttf
+  ! macOS metadata file should not ship: fonts/._SoccerLeague.ttf
+  ! macOS metadata file should not ship: fonts/._SoccerLeagueCollege-Italic.ttf
+  ! macOS metadata file should not ship: fonts/._SoccerLeagueCollege.ttf
+  ! macOS metadata file should not ship: icons/._icon-192.png
+  ! macOS metadata file should not ship: icons/._icon-512.png
+  ! macOS metadata file should not ship: icons/._icon.svg
+  ! macOS metadata file should not ship: images/._felix-okoh-lineup.png
+  ! macOS metadata file should not ship: images/._teal-cracked-texture.jpg
+  ! MISLABELED: images/felix-okoh-lineup.png — extension ".png" but content is JPEG. Renders fine; rename for correctness.
+✓ All assets valid — build may proceed.
+
+
+> nbcfc-website@1.0.0 dev
+> CHOKIDAR_USEPOLLING=true CHOKIDAR_INTERVAL=300 next dev
+
+   ▲ Next.js 15.5.7
+   - Local:        http://localhost:3000
+   - Network:      http://192.168.1.192:3000
+   - Environments: .env.local, .env
+
+ ✓ Starting...
+ ✓ Ready in 7.9s
+ ○ Compiling / ...
+ ✓ Compiled / in 2.4s (1587 modules)
+Image with src "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_1200/v1756124306/1E6A9198_dpbrnd.webp" has a "loader" property that does not implement width. Please implement it or use the "unoptimized" property instead.
+Read more: https://nextjs.org/docs/messages/next-image-missing-loader-width
+Image with src "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_1200/v1773232878/518306714_1117486480404083_228670603915786544_n_fvmkgp.jpg" has a "loader" property that does not implement width. Please implement it or use the "unoptimized" property instead.
+Read more: https://nextjs.org/docs/messages/next-image-missing-loader-width
+ GET / 200 in 3973ms
+ GET / 200 in 232ms
+ ○ Compiling /manifest.webmanifest ...
+ ✓ Compiled /api/youtube in 4.5s (2692 modules)
+ GET /api/youtube?action=live 200 in 4080ms
+ GET /manifest.webmanifest 200 in 4643ms
+Image with src "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_1200/v1756124306/1E6A9198_dpbrnd.webp" has a "loader" property that does not implement width. Please implement it or use the "unoptimized" property instead.
+Read more: https://nextjs.org/docs/messages/next-image-missing-loader-width
+Image with src "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_1200/v1773232878/518306714_1117486480404083_228670603915786544_n_fvmkgp.jpg" has a "loader" property that does not implement width. Please implement it or use the "unoptimized" property instead.
+Read more: https://nextjs.org/docs/messages/next-image-missing-loader-width
+ GET / 200 in 1202ms
+ GET /manifest.webmanifest 200 in 115ms
+ GET /api/youtube?action=live 200 in 92ms
+ ○ Compiling /nbcfc-cares ...
+ ✓ Compiled /nbcfc-cares in 1890ms (2703 modules)
+ GET /nbcfc-cares 200 in 2781ms
+ GET /manifest.webmanifest 200 in 83ms
+ GET /nbcfc-cares 200 in 267ms
+ GET /manifest.webmanifest 200 in 62ms
+ GET /nbcfc-cares 200 in 586ms
+Browserslist: browsers data (caniuse-lite) is 8 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+ ✓ Compiled /manifest.webmanifest in 6.6s (1613 modules)
+ ✓ Compiled in 0ms (889 modules)
+ GET /manifest.webmanifest 200 in 911ms
+ GET /nbcfc-cares 200 in 651ms
+ GET /manifest.webmanifest 200 in 36ms
+ ✓ Compiled in 454ms (1634 modules)
+ GET /nbcfc-cares 200 in 105ms
+ GET /manifest.webmanifest 200 in 35ms
+ ✓ Compiled in 981ms (1613 modules)
+ GET /nbcfc-cares 200 in 165ms
+ ✓ Compiled /manifest.webmanifest in 242ms (889 modules)
+ GET /manifest.webmanifest 200 in 420ms
+ ✓ Compiled in 1225ms (1626 modules)
+ GET /nbcfc-cares 200 in 111ms
+ ✓ Compiled /manifest.webmanifest in 113ms (889 modules)
+ GET /manifest.webmanifest 200 in 235ms
+ GET /nbcfc-cares 200 in 208ms
+ GET /manifest.webmanifest 200 in 37ms
+ GET /nbcfc-cares 200 in 103ms
+ GET /nbcfc-cares 200 in 205ms
+ GET /manifest.webmanifest 200 in 111ms
+ GET /nbcfc-cares 200 in 104ms
+ GET /manifest.webmanifest 200 in 78ms
+ GET /nbcfc-cares 200 in 210ms
+ GET /manifest.webmanifest 200 in 104ms
+ GET /nbcfc-cares 200 in 216ms
+ GET /nbcfc-cares 200 in 201ms
+ GET /manifest.webmanifest 200 in 112ms
+ GET /nbcfc-cares 200 in 188ms
+ GET /manifest.webmanifest 200 in 105ms
+ GET /nbcfc-cares 200 in 186ms
+ GET /nbcfc-cares 200 in 214ms
+ GET /manifest.webmanifest 200 in 94ms
+ GET /nbcfc-cares 200 in 201ms
+ GET /manifest.webmanifest 200 in 106ms
+ GET /nbcfc-cares 200 in 181ms
+ GET /manifest.webmanifest 200 in 106ms
+ ✓ Compiled in 1282ms (1634 modules)
+ GET /nbcfc-cares 200 in 134ms
+ GET /nbcfc-cares 200 in 32ms
+ GET /manifest.webmanifest 200 in 58ms
+ GET /manifest.webmanifest 200 in 33ms
+ ✓ Compiled in 1244ms (1634 modules)
+ GET /nbcfc-cares 200 in 100ms
+ GET /nbcfc-cares 200 in 39ms
+ GET /manifest.webmanifest 200 in 55ms
+ GET /manifest.webmanifest 200 in 25ms
+ ✓ Compiled in 943ms (1634 modules)
+ GET /nbcfc-cares 200 in 88ms
+ GET /nbcfc-cares 200 in 28ms
+ GET /manifest.webmanifest 200 in 74ms
+ GET /manifest.webmanifest 200 in 25ms
+ GET /nbcfc-cares 200 in 306ms
+ GET /manifest.webmanifest 200 in 84ms
+ ✓ Compiled in 795ms (1647 modules)
+ GET /nbcfc-cares 200 in 60ms
+ GET /nbcfc-cares 200 in 43ms
+ GET /manifest.webmanifest 200 in 119ms
+ GET /manifest.webmanifest 200 in 24ms
+ GET /nbcfc-cares 200 in 156ms
+ GET /manifest.webmanifest 200 in 30ms
+ GET /nbcfc-cares 200 in 95ms
+ GET /nbcfc-cares 200 in 78ms
+ GET /nbcfc-cares 200 in 108ms
+ GET /manifest.webmanifest 200 in 27ms
+ GET /nbcfc-cares 200 in 260ms
+ GET /manifest.webmanifest 200 in 79ms
+ GET /nbcfc-cares 200 in 105ms
+ GET /manifest.webmanifest 200 in 32ms
+ ✓ Compiled in 1179ms (1634 modules)
+ GET /nbcfc-cares 200 in 89ms
+ GET /nbcfc-cares 200 in 40ms
+ GET /manifest.webmanifest 200 in 66ms
+ GET /manifest.webmanifest 200 in 28ms
+ ✓ Compiled in 878ms (1647 modules)
+ GET /nbcfc-cares 200 in 125ms
+ GET /nbcfc-cares 200 in 41ms
+ GET /manifest.webmanifest 200 in 75ms
+ GET /manifest.webmanifest 200 in 32ms
+ GET /nbcfc-cares 200 in 150ms
+ GET /nbcfc-cares 200 in 71ms
+ GET /nbcfc-cares 200 in 66ms
+ GET /manifest.webmanifest 200 in 146ms
+ GET /nbcfc-cares 200 in 111ms
+ GET /manifest.webmanifest 200 in 23ms
+ GET /nbcfc-cares 200 in 88ms
+ GET /manifest.webmanifest 200 in 28ms
+ GET /nbcfc-cares 200 in 82ms
+ GET /manifest.webmanifest 200 in 29ms
+ GET /manifest.webmanifest 200 in 54ms
+ ✓ Compiled in 1022ms (1626 modules)
+ GET /nbcfc-cares 200 in 122ms
+ GET /nbcfc-cares 200 in 140ms
+ ✓ Compiled /manifest.webmanifest in 111ms (889 modules)
+ GET /manifest.webmanifest 200 in 232ms
+ GET /manifest.webmanifest 200 in 28ms
+ ✓ Compiled in 463ms (1634 modules)
+ GET /nbcfc-cares 200 in 109ms
+ GET /nbcfc-cares 200 in 111ms
+ GET /manifest.webmanifest 200 in 34ms
+ GET /manifest.webmanifest 200 in 17ms
+ ✓ Compiled in 1265ms (1647 modules)
+ GET /nbcfc-cares 200 in 181ms
+ GET /nbcfc-cares 200 in 191ms
+ GET /manifest.webmanifest 200 in 71ms
+ GET /manifest.webmanifest 200 in 33ms
+ GET /nbcfc-cares 200 in 146ms
+ GET /nbcfc-cares 200 in 79ms
+ GET /nbcfc-cares 200 in 733ms
+ GET /manifest.webmanifest 200 in 41ms
+ GET /nbcfc-cares 200 in 354ms
+ GET /manifest.webmanifest 200 in 124ms
+ GET /nbcfc-cares 200 in 245ms
+ GET /manifest.webmanifest 200 in 131ms
+ GET /nbcfc-cares 200 in 129ms
+ GET /manifest.webmanifest 200 in 29ms
+ GET /manifest.webmanifest 200 in 32ms
+ ✓ Compiled in 1660ms (1613 modules)
+ GET /nbcfc-cares 200 in 158ms
+ GET /nbcfc-cares 200 in 38ms
+ ✓ Compiled /manifest.webmanifest in 116ms (889 modules)
+ GET /manifest.webmanifest 200 in 236ms
+ GET /manifest.webmanifest 200 in 23ms
+ GET /manifest.webmanifest 200 in 15ms
+ GET /nbcfc-cares 200 in 183ms
+ GET /manifest.webmanifest 200 in 37ms
+ GET /nbcfc-cares 200 in 216ms
+ GET /manifest.webmanifest 200 in 143ms
+ ✓ Compiled in 852ms (1647 modules)
+ GET /nbcfc-cares 200 in 91ms
+ GET /nbcfc-cares 200 in 37ms
+ GET /manifest.webmanifest 200 in 31ms
+ GET /manifest.webmanifest 200 in 28ms
+ GET /nbcfc-cares 200 in 233ms
+ GET /nbcfc-cares 200 in 82ms
+ GET /nbcfc-cares 200 in 221ms
+ GET /manifest.webmanifest 200 in 85ms
+ ✓ Compiled in 1121ms (1613 modules)
+ GET /nbcfc-cares 200 in 143ms
+ GET /nbcfc-cares 200 in 34ms
+ ✓ Compiled /manifest.webmanifest in 109ms (889 modules)
+ GET /manifest.webmanifest 200 in 228ms
+ GET /manifest.webmanifest 200 in 28ms
+ GET /nbcfc-cares 200 in 324ms
+ GET /manifest.webmanifest 200 in 213ms
+ ✓ Compiled in 1281ms (1613 modules)
+ GET /nbcfc-cares 200 in 203ms
+ GET /nbcfc-cares 200 in 37ms
+ ✓ Compiled /manifest.webmanifest in 120ms (889 modules)
+ GET /manifest.webmanifest 200 in 266ms
+ GET /manifest.webmanifest 200 in 29ms
+ GET /nbcfc-cares 200 in 218ms
+ ✓ Compiled in 1048ms (1613 modules)
+ GET /nbcfc-cares 200 in 116ms
+ GET /nbcfc-cares 200 in 46ms
+ ✓ Compiled /manifest.webmanifest in 107ms (889 modules)
+ GET /manifest.webmanifest 200 in 213ms
+ GET /manifest.webmanifest 200 in 30ms
+ GET /nbcfc-cares 200 in 365ms
+ ✓ Compiled in 919ms (1634 modules)
+ GET /nbcfc-cares 200 in 93ms
+ GET /nbcfc-cares 200 in 40ms
+ GET /manifest.webmanifest 200 in 52ms
+ GET /manifest.webmanifest 200 in 35ms
+ GET /nbcfc-cares 200 in 244ms
+ ✓ Compiled in 817ms (1634 modules)
+ GET /nbcfc-cares 200 in 78ms
+ GET /nbcfc-cares 200 in 50ms
+ GET /manifest.webmanifest 200 in 53ms
+ GET /manifest.webmanifest 200 in 43ms
+ GET /nbcfc-cares 200 in 123ms
+ GET /nbcfc-cares 200 in 237ms
+ GET /manifest.webmanifest 200 in 142ms
+ GET /nbcfc-cares 200 in 1104ms
+ GET /manifest.webmanifest 200 in 46ms
+ GET /nbcfc-cares 200 in 491ms
+ GET /manifest.webmanifest 200 in 51ms
+ ✓ Compiled in 2s (1634 modules)
+ GET /nbcfc-cares 200 in 93ms
+ GET /nbcfc-cares 200 in 41ms
+ GET /manifest.webmanifest 200 in 45ms
+ GET /manifest.webmanifest 200 in 36ms
+ GET /nbcfc-cares 200 in 113ms
+ ✓ Compiled in 2.4s (1613 modules)
+ GET /nbcfc-cares 200 in 358ms
+ ✓ Compiled /manifest.webmanifest in 152ms (889 modules)
+ GET /manifest.webmanifest 200 in 270ms
+ GET /nbcfc-cares 200 in 165ms
+ GET /nbcfc-cares 200 in 1140ms
+ GET /manifest.webmanifest 200 in 57ms
+ ✓ Compiled in 1431ms (1613 modules)
+ GET /nbcfc-cares 200 in 134ms
+ GET /nbcfc-cares 200 in 38ms
+ ✓ Compiled /manifest.webmanifest in 120ms (889 modules)
+ GET /manifest.webmanifest 200 in 237ms
+ GET /manifest.webmanifest 200 in 27ms
+ GET /nbcfc-cares 200 in 156ms
+ GET /manifest.webmanifest 200 in 41ms
+ GET /nbcfc-cares 200 in 87ms
+ GET /manifest.webmanifest 200 in 203ms
+ ✓ Compiled in 1239ms (1613 modules)
+ GET /nbcfc-cares 200 in 123ms
+ GET /nbcfc-cares 200 in 38ms
+ ✓ Compiled /manifest.webmanifest in 119ms (889 modules)
+ GET /manifest.webmanifest 200 in 230ms
+ GET /manifest.webmanifest 200 in 30ms
+ ✓ Compiled in 555ms (1634 modules)
+ GET /nbcfc-cares 200 in 150ms
+ GET /nbcfc-cares 200 in 58ms
+ GET /manifest.webmanifest 200 in 35ms
+ GET /manifest.webmanifest 200 in 20ms
+ ✓ Compiled in 340ms (1634 modules)
+ GET /nbcfc-cares 200 in 106ms
+ GET /manifest.webmanifest 200 in 47ms
+ GET /nbcfc-cares 200 in 84ms
+ GET /manifest.webmanifest 200 in 30ms
+ ✓ Compiled in 600ms (1634 modules)
+ GET /nbcfc-cares 200 in 74ms
+ GET /nbcfc-cares 200 in 28ms
+ GET /manifest.webmanifest 200 in 24ms
+ GET /manifest.webmanifest 200 in 41ms
+ ✓ Compiled in 657ms (1634 modules)
+ GET /nbcfc-cares 200 in 179ms
+ GET /nbcfc-cares 200 in 104ms
+ GET /manifest.webmanifest 200 in 80ms
+ GET /manifest.webmanifest 200 in 30ms
+ GET /manifest.webmanifest 200 in 18ms
+ ✓ Compiled in 426ms (1634 modules)
+ GET /nbcfc-cares 200 in 58ms
+ GET /nbcfc-cares 200 in 26ms
+ GET /manifest.webmanifest 200 in 34ms
+ GET /manifest.webmanifest 200 in 25ms
+ GET /manifest.webmanifest 200 in 40ms
+ ✓ Compiled in 427ms (1647 modules)
+ GET /nbcfc-cares 200 in 58ms
+ GET /nbcfc-cares 200 in 51ms
+ GET /manifest.webmanifest 200 in 24ms
+ GET /manifest.webmanifest 200 in 23ms
+ GET /nbcfc-cares 200 in 162ms
+ GET /manifest.webmanifest 200 in 78ms
+ ✓ Compiled in 287ms (1647 modules)
+ GET /nbcfc-cares 200 in 65ms
+ GET /nbcfc-cares 200 in 28ms
+ GET /manifest.webmanifest 200 in 20ms
+ GET /manifest.webmanifest 200 in 32ms
+ GET /nbcfc-cares 200 in 137ms
+ GET /nbcfc-cares 200 in 110ms
+ GET /manifest.webmanifest 200 in 33ms
+ ✓ Compiled in 1344ms (1626 modules)
+ GET /nbcfc-cares 200 in 174ms
+ GET /nbcfc-cares 200 in 43ms
+ ✓ Compiled /manifest.webmanifest in 113ms (889 modules)
+ GET /manifest.webmanifest 200 in 259ms
+ GET /manifest.webmanifest 200 in 33ms
+ ✓ Compiled in 725ms (1634 modules)
+ GET /nbcfc-cares 200 in 68ms
+ GET /nbcfc-cares 200 in 37ms
+ GET /manifest.webmanifest 200 in 38ms
+ GET /manifest.webmanifest 200 in 25ms
+ ✓ Compiled in 347ms (1634 modules)
+ GET /nbcfc-cares 200 in 75ms
+ GET /nbcfc-cares 200 in 26ms
+ GET /manifest.webmanifest 200 in 29ms
+ GET /manifest.webmanifest 200 in 24ms
+ ✓ Compiled in 438ms (1634 modules)
+ GET /nbcfc-cares 200 in 58ms
+ GET /nbcfc-cares 200 in 35ms
+ GET /manifest.webmanifest 200 in 36ms
+ GET /manifest.webmanifest 200 in 17ms
+ GET /nbcfc-cares 200 in 162ms
+ GET /nbcfc-cares 200 in 77ms
+ GET /nbcfc-cares 200 in 78ms
+ GET /manifest.webmanifest 200 in 137ms
+ ✓ Compiled in 1191ms (1626 modules)
+ GET /nbcfc-cares 200 in 165ms
+ GET /nbcfc-cares 200 in 40ms
+ ✓ Compiled /manifest.webmanifest in 105ms (889 modules)
+ GET /manifest.webmanifest 200 in 249ms
+ GET /manifest.webmanifest 200 in 27ms
+ GET /nbcfc-cares 200 in 336ms
+ GET /nbcfc-cares 200 in 211ms
+ GET /manifest.webmanifest 200 in 107ms
+ GET /nbcfc-cares 200 in 114ms
+ GET /manifest.webmanifest 200 in 36ms
+ GET /manifest.webmanifest 200 in 36ms
+ ✓ Compiled in 1253ms (1613 modules)
+ GET /nbcfc-cares 200 in 159ms
+ GET /nbcfc-cares 200 in 36ms
+ ✓ Compiled /manifest.webmanifest in 134ms (889 modules)
+ GET /manifest.webmanifest 200 in 256ms
+ GET /manifest.webmanifest 200 in 26ms
+ GET /nbcfc-cares 200 in 161ms
+ GET /manifest.webmanifest 200 in 68ms
+ GET /nbcfc-cares 200 in 126ms
+ GET /manifest.webmanifest 200 in 27ms
+ ✓ Compiled in 702ms (1647 modules)
+ GET /nbcfc-cares 200 in 68ms
+ GET /nbcfc-cares 200 in 30ms
+ GET /manifest.webmanifest 200 in 31ms
+ GET /manifest.webmanifest 200 in 16ms
+ GET /nbcfc-cares 200 in 126ms
+ GET /manifest.webmanifest 200 in 109ms
+ ✓ Compiled in 390ms (1647 modules)
+ GET /nbcfc-cares 200 in 56ms
+ GET /nbcfc-cares 200 in 37ms
+ GET /manifest.webmanifest 200 in 25ms
+ GET /manifest.webmanifest 200 in 42ms
+ GET /nbcfc-cares 200 in 127ms
+ GET /manifest.webmanifest 200 in 134ms
+ ✓ Compiled in 493ms (1647 modules)
+ GET /nbcfc-cares 200 in 70ms
+ GET /nbcfc-cares 200 in 51ms
+ GET /manifest.webmanifest 200 in 31ms
+ GET /manifest.webmanifest 200 in 26ms
+ GET /manifest.webmanifest 200 in 17ms
+ GET /nbcfc-cares 200 in 277ms
+ GET /nbcfc-cares 200 in 76ms
+Image with src "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_1200/v1756124306/1E6A9198_dpbrnd.webp" has a "loader" property that does not implement width. Please implement it or use the "unoptimized" property instead.
+Read more: https://nextjs.org/docs/messages/next-image-missing-loader-width
+Image with src "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_1200/v1773232878/518306714_1117486480404083_228670603915786544_n_fvmkgp.jpg" has a "loader" property that does not implement width. Please implement it or use the "unoptimized" property instead.
+Read more: https://nextjs.org/docs/messages/next-image-missing-loader-width
+ GET / 200 in 1060ms
+ GET /manifest.webmanifest 200 in 67ms
+ ○ Compiling /api/youtube ...
+ ✓ Compiled /api/youtube in 4.3s (1972 modules)
+ GET /api/youtube?action=live 200 in 4552ms
+ ○ Compiling /contact ...
+ ✓ Compiled /contact in 2.9s (2719 modules)
+ GET /contact 200 in 3792ms
+ GET /manifest.webmanifest 200 in 81ms
+ GET /manifest.webmanifest 200 in 29ms
+ GET /api/youtube?action=live 200 in 168ms
+ GET /nbcfc-cares 200 in 258ms
+ GET /manifest.webmanifest 200 in 74ms
+ ○ Compiling /resources ...
+ ✓ Compiled /resources in 2.1s (1634 modules)
+ GET /resources 200 in 3314ms
+ ✓ Compiled /manifest.webmanifest in 148ms (910 modules)
+ GET /manifest.webmanifest 200 in 323ms
+ GET /manifest.webmanifest 200 in 687ms
+ ✓ Compiled in 3.7s (1648 modules)
+ GET /resources 200 in 2120ms
+ GET /nbcfc-cares 200 in 1876ms
+ GET /resources 200 in 207ms
+ GET /nbcfc-cares 200 in 185ms
+ ✓ Compiled /manifest.webmanifest in 188ms (910 modules)
+ GET /manifest.webmanifest 200 in 366ms
+ GET /manifest.webmanifest 200 in 25ms
+ GET /resources 200 in 1238ms
+ GET /manifest.webmanifest 200 in 126ms
+ ✓ Compiled in 2.5s (1661 modules)
+ GET /resources 200 in 298ms
+ GET /nbcfc-cares 200 in 300ms
+ ✓ Compiled /manifest.webmanifest in 193ms (910 modules)
+ GET /manifest.webmanifest 200 in 452ms
+ GET /manifest.webmanifest 200 in 26ms
+ GET /resources 200 in 1242ms
+ GET /resources 200 in 91ms
+ GET /resources 200 in 1195ms
+ GET /manifest.webmanifest 200 in 62ms
+ ✓ Compiled in 1172ms (759 modules)
+ GET /resources 200 in 165ms
+ GET /resources 200 in 31ms
+ GET /manifest.webmanifest 200 in 41ms
+ GET /manifest.webmanifest 200 in 36ms
+ GET /resources 200 in 987ms
+ GET /manifest.webmanifest 200 in 107ms
+ ✓ Compiled in 2.8s (1634 modules)
+ GET /resources 200 in 1621ms
+ GET /resources 200 in 40ms
+ GET /resources 200 in 34ms
+ GET /resources 200 in 23ms
+ ✓ Compiled /manifest.webmanifest in 217ms (910 modules)
+ GET /manifest.webmanifest 200 in 373ms
+ GET /manifest.webmanifest 200 in 34ms
+Image with src "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_1200/v1756124306/1E6A9198_dpbrnd.webp" has a "loader" property that does not implement width. Please implement it or use the "unoptimized" property instead.
+Read more: https://nextjs.org/docs/messages/next-image-missing-loader-width
+Image with src "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_1200/v1773232878/518306714_1117486480404083_228670603915786544_n_fvmkgp.jpg" has a "loader" property that does not implement width. Please implement it or use the "unoptimized" property instead.
+Read more: https://nextjs.org/docs/messages/next-image-missing-loader-width
+ GET / 200 in 1123ms
+ GET /manifest.webmanifest 200 in 46ms
+ ⚠ Cross origin request detected from 127.0.0.1 to /_next/* resource. In a future major version of Next.js, you will need to explicitly configure "allowedDevOrigins" in next.config to allow this.
+Read more: https://nextjs.org/docs/app/api-reference/config/next-config-js/allowedDevOrigins
+ ○ Compiling /api/youtube ...
+ ✓ Compiled /api/youtube in 4.4s (1993 modules)
+ GET /api/youtube?action=live 200 in 4773ms
+ GET /resources 200 in 2385ms
+ GET /manifest.webmanifest 200 in 42ms
+ GET /resources 200 in 5229ms
+ GET /manifest.webmanifest 200 in 2765ms
+ GET /resources 200 in 575ms
+ GET /manifest.webmanifest 200 in 49ms
+[?25h

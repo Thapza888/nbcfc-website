@@ -84,27 +84,41 @@ export default function Resources() {
   const [showVideoModal, setShowVideoModal] = useState(false);
   const [activeEvangelizeVideo, setActiveEvangelizeVideo] = useState(null);
 
+  // Week of Prayer — Morning Prayer registration
+  const [showPrayerModal, setShowPrayerModal] = useState(false);
+  const [prayerStatus, setPrayerStatus] = useState('idle'); // idle | submitting | success | error
+  const [prayerError, setPrayerError] = useState('');
+  const [zoomLinks, setZoomLinks] = useState([]);
+  const [prayerForm, setPrayerForm] = useState({
+    firstName: '',
+    lastName: '',
+    email: '',
+    cellphone: '',
+    website: '', // honeypot
+  });
+
   // Ref to the "How to Evangelize" section so we can scroll to it from elsewhere.
   const evangelizeRef = useRef(null);
 
   useEffect(() => { setMounted(true); }, []);
 
   useEffect(() => {
-    document.body.style.overflow = (showImageModal || showVideoModal || activeEvangelizeVideo) ? 'hidden' : '';
+    document.body.style.overflow = (showImageModal || showVideoModal || activeEvangelizeVideo || showPrayerModal) ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };
-  }, [showImageModal, showVideoModal, activeEvangelizeVideo]);
+  }, [showImageModal, showVideoModal, activeEvangelizeVideo, showPrayerModal]);
 
   // Esc closes whichever modal is open
   useEffect(() => {
     const onKey = (e) => {
       if (e.key !== 'Escape') return;
-      if (activeEvangelizeVideo) setActiveEvangelizeVideo(null);
+      if (showPrayerModal) setShowPrayerModal(false);
+      else if (activeEvangelizeVideo) setActiveEvangelizeVideo(null);
       else if (showVideoModal) setShowVideoModal(false);
       else if (showImageModal) setShowImageModal(false);
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [activeEvangelizeVideo, showImageModal, showVideoModal]);
+  }, [activeEvangelizeVideo, showImageModal, showVideoModal, showPrayerModal]);
 
   const handleSaveImage = useCallback(() => {
     const a = document.createElement('a');
@@ -118,6 +132,91 @@ export default function Resources() {
     a.href = '/New%20Invite%20Video.mp4';
     a.download = 'New Invite Video.mp4';
     a.click();
+  }, []);
+
+  // ── Week of Prayer — Morning Prayer registration ──
+  const openPrayerModal = useCallback(() => {
+    setPrayerForm({ firstName: '', lastName: '', email: '', cellphone: '', website: '' });
+    setPrayerStatus('idle');
+    setPrayerError('');
+    setZoomLinks([]);
+    setShowPrayerModal(true);
+  }, []);
+
+  const closePrayerModal = useCallback(() => {
+    setShowPrayerModal(false);
+    // Reset after the exit animation finishes so the next open starts clean.
+    setTimeout(() => {
+      setPrayerStatus('idle');
+      setPrayerError('');
+      setZoomLinks([]);
+    }, 300);
+  }, []);
+
+  const handlePrayerChange = useCallback((e) => {
+    const { name, value } = e.target;
+    setPrayerForm((prev) => ({ ...prev, [name]: value }));
+  }, []);
+
+  const handlePrayerSubmit = useCallback(async (e) => {
+    e.preventDefault();
+    setPrayerError('');
+    setPrayerStatus('submitting');
+
+    try {
+      const res = await fetch('/api/prayer-registration', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(prayerForm),
+      });
+      const data = await res.json().catch(() => null);
+
+      if (!res.ok || !data?.success) {
+        setPrayerError(data?.error || 'Something went wrong. Please try again.');
+        setPrayerStatus('error');
+        return;
+      }
+
+      setZoomLinks(Array.isArray(data.zoomLinks) ? data.zoomLinks : []);
+      setPrayerStatus('success');
+    } catch {
+      setPrayerError('Network error. Please check your connection and try again.');
+      setPrayerStatus('error');
+    }
+  }, [prayerForm]);
+
+  // Copy a Zoom link to the clipboard, with a brief "Copied!" confirmation.
+  const [copiedLink, setCopiedLink] = useState(null);
+  const copyTimerRef = useRef(null);
+
+  const handleCopyZoomLink = useCallback(async (link) => {
+    // Visual feedback first — always shows, even if clipboard access is blocked.
+    setCopiedLink(link.label);
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    copyTimerRef.current = setTimeout(() => setCopiedLink(null), 2000);
+
+    try {
+      await navigator.clipboard.writeText(link.url);
+    } catch {
+      try {
+        // Fallback for older browsers / non-secure contexts.
+        const el = document.createElement('textarea');
+        el.value = link.url;
+        el.style.position = 'fixed';
+        el.style.opacity = '0';
+        document.body.appendChild(el);
+        el.select();
+        document.execCommand('copy');
+        document.body.removeChild(el);
+      } catch {
+        // Clipboard unavailable entirely — the visible URL + Join button still help.
+      }
+    }
+  }, []);
+
+  // Clear the timer on unmount.
+  useEffect(() => () => {
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
   }, []);
 
   // Smooth-scroll the user from the Soul Winning card down to the video section.
@@ -262,6 +361,277 @@ export default function Resources() {
           </motion.div>
         </div>
       </section>
+
+      {/* ═══ WEEK OF PRAYER SCHEDULE ═══ */}
+      <section className="res-prayer" aria-labelledby="res-prayer-heading">
+        <div className="res-prayer__wrap">
+          <motion.div
+            className="res-prayer__header"
+            variants={fadeInUp}
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true }}
+          >
+            <span className="res-prayer__eyebrow">Pray First</span>
+            <h2 id="res-prayer-heading" className="res-prayer__title">Week of Prayer Schedule</h2>
+            <p className="res-prayer__dates">14–19 September</p>
+          </motion.div>
+
+          <motion.div
+            className="res-prayer__cards"
+            variants={staggerChildren}
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true, amount: 0.1 }}
+          >
+            {/* Morning Prayer — Zoom */}
+            <article className="res-prayer__card">
+              <span className="res-prayer__card-day">Monday to Friday</span>
+              <h3 className="res-prayer__card-title">Morning Prayer</h3>
+              <div className="res-prayer__card-time">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                06:30 AM – 07:00 AM
+              </div>
+              <span className="res-prayer__card-mode res-prayer__card-mode--online">Online via Zoom</span>
+              <p className="res-prayer__card-note">
+                Registration is required so we can send the Zoom details directly to those attending.
+              </p>
+              <button
+                type="button"
+                className="res-prayer__card-btn"
+                aria-label="Register for Morning Prayer on Zoom"
+                onClick={openPrayerModal}
+              >
+                Register
+              </button>
+            </article>
+
+            {/* Wednesday Evening — Prayer Rally */}
+            <article className="res-prayer__card">
+              <span className="res-prayer__card-day">Wednesday Evening</span>
+              <h3 className="res-prayer__card-title">Prayer Rally</h3>
+              <div className="res-prayer__card-time">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                07:00 PM
+              </div>
+              <span className="res-prayer__card-mode res-prayer__card-mode--person">In Person</span>
+              <p className="res-prayer__card-note">
+                Gather with us in person for a night of corporate prayer.
+              </p>
+            </article>
+
+            {/* Saturday Morning — Men's Prayer & Breakfast */}
+            <article className="res-prayer__card">
+              <span className="res-prayer__card-day">Saturday Morning</span>
+              <h3 className="res-prayer__card-title">Men's Prayer &amp; Breakfast</h3>
+              <div className="res-prayer__card-time">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" strokeLinecap="round" strokeLinejoin="round" /></svg>
+                08:00 AM
+              </div>
+              <span className="res-prayer__card-mode res-prayer__card-mode--person">In Person Only</span>
+              <p className="res-prayer__card-note">
+                Light breakfast snacks, coffee, and fellowship: 08:00 AM – 08:30 AM.
+                Prayer and devotional word: 08:30 AM – 09:30 AM.
+              </p>
+            </article>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* ═══ WEEK OF PRAYER — MORNING PRAYER REGISTRATION MODAL ═══ */}
+      <AnimatePresence>
+        {showPrayerModal && (
+          <motion.div
+            className="prayer-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="prayer-modal-title"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={closePrayerModal}
+          >
+            <motion.div
+              className="prayer-modal__card"
+              initial={{ opacity: 0, y: 24, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 16, scale: 0.97 }}
+              transition={{ duration: 0.25, ease: 'easeOut' }}
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                type="button"
+                className="prayer-modal__close"
+                aria-label="Close registration"
+                onClick={closePrayerModal}
+              >
+                <X size={20} strokeWidth={2} />
+              </button>
+
+              {prayerStatus === 'success' ? (
+                /* ── Success: Zoom links popup ── */
+                <div className="prayer-modal__success">
+                  <span className="prayer-modal__success-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><path d="M22 4 12 14.01l-3-3" /></svg>
+                  </span>
+                  <h3 id="prayer-modal-title" className="prayer-modal__success-title">You're registered!</h3>
+                  <p className="prayer-modal__success-text">
+                    Thank you for registering for Morning Prayer. Here are your Zoom details:
+                  </p>
+
+                  <div className="prayer-modal__zoom">
+                    {zoomLinks.length > 0 ? (
+                      zoomLinks.map((link, i) => (
+                        <div key={i} className="prayer-modal__zoom-card">
+                          <div className="prayer-modal__zoom-card-body">
+                            <span className="prayer-modal__zoom-label">{link.label}</span>
+                            <span className="prayer-modal__zoom-time">
+                              {link.meetingId ? `Meeting ID: ${link.meetingId} · ${link.time}` : link.time}
+                            </span>
+                            <span className="prayer-modal__zoom-url">{link.url}</span>
+                          </div>
+                          <div className="prayer-modal__zoom-actions">
+                            <button
+                              type="button"
+                              className="prayer-modal__copy-btn"
+                              aria-label={`Copy ${link.label} link`}
+                              onClick={() => handleCopyZoomLink(link)}
+                            >
+                              {copiedLink === link.label ? (
+                                <span className="prayer-modal__copy-copied">Copied!</span>
+                              ) : (
+                                <>
+                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
+                                  Copy
+                                </>
+                              )}
+                            </button>
+                            <a
+                              className="prayer-modal__zoom-open"
+                              href={link.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              Join Zoom
+                            </a>
+                          </div>
+                        </div>
+                      ))
+                    ) : (
+                      <p className="prayer-modal__zoom-pending">
+                        Zoom details will be emailed to you shortly. Watch your inbox.
+                      </p>
+                    )}
+                  </div>
+
+                  <button
+                    type="button"
+                    className="prayer-modal__done"
+                    onClick={closePrayerModal}
+                  >
+                    Done
+                  </button>
+                </div>
+              ) : (
+                /* ── Form ── */
+                <div className="prayer-modal__form-wrap">
+                  <span className="prayer-modal__eyebrow">Morning Prayer · Online via Zoom</span>
+                  <h3 id="prayer-modal-title" className="prayer-modal__title">Register</h3>
+                  <p className="prayer-modal__sub">
+                    Enter your details below. The Zoom link will appear right here after you register.
+                  </p>
+
+                  <form className="prayer-modal__form" onSubmit={handlePrayerSubmit} noValidate>
+                    <div className="prayer-modal__row">
+                      <div className="prayer-modal__field">
+                        <label htmlFor="prayer-firstName">Name</label>
+                        <input
+                          id="prayer-firstName"
+                          name="firstName"
+                          type="text"
+                          autoComplete="given-name"
+                          placeholder="Your name"
+                          value={prayerForm.firstName}
+                          onChange={handlePrayerChange}
+                          required
+                        />
+                      </div>
+                      <div className="prayer-modal__field">
+                        <label htmlFor="prayer-lastName">Surname</label>
+                        <input
+                          id="prayer-lastName"
+                          name="lastName"
+                          type="text"
+                          autoComplete="family-name"
+                          placeholder="Your surname"
+                          value={prayerForm.lastName}
+                          onChange={handlePrayerChange}
+                          required
+                        />
+                      </div>
+                    </div>
+
+                    <div className="prayer-modal__field">
+                      <label htmlFor="prayer-email">Email</label>
+                      <input
+                        id="prayer-email"
+                        name="email"
+                        type="email"
+                        autoComplete="email"
+                        placeholder="you@example.com"
+                        value={prayerForm.email}
+                        onChange={handlePrayerChange}
+                        required
+                      />
+                    </div>
+
+                    <div className="prayer-modal__field">
+                      <label htmlFor="prayer-cellphone">Cellphone</label>
+                      <input
+                        id="prayer-cellphone"
+                        name="cellphone"
+                        type="tel"
+                        autoComplete="tel"
+                        placeholder="071 234 5678"
+                        value={prayerForm.cellphone}
+                        onChange={handlePrayerChange}
+                        required
+                      />
+                    </div>
+
+                    {/* Honeypot — hidden from humans, traps bots */}
+                    <div className="prayer-modal__honeypot" aria-hidden="true">
+                      <label htmlFor="prayer-website">Website</label>
+                      <input
+                        id="prayer-website"
+                        name="website"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={prayerForm.website}
+                        onChange={handlePrayerChange}
+                      />
+                    </div>
+
+                    {prayerStatus === 'error' && (
+                      <p className="prayer-modal__error" role="alert">{prayerError}</p>
+                    )}
+
+                    <button
+                      type="submit"
+                      className="prayer-modal__submit"
+                      disabled={prayerStatus === 'submitting'}
+                    >
+                      {prayerStatus === 'submitting' ? 'Registering…' : 'Register'}
+                    </button>
+                  </form>
+                </div>
+              )}
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* ═══ HOW TO EVANGELIZE ═══ */}
       <section ref={evangelizeRef} className="res-evangelize">

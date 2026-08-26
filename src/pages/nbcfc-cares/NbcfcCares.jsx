@@ -9,18 +9,21 @@ const CARE_LINKS = [
         description: 'Share your prayer needs and let our team pray with you.',
         href: 'https://nbcfc.churchcenter.com/people/forms/146048',
         buttonLabel: 'Submit a Prayer Request',
+        image: 'https://res.cloudinary.com/drto6ifro/image/upload/q_auto:good,f_auto,w_600,c_fill,g_auto,ar_4:3/v1787665843/617355068_1271086311710765_2122453219748853760_n_vdgjm2.jpg',
     },
     {
         title: 'Pastoral Care Request',
         description: 'Need a pastor to pray with you? Send us a request and we will reach out.',
         href: 'https://nbcfc.churchcenter.com/people/forms/358816',
         buttonLabel: 'Request Pastoral Care',
+        image: 'https://res.cloudinary.com/drto6ifro/image/upload/q_auto:good,f_auto,w_600,c_fill,g_auto,ar_4:3/v1787666296/711631883_1380591424093586_7211694038475310171_n_sl3z4v.jpg',
     },
     {
         title: 'Welfare Request',
         description: 'If you or your family need practical support, submit a welfare request.',
         href: 'https://nbcfc.churchcenter.com/people/forms/693056',
         buttonLabel: 'Submit Welfare Request',
+        image: 'https://res.cloudinary.com/drto6ifro/image/upload/q_auto:good,f_auto,w_600,c_fill,g_auto,ar_4:3/v1787666422/486825604_10067863886561399_785189235181790526_n_g5gszz.jpg',
     },
 ];
 
@@ -30,113 +33,134 @@ const ACTION_LINKS = [
         description: 'Keep your contact and family information current with us.',
         href: 'https://nbcfc.churchcenter.com/people/forms/229113',
         buttonLabel: 'Update Your Details',
+        image: 'https://res.cloudinary.com/dzqygyvhx/image/upload/q_auto:good,f_auto,w_700,c_fill,g_auto,ar_4:5/v1787676705/769131198_2522723451538283_5005629643142223836_n_blhboq.jpg',
     },
     {
         title: 'Legacy Team Sign Up',
         description: 'Join our Legacy Team and help shape the next generation.',
         href: 'https://nbcfc.churchcenter.com/people/forms/1167472',
         buttonLabel: 'Join the Legacy Team',
+        image: 'https://res.cloudinary.com/dzqygyvhx/image/upload/q_auto:good,f_auto,w_700,c_fill,g_auto,ar_4:5/v1787728729/589558188_1229392672546796_5891631827946332705_n_mtn7cq.jpg',
     },
     {
         title: 'Share Your Story',
         description: 'Tell us how God is moving in your life so we can celebrate with you.',
         href: 'https://nbcfc.churchcenter.com/people/forms/786174',
         buttonLabel: 'Share Your Story',
+        image: 'https://res.cloudinary.com/dzqygyvhx/image/upload/q_auto:good,f_auto,w_700,c_fill,g_auto,ar_4:5/v1787729383/674195704_1345877227565006_6379486805084568981_n_v7uzhj.jpg',
     },
 ];
 
 export default function NbcfcCares() {
     return (
         <div className="nbcfc-cares">
-            {/* Hero Section */}
+            {/* ── Hero: editorial split ── */}
             <section className="nbcfc-cares__hero" aria-label="NBCFC Cares">
-                <div className="nbcfc-cares__hero-bg">
-                    <img
-                        src="https://res.cloudinary.com/dzqygyvhx/image/upload/v1773230004/593607741_1235676475251749_3402250734083814410_n_ufx3pz.jpg"
-                        alt="NBCFC Community"
-                        className="nbcfc-cares__hero-img"
-                        loading="eager"
-                        decoding="async"
-                    />
-                    <div className="nbcfc-cares__hero-overlay" />
-                </div>
-
-                <div className="nbcfc-cares__hero-content">
-                    <span className="nbcfc-cares__hero-eyebrow">
-                        NBCFC Cares
-                    </span>
-                    <h1 className="nbcfc-cares__hero-title">We're here to help.</h1>
-                    <p className="nbcfc-cares__hero-subtitle">
-                        Life can be challenging — we want you to know you don't have to walk through it alone. Choose a form below to connect with our team.
-                    </p>
+                <div className="nbcfc-cares__hero-inner">
+                    <div className="nbcfc-cares__hero-copy">
+                        <span className="nbcfc-cares__hero-eyebrow">NBCFC Cares</span>
+                        <h1 className="nbcfc-cares__hero-title">We're here to help.</h1>
+                        <p className="nbcfc-cares__hero-subtitle">
+                            Life can be challenging — we want you to know you don't have to walk through it alone. Choose a form below to connect with our team.
+                        </p>
+                        <a href="#care-support" className="nbcfc-cares__hero-cta">
+                            Find Support
+                        </a>
+                    </div>
+                    <div className="nbcfc-cares__hero-media">
+                        <div className="nbcfc-cares__hero-media-frame">
+                            <img
+                                src="https://res.cloudinary.com/drto6ifro/image/upload/q_auto:good,f_auto,w_1000,c_limit/v1787665495/592452945_1235676521918411_1724630355065820412_n_mokuhn.jpg"
+                                alt="NBCFC Cares community"
+                                className="nbcfc-cares__hero-media-img"
+                                loading="eager"
+                                decoding="async"
+                            />
+                        </div>
+                    </div>
                 </div>
             </section>
 
-            {/* Care Support Section */}
-            <section className="nbcfc-cares__section" aria-labelledby="nbcfc-cares-support-title">
+            {/* ── Care Support: numbered editorial list ── */}
+            <section id="care-support" className="nbcfc-cares__section" aria-labelledby="nbcfc-cares-support-title">
                 <div className="nbcfc-cares__container">
                     <div className="nbcfc-cares__section-header">
                         <span className="nbcfc-cares__section-eyebrow">Support</span>
                         <h2 id="nbcfc-cares-support-title" className="nbcfc-cares__section-title">
                             Request prayer or care
-
                         </h2>
-                        <span className="nbcfc-cares__accent-line" />
                         <p className="nbcfc-cares__section-intro">
                             Our pastoral team and volunteers are ready to pray for you, provide encouragement, and support your practical needs.
                         </p>
                     </div>
 
-                    <div className="nbcfc-cares__cards">
-                        {CARE_LINKS.map((card) => (
-                            <article key={card.title} className="nbcfc-cares__card">
-                                <div className="nbcfc-cares__card-body">
-                                    <h3 className="nbcfc-cares__card-title">{card.title}</h3>
-                                    <p className="nbcfc-cares__card-text">{card.description}</p>
-                                    <a
-                                        href={card.href}
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        className="nbcfc-cares__card-btn"
-                                        aria-label={card.buttonLabel}
-                                    >
-                                        {card.buttonLabel}
-                                    </a>
+                    <div className="nbcfc-cares__list">
+                        {CARE_LINKS.map((item) => (
+                            <article key={item.title} className="nbcfc-cares__list-row">
+                                <span className="nbcfc-cares__list-mark" aria-hidden="true" />
+                                <div className="nbcfc-cares__list-media">
+                                    {item.image ? (
+                                        <img src={item.image} alt={item.title} className="nbcfc-cares__list-img" loading="lazy" decoding="async" />
+                                    ) : (
+                                        <div className="nbcfc-cares__list-placeholder" />
+                                    )}
                                 </div>
+                                <div className="nbcfc-cares__list-body">
+                                    <h3 className="nbcfc-cares__list-title">{item.title}</h3>
+                                    <p className="nbcfc-cares__list-text">{item.description}</p>
+                                </div>
+                                <a
+                                    href={item.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="nbcfc-cares__list-btn"
+                                    aria-label={item.buttonLabel}
+                                >
+                                    <span>{item.buttonLabel}</span>
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                        <path d="M5 12h14M12 5l7 7-7 7" />
+                                    </svg>
+                                </a>
                             </article>
                         ))}
                     </div>
                 </div>
             </section>
 
-            {/* Stay Connected Section */}
-            <section className="nbcfc-cares__section" aria-labelledby="nbcfc-cares-action-title">
+            {/* ── Stay Connected: bento grid ── */}
+            <section className="nbcfc-cares__section nbcfc-cares__section--bento" aria-labelledby="nbcfc-cares-action-title">
                 <div className="nbcfc-cares__container">
                     <div className="nbcfc-cares__section-header">
                         <span className="nbcfc-cares__section-eyebrow">Stay Connected</span>
                         <h2 id="nbcfc-cares-action-title" className="nbcfc-cares__section-title">
                             Keep your information up to date
                         </h2>
-                        <span className="nbcfc-cares__accent-line" />
                         <p className="nbcfc-cares__section-intro">
                             Make sure we have the best way to stay in touch — whether it's for updates, invitations, or caring support.
                         </p>
                     </div>
 
-                    <div className="nbcfc-cares__cards">
-                        {ACTION_LINKS.map((card) => (
-                            <article key={card.title} className="nbcfc-cares__card">
-                                <div className="nbcfc-cares__card-body">
-                                    <h3 className="nbcfc-cares__card-title">{card.title}</h3>
-                                    <p className="nbcfc-cares__card-text">{card.description}</p>
+                    <div className="nbcfc-cares__bento">
+                        {ACTION_LINKS.map((item, i) => (
+                            <article key={item.title} className={`nbcfc-cares__bento-tile nbcfc-cares__bento-tile--${i + 1}`}>
+                                <div className="nbcfc-cares__bento-media">
+                                    {item.image ? (
+                                        <img src={item.image} alt={item.title} className="nbcfc-cares__bento-img" loading="lazy" decoding="async" />
+                                    ) : (
+                                        <div className="nbcfc-cares__bento-placeholder" />
+                                    )}
+                                </div>
+                                <div className="nbcfc-cares__bento-body">
+                                    <h3 className="nbcfc-cares__bento-title">{item.title}</h3>
+                                    <p className="nbcfc-cares__bento-text">{item.description}</p>
                                     <a
-                                        href={card.href}
+                                        href={item.href}
                                         target="_blank"
                                         rel="noopener noreferrer"
-                                        className="nbcfc-cares__card-btn"
-                                        aria-label={card.buttonLabel}
+                                        className="nbcfc-cares__bento-btn"
+                                        aria-label={item.buttonLabel}
                                     >
-                                        {card.buttonLabel}
+                                        {item.buttonLabel}
                                     </a>
                                 </div>
                             </article>
@@ -145,7 +169,7 @@ export default function NbcfcCares() {
                 </div>
             </section>
 
-            {/* CTA Banner */}
+            {/* ── CTA Banner ── */}
             <div className="nbcfc-cares__container">
                 <div className="nbcfc-cares__cta">
                     <div className="nbcfc-cares__cta-content">

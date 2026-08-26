@@ -24,7 +24,7 @@ const HERO_IMAGE = 'https://images.squarespace-cdn.com/content/66866fed2ede463b0
 const FALLBACK_IMAGE = 'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/ff8c2cf3-913b-4bf7-baeb-1958d23656fe/logo_brand_500x500_transparent.png?content-type=image%2Fpng';
 
 // Church News video: set to a YouTube URL or video ID (e.g. 'https://youtu.be/VIDEO_ID' or 'VIDEO_ID'). Set to empty string to hide.
-const CHURCH_NEWS_VIDEO_URL = 'https://youtu.be/aGCKwyg1Ytg';
+const CHURCH_NEWS_VIDEO_URL = 'https://youtu.be/TxrRADs8uKc';
 // Thumbnail for Church News: leave empty to use YouTube thumbnail, or set to a custom image URL.
 const CHURCH_NEWS_THUMBNAIL_URL = '';
 // Freshness label shown beside the Church News headline.

@@ -340,7 +340,7 @@ function KidsChurchSurveyForm() {
         <div className="series-survey-panel">
           {/* Hero */}
           <div className="series-survey-hero">
-            <div className="series-survey-eyebrow">NBCFC KIDS CHURCH</div>
+            <div className="series-survey-eyebrow">NBCFC KIDS</div>
             <h1 className="series-survey-title">
               <span className="series-survey-title-main">Parent Feedback</span>
               <span className="series-survey-title-sub">Kids Church Survey</span>
