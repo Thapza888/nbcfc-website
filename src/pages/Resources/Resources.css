@@ -311,7 +311,7 @@
 /* ── Card thumbnail (replaces accent strip) ── */
 .res-card__thumb {
   position: relative;
-  aspect-ratio: 16 / 9;
+  height: 200px;
   flex-shrink: 0;
   overflow: hidden;
   z-index: 2;

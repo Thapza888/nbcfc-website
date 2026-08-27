@@ -22,7 +22,7 @@ const cardReveal = {
 };
 
 /* ─── Scheduled release card ─── */
-function ScheduledCard({ releaseDate, pdfPath, title, description, downloadLabel, onMouseMove, onMouseLeave, thumbnail }) {
+function ScheduledCard({ releaseDate, pdfPath, title, description, downloadLabel, onMouseMove, onMouseLeave, thumbnail, thumbPosition = 'center', thumbAspect }) {
   const [isReleased, setIsReleased] = useState(false);
 
   useEffect(() => {
@@ -43,11 +43,12 @@ function ScheduledCard({ releaseDate, pdfPath, title, description, downloadLabel
       onMouseLeave={onMouseLeave}
     >
       {thumbnail ? (
-        <div className="res-card__thumb">
+        <div className="res-card__thumb" style={thumbAspect ? { aspectRatio: thumbAspect } : undefined}>
           <img
             src={thumbnail}
             alt=""
             className="res-card__thumb-img"
+            style={{ objectPosition: thumbPosition }}
             loading="lazy"
             width={640}
             height={360}
@@ -337,12 +338,13 @@ export default function Resources() {
             {/* Sermon Notes — The Key to a Victorious Life — Part 2 — Scheduled Release */}
             {(activeFilter === 'All' || activeFilter === 'Sermon Notes') && (
             <ScheduledCard
-              releaseDate={new Date('2026-08-23T07:00:00')}
-              pdfPath="/The%20Key%20to%20a%20Victorious%20Life%20-%20Part%202.pdf"
-              title="The Key to a Victorious Life Part 2"
-              description="Continue the journey — discover how to live from the victory Jesus purchased for you, with discussion questions for your small group."
+              releaseDate={new Date('2026-08-30T07:00:00')}
+              pdfPath="/The%20Key%20to%20a%20Victorious%20Life%20-%20Part%203.pdf"
+              title="The Key to a Victorious Life Part 3"
+              description="Continue the journey — go deeper into the victory Jesus purchased for you, with discussion questions for your small group."
               downloadLabel="Download discussion guide"
-              thumbnail="https://i.ytimg.com/vi/K48TCsAWUT8/maxresdefault.jpg"
+              thumbnail="https://res.cloudinary.com/dsl64np2w/image/upload/v1787834868/tinywow_WhatsApp_Image_2026-08-27_at_09.14.02_91494899_pmyq8m.png"
+              thumbPosition="center 52%"
               onMouseMove={handleCardMouseMove}
               onMouseLeave={handleCardMouseLeave}
             />
@@ -361,6 +363,7 @@ export default function Resources() {
                   src="https://res.cloudinary.com/dsl64np2w/image/upload/v1787830998/702305776_1368782115274517_6735185517877019673_n_zalhvn.jpg"
                   alt=""
                   className="res-card__thumb-img"
+                  style={{ objectPosition: 'center 55%' }}
                   loading="lazy"
                   width={640}
                   height={360}
@@ -402,6 +405,7 @@ export default function Resources() {
                   src="/you%20are%20invited.jpg"
                   alt=""
                   className="res-card__thumb-img"
+                  style={{ objectPosition: 'center 35%' }}
                   loading="lazy"
                   width={640}
                   height={360}

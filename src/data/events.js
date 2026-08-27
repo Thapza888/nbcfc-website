@@ -434,6 +434,24 @@ export const events = [
     image:
       'https://res.cloudinary.com/drto6ifro/image/upload/v1787041079/418_ad_21-08-26_fb_-_text_removed_m5gvsv.jpg',
   },
+  {
+    id: '418-youth-nights-2026-09-04',
+    name: '418 Youth Nights',
+    slug: '418-youth-nights-2026-09-04',
+    date: '2026-09-04',
+    time: '7:00 PM',
+    timeShort: '7:00 PM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: '418-youth',
+    badge: 'in-person',
+    ctaText: 'Learn more',
+    registerUrl: '',
+    linkHref: '/youth',
+    description:
+      'No Youth on 28 August due to the Heartbeat Women\u2019s Conference. We resume Friday 4 September 2026 at 7:00 PM at NBCFC \u2014 see you there, 418!',
+    image:
+      'https://res.cloudinary.com/dsl64np2w/image/upload/v1787834960/WhatsApp_Image_2026-08-27_at_09.14.01_f4pbe0.jpg',
+  },
 ];
 
 // March 2026 calendar key dates for the calendar strip (Growth Track excluded – see /growth-track)
