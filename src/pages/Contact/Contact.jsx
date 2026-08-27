@@ -83,7 +83,7 @@ const Contact = () => {
       </section>
 
       {/* Contact Info */}
-      <section className="contact-info">
+      <section className="contact-info" id="contact-details">
         <div className="container">
           <div className="info-grid">
             <div className="info-card">
