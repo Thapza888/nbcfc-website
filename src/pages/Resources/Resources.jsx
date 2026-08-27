@@ -358,7 +358,7 @@ export default function Resources() {
             >
               <div className="res-card__thumb">
                 <img
-                  src={youtubeThumbnail('04iFttWbVYQ')}
+                  src="https://res.cloudinary.com/dsl64np2w/image/upload/v1787830998/702305776_1368782115274517_6735185517877019673_n_zalhvn.jpg"
                   alt=""
                   className="res-card__thumb-img"
                   loading="lazy"
@@ -432,7 +432,8 @@ export default function Resources() {
         </div>
       </section>
 
-      {/* ═══ WEEK OF PRAYER SCHEDULE ═══ */}
+      {/* ═══ WEEK OF PRAYER SCHEDULE ═══ — hidden for now (Thapza, 2026-08-27) */}
+      {false && (
       <section className="res-prayer" aria-labelledby="res-prayer-heading">
         <div className="res-prayer__wrap">
           <motion.div
@@ -507,6 +508,7 @@ export default function Resources() {
           </motion.div>
         </div>
       </section>
+      )}
 
       {/* ═══ WEEK OF PRAYER — MORNING PRAYER REGISTRATION MODAL ═══ */}
       <AnimatePresence>
