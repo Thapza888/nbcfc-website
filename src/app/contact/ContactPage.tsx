@@ -115,7 +115,7 @@ export default function ContactPage() {
                 </section>
 
                 <div className="contact__container">
-                    <section className="contact__section contact__section--split">
+                    <section className="contact__section contact__section--split" id="contact-details">
                         <div className="contact__split-grid contact__split-grid--modern">
                             
                             {/* Left Column: Form */}
