@@ -436,9 +436,17 @@ export default function Resources() {
         </div>
       </section>
 
-      {/* ═══ WEEK OF PRAYER SCHEDULE ═══ — hidden for now (Thapza) */}
+      {/* ═══ WEEK OF PRAYER SCHEDULE ═══ */}
       {false && (
       <section className="res-prayer" aria-labelledby="res-prayer-heading">
+        <div className="res-prayer__banner">
+          <img
+            src="/wop-banner.png"
+            alt="Week of Prayer"
+            className="res-prayer__banner-img"
+            loading="lazy"
+          />
+        </div>
         <div className="res-prayer__wrap">
           <motion.div
             className="res-prayer__header"
@@ -447,7 +455,6 @@ export default function Resources() {
             whileInView="animate"
             viewport={{ once: true }}
           >
-            <span className="res-prayer__eyebrow">Pray First</span>
             <h2 id="res-prayer-heading" className="res-prayer__title">Week of Prayer Schedule</h2>
             <p className="res-prayer__dates">14–19 September</p>
           </motion.div>
@@ -461,11 +468,10 @@ export default function Resources() {
           >
             {/* Morning Prayer — Zoom */}
             <article className="res-prayer__card">
-              <span className="res-prayer__card-day">Monday to Friday</span>
               <h3 className="res-prayer__card-title">Morning Prayer</h3>
-              <div className="res-prayer__card-time">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                06:30 AM – 07:00 AM
+              <div className="res-prayer__card-pill">
+                <span className="res-prayer__card-pill-day">Monday to Friday</span>
+                <span className="res-prayer__card-pill-time">06:30 AM – 07:00 AM</span>
               </div>
               <span className="res-prayer__card-mode res-prayer__card-mode--online">Online via Zoom</span>
               <p className="res-prayer__card-note">
@@ -483,11 +489,10 @@ export default function Resources() {
 
             {/* Wednesday Evening — Prayer Rally */}
             <article className="res-prayer__card">
-              <span className="res-prayer__card-day">Wednesday Evening</span>
               <h3 className="res-prayer__card-title">Prayer Rally</h3>
-              <div className="res-prayer__card-time">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                07:00 PM
+              <div className="res-prayer__card-pill">
+                <span className="res-prayer__card-pill-day">Wednesday Evening</span>
+                <span className="res-prayer__card-pill-time">07:00 PM</span>
               </div>
               <span className="res-prayer__card-mode res-prayer__card-mode--person">In Person</span>
               <p className="res-prayer__card-note">
@@ -497,11 +502,10 @@ export default function Resources() {
 
             {/* Saturday Morning — Men's Prayer & Breakfast */}
             <article className="res-prayer__card">
-              <span className="res-prayer__card-day">Saturday Morning</span>
               <h3 className="res-prayer__card-title">Men's Prayer &amp; Breakfast</h3>
-              <div className="res-prayer__card-time">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><circle cx="12" cy="12" r="10" /><path d="M12 6v6l4 2" strokeLinecap="round" strokeLinejoin="round" /></svg>
-                08:00 AM
+              <div className="res-prayer__card-pill">
+                <span className="res-prayer__card-pill-day">Saturday Morning</span>
+                <span className="res-prayer__card-pill-time">08:00 AM</span>
               </div>
               <span className="res-prayer__card-mode res-prayer__card-mode--person">In Person Only</span>
               <p className="res-prayer__card-note">

@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { sermonThumbnailAlt } from '../../lib/image-alt';
 import './LatestMessage.css';
 
-const PREFERRED_LATEST_VIDEO_ID = 'K48TCsAWUT8';
+const PREFERRED_LATEST_VIDEO_ID = 'tZGnRv5hGXo';
 
 const PLACEHOLDER_THUMB =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'%3E%3Crect fill='%23e5e7eb' width='640' height='360'/%3E%3C/svg%3E";
@@ -48,11 +48,11 @@ function getThumbnailCandidates(video) {
 
 const LATEST_SERMON = {
   id: PREFERRED_LATEST_VIDEO_ID,
-  title: 'The Key to a Victorious Life | Part 2 | Pastor Nicky van der Westhuizen',
+  title: 'Sunday Celebration | NBCFC',
   description: '',
-  publishedAt: '2026-08-23',
-  videoUrl: 'https://youtu.be/K48TCsAWUT8',
-  thumbnail: 'https://i.ytimg.com/vi/K48TCsAWUT8/maxresdefault.jpg',
+  publishedAt: '2026-08-26',
+  videoUrl: 'https://youtu.be/tZGnRv5hGXo',
+  thumbnail: 'https://i.ytimg.com/vi/tZGnRv5hGXo/maxresdefault.jpg',
 };
 
 export default function LatestMessage() {
