@@ -17,6 +17,12 @@ const POPUP_SCHEDULE = {
 };
 
 /**
+ * Master switch — Heartbeat Women's Conference (28–29 Aug 2026) is over.
+ * Set to true to re-enable the popup for a future event.
+ */
+const POPUP_ENABLED = false;
+
+/**
  * Two popup variants. The active one is chosen client-side based on
  * POPUP_SCHEDULE.swapAt — before that timestamp the Heartbeat conference
  * variant shows; from that timestamp onward the Quarter 3 Small Groups
@@ -94,7 +100,8 @@ export default function HeartbeatPromoPopup({ delay = 5000 }) {
       : POPUP_VARIANTS.heartbeat;
   }, [isClient]);
 
-  if (!isClient || !visible) return null;
+  // Popup disabled — Heartbeat Women's Conference (28–29 Aug 2026) is over.
+  if (!POPUP_ENABLED || !isClient || !visible) return null;
 
   return (
     <div

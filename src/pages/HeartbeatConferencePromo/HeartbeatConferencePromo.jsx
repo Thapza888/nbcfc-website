@@ -206,11 +206,11 @@ export default function HeartbeatConferencePromo() {
               <span className="heartbeat-conference__title-script">Conference</span>
             </motion.h1>
             <motion.p className="heartbeat-conference__hero-dates" variants={fadeInUp}>
-              28 &amp; 29 August 2026 &middot; Fri 7:00 PM &amp; Sat 9:00 AM - 1:00 PM &middot; Registration required
+              Thank you for joining us &middot; 28 &amp; 29 August 2026
             </motion.p>
             <motion.p className="heartbeat-conference__lead" variants={fadeInUp}>
-              Join us for a powerful two-day gathering designed to awaken your spirit, align your heart with God&apos;s
-              rhythm, and connect with a community of women running after His presence.
+              Thank you for being part of a powerful two-day gathering that awakened our spirits, aligned our
+              hearts with God&apos;s rhythm, and connected us with a community of women running after His presence.
             </motion.p>
             <motion.p className="heartbeat-conference__venue-line" variants={fadeInUp}>
               NBCFC &middot; {HEARTBEAT_VENUE}
@@ -248,7 +248,7 @@ export default function HeartbeatConferencePromo() {
               </div>
               <div className="heartbeat-conference__meta-card heartbeat-conference__meta-card--soft">
                 <span className="heartbeat-conference__meta-label">Admission</span>
-                <span className="heartbeat-conference__meta-value">Free — registration required</span>
+                <span className="heartbeat-conference__meta-value">Free — thank you for joining us</span>
               </div>
             </motion.div>
           </motion.div>
@@ -321,7 +321,7 @@ export default function HeartbeatConferencePromo() {
               viewport={scrollRevealViewport}
               transition={{ duration: 0.5, delay: 0.2, ease: 'easeOut' }}
             >
-              <p className="heartbeat-conference__inline-cta-text">Ready to join us in August?</p>
+              <p className="heartbeat-conference__inline-cta-text">Relive the Heartbeat — thank you for being part of this season.</p>
               {/* Register button removed per request */}
             </motion.div>
           </div>
@@ -340,13 +340,13 @@ export default function HeartbeatConferencePromo() {
         <div className="container">
           <div className="heartbeat-conference__schedule-grid">
             <motion.div className="heartbeat-conference__schedule-intro" variants={fadeInLeft}>
-              <p className="heartbeat-conference__section-eyebrow">Gathering Times</p>
+              <p className="heartbeat-conference__section-eyebrow">Weekend Highlights</p>
               <h2 id="schedule-section-title" className="heartbeat-conference__section-title">
-                The Conference Schedule
+                A Heartbeat to Remember
               </h2>
               <p className="heartbeat-conference__schedule-text">
-                We have intentionally structured these two days to allow room for deep worship, life-giving teaching,
-                and personal ministry. Clear your calendar and join us for every session.
+                Over two days we gathered for deep worship, life-giving teaching, and personal ministry. Thank you for
+                making Heartbeat 2026 unforgettable.
               </p>
               <div className="heartbeat-conference__schedule-note">
                 <svg
@@ -364,7 +364,7 @@ export default function HeartbeatConferencePromo() {
                   />
                 </svg>
                 <span>
-                  We recommend arriving a few minutes early so you can get settled before each session begins.
+                  Keep an eye out for the next Heartbeat — we can&apos;t wait to see you again.
                 </span>
               </div>
             </motion.div>
@@ -387,7 +387,7 @@ export default function HeartbeatConferencePromo() {
                     <div className="heartbeat-conference__event-details">
                       <h4 className="heartbeat-conference__event-title">Friday Evening Session</h4>
                       <p className="heartbeat-conference__event-desc">
-                        Join us at NBCFC for worship, teaching, and an opening night together.
+                        We opened the conference together with worship, teaching, and an evening of ministry at NBCFC.
                       </p>
                     </div>
                   </motion.div>
@@ -411,7 +411,7 @@ export default function HeartbeatConferencePromo() {
                     <div className="heartbeat-conference__event-details">
                       <h4 className="heartbeat-conference__event-title">Saturday Morning Session</h4>
                       <p className="heartbeat-conference__event-desc">
-                        Return for a morning of worship, ministry, and encouragement as we close the conference together.
+                        We closed the conference with a morning of worship, ministry, and encouragement together.
                       </p>
                     </div>
                   </motion.div>
@@ -419,49 +419,6 @@ export default function HeartbeatConferencePromo() {
               </div>
             </motion.div>
           </div>
-        </div>
-      </motion.section>
-
-      {/* Watch Party CTA — Host a Heartbeat watch party */}
-      <motion.section
-        id="watch-party"
-        className="heartbeat-conference__watchparty-section"
-        aria-labelledby="watchparty-section-title"
-        variants={fadeInUp}
-        initial="initial"
-        whileInView="animate"
-        viewport={scrollRevealViewport}
-      >
-        <div className="container">
-          <motion.div
-            className="heartbeat-conference__watchparty-card"
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={scrollRevealViewport}
-            transition={{ duration: 0.7, ease: 'easeOut' }}
-          >
-            <div className="heartbeat-conference__watchparty-content">
-              <span className="heartbeat-conference__watchparty-eyebrow">Host a Watch Party</span>
-              <h2 id="watchparty-section-title" className="heartbeat-conference__watchparty-title">
-                Want to host or join a Heartbeat watch party?
-              </h2>
-              <p className="heartbeat-conference__watchparty-lead">
-                Gather your friends, family, or small group and experience Heartbeat together wherever you are.
-                Register as a host and we'll equip you with everything you need.
-              </p>
-              <a
-                href="https://heartbeat-port.vercel.app/"
-                className="heartbeat-conference__watchparty-btn"
-                target="_blank"
-                rel="noreferrer"
-              >
-                Sign up
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                  <path d="M7 17L17 7M17 7H8M17 7v9" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </a>
-            </div>
-          </motion.div>
         </div>
       </motion.section>
 

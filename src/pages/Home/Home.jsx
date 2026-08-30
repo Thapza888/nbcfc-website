@@ -147,31 +147,6 @@ function Home() {
       <LatestMessage />
       <Ministries />
 
-      {/* Heartbeat Watch Party — event CTA */}
-      <section className="home-heartbeat-watchparty" aria-labelledby="home-heartbeat-watchparty-title">
-        <div className="home-heartbeat-watchparty__card">
-          <div className="home-heartbeat-watchparty__content">
-            <span className="home-heartbeat-watchparty__eyebrow">Heartbeat Conference</span>
-            <h2 id="home-heartbeat-watchparty-title" className="home-heartbeat-watchparty__title">
-              Want to host or join a Heartbeat watch party?
-            </h2>
-            <p className="home-heartbeat-watchparty__lead">
-              Gather your friends, family, or small group and experience Heartbeat together wherever you are.
-              Register as a host and we'll equip you with everything you need.
-            </p>
-            <a
-              href="/heartbeat-conference-promo"
-              className="home-heartbeat-watchparty__btn"
-            >
-              Learn more
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
-                <path d="M7 17L17 7M17 7H8M17 7v9" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
-          </div>
-        </div>
-      </section>
-
       <GetInvolved />
       {popupReady ? (showHeartbeatPopup ? <HeartbeatPromoPopup /> : <PromoPopup />) : null}
     </div>

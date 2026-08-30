@@ -436,7 +436,7 @@ export default function Resources() {
         </div>
       </section>
 
-      {/* ═══ WEEK OF PRAYER SCHEDULE ═══ — hidden for now (Thapza, 2026-08-27) */}
+      {/* ═══ WEEK OF PRAYER SCHEDULE ═══ — hidden for now (Thapza) */}
       {false && (
       <section className="res-prayer" aria-labelledby="res-prayer-heading">
         <div className="res-prayer__wrap">
