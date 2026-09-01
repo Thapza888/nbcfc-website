@@ -322,7 +322,7 @@ function KidsChurchSurveyForm() {
             <RadioGroup
               label="Child's Age Group"
               name="childAgeGroup"
-              options={['3–4', '4–5', '5–6', '7–8', '10–12']}
+              options={['3-4 years', '5-6 years', '7-8 years', '9-12 years']}
               value={form.childAgeGroup}
               onChange={(v) => update('childAgeGroup', v)}
             />

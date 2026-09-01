@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Play, Clock, User, X, Youtube } from 'lucide-react';
+import { Play, Clock, User, X, Youtube, MapPin, ArrowUpRight } from 'lucide-react';
 import LatestMessage from '../../components/LatestMessage/LatestMessage';
 import { evangelizeVideos, youtubeThumbnail } from '../../data/evangelizeVideos';
 import './Resources.css';
@@ -204,40 +204,6 @@ export default function Resources() {
     }
   }, [prayerForm]);
 
-  // Copy a Zoom link to the clipboard, with a brief "Copied!" confirmation.
-  const [copiedLink, setCopiedLink] = useState(null);
-  const copyTimerRef = useRef(null);
-
-  const handleCopyZoomLink = useCallback(async (link) => {
-    // Visual feedback first — always shows, even if clipboard access is blocked.
-    setCopiedLink(link.label);
-    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-    copyTimerRef.current = setTimeout(() => setCopiedLink(null), 2000);
-
-    try {
-      await navigator.clipboard.writeText(link.url);
-    } catch {
-      try {
-        // Fallback for older browsers / non-secure contexts.
-        const el = document.createElement('textarea');
-        el.value = link.url;
-        el.style.position = 'fixed';
-        el.style.opacity = '0';
-        document.body.appendChild(el);
-        el.select();
-        document.execCommand('copy');
-        document.body.removeChild(el);
-      } catch {
-        // Clipboard unavailable entirely — the visible URL + Join button still help.
-      }
-    }
-  }, []);
-
-  // Clear the timer on unmount.
-  useEffect(() => () => {
-    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
-  }, []);
-
   // Smooth-scroll the user from the Soul Winning card down to the video section.
   const scrollToEvangelize = useCallback(() => {
     evangelizeRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -437,8 +403,7 @@ export default function Resources() {
       </section>
 
       {/* ═══ WEEK OF PRAYER SCHEDULE ═══ */}
-      {false && (
-      <section className="res-prayer" aria-labelledby="res-prayer-heading">
+      <section id="week-of-prayer" className="res-prayer" aria-labelledby="res-prayer-heading" style={{ scrollMarginTop: '90px' }}>
         <div className="res-prayer__banner">
           <img
             src="/wop-banner.png"
@@ -468,55 +433,89 @@ export default function Resources() {
           >
             {/* Morning Prayer — Zoom */}
             <article className="res-prayer__card">
-              <h3 className="res-prayer__card-title">Morning Prayer</h3>
-              <div className="res-prayer__card-pill">
-                <span className="res-prayer__card-pill-day">Monday to Friday</span>
-                <span className="res-prayer__card-pill-time">06:30 AM – 07:00 AM</span>
+              <div className="res-prayer__card-body">
+                <h3 className="res-prayer__card-title">Morning Prayer</h3>
+                <div className="res-prayer__card-pill">
+                  <span className="res-prayer__card-pill-day">Monday to Friday</span>
+                  <span className="res-prayer__card-pill-time">06:30 AM – 07:00 AM</span>
+                </div>
+                <p className="res-prayer__card-note">
+                  Registration is required so we can send the Zoom details directly to those attending.
+                </p>
+                <button
+                  type="button"
+                  className="res-prayer__card-cta"
+                  aria-label="Register for Morning Prayer on Zoom"
+                  onClick={openPrayerModal}
+                >
+                  Register <ArrowUpRight size={16} strokeWidth={2.4} aria-hidden="true" />
+                </button>
               </div>
-              <span className="res-prayer__card-mode res-prayer__card-mode--online">Online via Zoom</span>
-              <p className="res-prayer__card-note">
-                Registration is required so we can send the Zoom details directly to those attending.
-              </p>
-              <button
-                type="button"
-                className="res-prayer__card-btn"
-                aria-label="Register for Morning Prayer on Zoom"
-                onClick={openPrayerModal}
-              >
-                Register
-              </button>
+              <div
+                className="res-prayer__card-media"
+                style={{ backgroundImage: "url('/wop-morning.gif')" }}
+                aria-hidden="true"
+              />
             </article>
 
             {/* Wednesday Evening — Prayer Rally */}
             <article className="res-prayer__card">
-              <h3 className="res-prayer__card-title">Prayer Rally</h3>
-              <div className="res-prayer__card-pill">
-                <span className="res-prayer__card-pill-day">Wednesday Evening</span>
-                <span className="res-prayer__card-pill-time">07:00 PM</span>
+              <div className="res-prayer__card-body">
+                <h3 className="res-prayer__card-title">Prayer Rally</h3>
+                <div className="res-prayer__card-pill">
+                  <span className="res-prayer__card-pill-day">Wednesday Evening</span>
+                  <span className="res-prayer__card-pill-time">07:00 PM</span>
+                </div>
+                <p className="res-prayer__card-note">
+                  Gather with us in person for a night of corporate prayer.
+                </p>
+                <p className="res-prayer__card-address">
+                  <MapPin size={15} strokeWidth={2} aria-hidden="true" />
+                  5 Huckleberry Road, Freeway Park, Boksburg, 1459, South Africa
+                </p>
               </div>
-              <span className="res-prayer__card-mode res-prayer__card-mode--person">In Person</span>
-              <p className="res-prayer__card-note">
-                Gather with us in person for a night of corporate prayer.
-              </p>
+              <div
+                className="res-prayer__card-media"
+                style={{ backgroundImage: "url('/wop-rally.gif')" }}
+                aria-hidden="true"
+              />
             </article>
 
             {/* Saturday Morning — Men's Prayer & Breakfast */}
             <article className="res-prayer__card">
-              <h3 className="res-prayer__card-title">Men's Prayer &amp; Breakfast</h3>
-              <div className="res-prayer__card-pill">
-                <span className="res-prayer__card-pill-day">Saturday Morning</span>
-                <span className="res-prayer__card-pill-time">08:00 AM</span>
+              <div className="res-prayer__card-body">
+                <h3 className="res-prayer__card-title">Men's Prayer &amp; Breakfast</h3>
+                <div className="res-prayer__card-pill">
+                  <span className="res-prayer__card-pill-day">Saturday Morning</span>
+                  <span className="res-prayer__card-pill-time">08:00 AM</span>
+                </div>
+                <p className="res-prayer__card-note">
+                  Light breakfast snacks, coffee, and fellowship: 08:00 AM – 08:30 AM.
+                  Prayer and devotional word: 08:30 AM – 09:30 AM.
+                </p>
+                <p className="res-prayer__card-address">
+                  <MapPin size={15} strokeWidth={2} aria-hidden="true" />
+                  5 Huckleberry Road, Freeway Park, Boksburg, 1459, South Africa
+                </p>
+                <a
+                  href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=qwciFJArS0uKbHgkJ4xjR58RQVtWu3pIqmseB_gsX51UMjlLMVFHNDIxVEVLQ1ZINVJPVVRZOTBVMC4u&route=shorturl"
+                  className="res-prayer__card-cta"
+                  aria-label="Register for Men's Prayer & Breakfast"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Register <ArrowUpRight size={16} strokeWidth={2.4} aria-hidden="true" />
+                </a>
               </div>
-              <span className="res-prayer__card-mode res-prayer__card-mode--person">In Person Only</span>
-              <p className="res-prayer__card-note">
-                Light breakfast snacks, coffee, and fellowship: 08:00 AM – 08:30 AM.
-                Prayer and devotional word: 08:30 AM – 09:30 AM.
-              </p>
+              <div
+                className="res-prayer__card-media"
+                style={{ backgroundImage: "url('/wop-mens.gif')" }}
+                aria-hidden="true"
+              />
             </article>
           </motion.div>
         </div>
       </section>
-      )}
 
       {/* ═══ WEEK OF PRAYER — MORNING PRAYER REGISTRATION MODAL ═══ */}
       <AnimatePresence>
@@ -550,60 +549,19 @@ export default function Resources() {
               </button>
 
               {prayerStatus === 'success' ? (
-                /* ── Success: Zoom links popup ── */
+                /* ── Success: Zoom details sent by email ── */
                 <div className="prayer-modal__success">
                   <span className="prayer-modal__success-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><path d="M22 4 12 14.01l-3-3" /></svg>
                   </span>
                   <h3 id="prayer-modal-title" className="prayer-modal__success-title">You're registered!</h3>
                   <p className="prayer-modal__success-text">
-                    Thank you for registering for Morning Prayer. Here are your Zoom details:
+                    Thank you for registering for Morning Prayer. Your Zoom details have been
+                    emailed to <strong>{prayerForm.email}</strong> — please check your inbox.
                   </p>
-
-                  <div className="prayer-modal__zoom">
-                    {zoomLinks.length > 0 ? (
-                      zoomLinks.map((link, i) => (
-                        <div key={i} className="prayer-modal__zoom-card">
-                          <div className="prayer-modal__zoom-card-body">
-                            <span className="prayer-modal__zoom-label">{link.label}</span>
-                            <span className="prayer-modal__zoom-time">
-                              {link.meetingId ? `Meeting ID: ${link.meetingId} · ${link.time}` : link.time}
-                            </span>
-                            <span className="prayer-modal__zoom-url">{link.url}</span>
-                          </div>
-                          <div className="prayer-modal__zoom-actions">
-                            <button
-                              type="button"
-                              className="prayer-modal__copy-btn"
-                              aria-label={`Copy ${link.label} link`}
-                              onClick={() => handleCopyZoomLink(link)}
-                            >
-                              {copiedLink === link.label ? (
-                                <span className="prayer-modal__copy-copied">Copied!</span>
-                              ) : (
-                                <>
-                                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" /></svg>
-                                  Copy
-                                </>
-                              )}
-                            </button>
-                            <a
-                              className="prayer-modal__zoom-open"
-                              href={link.url}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                            >
-                              Join Zoom
-                            </a>
-                          </div>
-                        </div>
-                      ))
-                    ) : (
-                      <p className="prayer-modal__zoom-pending">
-                        Zoom details will be emailed to you shortly. Watch your inbox.
-                      </p>
-                    )}
-                  </div>
+                  <p className="prayer-modal__zoom-pending">
+                    If you don't see the email, check your spam or junk folder.
+                  </p>
 
                   <button
                     type="button"

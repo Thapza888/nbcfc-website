@@ -1444,9 +1444,7 @@
 
 .res-prayer {
   padding: 0 0 clamp(3rem, 6vw, 5rem);
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.58) 0%, rgba(255, 255, 255, 0.55) 100%),
-    url('/wop-praying-bg.jpg') center / cover no-repeat;
+  background: transparent;
 }
 
 .res-prayer__banner {
@@ -1491,8 +1489,9 @@
 
 .res-prayer__dates {
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(1rem, 2vw, 1.2rem);
-  font-weight: 700;
+  font-size: clamp(1.4rem, 3vw, 2.2rem);
+  font-weight: 800;
+  letter-spacing: -0.01em;
   color: var(--nbcfc-primary, #458787);
   margin: 0;
 }
@@ -1501,147 +1500,163 @@
 .res-prayer__cards {
   display: flex;
   flex-direction: column;
-  gap: 1.25rem;
+  gap: 1.5rem;
 }
 
+/* ── Split card: content left + full-bleed image right (VOUS layout, NBCFC brand) ── */
 .res-prayer__card {
   position: relative;
   display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: clamp(1.75rem, 3.5vw, 2.5rem) clamp(1.5rem, 4vw, 3rem);
-  border-radius: 40px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.38) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.6);
-  box-shadow:
-    0 10px 40px rgba(10, 25, 35, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.25);
-  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s ease, box-shadow 0.3s ease;
+  align-items: stretch;
+  overflow: hidden;
+  border-radius: 32px;
+  background: #ffffff;
+  border: 1px solid #e2e8e8;
+  box-shadow: 0 12px 40px rgba(10, 25, 35, 0.12);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
 }
 
 .res-prayer__card:hover {
   transform: translateY(-4px);
-  border-color: rgba(255, 255, 255, 0.9);
-  box-shadow:
-    0 24px 55px rgba(10, 25, 35, 0.18),
-    inset 0 1px 0 rgba(255, 255, 255, 0.85),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.3);
+  box-shadow: 0 24px 55px rgba(10, 25, 35, 0.18);
+}
+
+.res-prayer__card-body {
+  position: relative;
+  z-index: 1;
+  flex: 1.25;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(1.75rem, 3.5vw, 3rem);
+}
+
+.res-prayer__card-media {
+  flex: 1;
+  align-self: stretch;
+  min-height: 284px;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-color: #d9e0d8;
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.res-prayer__card:hover .res-prayer__card-media {
+  transform: scale(1.04);
 }
 
 .res-prayer__card-title {
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(1.5rem, 3vw, 1.9rem);
+  font-size: clamp(1.5rem, 3.2vw, 2.1rem);
   font-weight: 800;
   letter-spacing: -0.01em;
   color: #0f172a;
-  margin: 0 0 1rem;
+  margin: 0 0 1.1rem;
+  line-height: 1.12;
 }
 
-/* Day | Time split pill — VOUS signature, on brand */
+/* Day | Time split pill — VOUS layout, NBCFC brand colors */
 .res-prayer__card-pill {
   display: inline-flex;
   align-items: stretch;
   border: 1px solid rgba(15, 23, 42, 0.18);
   border-radius: 40px;
   overflow: hidden;
-  margin-bottom: 1.1rem;
-  background: rgba(255, 255, 255, 0.35);
+  margin-bottom: 1.25rem;
+  background: #ffffff;
 }
 
 .res-prayer__card-pill-day {
   display: flex;
   align-items: center;
-  padding: 0.65rem 1.4rem;
-  background: var(--nbcfc-primary, #458787);
+  padding: 0.6rem 1.3rem;
+  background: linear-gradient(135deg, #458787 0%, #5d9c7e 100%);
   color: #ffffff;
   font-family: 'Montserrat', sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 800;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   white-space: nowrap;
 }
 
 .res-prayer__card-pill-time {
   display: flex;
   align-items: center;
-  padding: 0.65rem 1.4rem;
+  padding: 0.6rem 1.3rem;
   color: #0f172a;
   font-family: 'Montserrat', sans-serif;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
   white-space: nowrap;
 }
 
-.res-prayer__card-mode {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.32rem 0.9rem;
-  border-radius: 999px;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 1rem;
-}
-
-.res-prayer__card-mode--online {
-  background: rgba(69, 135, 135, 0.12);
-  border: 1px solid rgba(69, 135, 135, 0.35);
-  color: var(--nbcfc-primary, #458787);
-}
-
-.res-prayer__card-mode--person {
-  background: rgba(69, 135, 135, 0.12);
-  border: 1px solid rgba(69, 135, 135, 0.35);
-  color: var(--nbcfc-primary, #458787);
-}
-
 .res-prayer__card-note {
+  font-family: 'Montserrat', sans-serif;
   font-size: 0.95rem;
   line-height: 1.7;
   color: rgba(15, 23, 42, 0.82);
-  margin: 0 0 1.75rem;
-  max-width: 60ch;
+  margin: 0 0 1.4rem;
+  max-width: 56ch;
 }
 
-.res-prayer__card-btn {
+.res-prayer__card-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin: 0 0 1.4rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  font-weight: 600;
+  color: rgba(15, 23, 42, 0.72);
+}
+
+.res-prayer__card-address svg {
+  flex-shrink: 0;
+  margin-top: 0.15rem;
+  color: var(--nbcfc-primary, #458787);
+}
+
+.res-prayer__card-cta {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  padding: 0.75rem 1.75rem;
-  border-radius: 999px;
-  background: linear-gradient(135deg, var(--nbcfc-primary, #458787) 0%, var(--nbcfc-secondary, #5d9c7e) 100%);
-  color: #ffffff;
+  gap: 0.45rem;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #0f172a;
   font-family: 'Montserrat', sans-serif;
-  font-size: 0.74rem;
+  font-size: 1rem;
   font-weight: 800;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  letter-spacing: 0.02em;
   text-decoration: none;
-  box-shadow: 0 6px 18px rgba(69, 135, 134, 0.3);
-  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+  transition: color 0.25s ease;
 }
 
-.res-prayer__card-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(69, 135, 134, 0.4);
+.res-prayer__card-cta svg {
+  transition: transform 0.3s ease;
+}
+
+.res-prayer__card-cta:hover {
+  color: var(--nbcfc-primary, #458787);
+}
+
+.res-prayer__card-cta:hover svg {
+  transform: translate(3px, -3px);
 }
 
 /* Light theme — keep brand cards consistent */
 .light .res-prayer {
-  background:
-    linear-gradient(rgba(255, 255, 255, 0.64) 0%, rgba(255, 255, 255, 0.6) 100%),
-    url('/wop-praying-bg.jpg') center / cover no-repeat;
+  background: linear-gradient(rgba(255, 255, 255, 0.64) 0%, rgba(255, 255, 255, 0.6) 100%);
 }
 
 .light .res-prayer__card {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0.38) 100%);
-  border-color: rgba(255, 255, 255, 0.6);
-  box-shadow:
-    0 10px 40px rgba(10, 25, 35, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  background: #ffffff;
+  border-color: #e2e8e8;
 }
 
 .light .res-prayer__title {
@@ -1654,11 +1669,11 @@
 
 .light .res-prayer__card-pill {
   border-color: rgba(15, 23, 42, 0.18);
-  background: rgba(255, 255, 255, 0.35);
+  background: #ffffff;
 }
 
 .light .res-prayer__card-pill-day {
-  background: var(--nbcfc-primary, #458787);
+  background: linear-gradient(135deg, #458787 0%, #5d9c7e 100%);
   color: #ffffff;
 }
 
@@ -1671,9 +1686,10 @@
 }
 
 /* Responsive */
-@media (max-width: 640px) {
+@media (max-width: 680px) {
   .res-prayer__wrap { padding-left: 1rem; padding-right: 1rem; }
-  .res-prayer__card { border-radius: 28px; }
+  .res-prayer__card { flex-direction: column-reverse; border-radius: 26px; }
+  .res-prayer__card-media { min-height: 220px; }
   .res-prayer__card-pill-day,
   .res-prayer__card-pill-time { padding: 0.55rem 1rem; font-size: 0.72rem; }
 }

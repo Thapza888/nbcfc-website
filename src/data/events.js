@@ -452,6 +452,23 @@ export const events = [
     image:
       'https://res.cloudinary.com/dsl64np2w/image/upload/v1787834960/WhatsApp_Image_2026-08-27_at_09.14.01_f4pbe0.jpg',
   },
+  {
+    id: 'growth-track-become-member-2026-09-06',
+    name: 'Growth Track — Become a Member',
+    slug: 'growth-track-become-member-2026-09-06',
+    date: '2026-09-06',
+    time: '8:30 AM · 10:30 AM · 5:00 PM',
+    timeShort: '8:30 AM',
+    location: '',
+    category: 'growth-track',
+    badge: 'in-person',
+    ctaText: 'Learn more',
+    registerUrl: '',
+    linkHref: '/growth-track',
+    description:
+      'Growth Track — Become a Member. Join us Sunday 6 September 2026 at 8:30 AM, 10:30 AM, or 5:00 PM to take your next step and become a member at NBCFC.',
+    image: '/growth-track-members-sept.jpg',
+  },
 ];
 
 // March 2026 calendar key dates for the calendar strip (Growth Track excluded – see /growth-track)
@@ -538,6 +555,7 @@ export const august2026Calendar = [
 // September 2026 calendar key dates for the calendar strip
 export const september2026Calendar = [
   { date: '2026-09-06', title: 'Communion Sunday', times: ['8:30 AM', '10:30 AM'] },
+  { date: '2026-09-06', title: 'Growth Track', subtitle: 'Step 1 - Become a Member' },
   { date: '2026-09-14', title: 'Week of Prayer', subtitle: '14-18 September', times: ['6:30 AM - 7:00 AM'] },
   { date: '2026-09-15', title: 'Week of Prayer', subtitle: '14-18 September', times: ['6:30 AM - 7:00 AM'] },
   { date: '2026-09-16', title: 'Week of Prayer', subtitle: '14-18 September', times: ['6:30 AM - 7:00 AM'] },
