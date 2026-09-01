@@ -455,7 +455,19 @@ export default function Resources() {
                 className="res-prayer__card-media"
                 style={{ backgroundImage: "url('/wop-morning.gif')" }}
                 aria-hidden="true"
-              />
+              >
+                <video
+                  className="res-prayer__card-video"
+                  src="/wop-morning.mp4"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-hidden="true"
+                  tabIndex={-1}
+                />
+              </div>
             </article>
 
             {/* Wednesday Evening — Prayer Rally */}
@@ -478,7 +490,19 @@ export default function Resources() {
                 className="res-prayer__card-media"
                 style={{ backgroundImage: "url('/wop-rally.gif')" }}
                 aria-hidden="true"
-              />
+              >
+                <video
+                  className="res-prayer__card-video"
+                  src="/wop-rally.mp4"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-hidden="true"
+                  tabIndex={-1}
+                />
+              </div>
             </article>
 
             {/* Saturday Morning — Men's Prayer & Breakfast */}
@@ -511,7 +535,19 @@ export default function Resources() {
                 className="res-prayer__card-media"
                 style={{ backgroundImage: "url('/wop-mens.gif')" }}
                 aria-hidden="true"
-              />
+              >
+                <video
+                  className="res-prayer__card-video"
+                  src="/wop-mens.mp4"
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="metadata"
+                  aria-hidden="true"
+                  tabIndex={-1}
+                />
+              </div>
             </article>
           </motion.div>
         </div>

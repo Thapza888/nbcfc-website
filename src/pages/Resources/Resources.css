@@ -1547,6 +1547,16 @@
   transform: scale(1.04);
 }
 
+/* Video background for card media — covers the panel, autoplay/loop in JSX */
+.res-prayer__card-video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 284px;
+  object-fit: cover;
+  object-position: center;
+}
+
 .res-prayer__card-title {
   font-family: 'Montserrat', sans-serif;
   font-size: clamp(1.5rem, 3.2vw, 2.1rem);
