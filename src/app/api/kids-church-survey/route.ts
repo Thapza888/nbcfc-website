@@ -132,7 +132,7 @@ export async function POST(req: Request) {
           futureTopics: body.futureTopics ?? null,
           parentSupport: body.parentSupport ?? null,
           wantsResources: body.wantsResources ?? null,
-          resourceTypes: body.resourceTypes ?? null,
+          resourceTypes: Array.isArray(body.resourceTypes) ? body.resourceTypes : [],
           additionalComments: body.additionalComments ?? null,
           interestedInServing: body.interestedInServing ?? null,
           overallRating: body.overallRating ?? null,
