@@ -99,12 +99,6 @@ const INITIAL_FORM = {
   teamCommunication: null,
   doingWell: '',
   areasToImprove: '',
-  futureTopics: '',
-  parentSupport: '',
-  wantsResources: '',
-  resourceTypes: [],
-  additionalComments: '',
-  interestedInServing: '',
   overallRating: null,
 };
 
@@ -202,35 +196,6 @@ function RadioGroup({ label, name, options, value, onChange }) {
   );
 }
 
-function CheckboxGroup({ label, options, selected, onChange }) {
-  const toggle = (opt) => {
-    if (selected.includes(opt)) {
-      onChange(selected.filter((s) => s !== opt));
-    } else {
-      onChange([...selected, opt]);
-    }
-  };
-
-  return (
-    <div className="series-survey-qblock">
-      <label>{label}</label>
-      <div className="series-survey-options">
-        {options.map((opt) => (
-          <label key={opt}>
-            <input
-              type="checkbox"
-              checked={selected.includes(opt)}
-              onChange={() => toggle(opt)}
-              style={{ accentColor: 'var(--beyond-yellow)' }}
-            />
-            {opt}
-          </label>
-        ))}
-      </div>
-    </div>
-  );
-}
-
 function TextArea({ label, name, placeholder, value, onChange }) {
   return (
     <div className="series-survey-qblock">
@@ -277,7 +242,6 @@ function KidsChurchSurveyForm() {
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState('');
-  const [showResources, setShowResources] = useState(false);
 
   const update = (key, value) => {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -358,7 +322,7 @@ function KidsChurchSurveyForm() {
             <RadioGroup
               label="Child's Age Group"
               name="childAgeGroup"
-              options={['Toddler', 'Preschool', 'Foundation Phase', 'Intermediate Phase', 'Teen/Youth']}
+              options={['3–4', '4–5', '5–6', '7–8', '10–12']}
               value={form.childAgeGroup}
               onChange={(v) => update('childAgeGroup', v)}
             />
@@ -429,64 +393,6 @@ function KidsChurchSurveyForm() {
               placeholder="Tell us what we could do better..."
               value={form.areasToImprove}
               onChange={(v) => update('areasToImprove', v)}
-            />
-            <TextArea
-              label="What topics would you like us to teach or focus on in future lessons?"
-              name="futureTopics"
-              placeholder="Suggest topics for our teaching..."
-              value={form.futureTopics}
-              onChange={(v) => update('futureTopics', v)}
-            />
-
-            {/* ═══════ SECTION 4: PARENT PARTNERSHIP ═══════ */}
-            <SectionHeader title="Parent Partnership" />
-
-            <TextArea
-              label="How can we better support you in helping your child grow spiritually?"
-              name="parentSupport"
-              placeholder="Share how we can partner better with you..."
-              value={form.parentSupport}
-              onChange={(v) => update('parentSupport', v)}
-            />
-
-            <RadioGroup
-              label="Would you be interested in receiving additional faith-building resources for families?"
-              name="wantsResources"
-              options={['Yes', 'No']}
-              value={form.wantsResources}
-              onChange={(v) => {
-                update('wantsResources', v);
-                setShowResources(v === 'Yes');
-                if (v === 'No') update('resourceTypes', []);
-              }}
-            />
-
-            {showResources && (
-              <CheckboxGroup
-                label="What type of resources would be helpful?"
-                options={['Family Devotions', 'Worship Resources', 'Parenting Guidance', 'Prayer Resources', 'Bible Activities']}
-                selected={form.resourceTypes}
-                onChange={(v) => update('resourceTypes', v)}
-              />
-            )}
-
-            {/* ═══════ SECTION 5: FINAL THOUGHTS ═══════ */}
-            <SectionHeader title="Final Thoughts" />
-
-            <TextArea
-              label="Is there anything else you would like our Kids Church team to know?"
-              name="additionalComments"
-              placeholder="Any other thoughts or feedback..."
-              value={form.additionalComments}
-              onChange={(v) => update('additionalComments', v)}
-            />
-
-            <RadioGroup
-              label="Would you be interested in serving on our Kids Church Dream Team to make a difference in the lives of the next generation?"
-              name="interestedInServing"
-              options={['Yes', 'No']}
-              value={form.interestedInServing}
-              onChange={(v) => update('interestedInServing', v)}
             />
 
             <RatingScale

@@ -16,12 +16,6 @@ const FIELD_LABELS: Record<string, string> = {
   teamCommunication: 'Kids Church team communicates clearly (1-5)',
   doingWell: 'What we do particularly well',
   areasToImprove: 'Areas to improve on',
-  futureTopics: 'Topics for future lessons',
-  parentSupport: 'How we can better support you',
-  wantsResources: 'Would you like faith-building resources?',
-  resourceTypes: 'What type of resources?',
-  additionalComments: 'Anything else to share',
-  interestedInServing: 'Interested in serving on Dream Team?',
   overallRating: 'Overall Rating (1-5)',
 };
 
@@ -174,10 +168,12 @@ export async function POST(req: Request) {
       emailResult = await sendEmail({ to: recipient, subject, html, text });
 
       // CC developer
-      const devEmail = process.env.DEV_NOTIFY_EMAIL?.trim();
-      if (devEmail && devEmail.toLowerCase() !== recipient.toLowerCase()) {
+      // CC: dedicated survey CC first, then dev notify email as fallback
+      const ccEmail = process.env.KIDS_CHURCH_SURVEY_CC?.trim()
+        || process.env.DEV_NOTIFY_EMAIL?.trim();
+      if (ccEmail && ccEmail.toLowerCase() !== recipient.toLowerCase()) {
         await sendEmail({
-          to: devEmail,
+          to: ccEmail,
           subject: `[CC] ${subject}`,
           html,
           text,

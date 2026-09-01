@@ -662,7 +662,7 @@ export default function Header() {
               <div className="drawer__extras">
                 <a href="/nbcfc-cares" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><MessageCircle size={15} /> Prayer Request</a>
                 <a href="/privacy-policy" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><FileText size={15} /> Privacy Policy</a>
-                <a href="/kids-church-survey" className="drawer__extra-link" onClick={() => setMobileOpen(false)} style={{ display: 'none' }}><FileText size={15} /> Survey Closed</a>
+                <a href="/kids-church-survey" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><FileText size={15} /> Kids Church Survey</a>
                 <a href="/visit" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><MapPin size={15} /> Visit Us</a>
               </div>
 
