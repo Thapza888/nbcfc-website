@@ -17,14 +17,21 @@ const heroContentTransition = {
 };
 import { fetchEvents } from '../../lib/cms';
 import { useAnalytics } from '../../hooks/useAnalytics';
+import { useIsClient } from '../../hooks/useIsClient';
+import WeekOfPrayerSection from '../../components/WeekOfPrayerSection/WeekOfPrayerSection';
 import { EVENT_CATEGORIES, february2026Calendar, april2026Calendar, may2026Calendar, june2026Calendar, july2026Calendar, august2026Calendar, september2026Calendar, events as defaultEvents } from '../../data/events';
 
 const HERO_IMAGE = 'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/5b82b8ba-90ce-44b9-a38d-7c1e004edc5c/587985719_1228157499336980_4944276221889954886_n.jpg?content-type=image%2Fjpeg';
 
 const FALLBACK_IMAGE = 'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/ff8c2cf3-913b-4bf7-baeb-1958d23656fe/logo_brand_500x500_transparent.png?content-type=image%2Fpng';
 
-// Church News video: set to a YouTube URL or video ID (e.g. 'https://youtu.be/VIDEO_ID' or 'VIDEO_ID'). Set to empty string to hide.
-const CHURCH_NEWS_VIDEO_URL = 'https://youtu.be/cBhnA09ywOw';
+// Church News video — schedule-aware.
+// Before the go-live time we show CHURCH_NEWS_VIDEO_NOW; from that moment
+// onward we switch to CHURCH_NEWS_VIDEO_LIVE (the current week's live video).
+const CHURCH_NEWS_VIDEO_NOW = 'https://youtu.be/Cmx7DkM2AO8';
+const CHURCH_NEWS_VIDEO_LIVE = 'https://youtu.be/cBhnA09ywOw';
+// Sunday 6 September 2026, 7:00 AM SAST (UTC+2).
+const CHURCH_NEWS_GO_LIVE_AT = new Date('2026-09-06T05:00:00.000Z');
 // Thumbnail for Church News: leave empty to use YouTube thumbnail, or set to a custom image URL.
 const CHURCH_NEWS_THUMBNAIL_URL = '';
 // Freshness label shown beside the Church News headline.
@@ -273,6 +280,7 @@ function Events() {
       >
         <EventsChurchNews />
         <EventsUpcoming />
+        <WeekOfPrayerSection />
         <EventsCommunion />
         <EventsCalendarStrip />
         <EventsCta />
@@ -328,9 +336,18 @@ function EventsHero() {
 }
 
 function EventsChurchNews() {
+  const isClient = useIsClient();
   const [showVideo, setShowVideo] = useState(false);
   const [startTime, setStartTime] = useState(0);
-  const videoId = getYouTubeEmbedId(CHURCH_NEWS_VIDEO_URL);
+
+  // Resolve which video should be live based on the schedule.
+  // Resolve only on the client to avoid SSR/CSR hydration mismatch.
+  const videoUrl = isClient
+    ? (Date.now() >= CHURCH_NEWS_GO_LIVE_AT.getTime()
+        ? CHURCH_NEWS_VIDEO_LIVE
+        : CHURCH_NEWS_VIDEO_NOW)
+    : CHURCH_NEWS_VIDEO_NOW;
+  const videoId = getYouTubeEmbedId(videoUrl);
   
   // Re-generate embed URL when startTime or showVideo changes to allow jumping to timestamps
   const embedUrl = videoId

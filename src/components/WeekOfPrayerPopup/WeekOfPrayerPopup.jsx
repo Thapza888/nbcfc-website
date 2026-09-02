@@ -8,7 +8,7 @@ import './WeekOfPrayerPopup.css';
 /**
  * Week of Prayer homepage promo popup.
  * On click it navigates the user straight to the Week of Prayer section
- * on the Resources page (/#resources#week-of-prayer) and closes itself.
+ * on the Events page (/events#week-of-prayer) and closes itself.
  */
 const WOP_POPUP = {
   title: 'Week of Prayer',
@@ -16,7 +16,7 @@ const WOP_POPUP = {
   description:
     'Join us for a dedicated week of prayer. Morning Prayer on Zoom every weekday, Wednesday evening Prayer Rally, and Men\u2019s Prayer & Breakfast on Saturday.',
   image: '/wop-banner.png',
-  href: '/resources#week-of-prayer',
+  href: '/events#week-of-prayer',
   cta: 'See the Schedule',
 };
 
@@ -74,7 +74,6 @@ export default function WeekOfPrayerPopup({ delay = 2500 }) {
             className="wop-popup-image"
             loading="eager"
           />
-          <span className="wop-popup-badge">This Week</span>
         </div>
 
         <div className="wop-popup-body">

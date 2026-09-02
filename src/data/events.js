@@ -450,7 +450,7 @@ export const events = [
     description:
       'No Youth on 28 August due to the Heartbeat Women\u2019s Conference. We resume Friday 4 September 2026 at 7:00 PM at NBCFC \u2014 see you there, 418!',
     image:
-      'https://res.cloudinary.com/dsl64np2w/image/upload/v1787834960/WhatsApp_Image_2026-08-27_at_09.14.01_f4pbe0.jpg',
+      '/418-ad-04-09-26-cleaned-v2.jpg',
   },
   {
     id: 'growth-track-become-member-2026-09-06',
