@@ -666,8 +666,17 @@ function EventsUpcoming() {
 
   // Determine if we should show the featured spotlight (only on 'all' category and no search)
   const isDefaultState = category === 'all' && !searchQuery;
-  const featuredEvent = isDefaultState && displayItems.length > 0 ? displayItems[0] : null;
-  const gridItems = featuredEvent ? displayItems.slice(1) : displayItems;
+  // Feature the only result as a full-width spotlight so a single event never
+  // leaves an awkward gap in the grid; in default state, feature the first result.
+  const featuredEvent =
+    displayItems.length === 1
+      ? displayItems[0]
+      : isDefaultState && displayItems.length > 0
+        ? displayItems[0]
+        : null;
+  const gridItems = featuredEvent
+    ? displayItems.filter((ev) => ev.id !== featuredEvent.id)
+    : displayItems;
 
   return (
     <motion.section className="events__upcoming" variants={staggerContainer} initial="initial" whileInView="animate" viewport={{ once: true, margin: '-100px' }} aria-labelledby="upcoming-events-heading">
@@ -743,8 +752,8 @@ function EventsUpcoming() {
         )}
       </AnimatePresence>
 
-      {/* Grid Items */}
-      {gridItems.length === 0 ? (
+      {/* Grid Items — only render when there are events to show beyond the spotlight */}
+      {displayItems.length === 0 ? (
         <div className="events__empty">
           <div className="events__empty-icon">
             <EmptyCalendarIcon />
@@ -752,13 +761,13 @@ function EventsUpcoming() {
           <h3>No matching events found</h3>
           <p>Try adjusting your search or category filter to find what you're looking for.</p>
         </div>
-      ) : (
+      ) : gridItems.length > 0 ? (
         <div className="events__grid">
           {gridItems.map((ev, index) => (
             <EventCard key={ev.id} event={ev} index={index} />
           ))}
         </div>
-      )}
+      ) : null}
     </motion.section>
   );
 }
