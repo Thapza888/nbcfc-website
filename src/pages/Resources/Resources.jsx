@@ -236,16 +236,16 @@ export default function Resources() {
 
           <motion.div className="res-cards__grid" variants={staggerChildren} initial="initial" whileInView="animate" viewport={{ once: true, amount: 0.1 }}>
 
-            {/* Sermon Notes — The Key to a Victorious Life — Part 2 — Scheduled Release */}
+            {/* Sermon Notes — When His Presence Becomes Our Culture — Scheduled Release (Sun 6 Sep 7AM) */}
             {(activeFilter === 'All' || activeFilter === 'Sermon Notes') && (
             <ScheduledCard
-              releaseDate={new Date('2026-08-30T07:00:00')}
-              pdfPath="/The%20Key%20to%20a%20Victorious%20Life%20-%20Part%203.pdf"
-              title="The Key to a Victorious Life Part 3"
-              description="Continue the journey — go deeper into the victory Jesus purchased for you, with discussion questions for your small group."
+              releaseDate={new Date('2026-09-06T07:00:00')}
+              pdfPath="/When%20His%20Presence%20Becomes%20Our%20Culture%20-%20Discussion%20Guide.pdf"
+              title="When His Presence Becomes Our Culture"
+              description="Series: The Presence of God. When His Presence becomes our culture, the Word comes alive, grace is experienced, and we begin to expect the supernatural. Key text: Psalm 16:11."
               downloadLabel="Download discussion guide"
-              thumbnail="https://res.cloudinary.com/dsl64np2w/image/upload/v1787834868/tinywow_WhatsApp_Image_2026-08-27_at_09.14.02_91494899_pmyq8m.png"
-              thumbPosition="center 52%"
+              thumbnail="/presence-culture-thumb.jpg"
+              thumbPosition="center 30%"
               onMouseMove={handleCardMouseMove}
               onMouseLeave={handleCardMouseLeave}
             />
