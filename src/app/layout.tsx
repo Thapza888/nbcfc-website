@@ -58,6 +58,7 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
+        <script defer data-site="s7jdmasa" src="https://t.mcp-analytics.com/script.js" />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
