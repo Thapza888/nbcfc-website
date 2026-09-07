@@ -28,8 +28,8 @@ const FALLBACK_IMAGE = 'https://images.squarespace-cdn.com/content/66866fed2ede4
 // Church News video — schedule-aware.
 // Before the go-live time we show CHURCH_NEWS_VIDEO_NOW; from that moment
 // onward we switch to CHURCH_NEWS_VIDEO_LIVE (the current week's live video).
-const CHURCH_NEWS_VIDEO_NOW = 'https://youtu.be/Cmx7DkM2AO8';
-const CHURCH_NEWS_VIDEO_LIVE = 'https://youtu.be/cBhnA09ywOw';
+const CHURCH_NEWS_VIDEO_NOW = 'https://youtu.be/ZfsJhsowd3A';
+const CHURCH_NEWS_VIDEO_LIVE = 'https://youtu.be/ZfsJhsowd3A';
 // Sunday 6 September 2026, 7:00 AM SAST (UTC+2).
 const CHURCH_NEWS_GO_LIVE_AT = new Date('2026-09-06T05:00:00.000Z');
 // Thumbnail for Church News: leave empty to use YouTube thumbnail, or set to a custom image URL.

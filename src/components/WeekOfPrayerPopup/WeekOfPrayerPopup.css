@@ -32,7 +32,7 @@
   inset: -3px;
   z-index: -1;
   border-radius: 21px;
-  background: linear-gradient(135deg, #458787, #5d9c7e);
+  background: #458787;
   animation: wop-popup-pulse 2.2s ease-in-out infinite;
 }
 
@@ -138,7 +138,7 @@
   align-items: center;
   justify-content: center;
   gap: 0.45rem;
-  background: linear-gradient(135deg, #458787 0%, #5d9c7e 100%);
+  background: #458787;
   color: #ffffff;
   font-family: 'Montserrat', sans-serif;
   font-weight: 800;

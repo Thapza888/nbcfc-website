@@ -469,6 +469,23 @@ export const events = [
       'Growth Track — Become a Member. Join us Sunday 6 September 2026 at 8:30 AM, 10:30 AM, or 5:00 PM to take your next step and become a member at NBCFC.',
     image: '/growth-track-members-sept.jpg',
   },
+  {
+    id: 'growth-track-step-2-2026-09-13',
+    name: 'Growth Track — Step 2: Discover Your Design',
+    slug: 'growth-track-step-2-2026-09-13',
+    date: '2026-09-13',
+    time: '8:30 AM · 10:30 AM · 5:00 PM',
+    timeShort: '8:30 AM',
+    location: '',
+    category: 'growth-track',
+    badge: 'in-person',
+    ctaText: 'Learn more',
+    registerUrl: '',
+    linkHref: '/growth-track',
+    description:
+      'Growth Track Step 2 — Discover Your Design. Join us Sunday 13 September 2026 at 8:30 AM, 10:30 AM, or 5:00 PM as we discover how God has wired you for purpose.',
+    image: '/growth-track-step2-13sep.jpg',
+  },
 ];
 
 // March 2026 calendar key dates for the calendar strip (Growth Track excluded – see /growth-track)
