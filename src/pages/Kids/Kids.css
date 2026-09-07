@@ -1249,7 +1249,9 @@
 
 .kids-get-in-touch__actions {
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
+  gap: var(--kids-gap, 1rem);
 }
 
 @media (min-width: 768px) {

@@ -58,7 +58,9 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <script defer data-site="s7jdmasa" src="https://t.mcp-analytics.com/script.js" />
+        <Script id="mcpa-analytics" strategy="afterInteractive">
+          {`(function(){var s=document.createElement('script');s.async=true;s.dataset.site='s7jdmasa';s.src='https://t.mcp-analytics.com/script.js';document.head.appendChild(s);})();`}
+        </Script>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

@@ -388,6 +388,9 @@ export default function KidsPage() {
                                 <LegoButton size="lg" color="blue" href="/contact">
                                     Get in touch
                                 </LegoButton>
+                                <LegoButton size="lg" color="green" href="/kids-church-survey">
+                                    Kids Church Survey
+                                </LegoButton>
                             </div>
                         </div>
                     </motion.div>
