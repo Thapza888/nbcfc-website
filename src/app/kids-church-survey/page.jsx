@@ -37,8 +37,13 @@ const NBCFC_STYLE = `
   .kids-church-survey .series-survey-title-main {
     font-family: var(--font-montserrat), 'Montserrat', sans-serif;
     font-weight: 800;
+    font-size: clamp(1.6rem, 8vw, 3.25rem);
+    line-height: 1.12;
+    letter-spacing: 0.01em;
     color: #458787;
     text-shadow: 0 0 40px rgba(69,135,135,0.22);
+    max-width: 100%;
+    overflow-wrap: break-word;
   }
   .kids-church-survey .series-survey-qblock::before {
     background: #458787;
@@ -283,7 +288,7 @@ function KidsChurchSurveyForm() {
               <div className="series-survey-thankyou-icon" aria-hidden="true" style={{ background: 'var(--beyond-teal)' }}>
                 ✓
               </div>
-              <h2 style={{ color: 'var(--beyond-yellow)', fontFamily: 'var(--font-bebas-neue), Bebas Neue, Impact, sans-serif', fontSize: '2.5rem', textTransform: 'uppercase' }}>
+              <h2 style={{ color: 'var(--beyond-yellow)', fontFamily: 'var(--font-bebas-neue), Bebas Neue, Impact, sans-serif', fontSize: 'clamp(2rem, 9vw, 3.5rem)', textTransform: 'uppercase', lineHeight: 1.1, maxWidth: '100%', overflowWrap: 'break-word' }}>
                 Thank You!
               </h2>
               <p style={{ color: 'var(--beyond-muted)', maxWidth: '28rem', margin: '0.5rem auto', lineHeight: 1.6 }}>
