@@ -30,40 +30,6 @@ const BANKING = {
   reference: 'Name, Surname & Allocation',
 };
 
-/* Aligned with NBCFC 2025 Annual Report: Welfare & Outreach, Missions, Central Operations & Ministries, Facilities, Expansion/Building */
-const IMPACT_AREAS = [
-  {
-    label: 'Welfare & Outreach',
-    icon: 'globe',
-    description: 'Food relief, counselling, and practical care for families and individuals in crisis.',
-  },
-  {
-    label: 'Missions',
-    icon: 'globe',
-    description: 'Supporting local and international mission work, church plants, and outreach trips.',
-  },
-  {
-    label: 'Ministries',
-    icon: 'heart',
-    description: 'Resourcing worship, teaching, care, and support ministries that serve the church weekly.',
-  },
-  {
-    label: 'Youth & Kids',
-    icon: 'users',
-    description: 'Investing in next-generation gatherings, camps, curriculum, and safe environments.',
-  },
-  {
-    label: 'Facilities',
-    icon: 'building',
-    description: 'Maintaining and improving our campus so every service is safe, excellent, and welcoming.',
-  },
-  {
-    label: 'Building & Expansion',
-    icon: 'church',
-    description: 'Funding the Edgar Road property and future sites so more people can encounter Jesus.',
-  },
-];
-
 const QUICK_LINKS = [
   { label: 'About NBCFC', href: '/about' },
   { label: 'Events', href: '/events' },
@@ -117,7 +83,6 @@ const CONFESSIONS = [
 ];
 
 const GIVING_SECTION_IDS = [
-  { id: 'giving-impact', label: 'Where Giving Goes' },
   { id: 'giving-ways', label: 'Ways to Give' },
   { id: 'banking-details', label: 'Banking' },
   { id: 'give-online', label: 'Give Online' },
@@ -233,62 +198,6 @@ function Giving() {
         </nav>
 
         <div className="giving__container">
-          {/* Impact */}
-          <motion.section
-            id="giving-impact"
-            className="giving__section giving__section--impact"
-            aria-labelledby="giving-impact-title"
-            variants={fadeUp}
-            initial="initial"
-            whileInView="animate"
-            viewport={{ once: true, amount: 0.1 }}
-          >
-            <h2 id="giving-impact-title" className="giving__section-title giving__impact-title">Where Your Giving Goes</h2>
-            <span className="giving__accent-line giving__accent-line--center" aria-hidden="true" />
-            <p className="giving__section-intro giving__impact-intro">
-              Your giving supports welfare and outreach, missions, ministries, youth and kids, facilities, and our building and expansion—including the new property on Edgar Road, Eveleigh. Every seed matters; every cent has purpose. See our <a href={ANNUAL_REPORT_2025_URL} className="giving__impact-report-link" target="_blank" rel="noopener noreferrer">Annual Report</a> for the full financial breakdown.
-            </p>
-            <motion.ul
-              className="giving__impact-list"
-              initial="initial"
-              whileInView="animate"
-              viewport={{ once: true, amount: 0.2 }}
-              variants={{
-                animate: { transition: { staggerChildren: 0.08, delayChildren: 0.1 } },
-              }}
-            >
-              {IMPACT_AREAS.map(({ label, icon, description }) => (
-                <motion.li
-                  key={label}
-                  className="giving__impact-item"
-                  variants={fadeUp}
-                >
-                  <span className={`giving__impact-icon giving__impact-icon--${icon}`} aria-hidden="true">
-                    {icon === 'globe' && (
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10" /><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" /></svg>
-                    )}
-                    {icon === 'heart' && (
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" /></svg>
-                    )}
-                    {icon === 'users' && (
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" /><circle cx="9" cy="7" r="4" /><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75" /></svg>
-                    )}
-                    {icon === 'building' && (
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6M9 10h.01M15 10h.01M9 14h.01M15 14h.01M9 18h.01M15 18h.01" /></svg>
-                    )}
-                    {icon === 'church' && (
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 22v-4M14 22v-4M18 8V6a2 2 0 0 0-2-2H8a2 2 0 0 0-2 2v2M18 22H6a2 2 0 0 1-2-2V8M22 22v-6M4 22V8M12 2v4" /><path d="M12 12h.01" /></svg>
-                    )}
-                  </span>
-                  <div className="giving__impact-body">
-                    <span className="giving__impact-label">{label}</span>
-                    <p className="giving__impact-description">{description}</p>
-                  </div>
-                </motion.li>
-              ))}
-            </motion.ul>
-          </motion.section>
-
           {/* Ways to give */}
           <motion.section
             id="giving-ways"

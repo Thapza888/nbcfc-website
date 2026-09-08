@@ -24,8 +24,8 @@
   --giving-radius-md: 18px;
   --giving-radius-lg: 22px;
   --giving-radius-pill: 999px;
-  --giving-cta-gradient: linear-gradient(135deg, var(--nbcfc-primary) 0%, var(--nbcfc-light) 100%);
-  --giving-accent-gradient: linear-gradient(90deg, var(--nbcfc-primary), var(--nbcfc-light));
+  --giving-cta-gradient: var(--nbcfc-primary);
+  --giving-accent-gradient: var(--nbcfc-primary);
   --giving-shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.08);
   --giving-shadow-cta: 0 10px 28px color-mix(in srgb, var(--nbcfc-primary) 35%, transparent);
 }
@@ -1243,11 +1243,7 @@
 
 /* ── Scripture Verse ──────────────────────────────────────────── */
 .giving__section--verse {
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--nbcfc-primary) 7%, var(--card-bg)),
-    color-mix(in srgb, var(--nbcfc-light) 5%, var(--card-bg))
-  );
+  background: color-mix(in srgb, var(--nbcfc-primary) 7%, var(--card-bg));
   border: 1px solid color-mix(in srgb, var(--nbcfc-primary) 18%, var(--border-color));
   border-radius: var(--giving-radius-lg);
   padding: var(--giving-band-pad-block) var(--giving-band-pad-inline);
@@ -1489,9 +1485,5 @@
   box-shadow: 0 12px 36px rgba(69,135,135,0.1);
 }
 .light .giving__section--verse {
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--nbcfc-primary) 5%, var(--card-bg)),
-    color-mix(in srgb, var(--nbcfc-light) 4%, var(--card-bg))
-  );
+  background: color-mix(in srgb, var(--nbcfc-primary) 5%, var(--card-bg));
 }

@@ -22,7 +22,7 @@ const NBCFC_STYLE = `
       radial-gradient(560px 380px at 4% 88%, rgba(93,156,126,0.14), transparent 55%);
   }
   .kids-church-survey .series-survey-container {
-    background: linear-gradient(135deg, rgba(69,135,135,0.42) 0%, rgba(255,255,255,0.06) 42%, rgba(93,156,126,0.32) 100%);
+    background: rgba(69,135,135,0.22);
     box-shadow: 0 32px 80px rgba(0,0,0,0.55), 0 0 48px rgba(69,135,135,0.06);
   }
   .kids-church-survey .series-survey-eyebrow {
@@ -35,11 +35,13 @@ const NBCFC_STYLE = `
     box-shadow: 0 0 10px rgba(93,156,126,0.65);
   }
   .kids-church-survey .series-survey-title-main {
+    font-family: var(--font-montserrat), 'Montserrat', sans-serif;
+    font-weight: 800;
     color: #458787;
     text-shadow: 0 0 40px rgba(69,135,135,0.22);
   }
   .kids-church-survey .series-survey-qblock::before {
-    background: linear-gradient(180deg, #458787, #5d9c7e);
+    background: #458787;
   }
   .kids-church-survey .series-survey-options label:hover {
     border-color: rgba(69,135,135,0.4);
@@ -59,7 +61,7 @@ const NBCFC_STYLE = `
     box-shadow: 0 0 0 3px rgba(69,135,135,0.15);
   }
   .kids-church-survey .series-survey-submit button {
-    background: linear-gradient(135deg, #458787, #5d9c7e);
+    background: #458787;
     color: #fff;
   }
   .kids-church-survey .series-survey-submit button:hover {
