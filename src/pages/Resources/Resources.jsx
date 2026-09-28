@@ -36,14 +36,13 @@ function ScheduledCard({ releaseDate, pdfPath, title, description, downloadLabel
   const time = releaseDate.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true });
 
   return (
-    <motion.div
+    <div
       className="res-card"
-      variants={cardReveal}
       onMouseMove={onMouseMove}
       onMouseLeave={onMouseLeave}
     >
       {thumbnail ? (
-        <div className="res-card__thumb" style={thumbAspect ? { aspectRatio: thumbAspect } : undefined}>
+        <div className="res-card__thumb" style={thumbAspect ? { aspectRatio: thumbAspect, height: 'auto' } : undefined}>
           <img
             src={thumbnail}
             alt=""
@@ -88,11 +87,99 @@ function ScheduledCard({ releaseDate, pdfPath, title, description, downloadLabel
           </>
         )}
       </div>
-    </motion.div>
+    </div>
   );
 }
 
 const HERO_BG = 'https://res.cloudinary.com/drto6ifro/image/upload/v1784443594/742215293_27751653101190744_4317350788617782987_n_pmpvvx.jpg';
+
+/* ─── Evangelize card with resolution-probed thumbnail ───
+   YouTube serves HTTP 200 + a 120px grey placeholder when a tier is
+   missing, so onError alone cannot catch it. Probe best-first and step
+   down when the pixels prove the tier is absent. */
+const THUMB_TIERS = ['maxres', 'sd', 'hq', 'mq'];
+
+function useBestThumbnail(youtubeId) {
+  const [tierIndex, setTierIndex] = useState(0);
+
+  useEffect(() => {
+    setTierIndex(0);
+    if (!youtubeId) return;
+    let cancelled = false;
+
+    const probe = (i) => {
+      if (cancelled) return;
+      if (i >= THUMB_TIERS.length - 1) {
+        setTierIndex(THUMB_TIERS.length - 1);
+        return;
+      }
+      const img = new Image();
+      img.onload = () => {
+        if (cancelled) return;
+        if (img.naturalWidth <= 120) probe(i + 1);
+        else setTierIndex(i);
+      };
+      img.onerror = () => probe(i + 1);
+      img.src = youtubeThumbnail(youtubeId, THUMB_TIERS[i]);
+    };
+
+    probe(0);
+    return () => { cancelled = true; };
+  }, [youtubeId]);
+
+  return youtubeThumbnail(youtubeId, THUMB_TIERS[tierIndex]);
+}
+
+function EvangelizeCard({ video, onPlay }) {
+  const thumbSrc = useBestThumbnail(video.youtubeId);
+
+  return (
+    <motion.button
+      type="button"
+      className="res-vcard"
+      variants={cardReveal}
+      onClick={() => video.youtubeId && onPlay(video)}
+      aria-label={`Play ${video.title}`}
+      disabled={!video.youtubeId}
+    >
+      <div className="res-vcard__media">
+        {video.youtubeId ? (
+          <img
+            src={thumbSrc}
+            alt={video.title}
+            loading="lazy"
+          />
+        ) : (
+          <div className="res-vcard__placeholder">
+            <Play size={40} />
+          </div>
+        )}
+
+        <span className="res-vcard__play" aria-hidden="true">
+          <Play size={20} fill="currentColor" />
+        </span>
+
+        {video.duration && (
+          <span className="res-vcard__duration">
+            <Clock size={11} /> {video.duration}
+          </span>
+        )}
+      </div>
+
+      <div className="res-vcard__body">
+        <h3 className="res-vcard__title">{video.title}</h3>
+        {video.description && (
+          <p className="res-vcard__desc">{video.description}</p>
+        )}
+        {video.speaker && (
+          <span className="res-vcard__speaker">
+            <User size={12} /> {video.speaker}
+          </span>
+        )}
+      </div>
+    </motion.button>
+  );
+}
 
 export default function Resources() {
   const [mounted, setMounted] = useState(false);
@@ -187,6 +274,17 @@ export default function Resources() {
       {/* ═══ HERO ═══ */}
       <section className="res-hero">
         <div className="res-hero__img" style={{ backgroundImage: `url(${HERO_BG})` }} aria-hidden="true" />
+        <video
+          className="res-hero__video"
+          src="/res-hero.mp4"
+          poster="/res-hero-poster.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="auto"
+          aria-hidden="true"
+        />
         <div className="res-hero__shade" aria-hidden="true" />
         <div className="res-hero__cell">
           <h1 className="res-hero__title">Resources</h1>
@@ -234,18 +332,18 @@ export default function Resources() {
             ))}
           </motion.div>
 
-          <motion.div className="res-cards__grid" variants={staggerChildren} initial="initial" whileInView="animate" viewport={{ once: true, amount: 0.1 }}>
+          <div className="res-cards__grid">
 
-            {/* Sermon Notes — When His Presence Becomes Our Culture — Scheduled Release (Sun 6 Sep 7AM) */}
+            {/* Discussion Guide — Go Out and Compel Them to Come In (Luke 14:23) */}
             {(activeFilter === 'All' || activeFilter === 'Sermon Notes') && (
             <ScheduledCard
-              releaseDate={new Date('2026-09-06T07:00:00')}
-              pdfPath="/When%20His%20Presence%20Becomes%20Our%20Culture%20-%20Discussion%20Guide.pdf"
-              title="When His Presence Becomes Our Culture"
-              description="Series: The Presence of God. When His Presence becomes our culture, the Word comes alive, grace is experienced, and we begin to expect the supernatural. Key text: Psalm 16:11."
-              downloadLabel="Download discussion guide"
-              thumbnail="/presence-culture-thumb.jpg"
-              thumbPosition="center 30%"
+              releaseDate={new Date('2026-09-20T07:00:00')}
+              pdfPath="/Go%20Out%20and%20Compel%20Them%20to%20Come%20In%20-%20Discussion%20Notes.pdf"
+              title="Go Out and Compel Them to Come In"
+              description="Discussion notes — Luke 14:23. God's heart for the lost: pray, invite, and bring — nobody can bring everyone, but everyone can bring someone."
+              downloadLabel="Download discussion notes"
+              thumbnail="/compel-them-thumb.jpg"
+              thumbPosition="center"
               onMouseMove={handleCardMouseMove}
               onMouseLeave={handleCardMouseLeave}
             />
@@ -253,9 +351,8 @@ export default function Resources() {
 
             {/* Soul Winning Script */}
             {(activeFilter === 'All' || activeFilter === 'Evangelism') && (
-            <motion.div
+            <div
               className="res-card"
-              variants={cardReveal}
               onMouseMove={handleCardMouseMove}
               onMouseLeave={handleCardMouseLeave}
             >
@@ -290,14 +387,13 @@ export default function Resources() {
                   Watch How to Evangelize
                 </button>
               </div>
-            </motion.div>
+            </div>
             )}
 
             {/* Digital Invites */}
             {(activeFilter === 'All' || activeFilter === 'Invites') && (
-            <motion.div
+            <div
               className="res-card"
-              variants={cardReveal}
               onMouseMove={handleCardMouseMove}
               onMouseLeave={handleCardMouseLeave}
             >
@@ -306,12 +402,12 @@ export default function Resources() {
                   src="/you%20are%20invited.jpg"
                   alt=""
                   className="res-card__thumb-img"
-                  style={{ objectPosition: 'center 35%' }}
+                  style={{ objectFit: 'contain', objectPosition: 'center' }}
                   loading="lazy"
                   width={640}
                   height={360}
                 />
-                <div className="res-card__thumb-shade" aria-hidden="true" />
+                <div className="res-card__thumb-shade res-card__thumb-shade--soft" aria-hidden="true" />
                 <div className="res-card__thumb-badge">
                   <svg className="res-card__ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
                 </div>
@@ -330,10 +426,10 @@ export default function Resources() {
                   </button>
                 </div>
               </div>
-            </motion.div>
+            </div>
             )}
 
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -359,52 +455,7 @@ export default function Resources() {
             viewport={{ once: true, amount: 0.1 }}
           >
             {evangelizeVideos.map((video) => (
-              <motion.button
-                key={video.id}
-                type="button"
-                className="res-vcard"
-                variants={cardReveal}
-                onClick={() => video.youtubeId && setActiveEvangelizeVideo(video)}
-                aria-label={`Play ${video.title}`}
-                disabled={!video.youtubeId}
-              >
-                <div className="res-vcard__media">
-                  {video.youtubeId ? (
-                    <img
-                      src={youtubeThumbnail(video.youtubeId, 'hq')}
-                      alt={video.title}
-                      loading="lazy"
-                      onError={(e) => { e.currentTarget.src = youtubeThumbnail(video.youtubeId, 'mq'); }}
-                    />
-                  ) : (
-                    <div className="res-vcard__placeholder">
-                      <Play size={40} />
-                    </div>
-                  )}
-
-                  <span className="res-vcard__play" aria-hidden="true">
-                    <Play size={20} fill="currentColor" />
-                  </span>
-
-                  {video.duration && (
-                    <span className="res-vcard__duration">
-                      <Clock size={11} /> {video.duration}
-                    </span>
-                  )}
-                </div>
-
-                <div className="res-vcard__body">
-                  <h3 className="res-vcard__title">{video.title}</h3>
-                  {video.description && (
-                    <p className="res-vcard__desc">{video.description}</p>
-                  )}
-                  {video.speaker && (
-                    <span className="res-vcard__speaker">
-                      <User size={12} /> {video.speaker}
-                    </span>
-                  )}
-                </div>
-              </motion.button>
+              <EvangelizeCard key={video.id} video={video} onPlay={setActiveEvangelizeVideo} />
             ))}
           </motion.div>
         </div>

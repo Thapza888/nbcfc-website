@@ -11,6 +11,7 @@ import { motion } from 'framer-motion';
 import { fadeInUp, staggerContainer } from '../../components/Animations/Animations';
 import { Play, Calendar, Youtube, ExternalLink } from 'lucide-react';
 import { sermonThumbnailAlt } from '../../lib/image-alt';
+import { trackEvent, AnalyticsEvents } from '../../lib/analytics';
 import './Sermons.css';
 
 const SermonPlayerModal = dynamic(() => import('./SermonPlayerModal'), {
@@ -162,6 +163,7 @@ function Sermons() {
 
   const handlePlay = (item) => {
     const id = item.id && !String(item.id).startsWith('fallback-') ? item.id : extractId(item.videoUrl);
+    trackEvent(AnalyticsEvents.SERMON_PLAY, { title: item.title || 'Sermon', video_id: id || 'unknown' });
     if (id) setPlayingVideo({ videoId: id, title: item.title || 'Sermon' });
     else window.open(item.videoUrl || 'https://www.youtube.com/@NBCFConline', '_blank', 'noopener,noreferrer');
   };

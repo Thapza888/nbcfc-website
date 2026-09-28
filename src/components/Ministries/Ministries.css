@@ -274,11 +274,7 @@
   gap: 8px;
   padding: 0.65rem 1.25rem;
   border-radius: 999px;
-  background: linear-gradient(
-    135deg,
-    var(--nbcfc-primary, #458787) 0%,
-    #356a68 100%
-  );
+  background: var(--nbcfc-primary, #458787);
   border: 1px solid rgba(255, 255, 255, 0.35);
   color: #ffffff;
   font-family: 'Montserrat', sans-serif;

@@ -14,8 +14,8 @@ import { NBCFC_LOGO_ALT } from '../../../lib/image-alt';
 import { isBeyondSurveyOpen } from '../../../lib/beyondSurveySchedule';
 import './Header.css';
 
-const NBCFC_LOGO_SRC =
-  'https://res.cloudinary.com/drto6ifro/image/upload/f_auto,q_auto,c_limit,w_96/v1742385115/logo_white_500x500_transparent_zbgcp0.png';
+const NBCFC_LOGO_SRC = '/logo-white.png';
+const NBCFC_LOGO_SRC_BLACK = '/logo-black.png';
 
 const DRAWER_WHATSAPP_URL = 'https://wa.me/27824888582?text=Hi%20NBCFC';
 const DRAWER_WHATSAPP_DISPLAY = '+27 82 488 8582';
@@ -299,7 +299,13 @@ export default function Header() {
               <img
                 src={NBCFC_LOGO_SRC}
                 alt={NBCFC_LOGO_ALT}
-                className="header__logo-img"
+                className="header__logo-img header__logo-img--white"
+              />
+              <img
+                src={NBCFC_LOGO_SRC_BLACK}
+                alt=""
+                aria-hidden="true"
+                className="header__logo-img header__logo-img--black"
               />
             </a>
           </div>
@@ -629,7 +635,13 @@ export default function Header() {
                 <img
                   src={NBCFC_LOGO_SRC}
                   alt={NBCFC_LOGO_ALT}
-                  className="drawer__brand-logo drawer__brand-logo--shimmer"
+                  className="drawer__brand-logo drawer__brand-logo--shimmer drawer__brand-logo--white"
+                />
+                <img
+                  src={NBCFC_LOGO_SRC_BLACK}
+                  alt=""
+                  aria-hidden="true"
+                  className="drawer__brand-logo drawer__brand-logo--shimmer drawer__brand-logo--black"
                 />
               </a>
               <button className="drawer__close" onClick={() => setMobileOpen(false)} aria-label="Close menu">

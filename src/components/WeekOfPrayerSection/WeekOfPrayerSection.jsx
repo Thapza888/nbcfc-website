@@ -222,15 +222,6 @@ export default function WeekOfPrayerSection() {
                   <MapPin size={15} strokeWidth={2} aria-hidden="true" />
                   5 Huckleberry Road, Freeway Park, Boksburg, 1459, South Africa
                 </p>
-                <a
-                  href="https://forms.cloud.microsoft/pages/responsepage.aspx?id=qwciFJArS0uKbHgkJ4xjR58RQVtWu3pIqmseB_gsX51UMjlLMVFHNDIxVEVLQ1ZINVJPVVRZOTBVMC4u&route=shorturl"
-                  className="res-prayer__card-cta"
-                  aria-label="Register for Men's Prayer & Breakfast"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Register <ArrowUpRight size={16} strokeWidth={2.4} aria-hidden="true" />
-                </a>
               </div>
               <div
                 className="res-prayer__card-media"

@@ -6,7 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import './Hero.css';
 
 const YOUTUBE_LIVE_URL = 'https://www.youtube.com/@NBCFConline/live';
-const HERO_VIDEO_SRC = '/hero-timeline.mp4?v=2';
+const HERO_VIDEO_SRC = '/hero-timeline.mp4?v=5';
 const FORCE_LIVE_FOR_TESTING = process.env.NEXT_PUBLIC_HAS_LIVE_SERVICE === 'true';
 
 // Simplified animation variants for better performance

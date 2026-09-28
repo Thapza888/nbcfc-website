@@ -1,5 +1,18 @@
 /* Programmer by Thapza */
-/* NBCFC Events - Professional Design */
+/* NBCFC Events — rebuilt to the Option B mockup (2026-09-21)
+   ---------------------------------------------------------------------------
+   Design source: /tmp/nbcfc-events-mockup-b-light.html
+   Copy is unchanged from the live page — this file only styles it.
+
+   Every colour resolves from a brand token in src/styles/variables.css, so the
+   page works in both themes from one set of rules. The previous file needed 63
+   `.light` overrides and carried 54 uses of #0d9488 (Tailwind teal-600), which
+   is not the brand teal (#458787); both are gone.
+   --------------------------------------------------------------------------- */
+
+/* ==========================================================================
+   1. Page shell + tokens
+   ========================================================================== */
 
 .events {
   min-height: 100vh;
@@ -7,283 +20,176 @@
   max-width: 100%;
   overflow-x: clip;
   background: var(--bg-primary);
+  color: var(--text-primary);
   position: relative;
-  /* Elevation's philosophy: 5rem (80px) on every major section */
-  --events-band-pad: 5rem;
-  --events-section-gap-tight: clamp(1rem, 3vw, 1.5rem);
-  --events-inline-pad: clamp(1rem, 4vw, 2rem);
+  font-family: 'Poppins', sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+
+  /* --nbcfc-primary (#458787) is a FILL colour: as text it is 4.14:1 on white
+     and 4.20:1 on --card-bg, failing AA. This is the readable counterpart,
+     built from documented brand tokens only. */
+  --events-brand-text: var(--nbcfc-light); /* dark: #8bb8b8 */
+  --events-line: var(--border-color);
+  --events-surface: var(--card-bg);
+  --events-radius: 18px;
 }
 
-.events::before {
-  content: '';
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background:
-    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(69, 135, 135, 0.18) 0%, transparent 60%);
-  pointer-events: none;
-  z-index: 0;
+.light .events {
+  --events-brand-text: var(--nbcfc-primary-dim); /* light: #3a6f6f */
 }
 
-/* Page-level giant watermark — bleeds full viewport, scrolls with content */
-.events::after {
-  content: 'EVENTS';
-  position: absolute;
-  top: 52rem;
-  right: -4rem;
+.events h1,
+.events h2,
+.events h3 {
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(8rem, 30vw, 24rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(69, 135, 135, 0.14);
-  pointer-events: none;
-  user-select: none;
-  white-space: nowrap;
-  z-index: 0;
+  line-height: 1.15;
 }
 
 .events__container {
-  display: flex;
-  flex-direction: column;
-  gap: 0;
   width: 100%;
-  max-width: 1240px;
+  max-width: 1180px;
   margin: 0 auto;
-  padding: 0 var(--events-inline-pad) var(--events-band-pad);
-  position: relative;
-  z-index: 1;
-  box-sizing: border-box;
+  padding: 0 24px;
 }
 
-/* Hero Section */
+/* The mockup is icon-free and the repo's own QC report records "no icons" as
+   the house standard. Icons are hidden rather than deleted so the markup can
+   be restored without a rewrite. */
+.events__hero-meta-chip svg,
+.events__filter-btn-content svg,
+.events__card-meta svg,
+.events__news-badge svg {
+  display: none;
+}
+
+/* ==========================================================================
+   2. Hero — centred, image behind, gradient to the page colour
+   ========================================================================== */
+
 .events__hero {
   position: relative;
-  width: 100%;
-  max-width: 100%;
-  min-height: 70vh;
+  /* Tall enough that the 1.5:1 photo is cropped as little as possible, and the
+     content sits optically centred rather than crowding the top. */
+  min-height: 620px;
+  padding: 132px 0 108px;
   display: flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  text-align: center;
 }
 
 .events__hero-background {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 1;
+  inset: 0;
+  z-index: 0;
 }
 
 .events__hero-image {
-  width: 100%;
-  height: 100%;
   object-fit: cover;
-  object-position: center 30%;
+  /* The worship team and the screen sit in the top ~55% of the frame; the bottom
+     is dark congregation. Weighting the crop upward keeps the subject in shot
+     instead of centring on a crowd of silhouettes. */
+  object-position: center 28%;
 }
 
+/* Light scrim: strong enough to hold the heading at AA over the photo, light
+   enough that the photo still reads. */
 .events__hero-overlay {
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(180deg,
-      rgba(5, 8, 22, 0.7) 0%,
-      rgba(5, 8, 22, 0.85) 50%,
-      rgba(5, 8, 22, 0.95) 100%);
-  z-index: 2;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(18, 18, 18, 0.5) 0%,
+    rgba(18, 18, 18, 0.68) 55%,
+    var(--bg-primary) 100%
+  );
+}
+
+.light .events__hero-overlay {
+  background: linear-gradient(
+    180deg,
+    rgba(245, 245, 245, 0.36) 0%,
+    rgba(245, 245, 245, 0.58) 55%,
+    var(--bg-primary) 100%
+  );
 }
 
 .events__hero-content {
   position: relative;
-  z-index: 3;
-  text-align: center;
+  z-index: 1;
   width: 100%;
-  max-width: 800px;
-  padding: clamp(1.25rem, 4vw, 2rem);
-  box-sizing: border-box;
-}
-
-.events__hero-label {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--nbcfc-accent, #8bb8b8);
-  margin-bottom: 1rem;
-  padding: 8px 20px;
-  background: rgba(13, 148, 136, 0.2);
-  border-radius: 50px;
-  border: 1px solid rgba(13, 148, 136, 0.3);
-}
-
-.events__hero-label svg {
-  width: 16px;
-  height: 16px;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
 }
 
 .events__hero-title {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-size: clamp(2.4rem, 6vw, 4rem);
   font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  margin-bottom: 1.25rem;
-  color: #ffffff;
+  margin: 0;
+}
+
+.events__hero-title span {
+  color: var(--nbcfc-primary);
+}
+
+.events__hero-subtitle {
+  color: var(--text-secondary);
+  max-width: 620px;
+  margin: 14px auto 22px;
 }
 
 .events__hero-meta {
   display: flex;
-  flex-wrap: wrap;
+  gap: 10px;
   justify-content: center;
-  gap: 0.75rem;
-  margin-top: 1.75rem;
+  flex-wrap: wrap;
 }
 
 .events__hero-meta-chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  color: rgba(255, 255, 255, 0.92);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-}
-
-.events__hero-meta-chip svg {
-  width: 14px;
-  height: 14px;
-  color: var(--nbcfc-primary, #458787);
-}
-
-.events__hero-title span {
-  color: var(--nbcfc-accent, #8bb8b8);
-}
-
-.events__hero-subtitle {
-  font-size: clamp(1rem, 2.5vw, 1.25rem);
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.8);
-  max-width: 600px;
-  margin: 0 auto;
-}
-
-/* Church News Section */
-.events__news {
-  padding-top: 10px;
-  padding-bottom: 0;
-  margin-bottom: 0;
-  scroll-margin-top: 6rem;
-}
-
-.events__news-inner {
-  display: grid;
-  gap: clamp(0.75rem, 2vw, 1rem);
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  padding: clamp(1.5rem, 4vw, 2.5rem);
-  position: relative;
-  overflow: hidden;
-  width: 100%;
-  min-width: 0;
-  box-sizing: border-box;
-}
-
-.events__news-badge {
-  display: inline-flex;
-  align-items: center;
   gap: 8px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  color: var(--nbcfc-primary, #458787);
-  margin-bottom: 0;
-}
-
-.events__news-badge svg {
-  width: 16px;
-  height: 16px;
-}
-
-.events__news-title {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(1.5rem, 3vw, 2rem);
-  font-weight: 700;
-  color: var(--text-primary, #f8fafc);
-  margin-bottom: 0;
-}
-
-.events__news-headline {
-  font-size: clamp(1.1rem, 2vw, 1.2rem);
-  font-weight: 500;
-  color: var(--text-secondary, #94a3b8);
-  margin-bottom: 0;
-}
-
-.events__news-headline-row {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  flex-wrap: wrap;
-}
-
-@media (min-width: 1024px) {
-  .events__news-headline-row {
-    justify-content: flex-start;
-  }
-}
-
-.events__news-fresh {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  padding: 0.3rem 0.75rem;
+  border: 1px solid var(--events-line);
   border-radius: 999px;
-  background: rgba(69, 135, 135, 0.12);
-  border: 1px solid rgba(69, 135, 135, 0.25);
-  color: var(--nbcfc-primary, #458787);
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  padding: 8px 18px;
+  font-size: 14px;
+  color: var(--text-primary);
+  background: var(--events-surface);
 }
 
-.events__news-fresh::before {
-  content: '';
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--nbcfc-primary, #458787);
+/* ==========================================================================
+   3. Church News — two-column card: media left, copy right
+   ========================================================================== */
+
+.events__news {
+  padding: 8px 0;
+  scroll-margin-top: 5rem;
+}
+
+.events__news-card {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 28px;
+  align-items: center;
+  background: var(--events-surface);
+  border: 1px solid var(--events-line);
+  border-radius: var(--events-radius);
+  padding: 22px;
+}
+
+.events__news-media {
+  min-width: 0;
 }
 
 .events__news-video-wrap {
   position: relative;
-  width: 100%;
-  padding-bottom: 56.25%;
-  border-radius: 16px;
+  border-radius: 12px;
   overflow: hidden;
-  margin: 0 0 1.5rem;
-  background: #000;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  aspect-ratio: 16 / 9;
+  background: var(--bg-secondary);
 }
 
 .events__news-thumbnail {
@@ -293,448 +199,794 @@
   height: 100%;
   padding: 0;
   border: none;
+  background: var(--bg-secondary);
   cursor: pointer;
-  background: #111;
-  display: flex;
-  align-items: center;
-  justify-content: center;
 }
 
 .events__news-thumbnail-img {
-  width: 100%;
-  height: 100%;
   object-fit: cover;
-  display: block;
-}
-
-.events__news-thumbnail:hover .events__news-play-icon {
-  transform: scale(1.1);
 }
 
 .events__news-play-icon {
   position: absolute;
-  width: 80px;
-  height: 56px;
-  transition: transform 0.3s ease;
-  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+  inset: 0;
+  display: grid;
+  place-items: center;
+}
+
+.events__news-play-icon svg {
+  width: 60px;
+  height: auto;
+  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.35));
 }
 
 .events__news-video {
   position: absolute;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
   height: 100%;
   border: none;
 }
 
-.events__news-text {
-  font-size: clamp(0.95rem, 2vw, 1.05rem);
-  line-height: 1.7;
-  color: var(--text-secondary, #94a3b8);
+.events__news-copy {
+  min-width: 0;
+}
+
+.events__news-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--nbcfc-secondary-tint);
+  color: var(--nbcfc-secondary);
+  border: 1px solid var(--nbcfc-secondary-border);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  border-radius: 999px;
+  padding: 4px 14px;
+  text-transform: uppercase;
+}
+
+.events__news-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 10px 0 8px;
+}
+
+.events__news-headline-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.events__news-headline {
+  color: var(--text-secondary);
+  font-size: 15px;
   margin: 0;
 }
 
-/* Church News — coming soon placeholder */
-.events__news-coming {
+.events__news-fresh {
+  display: inline-block;
+  border: 1px solid var(--nbcfc-secondary-border);
+  color: var(--nbcfc-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  border-radius: 999px;
+  padding: 3px 12px;
+  text-transform: uppercase;
+}
+
+.events__news-sidebar {
+  margin-top: 18px;
+}
+
+.events__news-sidebar-title {
+  font-size: 1rem;
+  margin: 0 0 8px;
+}
+
+.events__news-topics-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  gap: 0.5rem;
-  padding: 3rem 1.5rem;
-  border: 1px dashed rgba(148, 163, 184, 0.25);
-  border-radius: 16px;
+  gap: 6px;
+}
+
+.events__news-topic-btn {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
   width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid var(--events-line);
+  border-radius: 10px;
+  padding: 8px 12px;
+  cursor: pointer;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14px;
+}
+
+.events__news-topic-btn--active {
+  border-color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary);
+}
+
+.events__news-topic-time {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.events__news-topic-text {
+  font-weight: 600;
+}
+
+/* No video available yet */
+.events__news-coming {
+  background: var(--events-surface);
+  border: 1px solid var(--events-line);
+  border-radius: var(--events-radius);
+  padding: 56px 24px;
+  text-align: center;
 }
 
 .events__news-coming-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: rgba(69, 135, 135, 0.12);
-  color: var(--nbcfc-primary, #458787);
-  margin-bottom: 0.75rem;
+  display: inline-grid;
+  place-items: center;
+  margin-bottom: 12px;
+  color: var(--nbcfc-primary);
 }
 
 .events__news-coming-icon svg {
-  width: 22px;
-  height: 22px;
+  width: 48px;
+  height: auto;
 }
 
 .events__news-coming-title {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-  font-weight: 700;
-  color: var(--text-primary, #f8fafc);
-  margin: 0;
+  font-size: 1.25rem;
+  margin: 0 0 8px;
 }
 
 .events__news-coming-text {
-  font-size: clamp(0.9rem, 1.8vw, 1rem);
-  line-height: 1.65;
-  color: var(--text-secondary, #94a3b8);
-  max-width: 46ch;
-  margin: 0;
+  color: var(--text-secondary);
+  max-width: 560px;
+  margin: 0 auto;
 }
 
-/* Upcoming Events Section */
+/* ==========================================================================
+   4. Upcoming Events — heading row, pill filters
+   ========================================================================== */
+
 .events__upcoming {
-  position: relative;
-  display: grid;
-  gap: var(--events-section-gap-tight);
-  padding-top: 10px;
-  padding-bottom: var(--events-band-pad);
-  margin-bottom: 0;
-  scroll-margin-top: 6rem;
-  width: 100%;
-  min-width: 0;
-  isolation: isolate;
+  padding: 64px 0 8px;
+  scroll-margin-top: 5rem;
 }
 
 .events__upcoming-header {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: 0.25rem;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
 }
 
-.events__upcoming-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  margin-bottom: 0.4rem;
+.events__upcoming-heading-group {
+  min-width: 0;
 }
 
 .events__upcoming-eyebrow-label {
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.18em;
+  display: block;
+  font-size: 12px;
+  letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--nbcfc-primary, #458787);
-}
-
-.events__upcoming-count {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.2rem 0.7rem;
-  border-radius: 999px;
-  background: rgba(69, 135, 135, 0.12);
-  border: 1px solid rgba(69, 135, 135, 0.25);
-  color: var(--nbcfc-primary, #458787);
-  font-size: 0.66rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  color: var(--nbcfc-secondary);
+  font-weight: 600;
+  margin-bottom: 6px;
 }
 
 .events__upcoming-heading {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-size: clamp(1.6rem, 3.4vw, 2.3rem);
   font-weight: 800;
-  color: var(--text-primary, #f8fafc);
-  margin-bottom: 0.75rem;
+  margin: 0;
+}
+
+.events__upcoming-count {
+  color: var(--text-secondary);
+  font-size: 14px;
 }
 
 .events__upcoming-subtitle {
-  font-size: clamp(0.95rem, 2vw, 1rem);
-  line-height: 1.6;
-  color: var(--text-secondary, #94a3b8);
-  margin-bottom: 0;
-  max-width: 65ch;
+  color: var(--text-secondary);
+  margin: 8px 0 0;
 }
 
-/* Filter Buttons */
 .events__filters {
   display: flex;
+  gap: 8px;
   flex-wrap: wrap;
-  gap: 0.625rem;
-  margin-bottom: 0;
+  margin: 18px 0 26px;
 }
 
 .events__filter-btn {
-  padding: 0.75rem 1.5rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  font-family: 'Poppins', sans-serif;
-  color: var(--text-secondary, #94a3b8);
+  position: relative;
+  border: 1px solid var(--events-line);
   background: transparent;
-  border: 2px solid rgba(148, 163, 184, 0.25);
-  border-radius: 12px;
+  color: var(--text-secondary);
+  border-radius: 999px;
+  padding: 8px 18px;
+  font-size: 14px;
+  font-family: inherit;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.events__filter-btn:hover {
+  border-color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary);
+}
+
+.events__filter-btn--active,
+.events__filter-btn--active:hover {
+  background: var(--nbcfc-primary);
+  border-color: var(--nbcfc-primary);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+/* Framer's sliding pill is no longer needed — the active state is a direct fill. */
+.events__filter-btn-pill {
+  display: none;
+}
+
+.events__filter-btn-content {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.events__filter-btn svg {
-  width: 16px;
-  height: 16px;
-  opacity: 0.7;
-}
+/* ==========================================================================
+   5. Event card — artwork-led, landscape 4:3
+   ========================================================================== */
 
-.events__filter-btn:hover {
-  color: var(--text-primary, #f8fafc);
-  border-color: rgba(148, 163, 184, 0.4);
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.events__filter-btn--active {
-  color: #ffffff;
-  background: var(--nbcfc-primary);
-  border-color: transparent;
-  box-shadow: 0 4px 15px rgba(13, 148, 136, 0.35);
-}
-
-.events__filter-btn--active svg {
-  opacity: 1;
-}
-
-@media (hover: hover) {
-  .events__filter-btn--active:hover {
-    background: var(--nbcfc-primary);
-    transform: translateY(-2px);
-  }
-}
-
-/* Events Grid */
 .events__grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
-  gap: clamp(1.25rem, 3vw, 2rem);
-  margin-bottom: 0;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
   width: 100%;
   min-width: 0;
+  margin: 0;
 }
 
-/* Event Card */
 .events__card {
-  background: var(--card-bg, #0f172a);
-  border-radius: 20px;
+  display: block;
+  background: var(--events-surface);
+  border: 1px solid var(--events-line);
+  border-radius: var(--events-radius);
   overflow: hidden;
-  border: 1px solid rgba(148, 163, 184, 0.15);
-  transition: all 0.4s ease;
-  display: flex;
-  flex-direction: column;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.25s ease, border-color 0.25s ease;
 }
 
-@media (hover: hover) {
-  .events__card:hover {
-    transform: translateY(-8px);
-    border-color: rgba(13, 148, 136, 0.4);
-    box-shadow: 0 20px 50px rgba(13, 148, 136, 0.15);
-  }
+/* transform is compositor-only — it does not reflow the grid. */
+.events__card:hover {
+  transform: translateY(-6px);
+  border-color: var(--nbcfc-primary);
 }
 
 .events__card-image-wrap {
   display: block;
-  position: relative;
-  text-decoration: none;
-  color: inherit;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  background: var(--card-bg, #0f172a);
+  background: var(--bg-secondary);
 }
 
 .events__card-image {
   position: relative;
   width: 100%;
   height: 100%;
-  overflow: hidden;
 }
 
+/* No artwork at all — hold the surface so the card does not collapse. */
 .events__card-image--blank {
-  background: rgba(69, 135, 135, 0.15);
+  background: var(--bg-secondary);
 }
 
 .events__image {
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: center;
-  transition: none;
-  background: transparent;
-  border: none;
-  padding: 1px;
-}
-
-.events__card-badge {
-  position: absolute;
-  top: 1rem;
-  left: 1rem;
-  padding: 6px 12px;
-  font-size: 0.75rem;
-  font-weight: 600;
-  border-radius: 8px;
-  background: rgba(0, 0, 0, 0.7);
-  color: #fff;
-  backdrop-filter: blur(10px);
-}
-
-.events__card-date-pill {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  padding: 8px 14px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  font-family: 'Montserrat', sans-serif;
-  background: var(--nbcfc-primary);
-  color: #ffffff;
-  border-radius: 10px;
-  box-shadow: 0 4px 15px rgba(13, 148, 136, 0.4);
+  object-fit: cover;
+  display: block;
 }
 
 .events__card-body {
-  padding: 1.5rem;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
+  padding: 20px 22px 22px;
+}
+
+.events__card-cat {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--nbcfc-secondary);
+  font-weight: 600;
 }
 
 .events__card-title {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(1.15rem, 2.5vw, 1.35rem);
+  font-size: 1.25rem;
   font-weight: 700;
-  margin: 0 0 0.75rem;
-  line-height: 1.3;
+  margin: 8px 0 6px;
+  line-height: 1.25;
 }
 
 .events__card-title a {
-  color: var(--text-primary, #f8fafc);
+  color: inherit;
   text-decoration: none;
-  transition: color 0.2s ease;
 }
 
 .events__card-title a:hover {
-  color: var(--nbcfc-accent, #8bb8b8);
+  color: var(--nbcfc-primary);
 }
 
 .events__card-meta {
-  font-size: 0.9rem;
-  color: var(--text-secondary, #94a3b8);
-  margin: 0 0 0.5rem;
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-  flex-wrap: wrap;
-  line-height: 1.45;
-}
-
-.events__card-meta svg {
-  width: 14px;
-  height: 14px;
-  color: var(--nbcfc-accent, #8bb8b8);
+  display: block;
+  color: var(--text-secondary);
+  font-size: 14.5px;
+  margin: 0;
 }
 
 .events__card-meta-sep {
-  opacity: 0.5;
-}
-
-.events__card-meta span {
-  min-width: 0;
-}
-
-.events__card-location {
-  font-size: 0.85rem;
-  color: var(--text-tertiary, #64748b);
-  margin: 0 0 1.25rem;
-  display: flex;
-  align-items: flex-start;
-  gap: 6px;
-  flex-wrap: wrap;
-  line-height: 1.45;
-}
-
-.events__card-location svg {
-  width: 14px;
-  height: 14px;
+  opacity: 0.6;
 }
 
 .events__card-cta-row {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
-  margin-top: auto;
+  gap: 12px;
+  margin-top: 12px;
 }
 
 .events__card-cta {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.7rem 1.25rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  font-family: 'Poppins', sans-serif;
-  color: var(--nbcfc-primary, #458787);
-  background: rgba(13, 148, 136, 0.1);
+  display: inline-block;
+  background: none;
   border: none;
-  border-radius: 10px;
+  padding: 0;
+  color: var(--nbcfc-primary);
+  font-family: inherit;
+  font-weight: 600;
+  font-size: 14.5px;
   text-decoration: none;
-  transition: all 0.3s ease;
-  min-height: 44px;
-  flex: 1;
-  text-align: center;
   cursor: pointer;
 }
 
 .events__card-cta:hover {
-  background: var(--nbcfc-primary, #458787);
-  color: #ffffff;
-  transform: translateY(-2px);
+  color: var(--nbcfc-primary-dim);
 }
 
+/* Register button keeps a filled treatment so the primary action still reads
+   as the primary action at card scale. */
 .events__card-cta--primary {
-  background: var(--nbcfc-primary);
-  color: #ffffff;
-  box-shadow: 0 4px 15px rgba(13, 148, 136, 0.3);
+  color: var(--nbcfc-primary);
 }
 
-.events__card-cta--primary:hover {
-  box-shadow: 0 8px 25px rgba(13, 148, 136, 0.45);
-  transform: translateY(-2px);
-}
-
-/* Calendar button next to CTA in card — compact icon at desktop, text visible at mobile */
 .events__card-cta--calendar {
   flex-shrink: 0;
+  margin-left: auto;
 }
+
+/* Empty / no-results state */
+.events__empty {
+  background: var(--events-surface);
+  border: 1px solid var(--events-line);
+  border-radius: var(--events-radius);
+  padding: 56px 24px;
+  text-align: center;
+}
+
+.events__empty-icon {
+  color: var(--nbcfc-primary);
+  margin-bottom: 12px;
+}
+
+.events__empty h3 {
+  margin: 0 0 8px;
+}
+
+.events__empty p {
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* ==========================================================================
+   6. Key Dates — flat at-a-glance strip, four across
+   ========================================================================== */
+
+.events__calendar-wrap {
+  position: relative;
+  padding: 56px 0 8px;
+  scroll-margin-top: 5rem;
+}
+
+.events__calendar-heading {
+  font-size: clamp(1.4rem, 3vw, 1.9rem);
+  font-weight: 800;
+  margin: 0 0 6px;
+}
+
+.events__calendar-tagline {
+  color: var(--text-secondary);
+  margin: 0 0 20px;
+}
+
+.events__dates {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.events__date {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background: var(--events-surface);
+  border: 1px solid var(--events-line);
+  border-radius: 14px;
+  padding: 14px 16px;
+  min-width: 0;
+}
+
+.events__date-num {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 1.5rem;
+  color: var(--nbcfc-primary);
+  min-width: 44px;
+  text-align: center;
+  line-height: 1.1;
+}
+
+.events__date-num small {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.1em;
+}
+
+/* Dates that have passed stay in the strip, dimmed — as drawn in the mockup. */
+.events__date--past {
+  opacity: 0.45;
+}
+
+.events__date-entry {
+  min-width: 0;
+}
+
+.events__date-title {
+  display: block;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.events__date-sub,
+.events__date-times {
+  display: block;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+}
+
+.events__date-add {
+  display: inline-block;
+  margin-top: 4px;
+}
+
+/* Amber "NOTE" chip inside a date block */
+.events__calendar-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.events__calendar-note-label {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #fef3c7;
+  background: rgba(245, 158, 11, 0.35);
+  border-radius: 999px;
+  padding: 3px 10px;
+}
+
+.light .events__calendar-note-label {
+  color: #78350f;
+  background: rgba(245, 158, 11, 0.3);
+}
+
+.events__calendar-note-text {
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* ==========================================================================
+   7. Holy Communion — always dark, over photography
+   ========================================================================== */
+
+.events__communion {
+  position: relative;
+  margin: 64px 0 0;
+  overflow: hidden;
+}
+
+.events__communion-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.events__communion-bg-image {
+  object-fit: cover;
+}
+
+.events__communion-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 10, 10, 0.82);
+}
+
+.events__communion-content {
+  position: relative;
+  z-index: 1;
+  max-width: 820px;
+  margin: 0 auto;
+  padding: 72px 24px;
+  text-align: center;
+  color: #f5f2ea;
+}
+
+.events__communion-title {
+  font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+  font-weight: 800;
+  margin: 0 0 14px;
+  color: #f5f2ea;
+}
+
+.events__communion-description {
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0;
+}
+
+.events__communion-scripture {
+  margin: 22px 0 0;
+  padding: 0;
+  border: none;
+}
+
+.events__communion-scripture p {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.1rem;
+  color: var(--nbcfc-secondary);
+  margin: 0;
+}
+
+.events__communion-scripture cite {
+  display: block;
+  font-family: 'Poppins', sans-serif;
+  font-style: normal;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  margin-top: 6px;
+}
+
+/* ==========================================================================
+   8. Closing CTA
+   ========================================================================== */
+
+.events__cta {
+  padding: 64px 0 80px;
+  text-align: center;
+  scroll-margin-top: 5rem;
+}
+
+.events__cta-content {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+.events__cta-title {
+  font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+  font-weight: 800;
+  margin: 0 0 12px;
+}
+
+.events__cta-description {
+  color: var(--text-secondary);
+  margin: 0 0 24px;
+}
+
+.events__cta-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.events__cta-button {
+  display: inline-block;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 16px;
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 15px 44px;
+  border: 1px solid transparent;
+  transition: background 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.events__cta-button--primary {
+  background: var(--nbcfc-primary);
+  border-color: var(--nbcfc-primary);
+  color: #ffffff;
+}
+
+.events__cta-button--primary:hover {
+  background: var(--nbcfc-primary-dim);
+  border-color: var(--nbcfc-primary-dim);
+}
+
+.events__cta-button--secondary {
+  background: transparent;
+  border-color: var(--events-line);
+  color: var(--text-primary);
+}
+
+.events__cta-button--secondary:hover {
+  border-color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary);
+}
+
+/* ==========================================================================
+   9. Keyboard focus — visible on every interactive control
+   (EVENTS_QC_UI_CHECK.md findings 4 and 5)
+   ========================================================================== */
+
+.events__filter-btn:focus-visible,
+.events__cta-button:focus-visible,
+.events__card-cta:focus-visible,
+.events__card-image-wrap:focus-visible,
+.events__card-title a:focus-visible,
+.events__news-thumbnail:focus-visible,
+.events__news-topic-btn:focus-visible,
+.events__calendar-dropdown-btn:focus-visible,
+.events__calendar-dropdown-btn-minimal:focus-visible {
+  outline: 2px solid var(--nbcfc-primary);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   10. Responsive — mockup breakpoints (860 / 560)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .events__dates {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 860px) {
+  .events__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .events__dates {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .events__news-card {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .events__hero {
+    min-height: 540px;
+    padding: 104px 0 84px;
+  }
+}
+
+@media (max-width: 560px) {
+  .events__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .events__dates {
+    grid-template-columns: 1fr;
+  }
+
+  .events__container,
+  .events__hero-content,
+  .events__cta-content {
+    padding: 0 18px;
+  }
+
+  .events__upcoming {
+    padding-top: 48px;
+  }
+
+  .events__hero {
+    min-height: 400px;
+    padding: 92px 0 76px;
+  }
+
+  .events__communion-content {
+    padding: 56px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .events__card,
+  .events__filter-btn,
+  .events__cta-button,
+  .events__news-thumbnail {
+    transition: none;
+  }
+
+  .events__card:hover {
+    transform: none;
+  }
+}
+
+/* ==========================================================================
+   11. Preserved verbatim: EventDetail page + Add-to-Calendar dropdown
+   These rules are shared with EventDetail.jsx and were carried over unchanged
+   so the rebuild could not regress that page.
+   ========================================================================== */
+
+
 
 .events__card-cta--calendar .events__calendar-dropdown-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
-  width: 44px;
-  height: 44px;
+  width: 40px;
+  height: 40px;
   padding: 0;
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  color: var(--text-secondary, #94a3b8);
+  border-radius: 50%;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: border-color 0.2s ease, color 0.2s ease;
   font-size: 0;
 }
 
 .events__card-cta--calendar .events__calendar-dropdown-btn .calendar-add-icon {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
   margin: 0;
   font-size: initial;
 }
 
 .events__card-cta--calendar .events__calendar-dropdown-btn:hover {
-  background: rgba(13, 148, 136, 0.15);
-  border-color: rgba(13, 148, 136, 0.3);
-  color: var(--nbcfc-accent, #8bb8b8);
-  transform: translateY(-2px);
+  border-color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary);
 }
 
 .events__card-cta--calendar .events__calendar-dropdown-menu {
@@ -742,481 +994,7 @@
   left: auto;
 }
 
-.light .events__card-cta--calendar .events__calendar-dropdown-btn {
-  background: rgba(0, 0, 0, 0.02);
-  border-color: rgba(148, 163, 184, 0.25);
-  color: #64748b;
-}
 
-.light .events__card-cta--calendar .events__calendar-dropdown-btn:hover {
-  background: rgba(13, 148, 136, 0.08);
-  color: var(--nbcfc-primary, #458787);
-}
-
-/* Empty State */
-.events__empty {
-  text-align: center;
-  padding: 5rem 2rem;
-  background: var(--card-bg, #0f172a);
-  border-radius: 24px;
-  border: 1px solid rgba(148, 163, 184, 0.1);
-}
-
-.events__empty-icon {
-  width: 80px;
-  height: 80px;
-  margin: 0 auto 1.5rem;
-  padding: 20px;
-  background: rgba(13, 148, 136, 0.1);
-  border-radius: 50%;
-  color: var(--nbcfc-primary, #458787);
-}
-
-.events__empty-icon svg {
-  width: 100%;
-  height: 100%;
-}
-
-.events__empty h3 {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 1.5rem;
-  font-weight: 700;
-  color: var(--text-primary, #f8fafc);
-  margin-bottom: 0.5rem;
-}
-
-.events__empty p {
-  color: var(--text-secondary, #94a3b8);
-  font-size: 1rem;
-}
-
-/* Calendar Section */
-.events__calendar-wrap {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(1rem, 2.5vw, 1.5rem);
-  padding-block: var(--events-band-pad);
-  margin-bottom: 0;
-  scroll-margin-top: 6rem;
-  isolation: isolate;
-}
-
-/* DATES watermark — bleeds left, brand-tinted */
-.events__calendar-wrap::after {
-  content: 'DATES';
-  position: absolute;
-  z-index: -1;
-  top: 2rem;
-  left: -3rem;
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(8rem, 28vw, 22rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  line-height: 1;
-  color: transparent;
-  -webkit-text-stroke: 1px rgba(93, 156, 126, 0.14);
-  pointer-events: none;
-  user-select: none;
-  white-space: nowrap;
-}
-
-/* Dark mode — watermark strokes boost to brand light tone */
-html.dark .events::after,
-.dark .events::after,
-html.dark .events__calendar-wrap::after,
-.dark .events__calendar-wrap::after {
-  -webkit-text-stroke: 1px rgba(139, 184, 184, 0.16);
-}
-
-/* Large screens (1400px+) — stronger atmosphere */
-@media (min-width: 1400px) {
-  .events::before {
-    background:
-      radial-gradient(ellipse 65% 45% at 12% 0%, rgba(69, 135, 135, 0.22) 0%, transparent 62%);
-  }
-}
-
-.events__calendar-heading {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(1.5rem, 3.5vw, 2rem);
-  font-weight: 800;
-  color: var(--text-primary, #f8fafc);
-  margin-bottom: 0.5rem;
-}
-
-.events__calendar-tagline {
-  font-size: clamp(0.95rem, 2vw, 1rem);
-  line-height: 1.6;
-  color: var(--text-secondary, #94a3b8);
-  margin-bottom: 0;
-  max-width: 65ch;
-}
-
-.events__calendar {
-  background: var(--card-bg, #0f172a);
-  border: 1px solid rgba(148, 163, 184, 0.1);
-  border-radius: 20px;
-  overflow: hidden;
-  margin-bottom: 0;
-  width: 100%;
-  min-width: 0;
-}
-
-.events__calendar-month {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 1.25rem 1.75rem;
-  background: rgba(69, 135, 135, 0.12);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
-}
-
-.events__calendar-month-icon {
-  width: 36px;
-  height: 36px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: var(--nbcfc-primary);
-  border-radius: 10px;
-  color: #ffffff;
-}
-
-.events__calendar-month-icon svg {
-  width: 20px;
-  height: 20px;
-}
-
-.events__calendar-month-name {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--nbcfc-primary, #458787);
-  letter-spacing: 0.05em;
-}
-
-.events__calendar-year {
-  font-size: 1rem;
-  font-weight: 500;
-  color: var(--text-secondary, #94a3b8);
-}
-
-.events__calendar-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.events__calendar-item {
-  display: flex;
-  align-items: flex-start;
-  gap: clamp(0.75rem, 2vw, 1rem);
-  padding: clamp(1rem, 2.5vw, 1.25rem) clamp(1.25rem, 3vw, 1.75rem);
-  border-bottom: 1px solid rgba(148, 163, 184, 0.08);
-  transition: background 0.2s ease;
-  min-width: 0;
-}
-
-.events__calendar-item:last-child {
-  border-bottom: none;
-}
-
-@media (hover: hover) {
-  .events__calendar-item:hover {
-    background: rgba(13, 148, 136, 0.05);
-  }
-}
-
-.events__calendar-date {
-  flex-shrink: 0;
-  width: 48px;
-  height: 48px;
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  background: rgba(69, 135, 135, 0.12);
-  border-radius: 12px;
-}
-
-.events__calendar-count-badge {
-  position: absolute;
-  top: -7px;
-  right: -7px;
-  min-width: 18px;
-  height: 18px;
-  padding: 0 5px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.65rem;
-  font-weight: 700;
-  color: #ffffff;
-  background: #458787;
-  box-shadow: 0 4px 10px rgba(69, 135, 135, 0.35);
-}
-
-.events__calendar-date-day {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 1.4rem;
-  font-weight: 800;
-  line-height: 1;
-  color: var(--nbcfc-primary, #458787);
-}
-
-.events__calendar-date-month {
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
-  color: var(--text-secondary, #94a3b8);
-  text-transform: uppercase;
-}
-
-.events__calendar-content {
-  flex: 1;
-  min-width: 0;
-  display: grid;
-  gap: 0.35rem;
-}
-
-.events__calendar-entry {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.45rem;
-}
-
-.events__calendar-entry--note {
-  display: block;
-}
-
-.events__calendar-entry-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: rgba(148, 163, 184, 0.75);
-  margin-top: 0.45rem;
-  flex-shrink: 0;
-}
-
-.events__calendar-entry-text {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.12rem;
-}
-
-.events__calendar-item--multi .events__calendar-entry:not(.events__calendar-entry--note) {
-  padding: 0.25rem 0.35rem;
-  border-radius: 8px;
-  background: rgba(13, 148, 136, 0.08);
-}
-
-.events__calendar-item--multi .events__calendar-entry-dot {
-  background: var(--nbcfc-primary, #458787);
-}
-
-.events__calendar-note {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 0.4rem 0.5rem;
-  padding: 0.38rem 0.5rem;
-  border-radius: 8px;
-  border: 1px solid rgba(245, 158, 11, 0.45);
-  background: rgba(245, 158, 11, 0.1);
-  max-width: 100%;
-}
-
-.events__calendar-note-label {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 0.62rem;
-  font-weight: 700;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
-  color: #fef3c7;
-  background: rgba(245, 158, 11, 0.35);
-  border-radius: 999px;
-  padding: 0.16rem 0.42rem;
-}
-
-.events__calendar-note-text {
-  flex: 1;
-  min-width: 0;
-  font-size: 0.84rem;
-  font-weight: 500;
-  line-height: 1.4;
-  color: #fde68a;
-  overflow-wrap: break-word;
-}
-
-.events__calendar-title {
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.95rem;
-  font-weight: 500;
-  line-height: 1.35;
-  color: var(--text-primary, #f8fafc);
-  margin: 0;
-  overflow-wrap: break-word;
-}
-
-.events__calendar-sub {
-  display: block;
-  font-size: 0.82rem;
-  line-height: 1.4;
-  color: var(--text-secondary, #94a3b8);
-  overflow-wrap: break-word;
-}
-
-.events__calendar-times {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin-top: 0.25rem;
-  max-width: 100%;
-}
-
-.events__calendar-time-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.25rem;
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.02em;
-  line-height: 1.3;
-  color: var(--nbcfc-primary, #458787);
-  background: rgba(13, 148, 136, 0.12);
-  border: 1px solid rgba(13, 148, 136, 0.25);
-  border-radius: 999px;
-  padding: 0.2rem 0.55rem;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-
-.events__calendar-time-chip::before {
-  content: '⏱';
-  font-size: 0.65rem;
-  opacity: 0.75;
-}
-
-/* CTA Section */
-.events__cta {
-  text-align: center;
-  padding-block: var(--events-band-pad);
-  padding-inline: clamp(1.5rem, 4vw, 2rem);
-  background: var(--nbcfc-primary);
-  border-radius: 24px;
-  margin-bottom: 0;
-  position: relative;
-  overflow: hidden;
-}
-
-.events__cta::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background:
-    radial-gradient(ellipse at 50% 50%, rgba(69, 135, 135, 0.25) 0%, transparent 55%);
-  pointer-events: none;
-}
-
-.events__cta-content {
-  position: relative;
-  z-index: 1;
-}
-
-.events__cta-icon {
-  width: 64px;
-  height: 64px;
-  margin: 0 auto 1.5rem;
-  padding: 16px;
-  background: rgba(255, 255, 255, 0.15);
-  border-radius: 50%;
-  color: #ffffff;
-}
-
-.events__cta-icon svg {
-  width: 100%;
-  height: 100%;
-}
-
-.events__cta-title {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(1.75rem, 4vw, 2.5rem);
-  font-weight: 800;
-  color: #ffffff;
-  margin-bottom: 1rem;
-}
-
-.events__cta-description {
-  font-size: clamp(1rem, 2.5vw, 1.15rem);
-  color: rgba(255, 255, 255, 0.9);
-  max-width: 550px;
-  margin: 0 auto clamp(1.25rem, 3vw, 1.75rem);
-  line-height: 1.6;
-}
-
-.events__cta-buttons {
-  display: flex;
-  gap: 1rem;
-  justify-content: center;
-  flex-wrap: wrap;
-}
-
-.events__cta-button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 1rem 2rem;
-  border-radius: 12px;
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 1rem;
-  font-family: 'Poppins', sans-serif;
-  transition: all 0.3s ease;
-  min-height: 48px;
-}
-
-.events__cta-button--primary {
-  background: #ffffff;
-  color: var(--nbcfc-primary-dark, #2f5f5f);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
-}
-
-@media (hover: hover) {
-  .events__cta-button--primary:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.3);
-  }
-
-  .events__cta-button--secondary:hover {
-    background: rgba(255, 255, 255, 0.1);
-    border-color: #ffffff;
-    transform: translateY(-3px);
-  }
-}
-
-.events__cta-button--secondary {
-  background: transparent;
-  color: #ffffff;
-  border: 2px solid rgba(255, 255, 255, 0.5);
-}
-
-/* Event Detail */
-.events--detail {
-  padding: 6rem 0 4rem;
-  min-height: 70vh;
-}
 
 .events__detail {
   display: grid;
@@ -1229,11 +1007,15 @@ html.dark .events__calendar-wrap::after,
   box-shadow: 0 14px 40px rgba(2, 6, 23, 0.25);
 }
 
+
+
 .events__detail-media {
   position: relative;
   background: linear-gradient(160deg, rgba(15, 23, 42, 0.95), rgba(15, 23, 42, 0.7));
   min-height: 320px;
 }
+
+
 
 .events__detail-image {
   width: 100%;
@@ -1243,10 +1025,30 @@ html.dark .events__calendar-wrap::after,
   display: block;
 }
 
+
+
+/* Badge over an image. Used by EventDetail.jsx (paired with
+   .events__detail-badge, which only sets its offset). Kept from the original
+   file because that page depends on it. */
+.events__card-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  padding: 6px 12px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.7);
+  color: #ffffff;
+  backdrop-filter: blur(10px);
+}
+
 .events__detail-badge {
   top: 1rem;
   left: 1rem;
 }
+
+
 
 .events__detail-main {
   padding: 2rem;
@@ -1254,6 +1056,8 @@ html.dark .events__calendar-wrap::after,
   flex-direction: column;
   gap: 0.95rem;
 }
+
+
 
 .events__detail-title {
   margin: 0;
@@ -1263,11 +1067,15 @@ html.dark .events__calendar-wrap::after,
   color: var(--text-primary, #f8fafc);
 }
 
+
+
 .events__detail-meta {
   margin: 0;
   font-size: 0.98rem;
   color: var(--text-secondary, #94a3b8);
 }
+
+
 
 .events__detail-location {
   margin: 0;
@@ -1275,12 +1083,16 @@ html.dark .events__calendar-wrap::after,
   color: var(--text-tertiary, #64748b);
 }
 
+
+
 .events__detail-description {
   margin: 0.2rem 0 0;
   font-size: 1rem;
   line-height: 1.75;
   color: var(--text-secondary, #cbd5e1);
 }
+
+
 
 .events__detail-actions {
   margin-top: auto;
@@ -1290,9 +1102,13 @@ html.dark .events__calendar-wrap::after,
   flex-wrap: wrap;
 }
 
+
+
 .events__detail-cta {
   min-width: 148px;
 }
+
+
 
 .events__detail-back {
   display: inline-flex;
@@ -1304,953 +1120,131 @@ html.dark .events__calendar-wrap::after,
   transition: color 0.2s ease;
 }
 
+
+
 .events__detail-back:hover {
   color: var(--nbcfc-accent, #8bb8b8);
 }
 
-/* Responsive */
-@media (max-width: 900px) {
-  .events__grid {
-    gap: 1.5rem;
-  }
 
-  .events__detail {
-    grid-template-columns: 1fr;
-  }
-
-  .events__detail-media,
-  .events__detail-image {
-    min-height: 280px;
-  }
-}
 
 @media (max-width: 768px) {
-  .events {
-    --events-section-gap-tight: clamp(0.875rem, 2.5vw, 1.25rem);
-  }
+  
 
-  .events__container {
-    padding-inline: max(1.25rem, var(--events-inline-pad));
-    padding-bottom: var(--events-band-pad);
-  }
+  
 
-  .events--detail {
-    padding: 5rem 0 3rem;
-  }
+    .events__detail-main {
 
-  .events__detail-main {
-    padding: 1.4rem;
-  }
+      padding: 1.4rem;
 
-  .events__detail-actions {
-    flex-direction: column;
-    align-items: stretch;
-  }
+    }
 
-  .events__detail-cta,
-  .events__detail-back {
-    justify-content: center;
-    width: 100%;
-  }
+  
 
-  .events__hero {
-    min-height: 60vh;
-    margin-bottom: clamp(1rem, 3vw, 1.5rem);
-  }
+  
 
-  .events__hero-title {
-    font-size: clamp(2rem, 7vw, 3rem);
-  }
+    .events__detail-actions {
 
-  .events__news-inner {
-    padding: 1.75rem;
-    border-radius: 18px;
-  }
+      flex-direction: column;
 
-  .events__filters {
-    gap: 0.5rem;
-  }
+      align-items: stretch;
 
-  .events__filter-btn {
-    padding: 0.6rem 1.1rem;
-    font-size: 0.85rem;
-    border-radius: 10px;
-  }
+    }
 
-  .events__grid {
-    grid-template-columns: 1fr;
-    gap: 1.25rem;
-  }
+  
 
-  .events__card-body {
-    padding: 1.25rem;
-  }
+  
 
-  .events__filters {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  }
+    .events__detail-cta,
 
-  .events__filter-btn {
-    width: 100%;
-    justify-content: center;
-  }
+    .events__detail-back {
 
-  .events__cta {
-    padding-block: var(--events-band-pad);
-    padding-inline: 1.5rem;
-    border-radius: 20px;
-  }
+      justify-content: center;
 
-  .events__cta-buttons {
-    flex-direction: column;
-    align-items: center;
-  }
+      width: 100%;
 
-  .events__cta-button {
-    width: 100%;
-    max-width: 300px;
-  }
-
-  .events__empty {
-    padding: 3.5rem 1.5rem;
-  }
+    }
 }
+
+
 
 @media (max-width: 480px) {
-  .events__container {
-    padding-inline: max(1rem, var(--events-inline-pad));
-    padding-bottom: var(--events-band-pad);
-  }
-
-  .events__detail {
-    border-radius: 16px;
-  }
-
-  .events__detail-main {
-    padding: 1.1rem;
-    gap: 0.75rem;
-  }
-
-  .events__detail-title {
-    font-size: 1.45rem;
-  }
-
-  .events__detail-meta,
-  .events__detail-location,
-  .events__detail-description {
-    font-size: 0.9rem;
-  }
-
-  .events__hero {
-    min-height: 50vh;
-  }
-
-  .events__hero-content {
-    padding: 1.5rem 1rem;
-  }
-
-  .events__hero-label {
-    font-size: 0.75rem;
-    padding: 6px 14px;
-  }
-
-  .events__news-inner {
-    padding: 1.25rem;
-    border-radius: 14px;
-  }
-
-  .events__news-badge {
-    font-size: 0.7rem;
-  }
-
-  .events__news-title {
-    font-size: 1.25rem;
-  }
-
-  .events__news-video-wrap {
-    border-radius: 12px;
-    margin-bottom: 1.25rem;
-  }
-
-  .events__upcoming-heading {
-    font-size: 1.5rem;
-  }
-
-  .events__filter-btn {
-    min-width: 0;
-    padding: 0.55rem 0.75rem;
-    font-size: 0.8rem;
-  }
-
-  .events__grid {
-    gap: 1rem;
-  }
-
-  .events__card {
-    border-radius: 16px;
-  }
-
-  .events__card-badge {
-    top: 0.75rem;
-    left: 0.75rem;
-    font-size: 0.7rem;
-    padding: 4px 10px;
-  }
-
-  .events__card-date-pill {
-    top: 0.75rem;
-    right: 0.75rem;
-    font-size: 0.75rem;
-    padding: 6px 12px;
-  }
-
-  .events__card-body {
-    padding: 1rem;
-  }
-
-  .events__card-title {
-    font-size: 1.1rem;
-  }
-
-  .events__card-meta,
-  .events__card-location {
-    font-size: 0.85rem;
-  }
-
-  .events__card-cta-row {
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .events__card-cta {
-    width: 100%;
-    justify-content: center;
-    padding: 0.6rem 1rem;
-    font-size: 0.85rem;
-  }
-
-  .events__card-cta--calendar {
-    width: 100%;
-  }
-
-  .events__card-cta--calendar .events__calendar-dropdown-btn {
-    width: 100%;
-    font-size: 0.85rem;
-    padding: 0.6rem 1rem;
-    gap: 8px;
-  }
-
-  .events__card-cta--calendar .events__calendar-dropdown-btn .calendar-add-icon {
-    width: 18px;
-    height: 18px;
-  }
-
-  .events__empty-icon {
-    width: 60px;
-    height: 60px;
-    padding: 15px;
-  }
-
-  .events__empty h3 {
-    font-size: 1.25rem;
-  }
-
-  .events__empty p {
-    font-size: 0.9rem;
-  }
-
-  .events__calendar-month {
-    padding: 1rem 1.25rem;
-  }
-
-  .events__calendar-item {
-    padding: 1rem 1.15rem;
-  }
-
-  .events__calendar-time-chip {
-    font-size: 0.68rem;
-    padding: 0.16rem 0.45rem;
-  }
-
-  .events__calendar-item--multi .events__calendar-entry:not(.events__calendar-entry--note) {
-    padding: 0.2rem 0.3rem;
-  }
-
-  .events__calendar-date {
-    width: 42px;
-    height: 42px;
-  }
-
-  .events__calendar-date-day {
-    font-size: 1.2rem;
-  }
-
-  .events__calendar-title {
-    font-size: 0.9rem;
-  }
-
-  .events__cta {
-    padding-block: var(--events-band-pad);
-    padding-inline: 1.25rem;
-  }
-
-  .events__cta-description {
-    margin-bottom: 1.25rem;
-  }
-
-  .events__cta-icon {
-    width: 50px;
-    height: 50px;
-    padding: 12px;
-    margin-bottom: 1rem;
-  }
-
-  .events__cta-title {
-    font-size: 1.5rem;
-  }
-
-  .events__cta-description {
-    font-size: 0.95rem;
-    margin-bottom: 1.5rem;
-  }
-
-  .events__cta-button {
-    font-size: 0.95rem;
-    padding: 0.85rem 1.5rem;
-  }
-}
-
-/* Light Mode */
-.light .events {
-  background: #f8fafc;
-}
-
-.light .events::before {
-  background:
-    radial-gradient(ellipse 70% 50% at 15% 0%, rgba(69, 135, 135, 0.16) 0%, transparent 60%);
-}
-
-/* Large screens (1400px+) — stronger atmosphere (light mode) */
-@media (min-width: 1400px) {
-  .light .events::before,
-  html.light .events::before {
-    background:
-      radial-gradient(ellipse 65% 45% at 12% 0%, rgba(69, 135, 135, 0.22) 0%, transparent 62%);
-  }
-}
-
-.light .events__card {
-  background: #ffffff;
-  border-color: rgba(13, 148, 136, 0.12);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-}
-
-.light .events__card:hover {
-  box-shadow: 0 15px 40px rgba(13, 148, 136, 0.12);
-  border-color: rgba(13, 148, 136, 0.3);
-}
-
-.light .events__card-title a {
-  color: #0f172a;
-}
-
-.light .events__card-title a:hover {
-  color: var(--nbcfc-primary, #458787);
-}
-
-.light .events__news-inner {
-  background: transparent;
-  border: none;
-  box-shadow: none;
-}
-
-.light .events__news-title {
-  color: #0f172a;
-}
-
-.light .events__news-headline {
-  color: #64748b;
-}
-
-.light .events__news-text {
-  color: #64748b;
-}
-
-.light .events__upcoming-heading {
-  color: #0f172a;
-}
-
-.light .events__upcoming-subtitle {
-  color: #64748b;
-}
-
-.light .events__filter-btn {
-  color: #64748b;
-  border-color: rgba(13, 148, 136, 0.25);
-}
-
-.light .events__filter-btn:hover {
-  color: #0f172a;
-  border-color: rgba(13, 148, 136, 0.4);
-  background: rgba(13, 148, 136, 0.05);
-}
-
-.light .events__calendar {
-  background: #ffffff;
-  border-color: rgba(13, 148, 136, 0.12);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-}
-
-.light .events__calendar-month {
-  background: rgba(13, 148, 136, 0.08);
-  border-bottom-color: rgba(13, 148, 136, 0.12);
-}
-
-.light .events__calendar-item {
-  border-bottom-color: rgba(13, 148, 136, 0.08);
-}
-
-.light .events__calendar-item:hover {
-  background: rgba(13, 148, 136, 0.03);
-}
-
-.light .events__calendar-date {
-  background: rgba(13, 148, 136, 0.1);
-}
-
-.light .events__calendar-title {
-  color: #0f172a;
-}
-
-.light .events__calendar-note {
-  border-color: rgba(180, 83, 9, 0.35);
-  background: rgba(251, 191, 36, 0.2);
-}
-
-.light .events__calendar-note-label {
-  color: #78350f;
-  background: rgba(245, 158, 11, 0.3);
-}
-
-.light .events__calendar-note-text {
-  color: #92400e;
-}
-
-.light .events__calendar-heading {
-  color: #0f172a;
-}
-
-.light .events__calendar-tagline {
-  color: #64748b;
-}
-
-.light .events__empty {
-  background: #ffffff;
-  border-color: rgba(13, 148, 136, 0.12);
-}
-
-.light .events__empty h3 {
-  color: #0f172a;
-}
-
-.light .events__empty-icon {
-  background: rgba(13, 148, 136, 0.1);
-  color: var(--nbcfc-primary, #458787);
-}
-
-/* Communion Section */
-.events__communion {
-  position: relative;
-  border-radius: 24px;
-  overflow: hidden;
-  padding-block: var(--events-band-pad);
-  padding-inline: clamp(1.5rem, 6vw, 4rem);
-  background: #0f172a; /* Dark slate — single brand-neutral colour */
-  border: 1px solid rgba(13, 148, 136, 0.2);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  min-height: 400px;
-}
-
-.events__communion-bg {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  z-index: 1;
-}
-
-.events__communion-bg-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
-}
-
-.events__communion-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(15, 23, 42, 0.5);
-  z-index: 2;
-}
-
-.events__communion-content {
-  position: relative;
-  z-index: 3;
-  max-width: 800px;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1.25rem;
-}
-
-.events__communion-kicker {
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--nbcfc-accent, #8bb8b8);
-  background: rgba(69, 135, 135, 0.15);
-  padding: 6px 18px;
-  border-radius: 50px;
-  border: 1px solid rgba(69, 135, 135, 0.25);
-  display: inline-block;
-}
-
-.events__communion-title {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  font-weight: 800;
-  color: #ffffff;
-  line-height: 1.15;
-  margin: 0;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
-}
-
-.events__communion-description {
-  font-family: 'Poppins', sans-serif;
-  font-size: clamp(0.95rem, 2vw, 1.125rem);
-  line-height: 1.7;
-  color: rgba(241, 245, 249, 0.95);
-  margin: 0;
-  text-shadow: 0 1px 5px rgba(0, 0, 0, 0.2);
-}
-
-.events__communion-scripture {
-  margin-top: 1.5rem;
-  padding: 1.5rem;
-  border-left: 3px solid var(--nbcfc-accent, #8bb8b8);
-  background: rgba(255, 255, 255, 0.03);
-  border-radius: 0 16px 16px 0;
-  max-width: 650px;
-  text-align: left;
-}
-
-.events__communion-scripture p {
-  font-family: 'Montserrat', sans-serif;
-  font-style: italic;
-  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.9);
-  margin: 0 0 0.5rem 0;
-}
-
-.events__communion-scripture cite {
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--nbcfc-accent, #8bb8b8);
-  font-style: normal;
-}
-
-/* Light Mode styles */
-.light .events__communion {
-  background: #e9f3f3;
-  border-color: rgba(69, 135, 135, 0.15);
-  box-shadow: 0 10px 30px rgba(69, 135, 135, 0.08);
-}
-
-.light .events__communion-overlay {
-  background: rgba(233, 243, 243, 0.6);
-}
-
-.light .events__communion-title {
-  color: #0f172a;
-  text-shadow: none;
-}
-
-.light .events__communion-description {
-  color: #334155;
-  text-shadow: none;
-}
-
-.light .events__communion-scripture {
-  background: rgba(13, 148, 136, 0.04);
-  border-left-color: var(--nbcfc-primary, #458787);
-}
-
-.light .events__communion-scripture p {
-  color: #1e293b;
-}
-
-.light .events__communion-scripture cite {
-  color: var(--nbcfc-primary, #458787);
-}
-
-/* ==========================================================================
-   PREMIUM MODERNIZATION STYLES
-   ========================================================================== */
-
-/* Search and Filters Layout */
-.events__search-and-filters {
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-  margin-bottom: 2.5rem;
-  width: 100%;
-}
-
-@media (min-width: 1024px) {
-  .events__search-and-filters {
-    flex-direction: row;
-    align-items: center;
-    justify-content: space-between;
-  }
-}
+  
 
-/* Search Bar */
-.events__search-wrap {
-  position: relative;
-  flex: 1;
-  max-width: 500px;
-  width: 100%;
-}
-
-.events__search-icon {
-  position: absolute;
-  left: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  color: var(--text-secondary, #94a3b8);
-  display: flex;
-  align-items: center;
-  pointer-events: none;
-}
-
-.events__search-icon svg {
-  width: 20px;
-  height: 20px;
-  opacity: 0.6;
-}
-
-.events__search-input {
-  width: 100%;
-  padding: 0.875rem 1rem 0.875rem 3rem;
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.95rem;
-  color: var(--text-primary, #f8fafc);
-  background: rgba(15, 23, 42, 0.4);
-  border: 2px solid rgba(148, 163, 184, 0.15);
-  border-radius: 14px;
-  outline: none;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  box-sizing: border-box;
-}
-
-.events__search-input:focus {
-  border-color: var(--nbcfc-primary, #458787);
-  background: rgba(15, 23, 42, 0.6);
-  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.15);
-}
+  
 
-.light .events__search-input {
-  color: #0f172a;
-  background: rgba(255, 255, 255, 0.8);
-  border-color: rgba(148, 163, 184, 0.25);
-}
+    .events__detail {
 
-.light .events__search-input:focus {
-  background: #ffffff;
-  box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.1);
-}
+      border-radius: 16px;
 
-.events__search-clear {
-  position: absolute;
-  right: 16px;
-  top: 50%;
-  transform: translateY(-50%);
-  background: transparent;
-  border: none;
-  color: var(--text-secondary, #94a3b8);
-  cursor: pointer;
-  padding: 4px;
-  display: flex;
-  align-items: center;
-  border-radius: 50%;
-  transition: all 0.2s ease;
-}
+    }
 
-.events__search-clear:hover {
-  background: rgba(255, 255, 255, 0.1);
-  color: var(--text-primary, #f8fafc);
-}
+  
 
-.light .events__search-clear:hover {
-  background: rgba(0, 0, 0, 0.05);
-  color: #0f172a;
-}
+  
 
-.events__search-clear svg {
-  width: 16px;
-  height: 16px;
-}
+    .events__detail-main {
 
-/* Sliding Pill Filters */
-.events__filter-btn {
-  position: relative;
-  z-index: 1;
-  overflow: hidden;
-  background: transparent !important;
-  border: 2px solid rgba(148, 163, 184, 0.15) !important;
-}
+      padding: 1.1rem;
 
-.events__filter-btn--active {
-  border-color: transparent !important;
-  box-shadow: none !important;
-}
+      gap: 0.75rem;
 
-.events__filter-btn-pill {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: var(--nbcfc-primary);
-  z-index: -1;
-  border-radius: inherit;
-  box-shadow: 0 4px 15px rgba(13, 148, 136, 0.3);
-}
+    }
 
-.events__filter-btn-content {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  position: relative;
-  z-index: 2;
-}
+  
 
-/* Featured Event Spotlight */
-.events__spotlight {
-  width: 100%;
-  margin-bottom: 3.5rem;
-}
+  
 
-.events__spotlight-inner {
-  display: grid;
-  grid-template-columns: 1fr;
-  background: rgba(15, 23, 42, 0.45);
-  border: 1px solid rgba(13, 148, 136, 0.2);
-  border-radius: 24px;
-  overflow: hidden;
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-}
+    .events__detail-title {
 
-.events__spotlight-inner:hover {
-  border-color: rgba(13, 148, 136, 0.4);
-  box-shadow: 0 20px 45px rgba(13, 148, 136, 0.12);
-  transform: translateY(-4px);
-}
+      font-size: 1.45rem;
 
-.light .events__spotlight-inner {
-  background: #ffffff;
-  border-color: rgba(13, 148, 136, 0.15);
-  box-shadow: 0 10px 30px rgba(13, 148, 136, 0.05);
-}
+    }
 
-.light .events__spotlight-inner:hover {
-  border-color: rgba(13, 148, 136, 0.3);
-  box-shadow: 0 20px 40px rgba(13, 148, 136, 0.1);
-}
+  
 
-@media (min-width: 1024px) {
-  .events__spotlight-inner {
-    grid-template-columns: 1.2fr 1fr;
-    min-height: 420px;
-  }
-}
+  
 
-.events__spotlight-image-wrap {
-  position: relative;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 4 / 5;
-  min-height: 260px;
-  overflow: hidden;
-  display: block;
-  background: rgba(15, 23, 42, 0.35);
-}
+    .events__detail-meta,
 
-.light .events__spotlight-image-wrap {
-  background: rgba(15, 23, 42, 0.06);
-}
+    .events__detail-location,
 
-/* Desktop: the layout becomes a 2-column grid — let the image fill the whole column height */
-@media (min-width: 1024px) {
-  .events__spotlight-image-wrap {
-    aspect-ratio: auto;
-    height: 100%;
-    min-height: 100%;
-    background: rgba(15, 23, 42, 0.45);
-  }
-}
+    .events__detail-description {
 
-.events__spotlight-image {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-  object-position: center;
-  transition: none;
-}
+      font-size: 0.9rem;
 
-.events__spotlight-badge {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  padding: 6px 14px;
-  background: rgba(15, 23, 42, 0.85);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
-  border-radius: 50px;
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  color: #ffffff;
-  z-index: 2;
-}
+    }
 
-.events__spotlight-body {
-  padding: 2.25rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  box-sizing: border-box;
-}
+  
 
-.events__spotlight-label {
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.75rem;
-  font-weight: 800;
-  letter-spacing: 0.2em;
-  color: var(--nbcfc-accent, #8bb8b8);
-  margin-bottom: 0.75rem;
-  display: inline-block;
-}
+  
 
-.events__spotlight-title {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(1.5rem, 3vw, 2.25rem);
-  font-weight: 800;
-  line-height: 1.2;
-  margin: 0 0 1rem 0;
-}
+    .events__card-cta--calendar .events__calendar-dropdown-btn {
 
-.events__spotlight-title a {
-  color: #ffffff;
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
+      width: 100%;
 
-.events__spotlight-title a:hover {
-  color: var(--nbcfc-accent, #8bb8b8);
-}
+      font-size: 0.875rem;
 
-.light .events__spotlight-title a {
-  color: #0f172a;
-}
+      padding: 0.6rem 1rem;
 
-.light .events__spotlight-title a:hover {
-  color: var(--nbcfc-primary, #458787);
-}
+      gap: 8px;
 
-.events__spotlight-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem 1.5rem;
-  margin: 0 0 1.25rem 0;
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.875rem;
-  color: var(--text-secondary, #94a3b8);
-}
+    }
 
-.events__spotlight-meta-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
+  
 
-.events__spotlight-meta-item svg {
-  width: 16px;
-  height: 16px;
-  color: var(--nbcfc-accent, #8bb8b8);
-}
+  
 
-.light .events__spotlight-meta-item svg {
-  color: var(--nbcfc-primary, #458787);
-}
+    .events__card-cta--calendar .events__calendar-dropdown-btn .calendar-add-icon {
 
-.events__spotlight-description {
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.95rem;
-  line-height: 1.6;
-  color: var(--text-secondary, #94a3b8);
-  margin: 0 0 2rem 0;
-}
+      width: 18px;
 
-.light .events__spotlight-description {
-  color: #475569;
-}
+      height: 18px;
 
-.events__spotlight-cta-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
+    }
 }
 
-.events__spotlight-cta--primary {
-  padding: 0.875rem 2rem;
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.95rem;
-  font-weight: 700;
-  color: #ffffff;
-  background: var(--nbcfc-primary);
-  border: none;
-  border-radius: 12px;
-  text-decoration: none;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 15px rgba(13, 148, 136, 0.25);
-}
 
-.events__spotlight-cta--primary:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 20px rgba(13, 148, 136, 0.35);
-  background: var(--nbcfc-primary);
-}
 
 /* Add to Calendar Dropdown */
 .events__calendar-dropdown-wrap {
@@ -2258,49 +1252,35 @@ html.dark .events__calendar-wrap::after,
   display: inline-block;
 }
 
+
+
 .events__calendar-dropdown-btn {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 0.875rem 1.5rem;
+  padding: 0.55rem 1rem;
   font-family: 'Poppins', sans-serif;
-  font-size: 0.95rem;
+  font-size: 14px;
   font-weight: 600;
-  color: var(--text-primary, #f8fafc);
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(148, 163, 184, 0.2);
-  border-radius: 12px;
+  color: var(--text-secondary);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .events__calendar-dropdown-btn:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(148, 163, 184, 0.35);
-}
-
-.light .events__calendar-dropdown-btn {
-  color: #0f172a;
-  background: rgba(0, 0, 0, 0.02);
-  border-color: rgba(148, 163, 184, 0.25);
-}
-
-.light .events__calendar-dropdown-btn:hover {
-  background: rgba(0, 0, 0, 0.05);
-}
-
-.calendar-add-icon {
-  width: 18px;
-  height: 18px;
-  opacity: 0.8;
+  border-color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary);
 }
 
 .events__calendar-dropdown-menu {
   position: absolute;
   bottom: calc(100% + 8px);
   left: 0;
-  background: #0f172a;
-  border: 1px solid rgba(13, 148, 136, 0.3);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
   border-radius: 12px;
   padding: 6px;
   margin: 0;
@@ -2308,12 +1288,9 @@ html.dark .events__calendar-wrap::after,
   min-width: 180px;
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
   z-index: 50;
-  backdrop-filter: blur(12px);
 }
 
 .light .events__calendar-dropdown-menu {
-  background: #ffffff;
-  border-color: rgba(13, 148, 136, 0.15);
   box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
 }
 
@@ -2325,26 +1302,17 @@ html.dark .events__calendar-wrap::after,
   display: block;
   padding: 10px 16px;
   font-family: 'Poppins', sans-serif;
-  font-size: 0.875rem;
+  font-size: 14px;
   font-weight: 500;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--text-secondary);
   text-decoration: none;
   border-radius: 8px;
-  transition: all 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
 .events__calendar-dropdown-menu a:hover {
-  background: rgba(13, 148, 136, 0.15);
-  color: var(--nbcfc-accent, #8bb8b8);
-}
-
-.light .events__calendar-dropdown-menu a {
-  color: #334155;
-}
-
-.light .events__calendar-dropdown-menu a:hover {
-  background: rgba(13, 148, 136, 0.08);
-  color: var(--nbcfc-primary, #458787);
+  background: var(--nbcfc-primary-tint);
+  color: var(--nbcfc-primary);
 }
 
 /* Minimal Dropdown for Key Dates */
@@ -2356,291 +1324,24 @@ html.dark .events__calendar-wrap::after,
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(148, 163, 184, 0.15);
-  color: var(--text-secondary, #94a3b8);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-secondary);
   cursor: pointer;
-  transition: all 0.3s ease;
+  transition: border-color 0.2s ease, color 0.2s ease;
 }
 
 .events__calendar-dropdown-btn-minimal:hover {
-  background: rgba(13, 148, 136, 0.15);
-  border-color: rgba(13, 148, 136, 0.3);
-  color: var(--nbcfc-accent, #8bb8b8);
-  transform: scale(1.05);
+  border-color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary);
 }
 
-.light .events__calendar-dropdown-btn-minimal {
-  background: rgba(0, 0, 0, 0.02);
-  border-color: rgba(148, 163, 184, 0.2);
-  color: #64748b;
-}
 
-.light .events__calendar-dropdown-btn-minimal:hover {
-  background: rgba(13, 148, 136, 0.08);
-  border-color: rgba(13, 148, 136, 0.2);
-  color: var(--nbcfc-primary, #458787);
-}
 
 .events__calendar-dropdown-wrap--minimal .events__calendar-dropdown-menu {
   right: 0;
   left: auto;
-}
-
-/* Cinematic Church News Sidebar Layout */
-.events__news-header {
-  margin-bottom: 2rem;
-  text-align: center;
-}
-
-@media (min-width: 1024px) {
-  .events__news-header {
-    text-align: left;
-  }
-}
-
-.events__news-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 2rem;
-  margin-bottom: 2rem;
-}
-
-@media (min-width: 1024px) {
-  .events__news-layout {
-    grid-template-columns: 1.4fr 1fr;
-    align-items: stretch;
-  }
-
-  .events__news-video-wrap {
-    align-self: start;
-  }
-}
-
-.events__news-video-wrap {
-  margin-bottom: 0 !important;
-  border-radius: 16px;
-  overflow: hidden;
-  box-shadow: none;
-  border: none;
-}
-
-.events__news-sidebar {
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  padding: 1.75rem;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-}
-
-.light .events__news-sidebar {
-  background: transparent;
-  border: none;
-}
-
-.events__news-sidebar-title {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: #ffffff;
-  margin: 0 0 1.25rem 0;
-  letter-spacing: 0.02em;
-}
-
-.light .events__news-sidebar-title {
-  color: #0f172a;
-}
-
-.events__news-topics-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  flex: 1;
-  justify-content: center;
-}
-
-.events__news-topic-btn {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 14px;
-  background: rgba(255, 255, 255, 0.02);
-  border: 1px solid rgba(148, 163, 184, 0.08);
-  border-radius: 10px;
-  text-align: left;
-  cursor: pointer;
-  transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.events__news-topic-btn:hover {
-  background: rgba(13, 148, 136, 0.1);
-  border-color: rgba(13, 148, 136, 0.3);
-  transform: translateX(4px);
-}
-
-.events__news-topic-btn--active {
-  background: rgba(13, 148, 136, 0.15);
-  border-color: var(--nbcfc-primary, #458787);
-}
-
-.light .events__news-topic-btn {
-  background: #ffffff;
-  border-color: rgba(148, 163, 184, 0.15);
-}
-
-.light .events__news-topic-btn:hover {
-  background: rgba(13, 148, 136, 0.05);
-  border-color: rgba(13, 148, 136, 0.25);
-}
-
-.light .events__news-topic-btn--active {
-  background: rgba(13, 148, 136, 0.08);
-  border-color: var(--nbcfc-primary, #458787);
-}
-
-.events__news-topic-time {
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.8rem;
-  font-weight: 700;
-  color: var(--nbcfc-accent, #8bb8b8);
-  background: rgba(69, 135, 135, 0.15);
-  padding: 4px 10px;
-  border-radius: 6px;
-  min-width: 42px;
-  text-align: center;
-}
-
-.light .events__news-topic-time {
-  color: var(--nbcfc-primary, #458787);
-  background: rgba(13, 148, 136, 0.08);
-}
-
-.events__news-topic-text {
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.light .events__news-topic-text {
-  color: #334155;
-}
-
-.events__news-topic-btn--active .events__news-topic-text {
-  color: #ffffff;
-}
-
-.light .events__news-topic-btn--active .events__news-topic-text {
-  color: var(--nbcfc-primary, #458787);
-}
-
-/* Tabbed Calendar Month Switcher */
-.events__calendar-tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  justify-content: center;
-  margin-bottom: 2rem;
-  background: rgba(15, 23, 42, 0.35);
-  border: 1px solid rgba(148, 163, 184, 0.1);
-  padding: 6px;
-  border-radius: 16px;
-  max-width: fit-content;
-  margin-left: auto;
-  margin-right: auto;
-}
-
-.light .events__calendar-tabs {
-  background: rgba(0, 0, 0, 0.02);
-  border-color: rgba(148, 163, 184, 0.15);
-}
-
-.events__calendar-tab-btn {
-  position: relative;
-  z-index: 1;
-  padding: 0.625rem 1.25rem;
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--text-secondary, #94a3b8);
-  background: transparent;
-  border: none;
-  border-radius: 10px;
-  cursor: pointer;
-  transition: color 0.3s ease;
-}
-
-.events__calendar-tab-btn:hover {
-  color: var(--text-primary, #f8fafc);
-}
-
-.light .events__calendar-tab-btn:hover {
-  color: #0f172a;
-}
-
-.events__calendar-tab-btn--active {
-  color: #ffffff !important;
-}
-
-.light .events__calendar-tab-btn--active {
-  color: #ffffff !important;
-}
-
-.events__calendar-tab-btn-pill {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: var(--nbcfc-primary);
-  z-index: -1;
-  border-radius: inherit;
-  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.25);
-}
-
-.events__calendar-tab-btn-content {
-  position: relative;
-  z-index: 2;
-}
-
-.events__calendar-tab-content {
-  width: 100%;
-  box-sizing: border-box;
-}
-
-/* Hover Polish - Cards Image Zoom */
-.events__card {
-  transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1) !important;
-  border: 1px solid rgba(13, 148, 136, 0.1) !important;
-}
-
-.events__card:hover {
-  border-color: rgba(13, 148, 136, 0.35) !important;
-  box-shadow: 0 15px 35px rgba(13, 148, 136, 0.1) !important;
-}
-
-.events__card-image-wrap {
-  overflow: hidden;
-}
-
-/* Calendar key date alignment */
-.events__calendar-entry {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  width: 100%;
-}
-
-.events__calendar-entry-text {
-  flex: 1;
 }

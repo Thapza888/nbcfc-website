@@ -4,7 +4,7 @@
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion } from 'framer-motion';
 import { fadeInUp, staggerContainer, hoverLift } from '../../components/Animations/Animations';
 import { eventFlyerAlt } from '../../lib/image-alt';
 import './Events.css';
@@ -15,11 +15,9 @@ const heroContentTransition = {
   animate: { opacity: 1, y: 0 },
   transition: { duration: 0.6, ease: 'easeOut' },
 };
-import { fetchEvents } from '../../lib/cms';
 import { useAnalytics } from '../../hooks/useAnalytics';
 import { useIsClient } from '../../hooks/useIsClient';
-import WeekOfPrayerSection from '../../components/WeekOfPrayerSection/WeekOfPrayerSection';
-import { EVENT_CATEGORIES, february2026Calendar, april2026Calendar, may2026Calendar, june2026Calendar, july2026Calendar, august2026Calendar, september2026Calendar, events as defaultEvents } from '../../data/events';
+import { EVENT_CATEGORIES, february2026Calendar, april2026Calendar, may2026Calendar, june2026Calendar, july2026Calendar, august2026Calendar, september2026Calendar, october2026Calendar, events as defaultEvents } from '../../data/events';
 
 const HERO_IMAGE = 'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/5b82b8ba-90ce-44b9-a38d-7c1e004edc5c/587985719_1228157499336980_4944276221889954886_n.jpg?content-type=image%2Fjpeg';
 
@@ -28,10 +26,10 @@ const FALLBACK_IMAGE = 'https://images.squarespace-cdn.com/content/66866fed2ede4
 // Church News video — schedule-aware.
 // Before the go-live time we show CHURCH_NEWS_VIDEO_NOW; from that moment
 // onward we switch to CHURCH_NEWS_VIDEO_LIVE (the current week's live video).
-const CHURCH_NEWS_VIDEO_NOW = 'https://youtu.be/ZfsJhsowd3A';
-const CHURCH_NEWS_VIDEO_LIVE = 'https://youtu.be/ZfsJhsowd3A';
-// Sunday 6 September 2026, 7:00 AM SAST (UTC+2).
-const CHURCH_NEWS_GO_LIVE_AT = new Date('2026-09-06T05:00:00.000Z');
+const CHURCH_NEWS_VIDEO_NOW = 'https://youtu.be/hbxawZx_ILc';
+const CHURCH_NEWS_VIDEO_LIVE = 'https://youtu.be/hbxawZx_ILc';
+// Sunday 28 September 2026, 7:00 AM SAST (UTC+2).
+const CHURCH_NEWS_GO_LIVE_AT = new Date('2026-09-28T05:00:00.000Z');
 // Thumbnail for Church News: leave empty to use YouTube thumbnail, or set to a custom image URL.
 const CHURCH_NEWS_THUMBNAIL_URL = '';
 // Freshness label shown beside the Church News headline.
@@ -57,13 +55,6 @@ function isEventStillUpcoming(ev, startOfToday) {
   if (!start) return false;
   const end = parseEventDay(ev?.endDate || ev?.date);
   return end >= startOfToday;
-}
-
-function formatEventDatePill(ev) {
-  if (ev?.dateRangeLabel) return ev.dateRangeLabel;
-  const start = parseEventDay(ev?.date);
-  if (!start) return '';
-  return start.toLocaleDateString('en-ZA', { day: 'numeric', month: 'short' });
 }
 
 function formatEventDateMeta(ev) {
@@ -164,24 +155,9 @@ const MapPinIcon = () => (
   </svg>
 );
 
-const UsersIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
-    <circle cx="9" cy="7" r="4" />
-    <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
-    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
-  </svg>
-);
-
-const SparklesIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M12 3L14.5 8.5L21 9.5L16.5 14L17.5 21L12 18L6.5 21L7.5 14L3 9.5L9.5 8.5L12 3Z" />
-  </svg>
-);
-
 const PlayIcon = () => (
   <svg aria-hidden="true" focusable="false" viewBox="0 0 68 48" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path d="M66.52 7.74c-.78-2.93-2.09-5.24-5.02-6.02C55.79.13 34 0 34 0S12.21.13 6.74 1.76c-2.93.78-4.24 3.09-5.02 6.02C.06 13.05 0 24 0 24s.06 10.95 1.76 16.26c.78 2.93 2.09 5.24 5.02 6.02C12.21 47.87 34 48 34 48s21.79-.13 27.26-1.76c2.93-.78 4.24-3.09 5.02-6.02 1.7-5.31 1.76-16.26 1.76-16.26s-.06-10.95-1.76-16.26z" fill="var(--nbcfc-primary, #0d9488)" />
+    <path d="M66.52 7.74c-.78-2.93-2.09-5.24-5.02-6.02C55.79.13 34 0 34 0S12.21.13 6.74 1.76c-2.93.78-4.24 3.09-5.02 6.02C.06 13.05 0 24 0 24s.06 10.95 1.76 16.26c.78 2.93 2.09 5.24 5.02 6.02C12.21 47.87 34 48 34 48s21.79-.13 27.26-1.76c2.93-.78 4.24-3.09 5.02-6.02 1.7-5.31 1.76-16.26 1.76-16.26s-.06-10.95-1.76-16.26z" fill="var(--nbcfc-primary)" />
     <path d="M45 24L27 14v20" fill="white" />
   </svg>
 );
@@ -190,16 +166,6 @@ const VideoIcon = () => (
   <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <polygon points="23 7 16 12 23 17 23 7" />
     <rect x="1" y="5" width="15" height="14" rx="2" ry="2" />
-  </svg>
-);
-
-const CalendarMonthIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-    <line x1="16" y1="2" x2="16" y2="6" />
-    <line x1="8" y1="2" x2="8" y2="6" />
-    <line x1="3" y1="10" x2="21" y2="10" />
-    <path d="M8 14h.01M12 14h.01M16 14h.01M8 18h.01M12 18h.01" />
   </svg>
 );
 
@@ -252,20 +218,6 @@ const EmptyCalendarIcon = () => (
   </svg>
 );
 
-const SearchIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="11" cy="11" r="8" />
-    <line x1="21" y1="21" x2="16.65" y2="16.65" />
-  </svg>
-);
-
-const ClearIcon = () => (
-  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <line x1="18" y1="6" x2="6" y2="18" />
-    <line x1="6" y1="6" x2="18" y2="18" />
-  </svg>
-);
-
 function Events() {
   useAnalytics('Events');
 
@@ -280,11 +232,12 @@ function Events() {
       >
         <EventsChurchNews />
         <EventsUpcoming />
-        <WeekOfPrayerSection />
-        <EventsCommunion />
         <EventsCalendarStrip />
-        <EventsCta />
       </motion.div>
+      {/* Full-bleed: sits outside the container so the photo spans the viewport,
+          as it does in the Option B mockup. */}
+      <EventsCommunion />
+      <EventsCta />
     </div>
   );
 }
@@ -303,7 +256,7 @@ function EventsHero() {
           priority
           sizes="100vw"
           initial={{ scale: 1.1, opacity: 0 }}
-          animate={{ scale: 1, opacity: 0.35 }}
+          animate={{ scale: 1, opacity: 0.55 }}
           transition={{ duration: 1.2, ease: 'easeOut' }}
         />
         <div className="events__hero-overlay" />
@@ -364,94 +317,92 @@ function EventsChurchNews() {
 
   return (
     <motion.section className="events__news" variants={fadeInUp} initial="initial" whileInView="animate" viewport={{ once: true, margin: '-100px' }} aria-labelledby="church-news-heading">
-      <div className="events__news-inner">
-        <div className="events__news-header">
-          <span className="events__news-badge">
-            <VideoIcon />
-            Church News
-          </span>
-          <h2 id="church-news-heading" className="events__news-title">
-            Latest Church News Update
-          </h2>
-          <div className="events__news-headline-row">
-            <p className="events__news-headline">Sunday Service & Church Updates</p>
-            {CHURCH_NEWS_FRESH_LABEL && (
-              <span className="events__news-fresh">{CHURCH_NEWS_FRESH_LABEL}</span>
+      {embedUrl ? (
+        <div className="events__news-card">
+          <div className="events__news-media">
+            <div className="events__news-video-wrap">
+              {!showVideo && thumbnailUrl ? (
+                <button
+                  type="button"
+                  className="events__news-thumbnail"
+                  onClick={() => setShowVideo(true)}
+                  aria-label="Play latest church news update video"
+                >
+                  <Image
+                    src={thumbnailUrl}
+                    alt={eventFlyerAlt('Latest Church News Update', 'Latest church news and updates from NBCFC')}
+                    className="events__news-thumbnail-img"
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 650px"
+                    unoptimized
+                  />
+                  <span className="events__news-play-icon" aria-hidden="true">
+                    <PlayIcon />
+                  </span>
+                </button>
+              ) : (
+                <iframe
+                  key={embedUrl}
+                  className="events__news-video"
+                  src={embedUrl}
+                  title="NBCFC Church News - Latest Church News Update"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  loading="lazy"
+                />
+              )}
+            </div>
+          </div>
+
+          <div className="events__news-copy">
+            <span className="events__news-badge">
+              <VideoIcon />
+              Church News
+            </span>
+            <h2 id="church-news-heading" className="events__news-title">
+              Latest Church News Update
+            </h2>
+            <div className="events__news-headline-row">
+              <p className="events__news-headline">Sunday Service & Church Updates</p>
+              {CHURCH_NEWS_FRESH_LABEL && (
+                <span className="events__news-fresh">{CHURCH_NEWS_FRESH_LABEL}</span>
+              )}
+            </div>
+
+            {topics.length > 0 && (
+              <div className="events__news-sidebar">
+                <h3 className="events__news-sidebar-title">Topics Covered</h3>
+                <ul className="events__news-topics-list">
+                  {topics.map((topic) => (
+                    <li key={topic.seconds}>
+                      <button
+                        type="button"
+                        className={`events__news-topic-btn ${startTime === topic.seconds && showVideo ? 'events__news-topic-btn--active' : ''}`}
+                        onClick={() => handleTopicClick(topic.seconds)}
+                      >
+                        <span className="events__news-topic-time">{topic.time}</span>
+                        <span className="events__news-topic-text">{topic.title}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             )}
           </div>
         </div>
-
-        <div className="events__news-layout">
-          {embedUrl ? (
-            <>
-              <div className="events__news-video-wrap">
-                {!showVideo && thumbnailUrl ? (
-                  <button
-                    type="button"
-                    className="events__news-thumbnail"
-                    onClick={() => setShowVideo(true)}
-                    aria-label="Play latest church news update video"
-                  >
-                    <Image
-                      src={thumbnailUrl}
-                      alt={eventFlyerAlt('Latest Church News Update', 'Latest church news and updates from NBCFC')}
-                      className="events__news-thumbnail-img"
-                      fill
-                      sizes="(max-width: 1024px) 100vw, 650px"
-                      unoptimized
-                    />
-                    <span className="events__news-play-icon" aria-hidden="true">
-                      <PlayIcon />
-                    </span>
-                  </button>
-                ) : (
-                  <iframe
-                    key={embedUrl}
-                    className="events__news-video"
-                    src={embedUrl}
-                    title="NBCFC Church News - Latest Church News Update"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    loading="lazy"
-                  />
-                )}
-              </div>
-
-              {topics.length > 0 && (
-                <div className="events__news-sidebar">
-                  <h3 className="events__news-sidebar-title">Topics Covered</h3>
-                  <ul className="events__news-topics-list">
-                    {topics.map((topic) => (
-                      <li key={topic.seconds}>
-                        <button
-                          type="button"
-                          className={`events__news-topic-btn ${startTime === topic.seconds && showVideo ? 'events__news-topic-btn--active' : ''}`}
-                          onClick={() => handleTopicClick(topic.seconds)}
-                        >
-                          <span className="events__news-topic-time">{topic.time}</span>
-                          <span className="events__news-topic-text">{topic.title}</span>
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-            </>
-          ) : (
-            <div className="events__news-coming">
-              <span className="events__news-coming-icon" aria-hidden="true">
-                <PlayIcon />
-              </span>
-              <h3 className="events__news-coming-title">New Church News Update Coming Soon</h3>
-              <p className="events__news-coming-text">
-                We're preparing this week's church news update. Check back soon for the latest highlights, upcoming events, and ministry moments from NBCFC.
-              </p>
-            </div>
-          )}
+      ) : (
+        <div className="events__news-coming">
+          <span className="events__news-coming-icon" aria-hidden="true">
+            <PlayIcon />
+          </span>
+          <h3 className="events__news-coming-title">New Church News Update Coming Soon</h3>
+          <p className="events__news-coming-text">
+            We're preparing this week's church news update. Check back soon for the latest highlights, upcoming events, and ministry moments from NBCFC.
+          </p>
         </div>
-        </div>
-      </motion.section>
-    );
+      )}
+    </motion.section>
+  );
 }
 
 function AddCalendarDropdown({ event: ev, className = '', minimal = false }) {
@@ -511,88 +462,13 @@ function AddCalendarDropdown({ event: ev, className = '', minimal = false }) {
   );
 }
 
-function FeaturedEventSpotlight({ event: ev }) {
-  if (!ev) return null;
-
-  const badgeLabel = ev.badge === 'in-person-online' ? 'In-Person & Online' : 'In-Person';
-  const hasRegisterUrl = Boolean(ev.registerUrl);
-  const isExternalRegister = hasRegisterUrl && ev.registerUrl.startsWith('http');
-  const primaryLink = hasRegisterUrl ? ev.registerUrl : (ev.linkHref || `/events/${ev.id}`);
-  const ctaText = hasRegisterUrl ? 'Register Now' : (ev.ctaText || 'Learn More');
-  const imageSrc = ev.image || FALLBACK_IMAGE;
-
-  const CardLink = isExternalRegister ? 'a' : Link;
-  const cardLinkProps = isExternalRegister
-    ? { href: primaryLink, target: '_blank', rel: 'noopener noreferrer' }
-    : { href: primaryLink };
-
-  return (
-    <motion.div 
-      className="events__spotlight"
-      variants={fadeInUp}
-      initial="initial"
-      whileInView="animate"
-      viewport={{ once: true, margin: '-100px' }}
-    >
-      <div className="events__spotlight-inner">
-        <CardLink className="events__spotlight-image-wrap" {...cardLinkProps}>
-          <Image
-            src={imageSrc}
-            alt={eventFlyerAlt(ev.name, ev.description)}
-            className="events__spotlight-image"
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 50vw"
-            unoptimized
-          />
-          <span className="events__spotlight-badge" data-badge={ev.badge}>
-            {badgeLabel}
-          </span>
-        </CardLink>
-        <div className="events__spotlight-body">
-          <span className="events__spotlight-label">FEATURED SPOTLIGHT</span>
-          <h3 className="events__spotlight-title">
-            <CardLink {...cardLinkProps}>{ev.name}</CardLink>
-          </h3>
-          <p className="events__spotlight-meta">
-            <span className="events__spotlight-meta-item">
-              <ClockIcon />
-              {formatEventDateMeta(ev)} {ev.time && `· ${ev.time}`}
-            </span>
-            {ev.location && (
-              <span className="events__spotlight-meta-item">
-                <MapPinIcon />
-                {ev.location}
-              </span>
-            )}
-          </p>
-          <p className="events__spotlight-description">{ev.description}</p>
-          <div className="events__spotlight-cta-row">
-            {isExternalRegister ? (
-              <a
-                href={primaryLink}
-                className="events__spotlight-cta events__spotlight-cta--primary"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {ctaText}
-              </a>
-            ) : (
-              <Link href={primaryLink} className="events__spotlight-cta events__spotlight-cta--primary">
-                {ctaText}
-              </Link>
-            )}
-            <AddCalendarDropdown event={ev} className="events__spotlight-cta--calendar" />
-          </div>
-        </div>
-      </div>
-    </motion.div>
-  );
+function categoryLabel(catId) {
+  const found = (EVENT_CATEGORIES || []).find((c) => (c.id || '') === (catId || '').toLowerCase());
+  return found ? found.label : '';
 }
 
 function EventsUpcoming() {
   const [category, setCategory] = useState('all');
-  const [searchQuery, setSearchQuery] = useState('');
   const items = Array.isArray(defaultEvents) ? defaultEvents : [];
 
   // Only show events whose calendar date is today or later (past dates are hidden).
@@ -602,14 +478,9 @@ function EventsUpcoming() {
 
   const baseList = upcomingItems;
 
-  const filtered = baseList.filter((ev) => {
-    const matchesCategory = category === 'all' || (ev.category || '').toLowerCase() === category;
-    const matchesSearch = !searchQuery || 
-      (ev.name || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (ev.description || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (ev.location || '').toLowerCase().includes(searchQuery.toLowerCase());
-    return matchesCategory && matchesSearch;
-  });
+  const filtered = baseList.filter(
+    (ev) => category === 'all' || (ev.category || '').toLowerCase() === category
+  );
 
   // Insert Growth Track ad next to "Men's Night" if configured
   const displayItems = (() => {
@@ -664,95 +535,45 @@ function EventsUpcoming() {
     'services': ServiceIcon,
   };
 
-  // Determine if we should show the featured spotlight (only on 'all' category and no search)
-  const isDefaultState = category === 'all' && !searchQuery;
-  // Feature the only result as a full-width spotlight so a single event never
-  // leaves an awkward gap in the grid; in default state, feature the first result.
-  const featuredEvent =
-    displayItems.length === 1
-      ? displayItems[0]
-      : isDefaultState && displayItems.length > 0
-        ? displayItems[0]
-        : null;
-  const gridItems = featuredEvent
-    ? displayItems.filter((ev) => ev.id !== featuredEvent.id)
-    : displayItems;
+  // Option B artwork grid: every upcoming event renders as a grid card.
+  const gridItems = displayItems;
 
   return (
     <motion.section className="events__upcoming" variants={staggerContainer} initial="initial" whileInView="animate" viewport={{ once: true, margin: '-100px' }} aria-labelledby="upcoming-events-heading">
       <div className="events__upcoming-header">
-        <div className="events__upcoming-eyebrow">
+        <div className="events__upcoming-heading-group">
           <span className="events__upcoming-eyebrow-label">What's on</span>
-          <span className="events__upcoming-count">{displayItems.length} {displayItems.length === 1 ? 'event' : 'events'} coming up</span>
+          <h2 id="upcoming-events-heading" className="events__upcoming-heading">
+            Upcoming Events
+          </h2>
         </div>
-        <h2 id="upcoming-events-heading" className="events__upcoming-heading">
-          Upcoming Events
-        </h2>
-        <p className="events__upcoming-subtitle">Find your next opportunity to connect, grow, and serve.</p>
+        <span className="events__upcoming-count">{displayItems.length} {displayItems.length === 1 ? 'event' : 'events'} coming up</span>
       </div>
+      <p className="events__upcoming-subtitle">Find your next opportunity to connect, grow, and serve.</p>
 
-      <div className="events__search-and-filters">
-        <div className="events__search-wrap">
-          <span className="events__search-icon">
-            <SearchIcon />
-          </span>
-          <input
-            type="text"
-            placeholder="Search events, locations, or descriptions..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="events__search-input"
-          />
-          {searchQuery && (
-            <button 
-              type="button" 
-              onClick={() => setSearchQuery('')} 
-              className="events__search-clear"
-              aria-label="Clear search"
+      <div className="events__filters" role="tablist" aria-label="Event categories">
+        {EVENT_CATEGORIES.map((cat) => {
+          const IconComponent = categoryIcons[cat.id] || FilterAllIcon;
+          const isActive = category === cat.id;
+          return (
+            <button
+              key={cat.id}
+              type="button"
+              role="tab"
+              aria-selected={isActive}
+              className={`events__filter-btn ${isActive ? 'events__filter-btn--active' : ''}`}
+              onClick={() => setCategory(cat.id)}
             >
-              <ClearIcon />
+              <span className="events__filter-btn-content">
+                <IconComponent />
+                {cat.label}
+              </span>
             </button>
-          )}
-        </div>
-
-        <div className="events__filters" role="tablist" aria-label="Event categories">
-          {EVENT_CATEGORIES.map((cat) => {
-            const IconComponent = categoryIcons[cat.id] || FilterAllIcon;
-            const isActive = category === cat.id;
-            return (
-              <button
-                key={cat.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                className={`events__filter-btn ${isActive ? 'events__filter-btn--active' : ''}`}
-                onClick={() => setCategory(cat.id)}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="activeCategoryPill"
-                    className="events__filter-btn-pill"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                  />
-                )}
-                <span className="events__filter-btn-content">
-                  <IconComponent />
-                  {cat.label}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+          );
+        })}
       </div>
 
-      {/* Featured Event Spotlight */}
-      <AnimatePresence mode="wait">
-        {featuredEvent && (
-          <FeaturedEventSpotlight event={featuredEvent} />
-        )}
-      </AnimatePresence>
-
-      {/* Grid Items — only render when there are events to show beyond the spotlight */}
+      {/* Grid — every upcoming event renders as an artwork card */}
       {displayItems.length === 0 ? (
         <div className="events__empty">
           <div className="events__empty-icon">
@@ -761,13 +582,13 @@ function EventsUpcoming() {
           <h3>No matching events found</h3>
           <p>Try adjusting your search or category filter to find what you're looking for.</p>
         </div>
-      ) : gridItems.length > 0 ? (
+      ) : (
         <div className="events__grid">
           {gridItems.map((ev, index) => (
             <EventCard key={ev.id} event={ev} index={index} />
           ))}
         </div>
-      ) : null}
+      )}
     </motion.section>
   );
 }
@@ -812,7 +633,6 @@ function EventsCommunion() {
 }
 
 function EventCard({ event: ev, index }) {
-  const badgeLabel = ev.badge === 'in-person-online' ? 'In-Person & Online' : 'In-Person';
   const hasRegisterUrl = Boolean(ev.registerUrl);
   const isExternalRegister = hasRegisterUrl && ev.registerUrl.startsWith('http');
 
@@ -848,7 +668,7 @@ function EventCard({ event: ev, index }) {
           {hasImage && (
             <Image
               src={imageSrc}
-alt={eventFlyerAlt(ev.name, ev.description, ev.altFull ? Infinity : 120)}
+              alt={eventFlyerAlt(ev.name, ev.description, ev.altFull ? Infinity : 120)}
               className="events__image"
               loading="lazy"
               width={600}
@@ -858,14 +678,11 @@ alt={eventFlyerAlt(ev.name, ev.description, ev.altFull ? Infinity : 120)}
             />
           )}
         </div>
-        <span className="events__card-badge" data-badge={ev.badge}>
-          {badgeLabel}
-        </span>
-        <span className="events__card-date-pill">
-          {formatEventDatePill(ev)}
-        </span>
       </CardLink>
       <div className="events__card-body">
+        {categoryLabel(ev.category) && (
+          <span className="events__card-cat">{categoryLabel(ev.category)}</span>
+        )}
         <h3 className="events__card-title">
           <CardLink {...cardLinkProps}>{ev.name}</CardLink>
         </h3>
@@ -879,12 +696,6 @@ alt={eventFlyerAlt(ev.name, ev.description, ev.altFull ? Infinity : 120)}
             </>
           )}
         </p>
-        {ev.location && (
-          <p className="events__card-location">
-            <MapPinIcon />
-            {ev.location}
-          </p>
-        )}
         <div className="events__card-cta-row">
           {isExternalRegister ? (
             <a
@@ -939,99 +750,96 @@ function formatCalendarNoteText(text) {
   return text.replace(/\bno\s+5\s*pm\s+service\b/i, 'No 5:00 PM Service');
 }
 
-function filterUpcomingCalendarItems(items, startOfToday) {
-  return items.filter((item) => {
-    if (!item?.date) return false;
-    const d = new Date(item.date);
-    if (Number.isNaN(d.getTime())) return false;
-    return d >= startOfToday;
-  });
+/** Collapse multi-day runs into a single entry.
+ *
+ *  The calendar data lists a multi-day event once per day — Week of Prayer is
+ *  five rows sharing the title 'Week of Prayer' and the subtitle '14-18
+ *  September'. The mockup shows that as ONE block at 14 SEP. Collapsing only
+ *  when title AND a non-empty subtitle match on consecutive days keeps genuinely
+ *  separate events (e.g. two youth nights) apart. */
+function collapseMultiDayRuns(items) {
+  const sorted = [...items].sort((a, b) => new Date(a.date) - new Date(b.date));
+  const out = [];
+
+  for (let i = 0; i < sorted.length; i += 1) {
+    const item = sorted[i];
+    // Compare against the immediately preceding row, not the last row kept —
+    // otherwise a run longer than two days breaks after the first skip.
+    const previous = sorted[i - 1];
+    const isContinuation =
+      previous &&
+      item.subtitle &&
+      previous.title === item.title &&
+      previous.subtitle === item.subtitle &&
+      (new Date(item.date) - new Date(previous.date)) / 86400000 === 1;
+
+    if (!isContinuation) out.push(item);
+  }
+
+  return out;
 }
 
-function groupCalendarByDate(items) {
-  const grouped = items.reduce((acc, item) => {
-    if (!acc[item.date]) acc[item.date] = [];
-    acc[item.date].push(item);
-    return acc;
-  }, {});
-  return Object.entries(grouped);
-}
-
-function EventsCalendarMonth({ monthName, monthAbbr, entries }) {
+/** Flat "at a glance" date strip - one block per key date in the current and
+ *  next month, in the mockup's date-block style. A day carrying two entries gets
+ *  two blocks, as the mockup draws it. Dates that have passed are dimmed rather
+ *  than hidden. */
+function EventsDateStrip({ entries, startOfToday }) {
   if (!entries.length) return null;
 
   return (
-    <div className="events__calendar">
-      <div className="events__calendar-month">
-        <div className="events__calendar-month-icon">
-          <CalendarMonthIcon />
-        </div>
-        <span className="events__calendar-month-name">{monthName}</span>
-        <span className="events__calendar-year">2026</span>
-      </div>
-      <ul className="events__calendar-list">
-        {entries.map(([date, items]) => {
-          const eventCount = items.filter((item) => item.title?.toLowerCase() !== 'note').length;
+    <ul className="events__dates">
+      {entries.map((item) => {
+        const d = new Date(item.date);
+        const day = String(d.getDate()).padStart(2, '0');
+        const monthAbbr = d.toLocaleDateString('en-ZA', { month: 'short' }).toUpperCase();
+        const isPast = d < startOfToday;
+        const isNote = item.title?.toLowerCase() === 'note';
 
-          return (
-            <li key={date} className={`events__calendar-item ${eventCount > 1 ? 'events__calendar-item--multi' : ''}`}>
-              <div className="events__calendar-date">
-                <span className="events__calendar-date-day">{new Date(date).getDate()}</span>
-                <span className="events__calendar-date-month">{monthAbbr}</span>
-                {eventCount > 1 && <span className="events__calendar-count-badge">{eventCount}</span>}
-              </div>
-              <div className="events__calendar-content">
-                {items.map((item) => {
-                  const isNote = item.title?.toLowerCase() === 'note';
-
-                  return (
-                    <div key={`${item.date}-${item.title}-${item.subtitle || ''}`} className={`events__calendar-entry ${isNote ? 'events__calendar-entry--note' : ''}`}>
-                      {isNote ? (
-                        <div className="events__calendar-note" role="note">
-                          <span className="events__calendar-note-label">NOTE</span>
-                          <span className="events__calendar-note-text">{formatCalendarNoteText(item.subtitle || item.title)}</span>
-                        </div>
-                      ) : (
-                        <>
-                          <span className="events__calendar-entry-dot" aria-hidden="true" />
-                          <div className="events__calendar-entry-text">
-                            <span className="events__calendar-title">{item.title}</span>
-                            {item.subtitle && (
-                              <span className="events__calendar-sub">{formatCalendarNoteText(item.subtitle)}</span>
-                            )}
-                            {item.times && (
-                              <div className="events__calendar-times">
-                                {item.times.map((t) => (
-                                  <span key={t} className="events__calendar-time-chip">
-                                    {formatCalendarTimeLabel(t, item.title)}
-                                  </span>
-                                ))}
-                              </div>
-                            )}
-                          </div>
-                          {/* Add to Calendar button for Key Date */}
-                          <AddCalendarDropdown 
-                            event={{
-                              id: `key-date-${item.date}-${item.title}`,
-                              name: item.title,
-                              description: item.subtitle || '',
-                              date: item.date,
-                              time: item.times ? item.times.join(' · ') : ''
-                            }} 
-                            className="events__calendar-item-add"
-                            minimal
-                          />
-                        </>
-                      )}
-                    </div>
-                  );
-                })}
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-    </div>
+        return (
+          <li
+            key={`${item.date}-${item.title}-${item.subtitle || ''}`}
+            className={`events__date ${isPast ? 'events__date--past' : ''}`}
+          >
+            <div className="events__date-num">
+              {day}
+              <small>{monthAbbr}</small>
+            </div>
+            <div className="events__date-entry">
+              {isNote ? (
+                <div className="events__calendar-note" role="note">
+                  <span className="events__calendar-note-label">NOTE</span>
+                  <span className="events__calendar-note-text">{formatCalendarNoteText(item.subtitle || item.title)}</span>
+                </div>
+              ) : (
+                <>
+                  <span className="events__date-title">{item.title}</span>
+                  {item.subtitle && (
+                    <span className="events__date-sub">{formatCalendarNoteText(item.subtitle)}</span>
+                  )}
+                  {item.times && item.times.length > 0 && (
+                    <span className="events__date-times">
+                      {item.times.map((t) => formatCalendarTimeLabel(t, item.title)).join(' \u00b7 ')}
+                    </span>
+                  )}
+                  {/* Add to Calendar for Key Date */}
+                  <AddCalendarDropdown
+                    event={{
+                      id: `key-date-${item.date}-${item.title}`,
+                      name: item.title,
+                      description: item.subtitle || '',
+                      date: item.date,
+                      time: item.times ? item.times.join(' \u00b7 ') : ''
+                    }}
+                    className="events__date-add"
+                    minimal
+                  />
+                </>
+              )}
+            </div>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 
@@ -1039,30 +847,29 @@ function EventsCalendarStrip() {
   const now = new Date();
   const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
-  const marchEntries = groupCalendarByDate(filterUpcomingCalendarItems(february2026Calendar, startOfToday));
-  const aprilEntries = groupCalendarByDate(filterUpcomingCalendarItems(april2026Calendar, startOfToday));
-  const mayEntries = groupCalendarByDate(filterUpcomingCalendarItems(may2026Calendar, startOfToday));
-  const juneEntries = groupCalendarByDate(filterUpcomingCalendarItems(june2026Calendar, startOfToday));
-  const julyEntries = groupCalendarByDate(filterUpcomingCalendarItems(july2026Calendar, startOfToday));
-  const augustEntries = groupCalendarByDate(filterUpcomingCalendarItems(august2026Calendar, startOfToday));
-  const septemberEntries = groupCalendarByDate(filterUpcomingCalendarItems(september2026Calendar, startOfToday));
+  // The strip covers the current month and the month after it. Selecting by the
+  // date's own month (not by which array it came from) keeps this correct as the
+  // year rolls over.
+  const monthKey = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+  const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
+  const inWindow = [monthKey(now), monthKey(nextMonth)];
 
-  // Determine which months have entries
-  const months = [
-    { id: 'MAR', name: 'MARCH', entries: marchEntries },
-    { id: 'APR', name: 'APRIL', entries: aprilEntries },
-    { id: 'MAY', name: 'MAY', entries: mayEntries },
-    { id: 'JUN', name: 'JUNE', entries: juneEntries },
-    { id: 'JUL', name: 'JULY', entries: julyEntries },
-    { id: 'AUG', name: 'AUGUST', entries: augustEntries },
-    { id: 'SEP', name: 'SEPTEMBER', entries: septemberEntries },
-  ].filter(m => m.entries.length > 0);
-
-  // Default to June if available, otherwise first month
-  const initialMonth = months.find(m => m.id === 'JUN') || months[0] || { id: 'JUN' };
-  const [activeMonth, setActiveMonth] = useState(initialMonth.id);
-
-  const currentMonthData = months.find(m => m.id === activeMonth) || months[0];
+  // Both months' key dates, multi-day runs collapsed, in date order. One block
+  // per entry — a day with two entries gets two blocks, as the mockup draws it.
+  const entries = collapseMultiDayRuns(
+    [
+      february2026Calendar,
+      april2026Calendar,
+      may2026Calendar,
+      june2026Calendar,
+      july2026Calendar,
+      august2026Calendar,
+      september2026Calendar,
+      october2026Calendar,
+    ]
+      .flatMap((month) => month)
+      .filter((item) => item?.date && inWindow.includes(item.date.slice(0, 7)))
+  );
 
   return (
     <motion.section className="events__calendar-wrap" variants={fadeInUp} initial="initial" whileInView="animate" viewport={{ once: true, margin: '-100px' }} aria-labelledby="calendar-heading">
@@ -1072,56 +879,12 @@ function EventsCalendarStrip() {
       <p className="events__calendar-tagline">
         Mark your calendar for these important church events and gatherings.
       </p>
-
-      {months.length > 1 && (
-        <div className="events__calendar-tabs" role="tablist" aria-label="Calendar months">
-          {months.map((m) => {
-            const isActive = activeMonth === m.id;
-            return (
-              <button
-                key={m.id}
-                type="button"
-                role="tab"
-                aria-selected={isActive}
-                className={`events__calendar-tab-btn ${isActive ? 'events__calendar-tab-btn--active' : ''}`}
-                onClick={() => setActiveMonth(m.id)}
-              >
-                {isActive && (
-                  <motion.span
-                    layoutId="activeCalendarTabPill"
-                    className="events__calendar-tab-btn-pill"
-                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
-                  />
-                )}
-                <span className="events__calendar-tab-btn-content">{m.name}</span>
-              </button>
-            );
-          })}
-        </div>
-      )}
-
-      <div className="events__calendar-tab-content">
-        <AnimatePresence mode="wait">
-          {currentMonthData && (
-            <motion.div
-              key={currentMonthData.id}
-              initial={{ opacity: 0, y: 15 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -15 }}
-              transition={{ duration: 0.25 }}
-            >
-              <EventsCalendarMonth 
-                monthName={currentMonthData.name} 
-                monthAbbr={currentMonthData.id} 
-                entries={currentMonthData.entries} 
-              />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </div>
+      <EventsDateStrip entries={entries} startOfToday={startOfToday} />
     </motion.section>
   );
 }
+
+
 
 function EventsCta() {
   return (

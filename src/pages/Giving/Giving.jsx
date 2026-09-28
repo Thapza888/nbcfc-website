@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useAnalytics } from '../../hooks/useAnalytics';
+import { trackEvent, AnalyticsEvents } from '../../lib/analytics';
 import './Giving.css';
 
 const fadeUp = {
@@ -344,6 +345,7 @@ function Giving() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="Give with SnapScan – opens in new tab"
+                  onClick={() => trackEvent(AnalyticsEvents.GIVING_START, { method: 'snapscan' })}
                 >
                   Give with SnapScan
                 </a>
@@ -362,6 +364,12 @@ function Giving() {
                   action="https://payment.payfast.io/eng/process"
                   method="post"
                   className="giving__payment-payfast"
+                  onSubmit={() => {
+                    try {
+                      const amt = document.getElementById('PayFastAmount')?.value;
+                      trackEvent(AnalyticsEvents.GIVING_START, { method: 'payfast', amount: amt || 'unknown' });
+                    } catch (_) {}
+                  }}
                 >
                   <input required type="hidden" name="cmd" value="_paynow" />
                   <input required type="hidden" name="receiver" pattern="[0-9]" value={PAYFAST_RECEIVER} />

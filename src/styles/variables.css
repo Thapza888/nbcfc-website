@@ -4,6 +4,12 @@
 :root {
   /* Brand colors (same for both themes) */
   --nbcfc-primary: #458787;
+  /* primaryDim is documented in the brand store (colors.primaryDim) but was
+     never exposed as a CSS variable. It is the accessible counterpart to
+     --nbcfc-primary: #458787 scores only 4.14:1 on white as text, and 4.14:1
+     as a fill under white text — both below WCAG AA. #3a6f6f scores 5.70:1
+     either way. Use it wherever primary carries text, or sits under it. */
+  --nbcfc-primary-dim: #3a6f6f;
   --nbcfc-secondary: #5d9c7e;
   --nbcfc-gray: #6b7280;
   --nbcfc-light: #8bb8b8;

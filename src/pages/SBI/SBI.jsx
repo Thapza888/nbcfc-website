@@ -77,10 +77,11 @@ function InterestSignupForm() {
   );
 }
 
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, memo } from 'react';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import { fadeInUp, staggerContainer, fadeInLeft, fadeInRight } from '../../components/Animations/Animations';
+import { trackEvent } from '../../lib/analytics';
 import './SBI.css';
 
 /* Same hero transition as Our Story: fade up, 0.9s, 0.2s delay, easeOut */
@@ -90,31 +91,8 @@ const heroContentTransition = {
   transition: { duration: 0.9, delay: 0.2, ease: 'easeOut' },
 };
 
-const SBI_SECTION_IDS = [
-  'about',
-  'gallery',
-  'programs',
-  'promo',
-  'admissions',
-  'scholarship',
-  'sponsor',
-  'faq',
-  'contact',
-];
-
-const sbiNavItems = [
-  { id: 'about', label: 'About' },
-  { id: 'gallery', label: 'Gallery' },
-  { id: 'programs', label: 'Programs' },
-  { id: 'promo', label: 'Promo' },
-  { id: 'admissions', label: 'Admissions' },
-  { id: 'scholarship', label: 'Scholarship' },
-  { id: 'sponsor', label: 'Sponsor' },
-  { id: 'faq', label: 'FAQ' },
-  { id: 'contact', label: 'Contact' },
-];
-
 const APPLY_URL = 'https://www.nbcfc.co.za/sbi-form';
+const REGISTER_URL = 'https://form.jotform.com/262283975897075';
 const SCHOLARSHIP_FORM = 'https://form.jotform.com/251961583403054';
 
 const firstYearSubjects = {
@@ -161,133 +139,161 @@ const galleryImages = [
   { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772880624/625055286_1283277413824988_3182250127626290504_n_pxjg6w.jpg', alt: 'SBI gallery' },
 ];
 
-function GallerySlider({ images }) {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [touchStart, setTouchStart] = useState(0);
-  const [touchEnd, setTouchEnd] = useState(0);
-  const sliderRef = useRef(null);
-
-  const nextSlide = () => {
-    setCurrentSlide((prev) => (prev + 2 >= images.length ? 0 : prev + 2));
-  };
-
-  const prevSlide = () => {
-    setCurrentSlide((prev) => (prev - 2 < 0 ? Math.max(0, images.length - 2) : prev - 2));
-  };
-
-  const handleTouchStart = (e) => {
-    setTouchStart(e.targetTouches[0].clientX);
-  };
-
-  const handleTouchMove = (e) => {
-    setTouchEnd(e.targetTouches[0].clientX);
-  };
-
-  const handleTouchEnd = () => {
-    if (!touchStart || !touchEnd) return;
-    const distance = touchStart - touchEnd;
-    const isLeftSwipe = distance > 50;
-    const isRightSwipe = distance < -50;
-
-    if (isLeftSwipe) {
-      nextSlide();
-    }
-    if (isRightSwipe) {
-      prevSlide();
-    }
-  };
+/* Hero reel — same standard as the homepage hero: 0.85x cinematic slowdown,
+   fade-in on load, only fetched when the hero is in view and the visitor
+   hasn't asked for reduced motion or data saving. The photo <picture> in the
+   hero background stays as the fallback if the video errors. */
+const SbiHeroVideo = memo(function SbiHeroVideo({ onError, shouldLoadVideo }) {
+  const videoRef = useRef(null);
 
   useEffect(() => {
-    const interval = setInterval(() => {
-      nextSlide();
-    }, 5000);
-    return () => clearInterval(interval);
-  }, [currentSlide]);
+    if (!shouldLoadVideo) return;
+    const videoEl = videoRef.current;
+    if (!videoEl) return;
 
-  const visibleImages = images.slice(currentSlide, currentSlide + 2);
-  if (visibleImages.length === 1 && images.length > 1) {
-    visibleImages.push(images[0]);
-  }
+    videoEl.playbackRate = 0.7;
+
+    const handleLoadedMetadata = () => {
+      videoEl.playbackRate = 0.7;
+    };
+
+    videoEl.addEventListener('loadedmetadata', handleLoadedMetadata);
+    return () => videoEl.removeEventListener('loadedmetadata', handleLoadedMetadata);
+  }, [shouldLoadVideo]);
 
   return (
-    <div className="sbi__gallery-slider">
-      <div
-        className="sbi__gallery-slider-container"
-        ref={sliderRef}
-        onTouchStart={handleTouchStart}
-        onTouchMove={handleTouchMove}
-        onTouchEnd={handleTouchEnd}
-      >
+    <AnimatePresence>
+      {shouldLoadVideo && (
         <motion.div
-          className="sbi__gallery-slider-track"
-          key={currentSlide}
-          initial={{ opacity: 0, x: 50 }}
-          animate={{ opacity: 1, x: 0 }}
+          className="sbi__hero-video-wrapper"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           transition={{ duration: 0.5 }}
+          style={{ display: 'block' }}
         >
-          {visibleImages.map((img, i) => (
-            <div key={currentSlide + i} className="sbi__gallery-slide">
-              <div className="sbi__gallery-slide-wrapper">
-                <Image
-                  src={img.src}
-                  alt={img.alt}
-                  className="sbi__gallery-slide-image"
-                  fill
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                  loading="lazy"
-                />
-              </div>
-            </div>
-          ))}
-        </motion.div>
-      </div>
-
-      {/* Dots Indicator */}
-      <div className="sbi__gallery-dots">
-        {Array.from({ length: Math.ceil(images.length / 2) }).map((_, i) => (
-          <button
-            key={i}
-            className={`sbi__gallery-dot ${currentSlide / 2 === i ? 'sbi__gallery-dot--active' : ''}`}
-            onClick={() => setCurrentSlide(i * 2)}
-            aria-label={`Go to slide ${i + 1}`}
+          <video
+            ref={videoRef}
+            className="sbi__hero-video"
+            src="/sbi-hero.mp4?v=1"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster="/images/sbi-hero-fallback.jpg"
+            aria-hidden="true"
+            onError={onError}
           />
-        ))}
-      </div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+});
+
+/* Click-to-play facade: sharp self-hosted 1280px thumbnail up front, the
+   YouTube iframe only loads after a tap. Kills the pixelated preview and
+   keeps two iframes off the initial page weight. */
+function SbiVideoFacade({ videoId, title, thumb }) {
+  const [playing, setPlaying] = useState(false);
+
+  const handlePlay = () => {
+    trackEvent('sbi_video_play', { video: videoId });
+    setPlaying(true);
+  };
+
+  return (
+    <div className="sbi__video-wrapper">
+      {playing ? (
+        <iframe
+          src={`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`}
+          title={title}
+          style={{ border: 0 }}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowFullScreen
+          className="sbi__video-iframe"
+        />
+      ) : (
+        <button
+          type="button"
+          className="sbi__video-facade"
+          onClick={handlePlay}
+          aria-label={`Play ${title}`}
+        >
+          <Image
+            src={thumb}
+            alt=""
+            className="sbi__video-facade-image"
+            fill
+            sizes="(max-width: 768px) 100vw, 50vw"
+            loading="lazy"
+          />
+          <span className="sbi__video-play" aria-hidden="true" />
+        </button>
+      )}
     </div>
   );
 }
 
 function SBI() {
-  const [activeSectionId, setActiveSectionId] = useState(SBI_SECTION_IDS[0]);
-  const [isPastHero, setIsPastHero] = useState(false);
+  const [lightboxSrc, setLightboxSrc] = useState(null);
+  const [heroInView, setHeroInView] = useState(false);
+  const [allowHeroVideo, setAllowHeroVideo] = useState(true);
+  const [heroVideoFailed, setHeroVideoFailed] = useState(false);
+  const heroRef = useRef(null);
+  const [lifeActiveIndex, setLifeActiveIndex] = useState(0);
+  const lifeTrackRef = useRef(null);
+  const [programsYear, setProgramsYear] = useState('year1');
+
+  const handleLifeScroll = () => {
+    const track = lifeTrackRef.current;
+    if (!track || !track.children.length) return;
+    const card = track.children[0];
+    const step = card.offsetWidth + 12;
+    setLifeActiveIndex(Math.min(
+      galleryImages.length - 1,
+      Math.max(0, Math.round(track.scrollLeft / step))
+    ));
+  };
+
+  const scrollLifeTo = (i) => {
+    const track = lifeTrackRef.current;
+    if (!track || !track.children.length) return;
+    const card = track.children[0];
+    track.scrollTo({ left: i * (card.offsetWidth + 12), behavior: 'smooth' });
+  };
 
   useEffect(() => {
-    const checkPastHero = () => {
-      const hero = document.querySelector('.sbi__hero');
-      if (!hero) return;
-      const heroBottom = hero.getBoundingClientRect().bottom;
-      setIsPastHero(heroBottom < 0);
-    };
-    checkPastHero();
-    window.addEventListener('scroll', checkPastHero, { passive: true });
-    return () => window.removeEventListener('scroll', checkPastHero);
+    if (typeof window === 'undefined') return;
+
+    const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const saveData = navigator.connection && navigator.connection.saveData;
+    setAllowHeroVideo(!mediaQuery.matches && !saveData);
   }, []);
 
   useEffect(() => {
+    const heroEl = heroRef.current;
+    if (!heroEl || typeof IntersectionObserver === 'undefined') {
+      setHeroInView(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) setActiveSectionId(entry.target.id);
-        });
+      ([entry]) => {
+        if (entry?.isIntersecting) setHeroInView(true);
       },
-      { rootMargin: '-15% 0px -70% 0px', threshold: 0 }
+      { root: null, threshold: 0.15 }
     );
-    SBI_SECTION_IDS.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
+
+    observer.observe(heroEl);
     return () => observer.disconnect();
   }, []);
+
+  useEffect(() => {
+    if (!lightboxSrc) return;
+    const onKey = (e) => { if (e.key === 'Escape') setLightboxSrc(null); };
+    document.addEventListener('keydown', onKey);
+    return () => document.removeEventListener('keydown', onKey);
+  }, [lightboxSrc]);
 
   const scrollToSection = (sectionId) => {
     const el = document.getElementById(sectionId);
@@ -297,17 +303,27 @@ function SBI() {
   return (
     <div className="sbi">
       {/* Hero */}
-      <section className="sbi__hero">
+      <section className="sbi__hero" ref={heroRef}>
         <div className="sbi__hero-background">
-          <Image
-            src="https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_95,w_3200/v1772880645/626019963_1283277680491628_9014482703064244568_n_h43016.jpg"
+          {/* Fallback = exact first frame of the reel (self-hosted), so the
+              photo-to-video handoff is seamless — no flash of a different
+              image. object-fit: cover crops it per breakpoint, same as the
+              video itself. */}
+          <img
+            src="/images/sbi-hero-fallback.jpg"
             alt=""
             className="sbi__hero-image"
-            fill
-            priority
-            quality={95}
-            sizes="(max-width: 480px) 960px, (max-width: 768px) 1536px, (max-width: 1440px) 2880px, 3200px"
+            fetchPriority="high"
+            decoding="async"
           />
+          {/* Hero reel: clip 1 (1E6A9210) plays full, clips 2–3 cut to 7s each.
+              Photo <picture> above is the fallback if video errors or is gated off. */}
+          {!heroVideoFailed && (
+            <SbiHeroVideo
+              onError={() => setHeroVideoFailed(true)}
+              shouldLoadVideo={heroInView && allowHeroVideo}
+            />
+          )}
           <div className="sbi__hero-overlay" />
         </div>
         <div className="sbi__hero-content">
@@ -325,20 +341,22 @@ function SBI() {
               height={64}
               priority
             />
-            <h1 className="sbi__hero-title">Raising a Remnant<br />of Revivalists</h1>
+            <h1 className="sbi__hero-title">Raising a <span className="sbi__hero-accent">Remnant</span><br />of Revivalists</h1>
             <p className="sbi__hero-subtitle">
               Supernatural Bible Institute (SBI) is dedicated to equipping men and women with the fire of revival, biblical truth, and practical ministry skills to impact nations for the Kingdom of God.
             </p>
           </motion.div>
           <div className="sbi__hero-buttons">
-            <motion.button
-              type="button"
+            <motion.a
+              href={REGISTER_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="sbi__hero-btn sbi__hero-btn--primary"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              Application open on 04 October 2026
-            </motion.button>
+              Register for Open Day
+            </motion.a>
             <motion.a
               href="#promo"
               className="sbi__hero-btn sbi__hero-btn--secondary"
@@ -355,27 +373,14 @@ function SBI() {
         </div>
       </section>
 
-      {/* Timeline Nav */}
-      <nav className={`sbi-timeline-nav ${isPastHero ? 'sbi-timeline-nav--visible' : ''}`} aria-label="SBI page sections">
-        <h2 className="sbi-timeline-nav__title">SBI</h2>
-        <div className="sbi-timeline-nav__line" aria-hidden="true" />
-        <ul className="sbi-timeline-nav__list">
-          {sbiNavItems.map((item) => (
-            <li
-              key={item.id}
-              className={`sbi-timeline-nav__item ${activeSectionId === item.id ? 'sbi-timeline-nav__item--active' : ''}`}
-            >
-              <button
-                type="button"
-                className={`sbi-timeline-nav__link ${activeSectionId === item.id ? 'sbi-timeline-nav__link--active' : ''}`}
-                onClick={() => scrollToSection(item.id)}
-              >
-                {item.label}
-              </button>
-            </li>
-          ))}
-        </ul>
-      </nav>
+      {/* Stats strip — page-verbatim fragments only */}
+      <aside className="sbi__stats" aria-label="SBI at a glance">
+        <div className="sbi__stats-grid">
+          <div className="sbi__stat"><span className="sbi__stat-value">2-Year</span><span className="sbi__stat-label">Program</span></div>
+          <div className="sbi__stat"><span className="sbi__stat-value">Boksburg</span><span className="sbi__stat-label">South Africa</span></div>
+          <div className="sbi__stat"><span className="sbi__stat-value">TACI</span><span className="sbi__stat-label">Accredited</span></div>
+        </div>
+      </aside>
 
       <div className="sbi__main">
         <motion.div className="sbi__container" initial="initial" animate="animate" variants={staggerContainer}>
@@ -392,7 +397,6 @@ function SBI() {
               {/* Mission Card */}
               <motion.div className="sbi__about-mission-card" variants={fadeInLeft} whileHover={{ y: -4 }}>
                 <div className="sbi__mission-card-accent" aria-hidden="true" />
-                <div className="sbi__mission-number">01</div>
                 <h3>Our Mission</h3>
                 <p className="sbi__mission-lead">
                   To train revivalists for ministry, combining the Word of God and the power of the Holy Spirit to launch students into real-life missions and ministry.
@@ -402,50 +406,37 @@ function SBI() {
                 </p>
               </motion.div>
 
-              {/* Training Box */}
-              <motion.div className="sbi__training-box" variants={fadeInRight} whileHover={{ y: -4 }}>
-                <div className="sbi__training-card-accent" aria-hidden="true" />
-                <div className="sbi__training-number">02</div>
-                <h3>SBI Training</h3>
-                <ul className="sbi__training-features">
-                  <li className="sbi__training-feature">
-                    <span className="sbi__feature-check" aria-hidden="true">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-                    </span>
-                    <div className="sbi__feature-text">
-                      <strong>TACI-Accredited</strong>
-                      <span>Course material from The River University Florida</span>
-                    </div>
-                  </li>
-                  <li className="sbi__training-feature">
-                    <span className="sbi__feature-check" aria-hidden="true">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-                    </span>
-                    <div className="sbi__feature-text">
-                      <strong>Certificate of Completion</strong>
-                      <span>Graduates receive official certification</span>
-                    </div>
-                  </li>
-                  <li className="sbi__training-feature">
-                    <span className="sbi__feature-check" aria-hidden="true">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-                    </span>
-                    <div className="sbi__feature-text">
-                      <strong>Real-Life Ministry</strong>
-                      <span>Practical missions and ministry experience</span>
-                    </div>
-                  </li>
-                  <li className="sbi__training-feature">
-                    <span className="sbi__feature-check" aria-hidden="true">
-                      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
-                    </span>
-                    <div className="sbi__feature-text">
-                      <strong>Revival Fire</strong>
-                      <span>Equipped to carry God&apos;s fire to the nations</span>
-                    </div>
-                  </li>
-                </ul>
-              </motion.div>
+              {/* Training value cards */}
+              <div className="sbi__value-grid">
+                <motion.div className="sbi__value-card" variants={fadeInUp} whileHover={{ y: -4 }}>
+                  <span className="sbi__value-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" /></svg>
+                  </span>
+                  <h3>TACI-Accredited</h3>
+                  <p>Course material from The River University Florida</p>
+                </motion.div>
+                <motion.div className="sbi__value-card" variants={fadeInUp} whileHover={{ y: -4 }}>
+                  <span className="sbi__value-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
+                  </span>
+                  <h3>Certificate of Completion</h3>
+                  <p>Graduates receive official certification</p>
+                </motion.div>
+                <motion.div className="sbi__value-card" variants={fadeInUp} whileHover={{ y: -4 }}>
+                  <span className="sbi__value-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="9" /><path d="M12 3v18M3 12h18" /></svg>
+                  </span>
+                  <h3>Real-Life Ministry</h3>
+                  <p>Practical missions and ministry experience</p>
+                </motion.div>
+                <motion.div className="sbi__value-card" variants={fadeInUp} whileHover={{ y: -4 }}>
+                  <span className="sbi__value-icon" aria-hidden="true">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" /></svg>
+                  </span>
+                  <h3>Revival Fire</h3>
+                  <p>Equipped to carry God&apos;s fire to the nations</p>
+                </motion.div>
+              </div>
             </div>
 
             {/* Quote Banner */}
@@ -467,15 +458,116 @@ function SBI() {
               <p className="sbi__intro">Experience the vibrant community, powerful worship, and hands-on ministry training that defines life at Supernatural Bible Institute.</p>
             </div>
 
-            <GallerySlider images={galleryImages} />
+            {/* Desktop cinematic lead: one full-width feature photo under the
+                intro, then the rest in a calm even grid. No hover states,
+                tap opens lightbox. */}
+            <button
+              type="button"
+              className="sbi__life-lead"
+              onClick={() => setLightboxSrc(galleryImages[2].src)}
+              aria-label="Enlarge gallery image"
+            >
+              <Image
+                src={galleryImages[2].src}
+                alt={galleryImages[2].alt}
+                className="sbi__life-lead-image"
+                fill
+                sizes="(max-width: 1280px) 100vw, 1200px"
+                loading="lazy"
+              />
+            </button>
+
+            {/* Desktop even grid for the rest — no hover states. */}
+            <div className="sbi__gallery-grid">
+              {galleryImages.filter((_, i) => i !== 2).map((img) => (
+                <button
+                  key={img.src}
+                  type="button"
+                  className="sbi__gallery-thumb"
+                  onClick={() => setLightboxSrc(img.src)}
+                  aria-label="Enlarge gallery image"
+                >
+                  <Image
+                    src={img.src}
+                    alt={img.alt}
+                    className="sbi__gallery-thumb-image"
+                    fill
+                    sizes="(max-width: 768px) 50vw, 25vw"
+                    loading="lazy"
+                  />
+                </button>
+              ))}
+            </div>
+
+            {/* Mobile: compact swipe carousel with tap dots — one row high,
+                never a long scroll of photos. */}
+            <div className="sbi__life-carousel">
+              <div
+                className="sbi__life-track"
+                ref={lifeTrackRef}
+                onScroll={handleLifeScroll}
+              >
+                {galleryImages.map((img) => (
+                  <button
+                    key={img.src}
+                    type="button"
+                    className="sbi__life-card"
+                    onClick={() => setLightboxSrc(img.src)}
+                    aria-label="Enlarge gallery image"
+                  >
+                    <Image
+                      src={img.src}
+                      alt={img.alt}
+                      className="sbi__life-card-image"
+                      fill
+                      sizes="78vw"
+                      loading="lazy"
+                    />
+                  </button>
+                ))}
+              </div>
+              <div className="sbi__gallery-dots" role="tablist" aria-label="Gallery photos">
+                {galleryImages.map((img, i) => (
+                  <button
+                    key={img.src}
+                    type="button"
+                    role="tab"
+                    aria-selected={lifeActiveIndex === i}
+                    className={`sbi__gallery-dot ${lifeActiveIndex === i ? 'sbi__gallery-dot--active' : ''}`}
+                    onClick={() => scrollLifeTo(i)}
+                    aria-label={`Show photo ${i + 1} of ${galleryImages.length}`}
+                  />
+                ))}
+              </div>
+            </div>
+            {lightboxSrc && (
+              <div
+                className="sbi__lightbox"
+                role="dialog"
+                aria-modal="true"
+                aria-label="Enlarged gallery image"
+                onClick={() => setLightboxSrc(null)}
+              >
+                <button
+                  type="button"
+                  className="sbi__lightbox-close"
+                  onClick={() => setLightboxSrc(null)}
+                  aria-label="Close enlarged image"
+                >
+                  ×
+                </button>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={lightboxSrc} alt="SBI gallery enlarged" className="sbi__lightbox-image" />
+              </div>
+            )}
 
             {/* Call to Action */}
             <div className="sbi__gallery-cta">
               <div className="sbi__gallery-cta-left">
                 <p>Want to be part of this journey?</p>
-                <button type="button" className="sbi__btn sbi__btn--primary" style={{ marginTop: 16 }}>
-                  Application open on 04 October 2026
-                </button>
+                <a href={REGISTER_URL} target="_blank" rel="noopener noreferrer" className="sbi__btn sbi__btn--primary" style={{ marginTop: 16 }}>
+                  Register for Open Day
+                </a>
               </div>
               <div className="sbi__gallery-cta-right">
                 <InterestSignupForm />
@@ -496,52 +588,72 @@ function SBI() {
               </p>
             </div>
 
+            {/* Year toggle: one year visible at a time — no playlist wall. */}
+            <div className="sbi__year-toggle" role="group" aria-label="Select study year">
+              <button
+                type="button"
+                className={`sbi__year-toggle-btn ${programsYear === 'year1' ? 'sbi__year-toggle-btn--active' : ''}`}
+                aria-pressed={programsYear === 'year1'}
+                onClick={() => setProgramsYear('year1')}
+              >
+                Year 1
+              </button>
+              <button
+                type="button"
+                className={`sbi__year-toggle-btn ${programsYear === 'year2' ? 'sbi__year-toggle-btn--active' : ''}`}
+                aria-pressed={programsYear === 'year2'}
+                onClick={() => setProgramsYear('year2')}
+              >
+                Year 2
+              </button>
+            </div>
+
             <div className="sbi__programs-years">
-              <motion.div className="sbi__year-card" variants={fadeInLeft} whileHover={{ y: -4 }}>
+              {programsYear === 'year1' ? (
+              <div className="sbi__year-card" key="year1">
                 <div className="sbi__year-card-accent" aria-hidden="true" />
                 <div className="sbi__year-card-inner">
                   <div className="sbi__year-card-header">
-                    <span className="sbi__year-number">01</span>
                     <span className="sbi__year-label">Year 1</span>
                     <h3>Foundation & Formation</h3>
                   </div>
                   <div className="sbi__year-content">
-                    {Object.entries(firstYearSubjects).map(([category, subjects]) => (
-                      <div key={category} className="sbi__curriculum-category">
-                        <h4 className="sbi__curriculum-category-title">{category}</h4>
+                    {Object.entries(firstYearSubjects).map(([category, subjects], ci) => (
+                      <details key={category} className="sbi__curriculum-category" open={ci === 0}>
+                        <summary className="sbi__curriculum-category-title">{category}</summary>
                         <ul className="sbi__subject-list">
                           {subjects.map((s) => (
                             <li key={s}>{s}</li>
                           ))}
                         </ul>
-                      </div>
+                      </details>
                     ))}
                   </div>
                 </div>
-              </motion.div>
-
-              <motion.div className="sbi__year-card" variants={fadeInRight} whileHover={{ y: -4 }}>
+              </div>
+              ) : (
+              <div className="sbi__year-card" key="year2">
                 <div className="sbi__year-card-accent" aria-hidden="true" />
                 <div className="sbi__year-card-inner">
                   <div className="sbi__year-card-header">
-                    <span className="sbi__year-number">02</span>
                     <span className="sbi__year-label">Year 2</span>
                     <h3>Advanced Ministry Training</h3>
                   </div>
                   <div className="sbi__year-content">
-                    {Object.entries(secondYearSubjects).map(([category, subjects]) => (
-                      <div key={category} className="sbi__curriculum-category">
-                        <h4 className="sbi__curriculum-category-title">{category}</h4>
+                    {Object.entries(secondYearSubjects).map(([category, subjects], ci) => (
+                      <details key={category} className="sbi__curriculum-category" open={ci === 0}>
+                        <summary className="sbi__curriculum-category-title">{category}</summary>
                         <ul className="sbi__subject-list">
                           {subjects.map((s) => (
                             <li key={s}>{s}</li>
                           ))}
                         </ul>
-                      </div>
+                      </details>
                     ))}
                   </div>
                 </div>
-              </motion.div>
+              </div>
+              )}
             </div>
 
             {/* Practical Experience Banner */}
@@ -577,16 +689,11 @@ function SBI() {
             <div className="sbi__promo-grid">
               {/* Main Promo Video */}
               <motion.div className="sbi__promo-main" variants={fadeInUp}>
-                <div className="sbi__video-wrapper">
-                  <iframe
-                    src="https://www.youtube.com/embed/RqvB31_LNbw"
-                    title="SBI Promo Video"
-                    style={{ border: 0 }}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    className="sbi__video-iframe"
-                  />
-                </div>
+                <SbiVideoFacade
+                  videoId="RqvB31_LNbw"
+                  title="SBI Promo Video"
+                  thumb="/images/sbi-promo-thumb.jpg"
+                />
                 <div className="sbi__video-info">
                   <h3>Watch Preview</h3>
                   <p>Discover what makes SBI a transformative experience for ministry training</p>
@@ -595,16 +702,11 @@ function SBI() {
 
               {/* Student Testimony */}
               <motion.div className="sbi__promo-testimony" variants={fadeInUp}>
-                <div className="sbi__video-wrapper">
-                  <iframe
-                    src="https://www.youtube.com/embed/cjPARrSYots"
-                    title="Student Testimony"
-                    style={{ border: 0 }}
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    className="sbi__video-iframe"
-                  />
-                </div>
+                <SbiVideoFacade
+                  videoId="cjPARrSYots"
+                  title="Student Testimony"
+                  thumb="/images/sbi-testimony-thumb.jpg"
+                />
                 <div className="sbi__video-info">
                   <h3>Student Testimony</h3>
                   <p>Hear from graduates who are impacting nations for the Kingdom</p>
@@ -614,107 +716,55 @@ function SBI() {
 
             {/* CTA */}
             <div className="sbi__promo-cta">
-              <h3>Ready to Start Your Journey?</h3>
-              <p>Join our graduates who are impacting nations for the Kingdom of God</p>
-              <button type="button" className="sbi__btn sbi__btn--primary sbi__btn--large">
-                Application open on 04 October 2026
-              </button>
+              <h3>Supernatural Bible Institute Open Day</h3>
+              <p>Register to attend the Supernatural Bible Institute Open Day on Saturday, 24 October 2026. Discover more about SBI, meet our team, and explore your next step in ministry.</p>
+              <a href={REGISTER_URL} target="_blank" rel="noopener noreferrer" className="sbi__btn sbi__btn--primary sbi__btn--large">
+                Register for Open Day
+              </a>
             </div>
           </motion.section>
 
           {/* Admissions */}
           <motion.section id="admissions" className="sbi__section sbi__section--admissions" variants={fadeInUp}>
             <div className="sbi__admissions-header">
-              <h2 className="sbi__section-title">Admissions & Tuition</h2>
+              <span className="sbi__eyebrow">Admissions</span>
+              <h2 className="sbi__section-title">Your Application Journey</h2>
               <p className="sbi__intro">
-                SBI is a full-time, in-person program in Johannesburg, South Africa. We welcome passionate believers ready to pursue revival and ministry.
+                SBI is a full-time, in-person program in Boksburg, South Africa. We welcome passionate believers ready to pursue revival and ministry.
               </p>
-              <div className="sbi__deadline-badge" role="status" aria-label="Application deadline to be announced">
-                <span className="sbi__deadline-label">Application Deadline</span>
-                <span className="sbi__deadline-date">To be announced</span>
-              </div>
             </div>
 
-            <div className="sbi__admissions-main">
-              <motion.div className="sbi__journey-card" variants={fadeInLeft} whileHover={{ y: -4 }}>
-                <div className="sbi__admissions-card-accent" aria-hidden="true" />
-                <div className="sbi__admissions-card-inner">
-                  <span className="sbi__admissions-card-number">01</span>
-                  <h3>Your Application Journey</h3>
-                  <ol className="sbi__journey-timeline">
-                    <li className="sbi__timeline-step">
-                      <span className="sbi__step-number" aria-hidden="true">1</span>
+            <ol className="sbi__stepper">
+                    <li className="sbi__step">
                       <div className="sbi__step-content">
                         <h4>Submit Application</h4>
                         <p>Complete the online application form with your details</p>
                       </div>
                     </li>
-                    <li className="sbi__timeline-step">
-                      <span className="sbi__step-number" aria-hidden="true">2</span>
+                    <li className="sbi__step">
                       <div className="sbi__step-content">
                         <h4>Interview</h4>
                         <p>Meet with our admissions team to discuss your calling</p>
                       </div>
                     </li>
-                    <li className="sbi__timeline-step">
-                      <span className="sbi__step-number" aria-hidden="true">3</span>
+                    <li className="sbi__step">
                       <div className="sbi__step-content">
                         <h4>Acceptance</h4>
                         <p>Receive your official acceptance letter</p>
                       </div>
                     </li>
-                    <li className="sbi__timeline-step">
-                      <span className="sbi__step-number" aria-hidden="true">4</span>
+                    <li className="sbi__step">
                       <div className="sbi__step-content">
                         <h4>Enrollment</h4>
                         <p>Complete registration and payment to secure your spot</p>
                       </div>
                     </li>
                   </ol>
-                </div>
-              </motion.div>
-
-              <motion.div className="sbi__tuition-card" variants={fadeInRight} whileHover={{ y: -4 }}>
-                <div className="sbi__admissions-card-accent" aria-hidden="true" />
-                <div className="sbi__admissions-card-inner">
-                  <span className="sbi__admissions-card-number">02</span>
-                  <h3>Tuition Breakdown</h3>
-                  <div className="sbi__tuition-breakdown">
-                    <div className="sbi__tuition-item">
-                      <span className="sbi__tuition-label">Non-refundable Registration</span>
-                      <span className="sbi__tuition-amount">R 2,200</span>
-                    </div>
-                    <div className="sbi__tuition-item">
-                      <span className="sbi__tuition-label">Tuition Balance</span>
-                      <span className="sbi__tuition-amount">R 12,550</span>
-                    </div>
-                    <div className="sbi__tuition-item sbi__tuition-item--monthly">
-                      <span className="sbi__tuition-label">Monthly Payment Option (11 months)</span>
-                      <span className="sbi__tuition-amount">R 1,140/mo</span>
-                    </div>
-                    <div className="sbi__tuition-divider" aria-hidden="true" />
-                    <div className="sbi__tuition-item sbi__tuition-item--total">
-                      <span className="sbi__tuition-label">Total Annual Tuition</span>
-                      <span className="sbi__tuition-amount">R 14,750</span>
-                    </div>
-                  </div>
-                  <div className="sbi__admissions-actions">
-                    <button type="button" className="sbi__btn sbi__btn--primary">
-                      Application open on 04 October 2026
-                    </button>
-                    <a href="mailto:sbi@nbcfc.org.za?subject=Admissions%20Question" className="sbi__btn sbi__btn--secondary">
-                      Email Admissions
-                    </a>
-                  </div>
-                </div>
-              </motion.div>
-            </div>
 
             <div className="sbi__requirements-wrapper">
               <motion.div className="sbi__requirements-card" variants={fadeInUp} whileHover={{ y: -4 }}>
                 <div className="sbi__admissions-card-accent" aria-hidden="true" />
                 <div className="sbi__admissions-card-inner">
-                  <span className="sbi__admissions-card-number">03</span>
                   <h3>Admission Requirements</h3>
                   <div className="sbi__requirements-grid">
                     <div className="sbi__requirement-item">
@@ -765,9 +815,45 @@ function SBI() {
                   </div>
                 </div>
               </motion.div>
-              <motion.div className="sbi__disclaimer-card" variants={fadeInUp}>
+            </div>
+          </motion.section>
+
+          {/* Tuition */}
+          <motion.section id="tuition" className="sbi__section sbi__section--tuition" variants={fadeInUp}>
+            <h2 className="sbi__section-title">Tuition Breakdown</h2>
+            <div className="sbi__tuition-layout">
+              <div className="sbi__tuition-card">
+                <div className="sbi__tuition-breakdown">
+                  <div className="sbi__tuition-item">
+                    <span className="sbi__tuition-label">Non-refundable Registration</span>
+                    <span className="sbi__tuition-amount">R 2,200</span>
+                  </div>
+                  <div className="sbi__tuition-item">
+                    <span className="sbi__tuition-label">Tuition Balance</span>
+                    <span className="sbi__tuition-amount">R 12,550</span>
+                  </div>
+                  <div className="sbi__tuition-item sbi__tuition-item--monthly">
+                    <span className="sbi__tuition-label">Monthly Payment Option (11 months)</span>
+                    <span className="sbi__tuition-amount">R 1,140/mo</span>
+                  </div>
+                  <div className="sbi__tuition-divider" aria-hidden="true" />
+                  <div className="sbi__tuition-item sbi__tuition-item--total">
+                    <span className="sbi__tuition-label">Total Annual Tuition</span>
+                    <span className="sbi__tuition-amount">R 14,750</span>
+                  </div>
+                </div>
+                <div className="sbi__admissions-actions">
+                  <a href={REGISTER_URL} target="_blank" rel="noopener noreferrer" className="sbi__btn sbi__btn--primary">
+                    Register for Open Day
+                  </a>
+                  <a href="mailto:sbi@nbcfc.org.za?subject=Admissions%20Question" className="sbi__btn sbi__btn--secondary">
+                    Email Admissions
+                  </a>
+                </div>
+              </div>
+              <div className="sbi__disclaimer-card">
                 <p><strong>Important:</strong> Tuition does not include accommodation, food, transport, or books. Students are responsible for their own living expenses and study materials.</p>
-              </motion.div>
+              </div>
             </div>
           </motion.section>
 
@@ -778,17 +864,12 @@ function SBI() {
               <p className="sbi__intro">
                 SBI offers scholarships to eligible students. Review the guidelines below and complete the application process.
               </p>
-              <div className="sbi__scholarship-deadline-badge" role="status" aria-label="Scholarship deadline to be announced">
-                <span className="sbi__deadline-label">Scholarship Deadline</span>
-                <span className="sbi__deadline-date">To be announced</span>
-              </div>
             </div>
 
             <div className="sbi__scholarship-main">
               <motion.div className="sbi__scholarship-guidelines-card" variants={fadeInLeft} whileHover={{ y: -4 }}>
                 <div className="sbi__scholarship-card-accent" aria-hidden="true" />
                 <div className="sbi__scholarship-card-inner">
-                  <span className="sbi__scholarship-card-number">01</span>
                   <h3>Scholarship Guidelines</h3>
                   <ul className="sbi__guidelines-list">
                     <li className="sbi__guideline-item">
@@ -852,12 +933,10 @@ function SBI() {
               <motion.div className="sbi__scholarship-apply-card" variants={fadeInRight} whileHover={{ y: -4 }}>
                 <div className="sbi__scholarship-card-accent" aria-hidden="true" />
                 <div className="sbi__scholarship-card-inner">
-                  <span className="sbi__scholarship-card-number">02</span>
                   <h3>Application Process</h3>
-                  <p className="sbi__apply-subtitle">2-Step Submission Process</p>
+                  <p className="sbi__apply-subtitle">Submission Process</p>
                   <ol className="sbi__apply-steps">
                     <li className="sbi__apply-step">
-                      <span className="sbi__apply-step-number" aria-hidden="true">1</span>
                       <div className="sbi__apply-step-content">
                         <h4>Complete the Online Form</h4>
                         <p>Fill out the scholarship application with your details</p>
@@ -873,7 +952,6 @@ function SBI() {
               <motion.div className="sbi__sponsor-banking-card" variants={fadeInRight} whileHover={{ y: -4 }}>
                 <div className="sbi__sponsor-card-accent" aria-hidden="true" />
                 <div className="sbi__sponsor-card-inner">
-                  <span className="sbi__sponsor-card-number">02</span>
                   <h3>Banking Details</h3>
                   <div className="sbi__banking-reference">
                     <span className="sbi__reference-label">Payment Reference</span>
@@ -976,9 +1054,9 @@ function SBI() {
 
             <div className="sbi__contact-cta">
               <p>Ready to take the next step?</p>
-              <button type="button" className="sbi__btn sbi__btn--primary sbi__btn--large">
-                Application open on 04 October 2026
-              </button>
+              <a href={REGISTER_URL} target="_blank" rel="noopener noreferrer" className="sbi__btn sbi__btn--primary sbi__btn--large">
+                Register for Open Day
+              </a>
             </div>
           </motion.section>
         </motion.div>

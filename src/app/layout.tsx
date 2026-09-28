@@ -58,19 +58,24 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
-        <Script id="mcpa-analytics" strategy="afterInteractive">
-          {`(function(){var s=document.createElement('script');s.async=true;s.dataset.site='s7jdmasa';s.src='https://t.mcp-analytics.com/script.js';document.head.appendChild(s);})();`}
-        </Script>
+        <Script
+          id="mcpa-analytics"
+          src="https://t.mcp-analytics.com/script.js"
+          data-site="s7jdmasa"
+          strategy="afterInteractive"
+        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: serializeJsonLd(getLocalBusinessSchema()),
           }}
         />
-        <link rel="icon" type="image/png" href="/favicon.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+        <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
         <link rel="manifest" href="/manifest.json" />
         <meta name="theme-color" content="#0a0a0a" />
-        <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       </head>
       <body className={poppins.className} suppressHydrationWarning>
         {process.env.NODE_ENV === 'production' ? (

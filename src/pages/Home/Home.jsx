@@ -8,7 +8,6 @@ import Ministries from '../../components/Ministries/Ministries';
 import GetInvolved from '../../components/GetInvolved/GetInvolved';
 import PromoPopup from '../../components/PromoPopup/PromoPopup';
 import HeartbeatPromoPopup from '../../components/HeartbeatPromoPopup/HeartbeatPromoPopup';
-import WeekOfPrayerPopup from '../../components/WeekOfPrayerPopup/WeekOfPrayerPopup';
 import './Home.css';
 
 const HOME_VISION_PILLARS = [
@@ -150,7 +149,6 @@ function Home() {
 
       <GetInvolved />
       {popupReady ? (showHeartbeatPopup ? <HeartbeatPromoPopup /> : <PromoPopup />) : null}
-      <WeekOfPrayerPopup />
     </div>
   );
 }

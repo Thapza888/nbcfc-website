@@ -589,6 +589,87 @@
   margin: 0;
 }
 
+/* ── Survey entry card (button reset + CTA row) ── */
+.visit__expect-card--action {
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  color: inherit;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  border-color: transparent;
+  background:
+    linear-gradient(115deg, rgba(11, 21, 36, 0.9) 0%, rgba(11, 21, 36, 0.55) 55%, rgba(58, 111, 111, 0.35) 100%),
+    url('/images/experience-survey-bg.jpg') center 30% / cover no-repeat;
+}
+
+/* Light text on the photo in both themes */
+.visit__expect-card--action .visit__expect-title {
+  color: #ffffff;
+}
+.visit__expect-card--action .visit__expect-body {
+  color: rgba(255, 255, 255, 0.87);
+}
+.visit__expect-card--action .visit__expect-cta {
+  color: #8bb8b8;
+}
+
+.visit__expect-card--action:hover {
+  border-color: var(--nbcfc-primary, #458787);
+}
+
+.visit__expect-card--action:focus-visible {
+  outline: 2px solid var(--nbcfc-primary, #0d9488);
+  outline-offset: 2px;
+}
+
+.visit__expect-cta {
+  display: inline-block;
+  margin-top: 0.85rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--nbcfc-primary, #0d9488);
+}
+
+/* ── Live broadcast block ─────────────────────────────────── */
+.visit__live-wrap {
+  margin-bottom: 1.75rem;
+}
+
+.visit__live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.visit__live-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e11d48;
+  box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.2);
+  animation: visit-live-pulse 2s ease-in-out infinite;
+}
+
+@keyframes visit-live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visit__live-dot { animation: none; }
+}
+
 /* ── WestSide Coffee section ──────────────────────────────────── */
 .visit__westside-image {
   margin-top: 2rem;
@@ -721,222 +802,16 @@
 }
 .visit__kids-card--highlight h3 { color: var(--nbcfc-secondary); }
 
-/* ── YouTube embed ────────────────────────────────────────────── */
-.visit__youtube-embed {
-  border-radius: 14px;
-  overflow: hidden;
-  margin-bottom: 1.75rem;
-  box-shadow: 0 18px 36px -28px var(--nbcfc-primary-border);
-  background: var(--bg-tertiary);
-  border: 1px solid var(--border-color);
-}
+/* ── Stream caption (service-times note under the live player) ─── */
 .visit__youtube-caption {
   font-family: 'Poppins', sans-serif;
   font-size: 0.8rem;
   color: var(--text-secondary);
   padding: 0.6rem 1rem;
+  margin-bottom: 1.75rem;
   background: var(--bg-secondary);
-  text-align: center;
-}
-
-.visit__youtube-embed--placeholder .visit__stream-placeholder,
-.visit__youtube-embed--placeholder .visit__stream-upcoming {
-  aspect-ratio: 16 / 9;
-  padding: 2rem;
-}
-
-.visit__youtube-embed--placeholder .visit__stream-placeholder {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  background: linear-gradient(145deg, rgba(30, 40, 45, 0.98) 0%, rgba(20, 28, 32, 0.98) 100%);
-}
-
-.visit__stream-video {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
-}
-
-.visit__stream-video-frame {
-  position: relative;
-  width: 100%;
-  padding-bottom: 56.25%;
-  background: #000;
-}
-
-.visit__stream-video-frame iframe {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  border: 0;
-  display: block;
-}
-
-.visit__stream-video-meta {
-  padding: 0 1rem 0.75rem;
-}
-
-.visit__stream-video-title {
-  font-family: 'Montserrat', sans-serif;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  margin: 0 0 0.15rem;
-}
-
-.visit__stream-video-subtitle {
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-  margin: 0;
-}
-
-.visit__stream-upcoming {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  background: linear-gradient(145deg, rgba(28, 35, 42, 0.98) 0%, rgba(18, 24, 30, 0.98) 100%);
-  position: relative;
-}
-
-.visit__stream-upcoming-badge {
-  position: absolute;
-  top: 1rem;
-  right: 1rem;
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.7rem;
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  color: var(--nbcfc-on-primary);
-  background: var(--nbcfc-secondary);
-  padding: 0.35rem 0.65rem;
-  border-radius: 4px;
-}
-
-.visit__stream-upcoming-title {
-  display: flex;
-  flex-direction: column;
-  gap: 0.25rem;
-  margin: 0 0 1rem;
-}
-
-.visit__stream-upcoming-title-top {
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.15em;
-  color: rgba(255, 255, 255, 0.9);
-}
-
-.visit__stream-upcoming-title-main {
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(1.35rem, 3.5vw, 2rem);
-  font-weight: 700;
-  color: var(--nbcfc-on-media);
-  line-height: 1.2;
-  text-transform: uppercase;
-}
-
-.visit__stream-upcoming-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.75rem 1.25rem;
-  padding: 0.875rem 1rem;
-  background: rgba(0, 0, 0, 0.35);
-  border-radius: 10px;
-  margin-bottom: 0.75rem;
-}
-
-.visit__stream-upcoming-waves {
-  font-size: 1.1rem;
-  color: var(--nbcfc-primary);
-  opacity: 0.9;
-}
-
-.visit__stream-upcoming-countdown {
-  display: flex;
-  flex-direction: column;
-  gap: 0.2rem;
-}
-
-.visit__stream-upcoming-live-in {
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--nbcfc-on-media);
-}
-
-.visit__stream-upcoming-datetime {
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.85);
-}
-
-.visit__stream-notify-btn {
-  margin-left: auto;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--nbcfc-on-primary);
-  background: color-mix(in srgb, var(--nbcfc-primary) 55%, transparent);
-  border: 1px solid var(--nbcfc-primary-border);
-  border-radius: 8px;
-  cursor: pointer;
-  transition: background 0.2s ease, transform 0.2s ease;
-}
-
-.visit__stream-notify-btn:hover {
-  background: color-mix(in srgb, var(--nbcfc-primary) 70%, transparent);
-  transform: translateY(-1px);
-}
-
-.visit__stream-notify-btn svg {
-  flex-shrink: 0;
-}
-
-.visit__stream-notify-btn--on {
-  background: color-mix(in srgb, var(--bg-tertiary) 70%, transparent);
-  border-color: var(--border-hover);
-  color: var(--nbcfc-on-media);
-}
-
-.visit__stream-notify-btn--on:hover {
-  background: color-mix(in srgb, var(--bg-tertiary) 82%, transparent);
-}
-
-.visit__stream-upcoming-channel {
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.8rem;
-  color: color-mix(in srgb, var(--nbcfc-on-media) 65%, transparent);
-  margin: 0;
-}
-
-.visit__stream-placeholder-icon {
-  width: 72px;
-  height: 72px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  color: rgba(255, 255, 255, 0.85);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.75rem;
-  line-height: 1;
-}
-.visit__stream-placeholder-text {
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.95rem;
-  color: rgba(255, 255, 255, 0.8);
-  margin: 0;
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
   text-align: center;
 }
 
@@ -1230,3 +1105,13 @@
 .light .visit__kids-card      { box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
 .light .visit__faq-item       { background: var(--card-bg); }
 .light .visit__faq-item--open { background: var(--nbcfc-primary-tint); }
+
+/* Journey step tag — white text seated on a dark-teal chip so it
+   stays readable on the light card (plain white text would vanish). */
+.light .visit__journey-step-tag {
+  color: #ffffff;
+  background: #3a6f6f;
+  padding: 4px 12px;
+  border-radius: 999px;
+  opacity: 1;
+}

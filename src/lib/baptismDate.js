@@ -59,6 +59,16 @@ const BAPTISM_LIMITED_TIMES_END = new Date(2026, 8, 1);
 
 const DEFAULT_BAPTISM_SERVICE_TIMES = '8:30 AM · 10:30 AM · 5:00 PM';
 const SUMMER_BAPTISM_SERVICE_TIMES = '10:30 AM · 4:30 PM';
+/** When the next service is today, the evening baptism is off — mornings only. */
+const TODAY_BAPTISM_SERVICE_TIMES = '8:30 AM · 10:30 AM';
+
+function isToday(date) {
+  const d = date instanceof Date ? date : new Date(date);
+  const t = new Date();
+  return d.getFullYear() === t.getFullYear()
+    && d.getMonth() === t.getMonth()
+    && d.getDate() === t.getDate();
+}
 
 export function isBaptismLimitedServiceSchedule(serviceDate) {
   if (!serviceDate) return false;
@@ -68,9 +78,13 @@ export function isBaptismLimitedServiceSchedule(serviceDate) {
 }
 
 export function getBaptismServiceTimesLabel(serviceDate = getNextFourthSunday()) {
-  return isBaptismLimitedServiceSchedule(serviceDate)
-    ? SUMMER_BAPTISM_SERVICE_TIMES
-    : DEFAULT_BAPTISM_SERVICE_TIMES;
+  if (isBaptismLimitedServiceSchedule(serviceDate)) {
+    return SUMMER_BAPTISM_SERVICE_TIMES;
+  }
+  if (serviceDate && isToday(serviceDate)) {
+    return TODAY_BAPTISM_SERVICE_TIMES;
+  }
+  return DEFAULT_BAPTISM_SERVICE_TIMES;
 }
 
 export function getBaptismServiceIntro(serviceDate = getNextFourthSunday()) {

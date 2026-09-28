@@ -484,7 +484,113 @@ export const events = [
     linkHref: '/growth-track',
     description:
       'Growth Track Step 2 — Discover Your Design. Join us Sunday 13 September 2026 at 8:30 AM, 10:30 AM, or 5:00 PM as we discover how God has wired you for purpose.',
-    image: '/growth-track-step2-13sep.jpg',
+    image: 'https://res.cloudinary.com/dsl64np2w/image/upload/f_auto,c_limit,w_1080,q_auto:good/GT_STEP_2_FB_ivakj8',
+  },
+  {
+    id: 'growth-track-step-3-2026-09-20',
+    name: 'Growth Track — Step 3: Join a Team',
+    slug: 'growth-track-step-3-2026-09-20',
+    date: '2026-09-20',
+    time: '8:30 AM · 10:30 AM · 5:00 PM',
+    timeShort: '8:30 AM',
+    location: '',
+    category: 'growth-track',
+    badge: 'in-person',
+    ctaText: 'Learn more',
+    registerUrl: '',
+    linkHref: '/growth-track',
+    description:
+      'Growth Track Step 3 — Join a Team. Join us Sunday 20 September 2026 at 8:30 AM, 10:30 AM, or 5:00 PM as we help you find your place to serve at NBCFC.',
+    image:
+      'https://res.cloudinary.com/dsl64np2w/image/upload/v1789375831/GT_STEP_3_20-09-26_fb_kpq98q.jpg',
+  },
+  {
+    id: 'small-groups-leaders-training-2026-09-27',
+    name: 'Small Groups Leaders Training',
+    slug: 'small-groups-leaders-training-2026-09-27',
+    date: '2026-09-27',
+    time: '8:30 AM & 10:30 AM',
+    timeShort: '8:30 AM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'services',
+    badge: 'in-person',
+    ctaText: 'Register',
+    registerUrl: 'https://nbcfc.churchcenter.com/registrations/events/3742192',
+    linkHref: '',
+    description:
+      'Small Groups Leaders Training — Sunday 27 September 2026 during both services (8:30 AM & 10:30 AM) at NBCFC. Equip yourself to lead a small group effectively.',
+    image: '/small-groups-card-4x3.jpg',
+  },
+  {
+    id: 'baptism-sunday-2026-09-27',
+    name: 'Baptism Sunday',
+    slug: 'baptism-sunday-2026-09-27',
+    date: '2026-09-27',
+    time: '8:30 AM · 10:30 AM · 5:00 PM',
+    timeShort: '8:30 AM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'services',
+    badge: 'in-person',
+    ctaText: 'Learn more',
+    registerUrl: '',
+    linkHref: '/baptism',
+    description:
+      'Take the next step in your faith journey. Baptism Sunday — 27 September 2026 at 8:30 AM, 10:30 AM and 5:00 PM. Sign up on site.',
+    image: '/baptism-card-4x3.jpg',
+  },
+  {
+    id: 'sbi-open-day-2026-10-24',
+    name: 'SBI Open Day',
+    slug: 'sbi-open-day-2026-10-24',
+    date: '2026-10-24',
+    time: '10:00 AM – 2:00 PM',
+    timeShort: '10:00 AM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'services',
+    badge: 'in-person',
+    ctaText: 'Register',
+    registerUrl: 'https://form.jotform.com/262283975897075',
+    linkHref: '',
+    description:
+      'SBI Open Day — Saturday 24 October 2026 from 10:00 AM to 2:00 PM at NBCFC. Come explore the Supernatural Bible Institute and discover what your next season of study could look like.',
+    image: '/sbi-open-day-card-4x3.jpg',
+  },
+  {
+    id: 'weekend-of-hope-2026-10-02',
+    name: 'Weekend of Hope',
+    slug: 'weekend-of-hope-2026-10-02',
+    date: '2026-10-02',
+    endDate: '2026-10-04',
+    dateRangeLabel: '2–4 Oct',
+    dateDisplay: 'Friday 2 – Sunday 4 Oct 2026',
+    time: 'Fri 6:30 PM · Sun 8:30 AM · 10:30 AM · 5:00 PM',
+    timeShort: '6:30 PM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'services',
+    badge: 'in-person',
+    ctaText: 'Learn more',
+    registerUrl: '',
+    linkHref: '/visit',
+    description:
+      'Weekend of Hope — Friday 2 to Sunday 4 October 2026 at NBCFC. Friday 6:30 PM: 418 Youth (ages 12–18). Sunday: Sunday Service and NBCFC Kidz (ages 3–12) with games, fun activities, praise and worship at 8:30 AM, 10:30 AM and 5:00 PM.',
+    image: '/weekend-of-hope-oct-2026-card-4x3.jpg',
+  },
+  {
+    id: 'growth-track-step-1-2026-10-04',
+    name: 'Growth Track — Step 1: Become a Member',
+    slug: 'growth-track-step-1-2026-10-04',
+    date: '2026-10-04',
+    time: '8:30 AM · 10:30 AM · 5:00 PM',
+    timeShort: '8:30 AM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'growth-track',
+    badge: 'in-person',
+    ctaText: 'Learn more',
+    registerUrl: '',
+    linkHref: '/growth-track',
+    description:
+      'Growth Track Step 1 — Become a Member. Join us Sunday 04 October 2026 at 8:30 AM, 10:30 AM, or 5:00 PM to take your next step and become a member at NBCFC. Sign up at nbcfc.co.za.',
+    image: '/growth-track-step-1-oct-2026-card-4x3.jpg',
   },
 ];
 
@@ -573,6 +679,7 @@ export const august2026Calendar = [
 export const september2026Calendar = [
   { date: '2026-09-06', title: 'Communion Sunday', times: ['8:30 AM', '10:30 AM'] },
   { date: '2026-09-06', title: 'Growth Track', subtitle: 'Step 1 - Become a Member' },
+  { date: '2026-09-20', title: 'Growth Track', subtitle: 'Step 3 - Join a Team' },
   { date: '2026-09-14', title: 'Week of Prayer', subtitle: '14-18 September', times: ['6:30 AM - 7:00 AM'] },
   { date: '2026-09-15', title: 'Week of Prayer', subtitle: '14-18 September', times: ['6:30 AM - 7:00 AM'] },
   { date: '2026-09-16', title: 'Week of Prayer', subtitle: '14-18 September', times: ['6:30 AM - 7:00 AM'] },
@@ -580,5 +687,28 @@ export const september2026Calendar = [
   { date: '2026-09-18', title: 'Week of Prayer', subtitle: '14-18 September', times: ['6:30 AM - 7:00 AM'] },
   { date: '2026-09-21', title: 'Small Groups Quarter 3 Break' },
   { date: '2026-09-23', title: 'SBI Quarter 3 Closes' },
-  { date: '2026-09-27', title: 'Baptism Sunday' },
+  { date: '2026-09-27', title: 'Baptism Sunday', times: ['8:30 AM', '10:30 AM', '5:00 PM'] },
+  { date: '2026-09-27', title: 'Small Groups Leaders Training', times: ['8:30 AM', '10:30 AM'] },
+];
+
+// October 2026 calendar key dates for the calendar strip
+//
+// NOTE: there was no October list in the data — the strip previously stopped at
+// September. Entries:
+//   - Weekend of Hope, Friday 2 to Sunday 4 October. Modelled one row per day,
+//     the same way the Week of Prayer rows work; collapseMultiDayRuns() merges
+//     them into a single "2–4 October" block in the strip. Service times are the
+//     three Sunday services.
+//   - Communion Sunday is the documented monthly recurrence ("the first Sunday
+//     of every month" — see the Holy Communion section) and already appears in
+//     the March, May, June, August and September lists. It falls on Sunday
+//     4 October, the day Weekend of Hope closes.
+//   - SBI Open Day is a real event (see `events`, id 'sbi-open-day-2026-10-24')
+export const october2026Calendar = [
+  { date: '2026-10-02', title: 'Weekend of Hope', subtitle: '2–4 October', times: ['8:30 AM', '10:30 AM', '5:00 PM'] },
+  { date: '2026-10-03', title: 'Weekend of Hope', subtitle: '2–4 October', times: ['8:30 AM', '10:30 AM', '5:00 PM'] },
+  { date: '2026-10-04', title: 'Weekend of Hope', subtitle: '2–4 October', times: ['8:30 AM', '10:30 AM', '5:00 PM'] },
+  { date: '2026-10-04', title: 'Growth Track', subtitle: 'Step 1 - Become a Member', times: ['8:30 AM', '10:30 AM', '5:00 PM'] },
+  { date: '2026-10-04', title: 'Communion Sunday', subtitle: 'First Sunday monthly' },
+  { date: '2026-10-24', title: 'SBI Open Day', subtitle: '10:00 AM – 2:00 PM' },
 ];

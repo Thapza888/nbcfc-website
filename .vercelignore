@@ -5,3 +5,8 @@ public/ANNUAL REPORT 2025 UPDATED-2.pdf
 # macOS AppleDouble metadata (breaks Next.js build if picked up as modules)
 ._*
 **/._*
+
+# Local tooling / verification artifacts — never part of the deployed site
+.workbuddy-ai
+.minimax
+docs

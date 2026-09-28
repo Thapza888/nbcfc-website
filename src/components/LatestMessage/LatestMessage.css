@@ -299,7 +299,7 @@
 }
 
 .latest-sermon-card__primary {
-  background: linear-gradient(135deg, var(--nbcfc-primary) 0%, var(--nbcfc-secondary) 100%);
+  background: var(--nbcfc-primary, #458787);
   color: #ffffff;
   box-shadow: 0 12px 24px rgba(69, 135, 134, 0.25);
 }

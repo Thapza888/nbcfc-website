@@ -31,8 +31,10 @@ export const evangelizeVideos = [
 ];
 
 // Build a YouTube thumbnail URL from a video ID.
+// Tiers (best first): maxres 1280x720, sd 640x480, hq 480x360, mq 320x180.
+// maxres/sd do not exist for every upload — callers must cascade down onError.
 export function youtubeThumbnail(id, quality = 'maxres') {
   if (!id) return null;
-  const map = { maxres: 'maxresdefault', hq: 'hqdefault', mq: 'mqdefault' };
+  const map = { maxres: 'maxresdefault', sd: 'sddefault', hq: 'hqdefault', mq: 'mqdefault' };
   return `https://i.ytimg.com/vi/${id}/${map[quality] || 'hqdefault'}.jpg`;
 }

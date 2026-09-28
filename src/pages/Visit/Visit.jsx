@@ -1,48 +1,11 @@
 // Programmer by Thapza
 'use client';
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { trackEvent, AnalyticsEvents } from '../../lib/analytics';
+import ExperienceSurveyModal from './ExperienceSurveyModal';
+import LiveStreamPlayer from '../../components/LiveStreamPlayer/LiveStreamPlayer';
 import './Visit.css';
-
-/* ── Next stream: Sundays 10:30 AM & 5:00 PM (CAT) ───────────────── */
-function getNextStream() {
-  const now = new Date();
-  const day = now.getDay();
-  const hour = now.getHours();
-  const min = now.getMinutes();
-  const todayMinutes = hour * 60 + min;
-  const ten30 = 10 * 60 + 30;
-  const seventeen00 = 17 * 60 + 0;
-  let next = null;
-  for (let d = 0; d <= 14; d++) {
-    const dDate = new Date(now);
-    dDate.setDate(now.getDate() + d);
-    const isSunday = dDate.getDay() === 0;
-    if (!isSunday) continue;
-    for (const [label, minutes] of [['10:30 AM', ten30], ['5:00 PM', seventeen00]]) {
-      const streamAt = new Date(dDate);
-      streamAt.setHours(Math.floor(minutes / 60), minutes % 60, 0, 0);
-      if (streamAt.getTime() > now.getTime()) {
-        const hoursUntil = (streamAt.getTime() - now.getTime()) / (1000 * 60 * 60);
-        next = {
-          date: streamAt,
-          label,
-          title: label === '5:00 PM' ? 'Revival Service' : 'Sunday Celebration',
-          hoursUntil: Math.round(hoursUntil * 10) / 10,
-        };
-        return next;
-      }
-    }
-  }
-  return next;
-}
-
-function extractYouTubeId(urlOrId) {
-  if (!urlOrId) return null;
-  const s = String(urlOrId).trim();
-  const match = s.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\n?#]+)/);
-  return match ? match[1] : (s.length < 20 ? s : null);
-}
 
 /* ── Local animation variants ───────────────────────────────────── */
 const fadeUp = {
@@ -214,11 +177,45 @@ function Visit() {
   const [pastHero, setPastHero] = useState(false);
   const [openFaq, setOpenFaq]   = useState(null);
   const [testimonials, setTestimonials] = useState(TESTIMONIALS_FALLBACK);
-  const [notificationOn, setNotificationOn] = useState(false);
   const [activeJourneyStep, setActiveJourneyStep] = useState(FIRST_TIME_JOURNEY[0].id);
-  const [sundayVideo, setSundayVideo] = useState(null);
+  const [showExperienceModal, setShowExperienceModal] = useState(false);
+  // Note: the survey modal owns its own scroll-lock + Esc handling.
 
-  const nextStream = useMemo(getNextStream, []);
+  const closeExperienceModal = () => {
+    // Drop the deep-link hash so the back button isn't trapped on the modal.
+    try {
+      if (window.location.hash === '#experience-survey') {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    } catch { /* non-fatal — modal still closes */ }
+    setShowExperienceModal(false);
+  };
+
+  // Deep link: /visit#experience-survey (or ?survey=experience).
+  // Mobile (touch / small screens): open the survey modal on arrival —
+  // the card fills a phone screen, so the modal IS the destination.
+  // Desktop: scroll to the First Time section; the visitor taps the card.
+  useEffect(() => {
+    let via = null;
+    try {
+      if (window.location.hash === '#experience-survey') via = 'hash';
+      else if (new URLSearchParams(window.location.search).get('survey') === 'experience') via = 'query';
+    } catch { /* non-fatal — page renders normally */ }
+    if (!via) return;
+    let isMobile = false;
+    try {
+      isMobile = window.matchMedia('(max-width: 768px), (pointer: coarse)').matches;
+    } catch { /* non-fatal — fall through to scroll behaviour */ }
+    if (isMobile) {
+      setShowExperienceModal(true);
+      trackEvent('experience_survey_start', { source: 'deep_link' });
+      return;
+    }
+    const t = setTimeout(() => {
+      document.getElementById('first-time')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 500);
+    return () => clearTimeout(t);
+  }, []);
 
   useEffect(() => {
     fetch('/api/google-reviews', { cache: 'no-cache' })
@@ -246,24 +243,6 @@ function Visit() {
     });
 
     return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    (async () => {
-      try {
-        const res = await fetch('/api/youtube?action=latest&maxResults=20', { cache: 'no-cache' });
-        const data = await res.json();
-        const videos = Array.isArray(data.videos) ? data.videos : [];
-        const keyword = 'sunday celebration';
-        const match = videos.find((v) => {
-          const text = `${v?.title || ''} ${v?.description || ''}`.toLowerCase();
-          return text.includes(keyword);
-        });
-        if (match) setSundayVideo(match);
-      } catch {
-        // fail silently – section will fall back to schedule card
-      }
-    })();
   }, []);
 
   useEffect(() => {
@@ -354,7 +333,10 @@ function Visit() {
               <button
                 type="button"
                 className="visit__cta visit__cta--secondary"
-                onClick={() => scrollTo('in-person')}
+                onClick={() => {
+                  trackEvent(AnalyticsEvents.PLAN_VISIT, { source: 'hero' });
+                  scrollTo('in-person');
+                }}
               >
                 Get Directions
               </button>
@@ -401,6 +383,28 @@ function Visit() {
                   <p className="visit__expect-body">{item.body}</p>
                 </motion.div>
               ))}
+              {/* Survey entry — opens the experience modal */}
+              <motion.button
+                type="button"
+                className="visit__expect-card visit__expect-card--action"
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.1 }}
+                transition={{ duration: 0.5, delay: WHAT_TO_EXPECT.length * 0.07 }}
+                onClick={() => {
+                  trackEvent('experience_survey_start');
+                  setShowExperienceModal(true);
+                }}
+                aria-haspopup="dialog"
+              >
+                <h3 className="visit__expect-title">Tell us about your experience</h3>
+                <p className="visit__expect-body">
+                  Visited recently? Answer a few quick questions and help us serve you better.
+                </p>
+                <span className="visit__expect-cta" aria-hidden="true">
+                  Start survey →
+                </span>
+              </motion.button>
             </div>
           </motion.section>
 
@@ -471,6 +475,7 @@ function Visit() {
                   rel="noopener noreferrer"
                   className="visit__cta visit__cta--outline"
                   style={{ marginTop: '1.25rem', alignSelf: 'flex-start' }}
+                  onClick={() => trackEvent(AnalyticsEvents.GET_DIRECTIONS, { destination: '5 Huckleberry Road Boksburg' })}
                 >
                   Get Directions →
                 </a>
@@ -514,81 +519,18 @@ function Visit() {
               watch recordings anytime on YouTube and Facebook.
             </p>
 
+            {/* Live broadcast */}
+            <div className="visit__live-wrap">
+              <span className="visit__live-badge">
+                <span className="visit__live-dot" aria-hidden="true" />
+                Live
+              </span>
+              <LiveStreamPlayer title="NBCFC Live — Sunday Celebration" />
+            </div>
+
             {/* Upcoming stream card driven by YouTube RSS feed + next schedule */}
-            <div className="visit__youtube-embed visit__youtube-embed--placeholder">
-              {(() => {
-                const videoId = sundayVideo ? extractYouTubeId(sundayVideo.videoUrl || sundayVideo.id) : null;
-                if (videoId) {
-                  return (
-                    <div className="visit__stream-video">
-                      <div className="visit__stream-video-frame">
-                        <iframe
-                          title={sundayVideo.title || 'Sunday Celebration | NBCFC'}
-                          src={`https://www.youtube.com/embed/${videoId}?rel=0&modestbranding=1`}
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                          allowFullScreen
-                          loading="lazy"
-                        />
-                      </div>
-                      <div className="visit__stream-video-meta">
-                        <h3 className="visit__stream-video-title">
-                          {sundayVideo.title || 'Sunday Celebration'}
-                        </h3>
-                        <p className="visit__stream-video-subtitle">Sunday Celebration | NBCFC</p>
-                      </div>
-                    </div>
-                  );
-                }
-
-                if (nextStream) {
-                  return (
-                    <div className="visit__stream-upcoming">
-                      <span className="visit__stream-upcoming-badge">LIVE</span>
-                      <h3 className="visit__stream-upcoming-title">
-                        <span className="visit__stream-upcoming-title-top">WELCOME TO OUR</span>
-                        <span className="visit__stream-upcoming-title-main">{nextStream.title.toUpperCase()}</span>
-                      </h3>
-                      <div className="visit__stream-upcoming-meta">
-                        <span className="visit__stream-upcoming-waves" aria-hidden="true">
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M12 2a10 10 0 0 1 10 10c0 5.52-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2z"/><path d="M12 6v6l4 2"/></svg>
-                        </span>
-                        <div className="visit__stream-upcoming-countdown">
-                          <span className="visit__stream-upcoming-live-in">
-                            {nextStream.hoursUntil < 24
-                              ? `Live in ${Math.round(nextStream.hoursUntil)} hours`
-                              : `Live in ${Math.round(nextStream.hoursUntil / 24)} days`}
-                          </span>
-                          <time dateTime={nextStream.date.toISOString()} className="visit__stream-upcoming-datetime">
-                            {nextStream.date.toLocaleDateString('en-US', { month: 'long', day: 'numeric' })} at {nextStream.label}
-                          </time>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => setNotificationOn((on) => !on)}
-                          className={`visit__stream-notify-btn ${notificationOn ? 'visit__stream-notify-btn--on' : ''}`}
-                          aria-label={notificationOn ? 'Notification on' : 'Notify me'}
-                        >
-                          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
-                          {notificationOn ? 'Notification on' : 'Notify me'}
-                        </button>
-                      </div>
-                      <p className="visit__stream-upcoming-channel">{nextStream.title} | NBCFC</p>
-                    </div>
-                  );
-                }
-
-                return (
-                  <div className="visit__stream-placeholder" aria-hidden="true">
-                    <span className="visit__stream-placeholder-icon">
-                      <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-                    </span>
-                    <p className="visit__stream-placeholder-text">Watch live or catch up on past services</p>
-                  </div>
-                );
-              })()}
-              <div className="visit__youtube-caption">
-                Live Sundays at 10:30 AM &amp; 5:00 PM (CAT) · Replays available after
-              </div>
+            <div className="visit__youtube-caption">
+              Live Sundays at 10:30 AM &amp; 5:00 PM (CAT) · Replays available after
             </div>
 
             <div className="visit__online-links">
@@ -765,6 +707,11 @@ function Visit() {
           </motion.section>
 
         </div>
+
+        <ExperienceSurveyModal
+          open={showExperienceModal}
+          onClose={closeExperienceModal}
+        />
       </div>
     </div>
   );
