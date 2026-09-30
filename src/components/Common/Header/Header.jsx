@@ -161,6 +161,8 @@ export default function Header() {
   const router = useRouter();
   const dropdownTimer = useRef(null);
   const searchInputRef = useRef(null);
+  const drawerRef = useRef(null);
+  const drawerCloseRef = useRef(null);
 
   const isActive = (href) => {
     if (!pathname) return false;
@@ -182,6 +184,47 @@ export default function Header() {
     document.body.classList.toggle('drawer-open', mobileOpen || searchOpen);
     return () => document.body.classList.remove('drawer-open');
   }, [mobileOpen, searchOpen]);
+
+  /* drawer focus trap + focus restoration */
+  useEffect(() => {
+    if (!mobileOpen) return;
+    const panel = drawerRef.current;
+    if (!panel) return;
+    const previouslyFocused = document.activeElement;
+
+    const getFocusable = () =>
+      Array.from(
+        panel.querySelectorAll(
+          'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      );
+
+    const focusTimer = setTimeout(() => drawerCloseRef.current?.focus(), 60);
+
+    const onKeyDown = (e) => {
+      if (e.key !== 'Tab') return;
+      const focusable = getFocusable();
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+
+    panel.addEventListener('keydown', onKeyDown);
+    return () => {
+      clearTimeout(focusTimer);
+      panel.removeEventListener('keydown', onKeyDown);
+      if (previouslyFocused && typeof previouslyFocused.focus === 'function') {
+        previouslyFocused.focus();
+      }
+    };
+  }, [mobileOpen]);
 
   /* focus search input when palette opens */
   useEffect(() => {
@@ -618,6 +661,8 @@ export default function Header() {
             aria-label="Mobile navigation"
             role="dialog"
             aria-modal="true"
+            ref={drawerRef}
+            tabIndex={-1}
           >
 
             {/* Drawer header */}
@@ -644,7 +689,7 @@ export default function Header() {
                   className="drawer__brand-logo drawer__brand-logo--shimmer drawer__brand-logo--black"
                 />
               </a>
-              <button className="drawer__close" onClick={() => setMobileOpen(false)} aria-label="Close menu">
+              <button ref={drawerCloseRef} className="drawer__close" onClick={() => setMobileOpen(false)} aria-label="Close menu">
                 <X className="drawer__close-icon" aria-hidden="true" />
               </button>
               <div className="drawer__head-rule" aria-hidden="true" />
@@ -653,17 +698,8 @@ export default function Header() {
             {/* Scrollable nav */}
             <nav className="drawer__nav">
               {NAV_ITEMS.map((item, idx) => (
-                <DrawerSection key={item.label} item={item} idx={idx} onClose={() => setMobileOpen(false)} />
+                <DrawerSection key={item.label} item={item} idx={idx} onClose={() => setMobileOpen(false)} isActive={isActive} />
               ))}
-              <a
-                href="/promo"
-                className="drawer__link drawer__link--top"
-                onClick={() => setMobileOpen(false)}
-                style={{ animationDelay: `${NAV_ITEMS.length * 0.05}s`, display: 'none' }}
-              >
-                Beyond Conference
-                <ArrowRight className="drawer__link-arrow" aria-hidden="true" />
-              </a>
 
               {/* Give CTA */}
               <a href="/giving" className="drawer__give" onClick={() => setMobileOpen(false)}>
@@ -757,12 +793,16 @@ export default function Header() {
 }
 
 /* ─── Drawer accordion section ─── */
-function DrawerSection({ item, idx, onClose }) {
+function DrawerSection({ item, idx, onClose, isActive }) {
   const [open, setOpen] = useState(false);
   const [showAllLinks, setShowAllLinks] = useState(false);
   const sectionId = `drawer-section-${item.label.toLowerCase().replace(/\s+/g, '-')}`;
   const isLargeMenu = item.label === 'Get Connected';
   const menuOnly = item.menuOnly || !item.href || item.href === '#';
+  const linkIsActive = typeof isActive === 'function' && isActive(item.href);
+  const sectionIsActive =
+    linkIsActive ||
+    (Array.isArray(item.dropdown) && item.dropdown.some((sub) => typeof isActive === 'function' && isActive(sub.href)));
 
   const handleTriggerKeyDown = (e) => {
     if (e.key === 'Enter' || e.key === ' ') {
@@ -776,8 +816,9 @@ function DrawerSection({ item, idx, onClose }) {
     return (
       <a
         href={item.href}
-        className="drawer__link drawer__link--top"
+        className={`drawer__link drawer__link--top${linkIsActive ? ' is-active' : ''}`}
         onClick={onClose}
+        aria-current={linkIsActive ? 'page' : undefined}
         style={{ animationDelay: `${idx * 0.05}s` }}
       >
         {item.label}
@@ -790,7 +831,7 @@ function DrawerSection({ item, idx, onClose }) {
     <div className="drawer__section" style={{ animationDelay: `${idx * 0.05}s` }}>
       <button
         type="button"
-        className="drawer__section-trigger"
+        className={`drawer__section-trigger${sectionIsActive ? ' is-active' : ''}`}
         onClick={() => {
           setOpen((prev) => !prev);
           if (open) setShowAllLinks(false);
@@ -832,7 +873,13 @@ function DrawerSection({ item, idx, onClose }) {
           {item.dropdown.map((sub) => {
             const Icon = sub.icon;
             return (
-              <a key={sub.href} href={sub.href} className="drawer__sub-link" onClick={onClose}>
+              <a
+                key={sub.href}
+                href={sub.href}
+                className={`drawer__sub-link${typeof isActive === 'function' && isActive(sub.href) ? ' is-active' : ''}`}
+                onClick={onClose}
+                aria-current={typeof isActive === 'function' && isActive(sub.href) ? 'page' : undefined}
+              >
                 <Icon className="drawer__sub-icon" aria-hidden="true" />
                 {sub.label}
               </a>
