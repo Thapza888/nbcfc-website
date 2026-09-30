@@ -90,17 +90,6 @@ function Home() {
             })}
           </div>
 
-          <blockquote
-            className="home-series-showcase__mission"
-            cite="https://www.nbcfc.co.za"
-          >
-            <p className="home-series-showcase__mission-label" id="home-mission-label">
-              Mission
-            </p>
-            <p className="home-series-showcase__mission-text">
-              To activate this generation in the supernatural power of God.
-            </p>
-          </blockquote>
         </div>
       </section>
 
