@@ -191,6 +191,22 @@ model BeyondSurvey {
   @@map("beyond_survey")
 }
 
+model ContactMessage {
+  id         String   @id @default(cuid())
+  name       String
+  email      String
+  subject    String   @default("General Inquiry")
+  message    String
+  sourceIp   String?
+  userAgent  String?
+  emailSent  Boolean  @default(false)
+  emailError String?
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("contact_messages")
+}
+
 model KidsChurchSurvey {
   id                   String   @id @default(cuid())
   childAgeGroup        String?
