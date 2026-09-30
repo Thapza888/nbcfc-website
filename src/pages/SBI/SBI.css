@@ -2879,6 +2879,21 @@ h1.sbi__hero-title .sbi__hero-accent {
   line-height: 1.6;
 }
 
+.sbi__step .sbi__step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--sbi-accent-light), var(--sbi-accent));
+  color: var(--sbi-dark);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
 /* ---- Life at SBI: cinematic lead + even grid (desktop), swipe carousel (mobile).
    No hover states anywhere on imagery — tap opens the lightbox. ---- */
 .sbi__life-lead {
