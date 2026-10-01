@@ -58,6 +58,37 @@ const values = [
 
 const OUR_STORY_VIDEO_ID = 'p4cr27BZbMg';
 
+const VISION_PILLARS = [
+  {
+    id: 'encounter',
+    label: 'Encounter God',
+    subtitle: 'Weekend Services',
+    desc: 'Join us on Sundays for worship, teaching, and an atmosphere where people can meet God and take their next step in faith.',
+    color: 'var(--nbcfc-primary, #458787)',
+  },
+  {
+    id: 'freedom',
+    label: 'Live in Freedom',
+    subtitle: 'Small Groups',
+    desc: 'Real life change happens in meaningful relationships. Find community, healing, and discipleship—because life is better together.',
+    color: 'var(--nbcfc-secondary, #5d9c7e)',
+  },
+  {
+    id: 'purpose',
+    label: 'Discover Purpose',
+    subtitle: 'Growth Track',
+    desc: 'Discover your God-given gifts, grow in your calling, and find your place to serve in the church and community.',
+    color: 'var(--nbcfc-primary, #458787)',
+  },
+  {
+    id: 'difference',
+    label: 'Make a Difference',
+    subtitle: 'The Dream Team',
+    desc: 'Use your gifts to serve others, create welcoming spaces, and help people experience the love of Christ through practical care.',
+    color: 'var(--nbcfc-secondary, #5d9c7e)',
+  },
+];
+
 const ABOUT_FAQS = [
   {
     q: 'What time are your services?',
@@ -158,6 +189,41 @@ export default function About() {
         </motion.div>
       </section>
 
+      {/* ── VISION & MISSION SHOWCASE (relocated from homepage) ─ */}
+      <section className="home-series-showcase" aria-labelledby="home-series-title">
+        <div className="home-series-showcase__vision">
+          <header className="home-series-showcase__masthead">
+            <h2 id="home-series-title" className="home-series-showcase__title">
+              Our Vision
+            </h2>
+            <p className="home-series-showcase__lede">
+              We are a church family helping people Encounter God, Live in Freedom, Discover their Purpose
+              &amp; Make a Difference.
+            </p>
+          </header>
+
+          <div className="home-series-showcase__pillars" role="list" aria-label="NBCFC vision pillars">
+            {VISION_PILLARS.map((pillar) => {
+              return (
+                <div
+                  key={pillar.id}
+                  className="home-series-showcase__pillar"
+                  role="listitem"
+                  style={{ '--accent-color': pillar.color }}
+                >
+                  <div className="home-series-showcase__pillar-content">
+                    <span className="home-series-showcase__pillar-subtitle">{pillar.subtitle}</span>
+                    <h3 className="home-series-showcase__pillar-label">{pillar.label}</h3>
+                    <p className="home-series-showcase__pillar-desc">{pillar.desc}</p>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+        </div>
+      </section>
+
       {/* ── TIMELINE NAV ─────────────────────────────────────── */}
       <nav
         className={`about-timeline-nav ${pastHero ? 'about-timeline-nav--visible' : ''}`}
@@ -188,59 +254,51 @@ export default function About() {
           {/* VISION & MISSION */}
           <motion.section
             id="vision-mission"
-            className="about__section about__mission"
+            className="about__section about__vision"
             variants={fadeUp}
             initial="initial"
             whileInView="animate"
             viewport={{ once: true, amount: 0.15 }}
           >
-            <h2 className="about__section-title">Our Mission</h2>
-            <p className="about__section-intro">
-              We exist to help people encounter God, live in freedom, discover purpose, and make a difference.
-            </p>
+            <motion.figure
+              className="about__vision-figure"
+              variants={fadeRight}
+              initial="initial"
+              whileInView="animate"
+              viewport={{ once: true, amount: 0.2 }}
+            >
+              <img
+                src="https://res.cloudinary.com/dzqygyvhx/image/upload/v1751467275/1E6A4271_m6kodl.webp"
+                alt="NBCFC Community gathered in worship"
+                loading="lazy"
+              />
+            </motion.figure>
 
-            <div className="about__mission-content">
-              {/* Vision / Mission blocks */}
-              <motion.div className="about__mission-text" variants={fadeLeft} initial="initial" whileInView="animate" viewport={{ once: true, amount: 0.2 }}>
-                <div className="about__mission-block about__mission-block--vision">
-                  <h3 className="about__mission-label">Our Vision</h3>
-                  <p className="about__mission-description">
-                    Encounter God · Live in Freedom · Discover Purpose · Make a Difference.
-                  </p>
-                </div>
-                <div className="about__mission-block about__mission-block--mission">
-                  <h3 className="about__mission-label">Our Mission</h3>
-                  <p className="about__mission-description about__mission-description--italic">
-                    To activate this generation in the supernatural power of God.
-                  </p>
-                </div>
-              </motion.div>
+            <div className="about__vision-body">
+              <motion.p
+                className="about__vision-para"
+                variants={fadeUp}
+                initial="initial"
+                whileInView="animate"
+                viewport={{ once: true, amount: 0.3 }}
+              >
+                We believe that God wants every person who encounters Him to live in the freedom that Jesus paid for
+                on the cross, discover their unique God-given purpose, and make a difference in society. God did not
+                save us only to get us into heaven — He saved us so we can bring heaven down to earth.
+              </motion.p>
 
-              {/* Image */}
-              <motion.div className="about__mission-image" variants={fadeRight} initial="initial" whileInView="animate" viewport={{ once: true, amount: 0.2 }}>
-                <img
-                  src="https://res.cloudinary.com/dzqygyvhx/image/upload/v1751467275/1E6A4271_m6kodl.webp"
-                  alt="NBCFC Community gathered in worship"
-                  loading="lazy"
-                />
-              </motion.div>
-
-              {/* Body copy */}
-              <motion.div className="about__mission-body about__mission-body--left" variants={fadeUp} initial="initial" whileInView="animate" viewport={{ once: true, amount: 0.2 }}>
-                <p className="about__mission-description">
-                  We believe that God wants every person who encounters Him to live in the freedom that Jesus paid for on the cross,
-                  discover their unique God-given purpose, and make a difference in society. God did not save us only to get us into heaven —
-                  He saved us so we can bring heaven down to earth.
-                </p>
-              </motion.div>
-
-              <motion.div className="about__mission-body about__mission-body--right" variants={fadeUp} initial="initial" whileInView="animate" viewport={{ once: true, amount: 0.2 }}>
-                <p className="about__mission-description">
-                  Our purpose is strongly driven by the Great Commission in Matthew 28:16–20 — to go and make disciples of all nations.
-                  Through our Growth Track, small groups, and various ministries, we help individuals discover their faith, activate their
-                  gifts, and find their place in God's story.
-                </p>
-              </motion.div>
+              <motion.p
+                className="about__vision-para"
+                variants={fadeUp}
+                initial="initial"
+                whileInView="animate"
+                viewport={{ once: true, amount: 0.3 }}
+              >
+                Our purpose is strongly driven by the Great Commission in{' '}
+                <cite className="about__vision-cite">Matthew 28:16–20</cite> — to go and make disciples of all
+                nations. Through our Growth Track, small groups, and various ministries, we help individuals discover
+                their faith, activate their gifts, and find their place in God&apos;s story.
+              </motion.p>
             </div>
           </motion.section>
 
@@ -268,7 +326,7 @@ export default function About() {
                   transition={{ duration: 0.5, delay: i * 0.07 }}
                   whileHover={{ y: -4, transition: { duration: 0.2 } }}
                 >
-                  <span className="about__value-number">{String(i + 1).padStart(2, '0')}</span>
+                  <span className="about__marker" aria-hidden="true" />
                   <h3 className="about__value-title">{value.title}</h3>
                   <p className="about__value-description">{value.description}</p>
                 </motion.div>
@@ -400,10 +458,10 @@ export default function About() {
               A few common questions people ask before joining us on a Sunday.
             </p>
             <div className="about__faq-list">
-              {ABOUT_FAQS.map((item, index) => (
+              {ABOUT_FAQS.map((item) => (
                 <div key={item.q} className="about__faq-item">
                   <h3 className="about__faq-question">
-                    <span className="about__faq-number">{String(index + 1).padStart(2, '0')}</span>
+                    <span className="about__marker" aria-hidden="true" />
                     <span>{item.q}</span>
                   </h3>
                   <p className="about__faq-answer">{item.a}</p>
