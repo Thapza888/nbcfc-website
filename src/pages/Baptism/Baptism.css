@@ -25,6 +25,11 @@
 
 .baptism__hero {
   position: relative;
+  width: 100%;
+  /* Safari needs an explicit width here. With `aspect-ratio` + `height: auto`
+     and no width, WebKit sizes the hero FROM the aspect ratio instead of
+     stretching it, which renders the hero (and its photo) at roughly half
+     the page width. Chrome and Firefox stretch correctly without this. */
   height: 55vh;
   min-height: 420px;
   max-height: 720px;
