@@ -349,6 +349,13 @@
   background: #e8f3f3;
 }
 
+/* The invite is a 16:9 poster shown with object-fit: contain, so the
+   letterbox bands are filled with the poster's own background teal
+   (#328ea0, measured from the artwork) — the two read as one image. */
+.res-card__thumb--invite {
+  background: #328ea0;
+}
+
 .res-card__thumb-img {
   width: 100%;
   height: 100%;

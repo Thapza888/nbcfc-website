@@ -23,7 +23,10 @@ const cardReveal = {
 
 /* ─── Scheduled release card ─── */
 function ScheduledCard({ releaseDate, pdfPath, title, description, downloadLabel, onMouseMove, onMouseLeave, thumbnail, thumbPosition = 'center', thumbAspect }) {
-  const [isReleased, setIsReleased] = useState(false);
+  // Work out the real answer immediately instead of always starting locked.
+  // Starting at `false` meant a guide that had already been released still
+  // showed "FIND NOTES ON SUNDAY" until the page finished loading.
+  const [isReleased, setIsReleased] = useState(() => Date.now() >= releaseDate.getTime());
 
   useEffect(() => {
     const check = () => setIsReleased(Date.now() >= releaseDate.getTime());
@@ -214,8 +217,8 @@ export default function Resources() {
 
   const handleSaveImage = useCallback(() => {
     const a = document.createElement('a');
-    a.href = '/you%20are%20invited.jpg';
-    a.download = 'you are invited.jpg';
+    a.href = '/you-are-invited.jpg';
+    a.download = 'You are invited.jpg';
     a.click();
   }, []);
 
@@ -334,15 +337,15 @@ export default function Resources() {
 
           <div className="res-cards__grid">
 
-            {/* Discussion Guide — Go Out and Compel Them to Come In (Luke 14:23) */}
+            {/* Discussion Guide — When Hope Walks In (Romans 15:13) — unlocks Sunday 4 Oct 2026, 7:00 AM */}
             {(activeFilter === 'All' || activeFilter === 'Sermon Notes') && (
             <ScheduledCard
-              releaseDate={new Date('2026-09-20T07:00:00')}
-              pdfPath="/Go%20Out%20and%20Compel%20Them%20to%20Come%20In%20-%20Discussion%20Notes.pdf"
-              title="Go Out and Compel Them to Come In"
-              description="Discussion notes — Luke 14:23. God's heart for the lost: pray, invite, and bring — nobody can bring everyone, but everyone can bring someone."
-              downloadLabel="Download discussion notes"
-              thumbnail="/compel-them-thumb.jpg"
+              releaseDate={new Date('2026-10-04T07:00:00')}
+              pdfPath="/When%20Hope%20Walks%20In%20-%20Discussion%20Guide.pdf"
+              title="When Hope Walks In"
+              description="Discussion guide — Romans 15:13. Our hope is not in a WHAT, our hope is in a WHO."
+              downloadLabel="Download discussion guide"
+              thumbnail="/when-hope-walks-in-thumb.jpg"
               thumbPosition="center"
               onMouseMove={handleCardMouseMove}
               onMouseLeave={handleCardMouseLeave}
@@ -397,9 +400,9 @@ export default function Resources() {
               onMouseMove={handleCardMouseMove}
               onMouseLeave={handleCardMouseLeave}
             >
-              <div className="res-card__thumb">
+              <div className="res-card__thumb res-card__thumb--invite">
                 <img
-                  src="/you%20are%20invited.jpg"
+                  src="/you-are-invited.jpg"
                   alt=""
                   className="res-card__thumb-img"
                   style={{ objectFit: 'contain', objectPosition: 'center' }}
@@ -498,7 +501,7 @@ export default function Resources() {
                 </div>
               </div>
               <div className="res-popup__media">
-                <img src="/you%20are%20invited.jpg" alt="Invite Card" />
+                <img src="/you-are-invited.jpg" alt="Invite Card" />
               </div>
               <div className="res-popup__bar">
                 <button className="res-popup__btn res-popup__btn--fill" onClick={handleSaveImage}>
