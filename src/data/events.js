@@ -572,8 +572,8 @@ export const events = [
     registerUrl: '',
     linkHref: '/visit',
     description:
-      'Weekend of Hope — Friday 2 to Sunday 4 October 2026 at NBCFC. Friday 6:30 PM: 418 Youth (ages 12–18). Sunday: Sunday Service and NBCFC Kidz (ages 3–12) with games, fun activities, praise and worship at 8:30 AM, 10:30 AM and 5:00 PM.',
-    image: '/weekend-of-hope-oct-2026-card-4x3.jpg',
+      'Weekend of Hope — Friday 2 to Sunday 4 October 2026 at NBCFC. Friday 6:30 PM: 418 Youth (ages 12–18). Sunday: Sunday Service and NBCFC Kidz (ages 3–12) with games, fun activities, praise and worship at 8:30 AM, 10:30 AM and 5:00 PM. The Sunday 5 PM gathering features guest speaker Pastor Kabelo Mabalane.',
+    image: '/weekend-of-hope-sunday-5pm-card-4x3.jpg',
   },
   {
     id: 'growth-track-step-1-2026-10-04',
@@ -591,6 +591,45 @@ export const events = [
     description:
       'Growth Track Step 1 — Become a Member. Join us Sunday 04 October 2026 at 8:30 AM, 10:30 AM, or 5:00 PM to take your next step and become a member at NBCFC. Sign up at nbcfc.co.za.',
     image: '/growth-track-step-1-oct-2026-card-4x3.jpg',
+  },
+  {
+    id: 'child-dedication-2026-10-18',
+    name: 'Child Dedication',
+    slug: 'child-dedication-2026-10-18',
+    date: '2026-10-18',
+    dateDisplay: 'Sunday 18 Oct 2026',
+    time: '8:30 AM · 10:30 AM',
+    timeShort: '8:30 AM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'nbcfc-kids',
+    badge: 'in-person',
+    ctaText: 'Register',
+    registerUrl: 'https://nbcfc.churchcenter.com/registrations/events/3657305',
+    linkHref: '',
+    description:
+      'Child Dedication — Sunday 18 October 2026 at 8:30 AM and 10:30 AM at NBCFC. A special milestone where parents publicly commit to raising their child in God’s ways, with our pastors praying a blessing over your family. For children aged 0–12 years.',
+    // Cloudinary crops the portrait original to the card’s 4:3 box on the
+    // subject (g_auto) so faces stay in frame instead of being centre-cut.
+    image:
+      'https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:best,c_fill,ar_4:3,w_1200,g_auto/v1779266299/1E6A8157_n8rfn1.jpg',
+  },
+  {
+    id: 'weekend-of-hope-418-youth',
+    name: 'Weekend of Hope · 418 Youth',
+    slug: 'weekend-of-hope-418-youth',
+    date: '2026-10-02',
+    dateDisplay: 'Friday 2 Oct 2026',
+    time: '6:30 PM',
+    timeShort: '6:30 PM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: '418-youth',
+    badge: 'in-person',
+    ctaText: 'Learn more',
+    registerUrl: '',
+    linkHref: '/youth',
+    description:
+      'Weekend of Hope kicks off with 418 Youth on Friday 2 October at 6:30 PM — for ages 12–18. Bring a friend and come expectant.',
+    image: '/weekend-of-hope-418-youth-card-4x3.jpg',
   },
 ];
 
@@ -709,6 +748,6 @@ export const october2026Calendar = [
   { date: '2026-10-03', title: 'Weekend of Hope', subtitle: '2–4 October', times: ['8:30 AM', '10:30 AM', '5:00 PM'] },
   { date: '2026-10-04', title: 'Weekend of Hope', subtitle: '2–4 October', times: ['8:30 AM', '10:30 AM', '5:00 PM'] },
   { date: '2026-10-04', title: 'Growth Track', subtitle: 'Step 1 - Become a Member', times: ['8:30 AM', '10:30 AM', '5:00 PM'] },
-  { date: '2026-10-04', title: 'Communion Sunday', subtitle: 'First Sunday monthly' },
+  { date: '2026-11-01', title: 'Communion Sunday', subtitle: 'First Sunday monthly' },
   { date: '2026-10-24', title: 'SBI Open Day', subtitle: '10:00 AM – 2:00 PM' },
 ];

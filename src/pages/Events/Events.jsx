@@ -854,22 +854,50 @@ function EventsCalendarStrip() {
   const nextMonth = new Date(now.getFullYear(), now.getMonth() + 1, 1);
   const inWindow = [monthKey(now), monthKey(nextMonth)];
 
-  // Both months' key dates, multi-day runs collapsed, in date order. One block
-  // per entry — a day with two entries gets two blocks, as the mockup draws it.
-  const entries = collapseMultiDayRuns(
-    [
-      february2026Calendar,
-      april2026Calendar,
-      may2026Calendar,
-      june2026Calendar,
-      july2026Calendar,
-      august2026Calendar,
-      september2026Calendar,
-      october2026Calendar,
-    ]
-      .flatMap((month) => month)
-      .filter((item) => item?.date && inWindow.includes(item.date.slice(0, 7)))
-  );
+  // Everything in "Upcoming Events" must also show up here, so the two lists can
+  // never drift apart. Events are the source of truth; the month arrays only
+  // contribute the extra key dates that are not events.
+  const eventEntries = defaultEvents
+    .filter((ev) => ev?.date && inWindow.includes(ev.date.slice(0, 7)))
+    .map((ev) => ({
+      date: ev.date,
+      title: ev.name,
+      subtitle: ev.dateRangeLabel || undefined,
+      times: ev.time ? [ev.time] : undefined,
+    }));
+
+  const norm = (s) => String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+
+  const monthEntries = [
+    february2026Calendar,
+    april2026Calendar,
+    may2026Calendar,
+    june2026Calendar,
+    july2026Calendar,
+    august2026Calendar,
+    september2026Calendar,
+    october2026Calendar,
+  ]
+    .flatMap((month) => month)
+    .filter((item) => item?.date && inWindow.includes(item.date.slice(0, 7)))
+    // Drop a key date only when an event already covers that exact day and
+    // describes the same thing — anything else is kept, so a month entry that
+    // has no matching event (e.g. Communion Sunday) still shows.
+    .filter(
+      (item) =>
+        !defaultEvents.some((ev) => {
+          if (!ev?.date) return false;
+          const end = ev.endDate || ev.date;
+          if (item.date < ev.date || item.date > end) return false;
+          const a = norm(item.title);
+          const b = norm(ev.name);
+          return Boolean(a && b && (a === b || b.includes(a) || a.includes(b)));
+        })
+    );
+
+  // Multi-day runs collapsed, in date order. One block per entry — a day with
+  // two entries gets two blocks, as the mockup draws it.
+  const entries = collapseMultiDayRuns([...monthEntries, ...eventEntries]);
 
   return (
     <motion.section className="events__calendar-wrap" variants={fadeInUp} initial="initial" whileInView="animate" viewport={{ once: true, margin: '-100px' }} aria-labelledby="calendar-heading">
