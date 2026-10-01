@@ -461,23 +461,13 @@ html.dark .home-series-row .overflowing-love .series-card__image-wrapper,
 }
 
 .home-leadership__eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
+  display: inline-block;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--nbcfc-primary, #458787);
   margin-bottom: 0.9rem;
-}
-
-.home-leadership__eyebrow::before {
-  content: '';
-  width: 1.75rem;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--nbcfc-primary, #458787);
 }
 
 .home-leadership__title {
@@ -491,19 +481,11 @@ html.dark .home-series-row .overflowing-love .series-card__image-wrapper,
   text-wrap: balance;
 }
 
-.home-leadership__rule {
-  width: 3.5rem;
-  height: 3px;
-  border-radius: 3px;
-  background: linear-gradient(90deg, var(--nbcfc-primary, #458787), var(--nbcfc-secondary, #5d9c7e));
-  margin: 1.4rem 0;
-}
-
 .home-leadership__lead {
   font-size: clamp(1rem, 1.6vw, 1.125rem);
   line-height: 1.75;
   color: var(--text-secondary, #64748b);
-  margin: 0;
+  margin: 1.5rem 0 0;
   max-width: 50ch;
 }
 
@@ -512,40 +494,113 @@ html.dark .home-series-row .overflowing-love .series-card__image-wrapper,
   font-weight: 700;
 }
 
-/* ── Signature block ── */
+/* ── Signature block: pastor social handles ── */
 .home-leadership__sig {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.9rem;
   margin-top: 2rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--border-color, rgba(15, 23, 42, 0.12));
 }
 
-.home-leadership__sig::before {
-  content: '';
-  width: 0.5rem;
-  height: 0.5rem;
-  border-radius: 50%;
-  background: var(--nbcfc-primary, #458787);
-  box-shadow: 0 0 0 4px rgba(69, 135, 135, 0.16);
+.home-leadership__handles {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.7rem;
 }
 
-.home-leadership__name {
-  margin: 0;
+.home-leadership__handle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.55rem 1rem 0.55rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--border-color, rgba(15, 23, 42, 0.12));
+  background: var(--card-bg, #fafafa);
+  text-decoration: none;
+  transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.home-leadership__handle-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  background: rgba(69, 135, 135, 0.14);
+  color: var(--nbcfc-primary, #458787);
+  transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease;
+}
+
+.home-leadership__handle-icon svg {
+  width: 15px;
+  height: 15px;
+  stroke-width: 2;
+}
+
+.home-leadership__handle-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.home-leadership__handle-name {
   font-family: 'Montserrat', system-ui, sans-serif;
-  font-size: 1.05rem;
+  font-size: 0.82rem;
   font-weight: 700;
   color: var(--text-primary, #0f172a);
   letter-spacing: -0.01em;
 }
 
-.home-leadership__role {
-  margin: 0;
-  font-size: 0.68rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+.home-leadership__handle-at {
+  font-size: 0.76rem;
+  font-weight: 500;
   color: var(--text-secondary, #64748b);
+  letter-spacing: 0.01em;
+  transition: color 0.22s ease;
+}
+
+.home-leadership__handle:hover {
+  border-color: rgba(69, 135, 135, 0.55);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(69, 135, 135, 0.16);
+}
+
+.home-leadership__handle:hover .home-leadership__handle-icon {
+  background: var(--nbcfc-primary, #458787);
+  color: #ffffff;
+  transform: scale(1.06);
+}
+
+.home-leadership__handle:hover .home-leadership__handle-at {
+  color: var(--nbcfc-primary, #458787);
+}
+
+.home-leadership__handle:focus-visible {
+  outline: 2px solid var(--nbcfc-primary, #458787);
+  outline-offset: 3px;
+}
+
+/* Light theme: #458787 only reaches 4.1:1 on white — darken the small handle text */
+.light .home-leadership__handle-at,
+.light .home-leadership__handle:hover .home-leadership__handle-at {
+  color: #336767;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home-leadership__handle,
+  .home-leadership__handle-icon,
+  .home-leadership__handle-at {
+    transition: none;
+  }
+  .home-leadership__handle:hover {
+    transform: none;
+  }
+  .home-leadership__handle:hover .home-leadership__handle-icon {
+    transform: none;
+  }
 }
 

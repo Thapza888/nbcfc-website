@@ -1,0 +1,162 @@
+/* ─────────────────────────────────────
+   WHAT'S HAPPENING AT NBCFC
+   Image-free, date-free invitation band.
+   One statement, one line, one door.
+   No event data — the section exists to
+   send people to /events, nothing else.
+───────────────────────────────────── */
+
+.whats-happening {
+  position: relative;
+  padding: clamp(2.5rem, 5vw, 4rem) 0;
+}
+
+.whats-happening__inner {
+  width: 100%;
+  max-width: 52rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+  text-align: center;
+}
+
+/* ── Eyebrow ──────────────────────── */
+.whats-happening__eyebrow {
+  display: inline-block;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--nbcfc-primary, #458787);
+  margin-bottom: 1.1rem;
+}
+
+/* ── Statement ────────────────────── */
+.whats-happening__title {
+  margin: 0 auto;
+  max-width: 30ch;
+  color: var(--text-primary, #0f172a);
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: clamp(2rem, 5.5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.whats-happening__accent {
+  color: var(--nbcfc-primary, #458787);
+}
+
+/* ── Supporting line ──────────────── */
+.whats-happening__lede {
+  margin: 1.5rem auto 0;
+  max-width: 46ch;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  line-height: 1.7;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.7));
+}
+
+/* ── The door ─────────────────────── */
+.whats-happening__action {
+  margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+}
+
+.whats-happening__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  padding: 1.05rem 2rem;
+  border-radius: 999px;
+  background: var(--nbcfc-primary, #458787);
+  color: #ffffff;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  /* 19.2px bold qualifies as WCAG large text, so the brand teal
+     clears AA at 3:1 against white without needing a darker fill. */
+  font-size: 1.2rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0.005em;
+  text-decoration: none;
+  box-shadow: 0 10px 30px rgba(69, 135, 135, 0.28);
+  transition: background-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.whats-happening__cta-icon {
+  width: 19px;
+  height: 19px;
+  transition: transform 0.25s ease;
+}
+
+.whats-happening__cta:hover {
+  background: #2a5656;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 38px rgba(69, 135, 135, 0.34);
+}
+
+.whats-happening__cta:hover .whats-happening__cta-icon {
+  transform: translateX(4px);
+}
+
+.whats-happening__cta:focus-visible {
+  outline: 3px solid var(--nbcfc-primary, #458787);
+  outline-offset: 4px;
+}
+
+/* Light mode: white on #458787 is only 4.14:1, so the fill deepens
+   to #336767 (6.4:1) — passes AA even at normal text size. */
+.light .whats-happening__cta {
+  background: #336767;
+}
+
+.light .whats-happening__cta:hover {
+  background: #275050;
+}
+
+/* ── 320px baseline ───────────────── */
+@media (max-width: 360px) {
+  .whats-happening__inner {
+    padding-left: 1.15rem;
+    padding-right: 1.15rem;
+  }
+
+  .whats-happening__title {
+    font-size: 1.75rem;
+    line-height: 1.14;
+  }
+
+  .whats-happening__lede {
+    margin-top: 1.15rem;
+  }
+
+  .whats-happening__cta {
+    padding: 0.95rem 1.5rem;
+    font-size: 1.2rem;
+    gap: 0.5rem;
+  }
+
+  .whats-happening__cta-icon {
+    width: 17px;
+    height: 17px;
+  }
+}
+
+/* ── Reduced motion ───────────────── */
+@media (prefers-reduced-motion: reduce) {
+  .whats-happening__cta,
+  .whats-happening__cta-icon {
+    transition: none;
+  }
+
+  .whats-happening__cta:hover {
+    transform: none;
+  }
+
+  .whats-happening__cta:hover .whats-happening__cta-icon {
+    transform: none;
+  }
+}

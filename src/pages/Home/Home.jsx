@@ -1,8 +1,10 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { Instagram } from 'lucide-react';
 import Hero from '../../components/Hero/Hero';
 import ServiceTimesStrip from '../../components/ServiceTimesStrip/ServiceTimesStrip';
+import WhatsHappening from '../../components/WhatsHappening/WhatsHappening';
 import LatestMessage from '../../components/LatestMessage/LatestMessage';
 import Ministries from '../../components/Ministries/Ministries';
 import GetInvolved from '../../components/GetInvolved/GetInvolved';
@@ -51,7 +53,6 @@ function Home() {
               <h2 id="home-leadership-heading" className="home-leadership__title">
                 Meet our Senior Pastors
               </h2>
-              <div className="home-leadership__rule" aria-hidden="true" />
               <p className="home-leadership__lead">
                 Under the leadership of{' '}
                 <span className="home-leadership__highlight">Ps Nicky &amp; Ps Tyneal van der Westhuizen</span>, NBCFC is
@@ -59,12 +60,46 @@ function Home() {
                 difference.
               </p>
               <div className="home-leadership__sig">
-                <p className="home-leadership__name">Ps Nicky &amp; Ps Tyneal</p>
+                <ul className="home-leadership__handles">
+                  <li className="home-leadership__handle-item">
+                    <a
+                      className="home-leadership__handle"
+                      href="https://www.instagram.com/njwest_the3rd/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className="home-leadership__handle-icon" aria-hidden="true">
+                        <Instagram />
+                      </span>
+                      <span className="home-leadership__handle-text">
+                        <span className="home-leadership__handle-name">Pastor Nicky</span>
+                        <span className="home-leadership__handle-at">@njwest_the3rd</span>
+                      </span>
+                    </a>
+                  </li>
+                  <li className="home-leadership__handle-item">
+                    <a
+                      className="home-leadership__handle"
+                      href="https://www.instagram.com/tyneal_west/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      <span className="home-leadership__handle-icon" aria-hidden="true">
+                        <Instagram />
+                      </span>
+                      <span className="home-leadership__handle-text">
+                        <span className="home-leadership__handle-name">Pastor Tyneal</span>
+                        <span className="home-leadership__handle-at">@tyneal_west</span>
+                      </span>
+                    </a>
+                  </li>
+                </ul>
               </div>
             </div>
           </div>
         </div>
       </section>
+      <WhatsHappening />
       <LatestMessage />
       <Ministries />
 
