@@ -170,16 +170,16 @@ export default function KidsPage() {
                         </p>
                         <div className="kids-times-grid" role="list" aria-label="Sunday check-in times">
                             <div className="kids-times-item" role="listitem">
-                                <span className="kids-times-item-service">AM 1</span>
+                                <span className="kids-times-item-service">AM</span>
                                 <span className="kids-times-item-open">8:00 AM</span>
                             </div>
                             <div className="kids-times-item" role="listitem">
-                                <span className="kids-times-item-service">AM 2</span>
-                                <span className="kids-times-item-open">10:10 AM</span>
+                                <span className="kids-times-item-service">AM</span>
+                                <span className="kids-times-item-open">10:30 AM</span>
                             </div>
                             <div className="kids-times-item" role="listitem">
                                 <span className="kids-times-item-service">PM</span>
-                                <span className="kids-times-item-open">4:30 PM</span>
+                                <span className="kids-times-item-open">5:00 PM</span>
                             </div>
                         </div>
                         <span className="kids-times-tz">SAST · Sundays</span>
@@ -337,6 +337,15 @@ export default function KidsPage() {
                             <p className="kids-dedication-desc">
                                 Child Dedication is a meaningful moment where parents publicly commit to raising their child in God's ways. Our pastors pray over your family, asking for God's guidance and blessing over your little one's life.
                             </p>
+                            <LegoButton
+                                size="lg"
+                                color="green"
+                                href="https://nbcfc.churchcenter.com/registrations/events/3657305"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                Register for Child Dedication
+                            </LegoButton>
                         </div>
                         <div className="kids-dedication-image-wrapper">
                             <img
