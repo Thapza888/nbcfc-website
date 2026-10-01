@@ -62,7 +62,7 @@
 }
 
 .latest-sermon-card__media-img {
-  object-fit: contain;
+  object-fit: cover;
   object-position: center center;
 }
 
@@ -74,23 +74,6 @@
     radial-gradient(ellipse 60% 50% at 50% 50%, rgba(139, 184, 184, 0.1) 0%, transparent 62%),
     linear-gradient(90deg, rgba(13, 17, 23, 0.35) 0%, transparent 55%),
     linear-gradient(180deg, rgba(13, 17, 23, 0.05) 0%, rgba(13, 17, 23, 0.25) 100%);
-}
-
-/* Scanline sweep across the media — broadcast feel */
-.latest-sermon-card__scanline {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background: linear-gradient(100deg, transparent 20%, rgba(255, 255, 255, 0.08) 45%, transparent 70%);
-  background-size: 250% 100%;
-  animation: scanlineSweep 7s ease-in-out infinite;
-  mix-blend-mode: screen;
-}
-
-@keyframes scanlineSweep {
-  0% { background-position: 120% 0; }
-  55%, 100% { background-position: -120% 0; }
 }
 
 /* Pulsing broadcast play button */
@@ -144,40 +127,15 @@
   justify-content: center;
   align-items: flex-start;
   min-width: 0;
-  gap: clamp(0.875rem, 2vw, 1.25rem);
-  padding: clamp(2rem, 4vw, 3rem);
-  background: rgba(255, 255, 255, 0.06);
+  gap: clamp(1rem, 2.2vw, 1.5rem);
+  padding: clamp(2.25rem, 4.5vw, 3.5rem);
+  background: rgba(255, 255, 255, 0.04);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  border-left: 1px solid rgba(255, 255, 255, 0.08);
   text-align: left;
   overflow: hidden;
 }
-
-/* Corner ticks — editorial frame detail */
-.latest-sermon-card__tick {
-  position: absolute;
-  width: 26px;
-  height: 26px;
-  pointer-events: none;
-  z-index: 1;
-}
-
-.latest-sermon-card__tick::before,
-.latest-sermon-card__tick::after {
-  content: '';
-  position: absolute;
-  background: linear-gradient(135deg, #458787, #5d9c7e);
-  border-radius: 2px;
-}
-
-.latest-sermon-card__tick--tl { top: 12px; left: 12px; }
-.latest-sermon-card__tick--tl::before { top: 0; left: 0; width: 3px; height: 100%; }
-.latest-sermon-card__tick--tl::after { top: 0; left: 0; width: 100%; height: 3px; }
-
-.latest-sermon-card__tick--br { bottom: 12px; right: 12px; }
-.latest-sermon-card__tick--br::before { bottom: 0; right: 0; width: 3px; height: 100%; }
-.latest-sermon-card__tick--br::after { bottom: 0; right: 0; width: 100%; height: 3px; }
 
 .latest-sermon-card__meta {
   display: flex;
@@ -187,85 +145,34 @@
   margin-bottom: 0.125rem;
 }
 
-.latest-sermon-card__label {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  min-height: 34px;
-  padding: 0.4rem 1rem;
-  border-radius: 999px;
-  background: rgba(69, 135, 134, 0.12);
-  border: 1px solid rgba(111, 209, 203, 0.25);
+.latest-sermon-card__date {
   color: #6fd1cb;
   font-family: 'Montserrat', system-ui, sans-serif;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-}
-
-.latest-message__live-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background-color: #6fd1cb;
-  box-shadow: 0 0 8px #6fd1cb;
-  animation: pulse-teal-dot-min 2s ease-in-out infinite;
-}
-
-/* Animated equalizer bars — audio broadcast motif */
-.latest-sermon-card__eq {
-  display: inline-flex;
-  align-items: flex-end;
-  gap: 2px;
-  height: 16px;
-}
-
-.latest-sermon-card__eq-bar {
-  width: 3px;
-  border-radius: 2px;
-  background: linear-gradient(180deg, #6fd1cb, #5d9c7e);
-  animation: eqBounce 1.1s ease-in-out infinite;
-}
-
-.latest-sermon-card__eq-bar:nth-child(1) { height: 40%; animation-delay: 0s; }
-.latest-sermon-card__eq-bar:nth-child(2) { height: 100%; animation-delay: 0.15s; }
-.latest-sermon-card__eq-bar:nth-child(3) { height: 65%; animation-delay: 0.3s; }
-.latest-sermon-card__eq-bar:nth-child(4) { height: 85%; animation-delay: 0.45s; }
-
-@keyframes eqBounce {
-  0%, 100% { transform: scaleY(0.6); }
-  50% { transform: scaleY(1); }
-}
-
-.latest-sermon-card__date {
-  color: rgba(226, 232, 240, 0.7);
-  font-family: 'Montserrat', sans-serif;
   font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  font-weight: 700;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
 }
 
 .latest-sermon-card__title {
   margin: 0;
   color: #f8fafc;
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', system-ui, sans-serif;
   max-width: none;
-  font-size: clamp(1.4rem, 2.8vw, 2rem);
+  font-size: clamp(1.55rem, 3vw, 2.3rem);
   font-weight: 800;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
 .latest-sermon-card__description {
   margin: 0;
-  max-width: 44ch;
-  color: rgba(226, 232, 240, 0.72);
-  font-family: 'Poppins', sans-serif;
-  font-size: clamp(0.9375rem, 1.5vw, 1.0625rem);
-  line-height: 1.55;
+  max-width: 42ch;
+  color: rgba(226, 232, 240, 0.68);
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: clamp(0.9375rem, 1.4vw, 1.0625rem);
+  line-height: 1.7;
 }
 
 .latest-sermon-card__actions {
@@ -287,26 +194,29 @@
   flex: 1 1 auto;
   text-align: center;
   white-space: nowrap;
-  padding: 0.8rem 1.5rem;
+  padding: 0.9rem 1.5rem;
   border-radius: 999px;
   text-decoration: none;
-  font-family: 'Montserrat', sans-serif;
+  font-family: 'Montserrat', system-ui, sans-serif;
   font-size: 0.8125rem;
-  font-weight: 600;
-  letter-spacing: 0.05em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: background-color 0.25s ease, border-color 0.25s ease,
+    transform 0.25s ease, box-shadow 0.25s ease;
 }
 
+/* White on the brand teal is only 4.14:1 — under AA for 13px text.
+   #3d7a7a lifts it to 5.0:1 and still separates from the card (3.81:1). */
 .latest-sermon-card__primary {
-  background: var(--nbcfc-primary, #458787);
+  background: #3d7a7a;
   color: #ffffff;
-  box-shadow: 0 12px 24px rgba(69, 135, 134, 0.25);
+  box-shadow: 0 12px 26px rgba(61, 122, 122, 0.3);
 }
 
 .latest-sermon-card__secondary {
-  border: 1px solid rgba(255, 255, 255, 0.18);
-  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(255, 255, 255, 0.05);
   color: #f8fafc;
 }
 
@@ -323,7 +233,8 @@
 }
 
 .latest-sermon-card__primary:hover {
-  box-shadow: 0 16px 32px rgba(69, 135, 134, 0.35);
+  background: #336767;
+  box-shadow: 0 16px 34px rgba(51, 103, 103, 0.38);
 }
 
 .latest-sermon-card__secondary:hover {
@@ -342,30 +253,6 @@
 .latest-sermon-card__media:focus-visible {
   outline: 3px solid rgba(69, 135, 134, 0.4);
   outline-offset: 3px;
-}
-
-/* ── NOW-PLAYING PROGRESS BAR ── */
-.latest-sermon-card__progress {
-  width: 100%;
-  height: 3px;
-  margin-top: clamp(0.5rem, 1.5vw, 1rem);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.12);
-  overflow: hidden;
-}
-
-.latest-sermon-card__progress-fill {
-  display: block;
-  width: 38%;
-  height: 100%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, #458787, #5d9c7e);
-  animation: progressCrawl 6s ease-in-out infinite alternate;
-}
-
-@keyframes progressCrawl {
-  0% { width: 20%; }
-  100% { width: 68%; }
 }
 
 /* Dark Mode ----------------------------------------------------- */
@@ -388,23 +275,14 @@ html.dark .latest-sermon-card__content,
   border-color: rgba(255, 255, 255, 0.08);
 }
 
-html.dark .latest-sermon-card__label,
-.dark .latest-sermon-card__label {
-  background: rgba(69, 135, 134, 0.12);
-  border-color: rgba(111, 209, 203, 0.25);
-  color: #6fd1cb;
-}
-
 html.dark .latest-sermon-card__title,
 .dark .latest-sermon-card__title {
   color: #f8fafc;
 }
 
-html.dark .latest-sermon-card__date,
-.dark .latest-sermon-card__date,
 html.dark .latest-sermon-card__description,
 .dark .latest-sermon-card__description {
-  color: rgba(226, 232, 240, 0.72);
+  color: rgba(226, 232, 240, 0.68);
 }
 
 html.dark .latest-sermon-card__secondary,
@@ -456,7 +334,7 @@ html.dark .latest-sermon-card__tertiary:hover,
   }
 
   .latest-sermon-card__title {
-    font-size: clamp(1.2rem, 4.5vw, 1.6rem);
+    font-size: clamp(1.4rem, 4.8vw, 1.85rem);
   }
 }
 
@@ -508,19 +386,13 @@ html.dark .latest-sermon-card__tertiary:hover,
   }
 
   .latest-sermon-card__title {
-    font-size: clamp(1.05rem, 4.5vw, 1.3rem);
+    font-size: clamp(1.35rem, 6.5vw, 1.6rem);
   }
 
   .latest-sermon-card__meta {
     flex-direction: column;
     align-items: flex-start;
     gap: 8px;
-  }
-
-  .latest-sermon-card__label {
-    min-height: 30px;
-    padding: 0.35rem 0.8rem;
-    font-size: 0.625rem;
   }
 
   .latest-sermon-card__actions {
@@ -535,15 +407,69 @@ html.dark .latest-sermon-card__tertiary:hover,
   }
 }
 
+/* 320px baseline — the tightest real device. */
+@media (max-width: 360px) {
+  .latest-message {
+    padding: 2rem 0;
+  }
+
+  .latest-message__container {
+    width: calc(100% - 0.5rem);
+  }
+
+  .latest-sermon-card {
+    border-radius: 18px;
+  }
+
+  .latest-sermon-card__media {
+    min-height: 180px;
+    aspect-ratio: 16 / 10;
+  }
+
+  .latest-sermon-card__play {
+    width: 54px;
+    height: 54px;
+  }
+
+  .latest-sermon-card__play-icon {
+    font-size: 1.2rem;
+  }
+
+  .latest-sermon-card__content {
+    padding: 1.15rem;
+    gap: 0.85rem;
+  }
+
+  .latest-sermon-card__date {
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+  }
+
+  .latest-sermon-card__title {
+    font-size: 1.3rem;
+    line-height: 1.2;
+  }
+
+  .latest-sermon-card__description {
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+
+  .latest-sermon-card__primary,
+  .latest-sermon-card__secondary,
+  .latest-sermon-card__tertiary {
+    padding: 0.8rem 1.15rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .latest-sermon-card,
   .latest-sermon-card__media-img,
   .latest-sermon-card__media-overlay,
   .latest-sermon-card__play,
-  .latest-sermon-card__scanline,
   .latest-sermon-card__play-ring,
-  .latest-sermon-card__eq-bar,
-  .latest-sermon-card__progress-fill,
   .latest-sermon-card__primary,
   .latest-sermon-card__secondary,
   .latest-sermon-card__tertiary {

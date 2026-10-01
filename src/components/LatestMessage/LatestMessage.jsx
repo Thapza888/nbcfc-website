@@ -77,7 +77,10 @@ export default function LatestMessage() {
     lastFailedThumbUrlRef.current = null;
   }, [videoIdentityKey]);
 
-  const title = displayVideo.title;
+  // YouTube titles read "Sermon Name | Speaker" — separate them so the
+  // headline carries the message and the byline carries the preacher.
+  const rawTitle = displayVideo.title || '';
+  const [sermonTitle, speaker] = rawTitle.split('|').map((part) => part.trim());
   const description = displayVideo.description;
   const dateLabel = formatDate(displayVideo.publishedAt);
   const watchUrl = displayVideo.videoUrl || '/sermons';
@@ -105,7 +108,6 @@ export default function LatestMessage() {
         }}
       />
       <div className="latest-sermon-card__media-overlay" />
-      <div className="latest-sermon-card__scanline" aria-hidden="true" />
       {videoId && (
         <div className="latest-sermon-card__play" aria-hidden="true">
           <span className="latest-sermon-card__play-ring" />
@@ -145,24 +147,13 @@ export default function LatestMessage() {
 
           {/* Glass content panel */}
           <div className="latest-sermon-card__content">
-            <span className="latest-sermon-card__tick latest-sermon-card__tick--tl" aria-hidden="true" />
-            <span className="latest-sermon-card__tick latest-sermon-card__tick--br" aria-hidden="true" />
-
             <div className="latest-sermon-card__meta">
-              <span className="latest-sermon-card__label">
-                <span className="latest-message__live-dot" aria-hidden="true" />
-                Latest Message
+              <span className="latest-sermon-card__date">
+                {speaker ? `${speaker} · ${dateLabel}` : dateLabel}
               </span>
-              <span className="latest-sermon-card__eq" aria-hidden="true">
-                <span className="latest-sermon-card__eq-bar" />
-                <span className="latest-sermon-card__eq-bar" />
-                <span className="latest-sermon-card__eq-bar" />
-                <span className="latest-sermon-card__eq-bar" />
-              </span>
-              <span className="latest-sermon-card__date">{dateLabel}</span>
             </div>
 
-            <h3 className="latest-sermon-card__title">{title}</h3>
+            <h3 className="latest-sermon-card__title">{sermonTitle || rawTitle}</h3>
 
             {description && (
               <p className="latest-sermon-card__description">{description}</p>
@@ -192,11 +183,6 @@ export default function LatestMessage() {
               <Link href="/sermons" className="latest-sermon-card__secondary" aria-label="View all sermons">
                 View All Sermons
               </Link>
-            </div>
-
-            {/* Now-playing progress bar */}
-            <div className="latest-sermon-card__progress" aria-hidden="true">
-              <span className="latest-sermon-card__progress-fill" />
             </div>
           </div>
         </div>
