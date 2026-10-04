@@ -11,6 +11,7 @@ import {
   Sparkles,
   ExternalLink,
   Sprout,
+  Play,
 } from 'lucide-react';
 import './NewBelievers.css';
 
@@ -69,10 +70,10 @@ const FRESH_START_BG_IMAGE = FRESH_START_BG_BASE.startsWith('http')
 
 const NEXT_STEPS = [
   {
-    title: 'Get baptized',
-    description: 'Take the next step of obedience in water baptism—a public declaration of your faith in Jesus.',
-    href: '/baptism',
-    icon: Droplets,
+    title: 'Become a member',
+    description: 'Walk the Growth Track to discover your purpose and officially connect with NBCFC.',
+    href: '/growth-track',
+    icon: UserCheck,
   },
   {
     title: 'Join a group',
@@ -81,15 +82,19 @@ const NEXT_STEPS = [
     icon: Users,
   },
   {
-    title: 'Become a member',
-    description: 'Walk the Growth Track to discover your purpose and officially connect with NBCFC.',
-    href: '/growth-track',
-    icon: UserCheck,
+    title: 'Get baptized',
+    description: 'Take the next step of obedience in water baptism—a public declaration of your faith in Jesus.',
+    href: '/baptism',
+    icon: Droplets,
   },
 ];
 
 export default function NewBelievers() {
   const [isPageReady, setIsPageReady] = useState(false);
+  // The YouTube player is heavy and slow to start up (Safari especially), so it
+  // is not loaded at all until the visitor presses play. Until then we show
+  // YouTube's own poster frame — no third-party scripts, no loading delay.
+  const [videoPlaying, setVideoPlaying] = useState(false);
   const embedSrc = getPlanningCenterEmbedSrc();
 
   useEffect(() => {
@@ -272,14 +277,33 @@ export default function NewBelievers() {
           {SERMON_VIDEO_ID ? (
             <div className="newbelievers__video-shell">
               <div className="newbelievers__video-ratio">
-                <iframe
-                  title="Sermon for new believers"
-                  src={`https://www.youtube-nocookie.com/embed/${SERMON_VIDEO_ID}`}
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                  className="newbelievers__video"
-                  loading="lazy"
-                />
+                {videoPlaying ? (
+                  <iframe
+                    title="Sermon for new believers"
+                    src={`https://www.youtube-nocookie.com/embed/${SERMON_VIDEO_ID}?autoplay=1&rel=0`}
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    className="newbelievers__video"
+                  />
+                ) : (
+                  <button
+                    type="button"
+                    className="newbelievers__video-facade"
+                    onClick={() => setVideoPlaying(true)}
+                    aria-label="Play the message for new believers"
+                  >
+                    <img
+                      className="newbelievers__video-poster"
+                      src={`https://i.ytimg.com/vi/${SERMON_VIDEO_ID}/maxresdefault.jpg`}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                    />
+                    <span className="newbelievers__video-play" aria-hidden="true">
+                      <Play size={30} fill="currentColor" />
+                    </span>
+                  </button>
+                )}
               </div>
             </div>
           ) : (
@@ -305,7 +329,7 @@ export default function NewBelievers() {
 
       <section className="newbelievers__section newbelievers__section--steps" aria-labelledby="newbelievers-steps-title">
         <div className="newbelievers__container">
-          <span className="newbelievers__section-eyebrow">Next steps</span>
+          <span className="newbelievers__section-eyebrow">Growth Track</span>
           <h2 id="newbelievers-steps-title" className="newbelievers__section-title">
             Grow with us
           </h2>

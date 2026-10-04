@@ -693,6 +693,85 @@
   border: 0;
 }
 
+/* Click-to-play poster — nothing is fetched from YouTube until this is pressed,
+   which is what keeps the section quick to load in Safari. */
+.newbelievers__video-facade {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #000;
+  cursor: pointer;
+}
+
+.newbelievers__video-poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.92;
+  transition: opacity 0.25s ease, transform 0.35s ease;
+}
+
+.newbelievers__video-facade:hover .newbelievers__video-poster {
+  opacity: 1;
+  transform: scale(1.02);
+}
+
+.newbelievers__video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.94);
+  color: #121212;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.newbelievers__video-facade:hover .newbelievers__video-play {
+  transform: translate(-50%, -50%) scale(1.06);
+  background: #ffffff;
+}
+
+.newbelievers__video-facade:focus-visible {
+  outline: 3px solid var(--nbcfc-primary, #458787);
+  outline-offset: -3px;
+}
+
+/* 320px baseline */
+@media (max-width: 360px) {
+  .newbelievers__video-play {
+    width: 58px;
+    height: 58px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .newbelievers__video-poster,
+  .newbelievers__video-play {
+    transition: none;
+  }
+
+  .newbelievers__video-facade:hover .newbelievers__video-poster {
+    transform: none;
+  }
+
+  .newbelievers__video-facade:hover .newbelievers__video-play {
+    transform: translate(-50%, -50%);
+  }
+}
+
 .newbelievers__video-fallback {
   margin-top: clamp(1rem, 2.5vw, 1.25rem);
   padding: clamp(1.5rem, 4vw, 2rem) clamp(1rem, 3vw, 1.25rem);
