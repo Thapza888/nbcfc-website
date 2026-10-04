@@ -1050,6 +1050,13 @@
   box-shadow: 0 10px 32px rgba(69,135,135,0.48);
 }
 .giving__confessions-download-icon { display: inline-flex; }
+/* The download button now lives below the accordion, centred — it was moved
+   out of the head so the intro copy and the list read as one block. */
+.giving__confessions-download-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: clamp(2rem, 4vw, 2.75rem);
+}
 .giving__confessions-accordion {
   display: flex;
   flex-direction: column;

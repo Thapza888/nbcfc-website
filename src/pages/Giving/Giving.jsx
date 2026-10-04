@@ -472,19 +472,6 @@ function Giving() {
                 </span>
                 Click on each confession below to reveal the full text and scripture references.
               </p>
-              <a
-                href={CONFESSIONS_PDF_URL}
-                className="giving__confessions-download"
-                target="_blank"
-                rel="noopener noreferrer"
-                download="Confessions-for-Finances.pdf"
-                aria-label="Download full confessions PDF"
-              >
-                <span className="giving__confessions-download-icon" aria-hidden="true">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
-                </span>
-                Download PDF
-              </a>
             </div>
             <div className="giving__confessions-accordion" role="region" aria-label="Financial confessions">
               {CONFESSIONS.map(({ title, text, scripture }, index) => {
@@ -522,6 +509,21 @@ function Giving() {
                   </div>
                 );
               })}
+            </div>
+            <div className="giving__confessions-download-wrap">
+              <a
+                href={CONFESSIONS_PDF_URL}
+                className="giving__confessions-download"
+                target="_blank"
+                rel="noopener noreferrer"
+                download="Confessions-for-Finances.pdf"
+                aria-label="Download full confessions PDF"
+              >
+                <span className="giving__confessions-download-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
+                </span>
+                Download PDF
+              </a>
             </div>
           </motion.section>
 
