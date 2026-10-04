@@ -696,7 +696,6 @@ export const july2026Calendar = [
   { date: '2026-07-19', title: 'Small Group Leaders Meeting Training' },
   { date: '2026-07-20', title: 'SBI Term 3' },
   { date: '2026-07-26', title: 'Baptism Sunday' },
-  { date: '2026-07-27', title: 'Small Group Quarter 3 Launch' },
   { date: '2026-07-31', title: '418 Tribes', times: ['7:00 PM'] },
 ];
 
@@ -705,7 +704,6 @@ export const august2026Calendar = [
   { date: '2026-08-02', title: 'Communion Sunday', times: ['8:30 AM', '10:30 AM'] },
   { date: '2026-08-02', title: 'Growth Track', subtitle: 'Step 1 - Become a Member' },
   { date: '2026-08-02', title: 'Revival Service', times: ['5:00 PM'] },
-  { date: '2026-08-03', title: 'Small Groups Quarter 3 Start' },
   { date: '2026-08-09', title: 'Worship Night', times: ['5:00 PM'] },
   { date: '2026-08-16', title: 'Growth Track', subtitle: 'Step 3 - Join a Team', times: ['8:30 AM', '10:30 AM', '5:00 PM'] },
   { date: '2026-08-15', title: 'All Leaders Meeting', times: ['9:00 AM'] },
@@ -724,8 +722,6 @@ export const september2026Calendar = [
   { date: '2026-09-16', title: 'Week of Prayer', subtitle: '14-18 September', times: ['6:30 AM - 7:00 AM'] },
   { date: '2026-09-17', title: 'Week of Prayer', subtitle: '14-18 September', times: ['6:30 AM - 7:00 AM'] },
   { date: '2026-09-18', title: 'Week of Prayer', subtitle: '14-18 September', times: ['6:30 AM - 7:00 AM'] },
-  { date: '2026-09-21', title: 'Small Groups Quarter 3 Break' },
-  { date: '2026-09-23', title: 'SBI Quarter 3 Closes' },
   { date: '2026-09-27', title: 'Baptism Sunday', times: ['8:30 AM', '10:30 AM', '5:00 PM'] },
   { date: '2026-09-27', title: 'Small Groups Leaders Training', times: ['8:30 AM', '10:30 AM'] },
 ];

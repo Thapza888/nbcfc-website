@@ -25,7 +25,7 @@ const POPUP_ENABLED = false;
 /**
  * Two popup variants. The active one is chosen client-side based on
  * POPUP_SCHEDULE.swapAt — before that timestamp the Heartbeat conference
- * variant shows; from that timestamp onward the Quarter 3 Small Groups
+ * variant shows; from that timestamp onward the Quarter 4 Small Groups
  * variant takes over. SSR/CSR mismatch is impossible because the popup
  * doesn't render at all until isClient (handled in useIsClient).
  */
@@ -47,10 +47,10 @@ const POPUP_VARIANTS = {
       'https://res.cloudinary.com/drto6ifro/image/upload/f_auto,q_auto,c_limit,w_800/v1784802080/q-3_SMALL_GROUPS_AD_cyk0pi.png',
     imageWidth: 1080,
     imageHeight: 1350,
-    alt: 'Quarter 3 Small Groups — registration now open at NBCFC.',
-    title: 'Small Groups — Quarter 3',
+    alt: 'Quarter 4 Small Groups — registration now open at NBCFC.',
+    title: 'Small Groups — Quarter 4',
     description:
-      'Quarter 3 registration is now open. Find a group and grow with people who care about you.',
+      'Quarter 4 registration is now open. Find a group and grow with people who care about you.',
     href: '/small-groups',
     cta: 'Sign Up',
   },

@@ -27,8 +27,8 @@ const HERO_IMAGE =
  * "closed / countdown" and "open / register" states.
  */
 const REGISTRATION_STATUS = {
-  quarterClosed: 2,
-  quarterOpening: 3,
+  quarterClosed: 3,
+  quarterOpening: 4,
   // South Africa is UTC+2 (SAST). NBCFC is in Boksburg.
   opensAt: new Date('2026-07-26T00:00:00+02:00'),
   opensOnLabel: '26 July 2026',
