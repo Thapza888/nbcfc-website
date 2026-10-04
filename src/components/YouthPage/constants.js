@@ -8,7 +8,7 @@ export const ABOUT_IMAGE =
 
 /** 640×640 face crop — loader leaves pre-transformed URLs unchanged */
 export const LEADERS_IMAGE =
-  'https://res.cloudinary.com/drto6ifro/image/upload/f_auto,q_auto:best,c_fill,g_auto,w_640,h_640/v1729328259/optimized_image_23_wjwobz.webp';
+  'https://res.cloudinary.com/drto6ifro/image/upload/f_auto,q_auto:best,c_fill,g_auto,w_832,h_832/v1729328259/optimized_image_23_wjwobz.webp';
 
 export const EXPERIENCE_WORSHIP_IMAGE =
   'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772721311/636030042_1294825929336803_8649256477691605068_n_dhwaxs.jpg';
@@ -61,7 +61,7 @@ export const GALLERY_IMAGES = [
 export const YOUTH_IMAGE_SIZES = {
   hero: '(max-width: 480px) 1080px, (max-width: 767px) 1400px, (max-width: 1279px) 1600px, 1920px',
   about: '(max-width: 767px) 100vw, (max-width: 1279px) 50vw, 640px',
-  avatar: '160px',
+  avatar: '(max-width: 1023px) 352px, 416px',
   bentoLarge: '(max-width: 767px) 100vw, (max-width: 1023px) 100vw, 66vw',
   bentoSmall: '(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw',
   gallery: '(max-width: 767px) 100vw, (max-width: 1279px) 90vw, 1600px',

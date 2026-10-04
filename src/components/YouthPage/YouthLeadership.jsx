@@ -23,21 +23,21 @@ export default function YouthLeadership() {
           </p>
         </div>
         <div className="youth-418__leadership-aside">
-          <div className="youth-418__leadership-label">
-            <p className="youth-418__leadership-name">Ps Tshepiso &amp; Khanyi</p>
-            <p className="youth-418__leadership-role">418 Youth Pastors</p>
-          </div>
           <div className="youth-418__avatar">
             <Image
               src={LEADERS_IMAGE}
               alt={`${pastorPhotoAlt('Ps Tshepiso Malahlela')} and ${pastorPhotoAlt('Ps Khanyi Malahlela')} — 418 Youth pastors`}
-              width={320}
-              height={320}
+              width={768}
+              height={768}
               quality={92}
               sizes={YOUTH_IMAGE_SIZES.avatar}
               className="youth-418__avatar-img"
               style={{ objectPosition: 'center 20%' }}
             />
+          </div>
+          <div className="youth-418__leadership-label">
+            <p className="youth-418__leadership-name">Ps Tshepiso &amp; Khanyi</p>
+            <p className="youth-418__leadership-role">418 Youth Pastors</p>
           </div>
         </div>
       </div>
