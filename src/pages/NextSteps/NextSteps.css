@@ -5963,10 +5963,14 @@ html {
 
 /* ─── Tagline: gradient text (teal tint → warm white) ──────── */
 .hero-tagline {
-  background: linear-gradient(135deg, #f0f8f8 20%, #ffffff 50%, rgba(224,184,76,0.50) 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
+  /* Solid white — the gradient text fill was removed so the heading reads as
+     one colour. The background is cleared and the text fill is opaque, so no
+     clipped or see-through type can come back. */
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
   text-shadow: none !important;
   letter-spacing: -0.02em !important;
 }
@@ -6038,11 +6042,12 @@ html {
 }
 
 .light .hero-tagline {
-  /* Brand teal → deeper teal → warm gold accent — reads clean on light glass */
-  background: linear-gradient(135deg, #458787 20%, #2a6b6b 50%, rgba(180,140,50,0.75) 100%) !important;
-  -webkit-background-clip: text !important;
-  background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
+  /* Solid white, same as the dark theme — one colour in both switches. */
+  color: #ffffff !important;
+  -webkit-text-fill-color: #ffffff !important;
+  background: none !important;
+  -webkit-background-clip: border-box !important;
+  background-clip: border-box !important;
   text-shadow: none !important;
 }
 
