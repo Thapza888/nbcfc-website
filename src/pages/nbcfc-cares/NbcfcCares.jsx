@@ -128,7 +128,13 @@ export default function NbcfcCares() {
             </section>
 
             {/* ── Stay Connected: bento grid ── */}
-            <section className="nbcfc-cares__section nbcfc-cares__section--bento" aria-labelledby="nbcfc-cares-action-title">
+            {/* id="share-your-story" is the deep-link target the homepage's
+                Stay Connected block points at, so the click lands here. */}
+            <section
+                id="share-your-story"
+                className="nbcfc-cares__section nbcfc-cares__section--bento"
+                aria-labelledby="nbcfc-cares-action-title"
+            >
                 <div className="nbcfc-cares__container">
                     <div className="nbcfc-cares__section-header">
                         <span className="nbcfc-cares__section-eyebrow">Stay Connected</span>
