@@ -430,6 +430,12 @@
   color: var(--nbcfc-primary, #458787);
 }
 
+/* Light theme: #458787 only reaches ~4.1:1 on a light surface — below AA at
+   13px. The deeper brand teal reads 6.1:1 and keeps the link legible. */
+.light .get-involved__secondary-link {
+  color: #336767;
+}
+
 .get-involved__primary-link {
   background: var(--nbcfc-primary, #458787);
   color: #ffffff;

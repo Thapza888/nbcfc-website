@@ -149,6 +149,9 @@ function GetInvolved() {
               <Link href="/contact#contact-details" className="get-involved__primary-link">
                 Contact Our Team
               </Link>
+              <Link href="/nbcfc-cares#share-your-story" className="get-involved__secondary-link">
+                Share Your Story
+              </Link>
             </div>
           </div>
         </div>
