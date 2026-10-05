@@ -70,7 +70,7 @@ export default function YouthGallery() {
               >
                 <div className="youth-418__gallery-blur" aria-hidden="true">
                   <YouthFillImage
-                    src={img.src}
+                    src={img.blur}
                     alt=""
                     sizes={YOUTH_IMAGE_SIZES.galleryBlur}
                     quality={25}

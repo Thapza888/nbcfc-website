@@ -17,44 +17,39 @@ export const EXPERIENCE_WORSHIP_IMAGE =
 export const EXPERIENCE_COMMUNITY_IMAGE =
   'https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:best,c_limit,w_2400,dpr_auto/v1780566276/1E6A5669_kjgpvd.jpg';
 
-/** Sharp gallery delivery — loader leaves pre-transformed URLs unchanged */
-const GALLERY_CDN =
-  'https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:best,c_limit,w_2400,dpr_auto';
-
-function galleryImage(publicId, alt) {
-  return { src: `${GALLERY_CDN}/${publicId}`, alt };
+/**
+ * 418 Youth gallery — local files under /public/youth-gallery.
+ *
+ * Each slide ships a full image plus a 64px blur twin that fills the letterbox
+ * behind `object-fit: contain` slides. The blur twin matters: the project loader
+ * returns non-Cloudinary paths untouched, so a blurred FULL-SIZE file would drag
+ * the whole gallery down on first paint. Both sizes are pre-scaled for the
+ * 16:10 frame (2400x1500 max), so nothing is re-encoded at runtime.
+ */
+function galleryImage(n, alt) {
+  const id = String(n).padStart(2, '0');
+  return {
+    src: `/youth-gallery/gallery-${id}.jpg`,
+    blur: `/youth-gallery/gallery-${id}-blur.jpg`,
+    alt,
+  };
 }
 
-/** 418 Youth gallery — full frame (no crop); object-fit set in Youth.css */
 export const GALLERY_IMAGES = [
-  galleryImage(
-    'v1772721311/634862106_1293418779477518_2585440309008190660_n_yfltfs.jpg',
-    '418 Youth group moment 1'
-  ),
-  galleryImage(
-    'v1772721311/634052974_1293418992810830_1565594234861054047_n_a9gcz0.jpg',
-    '418 Youth group moment 2'
-  ),
-  galleryImage(
-    'v1772721311/634053035_1293419146144148_9215429311559723250_n_zpjxvp.jpg',
-    '418 Youth group moment 3'
-  ),
-  galleryImage(
-    'v1772721310/634639118_1293418866144176_2642423778736645335_n_vcuing.jpg',
-    '418 Youth group moment 4'
-  ),
-  galleryImage(
-    'v1772721305/634844647_1293418796144183_9165784866037082235_n_c4vwjq.jpg',
-    '418 Youth group moment 5'
-  ),
-  galleryImage(
-    'v1772721294/634258756_1293419119477484_1140368694189058457_n_ba9bkn.jpg',
-    '418 Youth group moment 6'
-  ),
-  galleryImage(
-    'v1772721284/634356372_1293419126144150_5790577281878304082_n_f9vyq3.jpg',
-    '418 Youth group moment 7'
-  ),
+  galleryImage(1, 'NBCFC Sunday Celebration — congregation gathered in worship'),
+  galleryImage(2, 'NBCFC Sunday Celebration — people worshipping together'),
+  galleryImage(3, 'NBCFC Sunday Celebration — the church family in the main auditorium'),
+  galleryImage(4, 'NBCFC Sunday Celebration — a full auditorium in praise'),
+  galleryImage(5, 'NBCFC Sunday Celebration — worship during the Sunday service'),
+  galleryImage(6, 'NBCFC Sunday Celebration — the congregation standing in worship'),
+  galleryImage(7, 'NBCFC Sunday Celebration — hands raised in the service'),
+  galleryImage(8, 'NBCFC Sunday Celebration — the church family at the Sunday service'),
+  galleryImage(9, 'NBCFC Sunday Celebration — a worshipper during the service'),
+  galleryImage(10, 'NBCFC Sunday Celebration — a member of the church family'),
+  galleryImage(11, 'NBCFC Sunday Celebration — a person in worship'),
+  galleryImage(12, 'NBCFC Sunday Celebration — a face from the congregation'),
+  galleryImage(13, 'NBCFC Sunday Celebration — a worshipper at NBCFC'),
+  galleryImage(14, 'NBCFC Sunday Celebration — a member of the congregation'),
 ];
 
 /** Responsive `sizes` hints — let cloudinary-loader.js apply width/quality transforms */
