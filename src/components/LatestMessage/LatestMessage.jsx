@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { sermonThumbnailAlt } from '../../lib/image-alt';
 import './LatestMessage.css';
 
-const PREFERRED_LATEST_VIDEO_ID = 'UepQRdZ2u8A';
+const PREFERRED_LATEST_VIDEO_ID = 'qzM80xVVFOM';
 
 const PLACEHOLDER_THUMB =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'%3E%3Crect fill='%23e5e7eb' width='640' height='360'/%3E%3C/svg%3E";
@@ -48,11 +48,11 @@ function getThumbnailCandidates(video) {
 
 const LATEST_SERMON = {
   id: PREFERRED_LATEST_VIDEO_ID,
-  title: 'Get Out and Compel Them To Come In | Pastor Andrew Walton',
+  title: 'When Hope Walks In | Weekend of Hope | Pastor Nicky van der Westhuizen',
   description: '',
-  publishedAt: '2026-09-27',
-  videoUrl: 'https://youtu.be/UepQRdZ2u8A',
-  thumbnail: 'https://i.ytimg.com/vi/UepQRdZ2u8A/maxresdefault.jpg',
+  publishedAt: '2026-10-04',
+  videoUrl: 'https://youtu.be/qzM80xVVFOM',
+  thumbnail: 'https://i.ytimg.com/vi/qzM80xVVFOM/maxresdefault.jpg',
 };
 
 export default function LatestMessage() {
@@ -77,10 +77,14 @@ export default function LatestMessage() {
     lastFailedThumbUrlRef.current = null;
   }, [videoIdentityKey]);
 
-  // YouTube titles read "Sermon Name | Speaker" — separate them so the
-  // headline carries the message and the byline carries the preacher.
+  // YouTube titles read "Sermon Name | Speaker", but some also carry the series
+  // in the middle ("Sermon | Series | Speaker"). Take the first part as the
+  // headline and the LAST part as the preacher, so a middle series name can
+  // never be mistaken for the speaker.
   const rawTitle = displayVideo.title || '';
-  const [sermonTitle, speaker] = rawTitle.split('|').map((part) => part.trim());
+  const titleParts = rawTitle.split('|').map((part) => part.trim()).filter(Boolean);
+  const sermonTitle = titleParts[0] || rawTitle;
+  const speaker = titleParts.length > 1 ? titleParts[titleParts.length - 1] : '';
   const description = displayVideo.description;
   const dateLabel = formatDate(displayVideo.publishedAt);
   const watchUrl = displayVideo.videoUrl || '/sermons';
