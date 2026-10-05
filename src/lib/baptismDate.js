@@ -1,12 +1,12 @@
-/** Returns the 4th Sunday of a given month (monthIndex 0–11). */
-export function getFourthSunday(year, monthIndex) {
+/** Returns the nth Sunday of a given month (n starting at 1, monthIndex 0–11). */
+export function getNthSunday(year, monthIndex, n) {
   const cursor = new Date(year, monthIndex, 1);
   let sundayCount = 0;
 
   while (cursor.getMonth() === monthIndex) {
     if (cursor.getDay() === 0) {
       sundayCount += 1;
-      if (sundayCount === 4) {
+      if (sundayCount === n) {
         return new Date(cursor);
       }
     }
@@ -14,6 +14,11 @@ export function getFourthSunday(year, monthIndex) {
   }
 
   return null;
+}
+
+/** Returns the 4th Sunday of a given month (monthIndex 0–11). */
+export function getFourthSunday(year, monthIndex) {
+  return getNthSunday(year, monthIndex, 4);
 }
 
 /** Next upcoming 4th Sunday on or after `from` (local calendar). */

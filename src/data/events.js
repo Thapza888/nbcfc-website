@@ -1,6 +1,8 @@
 // Programmer by Thapza
 // NBCFC Events – aligned with Squarespace /events and Elevation-level structure
 
+import { getNthSunday, getBaptismServiceTimesLabel } from '../lib/baptismDate';
+
 export const EVENT_CATEGORIES = [
   { id: 'all', label: 'All Events' },
   { id: '418-youth', label: '418 Youth' },
@@ -13,7 +15,9 @@ export const EVENT_CATEGORIES = [
 const FALLBACK_IMAGE =
   'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/ff8c2cf3-913b-4bf7-baeb-1958d23656fe/logo_brand_500x500_transparent.png?content-type=image%2Fpng';
 
-export const events = [
+// Hand-maintained events. Recurring monthly events are generated below and
+// appended, so they never need to be typed in here.
+const staticEvents = [
   {
     id: '418-youth-nights-2026-05-08',
     name: '418 Youth Nights',
@@ -593,6 +597,24 @@ export const events = [
     image: '/growth-track-step-1-oct-2026-card-4x3.jpg',
   },
   {
+    id: 'growth-track-step-2-2026-10-11',
+    name: 'Growth Track — Step 2: Discover Your Design',
+    slug: 'growth-track-step-2-2026-10-11',
+    date: '2026-10-11',
+    dateDisplay: 'Sunday 11 Oct 2026',
+    time: '8:30 AM · 10:30 AM · 5:00 PM',
+    timeShort: '8:30 AM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'growth-track',
+    badge: 'in-person',
+    ctaText: 'Register Now',
+    registerUrl: 'https://nbcfc.churchcenter.com/registrations/events/3397083',
+    linkHref: '/growth-track',
+    description:
+      'Growth Track Step 2 — Discover Your Design. Join us Sunday 11 October 2026 at 8:30 AM, 10:30 AM, or 5:00 PM. Take the Motivational Gifts Test and discover the unique gifts God has placed within you.',
+    image: '/growth-track-step-2-oct-2026-card-4x3.jpg',
+  },
+  {
     id: 'child-dedication-2026-10-18',
     name: 'Child Dedication',
     slug: 'child-dedication-2026-10-18',
@@ -632,6 +654,122 @@ export const events = [
     image: '/weekend-of-hope-418-youth-card-4x3.jpg',
   },
 ];
+
+// ─────────────────────────────────────────────────────────────────────────────
+// RECURRING EVENTS — generated from rules, never typed by hand
+//
+// Two events happen every month on a fixed Sunday:
+//
+//   • Communion Sunday — the FIRST Sunday of every month
+//   • Baptism Sunday   — the FOURTH Sunday of every month
+//
+// Typing these into the calendar arrays by hand is exactly how they went
+// missing: Baptism Sunday was absent from October even though the Church News
+// video announces it and /baptism documents it. Generating them from a rule
+// means they can never expire, and because Key Dates is derived from this same
+// array, the two lists can never disagree.
+//
+// Baptism service times come from the SAME helper the /baptism page uses, so
+// the page and the event card can never show different times.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const MONTHS_SHORT = [
+  'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun',
+  'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec',
+];
+const MONTHS_LONG = [
+  'January', 'February', 'March', 'April', 'May', 'June',
+  'July', 'August', 'September', 'October', 'November', 'December',
+];
+const WEEKDAYS_LONG = [
+  'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday',
+];
+
+/** YYYY-MM-DD in the local calendar, so the date never shifts by timezone. */
+function toIsoDate(date) {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+
+/** e.g. 'Sunday 25 Oct 2026' */
+function toDisplayDate(date) {
+  return `${WEEKDAYS_LONG[date.getDay()]} ${date.getDate()} ${MONTHS_SHORT[date.getMonth()]} ${date.getFullYear()}`;
+}
+
+// Only the CURRENT month is generated. These are monthly events, so looking
+// further ahead repeats the same two names down the list — Baptism Sunday would
+// show once in October and again in November — and drags next month's dates
+// into "Upcoming Events" where they read as duplicates rather than news. When
+// the month turns over, the next occurrence is generated automatically.
+function buildRecurringEvents(from = new Date(), monthsAhead = 1) {
+  const start = new Date(from);
+  start.setHours(0, 0, 0, 0);
+
+  const out = [];
+  const baseYear = start.getFullYear();
+  const baseMonth = start.getMonth();
+
+  for (let i = 0; i < monthsAhead; i += 1) {
+    const total = baseMonth + i;
+    const year = baseYear + Math.floor(total / 12);
+    const monthIndex = ((total % 12) + 12) % 12;
+    const monthLabel = MONTHS_LONG[monthIndex];
+
+    // Communion Sunday — first Sunday of the month
+    const communion = getNthSunday(year, monthIndex, 1);
+    if (communion && communion >= start) {
+      out.push({
+        id: `communion-sunday-${toIsoDate(communion)}`,
+        name: 'Communion Sunday',
+        slug: `communion-sunday-${toIsoDate(communion)}`,
+        date: toIsoDate(communion),
+        dateDisplay: toDisplayDate(communion),
+        time: '8:30 AM · 10:30 AM · 5:00 PM',
+        timeShort: '8:30 AM',
+        location: '5 Huckleberry Road, Freeway Park, Boksburg',
+        category: 'services',
+        badge: 'in-person',
+        ctaText: 'Learn more',
+        registerUrl: '',
+        linkHref: '/visit',
+        description:
+          `Communion Sunday — ${WEEKDAYS_LONG[communion.getDay()]} ${communion.getDate()} ${monthLabel} ${year}. We share communion together at our Sunday services, remembering what Jesus did for us. Communion is held on the first Sunday of every month.`,
+        image: '',
+      });
+    }
+
+    // Baptism Sunday — fourth Sunday of the month
+    const baptism = getNthSunday(year, monthIndex, 4);
+    if (baptism && baptism >= start) {
+      out.push({
+        id: `baptism-sunday-${toIsoDate(baptism)}`,
+        name: 'Baptism Sunday',
+        slug: `baptism-sunday-${toIsoDate(baptism)}`,
+        date: toIsoDate(baptism),
+        dateDisplay: toDisplayDate(baptism),
+        // Same helper the /baptism page uses, so the times always match.
+        time: getBaptismServiceTimesLabel(baptism),
+        timeShort: '8:30 AM',
+        location: '5 Huckleberry Road, Freeway Park, Boksburg',
+        category: 'services',
+        badge: 'in-person',
+        ctaText: 'Learn more',
+        registerUrl: '',
+        linkHref: '/baptism',
+        description:
+          `Baptism Sunday — ${WEEKDAYS_LONG[baptism.getDay()]} ${baptism.getDate()} ${monthLabel} ${year}. Take the next step of obedience in water baptism, a public declaration of your faith in Jesus. Baptism is held on the fourth Sunday of every month.`,
+      image:
+        'https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:best,c_fill,ar_4:3,w_800,g_auto/v1772988826/611992520_1260425426110187_1785263160865154572_n_cgzvpn.jpg',
+      });
+    }
+  }
+
+  return out;
+}
+
+export const events = [...staticEvents, ...buildRecurringEvents()];
 
 // March 2026 calendar key dates for the calendar strip (Growth Track excluded – see /growth-track)
 export const february2026Calendar = [
@@ -744,6 +882,5 @@ export const october2026Calendar = [
   { date: '2026-10-03', title: 'Weekend of Hope', subtitle: '2–4 October', times: ['8:30 AM', '10:30 AM', '5:00 PM'] },
   { date: '2026-10-04', title: 'Weekend of Hope', subtitle: '2–4 October', times: ['8:30 AM', '10:30 AM', '5:00 PM'] },
   { date: '2026-10-04', title: 'Growth Track', subtitle: 'Step 1 - Become a Member', times: ['8:30 AM', '10:30 AM', '5:00 PM'] },
-  { date: '2026-11-01', title: 'Communion Sunday', subtitle: 'First Sunday monthly' },
   { date: '2026-10-24', title: 'SBI Open Day', subtitle: '10:00 AM – 2:00 PM' },
 ];
