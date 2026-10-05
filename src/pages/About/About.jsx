@@ -268,9 +268,12 @@ export default function About() {
               viewport={{ once: true, amount: 0.2 }}
             >
               <img
-                src="https://res.cloudinary.com/dzqygyvhx/image/upload/v1751467275/1E6A4271_m6kodl.webp"
+                src="/about-mission.jpg"
                 alt="NBCFC Community gathered in worship"
+                width={1600}
+                height={900}
                 loading="lazy"
+                decoding="async"
               />
             </motion.figure>
 
