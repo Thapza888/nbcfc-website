@@ -499,21 +499,41 @@ html.dark .home-series-row .overflowing-love .series-card__image-wrapper,
   margin-top: 2rem;
   padding-top: 1.25rem;
   border-top: 1px solid var(--border-color, rgba(15, 23, 42, 0.12));
+  /* The copy column is a centred flex column, so its children shrink to their
+     content instead of filling it. Pin this to the column width so the divider
+     spans it and the pills below have a real width to work inside. */
+  width: 100%;
+  max-width: 100%;
 }
 
+/* Mobile-first, 320px baseline. Two pills side by side need roughly 360px, so
+   anything narrower stacks them — one per row, never past the screen edge.
+   They return to a single inline row at 480px. */
 .home-leadership__handles {
   list-style: none;
   margin: 0;
   padding: 0;
   display: flex;
-  flex-wrap: wrap;
-  gap: 0.7rem;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  width: 100%;
+  max-width: 100%;
+}
+
+.home-leadership__handle-item {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .home-leadership__handle {
   display: inline-flex;
   align-items: center;
   gap: 0.7rem;
+  /* min-width: 0 lets the pill shrink rather than push past the viewport;
+     max-width: 100% keeps it inside the column on the narrowest phones. */
+  min-width: 0;
+  max-width: 100%;
   padding: 0.55rem 1rem 0.55rem 0.6rem;
   border-radius: 999px;
   border: 1px solid var(--border-color, rgba(15, 23, 42, 0.12));
@@ -544,6 +564,7 @@ html.dark .home-series-row .overflowing-love .series-card__image-wrapper,
 .home-leadership__handle-text {
   display: flex;
   flex-direction: column;
+  min-width: 0;
   line-height: 1.25;
 }
 
@@ -553,6 +574,11 @@ html.dark .home-series-row .overflowing-love .series-card__image-wrapper,
   font-weight: 700;
   color: var(--text-primary, #0f172a);
   letter-spacing: -0.01em;
+  /* Last-resort guard: a name longer than the column ellipsises instead of
+     widening the pill past the screen edge. */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .home-leadership__handle-at {
@@ -561,6 +587,9 @@ html.dark .home-series-row .overflowing-love .series-card__image-wrapper,
   color: var(--text-secondary, #64748b);
   letter-spacing: 0.01em;
   transition: color 0.22s ease;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .home-leadership__handle:hover {
@@ -588,6 +617,25 @@ html.dark .home-series-row .overflowing-love .series-card__image-wrapper,
 .light .home-leadership__handle-at,
 .light .home-leadership__handle:hover .home-leadership__handle-at {
   color: #336767;
+}
+
+/* 480px is the first width where two pills (~360px together) fit the column,
+   so that is where they return to a single inline row. The copy above is still
+   centre-aligned at this size, so the row is centred to match it. */
+@media (min-width: 480px) {
+  .home-leadership__handles {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.7rem;
+  }
+}
+
+/* From 900px the copy switches to left-aligned, so the row follows it. */
+@media (min-width: 900px) {
+  .home-leadership__handles {
+    justify-content: flex-start;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
