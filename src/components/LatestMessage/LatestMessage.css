@@ -44,10 +44,18 @@
 /* Media — full-bleed, edge-to-edge within the card */
 .latest-sermon-card__media-wrap {
   position: relative;
+  /* width MUST be declared. With an aspect-ratio and no width, the browser can
+     derive the width from the ratio and the stretched row height — which made
+     this column wider than its grid track at large sizes, so the video slid
+     under the content panel. */
+  width: 100%;
   min-width: 0;
   overflow: hidden;
-  /* The YouTube thumbnail is 16:9. Matching the frame to the source means the
-     image fills it exactly — nothing is cropped and no letterbox bars appear. */
+  /* 16:9 is the shape of the YouTube thumbnail. When the panel beside it is
+     shorter than this, the frame is a true 16:9 and the whole thumbnail shows.
+     When the panel is taller, the row grows and the thumbnail is centre-cropped
+     top and bottom of the frame — which is why the image uses object-fit: cover
+     with a centred position. */
   aspect-ratio: 16 / 9;
 }
 
@@ -75,7 +83,10 @@
   z-index: 1;
   background:
     radial-gradient(ellipse 60% 50% at 50% 50%, rgba(139, 184, 184, 0.1) 0%, transparent 62%),
-    linear-gradient(90deg, rgba(13, 17, 23, 0.35) 0%, transparent 55%),
+    /* A light ease into the panel at the far right only. It used to start at
+       42% and reach 62% dark, which dimmed the video's own title art — the
+       picture now carries the wording, so this stays late and light. */
+    linear-gradient(90deg, transparent 72%, rgba(16, 32, 31, 0.38) 100%),
     linear-gradient(180deg, rgba(13, 17, 23, 0.05) 0%, rgba(13, 17, 23, 0.25) 100%);
 }
 
@@ -122,7 +133,7 @@
   transform: translateX(2px);
 }
 
-/* ── GLASS CONTENT PANEL ── */
+/* ── CONTENT PANEL ── */
 .latest-sermon-card__content {
   position: relative;
   display: flex;
@@ -132,10 +143,12 @@
   min-width: 0;
   gap: clamp(1rem, 2.2vw, 1.5rem);
   padding: clamp(2.25rem, 4.5vw, 3.5rem);
-  background: rgba(255, 255, 255, 0.04);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border-left: 1px solid rgba(255, 255, 255, 0.08);
+  /* A solid surface, not a translucent one. The video sits in the column
+     beside this panel and its own title graphics are large; a see-through
+     background let them read through the copy. This is a deep brand teal so
+     the panel reads as an NBCFC surface rather than plain black. */
+  background: #10201f;
+  border-left: 1px solid rgba(69, 135, 135, 0.28);
   text-align: left;
   overflow: hidden;
 }
@@ -318,6 +331,46 @@ html.dark .latest-sermon-card__tertiary:hover,
 }
 
 /* Responsiveness ----------------------------------------------------- */
+
+/* ── Wide screens: the panel is the two actions, nothing else ─────────────
+   The video opens on its own baked-in title art, so repeating the sermon
+   name and summary in the panel beside it made the two fight each other and
+   the picture's wording got clipped by the column edge. Above 1024px — the
+   width at which the card splits into two columns — the panel now carries
+   the two buttons only.
+
+   There is a second payoff: a text panel taller than a 16:9 frame was
+   stretching the media column, which cropped the thumbnail sideways. With
+   only the buttons inside, the panel is short, the video frame drives the
+   row height, and the thumbnail is no longer cropped at all. */
+@media (min-width: 1025px) {
+  .latest-sermon-card__meta,
+  .latest-sermon-card__description {
+    display: none;
+  }
+
+  /* Stays in the accessibility tree so the section keeps its heading for
+     screen readers and search engines — it simply is not painted. The image
+     alt already names the sermon, so nothing is lost by hiding it. */
+  .latest-sermon-card__title {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    border: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* With one child left in the column, these offsets only served to push the
+     buttons off-centre. The panel centres the actions on its own. */
+  .latest-sermon-card__actions {
+    margin-top: 0;
+    padding-top: 0;
+  }
+}
 
 @media (max-width: 1024px) {
   .latest-sermon-card {
