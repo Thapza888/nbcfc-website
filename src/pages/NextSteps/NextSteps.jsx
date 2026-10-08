@@ -83,7 +83,7 @@ const NextStepsComponent = () => {
     // Temporary campaign override: keep pointer on Step 1 through 12 Apr 2026.
     // Allow a temporary override to force which step is shown as "upcoming".
     // Set `FORCE_UPCOMING_INDEX` below to `0|1|2` to pin the timeline to a specific step.
-    // Current campaign override: keep the journey highlight on Step 3 (Join a Dream).
+    // Current campaign override: keep the journey highlight on Step 3 (Join a Dream Team).
     const FORCE_UPCOMING_INDEX = 2;
 
     const nextUpcomingIndexRaw = isStepOnePinnedWindow ? 0 : computedUpcomingIndex;
@@ -264,7 +264,7 @@ const NextStepsComponent = () => {
     },
     {
       id: 3,
-      title: 'Join a Dream',
+      title: 'Join a Dream Team',
       subtitle: 'Step 3',
       description: 'Step 3 is where you step in and make a difference. Discover the different serving opportunities at our church and find the place where your gifts can come alive. This is your moment to serve others, build the house, and become part of the Dream Team. Step 3 happens every third Sunday of the month.',
       icon: stepIcons[2],
