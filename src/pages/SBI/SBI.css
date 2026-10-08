@@ -1,19 +1,11 @@
-.sbi__gallery-cta-left,
+/* The interest form is now the only thing in this panel, so a single
+   centred column holds it. */
 .sbi__gallery-cta-right {
   flex: 1 1 0;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-}
-
-.sbi__gallery-cta-left {
-  min-width: 320px;
-  max-width: 420px;
-}
-
-.sbi__gallery-cta-right {
-
   min-width: 320px;
   max-width: 420px;
 }
@@ -24,7 +16,6 @@
     gap: 2rem;
   }
 
-  .sbi__gallery-cta-left,
   .sbi__gallery-cta-right {
     max-width: 100%;
     min-width: 0;
@@ -311,7 +302,6 @@ main:has(.sbi) ~ .back-to-top:hover {
   }
 }
 
-
 .sbi__hero-overlay {
   position: absolute;
   top: 0;
@@ -418,8 +408,12 @@ h1.sbi__hero-title {
   paint-order: stroke fill;
 }
 
+/* The accent word is the same display face as the rest of the headline —
+   set here explicitly rather than relying on inheritance, so no later rule
+   can knock the word into a plain sans while the rest stays collegiate. */
 h1.sbi__hero-title .sbi__hero-accent {
   color: #ffffff;
+  font-family: var(--sbi-font);
 }
 
 .sbi__hero-subtitle {
@@ -871,7 +865,6 @@ h1.sbi__hero-title .sbi__hero-accent {
     padding: 1.5rem 0.5rem;
   }
 
-  .sbi__gallery-cta-left,
   .sbi__gallery-cta-right {
     max-width: 100%;
     min-width: 0;
@@ -886,20 +879,12 @@ h1.sbi__hero-title .sbi__hero-accent {
     gap: 1.25rem;
   }
 
-  .sbi__gallery-cta-left,
   .sbi__gallery-cta-right {
     padding: 0;
     width: 100%;
     min-width: 0;
     max-width: 100%;
   }
-}
-
-.sbi__gallery-cta p {
-  margin: 0 0 1.5rem;
-  font-size: 1.25rem;
-  color: rgba(255, 255, 255, 0.95);
-  font-weight: 600;
 }
 
 /* Programs */
@@ -1151,180 +1136,6 @@ h1.sbi__hero-title .sbi__hero-accent {
   color: rgba(255, 255, 255, 0.8);
 }
 
-/* Promo */
-.sbi__promo-header {
-  text-align: center;
-  max-width: 800px;
-  margin: 0 auto 3rem;
-}
-
-.sbi__promo-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
-  margin-bottom: 3rem;
-}
-
-.sbi__promo-main,
-.sbi__promo-testimony {
-  background: rgba(201, 162, 39, 0.05);
-  border: 2px solid rgba(201, 162, 39, 0.2);
-  border-radius: 16px;
-  overflow: hidden;
-  transition: all 0.3s ease;
-}
-
-.sbi__promo-main:hover,
-.sbi__promo-testimony:hover {
-  border-color: rgba(201, 162, 39, 0.5);
-  box-shadow: 0 12px 32px rgba(201, 162, 39, 0.3);
-  transform: translateY(-4px);
-}
-
-.sbi__video-wrapper {
-  position: relative;
-  padding-bottom: 56.25%;
-  height: 0;
-  overflow: hidden;
-  background: rgba(0, 0, 0, 0.3);
-}
-
-.sbi__video-iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border: none;
-}
-
-/* Click-to-play facade: thumbnail button fills the 16:9 wrapper, gold play
-   badge centred. No hover states — static until tapped. */
-.sbi__video-facade {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  padding: 0;
-  border: none;
-  background: rgba(0, 0, 0, 0.3);
-  cursor: pointer;
-}
-
-.sbi__video-facade:focus-visible {
-  outline: 3px solid var(--sbi-accent);
-  outline-offset: 3px;
-}
-
-.sbi__video-facade-image {
-  object-fit: cover;
-}
-
-.sbi__video-play {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 76px;
-  height: 76px;
-  transform: translate(-50%, -50%);
-  border-radius: 50%;
-  background: rgba(16, 38, 63, 0.85);
-  border: 2px solid var(--sbi-accent);
-}
-
-.sbi__video-play::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 54%;
-  transform: translate(-50%, -50%);
-  border-left: 22px solid var(--sbi-accent);
-  border-top: 14px solid transparent;
-  border-bottom: 14px solid transparent;
-}
-
-.sbi__video-info {
-  padding: 1.5rem;
-}
-
-.sbi__video-info h3 {
-  margin: 0 0 0.5rem;
-  color: var(--sbi-accent);
-  font-size: 1.25rem;
-  font-weight: 700;
-  font-family: 'Montserrat', sans-serif;
-  text-transform: none;
-  letter-spacing: normal;
-}
-
-.sbi__video-info p {
-  margin: 0;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 0.95rem;
-}
-
-.sbi__promo-cta {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  justify-content: center;
-  gap: 1.25rem;
-  width: 100%;
-  max-width: 100%;
-  box-sizing: border-box;
-  text-align: center;
-  padding: 1.75rem 1.25rem;
-  background: linear-gradient(135deg, rgba(201, 162, 39, 0.15), rgba(30, 58, 95, 0.15));
-  border-radius: 16px;
-  border: 2px solid var(--sbi-accent);
-  margin-top: 3rem;
-  overflow: hidden;
-}
-
-.sbi__promo-cta h3 {
-  margin: 0;
-  color: var(--sbi-accent);
-  font-size: clamp(1.25rem, 5vw, 1.75rem);
-  font-weight: 700;
-  font-family: 'Montserrat', sans-serif;
-  text-transform: none;
-  letter-spacing: normal;
-  line-height: 1.25;
-  max-width: 100%;
-  overflow-wrap: anywhere;
-}
-
-.sbi__promo-cta p {
-  margin: 0;
-  font-size: clamp(0.95rem, 3.5vw, 1.2rem);
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.95);
-  max-width: 100%;
-}
-
-.sbi__promo-cta .sbi__btn {
-  align-self: center;
-  width: 100%;
-  max-width: 100%;
-  white-space: normal;
-  line-height: 1.35;
-  text-align: center;
-  box-sizing: border-box;
-}
-
-@media (min-width: 768px) {
-  .sbi__promo-cta {
-    align-items: center;
-    gap: 1.5rem;
-    padding: 2.5rem;
-  }
-
-  .sbi__promo-cta .sbi__btn {
-    width: auto;
-    max-width: min(100%, 32rem);
-  }
-}
-
 /* Admissions */
 .sbi__admissions-header {
   text-align: center;
@@ -1520,7 +1331,9 @@ h1.sbi__hero-title .sbi__hero-accent {
 }
 
 .sbi__requirements-wrapper {
-  margin-top: 0;
+  /* The stepper closes with no bottom margin, so without this the
+     requirements card sat flush against the step cards. */
+  margin-top: 2rem;
 }
 
 .sbi__requirements-card {
@@ -1553,13 +1366,15 @@ h1.sbi__hero-title .sbi__hero-accent {
 .sbi__requirement-item {
   display: flex;
   align-items: flex-start;
-  gap: 1rem;
+  /* Tighter icon gutter so the text column gets the width back — five of
+     these share one row, and every pixel of text width counts. */
+  gap: 0.7rem;
 }
 
 .sbi__requirement-check {
   flex-shrink: 0;
-  width: 28px;
-  height: 28px;
+  width: 24px;
+  height: 24px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2218,10 +2033,6 @@ h1.sbi__hero-title .sbi__hero-accent {
     grid-template-columns: 1fr;
   }
 
-  .sbi__promo-grid {
-    grid-template-columns: 1fr;
-  }
-
   .sbi__contact-grid {
     grid-template-columns: 1fr;
   }
@@ -2273,17 +2084,6 @@ h1.sbi__hero-title .sbi__hero-accent {
   .sbi__contact-cta {
     padding: 2rem 1.5rem;
   }
-
-  .sbi__promo-cta {
-    margin-top: 2rem;
-    padding: 1.5rem 1rem;
-    gap: 1rem;
-  }
-
-  .sbi__promo-cta .sbi__btn--large {
-    padding: 14px 16px;
-    font-size: 0.95rem;
-  }
 }
 
 @media (max-width: 480px) {
@@ -2317,10 +2117,6 @@ h1.sbi__hero-title .sbi__hero-accent {
 
   .sbi__hero-buttons {
     gap: 0.625rem;
-  }
-
-  .sbi__promo-cta {
-    padding: 1.25rem 0.875rem;
   }
 
   .sbi__hero-btn {
@@ -2433,6 +2229,7 @@ h1.sbi__hero-title .sbi__hero-accent {
 
 .light h1.sbi__hero-title .sbi__hero-accent {
   color: #ffffff;
+  font-family: var(--sbi-font);
 }
 
 /* Timeline nav - dark text on light page */
@@ -2590,10 +2387,6 @@ h1.sbi__hero-title .sbi__hero-accent {
   border-color: #e0b84c;
 }
 
-.light .sbi__gallery-cta p {
-  color: var(--text-primary);
-}
-
 /* Programs & Curriculum - text colours for light mode */
 .light .sbi__year-number {
   color: rgba(30, 58, 95, 0.2);
@@ -2653,34 +2446,6 @@ h1.sbi__hero-title .sbi__hero-accent {
 
 .light .sbi__stat-label {
   color: var(--text-secondary);
-}
-
-/* Promo cards & CTA */
-.light .sbi__promo-main,
-.light .sbi__promo-testimony {
-  background: rgba(30, 58, 95, 0.06);
-  border-color: #e0b84c;
-}
-
-.light .sbi__video-info h3 {
-  color: var(--sbi-primary);
-}
-
-.light .sbi__video-info p {
-  color: var(--text-secondary);
-}
-
-.light .sbi__promo-cta {
-  background: linear-gradient(135deg, rgba(201, 162, 39, 0.18), rgba(30, 58, 95, 0.12));
-  border-color: #e0b84c;
-}
-
-.light .sbi__promo-cta h3 {
-  color: var(--sbi-primary);
-}
-
-.light .sbi__promo-cta p {
-  color: var(--text-primary);
 }
 
 /* FAQ */
@@ -2755,6 +2520,7 @@ h1.sbi__hero-title .sbi__hero-accent {
 /* Hero accent word */
 .sbi__hero-accent {
   color: var(--sbi-accent-light);
+  font-family: var(--sbi-font);
 }
 
 /* ---- Stats strip ---- */
@@ -3147,5 +2913,102 @@ h1.sbi__hero-title .sbi__hero-accent {
   .sbi__value-grid,
   .sbi__stepper {
     grid-template-columns: 1fr;
+  }
+}
+
+/* ── Video ─────────────────────────────────────────────────────────────────
+   Click-to-play: only the poster loads up front, so the YouTube player is
+   never fetched until a visitor asks for it. Styled in the SBI palette —
+   navy surround, gold frame and play control. */
+.sbi__video-frame {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  aspect-ratio: 16 / 9;
+  border-radius: 16px;
+  overflow: hidden;
+  border: 2px solid var(--sbi-accent);
+  background: var(--sbi-dark);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+}
+
+.sbi__video-iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.sbi__video-facade {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: var(--sbi-dark);
+  cursor: pointer;
+}
+
+.sbi__video-poster {
+  object-fit: cover;
+  opacity: 0.9;
+  transition: opacity 0.3s ease, transform 0.4s ease;
+}
+
+.sbi__video-facade:hover .sbi__video-poster {
+  opacity: 1;
+  transform: scale(1.02);
+}
+
+.sbi__video-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--sbi-accent);
+  color: var(--sbi-dark);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4);
+  transition: transform 0.3s ease;
+}
+
+.sbi__video-facade:hover .sbi__video-play {
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+.sbi__video-facade:focus-visible {
+  outline: 3px solid var(--sbi-accent-light);
+  outline-offset: -3px;
+}
+
+@media (max-width: 640px) {
+  .sbi__video-play {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sbi__video-poster,
+  .sbi__video-play {
+    transition: none;
+  }
+
+  .sbi__video-facade:hover .sbi__video-poster {
+    transform: none;
+  }
+
+  .sbi__video-play,
+  .sbi__video-facade:hover .sbi__video-play {
+    transform: translate(-50%, -50%);
   }
 }

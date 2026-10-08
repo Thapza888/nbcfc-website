@@ -81,7 +81,6 @@ import React, { useState, useEffect, useRef, memo } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { fadeInUp, staggerContainer, fadeInLeft, fadeInRight } from '../../components/Animations/Animations';
-import { trackEvent } from '../../lib/analytics';
 import './SBI.css';
 
 /* Same hero transition as Our Story: fade up, 0.9s, 0.2s delay, easeOut */
@@ -91,9 +90,10 @@ const heroContentTransition = {
   transition: { duration: 0.9, delay: 0.2, ease: 'easeOut' },
 };
 
-const APPLY_URL = 'https://www.nbcfc.co.za/sbi-form';
-const REGISTER_URL = 'https://form.jotform.com/262283975897075';
 const SCHOLARSHIP_FORM = 'https://form.jotform.com/251961583403054';
+
+/* Intro video shown straight after the About section. */
+const SBI_VIDEO_ID = 'Jz-n7ccAUck';
 
 const firstYearSubjects = {
   'Biblical Foundation': ['12 Pillars of Faith', 'Bible Doctrines', 'New Testament Survey', 'Old Testament Survey', 'Church History'],
@@ -190,50 +190,6 @@ const SbiHeroVideo = memo(function SbiHeroVideo({ onError, shouldLoadVideo }) {
   );
 });
 
-/* Click-to-play facade: sharp self-hosted 1280px thumbnail up front, the
-   YouTube iframe only loads after a tap. Kills the pixelated preview and
-   keeps two iframes off the initial page weight. */
-function SbiVideoFacade({ videoId, title, thumb }) {
-  const [playing, setPlaying] = useState(false);
-
-  const handlePlay = () => {
-    trackEvent('sbi_video_play', { video: videoId });
-    setPlaying(true);
-  };
-
-  return (
-    <div className="sbi__video-wrapper">
-      {playing ? (
-        <iframe
-          src={`https://www.youtube.com/embed/${videoId}?autoplay=1&rel=0`}
-          title={title}
-          style={{ border: 0 }}
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowFullScreen
-          className="sbi__video-iframe"
-        />
-      ) : (
-        <button
-          type="button"
-          className="sbi__video-facade"
-          onClick={handlePlay}
-          aria-label={`Play ${title}`}
-        >
-          <Image
-            src={thumb}
-            alt=""
-            className="sbi__video-facade-image"
-            fill
-            sizes="(max-width: 768px) 100vw, 50vw"
-            loading="lazy"
-          />
-          <span className="sbi__video-play" aria-hidden="true" />
-        </button>
-      )}
-    </div>
-  );
-}
-
 function SBI() {
   const [lightboxSrc, setLightboxSrc] = useState(null);
   const [heroInView, setHeroInView] = useState(false);
@@ -243,6 +199,7 @@ function SBI() {
   const [lifeActiveIndex, setLifeActiveIndex] = useState(0);
   const lifeTrackRef = useRef(null);
   const [programsYear, setProgramsYear] = useState('year1');
+  const [videoPlaying, setVideoPlaying] = useState(false);
 
   const handleLifeScroll = () => {
     const track = lifeTrackRef.current;
@@ -295,11 +252,6 @@ function SBI() {
     return () => document.removeEventListener('keydown', onKey);
   }, [lightboxSrc]);
 
-  const scrollToSection = (sectionId) => {
-    const el = document.getElementById(sectionId);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  };
-
   return (
     <div className="sbi">
       {/* Hero */}
@@ -348,26 +300,14 @@ function SBI() {
           </motion.div>
           <div className="sbi__hero-buttons">
             <motion.a
-              href={REGISTER_URL}
+              href={SCHOLARSHIP_FORM}
               target="_blank"
               rel="noopener noreferrer"
               className="sbi__hero-btn sbi__hero-btn--primary"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
             >
-              Register for Open Day
-            </motion.a>
-            <motion.a
-              href="#promo"
-              className="sbi__hero-btn sbi__hero-btn--secondary"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection('promo');
-              }}
-            >
-              Watch Preview
+              Apply Now
             </motion.a>
           </div>
         </div>
@@ -449,6 +389,52 @@ function SBI() {
                 <cite>— SBI Leadership</cite>
               </div>
             </motion.div>
+          </motion.section>
+
+          {/* Video */}
+          <motion.section id="video" className="sbi__section sbi__section--video" variants={fadeInUp}>
+            <div className="sbi__video-header">
+              <h2 className="sbi__section-title">See SBI</h2>
+              <p className="sbi__intro">
+                Meet the institute in motion — the training, the worship, and the people you will do ministry alongside.
+              </p>
+            </div>
+
+            {/* Click-to-play: only the poster loads up front. The YouTube
+                player is not requested until a visitor presses play, so this
+                section never slows the page down. */}
+            <div className="sbi__video-frame">
+              {videoPlaying ? (
+                <iframe
+                  className="sbi__video-iframe"
+                  src={`https://www.youtube.com/embed/${SBI_VIDEO_ID}?rel=0&autoplay=1`}
+                  title="Supernatural Bible Institute"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                />
+              ) : (
+                <button
+                  type="button"
+                  className="sbi__video-facade"
+                  onClick={() => setVideoPlaying(true)}
+                  aria-label="Play the Supernatural Bible Institute video"
+                >
+                  <Image
+                    className="sbi__video-poster"
+                    src={`https://i.ytimg.com/vi/${SBI_VIDEO_ID}/maxresdefault.jpg`}
+                    alt=""
+                    fill
+                    sizes="(max-width: 900px) 100vw, 1000px"
+                    unoptimized
+                  />
+                  <span className="sbi__video-play" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" width="30" height="30" fill="currentColor">
+                      <path d="M8 5v14l11-7z" />
+                    </svg>
+                  </span>
+                </button>
+              )}
+            </div>
           </motion.section>
 
           {/* Gallery */}
@@ -563,12 +549,6 @@ function SBI() {
 
             {/* Call to Action */}
             <div className="sbi__gallery-cta">
-              <div className="sbi__gallery-cta-left">
-                <p>Want to be part of this journey?</p>
-                <a href={REGISTER_URL} target="_blank" rel="noopener noreferrer" className="sbi__btn sbi__btn--primary" style={{ marginTop: 16 }}>
-                  Register for Open Day
-                </a>
-              </div>
               <div className="sbi__gallery-cta-right">
                 <InterestSignupForm />
               </div>
@@ -676,51 +656,6 @@ function SBI() {
                   <div className="sbi__stat-label">Experience</div>
                 </div>
               </div>
-            </div>
-          </motion.section>
-
-          {/* Promo & Student Stories */}
-          <motion.section id="promo" className="sbi__section sbi__section--promo" variants={fadeInUp}>
-            <div className="sbi__promo-header">
-              <h2 className="sbi__section-title">SBI Promo & Student Stories</h2>
-              <p className="sbi__intro">Watch our promotional video and hear from our graduates</p>
-            </div>
-
-            <div className="sbi__promo-grid">
-              {/* Main Promo Video */}
-              <motion.div className="sbi__promo-main" variants={fadeInUp}>
-                <SbiVideoFacade
-                  videoId="RqvB31_LNbw"
-                  title="SBI Promo Video"
-                  thumb="/images/sbi-promo-thumb.jpg"
-                />
-                <div className="sbi__video-info">
-                  <h3>Watch Preview</h3>
-                  <p>Discover what makes SBI a transformative experience for ministry training</p>
-                </div>
-              </motion.div>
-
-              {/* Student Testimony */}
-              <motion.div className="sbi__promo-testimony" variants={fadeInUp}>
-                <SbiVideoFacade
-                  videoId="cjPARrSYots"
-                  title="Student Testimony"
-                  thumb="/images/sbi-testimony-thumb.jpg"
-                />
-                <div className="sbi__video-info">
-                  <h3>Student Testimony</h3>
-                  <p>Hear from graduates who are impacting nations for the Kingdom</p>
-                </div>
-              </motion.div>
-            </div>
-
-            {/* CTA */}
-            <div className="sbi__promo-cta">
-              <h3>Supernatural Bible Institute Open Day</h3>
-              <p>Register to attend the Supernatural Bible Institute Open Day on Saturday, 24 October 2026. Discover more about SBI, meet our team, and explore your next step in ministry.</p>
-              <a href={REGISTER_URL} target="_blank" rel="noopener noreferrer" className="sbi__btn sbi__btn--primary sbi__btn--large">
-                Register for Open Day
-              </a>
             </div>
           </motion.section>
 
@@ -847,8 +782,8 @@ function SBI() {
                   </div>
                 </div>
                 <div className="sbi__admissions-actions">
-                  <a href={REGISTER_URL} target="_blank" rel="noopener noreferrer" className="sbi__btn sbi__btn--primary">
-                    Register for Open Day
+                  <a href={SCHOLARSHIP_FORM} target="_blank" rel="noopener noreferrer" className="sbi__btn sbi__btn--primary">
+                    Apply Now
                   </a>
                   <a href="mailto:sbi@nbcfc.org.za?subject=Admissions%20Question" className="sbi__btn sbi__btn--secondary">
                     Email Admissions
@@ -1058,8 +993,8 @@ function SBI() {
 
             <div className="sbi__contact-cta">
               <p>Ready to take the next step?</p>
-              <a href={REGISTER_URL} target="_blank" rel="noopener noreferrer" className="sbi__btn sbi__btn--primary sbi__btn--large">
-                Register for Open Day
+              <a href={SCHOLARSHIP_FORM} target="_blank" rel="noopener noreferrer" className="sbi__btn sbi__btn--primary sbi__btn--large">
+                Apply Now
               </a>
             </div>
           </motion.section>
