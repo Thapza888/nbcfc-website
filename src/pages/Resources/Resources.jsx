@@ -340,7 +340,7 @@ export default function Resources() {
             {/* Discussion Guide — The Unmerited Favor of God (Romans 5:1–2) — unlocks Sunday 11 Oct 2026, 7:00 AM */}
             {(activeFilter === 'All' || activeFilter === 'Sermon Notes') && (
             <ScheduledCard
-              releaseDate={new Date('2026-10-11T07:00:00')}
+              releaseDate={new Date('2026-10-11T07:00:00+02:00')}
               pdfPath="/The%20Unmerited%20Favor%20of%20God%20-%20Discussion%20Guide.pdf"
               title="The Unmerited Favor of God"
               description="Discussion guide — Romans 5:1–2. Favor is not earned by what we do — it is the unmerited goodness of God."
