@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { Instagram } from 'lucide-react';
 import Hero from '../../components/Hero/Hero';
 import ServiceTimesStrip from '../../components/ServiceTimesStrip/ServiceTimesStrip';
@@ -8,20 +8,10 @@ import WhatsHappening from '../../components/WhatsHappening/WhatsHappening';
 import LatestMessage from '../../components/LatestMessage/LatestMessage';
 import Ministries from '../../components/Ministries/Ministries';
 import GetInvolved from '../../components/GetInvolved/GetInvolved';
-import PromoPopup from '../../components/PromoPopup/PromoPopup';
-import HeartbeatPromoPopup from '../../components/HeartbeatPromoPopup/HeartbeatPromoPopup';
+import SbiPromoPopup from '../../components/SbiPromoPopup/SbiPromoPopup';
 import './Home.css';
 
 function Home() {
-  const [showHeartbeatPopup, setShowHeartbeatPopup] = useState(false);
-  const [popupReady, setPopupReady] = useState(false);
-
-  useEffect(() => {
-    // Force heartbeat popup to be visible immediately (live now)
-    setShowHeartbeatPopup(true);
-    setPopupReady(true);
-  }, []);
-
   return (
     <div className="home">
       <Hero />
@@ -104,7 +94,7 @@ function Home() {
       <Ministries />
 
       <GetInvolved />
-      {popupReady ? (showHeartbeatPopup ? <HeartbeatPromoPopup /> : <PromoPopup />) : null}
+      <SbiPromoPopup />
     </div>
   );
 }
