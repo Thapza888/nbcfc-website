@@ -177,6 +177,9 @@
   color: #fff;
   margin: 0 0 0.5rem;
   letter-spacing: -0.03em;
+  max-width: 100%;
+  overflow-wrap: break-word;
+  text-wrap: balance;
 }
 
 .groups__hero-title-premium span {
@@ -223,7 +226,7 @@
 
 .groups__btn-premium--solid:hover {
   transform: translateY(-2px);
-  background: #0f766e;
+  background: #336767;
   box-shadow: 0 15px 35px rgba(69, 135, 135, 0.5);
 }
 
@@ -380,7 +383,9 @@
     align-items: center;
   }
   .groups__hero-title-premium {
-    font-size: clamp(2.5rem, 8vw, 3.5rem);
+    /* Viewport-led floor so the display type keeps scaling down to 320px
+       instead of parking at a fixed 40px on the smallest screens. */
+    font-size: clamp(2rem, 11vw, 3.5rem);
   }
   .groups__hero-subtitle-premium {
     max-width: 100%;
@@ -856,7 +861,7 @@
 }
 
 .groups__intro-card-inline-link:hover {
-  color: #0f766e;
+  color: #336767;
   text-decoration-color: currentColor;
 }
 
@@ -1043,9 +1048,9 @@
   color: var(--nbcfc-primary);
   border: 2px solid rgba(69, 135, 135, 0.35);
   box-shadow: none;
-  padding: 0.6rem 1.35rem;
-  min-height: 42px;
-  font-size: 0.85rem;
+  padding: 1rem 2.25rem;
+  min-height: 54px;
+  font-size: 1rem;
 }
 
 @media (hover: hover) {
@@ -1053,6 +1058,7 @@
     background: rgba(69, 135, 135, 0.08);
     color: var(--nbcfc-primary);
     box-shadow: none;
+    transform: translateY(-2px);
   }
 }
 
@@ -1522,34 +1528,65 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.3rem;
-  padding: 0.35rem 1rem;
-  min-height: 32px;
+  gap: 0.6rem;
+  padding: 1rem 2.25rem;
+  min-height: 54px;
   border-radius: 999px;
   background: var(--nbcfc-primary);
   color: #fff;
   font-family: 'Poppins', Montserrat, sans-serif;
-  font-size: 0.75rem;
+  font-size: 1rem;
   font-weight: 700;
+  letter-spacing: 0.02em;
   text-decoration: none;
   border: none;
-  box-shadow: 0 4px 12px rgba(69, 135, 135, 0.25);
+  cursor: pointer;
+  box-shadow: 0 10px 28px rgba(69, 135, 135, 0.35);
   transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* The arrow icon carries no width/height of its own, so it gets an explicit
+   size here — otherwise the browser falls back to its default replaced-element
+   sizing and the icon renders at an unpredictable size. */
+.groups__church-center-btn svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  transition: transform 0.2s ease;
 }
 
 @media (max-width: 480px) {
   .groups__church-center-btn {
-    padding: 0.25rem 0.85rem;
-    min-height: 28px;
-    font-size: 0.7rem;
+    width: 100%;
+    min-height: 52px;
+    font-size: 0.95rem;
   }
 }
 
 @media (hover: hover) {
   .groups__church-center-btn:hover {
     transform: translateY(-2px);
-    background: #0f766e;
-    box-shadow: 0 15px 35px rgba(69, 135, 135, 0.5);
+    background: #336767;
+    box-shadow: 0 15px 35px rgba(69, 135, 135, 0.45);
+  }
+
+  .groups__church-center-btn:hover svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+.groups__church-center-btn:focus-visible {
+  outline: 3px solid rgba(69, 135, 135, 0.55);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .groups__church-center-btn,
+  .groups__church-center-btn svg,
+  .groups__church-center-btn:hover,
+  .groups__church-center-btn:hover svg {
+    transform: none;
+    transition: none;
   }
 }
 
