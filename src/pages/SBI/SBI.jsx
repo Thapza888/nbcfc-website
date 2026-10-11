@@ -93,7 +93,7 @@ const heroContentTransition = {
 const SCHOLARSHIP_FORM = 'https://form.jotform.com/251961583403054';
 
 /* Intro video shown straight after the About section. */
-const SBI_VIDEO_ID = 'Jz-n7ccAUck';
+const SBI_VIDEO_ID = 'okGNR2DlmHU';
 
 const firstYearSubjects = {
   'Biblical Foundation': ['12 Pillars of Faith', 'Bible Doctrines', 'New Testament Survey', 'Old Testament Survey', 'Church History'],
@@ -392,15 +392,8 @@ function SBI() {
           </motion.section>
 
           {/* Video */}
-          <motion.section id="video" className="sbi__section sbi__section--video" variants={fadeInUp}>
-            <div className="sbi__video-header">
-              <h2 className="sbi__section-title">See SBI</h2>
-              <p className="sbi__intro">
-                Meet the institute in motion — the training, the worship, and the people you will do ministry alongside.
-              </p>
-            </div>
-
-            {/* Click-to-play: only the poster loads up front. The YouTube
+<motion.section id="video" className="sbi__section sbi__section--video" variants={fadeInUp}>
+  {/* Click-to-play: only the poster loads up front. The YouTube
                 player is not requested until a visitor presses play, so this
                 section never slows the page down. */}
             <div className="sbi__video-frame">
