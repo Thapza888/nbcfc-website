@@ -30,9 +30,9 @@ const REGISTRATION_STATUS = {
   quarterClosed: 3,
   quarterOpening: 4,
   // South Africa is UTC+2 (SAST). NBCFC is in Boksburg.
-  opensAt: new Date('2026-07-26T00:00:00+02:00'),
-  opensOnLabel: '26 July 2026',
-  opensOnShort: '26 July',
+  opensAt: new Date('2026-10-04T00:00:00+02:00'),
+  opensOnLabel: '4 October 2026',
+  opensOnShort: '4 October',
   churchCenterUrl:
     'https://nbcfc.churchcenter.com/groups/unique?enrollment=open_signup%2Crequest_to_join&filter=enrollment',
 };
@@ -119,15 +119,15 @@ function GroupCardImage({ src, alt }) {
 const BENEFITS = [
   {
     title: 'Connect',
-    description: 'Build real friendships with people who share your faith and walk through life together.',
+    description: 'Build real friendships with people who share your faith and actually do life together.',
   },
   {
     title: 'Grow',
-    description: 'Study the Bible, pray, and grow in your relationship with God in a safe, supportive setting.',
+    description: 'Open the Bible together, pray for each other, and grow closer to God where it is safe to be honest.',
   },
   {
     title: 'Serve',
-    description: 'Discover your gifts and serve others—in the group and in the wider church and community.',
+    description: 'Discover your gifts and serve others, in your group and out in the community.',
   },
   {
     title: 'Belong',
@@ -139,31 +139,31 @@ const GROUP_TYPES = [
   {
     title: "Men's Groups",
     category: "Men",
-    description: "Build brotherhood and grow in faith together with other men seeking God's purpose for their lives.",
+    description: "Build real brotherhood with other men learning to follow God with their whole lives.",
     image: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1753790172/2_gcnmaj.jpg',
   },
   {
     title: "Women's Groups",
     category: "Women",
-    description: 'Connect with other women in a supportive environment of grace, growth, and authentic friendship.',
+    description: 'A place for women to be real with each other: grace, honest talk, and friendships that last.',
     image: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1753790177/1_sm8f8q.jpg',
   },
   {
     title: 'Student Groups',
     category: "Students",
-    description: 'Find your place in a community of young people passionate about faith, friendship, and making a difference.',
+    description: 'Young people figuring out faith and friendship together, and making a difference while they are at it.',
     image: 'https://res.cloudinary.com/drto6ifro/image/upload/v1729067739/920639970088736_hnidxm.jpg',
   },
   {
     title: 'Marriage & Family',
     category: "Family",
-    description: 'Strengthen your relationships and build a Christ-centered home together with other couples and families.',
+    description: 'Strengthen your marriage and raise your family alongside other couples doing the same.',
     image: 'https://res.cloudinary.com/drto6ifro/image/upload/c_pad,b_gen_fill,ar_4:3/v1745310715/marriage_c01ivl.webp',
   },
   {
     title: 'Outreach',
     category: "Outreach",
-    description: "Join us in making a difference in our community through acts of service, evangelism, and spreading God's love.",
+    description: "Get out of the rows and into the streets with us: serving Boksburg and sharing God's love in real, practical ways.",
     image: 'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/59c92208-1711-4c9a-920f-b04e9e4c6edf/1E6A5818.jpg?content-type=image%2Fjpeg',
   },
 ];
@@ -187,7 +187,7 @@ const HOW_IT_WORKS = [
   {
     step: 2,
     title: 'Sign Up Online',
-    description: "Register for a group online in just a few clicks—it's quick and easy.",
+    description: "Register online in a few clicks. It takes about a minute.",
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
@@ -198,7 +198,7 @@ const HOW_IT_WORKS = [
   {
     step: 3,
     title: 'Show Up & Connect',
-    description: 'Attend your group, meet new friends, and start your journey of growth!',
+    description: 'Show up, meet people, and settle in. That is how it starts.',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <circle cx="12" cy="12" r="10" />
@@ -225,7 +225,7 @@ const STORIES_OF_LIFE_CHANGE = [
 const LEADER_TRAINING_CARDS = [
   {
     title: 'Vision & Values',
-    description: 'Understand NBCFC vision, values, and how they shape healthy group life.',
+    description: 'Get clear on what NBCFC believes and how that shapes a healthy group.',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <circle cx="12" cy="12" r="10" />
@@ -236,7 +236,7 @@ const LEADER_TRAINING_CARDS = [
   },
   {
     title: 'Facilitation Skills',
-    description: 'Practical techniques for leading discussion, prayer, and group rhythms well.',
+    description: 'How to lead a discussion, pray with people, and keep the group humming week to week.',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <rect x="3" y="4" width="18" height="16" rx="2" ry="2" />
@@ -247,7 +247,7 @@ const LEADER_TRAINING_CARDS = [
   },
   {
     title: 'Safety & Care',
-    description: 'Guidelines for safeguarding, pastoral care, and creating safe spaces.',
+    description: 'How we keep people safe and cared for: safeguarding basics and pastoral care.',
     icon: (
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         <path d="M12 2l3 7h7l-5.5 4 2 7L12 16l-6.5 4 2-7L2 9h7z" />
@@ -287,40 +287,40 @@ function Groups() {
   // FAQ items — depends on registration state at render time
   const faqItems = useMemo(() => {
     const q3 = isRegistrationOpen
-      ? 'You can join a Small Group by visiting our Church Center registration page, selecting a group that fits your interests and schedule, and signing up.'
+      ? 'Head to our Church Center registration page, pick a group that fits your week, and sign up.'
       : `Registration is currently closed for Quarter ${REGISTRATION_STATUS.quarterClosed}. Quarter ${REGISTRATION_STATUS.quarterOpening} sign-up opens on ${REGISTRATION_STATUS.opensOnLabel}. Until then, explore the group types below and note the one that fits you best.`;
 
     const q1 = isRegistrationOpen
       ? `Quarter ${REGISTRATION_STATUS.quarterOpening} registration is now open. Browse the group types below to find your fit, then register on Church Center.`
-      : `Quarter ${REGISTRATION_STATUS.quarterClosed} registration is now closed. Quarter ${REGISTRATION_STATUS.quarterOpening} registration opens on ${REGISTRATION_STATUS.opensOnLabel}. Browse group types on this page to find your fit—then return on ${REGISTRATION_STATUS.opensOnShort} to sign up on Church Center.`;
+      : `Quarter ${REGISTRATION_STATUS.quarterClosed} registration is now closed. Quarter ${REGISTRATION_STATUS.quarterOpening} registration opens on ${REGISTRATION_STATUS.opensOnLabel}. Browse group types on this page to find your fit, then return on ${REGISTRATION_STATUS.opensOnShort} to sign up on Church Center.`;
 
     return [
       { question: 'When can I register for a Small Group?', answer: q1 },
       {
         question: 'What are Small Groups?',
         answer:
-          'Small Groups are gatherings of people who meet regularly to grow spiritually, build relationships, and live in freedom.',
+          'A Small Group is a handful of people from church who meet every week to grow, talk honestly, and pray for each other.',
       },
       { question: 'How do I join a Small Group?', answer: q3 },
       {
         question: 'What happens during a Small Group meeting?',
         answer:
-          'Meetings typically include time for connection, Bible study or discussion, prayer, and encouragement. Each group has its own rhythm and focus.',
+          'Most weeks there is time to catch up, open the Bible together, and pray for each other. Every group has its own rhythm.',
       },
       {
         question: 'Can I start my own Small Group?',
         answer:
-          'Yes, you can start any group if you are a member of our church and have attended small group leader training.',
+          "Yes, if you're a member and you've done the leader training, you can start one.",
       },
       {
         question: 'Can anyone join a Small Group?',
         answer:
-          'Absolutely! Small Groups are open to everyone, regardless of age, background, or experience.',
+          'Yes. Whatever your age or story, there is a group for you.',
       },
       {
         question: 'Are there age restrictions to Small Groups?',
         answer:
-          'Most Small Groups are open to all ages, but some groups cater to specific age ranges or life stages (e.g., young adults, seniors, families).',
+          'Most groups take all ages. A few are built for a season of life: young adults, seniors, young families.',
       },
     ];
   }, [isRegistrationOpen]);
@@ -352,7 +352,7 @@ function Groups() {
               Small <span>Groups</span>
             </h1>
             <p className="groups__hero-subtitle-premium">
-              Life isn't meant to be lived alone. Join a small group, build authentic relationships, and grow in your faith journey at NBCFC.
+              Life isn't meant to be lived alone. Join a small group, make real friends, and grow in your faith at NBCFC.
             </p>
             <div className="groups__hero-actions-premium">
               <Link href="#find-your-group" className="groups__btn-premium groups__btn-premium--solid">
@@ -499,8 +499,8 @@ function Groups() {
             <div className="groups__intro-main">
               <h2 className="groups__section-title">Community at NBCFC</h2>
               <p className="groups__section-intro">
-                Small groups are the heartbeat of connection at NBCFC. Whether you’re new or have been around for years,
-                there’s a place for you to belong, grow, and serve alongside others who care about you.
+                Small groups are where church gets personal at NBCFC. Whether you arrived last Sunday or years ago,
+                there’s a seat with your name on it. People who care about you, and room to grow and serve.
               </p>
             </div>
             <aside className="groups__intro-card groups__intro-card--status">
@@ -617,7 +617,7 @@ function Groups() {
                 ) : (
                   <>
                     Browse group types below to find your fit. Registration for Quarter {REGISTRATION_STATUS.quarterOpening}{' '}
-                    opens on <strong>{REGISTRATION_STATUS.opensOnLabel}</strong> — sign-up on Church Center will be available then.
+                    opens on <strong>{REGISTRATION_STATUS.opensOnLabel}</strong>. Sign-up on Church Center opens then too.
                   </>
                 )}
               </p>
@@ -756,11 +756,11 @@ function Groups() {
               <div className="groups__portal-vision">
                 <h2 className="groups__section-title" style={{ textAlign: 'left' }}>Leadership Portal</h2>
                 <p className="groups__section-intro" style={{ textAlign: 'left', marginLeft: 0 }}>
-                  Get equipped to lead with confidence. Learn our values, tools, and best practices for building healthy, growing groups.
+                  Get equipped to lead with confidence. You'll pick up our values, the tools we use, and what makes a group healthy.
                 </p>
                 <div className="groups__portal-cta-box">
                   <h3>Ready to Lead?</h3>
-                  <p>Take the next step in your leadership journey by attending our next training session.</p>
+                  <p>Take the next step and come to a training session.</p>
                   <a
                     href="https://nbcfc.churchcenter.com/registrations/events/3742192"
                     className="groups__portal-btn"
