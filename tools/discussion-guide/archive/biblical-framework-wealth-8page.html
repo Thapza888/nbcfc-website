@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<title>A Biblical Framework for Wealth — Discussion Guide</title>
+<meta name="author" content="New Beginnings Christian Family Church">
+<meta name="description" content="Faith, Money, Legacy — a discussion guide on 1 Timothy 6:10. Money is a tool, not a trophy.">
+<meta name="keywords" content="NBCFC, discussion guide, faith, money, legacy, 1 Timothy 6:10">
+<style>
+/* ============================================================
+   NBCFC DISCUSSION GUIDE — print system
+   Brand: #458787 (primary teal) · #5d9c7e (secondary green) · #3a6f6f (accent)
+   Type:  Montserrat (display) · Poppins (text)
+   Page:  A4 · 210 x 297 mm
+   ============================================================ */
+
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-400.ttf') format('truetype');font-weight:400;font-display:block}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-500.ttf') format('truetype');font-weight:500;font-display:block}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-600.ttf') format('truetype');font-weight:600;font-display:block}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-700.ttf') format('truetype');font-weight:700;font-display:block}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-800.ttf') format('truetype');font-weight:800;font-display:block}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-900.ttf') format('truetype');font-weight:900;font-display:block}
+@font-face{font-family:'Poppins';src:url('./fonts/Poppins-300.ttf') format('truetype');font-weight:300;font-display:block}
+@font-face{font-family:'Poppins';src:url('./fonts/Poppins-400.ttf') format('truetype');font-weight:400;font-display:block}
+@font-face{font-family:'Poppins';src:url('./fonts/Poppins-500.ttf') format('truetype');font-weight:500;font-display:block}
+@font-face{font-family:'Poppins';src:url('./fonts/Poppins-600.ttf') format('truetype');font-weight:600;font-display:block}
+@font-face{font-family:'Poppins';src:url('./fonts/Poppins-700.ttf') format('truetype');font-weight:700;font-display:block}
+
+:root{
+  --teal:#458787;
+  --teal-deep:#356b6b;
+  --accent:#3a6f6f;
+  --green:#5d9c7e;
+  --teal-light:#8bb8b8;
+  --teal-wash:#eef4f4;
+  --paper:#ffffff;
+  --ink:#122a2a;
+  --ink-soft:#3c5a5a;
+  --ink-mute:#6f8787;
+  --hair:rgba(69,135,135,.24);
+  --hair-soft:rgba(69,135,135,.13);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+@page{size:A4;margin:0}
+
+html,body{
+  background:#8f8f8f;
+  font-family:'Poppins',sans-serif;
+  color:var(--ink);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  text-rendering:geometricPrecision;font-kerning:normal;
+}
+
+.page{
+  position:relative;width:210mm;height:297mm;
+  background:var(--paper);overflow:hidden;
+  page-break-after:always;break-after:page;
+  margin:0 auto 8mm;
+}
+.page:last-child{page-break-after:auto;break-after:auto;margin-bottom:0}
+@media print{html,body{background:#fff}.page{margin:0}}
+
+/* ══════════════════════════ COVER ══════════════════════════ */
+.cover{background:var(--teal);color:#fff;position:relative;overflow:hidden}
+.cover__grid{
+  position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 15mm),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 15mm);
+}
+.cover__glow{
+  position:absolute;left:-20%;bottom:-34%;width:130%;height:80%;
+  background:radial-gradient(ellipse at 32% 100%,rgba(255,255,255,.17) 0%,rgba(255,255,255,0) 64%);
+}
+.cover__shade{
+  position:absolute;inset:0;
+  background:linear-gradient(178deg,rgba(18,54,54,.34) 0%,rgba(18,54,54,0) 32%,rgba(18,54,54,0) 58%,rgba(18,54,54,.44) 100%);
+}
+.cover__arc,.cover__arc2,.cover__arc3{
+  position:absolute;border-radius:50%;pointer-events:none;
+}
+.cover__arc{right:-56mm;top:-48mm;width:186mm;height:186mm;border:1px solid rgba(255,255,255,.15)}
+.cover__arc2{right:-28mm;top:-20mm;width:186mm;height:186mm;border:1px solid rgba(255,255,255,.10)}
+.cover__arc3{right:0mm;top:8mm;width:186mm;height:186mm;border:1px solid rgba(255,255,255,.065)}
+
+.cover__inner{
+  position:relative;z-index:3;height:100%;
+  padding:15mm 16mm 13mm;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+
+/* top lockup */
+.cover__top{display:flex;align-items:flex-start;justify-content:space-between;gap:8mm}
+.cover__lock{display:flex;align-items:center;gap:3.6mm}
+.cover__flame{height:16mm;width:auto;display:block}
+.cover__church{
+  font-family:'Montserrat',sans-serif;
+  font-size:6.5pt;font-weight:600;letter-spacing:.20em;text-transform:uppercase;
+  line-height:1.8;color:rgba(255,255,255,.86);
+}
+.cover__church b{font-weight:800;color:#fff}
+.cover__tag{
+  text-align:right;
+  font-family:'Montserrat',sans-serif;
+  font-size:7pt;font-weight:700;letter-spacing:.34em;text-transform:uppercase;
+  color:rgba(255,255,255,.9);
+  padding-top:1.6mm;
+  white-space:nowrap;
+}
+
+/* middle block */
+.cover__mid{display:flex;flex-direction:column;padding-bottom:2mm}
+.cover__series{
+  align-self:flex-start;
+  display:inline-flex;align-items:center;gap:4.2mm;
+  font-family:'Montserrat',sans-serif;
+  font-size:7.4pt;font-weight:600;letter-spacing:.30em;text-transform:uppercase;
+  color:#fff;
+  border:1px solid rgba(255,255,255,.42);
+  border-radius:999px;padding:1.9mm 5.6mm 1.7mm;
+  margin-bottom:9mm;
+}
+.cover__series .lbl{
+  font-weight:800;letter-spacing:.34em;color:rgba(255,255,255,.58);
+}
+.cover__series .sep{
+  flex:0 0 auto;display:block;width:1px;height:3.6mm;
+  background:rgba(255,255,255,.38);
+}
+.cover__title{
+  font-family:'Montserrat',sans-serif;
+  font-weight:900;font-size:43pt;line-height:.98;
+  letter-spacing:-.024em;text-transform:uppercase;color:#fff;
+  max-width:158mm;
+}
+.cover__title span{display:block}
+.cover__title .l2{color:rgba(255,255,255,.85)}
+.cover__rule{width:36mm;height:2.8pt;background:#fff;margin:10mm 0 6.5mm;opacity:.94}
+.cover__key{
+  font-family:'Montserrat',sans-serif;
+  font-size:10pt;font-weight:700;letter-spacing:.26em;text-transform:uppercase;
+  color:#fff;
+}
+.cover__keysub{
+  font-family:'Poppins',sans-serif;
+  font-size:9.4pt;font-weight:300;letter-spacing:.05em;
+  color:rgba(255,255,255,.76);margin-top:3mm;
+}
+
+/* contents strip */
+.cover__toc{
+  margin-top:12mm;padding-top:6mm;
+  border-top:1px solid rgba(255,255,255,.32);
+}
+.cover__toc h4{
+  font-family:'Montserrat',sans-serif;
+  font-size:6.4pt;font-weight:700;letter-spacing:.30em;text-transform:uppercase;
+  color:rgba(255,255,255,.72);margin-bottom:4mm;
+}
+.cover__toc ol{
+  list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:3.2mm 10mm;
+}
+.cover__toc li{
+  display:flex;gap:3.4mm;align-items:baseline;
+  font-family:'Poppins',sans-serif;
+  font-size:9pt;font-weight:400;color:rgba(255,255,255,.94);
+}
+.cover__toc li i{
+  font-family:'Montserrat',sans-serif;font-style:normal;
+  font-size:7pt;font-weight:800;letter-spacing:.06em;
+  color:rgba(255,255,255,.68);
+}
+
+/* footer */
+.cover__foot{
+  border-top:1px solid rgba(255,255,255,.30);padding-top:5.4mm;
+  display:grid;grid-template-columns:1.2fr 1.3fr .8fr;gap:6mm;
+}
+.cover__foot div{font-size:6.8pt;line-height:1.75;color:rgba(255,255,255,.86);letter-spacing:.03em}
+.cover__foot h4{
+  font-family:'Montserrat',sans-serif;
+  font-size:6.3pt;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+  color:#fff;margin-bottom:2mm;
+}
+.cover__foot .r{text-align:right}
+
+/* ═══════════════════════ CONTENT PAGES ═══════════════════════ */
+.sheet{
+  height:297mm;padding:14mm 15mm 12mm;
+  display:flex;flex-direction:column;background:var(--paper);
+}
+
+/* running header */
+.rh{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6mm;
+  padding-bottom:3.6mm;border-bottom:1px solid var(--hair);margin-bottom:7.5mm;
+}
+.rh__l{display:flex;align-items:center;gap:2.8mm}
+.rh__mark{width:2.6mm;height:2.6mm;background:var(--teal);display:block}
+.rh__series{
+  font-family:'Montserrat',sans-serif;
+  font-size:7.2pt;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:var(--teal);
+}
+.rh__r{
+  font-family:'Poppins',sans-serif;
+  font-size:7.2pt;font-weight:400;letter-spacing:.10em;text-transform:uppercase;color:var(--ink-mute);
+}
+
+/* footer */
+.pf{
+  flex:0 0 auto;margin-top:auto;padding-top:4.4mm;border-top:1px solid var(--hair);
+  display:flex;align-items:center;justify-content:space-between;gap:6mm;
+}
+.pf span{
+  font-family:'Montserrat',sans-serif;
+  font-size:6.4pt;font-weight:600;letter-spacing:.20em;text-transform:uppercase;color:var(--ink-mute);
+}
+.pf .pf__pg{color:var(--teal);font-weight:700;letter-spacing:.14em}
+
+/* body — distributes remaining space between logical groups */
+.body{
+  flex:1 1 auto;min-height:0;padding-bottom:6mm;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.grp{flex:0 0 auto}
+
+/* eyebrow */
+.eyebrow{
+  display:flex;align-items:center;gap:3.2mm;
+  font-family:'Montserrat',sans-serif;
+  font-size:7.6pt;font-weight:700;letter-spacing:.34em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:5mm;
+}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--hair)}
+
+/* headings */
+h1.pt{
+  font-family:'Montserrat',sans-serif;
+  font-size:27pt;font-weight:900;line-height:1.05;letter-spacing:-.020em;
+  color:var(--ink);text-transform:uppercase;margin-bottom:5mm;
+}
+h1.pt em{font-style:normal;color:var(--teal)}
+.lede{
+  font-family:'Poppins',sans-serif;
+  font-size:12.4pt;font-weight:300;line-height:1.6;color:var(--ink-soft);
+  padding-left:5mm;border-left:2.4pt solid var(--teal-light);margin-bottom:6.4mm;
+}
+
+p{font-size:11.2pt;line-height:1.76;color:var(--ink-soft);font-weight:400;margin-bottom:4mm}
+p:last-child{margin-bottom:0}
+p strong{font-weight:600;color:var(--ink)}
+
+/* pull quote */
+.pull{
+  background:var(--teal-wash);border-left:3.4pt solid var(--teal);
+  padding:6mm 7mm;margin:5.6mm 0;
+}
+.pull__q{font-family:'Poppins',sans-serif;font-size:12.2pt;font-weight:300;line-height:1.62;color:var(--accent)}
+.pull__src{
+  font-family:'Montserrat',sans-serif;
+  font-size:7.4pt;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+  color:var(--teal);margin-top:3.6mm;
+}
+
+/* numbered block */
+.block{display:flex;gap:5.4mm;margin-bottom:6.2mm;break-inside:avoid}
+.block:last-child{margin-bottom:0}
+.block__n{
+  flex:0 0 auto;width:10mm;height:10mm;border:1.5pt solid var(--teal);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Montserrat',sans-serif;font-size:11pt;font-weight:800;color:var(--teal);line-height:1;
+}
+.block__n--fill{background:var(--teal);color:#fff;border-color:var(--teal)}
+.block__body{flex:1;min-width:0}
+.block__t{
+  font-family:'Montserrat',sans-serif;
+  font-size:12.6pt;font-weight:800;line-height:1.26;letter-spacing:-.006em;
+  color:var(--ink);margin-bottom:2mm;
+}
+.block__ref{
+  display:block;font-family:'Montserrat',sans-serif;
+  font-size:7.6pt;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:3mm;
+}
+.block__body p{font-size:11pt;line-height:1.72;margin-bottom:2.8mm}
+
+/* lists */
+ul.dash,ul.tick{list-style:none;margin:3mm 0 3.6mm}
+ul.dash li,ul.tick li{
+  position:relative;padding-left:6.6mm;
+  font-size:11pt;line-height:1.72;color:var(--ink-soft);margin-bottom:2.2mm;
+}
+ul.dash li::before{
+  content:"";position:absolute;left:.4mm;top:3mm;width:3.6mm;height:1.4pt;background:var(--teal);
+}
+ul.tick li::before{
+  content:"";position:absolute;left:0;top:2.5mm;width:3.3mm;height:3.3mm;border:1.2pt solid var(--teal);
+}
+
+/* callout */
+.callout{background:var(--teal);color:#fff;padding:6.2mm 7.2mm;margin-top:6mm}
+.callout p{
+  color:rgba(255,255,255,.96);font-family:'Poppins',sans-serif;
+  font-size:12pt;font-weight:400;line-height:1.68;margin:0;
+}
+
+/* principles panel */
+.panel{border:1px solid var(--hair);background:#fbfcfc;padding:6mm 6.8mm 5.6mm;margin:4mm 0 4.8mm}
+.panel__t{
+  font-family:'Montserrat',sans-serif;
+  font-size:8.6pt;font-weight:800;letter-spacing:.18em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:4.2mm;
+}
+.panel__grid{display:grid;grid-template-columns:1fr 1fr;gap:3mm 8mm}
+.panel__item{
+  display:flex;align-items:flex-start;gap:3mm;
+  font-size:10.8pt;line-height:1.5;color:var(--ink-soft);
+}
+.panel__box{flex:0 0 auto;width:3.5mm;height:3.5mm;border:1.2pt solid var(--teal);margin-top:1.2mm}
+
+/* practical rows */
+.act{display:flex;gap:5.4mm;padding:5.4mm 0;border-bottom:1px solid var(--hair-soft);break-inside:avoid}
+.act:last-child{border-bottom:0;padding-bottom:0}
+.act__n{
+  flex:0 0 auto;width:9.4mm;height:9.4mm;background:var(--teal);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Montserrat',sans-serif;font-size:10.6pt;font-weight:800;line-height:1;
+}
+.act__t{font-family:'Montserrat',sans-serif;font-size:12.2pt;font-weight:800;color:var(--ink);margin-bottom:1.8mm;line-height:1.26}
+.act__b{font-size:11pt;line-height:1.72;color:var(--ink-soft)}
+
+/* next-step fill-in */
+.next{
+  border:1px solid var(--teal);padding:6mm 7mm 6.4mm;margin-top:6mm;
+  background:var(--teal-wash);
+}
+.next__t{
+  font-family:'Montserrat',sans-serif;
+  font-size:8.4pt;font-weight:800;letter-spacing:.20em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:5mm;
+}
+.next__row{display:flex;align-items:baseline;gap:3.4mm;margin-bottom:4.6mm}
+.next__row:last-child{margin-bottom:0}
+.next__lbl{
+  flex:0 0 auto;font-family:'Montserrat',sans-serif;
+  font-size:7.4pt;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-mute);padding-top:.4mm;
+}
+.next__fill{flex:1;border-bottom:1px dotted rgba(69,135,135,.55);height:6.6mm}
+
+/* discussion questions */
+.q{display:flex;gap:5.4mm;padding-top:3.8mm;break-inside:avoid}
+.q__n{
+  flex:0 0 auto;width:8.2mm;height:8.2mm;border-radius:50%;border:1.5pt solid var(--teal);
+  color:var(--teal);display:flex;align-items:center;justify-content:center;
+  font-family:'Montserrat',sans-serif;font-size:9.4pt;font-weight:800;line-height:1;
+}
+.q__b{flex:1;min-width:0}
+.q__t{font-family:'Poppins',sans-serif;font-size:11.4pt;font-weight:500;line-height:1.56;color:var(--ink);margin-bottom:2.8mm}
+.q__lines i{display:block;height:6.2mm;border-bottom:1px dotted rgba(69,135,135,.45)}
+
+/* prayer */
+.prayer{background:var(--teal-wash);border-top:2.8pt solid var(--teal);padding:6.6mm 7.6mm}
+.prayer p{font-family:'Poppins',sans-serif;font-size:11pt;font-weight:300;line-height:1.74;color:var(--accent);margin-bottom:3.2mm}
+.prayer p:last-child{margin-bottom:0}
+.prayer .amen{
+  font-family:'Montserrat',sans-serif;font-size:8.2pt;font-weight:700;
+  letter-spacing:.30em;text-transform:uppercase;color:var(--teal);margin-top:3.8mm;
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════ 01 — COVER ══════════════════════════ -->
+<section class="page cover">
+  <div class="cover__grid"></div>
+  <div class="cover__arc"></div><div class="cover__arc2"></div><div class="cover__arc3"></div>
+  <div class="cover__glow"></div><div class="cover__shade"></div>
+
+  <div class="cover__inner">
+
+    <div class="cover__top">
+      <div class="cover__lock">
+        <img class="cover__flame" src="./nbcfc-mark-white.png" alt="">
+        <div class="cover__church">
+          <b>New Beginnings</b><br>Christian Family Church
+        </div>
+      </div>
+      <div class="cover__tag">Discussion Guide</div>
+    </div>
+
+    <div class="cover__mid">
+      <div class="cover__series">
+        <span class="lbl">Series</span><span class="sep"></span><span>Faith, Money, Legacy</span>
+      </div>
+
+      <h1 class="cover__title">
+        <span>A Biblical</span>
+        <span class="l2">Framework</span>
+        <span>for Wealth</span>
+      </h1>
+
+      <div class="cover__rule"></div>
+      <div class="cover__key">1 Timothy 6:10 &nbsp;&middot;&nbsp; NIV</div>
+      <div class="cover__keysub">Money is not a trophy, a target or a toy. Money is a tool.</div>
+
+      <div class="cover__toc">
+        <h4>In This Guide</h4>
+        <ol>
+          <li><i>01</i> Money Is a Tool, Not a Trophy</li>
+          <li><i>02</i> Three Decisions You Must Make</li>
+          <li><i>03</i> The Biblical Framework</li>
+          <li><i>04</i> Make It Practical &amp; Talk About It</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="cover__foot">
+      <div><h4>Sunday Services</h4>8:30 AM &middot; 10:30 AM<br>5:00 PM</div>
+      <div><h4>Find Us</h4>5 Huckleberry Road<br>Freeway Park, Boksburg</div>
+      <div class="r"><h4>Online</h4>nbcfc.co.za</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ══════════════════════ 02 — OPENING THOUGHT ══════════════════════ -->
+<section class="page">
+  <div class="sheet">
+    <header class="rh">
+      <div class="rh__l"><span class="rh__mark"></span><span class="rh__series">Faith, Money, Legacy Series</span></div>
+      <div class="rh__r">A Biblical Framework for Wealth</div>
+    </header>
+
+    <div class="body">
+      <div class="grp">
+        <div class="eyebrow">Opening Thought</div>
+        <h1 class="pt">Money Is a <em>Tool</em>,<br>Not a Trophy</h1>
+        <p class="lede">Let me begin with a question: is money evil, or is it the root of all evil?</p>
+      </div>
+
+      <div class="grp">
+        <p>1 Timothy 6:10 (NIV) says that the <strong>love</strong> of money is a root of all kinds of evil. So money itself is not evil. It is when we love money more than anything else that evil begins to rule and reign in our lives.</p>
+        <p>Money is a magnifier. It reveals what is already there. If you are generous before you have a lot of money, you will be more generous once you have it.</p>
+        <p>Many believers have built a belief that being wealthy is demonic and being poor is holy. That is not God&rsquo;s plan. God&rsquo;s plan is not for us to run away from money, but to use money for His glory. Money is not a trophy, it is not a target, and it is not a toy. <strong>Money is a tool.</strong></p>
+      </div>
+
+      <div class="grp">
+        <div class="pull">
+          <div class="pull__q">The thief comes to steal, kill and destroy. But Jesus came so that we may have life, and have it more abundantly.</div>
+          <div class="pull__src">John 10:10 &middot; NKJV</div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <p>I refuse to believe that it is the devil who makes people prosperous and God who makes people poor. Why would anyone want to serve God if the devil could make you rich and God could make you poor?</p>
+        <p>Before we go any further, there are a few decisions you must make to become wealthy.</p>
+        <div class="callout">
+          <p>If we want God-sized results in our lives and in our money, we need to look at God&rsquo;s way for creating wealth and living life.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="pf">
+      <span>New Beginnings Christian Family Church</span>
+      <span class="pf__pg">Page 02 / 08</span>
+    </footer>
+  </div>
+</section>
+
+<!-- ══════════════════════ 03 — THREE DECISIONS ══════════════════════ -->
+<section class="page">
+  <div class="sheet">
+    <header class="rh">
+      <div class="rh__l"><span class="rh__mark"></span><span class="rh__series">Faith, Money, Legacy Series</span></div>
+      <div class="rh__r">A Biblical Framework for Wealth</div>
+    </header>
+
+    <div class="body">
+      <div class="grp">
+        <div class="eyebrow">Before You Begin</div>
+        <h1 class="pt">Three Decisions<br>You Must <em>Make</em></h1>
+        <p class="lede">These are not financial decisions. They are heart decisions &mdash; and everything else flows from them.</p>
+      </div>
+
+      <div class="grp">
+        <div class="block">
+          <div class="block__n block__n--fill">1</div>
+          <div class="block__body">
+            <div class="block__t">Decide in your heart that God wants you prosperous, successful and rich.</div>
+            <span class="block__ref">2 Corinthians 8:9 &middot; NIV</span>
+            <p>Poverty is not humility, and prosperity is not greed. Settle it in your heart first, because your belief will always shape your behaviour. God is not reluctant to bless you. He is waiting for you to agree with Him.</p>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block__n block__n--fill">2</div>
+          <div class="block__body">
+            <div class="block__t">Decide that God owns it all.</div>
+            <p>God owns the wealth, and you are managing it. Some of us believe God only owns the ten percent tithe, but He actually owns it all. It is easier to give away something you are not emotionally attached to. Too many believers are emotionally attached to their money, and that is why they struggle to give.</p>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block__n block__n--fill">3</div>
+          <div class="block__body">
+            <div class="block__t">Decide to change your circle.</div>
+            <p>Be careful who you hang around with. You will talk like, dress like, and earn what your community earns. If you only hang around broke people, guess who is next.</p>
+            <p>Outreach is a different story, because we reach people for Jesus. But surround yourself with friends and mentors who are doing bigger things than you. You will not be able to help others if you are drowning yourself. As Margaret Thatcher put it, no one would have remembered the good Samaritan if he had no money.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="callout">
+          <p>These are heart decisions, not bank decisions. Make them first, and the numbers will follow.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="pf">
+      <span>New Beginnings Christian Family Church</span>
+      <span class="pf__pg">Page 03 / 08</span>
+    </footer>
+  </div>
+</section>
+
+<!-- ═══════════════ 04 — FRAMEWORK 01 (HOUSEHOLD) ═══════════════ -->
+<section class="page">
+  <div class="sheet">
+    <header class="rh">
+      <div class="rh__l"><span class="rh__mark"></span><span class="rh__series">The Biblical Framework</span></div>
+      <div class="rh__r">Part One</div>
+    </header>
+
+    <div class="body">
+      <div class="grp">
+        <div class="eyebrow">The Framework &middot; Part One</div>
+        <h1 class="pt">Take Care of Your<br><em>Household</em> First</h1>
+      </div>
+
+      <div class="grp">
+        <div class="block">
+          <div class="block__n block__n--fill">01</div>
+          <div class="block__body">
+            <span class="block__ref">1 Timothy 5:8 &middot; NIV</span>
+            <p>It is biblical to take care of your household first. Never believe the lie that God is angry with you for taking care of your household &mdash; or for not giving into an offering because you took care of your house first.</p>
+            <p>However, this is not where God wants you to stay financially. He said to look after your household first, but not only. There is another level in God where He prospers you to a place where you can bless multiple families. That is where God wants to take you.</p>
+            <p>Genesis 12:3 says that all the peoples of the world will be blessed through you. <strong>Abraham looked after 300 families.</strong></p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel__t">Basic Financial Principles to Move to That Level</div>
+          <div class="panel__grid">
+            <div class="panel__item"><span class="panel__box"></span>Get out of debt</div>
+            <div class="panel__item"><span class="panel__box"></span>Get on a budget</div>
+            <div class="panel__item"><span class="panel__box"></span>Save and invest money</div>
+            <div class="panel__item"><span class="panel__box"></span>Live on less than you make</div>
+            <div class="panel__item"><span class="panel__box"></span>Give and be a blessing</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <p>The more you do this, the more <strong>margin</strong> you create. Margin is the breathing room between you and your limits. Some of us have no breathing room, and that is why we cannot be generous &mdash; not because we do not want to, but because we cannot.</p>
+        <p>You need to make a strong decision that you are done with debt, lack, poverty and insufficiency. Develop a serious anger towards your debts, because you will never get out of a place you are comfortable living in.</p>
+      </div>
+    </div>
+
+    <footer class="pf">
+      <span>New Beginnings Christian Family Church</span>
+      <span class="pf__pg">Page 04 / 08</span>
+    </footer>
+  </div>
+</section>
+
+<!-- ═══════════ 05 — FRAMEWORK 02 & 03 (VISION, LEGACY) ═══════════ -->
+<section class="page">
+  <div class="sheet">
+    <header class="rh">
+      <div class="rh__l"><span class="rh__mark"></span><span class="rh__series">The Biblical Framework</span></div>
+      <div class="rh__r">Part Two</div>
+    </header>
+
+    <div class="body">
+      <div class="grp">
+        <div class="eyebrow">The Framework &middot; Part Two</div>
+
+        <div class="block">
+          <div class="block__n block__n--fill">02</div>
+          <div class="block__body">
+            <div class="block__t">Get a vision for your finances.</div>
+            <span class="block__ref">Proverbs 29:18 &middot; KJV</span>
+            <p>The problem most of us have is that we are living life with an &ldquo;at least&rdquo; mindset. With no vision for your finances, you will perish financially. With no vision for your marriage, your marriage will eventually perish. With no vision for your business or job, it will eventually perish.</p>
+            <p>What is your vision for yourself? What is your vision for your savings and investments? What is your vision for your church? What is your vision for your family? Do you have a vision for yourself ten years from now? It is not faith to live hand to mouth.</p>
+            <p>Proverbs 21:20 (TLB). Saving is faith, because you are telling your present money where you want your future money to be spent.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="block">
+          <div class="block__n block__n--fill">03</div>
+          <div class="block__body">
+            <div class="block__t">Create a legacy.</div>
+            <span class="block__ref">Proverbs 13:22 &middot; NIV</span>
+            <p>It is biblical to create generational wealth. Have you asked what your legacy is going to look like? What should you do to change your family for generations to come?</p>
+            <ul class="dash">
+              <li>You cannot create generational wealth if you keep creating more and more debt.</li>
+              <li>You cannot create generational wealth if you have no savings or investments.</li>
+              <li>You cannot create a kingdom legacy if you have no money to give.</li>
+            </ul>
+            <p>You can never leave a legacy that outlasts you if you have nothing to give. <strong>Wealth is a blessing, but most of all it is a responsibility.</strong></p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <p>Here is what you need to ask today. Why should God bless me financially? What would happen if all your needs are met? Who else would benefit? How much would God&rsquo;s kingdom benefit? Would your family lineage change if God blessed you, or would it all just go to one person?</p>
+      </div>
+    </div>
+
+    <footer class="pf">
+      <span>New Beginnings Christian Family Church</span>
+      <span class="pf__pg">Page 05 / 08</span>
+    </footer>
+  </div>
+</section>
+
+<!-- ══════════ 06 — FRAMEWORK 04 (GENEROSITY) + CLOSING ══════════ -->
+<section class="page">
+  <div class="sheet">
+    <header class="rh">
+      <div class="rh__l"><span class="rh__mark"></span><span class="rh__series">The Biblical Framework</span></div>
+      <div class="rh__r">Part Three</div>
+    </header>
+
+    <div class="body">
+      <div class="grp">
+        <div class="eyebrow">The Framework &middot; Part Three</div>
+
+        <div class="block">
+          <div class="block__n block__n--fill">04</div>
+          <div class="block__body">
+            <div class="block__t">Practice generosity.</div>
+            <span class="block__ref">Proverbs 11:24 &middot; MSG</span>
+            <p>Your wealth must be used for the glory of God. Other than meeting your needs and creating pleasant experiences, the greatest thing your wealth can do is preach the gospel for generations to come.</p>
+            <p>Your wealth gets used to build churches, fund crusades and bless people. It blesses a waiter with a large tip, a family member with groceries for a month, or orphans at Christmas.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="pull">
+          <div class="pull__q">How will we feed the poor, clothe the naked, or preach the gospel without finances?</div>
+          <div class="pull__src">2 Corinthians 9:7 &middot; AMP</div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <p>We cannot even obey the basic commands of Christ without prosperity. As a Christian it would not make sense to bash prosperity, because how will we feed the poor, clothe the naked, or preach the gospel without finances?</p>
+        <p>But I want to encourage you with this: <strong>start where you are.</strong> You will not be generous with a lot if you are stingy with a little.</p>
+      </div>
+
+      <div class="grp">
+        <div class="callout">
+          <p>Family, here is the guarantee. If you follow the Designer&rsquo;s way of handling money, you will start to see God-sized results in your life. Look after your family, get a vision for your money, start creating a legacy, and practice generosity wherever you go.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="pf">
+      <span>New Beginnings Christian Family Church</span>
+      <span class="pf__pg">Page 06 / 08</span>
+    </footer>
+  </div>
+</section>
+
+<!-- ═══════════════════ 07 — MAKE IT PRACTICAL ═══════════════════ -->
+<section class="page">
+  <div class="sheet">
+    <header class="rh">
+      <div class="rh__l"><span class="rh__mark"></span><span class="rh__series">Make It Practical</span></div>
+      <div class="rh__r">Four Moves This Week</div>
+    </header>
+
+    <div class="body">
+      <div class="grp">
+        <div class="eyebrow">Make It Practical</div>
+        <h1 class="pt">Four Moves<br>This <em>Week</em></h1>
+        <p class="lede">Teaching becomes transformation at the point of action. Choose one move below and do it before Sunday.</p>
+      </div>
+
+      <div class="grp">
+        <div class="act">
+          <div class="act__n">1</div>
+          <div>
+            <div class="act__t">Look after your household first.</div>
+            <div class="act__b">If you are carrying debt, decide today that you are done with it. Write down the number and make a plan to attack it.</div>
+          </div>
+        </div>
+
+        <div class="act">
+          <div class="act__n">2</div>
+          <div>
+            <div class="act__t">Get a vision for your finances.</div>
+            <div class="act__b">Write down where you want to be in ten years and what you are saving towards. An &ldquo;at least&rdquo; mindset will keep you exactly where you are.</div>
+          </div>
+        </div>
+
+        <div class="act">
+          <div class="act__n">3</div>
+          <div>
+            <div class="act__t">Change your circle.</div>
+            <div class="act__b">Be careful who you spend your time with. You will talk like, dress like, and earn what your community earns. Surround yourself with friends and mentors who are doing bigger things than you.</div>
+          </div>
+        </div>
+
+        <div class="act">
+          <div class="act__n">4</div>
+          <div>
+            <div class="act__t">Start where you are with generosity.</div>
+            <div class="act__b">Give something this week, even if it is small. You will not be generous with a lot if you are stingy with a little.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="next">
+          <div class="next__t">My Next Step</div>
+          <div class="next__row">
+            <span class="next__lbl">The move</span>
+            <span class="next__fill"></span>
+          </div>
+          <div class="next__row">
+            <span class="next__lbl">Done by</span>
+            <span class="next__fill"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="pf">
+      <span>New Beginnings Christian Family Church</span>
+      <span class="pf__pg">Page 07 / 08</span>
+    </footer>
+  </div>
+</section>
+
+<!-- ══════════════ 08 — TALK ABOUT IT + PRAYER ══════════════ -->
+<section class="page">
+  <div class="sheet">
+    <header class="rh">
+      <div class="rh__l"><span class="rh__mark"></span><span class="rh__series">Talk About It</span></div>
+      <div class="rh__r">Small Group &amp; Personal Reflection</div>
+    </header>
+
+    <div class="body">
+      <div class="grp">
+        <div class="eyebrow">Talk About It</div>
+        <h1 class="pt">Questions for<br>Your <em>Group</em></h1>
+      </div>
+
+      <div class="grp">
+        <div class="q">
+          <div class="q__n">1</div>
+          <div class="q__b">
+            <div class="q__t">What does it mean to you that money is a tool and not a trophy?</div>
+            <div class="q__lines"><i></i><i></i></div>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="q__n">2</div>
+          <div class="q__b">
+            <div class="q__t">Where have you believed that being poor is holy and being wealthy is wrong? How does that change when you read 1 Timothy 6:10?</div>
+            <div class="q__lines"><i></i><i></i></div>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="q__n">3</div>
+          <div class="q__b">
+            <div class="q__t">Who is in your circle? How have the people around you shaped what you believe about money?</div>
+            <div class="q__lines"><i></i><i></i></div>
+          </div>
+        </div>
+
+        <div class="q">
+          <div class="q__n">4</div>
+          <div class="q__b">
+            <div class="q__t">What is one area of your finances where you need a vision this week?</div>
+            <div class="q__lines"><i></i><i></i></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="eyebrow" style="margin-top:4mm">Prayer</div>
+        <div class="prayer">
+          <p>Lord, thank You for Your goodness and for every provision You have placed in our hands. Thank You that money is a tool You have given us to build Your kingdom, and not a trophy to chase. Forgive us for the ways we have loved money more than we love You.</p>
+          <p>Help us to take care of our households, to get out of debt, to make a plan, and to build something that outlasts us. Give us a vision for our finances and the courage to follow Your way of handling money. Make us generous people, starting where we are.</p>
+          <p>We trust You with every opportunity, challenge and decision. In Jesus&rsquo; name.</p>
+          <div class="amen">Amen</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="pf">
+      <span>New Beginnings Christian Family Church</span>
+      <span class="pf__pg">Page 08 / 08</span>
+    </footer>
+  </div>
+</section>
+
+</body>
+</html>

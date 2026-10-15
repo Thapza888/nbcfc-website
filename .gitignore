@@ -42,3 +42,6 @@ next-env.d.ts
 .env*.local
 .env*
 .dev-server.log
+
+# Local scratch
+.tmp-shots/
