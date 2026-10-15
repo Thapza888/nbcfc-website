@@ -157,7 +157,9 @@ export default function LatestMessage() {
               </span>
             </div>
 
-            <h3 className="latest-sermon-card__title">{sermonTitle || rawTitle}</h3>
+            {/* h2, not h3 — this sits directly under the page h1 on /resources
+                and /, so an h3 here skipped a level and broke the outline. */}
+            <h2 className="latest-sermon-card__title">{sermonTitle || rawTitle}</h2>
 
             {description && (
               <p className="latest-sermon-card__description">{description}</p>

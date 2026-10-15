@@ -1,6 +1,9 @@
 'use client';
 
 import React, { useEffect, useRef, useState, useCallback } from 'react';
+/* Aliased: this file also uses the global `Image` constructor for thumbnail
+   preloading (useBestThumbnail). A bare `import Image` shadows it. */
+import NextImage from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Play, Clock, User, X, Youtube } from 'lucide-react';
 import LatestMessage from '../../components/LatestMessage/LatestMessage';
@@ -20,6 +23,18 @@ const cardReveal = {
   initial: { opacity: 0, y: 24 },
   animate: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
 };
+
+/* The 3D tilt writes an inline transform, which beats any CSS rule — so it
+   cannot be switched off from a media query. Gate it here instead: pointer
+   devices only, and never under reduced-motion. Touch and reduced-motion
+   users get the plain CSS lift from the stylesheet. */
+function canTilt() {
+  if (typeof window === 'undefined' || !window.matchMedia) return false;
+  return (
+    window.matchMedia('(hover: hover) and (pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  );
+}
 
 /* ─── Scheduled release card ─── */
 function ScheduledCard({ releaseDate, pdfPath, title, description, downloadLabel, onMouseMove, onMouseLeave, thumbnail, thumbPosition = 'center', thumbAspect }) {
@@ -71,10 +86,12 @@ function ScheduledCard({ releaseDate, pdfPath, title, description, downloadLabel
           <>
             <h3 className="res-card__title">{title}</h3>
             <p className="res-card__desc">{description}</p>
-            <a href={pdfPath} className="res-card__link" download>
-              {downloadLabel}
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-            </a>
+            <div className="res-card__actions">
+              <a href={pdfPath} className="res-card__link" download>
+                {downloadLabel}
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+            </div>
           </>
         ) : (
           <>
@@ -83,10 +100,12 @@ function ScheduledCard({ releaseDate, pdfPath, title, description, downloadLabel
               <p className="res-card__scheduled-label">FIND NOTES ON SUNDAY</p>
               <p className="res-card__scheduled-date">{day} — {time}</p>
             </div>
-            <button className="res-card__link res-card__link--locked" disabled>
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
-              Available {day}
-            </button>
+            <div className="res-card__actions">
+              <button className="res-card__link res-card__link--locked" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+                Available {day}
+              </button>
+            </div>
           </>
         )}
       </div>
@@ -236,6 +255,7 @@ export default function Resources() {
 
   // 3D tilt + mouse spotlight for cards
   const handleCardMouseMove = useCallback((e) => {
+    if (!canTilt()) return;
     const card = e.currentTarget;
     const rect = card.getBoundingClientRect();
     const x = e.clientX - rect.left;
@@ -256,6 +276,7 @@ export default function Resources() {
 
   // Modal mouse tilt
   const handleModalMouseMove = useCallback((e) => {
+    if (!canTilt()) return;
     const modal = e.currentTarget;
     const rect = modal.getBoundingClientRect();
     const x = e.clientX - rect.left;
@@ -276,7 +297,17 @@ export default function Resources() {
 
       {/* ═══ HERO ═══ */}
       <section className="res-hero">
-        <div className="res-hero__img" style={{ backgroundImage: `url(${HERO_BG})` }} aria-hidden="true" />
+        {/* Optimised poster behind the video — this is what reduced-motion
+            users see, since the video is hidden under that preference. */}
+        <NextImage
+          src={HERO_BG}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="res-hero__img"
+          aria-hidden="true"
+        />
         <video
           className="res-hero__video"
           src="/res-hero.mp4"
@@ -377,18 +408,20 @@ export default function Resources() {
               <div className="res-card__body">
                 <h3 className="res-card__title">Soul Winning Script</h3>
                 <p className="res-card__desc">A simple, Spirit-led guide to confidently share the gospel in everyday conversations and outreach.</p>
-                <a href="/Soul%20winning%20script.pdf" className="res-card__link" download>
-                  Get the Script
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                </a>
-                <button
-                  type="button"
-                  className="res-card__secondary"
-                  onClick={scrollToEvangelize}
-                >
-                  <Play size={13} fill="currentColor" />
-                  Watch How to Evangelize
-                </button>
+                <div className="res-card__actions">
+                  <a href="/Soul%20winning%20script.pdf" className="res-card__link" download>
+                    Get the Script
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+                  </a>
+                  <button
+                    type="button"
+                    className="res-card__secondary"
+                    onClick={scrollToEvangelize}
+                  >
+                    <Play size={13} fill="currentColor" />
+                    Watch How to Evangelize
+                  </button>
+                </div>
               </div>
             </div>
             )}
@@ -418,15 +451,17 @@ export default function Resources() {
               <div className="res-card__body">
                 <h3 className="res-card__title">Digital Invites</h3>
                 <p className="res-card__desc">Share a welcome video or beautiful invite card with friends and family.</p>
-                <div className="res-card__btns">
-                  <button type="button" className="res-card__btn" onClick={() => setShowImageModal(true)}>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
-                    Invite Card
-                  </button>
-                  <button type="button" className="res-card__btn res-card__btn--solid" onClick={() => setShowVideoModal(true)}>
-                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
-                    Watch Video
-                  </button>
+                <div className="res-card__actions">
+                  <div className="res-card__btns">
+                    <button type="button" className="res-card__btn" onClick={() => setShowImageModal(true)}>
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                      Invite Card
+                    </button>
+                    <button type="button" className="res-card__btn res-card__btn--solid" onClick={() => setShowVideoModal(true)}>
+                      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+                      Watch Video
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
