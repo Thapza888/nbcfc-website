@@ -337,15 +337,15 @@ export default function Resources() {
 
           <div className="res-cards__grid">
 
-            {/* Discussion Guide — The Unmerited Favor of God (Romans 5:1–2) — unlocks Sunday 11 Oct 2026, 7:00 AM */}
+            {/* Discussion Guide — A Biblical Framework for Wealth (1 Timothy 6:10) — unlocks Sunday 18 Oct 2026, 7:00 AM SAST */}
             {(activeFilter === 'All' || activeFilter === 'Sermon Notes') && (
             <ScheduledCard
-              releaseDate={new Date('2026-10-11T07:00:00+02:00')}
-              pdfPath="/The%20Unmerited%20Favor%20of%20God%20-%20Discussion%20Guide.pdf"
-              title="The Unmerited Favor of God"
-              description="Discussion guide — Romans 5:1–2. Favor is not earned by what we do — it is the unmerited goodness of God."
+              releaseDate={new Date('2026-10-18T07:00:00+02:00')}
+              pdfPath="/A%20Biblical%20Framework%20for%20Wealth%20-%20Discussion%20Guide.pdf"
+              title="A Biblical Framework for Wealth"
+              description="Discussion guide, 1 Timothy 6:10. Money is a tool, not a trophy. Four steps to handle it God's way."
               downloadLabel="Download discussion guide"
-              thumbnail="/unmerited-favor-thumb.jpg"
+              thumbnail="/biblical-framework-thumb.jpg"
               thumbPosition="center"
               onMouseMove={handleCardMouseMove}
               onMouseLeave={handleCardMouseLeave}
