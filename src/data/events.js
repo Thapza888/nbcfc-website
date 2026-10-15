@@ -616,7 +616,7 @@ const staticEvents = [
   },
   {
     id: 'growth-track-step-3-2026-10-18',
-    name: 'Growth Track — Step 3: Join a Dream Team',
+    name: 'Growth Track — Step 3: Join a Team',
     slug: 'growth-track-step-3-2026-10-18',
     date: '2026-10-18',
     dateDisplay: 'Sunday 18 Oct 2026',
@@ -629,7 +629,7 @@ const staticEvents = [
     registerUrl: 'https://nbcfc.churchcenter.com/registrations/events/3397085',
     linkHref: '/growth-track',
     description:
-      'Growth Track Step 3: Join a Dream Team. Join us Sunday 18 October 2026 at 8:30 AM, 10:30 AM, or 5:00 PM. Come and see the teams that keep NBCFC running, then join the one that fits how God made you.',
+      'Growth Track Step 3: Join a Team. Join us Sunday 18 October 2026 at 8:30 AM, 10:30 AM, or 5:00 PM. Come and see the teams that keep NBCFC running, then join the one that fits how God made you.',
     image: '/growth-track-step-3-oct-2026-card-4x3.jpg',
   },
   {
@@ -650,8 +650,7 @@ const staticEvents = [
       'Child Dedication — Sunday 18 October 2026 at 8:30 AM and 10:30 AM at NBCFC. A special milestone where parents publicly commit to raising their child in God’s ways, with our pastors praying a blessing over your family. For children aged 0–12 years.',
     // Cloudinary crops the portrait original to the card’s 4:3 box on the
     // subject (g_auto) so faces stay in frame instead of being centre-cut.
-    image:
-      'https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:best,c_fill,ar_4:3,w_1200,g_auto/v1779266299/1E6A8157_n8rfn1.jpg',
+  image: '/child-dedication-card-4x3.jpg',
   },
   {
     id: 'weekend-of-hope-418-youth',
@@ -778,8 +777,7 @@ function buildRecurringEvents(from = new Date(), monthsAhead = 1) {
         linkHref: '/baptism',
         description:
           `Baptism Sunday — ${WEEKDAYS_LONG[baptism.getDay()]} ${baptism.getDate()} ${monthLabel} ${year}. Take the next step of obedience in water baptism, a public declaration of your faith in Jesus. Baptism is held on the fourth Sunday of every month.`,
-      image:
-        'https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:best,c_fill,ar_4:3,w_800,g_auto/v1772988826/611992520_1260425426110187_1785263160865154572_n_cgzvpn.jpg',
+        image: '/baptism-sunday-card-4x3.jpg',
       });
     }
   }
