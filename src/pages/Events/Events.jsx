@@ -17,7 +17,7 @@ const heroContentTransition = {
 };
 import { useAnalytics } from '../../hooks/useAnalytics';
 import { useIsClient } from '../../hooks/useIsClient';
-import { EVENT_CATEGORIES, february2026Calendar, april2026Calendar, may2026Calendar, june2026Calendar, july2026Calendar, august2026Calendar, september2026Calendar, october2026Calendar, events as defaultEvents } from '../../data/events';
+import { EVENT_CATEGORIES, february2026Calendar, april2026Calendar, may2026Calendar, june2026Calendar, july2026Calendar, august2026Calendar, september2026Calendar, october2026Calendar, november2026Calendar, events as defaultEvents } from '../../data/events';
 
 const HERO_IMAGE = 'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/5b82b8ba-90ce-44b9-a38d-7c1e004edc5c/587985719_1228157499336980_4944276221889954886_n.jpg?content-type=image%2Fjpeg';
 
@@ -26,8 +26,8 @@ const FALLBACK_IMAGE = 'https://images.squarespace-cdn.com/content/66866fed2ede4
 // Church News video — schedule-aware.
 // Before the go-live time we show CHURCH_NEWS_VIDEO_NOW; from that moment
 // onward we switch to CHURCH_NEWS_VIDEO_LIVE (the current week's live video).
-const CHURCH_NEWS_VIDEO_NOW = 'https://youtu.be/btRgk3LU31w';
-const CHURCH_NEWS_VIDEO_LIVE = 'https://youtu.be/btRgk3LU31w';
+const CHURCH_NEWS_VIDEO_NOW = 'https://youtu.be/OxeZUlyJFoY';
+const CHURCH_NEWS_VIDEO_LIVE = 'https://youtu.be/OxeZUlyJFoY';
 // Sunday 28 September 2026, 7:00 AM SAST (UTC+2).
 const CHURCH_NEWS_GO_LIVE_AT = new Date('2026-09-28T05:00:00.000Z');
 // Thumbnail for Church News: leave empty to use YouTube thumbnail, or set to a custom image URL.
@@ -877,6 +877,7 @@ function EventsCalendarStrip() {
     august2026Calendar,
     september2026Calendar,
     october2026Calendar,
+    november2026Calendar,
   ]
     .flatMap((month) => month)
     .filter((item) => item?.date && inWindow.includes(item.date.slice(0, 7)))

@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { sermonThumbnailAlt } from '../../lib/image-alt';
 import './LatestMessage.css';
 
-const PREFERRED_LATEST_VIDEO_ID = 'kyZndHeoiOw';
+const PREFERRED_LATEST_VIDEO_ID = 'HbNUZGJW1hA';
 
 const PLACEHOLDER_THUMB =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'%3E%3Crect fill='%23e5e7eb' width='640' height='360'/%3E%3C/svg%3E";
@@ -48,11 +48,11 @@ function getThumbnailCandidates(video) {
 
 const LATEST_SERMON = {
   id: PREFERRED_LATEST_VIDEO_ID,
-  title: 'The Unmerited Favor of God | Pastor Nicky Van Der Westhuizen',
+  title: 'Sunday Celebration',
   description: '',
-  publishedAt: '2026-10-11',
-  videoUrl: 'https://youtu.be/kyZndHeoiOw',
-  thumbnail: 'https://i.ytimg.com/vi/kyZndHeoiOw/maxresdefault.jpg',
+  publishedAt: '2026-10-15',
+  videoUrl: 'https://youtu.be/HbNUZGJW1hA',
+  thumbnail: 'https://i.ytimg.com/vi/HbNUZGJW1hA/maxresdefault.jpg',
 };
 
 export default function LatestMessage() {

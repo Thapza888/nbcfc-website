@@ -633,6 +633,24 @@ const staticEvents = [
     image: '/growth-track-step-3-oct-2026-card-4x3.jpg',
   },
   {
+    id: 'growth-track-step-1-2026-11-01',
+    name: 'Growth Track — Step 1: Become a Member',
+    slug: 'growth-track-step-1-2026-11-01',
+    date: '2026-11-01',
+    dateDisplay: 'Sunday 1 Nov 2026',
+    time: '8:30 AM · 10:30 AM · 5:00 PM',
+    timeShort: '8:30 AM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'growth-track',
+    badge: 'in-person',
+    ctaText: 'Learn more',
+    registerUrl: '',
+    linkHref: '/growth-track',
+    description:
+      'Growth Track Step 1 — Become a Member. Join us Sunday 1 November 2026 at 8:30 AM, 10:30 AM, or 5:00 PM to take your next step and become a member at NBCFC. Sign up at nbcfc.co.za.',
+    image: '/growth-track-step-1-nov-2026-card-4x3.jpg',
+  },
+  {
     id: 'child-dedication-2026-10-18',
     name: 'Child Dedication',
     slug: 'child-dedication-2026-10-18',
@@ -899,4 +917,35 @@ export const october2026Calendar = [
   { date: '2026-10-04', title: 'Weekend of Hope', subtitle: '2–4 October', times: ['8:30 AM', '10:30 AM', '5:00 PM'] },
   { date: '2026-10-04', title: 'Growth Track', subtitle: 'Step 1 - Become a Member', times: ['8:30 AM', '10:30 AM', '5:00 PM'] },
   { date: '2026-10-24', title: 'SBI Open Day', subtitle: '10:00 AM – 2:00 PM' },
+];
+
+// November 2026 calendar key dates for the calendar strip
+//
+// Source: the November '26 "Calendar Overview" board. Every card on it states
+// its weekday, and each date below matches that weekday.
+//   - 1 Nov, "Christmas at NBCFC": also Communion Sunday and Part 3 of the
+//     Life.Money.Legacy series. The Growth Track Step 1 event falls on this same
+//     Sunday; the strip shows both blocks, which is what it already does for any
+//     day carrying two entries.
+//   - 8 and 15 Nov carry no card title on the board, only the series bullet, so
+//     the series is used as the entry title.
+//   - Life.Money.Legacy runs Part 2 on 1 Nov (inside the Christmas at NBCFC
+//     card), Part 3 on 8 Nov, Part 4 on 15 Nov. Part 4 is the final part.
+//   - Small Group Freedom Night runs on three separate Tuesdays (3, 10, 17 Nov), not one
+//     consecutive run, so it intentionally stays as three blocks.
+//   - Times are listed only where the board states them. Nothing is inferred.
+//   - All Leaders Meeting (7 Nov), Staff Christmas Party (19 Nov), Dream Team
+//     Party (28 Nov) and APN & Ps Lil 31st Anniversary (25 Nov) are on the board
+//     but were deliberately left off the public strip. Don't re-add them without
+//     checking first.
+export const november2026Calendar = [
+  { date: '2026-11-01', title: 'Christmas at NBCFC', subtitle: 'Communion Sunday · Life.Money.Legacy Part 2' },
+  { date: '2026-11-03', title: 'Small Group Freedom Night', times: ['7:00 PM'] },
+  { date: '2026-11-08', title: 'Life.Money.Legacy Part 3', subtitle: 'Sermon Series' },
+  { date: '2026-11-10', title: 'Small Group Freedom Night', times: ['7:00 PM'] },
+  { date: '2026-11-15', title: 'Life.Money.Legacy Part 4', subtitle: 'Sermon Series' },
+  { date: '2026-11-17', title: 'Small Group Freedom Night', times: ['7:00 PM'] },
+  { date: '2026-11-22', title: 'Baptism Sunday' },
+  { date: '2026-11-23', title: 'Small Groups Closing' },
+  { date: '2026-11-29', title: '"HE WILL BE CALLED" Series Starts', subtitle: 'New Series' },
 ];
