@@ -130,7 +130,7 @@ ${row('Anything else you’d like to add?', extra)}
 </tr>
 <tr>
 <td align="center" style="padding-top:20px;padding-right:0;padding-bottom:0;padding-left:0;">
-<p style="margin:0;font-family:'Montserrat',Arial,Helvetica,sans-serif;font-size:12px;line-height:20px;color:#5d9c7e;">Encounter God &middot; Live in Freedom &middot; Discover Purpose &middot; Make a Difference</p>
+<p style="margin:0;font-family:'Montserrat',Arial,Helvetica,sans-serif;font-size:12px;line-height:20px;color:#5d9c7e;">A life-giving church in the East Rand helping people encounter God, live in freedom, discover their purpose and make a difference.</p>
 <p style="margin:6px 0 0 0;font-family:'Poppins',Arial,Helvetica,sans-serif;font-size:11px;line-height:18px;color:#4b6478;">New Beginnings Christian Family Church</p>
 </td>
 </tr>

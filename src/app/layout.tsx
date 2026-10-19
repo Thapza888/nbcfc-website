@@ -16,7 +16,7 @@ import '../styles/global.css';
 
 export const metadata: Metadata = {
   title: 'NBCFC - New Beginnings Christian Family Church',
-  description: 'NBCFC – sermons, streaming, locations, giving, groups, events, and more. A church family helping people Encounter God, Live in Freedom, Discover their Purpose & Make a Difference.',
+  description: 'NBCFC – sermons, streaming, locations, giving, groups, events, and more. A life-giving church in the East Rand helping people encounter God, live in freedom, discover their purpose and make a difference.',
   keywords: 'church, christian, fellowship, sermons, events, giving, Boksburg, South Africa',
 };
 

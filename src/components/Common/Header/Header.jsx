@@ -98,7 +98,7 @@ function highlightText(text, highlight) {
 /* ─── Search Database — every page on the site ─── */
 const SEARCH_DATABASE = [
   // ── Pages ──
-  { label: 'Home',                href: '/',                              icon: Home,        desc: 'Welcome to NBCFC — Encounter God, Live in Freedom, Discover Purpose.',                              category: 'Pages',             keywords: ['home','main','welcome','church','start','landing'] },
+  { label: 'Home',                href: '/',                              icon: Home,        desc: 'A life-giving church in the East Rand helping people encounter God, live in freedom, discover their purpose and make a difference.',                              category: 'Pages',             keywords: ['home','main','welcome','church','start','landing'] },
   { label: 'About NBCFC',         href: '/about',                         icon: Info,        desc: 'Who we are, what we believe, and our vision for the future.',                                        category: 'About',             keywords: ['about','who we are','vision','mission','beliefs','what we believe','church'] },
 
   // ── About ──

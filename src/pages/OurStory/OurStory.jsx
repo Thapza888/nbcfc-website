@@ -149,7 +149,7 @@ function OurStoryVision() {
         Our Vision
       </h2>
       <p className="our-story__vision-lead">
-        A church family helping people encounter God and experience real, lasting life transformation — through four core pillars:
+        A life-giving church in the East Rand helping people encounter God, live in freedom, discover their purpose and make a difference — through four core pillars:
       </p>
       <ul className="our-story__pillars" role="list">
         {VISION_PILLARS.map((pillar, i) => (
@@ -182,20 +182,8 @@ function OurStoryMission() {
       initial="initial"
       whileInView="animate"
       viewport={{ once: true, amount: 0.2 }}
-      aria-labelledby="mission-heading"
+      aria-label="Core beliefs"
     >
-      <h2 id="mission-heading" className="our-story__block-title our-story__block-title--accent">
-        Our Mission
-      </h2>
-      <p className="our-story__mission-statement">
-        To activate this generation in the{' '}
-        <strong className="our-story__mission-highlight">supernatural power of God</strong>.
-      </p>
-      <p className="our-story__mission-body">
-        God did not save us only to get us into heaven — He saved us so we can bring heaven down to earth.
-        We believe every person has a God-given purpose, and our role is to help them find it, walk in it,
-        and use it to make a difference.
-      </p>
       <div className="our-story__statement-cta">
         <span className="our-story__statement-cta-label">Read our core beliefs</span>
         <Link href="/statement-of-faith" className="our-story__statement-btn">

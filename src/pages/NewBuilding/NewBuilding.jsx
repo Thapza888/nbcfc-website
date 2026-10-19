@@ -153,7 +153,7 @@ const NewBuilding = () => {
           <div className="building__container">
             <h2 id="building-why-title" className="building__section-title">Why We’re Building</h2>
             <p className="building__section-intro">
-              The new facility is designed around NBCFC’s vision to help people encounter God, live in freedom, discover purpose, and make a difference.
+              The new facility is designed around NBCFC’s vision: a life-giving church in the East Rand helping people encounter God, live in freedom, discover their purpose and make a difference.
             </p>
             <ul className="building__why-grid">
               {WHY_BUILDING.map((item, i) => (

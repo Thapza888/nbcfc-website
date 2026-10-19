@@ -178,8 +178,7 @@ export default function About() {
               <span className="about__title-accent">Christian Family Church</span>
             </h1>
             <p className="about__subtitle">
-              Helping people Encounter God, Live in Freedom,<br className="about__subtitle-br" />
-              Discover Purpose &amp; Make a Difference.
+              A life-giving church in the East Rand helping people encounter God, live in freedom, discover their purpose and make a difference.
             </p>
           </div>
           <div className="about__hero-cta">
@@ -197,8 +196,8 @@ export default function About() {
               Our Vision
             </h2>
             <p className="home-series-showcase__lede">
-              We are a church family helping people Encounter God, Live in Freedom, Discover their Purpose
-              &amp; Make a Difference.
+              A life-giving church in the East Rand helping people encounter God, live in freedom,
+              discover their purpose and make a difference.
             </p>
           </header>
 
