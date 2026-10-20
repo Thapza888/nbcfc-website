@@ -543,6 +543,10 @@ function SBI() {
             {/* Call to Action */}
             <div className="sbi__gallery-cta">
               <div className="sbi__gallery-cta-right">
+                <h3 className="sbi__interest-title">Not ready to apply yet?</h3>
+                <p className="sbi__interest-intro">
+                  Leave your details and our admissions team will let you know when the next intake opens.
+                </p>
                 <InterestSignupForm />
               </div>
             </div>
@@ -666,28 +670,28 @@ function SBI() {
                     <li className="sbi__step">
                       <span className="sbi__step-number">1</span>
                       <div className="sbi__step-content">
-                        <h4>Submit Application</h4>
+                        <h3>Submit Application</h3>
                         <p>Complete the online application form with your details</p>
                       </div>
                     </li>
                     <li className="sbi__step">
                       <span className="sbi__step-number">2</span>
                       <div className="sbi__step-content">
-                        <h4>Interview</h4>
+                        <h3>Interview</h3>
                         <p>Meet with our admissions team to discuss your calling</p>
                       </div>
                     </li>
                     <li className="sbi__step">
                       <span className="sbi__step-number">3</span>
                       <div className="sbi__step-content">
-                        <h4>Acceptance</h4>
+                        <h3>Acceptance</h3>
                         <p>Receive your official acceptance letter</p>
                       </div>
                     </li>
                     <li className="sbi__step">
                       <span className="sbi__step-number">4</span>
                       <div className="sbi__step-content">
-                        <h4>Enrollment</h4>
+                        <h3>Enrollment</h3>
                         <p>Complete registration and payment to secure your spot</p>
                       </div>
                     </li>

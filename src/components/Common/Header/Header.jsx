@@ -431,11 +431,10 @@ export default function Header() {
             <button
               className="header__search-btn"
               onClick={() => setSearchOpen(true)}
-              aria-label="Open search"
             >
               <Search className="header__search-icon" aria-hidden="true" />
               <span className="header__search-label">Search</span>
-              <kbd className="header__search-kbd">⌘K</kbd>
+              <kbd className="header__search-kbd" aria-hidden="true">⌘K</kbd>
             </button>
 
             <ThemeSwitcher />

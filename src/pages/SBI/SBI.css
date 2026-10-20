@@ -23,6 +23,31 @@
 }
 
 /* --- Interest Sign-Up Form --- */
+.sbi__interest-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+}
+
+.sbi__interest-intro {
+  margin: 0 auto 1.25rem;
+  max-width: 340px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+  text-align: center;
+}
+
+.light .sbi__interest-title {
+  color: #10263f;
+}
+
+.light .sbi__interest-intro {
+  color: rgba(16, 38, 63, 0.75);
+}
+
 .sbi__interest-form {
   display: flex;
   flex-direction: column;
@@ -261,6 +286,14 @@ main:has(.sbi) ~ .back-to-top:hover {
   height: 100%;
   object-fit: cover;
   object-position: center 100%;
+  /* Match the video grade. The poster is the first paint (and the permanent
+     fallback when the reel fails), so it cannot be brighter than the reel —
+     its opening shot is a white sign and used to swallow the hero copy. */
+  filter: brightness(0.65) saturate(1.1) contrast(1.1);
+}
+
+.light .sbi__hero-image {
+  filter: brightness(0.55) saturate(1.1) contrast(1.1);
 }
 
 /* Hero reel sits over the fallback photo, under the legibility overlay. */
@@ -308,11 +341,21 @@ main:has(.sbi) ~ .back-to-top:hover {
   left: 0;
   right: 0;
   bottom: 0;
-  /* Same cinematic overlay recipe as the homepage hero: legibility gradient
-     plus brand-tinted radial glows (gold/navy for SBI). */
+  /* Cinematic legibility gradient plus brand-tinted radial glows (gold/navy).
+     The copy is bottom-anchored, so the gradient has to carry real density
+     through the lower half rather than fading out at 40%. The reel opens on a
+     white sign and closes on a cream title card; at the old 0.2 mid-stop the
+     subtitle measured 1.02:1 and the headline 2.40:1 over both. This ramp is
+     sized for those worst-case frames, not for an average one. */
   background:
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.2) 40%, rgba(0, 0, 0, 0.88) 100%),
-    radial-gradient(circle at top right, rgba(201, 162, 39, 0.28) 0%, transparent 50%),
+    linear-gradient(
+      to bottom,
+      rgba(3, 8, 16, 0.42) 0%,
+      rgba(3, 8, 16, 0.50) 35%,
+      rgba(3, 8, 16, 0.74) 58%,
+      rgba(3, 8, 16, 0.90) 100%
+    ),
+    radial-gradient(circle at top right, rgba(201, 162, 39, 0.22) 0%, transparent 50%),
     radial-gradient(circle at bottom left, rgba(16, 38, 63, 0.55) 0%, transparent 55%);
   pointer-events: none;
   z-index: 2;
@@ -321,8 +364,14 @@ main:has(.sbi) ~ .back-to-top:hover {
 
 .light .sbi__hero-overlay {
   background:
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.35) 40%, rgba(0, 0, 0, 0.88) 100%),
-    radial-gradient(circle at top right, rgba(201, 162, 39, 0.35) 0%, transparent 50%),
+    linear-gradient(
+      to bottom,
+      rgba(3, 8, 16, 0.52) 0%,
+      rgba(3, 8, 16, 0.58) 35%,
+      rgba(3, 8, 16, 0.78) 58%,
+      rgba(3, 8, 16, 0.92) 100%
+    ),
+    radial-gradient(circle at top right, rgba(201, 162, 39, 0.28) 0%, transparent 50%),
     radial-gradient(circle at bottom left, rgba(16, 38, 63, 0.6) 0%, transparent 55%);
 }
 
@@ -357,6 +406,14 @@ main:has(.sbi) ~ .back-to-top:hover {
   .sbi__hero-content {
     align-items: center;
     text-align: center;
+  }
+
+  /* The fixed RESOURCES tab is 40px wide at the right edge and sits over the
+     hero on phones. At full width the subtitle ran under it and lost the last
+     two characters of every line, so hold it clear of that column. */
+  .sbi__hero-subtitle {
+    max-width: calc(100% - 4.5rem);
+    margin-inline: auto;
   }
 
   .sbi__hero-text {
@@ -853,7 +910,11 @@ h1.sbi__hero-title .sbi__hero-accent {
   border-radius: 16px;
   border: 2px solid var(--sbi-accent);
   margin-top: 3rem;
+  margin-inline: auto;
   width: 100%;
+  /* This panel used to hold a two-column split. Only the form is left, so it
+     was framing a 330px form in a 1136px box. Size the panel to its content. */
+  max-width: 620px;
   box-sizing: border-box;
 }
 
@@ -933,6 +994,22 @@ h1.sbi__hero-title .sbi__hero-accent {
 
 .sbi__year-toggle-btn--active {
   background: linear-gradient(135deg, #e3b93e, var(--sbi-accent));
+  color: #10263f;
+}
+
+/* The idle tab is white-on-white once light mode is on: it measured 1.06:1 and
+   the Year 2 curriculum was effectively undiscoverable. Re-key it to the navy
+   the active tab already uses. */
+.light .sbi__year-toggle {
+  background: rgba(16, 38, 63, 0.05);
+  border-color: rgba(201, 162, 39, 0.55);
+}
+
+.light .sbi__year-toggle-btn {
+  color: rgba(16, 38, 63, 0.82);
+}
+
+.light .sbi__year-toggle-btn--active {
   color: #10263f;
 }
 
@@ -1276,7 +1353,7 @@ h1.sbi__hero-title .sbi__hero-accent {
   flex-shrink: 0;
 }
 
-.sbi__step-content h4 {
+.sbi__step-content h3 {
   margin: 0 0 0.25rem;
   font-size: 1rem;
 }
@@ -2633,7 +2710,7 @@ h1.sbi__hero-title .sbi__hero-accent {
   border-top-color: var(--sbi-accent-light);
 }
 
-.sbi__step .sbi__step-content h4 {
+.sbi__step .sbi__step-content h3 {
   font-size: 1rem;
   margin: 0 0 8px;
 }

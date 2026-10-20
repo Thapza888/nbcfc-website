@@ -45,3 +45,6 @@ next-env.d.ts
 
 # Local scratch
 .tmp-shots/
+
+# local QC artefacts (screenshots, lighthouse reports)
+.qc/
