@@ -50,8 +50,14 @@ function ScheduledCard({ releaseDate, pdfPath, title, description, downloadLabel
     return () => clearInterval(timer);
   }, [releaseDate]);
 
-  const day = releaseDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
-  const time = releaseDate.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true });
+  // Pin the schedule to SAST. Without an explicit zone these format in the
+  // runtime's zone, and Vercel builds in UTC — so the static HTML said
+  // "5:00 am" while a South African browser corrected it to "7:00 am" on
+  // hydration. That is a flash of the wrong time and a hydration mismatch.
+  // The intake time is 7am SAST for everyone, so state the zone.
+  const TZ = 'Africa/Johannesburg';
+  const day = releaseDate.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ });
+  const time = releaseDate.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit', hour12: true, timeZone: TZ });
 
   return (
     <div
