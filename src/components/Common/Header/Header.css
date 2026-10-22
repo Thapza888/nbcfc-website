@@ -527,7 +527,7 @@ body.drawer-open { overflow: hidden; }
   border-radius: 4px;
   padding: 1px 5px;
   font-family: monospace;
-  color: rgba(255,255,255,0.4);
+  color: rgba(255,255,255,0.62);
   line-height: 1.4;
 }
 
@@ -543,7 +543,7 @@ body.drawer-open { overflow: hidden; }
 .light .header__search-kbd {
   background: rgba(26,26,26,0.06);
   border-color: rgba(26,26,26,0.12);
-  color: rgba(26,26,26,0.4);
+  color: rgba(26,26,26,0.62);
 }
 
 /* Give button */

@@ -23,6 +23,31 @@
 }
 
 /* --- Interest Sign-Up Form --- */
+.sbi__interest-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+  color: #fff;
+  text-align: center;
+}
+
+.sbi__interest-intro {
+  margin: 0 auto 1.25rem;
+  max-width: 340px;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+  text-align: center;
+}
+
+.light .sbi__interest-title {
+  color: #10263f;
+}
+
+.light .sbi__interest-intro {
+  color: rgba(16, 38, 63, 0.75);
+}
+
 .sbi__interest-form {
   display: flex;
   flex-direction: column;
@@ -63,6 +88,26 @@
 .sbi__interest-input:focus {
   border-color: var(--sbi-accent-light);
   background: rgba(255, 255, 255, 0.13);
+}
+
+/* The resting border on this field is already gold, so swapping gold for a
+   lighter gold is not a focus indicator — on a navy field it is very close to
+   invisible. Restore a real ring for keyboard users (WCAG 2.4.11). */
+.sbi__interest-input:focus-visible,
+.sbi a:focus-visible,
+.sbi button:focus-visible,
+.sbi summary:focus-visible,
+.sbi [tabindex]:focus-visible {
+  outline: 3px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.light .sbi a:focus-visible,
+.light .sbi button:focus-visible,
+.light .sbi summary:focus-visible,
+.light .sbi [tabindex]:focus-visible,
+.light .sbi__interest-input:focus-visible {
+  outline-color: #10263f;
 }
 
 .sbi__interest-success {
@@ -261,6 +306,14 @@ main:has(.sbi) ~ .back-to-top:hover {
   height: 100%;
   object-fit: cover;
   object-position: center 100%;
+  /* Match the video grade. The poster is the first paint (and the permanent
+     fallback when the reel fails), so it cannot be brighter than the reel —
+     its opening shot is a white sign and used to swallow the hero copy. */
+  filter: brightness(0.65) saturate(1.1) contrast(1.1);
+}
+
+.light .sbi__hero-image {
+  filter: brightness(0.55) saturate(1.1) contrast(1.1);
 }
 
 /* Hero reel sits over the fallback photo, under the legibility overlay. */
@@ -308,11 +361,21 @@ main:has(.sbi) ~ .back-to-top:hover {
   left: 0;
   right: 0;
   bottom: 0;
-  /* Same cinematic overlay recipe as the homepage hero: legibility gradient
-     plus brand-tinted radial glows (gold/navy for SBI). */
+  /* Cinematic legibility gradient plus brand-tinted radial glows (gold/navy).
+     The copy is bottom-anchored, so the gradient has to carry real density
+     through the lower half rather than fading out at 40%. The reel opens on a
+     white sign and closes on a cream title card; at the old 0.2 mid-stop the
+     subtitle measured 1.02:1 and the headline 2.40:1 over both. This ramp is
+     sized for those worst-case frames, not for an average one. */
   background:
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.2) 40%, rgba(0, 0, 0, 0.88) 100%),
-    radial-gradient(circle at top right, rgba(201, 162, 39, 0.28) 0%, transparent 50%),
+    linear-gradient(
+      to bottom,
+      rgba(3, 8, 16, 0.42) 0%,
+      rgba(3, 8, 16, 0.50) 35%,
+      rgba(3, 8, 16, 0.74) 58%,
+      rgba(3, 8, 16, 0.90) 100%
+    ),
+    radial-gradient(circle at top right, rgba(201, 162, 39, 0.22) 0%, transparent 50%),
     radial-gradient(circle at bottom left, rgba(16, 38, 63, 0.55) 0%, transparent 55%);
   pointer-events: none;
   z-index: 2;
@@ -321,8 +384,14 @@ main:has(.sbi) ~ .back-to-top:hover {
 
 .light .sbi__hero-overlay {
   background:
-    linear-gradient(to bottom, rgba(0, 0, 0, 0.5) 0%, rgba(0, 0, 0, 0.35) 40%, rgba(0, 0, 0, 0.88) 100%),
-    radial-gradient(circle at top right, rgba(201, 162, 39, 0.35) 0%, transparent 50%),
+    linear-gradient(
+      to bottom,
+      rgba(3, 8, 16, 0.52) 0%,
+      rgba(3, 8, 16, 0.58) 35%,
+      rgba(3, 8, 16, 0.78) 58%,
+      rgba(3, 8, 16, 0.92) 100%
+    ),
+    radial-gradient(circle at top right, rgba(201, 162, 39, 0.28) 0%, transparent 50%),
     radial-gradient(circle at bottom left, rgba(16, 38, 63, 0.6) 0%, transparent 55%);
 }
 
@@ -357,6 +426,14 @@ main:has(.sbi) ~ .back-to-top:hover {
   .sbi__hero-content {
     align-items: center;
     text-align: center;
+  }
+
+  /* The fixed RESOURCES tab is 40px wide at the right edge and sits over the
+     hero on phones. At full width the subtitle ran under it and lost the last
+     two characters of every line, so hold it clear of that column. */
+  .sbi__hero-subtitle {
+    max-width: calc(100% - 4.5rem);
+    margin-inline: auto;
   }
 
   .sbi__hero-text {
@@ -397,15 +474,14 @@ main:has(.sbi) ~ .back-to-top:hover {
   text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
 }
 
-/* Hero title only: Soccer League College (higher specificity than .sbi h1).
-   Same treatment as section headings — gold fill with navy outline so it
-   reads over the photo in both themes. */
+/* Hero title: display face kept, hard stroke dropped.
+   The hero sits on video, so it does need separation — but the gradient
+   beneath already carries the gold to 7.17:1. One soft shadow is enough;
+   a 2px outline on a condensed face just eats the counters. */
 h1.sbi__hero-title {
   font-family: var(--sbi-font);
   color: #c9a227;
-  text-shadow: -3px -3px 0 var(--sbi-primary), 3px -3px 0 var(--sbi-primary), -3px 3px 0 var(--sbi-primary), 3px 3px 0 var(--sbi-primary), 0 0 20px rgba(201, 162, 39, 0.5);
-  -webkit-text-stroke: 2px var(--sbi-primary);
-  paint-order: stroke fill;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6), 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
 /* The accent word is the same display face as the rest of the headline —
@@ -471,18 +547,24 @@ h1.sbi__hero-title .sbi__hero-accent {
 }
 
 /* Section Titles */
+/* Display face kept. Decoration removed.
+   The old treatment stacked four offset shadows, a 2px stroke, a 20px gold
+   glow and 3px tracking on one element. Gold #c9a227 on the navy surface
+   already measures 6.7:1, so not one of those layers was doing a legibility
+   job — they were decoration, and the combination read as sports merch
+   rather than as an institution. Fill only, sized fluidly so the heading
+   no longer jumps between three fixed breakpoint values. */
 .sbi__section-title {
-  font-size: 60px;
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
   font-weight: 500;
-  margin-bottom: 2rem;
+  margin-bottom: 1.25rem;
   color: #c9a227;
   font-family: var(--sbi-font);
   text-align: center;
-  letter-spacing: 3px;
+  letter-spacing: 1px;
+  line-height: 1.05;
   text-transform: uppercase;
-  text-shadow: -3px -3px 0 var(--sbi-primary), 3px -3px 0 var(--sbi-primary), -3px 3px 0 var(--sbi-primary), 3px 3px 0 var(--sbi-primary), 0 0 20px rgba(201, 162, 39, 0.5);
-  -webkit-text-stroke: 2px var(--sbi-primary);
-  paint-order: stroke fill;
+  text-wrap: balance;
 }
 
 .sbi__section h3,
@@ -853,7 +935,11 @@ h1.sbi__hero-title .sbi__hero-accent {
   border-radius: 16px;
   border: 2px solid var(--sbi-accent);
   margin-top: 3rem;
+  margin-inline: auto;
   width: 100%;
+  /* This panel used to hold a two-column split. Only the form is left, so it
+     was framing a 330px form in a 1136px box. Size the panel to its content. */
+  max-width: 620px;
   box-sizing: border-box;
 }
 
@@ -933,6 +1019,22 @@ h1.sbi__hero-title .sbi__hero-accent {
 
 .sbi__year-toggle-btn--active {
   background: linear-gradient(135deg, #e3b93e, var(--sbi-accent));
+  color: #10263f;
+}
+
+/* The idle tab is white-on-white once light mode is on: it measured 1.06:1 and
+   the Year 2 curriculum was effectively undiscoverable. Re-key it to the navy
+   the active tab already uses. */
+.light .sbi__year-toggle {
+  background: rgba(16, 38, 63, 0.05);
+  border-color: rgba(201, 162, 39, 0.55);
+}
+
+.light .sbi__year-toggle-btn {
+  color: rgba(16, 38, 63, 0.82);
+}
+
+.light .sbi__year-toggle-btn--active {
   color: #10263f;
 }
 
@@ -1276,7 +1378,7 @@ h1.sbi__hero-title .sbi__hero-accent {
   flex-shrink: 0;
 }
 
-.sbi__step-content h4 {
+.sbi__step-content h3 {
   margin: 0 0 0.25rem;
   font-size: 1rem;
 }
@@ -2073,10 +2175,6 @@ h1.sbi__hero-title .sbi__hero-accent {
     height: 220px;
   }
 
-  .sbi__section-title {
-    font-size: 40px;
-  }
-
   .sbi__contact-card {
     padding: 1.5rem;
   }
@@ -2093,12 +2191,6 @@ h1.sbi__hero-title .sbi__hero-accent {
 
   .sbi__section {
     margin-bottom: 3rem;
-  }
-
-  .sbi__section-title {
-    font-size: 36px;
-    letter-spacing: 1px;
-    text-wrap: balance;
   }
 
   .sbi__hero {
@@ -2216,15 +2308,11 @@ h1.sbi__hero-title .sbi__hero-accent {
 
 .light .sbi__section-title {
   color: #1c4fab;
-  text-shadow: -3px -3px 0 #e0b84c, 3px -3px 0 #e0b84c, -3px 3px 0 #e0b84c, 3px 3px 0 #e0b84c;
-  -webkit-text-stroke: 2px #e0b84c;
 }
 
 .light .sbi__hero-title {
   color: #c9a227;
-  text-shadow: -3px -3px 0 var(--sbi-primary), 3px -3px 0 var(--sbi-primary), -3px 3px 0 var(--sbi-primary), 3px 3px 0 var(--sbi-primary), 0 0 20px rgba(201, 162, 39, 0.5);
-  -webkit-text-stroke: 2px var(--sbi-primary);
-  paint-order: stroke fill;
+  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.6), 0 1px 2px rgba(0, 0, 0, 0.45);
 }
 
 .light h1.sbi__hero-title .sbi__hero-accent {
@@ -2633,7 +2721,7 @@ h1.sbi__hero-title .sbi__hero-accent {
   border-top-color: var(--sbi-accent-light);
 }
 
-.sbi__step .sbi__step-content h4 {
+.sbi__step .sbi__step-content h3 {
   font-size: 1rem;
   margin: 0 0 8px;
 }
@@ -3011,4 +3099,230 @@ h1.sbi__hero-title .sbi__hero-accent {
   .sbi__video-facade:hover .sbi__video-play {
     transform: translate(-50%, -50%);
   }
+}
+/* ==========================================================================
+   Section header system
+   Every header on this page was centred, which made eight different sections
+   read as one repeated block. Alignment now follows content shape: headers
+   above a grid or a list sit left-aligned in a two-column band; headers
+   above a single centred object (the gallery, the journey stepper, the
+   contact cards) stay centred. Appended last so it wins on equal
+   specificity against the per-section header rules above.
+
+   Two columns on desktop: title left, intro in a 42ch measure aligned to the
+   title's baseline. Below 900px it collapses to a single left-aligned column,
+   which is where the centred version was hardest to read anyway.
+   ========================================================================== */
+
+.sbi__section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.9rem;
+  text-align: left;
+  max-width: none;
+  margin: 0 0 2.5rem;
+}
+
+@media (min-width: 900px) {
+  .sbi__section-head {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 42ch);
+    align-items: end;
+    column-gap: 3.5rem;
+  }
+}
+
+.sbi__section-head .sbi__section-title {
+  text-align: left;
+  margin-bottom: 0;
+}
+
+.sbi__section-head .sbi__intro {
+  margin: 0;
+  max-width: 42ch;
+  line-height: 1.7;
+  text-align: left;
+  justify-self: start;
+}
+
+/* The list under the FAQ header inherits the left alignment, otherwise a
+   centred 800px list sits under a left-aligned title and reads as two
+   unrelated blocks. */
+.sbi__section--faq .sbi__faq-list {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+/* The tuition grid already carries its own top margin; the header supplies
+   the gap now, so drop it to avoid a doubled band. */
+.sbi__section-head + .sbi__tuition-layout {
+  margin-top: 0;
+}
+
+@media (max-width: 899px) {
+  .sbi__section-head {
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+  }
+}
+
+/* ==========================================================================
+   Graduate proof
+   No card chrome on purpose. Everything else on this page is a rounded panel
+   on navy; a third of the way down the page the eye needs one band that is not
+   another panel. So: a gold rule, a display-face quote mark, the quote, the
+   attribution. That is the whole component.
+   ========================================================================== */
+
+.sbi__graduates-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(1.5rem, 3vw, 3.25rem);
+  row-gap: 2.5rem;
+}
+
+.sbi__graduate-card {
+  margin: 0;
+  padding-top: 1.6rem;
+  border-top: 2px solid rgba(201, 162, 39, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.sbi__graduate-card::before {
+  content: '\201C';
+  font-family: var(--sbi-font);
+  font-size: 3.25rem;
+  line-height: 0.5;
+  color: rgba(201, 162, 39, 0.55);
+  margin-bottom: -0.35rem;
+}
+
+.sbi__graduate-quote {
+  margin: 0;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1rem, 1.3vw, 1.12rem);
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.9);
+  text-wrap: pretty;
+}
+
+.sbi__graduate-meta {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.sbi__graduate-name {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #ffffff;
+}
+
+.sbi__graduate-role {
+  font-size: 0.82rem;
+  color: rgba(201, 162, 39, 0.9);
+}
+
+@media (max-width: 899px) and (min-width: 640px) {
+  .sbi__graduates-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 639px) {
+  .sbi__graduates-grid {
+    grid-template-columns: 1fr;
+    row-gap: 1.75rem;
+  }
+}
+
+/* ==========================================================================
+   Interest signup band
+   One container, not a form inside a card inside a band. The form's own
+   background and border are removed here so only the band reads as a surface.
+   ========================================================================== */
+
+.sbi__updates-band {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.75rem;
+  align-items: center;
+  padding: clamp(1.5rem, 4vw, 2.75rem);
+  border: 1px solid rgba(201, 162, 39, 0.35);
+  border-radius: var(--sbi-radius, 16px);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+@media (min-width: 900px) {
+  .sbi__updates-band {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 400px);
+    column-gap: clamp(2rem, 5vw, 4rem);
+  }
+}
+
+.sbi__updates-band .sbi__interest-title {
+  text-align: left;
+  font-size: clamp(1.3rem, 2.2vw, 1.7rem);
+  line-height: 1.25;
+  margin: 0;
+}
+
+.sbi__updates-band .sbi__interest-intro {
+  text-align: left;
+  margin: 0.6rem 0 0;
+  max-width: 46ch;
+}
+
+.sbi__updates-band .sbi__interest-form {
+  margin: 0;
+  max-width: none;
+  padding: 0;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+}
+
+.sbi__gallery-cta-line {
+  margin: 0 0 1rem;
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+  text-align: center;
+}
+
+/* Light theme parity for the new surfaces */
+.light .sbi__graduate-card {
+  border-top-color: rgba(28, 79, 171, 0.35);
+}
+
+.light .sbi__graduate-card::before {
+  color: rgba(28, 79, 171, 0.4);
+}
+
+.light .sbi__graduate-quote {
+  color: #1f2937;
+}
+
+.light .sbi__graduate-name {
+  color: #10263f;
+}
+
+.light .sbi__graduate-role {
+  color: #7a5f0c;
+}
+
+.light .sbi__updates-band {
+  border-color: rgba(28, 79, 171, 0.25);
+  background: rgba(28, 79, 171, 0.04);
+}
+
+.light .sbi__updates-band .sbi__interest-form label {
+  color: #10263f;
+}
+
+.light .sbi__gallery-cta-line {
+  color: rgba(16, 38, 63, 0.75);
 }

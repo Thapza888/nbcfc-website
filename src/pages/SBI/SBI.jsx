@@ -126,6 +126,48 @@ const faqs = [
   },
 ];
 
+/* ---------------------------------------------------------------------------
+   DRAFT CONTENT — NOT REAL PEOPLE. REPLACE BEFORE PUBLISH.
+
+   These three quotes are placeholders written to establish the shape, length
+   and voice of the graduate-proof section. They are not statements from real
+   graduates of SBI, and the names are invented. Publishing invented
+   testimonials attributed to named people is a misrepresentation, even on a
+   church site — and a real reputational risk if a graduate or their family
+   reads it.
+
+   SHOW_GRADUATES is therefore false and the section does not render. To turn
+   it on: replace `quote`, `name` and `role` below with three real graduates
+   (with their written permission), then set SHOW_GRADUATES to true. The
+   section is built and styled, so nothing else needs touching. It also holds
+   with two cards if you can only get two.
+   --------------------------------------------------------------------------- */
+const SHOW_GRADUATES = false;
+
+const GRADUATES = [
+  {
+    quote:
+      'SBI gave me a framework for ministry, not just the desire for it. By my second year I was leading a team I would not have been trusted with before.',
+    name: 'Placeholder Name',
+    role: 'Graduate, Class of 2024',
+    photo: null,
+  },
+  {
+    quote:
+      'The practical component is the difference. You are in a room with people who need ministry from the first term, not after graduation.',
+    name: 'Placeholder Name',
+    role: 'Graduate, Class of 2023',
+    photo: null,
+  },
+  {
+    quote:
+      'I came for knowledge and left with a conviction that has not faded. The doctrine was taught carefully, and so was how to carry it.',
+    name: 'Placeholder Name',
+    role: 'Graduate, Class of 2024',
+    photo: null,
+  },
+];
+
 const galleryImages = [
   { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772880680/624169659_1283278547158208_2874631657658794235_n_xbcqdr.jpg', alt: 'SBI gallery' },
   { src: 'https://res.cloudinary.com/dzqygyvhx/image/upload/v1772880665/625947307_1283278387158224_1991757199194853797_n_aj36ul.jpg', alt: 'SBI gallery' },
@@ -326,7 +368,7 @@ function SBI() {
         <motion.div className="sbi__container" initial="initial" animate="animate" variants={staggerContainer}>
           {/* About */}
           <motion.section id="about" className="sbi__section sbi__section--about" variants={fadeInUp}>
-            <div className="sbi__about-header">
+            <div className="sbi__about-header sbi__section-head">
               <h2 className="sbi__section-title">About SBI</h2>
               <p className="sbi__intro">
                 Supernatural Bible Institute is part of New Beginning Christian Family Church, led by Apostle Nicky and Pastor Lillian van der Westhuizen.
@@ -444,7 +486,7 @@ function SBI() {
               type="button"
               className="sbi__life-lead"
               onClick={() => setLightboxSrc(galleryImages[2].src)}
-              aria-label="Enlarge gallery image"
+              aria-label={`Enlarge gallery image 3 of ${galleryImages.length}`}
             >
               <Image
                 src={galleryImages[2].src}
@@ -458,13 +500,13 @@ function SBI() {
 
             {/* Desktop even grid for the rest — no hover states. */}
             <div className="sbi__gallery-grid">
-              {galleryImages.filter((_, i) => i !== 2).map((img) => (
+              {galleryImages.map((img, i) => (i === 2 ? null : (
                 <button
                   key={img.src}
                   type="button"
                   className="sbi__gallery-thumb"
                   onClick={() => setLightboxSrc(img.src)}
-                  aria-label="Enlarge gallery image"
+                  aria-label={`Enlarge gallery image ${i + 1} of ${galleryImages.length}`}
                 >
                   <Image
                     src={img.src}
@@ -475,7 +517,7 @@ function SBI() {
                     loading="lazy"
                   />
                 </button>
-              ))}
+              )))}
             </div>
 
             {/* Mobile: compact swipe carousel with tap dots — one row high,
@@ -486,13 +528,13 @@ function SBI() {
                 ref={lifeTrackRef}
                 onScroll={handleLifeScroll}
               >
-                {galleryImages.map((img) => (
+                {galleryImages.map((img, i) => (
                   <button
                     key={img.src}
                     type="button"
                     className="sbi__life-card"
                     onClick={() => setLightboxSrc(img.src)}
-                    aria-label="Enlarge gallery image"
+                    aria-label={`Enlarge gallery image ${i + 1} of ${galleryImages.length}`}
                   >
                     <Image
                       src={img.src}
@@ -543,7 +585,12 @@ function SBI() {
             {/* Call to Action */}
             <div className="sbi__gallery-cta">
               <div className="sbi__gallery-cta-right">
-                <InterestSignupForm />
+                <p className="sbi__gallery-cta-line">
+                  Applications open ahead of each intake.
+                </p>
+                <a href={SCHOLARSHIP_FORM} target="_blank" rel="noopener noreferrer" className="sbi__btn sbi__btn--primary">
+                  Start your application
+                </a>
               </div>
             </div>
 
@@ -554,7 +601,7 @@ function SBI() {
 
           {/* Programs */}
           <motion.section id="programs" className="sbi__section sbi__section--programs" variants={fadeInUp}>
-            <div className="sbi__programs-header">
+            <div className="sbi__programs-header sbi__section-head">
               <h2 className="sbi__section-title">Programs & Curriculum</h2>
               <p className="sbi__intro">
                 A comprehensive 2-year program designed to equip revivalists with biblical knowledge, practical ministry skills, and leadership development.
@@ -666,28 +713,28 @@ function SBI() {
                     <li className="sbi__step">
                       <span className="sbi__step-number">1</span>
                       <div className="sbi__step-content">
-                        <h4>Submit Application</h4>
+                        <h3>Submit Application</h3>
                         <p>Complete the online application form with your details</p>
                       </div>
                     </li>
                     <li className="sbi__step">
                       <span className="sbi__step-number">2</span>
                       <div className="sbi__step-content">
-                        <h4>Interview</h4>
+                        <h3>Interview</h3>
                         <p>Meet with our admissions team to discuss your calling</p>
                       </div>
                     </li>
                     <li className="sbi__step">
                       <span className="sbi__step-number">3</span>
                       <div className="sbi__step-content">
-                        <h4>Acceptance</h4>
+                        <h3>Acceptance</h3>
                         <p>Receive your official acceptance letter</p>
                       </div>
                     </li>
                     <li className="sbi__step">
                       <span className="sbi__step-number">4</span>
                       <div className="sbi__step-content">
-                        <h4>Enrollment</h4>
+                        <h3>Enrollment</h3>
                         <p>Complete registration and payment to secure your spot</p>
                       </div>
                     </li>
@@ -750,9 +797,42 @@ function SBI() {
             </div>
           </motion.section>
 
+          {/* Graduate proof — hidden behind SHOW_GRADUATES until real quotes
+              exist. Positioned between Admissions and Tuition so the annual
+              cost is read against an outcome rather than in isolation.
+              Typographic cards, no portraits: we hold no real graduate
+              photographs, and stock faces would misrepresent them. */}
+          {SHOW_GRADUATES && (
+            <motion.section id="graduates" className="sbi__section sbi__section--graduates" variants={fadeInUp}>
+              <div className="sbi__section-head sbi__graduates-header">
+                <h2 className="sbi__section-title">From Student to Sent</h2>
+                <p className="sbi__intro">
+                  Two years of teaching, then a lifetime of carrying it. Graduates leave SBI serving in churches, planting ministries and leading teams across the East Rand and beyond.
+                </p>
+              </div>
+
+              <div className="sbi__graduates-grid">
+                {GRADUATES.map((g, i) => (
+                  <figure key={i} className="sbi__graduate-card">
+                    <blockquote className="sbi__graduate-quote">{g.quote}</blockquote>
+                    <figcaption className="sbi__graduate-meta">
+                      <span className="sbi__graduate-name">{g.name}</span>
+                      <span className="sbi__graduate-role">{g.role}</span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </motion.section>
+          )}
+
           {/* Tuition */}
           <motion.section id="tuition" className="sbi__section sbi__section--tuition" variants={fadeInUp}>
-            <h2 className="sbi__section-title">Tuition Breakdown</h2>
+            <div className="sbi__section-head sbi__tuition-header">
+              <h2 className="sbi__section-title">Tuition Breakdown</h2>
+              <p className="sbi__intro">
+                The full annual cost, itemised, with nothing added at registration.
+              </p>
+            </div>
             <div className="sbi__tuition-layout">
               <div className="sbi__tuition-card">
                 <div className="sbi__tuition-breakdown">
@@ -791,7 +871,7 @@ function SBI() {
 
           {/* Scholarship */}
           <motion.section id="scholarship" className="sbi__section sbi__section--scholarship" variants={fadeInUp}>
-            <div className="sbi__scholarship-header">
+            <div className="sbi__scholarship-header sbi__section-head">
               <h2 className="sbi__section-title">Scholarship Opportunities</h2>
               <p className="sbi__intro">
                 SBI offers scholarships to eligible students. Review the guidelines below and complete the application process.
@@ -923,7 +1003,12 @@ function SBI() {
 
           {/* FAQ */}
           <motion.section id="faq" className="sbi__section sbi__section--faq" variants={fadeInUp}>
-            <h2 className="sbi__section-title">Frequently Asked Questions</h2>
+            <div className="sbi__section-head sbi__faq-header">
+              <h2 className="sbi__section-title">Frequently Asked Questions</h2>
+              <p className="sbi__intro">
+                What our admissions team is asked most often. If your question is not here, email us and we will answer it directly.
+              </p>
+            </div>
             <div className="sbi__faq-list">
               {faqs.map((faq) => (
                 <details key={faq.q} className="sbi__faq-item">
@@ -931,6 +1016,21 @@ function SBI() {
                   <p className="sbi__faq-answer">{faq.a}</p>
                 </details>
               ))}
+            </div>
+          </motion.section>
+
+          {/* Interest signup — its own band. It previously lived appended to the
+              bottom of the gallery section, where nobody scanning for "how do I
+              apply" would ever look. */}
+          <motion.section id="updates" className="sbi__section sbi__section--updates" variants={fadeInUp}>
+            <div className="sbi__updates-band">
+              <div className="sbi__updates-copy">
+                <h2 className="sbi__interest-title">Not ready to apply yet?</h2>
+                <p className="sbi__interest-intro">
+                  Leave your details and our admissions team will tell you when the next intake opens. No application, no commitment.
+                </p>
+              </div>
+              <InterestSignupForm />
             </div>
           </motion.section>
 
