@@ -136,11 +136,14 @@ const faqs = [
    church site — and a real reputational risk if a graduate or their family
    reads it.
 
-   To go live: replace `quote`, `name` and `role` with three real graduates
-   (with their written permission), then replace `photo` with a portrait and
-   switch the card to the portrait variant. If you cannot get three, use two,
-   or delete the section — the layout does not break with fewer cards.
+   SHOW_GRADUATES is therefore false and the section does not render. To turn
+   it on: replace `quote`, `name` and `role` below with three real graduates
+   (with their written permission), then set SHOW_GRADUATES to true. The
+   section is built and styled, so nothing else needs touching. It also holds
+   with two cards if you can only get two.
    --------------------------------------------------------------------------- */
+const SHOW_GRADUATES = false;
+
 const GRADUATES = [
   {
     quote:
@@ -794,30 +797,33 @@ function SBI() {
             </div>
           </motion.section>
 
-          {/* Graduate proof — deliberately placed immediately before the price,
-              so the annual cost is read against an outcome rather than in
-              isolation. Typographic cards, no portraits: we hold no real
-              graduate photographs, and stock faces would misrepresent them. */}
-          <motion.section id="graduates" className="sbi__section sbi__section--graduates" variants={fadeInUp}>
-            <div className="sbi__section-head sbi__graduates-header">
-              <h2 className="sbi__section-title">From Student to Sent</h2>
-              <p className="sbi__intro">
-                Two years of teaching, then a lifetime of carrying it. Graduates leave SBI serving in churches, planting ministries and leading teams across the East Rand and beyond.
-              </p>
-            </div>
+          {/* Graduate proof — hidden behind SHOW_GRADUATES until real quotes
+              exist. Positioned between Admissions and Tuition so the annual
+              cost is read against an outcome rather than in isolation.
+              Typographic cards, no portraits: we hold no real graduate
+              photographs, and stock faces would misrepresent them. */}
+          {SHOW_GRADUATES && (
+            <motion.section id="graduates" className="sbi__section sbi__section--graduates" variants={fadeInUp}>
+              <div className="sbi__section-head sbi__graduates-header">
+                <h2 className="sbi__section-title">From Student to Sent</h2>
+                <p className="sbi__intro">
+                  Two years of teaching, then a lifetime of carrying it. Graduates leave SBI serving in churches, planting ministries and leading teams across the East Rand and beyond.
+                </p>
+              </div>
 
-            <div className="sbi__graduates-grid">
-              {GRADUATES.map((g, i) => (
-                <figure key={i} className="sbi__graduate-card">
-                  <blockquote className="sbi__graduate-quote">{g.quote}</blockquote>
-                  <figcaption className="sbi__graduate-meta">
-                    <span className="sbi__graduate-name">{g.name}</span>
-                    <span className="sbi__graduate-role">{g.role}</span>
-                  </figcaption>
-                </figure>
-              ))}
-            </div>
-          </motion.section>
+              <div className="sbi__graduates-grid">
+                {GRADUATES.map((g, i) => (
+                  <figure key={i} className="sbi__graduate-card">
+                    <blockquote className="sbi__graduate-quote">{g.quote}</blockquote>
+                    <figcaption className="sbi__graduate-meta">
+                      <span className="sbi__graduate-name">{g.name}</span>
+                      <span className="sbi__graduate-role">{g.role}</span>
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            </motion.section>
+          )}
 
           {/* Tuition */}
           <motion.section id="tuition" className="sbi__section sbi__section--tuition" variants={fadeInUp}>
