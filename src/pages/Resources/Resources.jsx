@@ -368,15 +368,17 @@ export default function Resources() {
 
           <div className="res-cards__grid">
 
-            {/* Discussion Guide — A Biblical Framework for Wealth (1 Timothy 6:10) — unlocks Sunday 18 Oct 2026, 7:00 AM SAST */}
+            {/* Discussion Guide — Covenant Keys to Come Out of Debt (Galatians 3:13)
+                Series: Faith, Money, Legacy · Guide 10
+                unlocks Sunday 25 Oct 2026, 7:00 AM SAST */}
             {(activeFilter === 'All' || activeFilter === 'Sermon Notes') && (
             <ScheduledCard
-              releaseDate={new Date('2026-10-18T07:00:00+02:00')}
-              pdfPath="/A%20Biblical%20Framework%20for%20Wealth%20-%20Discussion%20Guide.pdf"
-              title="A Biblical Framework for Wealth"
-              description="Discussion guide, 1 Timothy 6:10. Money is a tool, not a trophy. Four steps to handle it God's way."
+              releaseDate={new Date('2026-10-25T07:00:00+02:00')}
+              pdfPath="/Covenant%20Keys%20to%20Come%20Out%20of%20Debt%20-%20Discussion%20Guide.pdf"
+              title="Covenant Keys to Come Out of Debt"
+              description="Discussion guide, Galatians 3:13. Debt is not a number — it is a covenant issue. Ten covenant keys drawn from 2 Peter 1:5–11."
               downloadLabel="Download discussion guide"
-              thumbnail="/biblical-framework-thumb.jpg"
+              thumbnail="/covenant-keys-thumb.jpg"
               thumbPosition="center"
               onMouseMove={handleCardMouseMove}
               onMouseLeave={handleCardMouseLeave}
