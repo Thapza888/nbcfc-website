@@ -651,6 +651,46 @@ const staticEvents = [
     image: '/growth-track-step-1-nov-2026.jpg',
   },
   {
+    // November cycle. Growth Track runs on the first three Sundays of the month
+    // (Sep: 6/13/20, Oct: 4/11/18), so with Step 1 on 1 Nov the next two fall on
+    // 8 and 15 Nov. The dates are derived from that pattern, not from a board
+    // card — confirm before advertising them.
+    id: 'growth-track-step-2-2026-11-08',
+    name: 'Growth Track — Step 2: Discover Your Design',
+    slug: 'growth-track-step-2-2026-11-08',
+    date: '2026-11-08',
+    dateDisplay: 'Sunday 8 Nov 2026',
+    time: '8:30 AM · 10:30 AM · 5:00 PM',
+    timeShort: '8:30 AM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'growth-track',
+    badge: 'in-person',
+    ctaText: 'Learn more',
+    registerUrl: '',
+    linkHref: '/growth-track',
+    description:
+      'Growth Track Step 2 — Discover Your Design. Join us Sunday 8 November 2026 at 8:30 AM, 10:30 AM, or 5:00 PM. Take the Motivational Gifts Test and discover the unique gifts God has placed within you.',
+    image: '/growth-track-step-2-nov-2026.jpg',
+  },
+  {
+    id: 'growth-track-step-3-2026-11-15',
+    name: 'Growth Track — Step 3: Join a Team',
+    slug: 'growth-track-step-3-2026-11-15',
+    date: '2026-11-15',
+    dateDisplay: 'Sunday 15 Nov 2026',
+    time: '8:30 AM · 10:30 AM · 5:00 PM',
+    timeShort: '8:30 AM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'growth-track',
+    badge: 'in-person',
+    ctaText: 'Learn more',
+    registerUrl: '',
+    linkHref: '/growth-track',
+    description:
+      'Growth Track Step 3: Join a Team. Join us Sunday 15 November 2026 at 8:30 AM, 10:30 AM, or 5:00 PM. Come and see the teams that keep NBCFC running, then join the one that fits how God made you.',
+    image: '/growth-track-step-3-nov-2026.jpg',
+  },
+  {
     id: 'child-dedication-2026-10-18',
     name: 'Child Dedication',
     slug: 'child-dedication-2026-10-18',
