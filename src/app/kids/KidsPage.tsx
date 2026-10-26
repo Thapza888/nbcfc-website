@@ -175,11 +175,11 @@ export default function KidsPage() {
                             </div>
                             <div className="kids-times-item" role="listitem">
                                 <span className="kids-times-item-service">AM</span>
-                                <span className="kids-times-item-open">10:30 AM</span>
+                                <span className="kids-times-item-open">10:10 AM</span>
                             </div>
                             <div className="kids-times-item" role="listitem">
                                 <span className="kids-times-item-service">PM</span>
-                                <span className="kids-times-item-open">5:00 PM</span>
+                                <span className="kids-times-item-open">4:30 PM</span>
                             </div>
                         </div>
                         <span className="kids-times-tz">SAST · Sundays</span>
