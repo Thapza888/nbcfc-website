@@ -773,7 +773,14 @@ function collapseMultiDayRuns(items) {
       previous.subtitle === item.subtitle &&
       (new Date(item.date) - new Date(previous.date)) / 86400000 === 1;
 
-    if (!isContinuation) out.push(item);
+    if (!isContinuation) {
+      // runEnd tracks the last day of the run. Only the first day is rendered,
+      // so without it a run that started last week but is still on would look
+      // like it had already finished.
+      out.push({ ...item, runEnd: item.date });
+    } else {
+      out[out.length - 1].runEnd = item.date;
+    }
   }
 
   return out;
@@ -781,8 +788,9 @@ function collapseMultiDayRuns(items) {
 
 /** Flat "at a glance" date strip - one block per key date in the current and
  *  next month, in the mockup's date-block style. A day carrying two entries gets
- *  two blocks, as the mockup draws it. Dates that have passed are dimmed rather
- *  than hidden. */
+ *  two blocks, as the mockup draws it. Entries that have already ended are
+ *  filtered out upstream; anything still dated in the past here is a run that
+ *  started earlier and is dimmed rather than hidden. */
 function EventsDateStrip({ entries, startOfToday }) {
   if (!entries.length) return null;
 
@@ -898,7 +906,13 @@ function EventsCalendarStrip() {
 
   // Multi-day runs collapsed, in date order. One block per entry — a day with
   // two entries gets two blocks, as the mockup draws it.
-  const entries = collapseMultiDayRuns([...monthEntries, ...eventEntries]);
+  //
+  // Entries that have already ended are dropped. The strip is headed "Mark your
+  // calendar", so leading it with four expired dates told people to attend
+  // things that were over. A run survives until its LAST day, not its first.
+  const entries = collapseMultiDayRuns([...monthEntries, ...eventEntries]).filter(
+    (item) => new Date(item.runEnd || item.date) >= startOfToday
+  );
 
   return (
     <motion.section className="events__calendar-wrap" variants={fadeInUp} initial="initial" whileInView="animate" viewport={{ once: true, margin: '-100px' }} aria-labelledby="calendar-heading">
