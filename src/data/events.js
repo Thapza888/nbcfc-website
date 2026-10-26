@@ -929,8 +929,12 @@ export const october2026Calendar = [
 //     day carrying two entries.
 //   - 8 and 15 Nov carry no card title on the board, only the series bullet, so
 //     the series is used as the entry title.
-//   - Life.Money.Legacy runs Part 2 on 1 Nov (inside the Christmas at NBCFC
-//     card), Part 3 on 8 Nov, Part 4 on 15 Nov. Part 4 is the final part.
+//   - Life.Money.Legacy runs Part 3 on 1 Nov (inside the Christmas at NBCFC
+//     card), Part 4 on 8 Nov, Part 5 on 15 Nov. Part 2 already ran on 25 Oct,
+//     which is why November starts at three — the series numbering counts from
+//     the October messages, not from the calendar month.
+//   - Whether 15 Nov closes the series is not recorded on the board, so no part
+//     is marked as final here. Confirm with the church before advertising an end.
 //   - Small Group Freedom Night runs on three separate Tuesdays (3, 10, 17 Nov), not one
 //     consecutive run, so it intentionally stays as three blocks.
 //   - Times are listed only where the board states them. Nothing is inferred.
@@ -939,11 +943,11 @@ export const october2026Calendar = [
 //     but were deliberately left off the public strip. Don't re-add them without
 //     checking first.
 export const november2026Calendar = [
-  { date: '2026-11-01', title: 'Christmas at NBCFC', subtitle: 'Communion Sunday · Life.Money.Legacy Part 2' },
+  { date: '2026-11-01', title: 'Christmas at NBCFC', subtitle: 'Communion Sunday · Life.Money.Legacy Part 3' },
   { date: '2026-11-03', title: 'Small Group Freedom Night', times: ['7:00 PM'] },
-  { date: '2026-11-08', title: 'Life.Money.Legacy Part 3', subtitle: 'Sermon Series' },
+  { date: '2026-11-08', title: 'Life.Money.Legacy Part 4', subtitle: 'Sermon Series' },
   { date: '2026-11-10', title: 'Small Group Freedom Night', times: ['7:00 PM'] },
-  { date: '2026-11-15', title: 'Life.Money.Legacy Part 4', subtitle: 'Sermon Series' },
+  { date: '2026-11-15', title: 'Life.Money.Legacy Part 5', subtitle: 'Sermon Series' },
   { date: '2026-11-17', title: 'Small Group Freedom Night', times: ['7:00 PM'] },
   { date: '2026-11-22', title: 'Baptism Sunday' },
   { date: '2026-11-23', title: 'Small Groups Closing' },
