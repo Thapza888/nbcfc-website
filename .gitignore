@@ -48,3 +48,6 @@ next-env.d.ts
 
 # local QC artefacts (screenshots, lighthouse reports)
 .qc/
+
+# browser-agent capture output (screenshots, per-group artefacts)
+.opencode/browser/
