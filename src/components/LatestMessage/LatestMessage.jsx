@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { sermonThumbnailAlt } from '../../lib/image-alt';
 import './LatestMessage.css';
 
-const PREFERRED_LATEST_VIDEO_ID = 'HbNUZGJW1hA';
+const PREFERRED_LATEST_VIDEO_ID = 'yE09hXQWHaA';
 
 const PLACEHOLDER_THUMB =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'%3E%3Crect fill='%23e5e7eb' width='640' height='360'/%3E%3C/svg%3E";
@@ -48,11 +48,15 @@ function getThumbnailCandidates(video) {
 
 const LATEST_SERMON = {
   id: PREFERRED_LATEST_VIDEO_ID,
-  title: 'Sunday Celebration',
+  // YouTube titles this stream "Sunday Celebration | NBCFC" — a generic stream
+  // name, not the sermon. The video's own artwork names the message, so the
+  // card carries that instead. The "|" is the component's convention: text
+  // before it is the title, text after it is the preacher.
+  title: 'Breaking the Bondage of Debt | Apostle Nicky van der Westhuizen',
   description: '',
-  publishedAt: '2026-10-15',
-  videoUrl: 'https://youtu.be/HbNUZGJW1hA',
-  thumbnail: 'https://i.ytimg.com/vi/HbNUZGJW1hA/maxresdefault.jpg',
+  publishedAt: '2026-10-25',
+  videoUrl: 'https://youtu.be/yE09hXQWHaA',
+  thumbnail: 'https://i.ytimg.com/vi/yE09hXQWHaA/maxresdefault.jpg',
 };
 
 export default function LatestMessage() {
@@ -95,7 +99,7 @@ export default function LatestMessage() {
       <Image
         key={thumbUrl}
         src={thumbUrl}
-        alt={sermonThumbnailAlt(displayVideo.title)}
+        alt={sermonThumbnailAlt(sermonTitle)}
         className="latest-sermon-card__media-img"
         fill
         sizes="(max-width: 768px) 100vw, (max-width: 1240px) 60vw, 700px"
