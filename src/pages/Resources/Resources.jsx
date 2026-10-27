@@ -24,6 +24,17 @@ const cardReveal = {
   animate: { opacity: 1, y: 0, transition: { duration: 0.5, ease: [0.16, 1, 0.3, 1] } },
 };
 
+/* Preview lines for the budget sheet. Indicative figures only — the real
+   template ships in /Monthly Budget Template.xlsx. */
+const BUDGET_ROWS = [
+  { label: 'Income', value: 'R 32 000', pct: 100 },
+  { label: 'Tithe & offering', value: 'R 3 200', pct: 10 },
+  { label: 'Housing', value: 'R 9 500', pct: 30 },
+  { label: 'Transport', value: 'R 3 400', pct: 11 },
+  { label: 'Groceries', value: 'R 4 800', pct: 15 },
+  { label: 'Savings', value: 'R 4 000', pct: 13 },
+];
+
 /* The 3D tilt writes an inline transform, which beats any CSS rule — so it
    cannot be switched off from a media query. Gate it here instead: pointer
    devices only, and never under reduced-motion. Touch and reduced-motion
@@ -167,14 +178,14 @@ function EvangelizeCard({ video, onPlay }) {
       className="res-vcard"
       variants={cardReveal}
       onClick={() => video.youtubeId && onPlay(video)}
-      aria-label={`Play ${video.title}`}
       disabled={!video.youtubeId}
     >
+      <span className="res-vcard__sr">Play </span>
       <div className="res-vcard__media">
         {video.youtubeId ? (
           <img
             src={thumbSrc}
-            alt={video.title}
+            alt=""
             loading="lazy"
           />
         ) : (
@@ -200,7 +211,14 @@ function EvangelizeCard({ video, onPlay }) {
           <p className="res-vcard__desc">{video.description}</p>
         )}
         {video.speaker && (
-          <span className="res-vcard__speaker">
+          <span
+            className="res-vcard__speaker"
+            aria-hidden={
+              video.title.toLowerCase().includes(video.speaker.toLowerCase())
+                ? 'true'
+                : undefined
+            }
+          >
             <User size={12} /> {video.speaker}
           </span>
         )}
@@ -257,6 +275,48 @@ export default function Resources() {
   // Smooth-scroll the user from the Soul Winning card down to the video section.
   const scrollToEvangelize = useCallback(() => {
     evangelizeRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, []);
+
+  // Budget shortcut: the pill in the filter row jumps to the tool panel.
+  const budgetRef = useRef(null);
+  const budgetHoverTimer = useRef(null);
+  const budgetPulseTimer = useRef(null);
+  const [budgetPulse, setBudgetPulse] = useState(false);
+
+  const goToBudget = useCallback(() => {
+    window.clearTimeout(budgetHoverTimer.current);
+    budgetHoverTimer.current = null;
+
+    const el = budgetRef.current;
+    if (!el) return;
+
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const top = el.getBoundingClientRect().top + window.scrollY - 88;
+    window.scrollTo({ top, behavior: reduce ? 'auto' : 'smooth' });
+
+    setBudgetPulse(true);
+    window.clearTimeout(budgetPulseTimer.current);
+    budgetPulseTimer.current = window.setTimeout(() => setBudgetPulse(false), 1600);
+  }, []);
+
+  /* Hover-intent, not hover-instantly. Two guards keep this from hijacking a
+     normal read: the pill must actually receive pointer movement (so scrolling
+     the page under a parked cursor can't fire it), and the pointer must then
+     dwell before the jump. Click always works, immediately. */
+  const handleBudgetMove = useCallback(() => {
+    if (budgetHoverTimer.current) return;
+    if (!window.matchMedia?.('(hover: hover) and (pointer: fine)').matches) return;
+    budgetHoverTimer.current = window.setTimeout(goToBudget, 420);
+  }, [goToBudget]);
+
+  const handleBudgetLeave = useCallback(() => {
+    window.clearTimeout(budgetHoverTimer.current);
+    budgetHoverTimer.current = null;
+  }, []);
+
+  useEffect(() => () => {
+    window.clearTimeout(budgetHoverTimer.current);
+    window.clearTimeout(budgetPulseTimer.current);
   }, []);
 
   // 3D tilt + mouse spotlight for cards
@@ -349,27 +409,49 @@ export default function Resources() {
             <p className="res-cards__subtitle">Equip yourself with tools and content designed to shape your gospel and deepen your walk with God.</p>
           </motion.div>
 
-          {/* Filter pills — browse by topic */}
+          {/* Filter pills — browse by topic, plus a shortcut to the budget tool.
+              The four filters stay in their own group so the shortcut is not
+              announced as one of them. */}
           <motion.div
             className="res-cards__filters"
             variants={fadeInUp}
             initial="initial"
             whileInView="animate"
             viewport={{ once: true }}
-            role="group"
-            aria-label="Filter resources by topic"
           >
-            {['All', 'Sermon Notes', 'Evangelism', 'Invites'].map((filter) => (
-              <button
-                key={filter}
-                type="button"
-                className={`res-cards__filter${activeFilter === filter ? ' res-cards__filter--active' : ''}`}
-                aria-pressed={activeFilter === filter}
-                onClick={() => setActiveFilter(filter)}
-              >
-                {filter}
-              </button>
-            ))}
+            <div
+              className="res-cards__filter-set"
+              role="group"
+              aria-label="Filter resources by topic"
+            >
+              {['All', 'Sermon Notes', 'Evangelism', 'Invites'].map((filter) => (
+                <button
+                  key={filter}
+                  type="button"
+                  className={`res-cards__filter${activeFilter === filter ? ' res-cards__filter--active' : ''}`}
+                  aria-pressed={activeFilter === filter}
+                  onClick={() => setActiveFilter(filter)}
+                >
+                  {filter}
+                </button>
+              ))}
+            </div>
+
+            <button
+              type="button"
+              className="res-cards__filter res-cards__filter--jump"
+              aria-label="Jump to Budget tools"
+              onClick={goToBudget}
+              onMouseMove={handleBudgetMove}
+              onMouseLeave={handleBudgetLeave}
+              onFocus={handleBudgetLeave}
+            >
+              Budget tools
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 5v14" />
+                <path d="m19 12-7 7-7-7" />
+              </svg>
+            </button>
           </motion.div>
 
           <div className="res-cards__grid">
@@ -477,6 +559,102 @@ export default function Resources() {
 
           </div>
         </div>
+      </section>
+
+      {/* ═══ BUDGET TOOL ═══
+          Lifted from the Giving page's "Additional Resources" card and
+          rebuilt as a standalone feature: same file, same download, but
+          with the value made visible instead of described. */}
+      <section ref={budgetRef} className="res-budget" aria-labelledby="res-budget-title">
+        <motion.div
+          className={`res-budget__panel${budgetPulse ? ' res-budget__panel--pulse' : ''}`}
+          variants={fadeInUp}
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true, amount: 0.25 }}
+        >
+          <div className="res-budget__copy">
+            <p className="res-budget__eyebrow">
+              <span className="res-budget__dot" aria-hidden="true" />
+              Financial stewardship
+            </p>
+
+            <h2 id="res-budget-title" className="res-budget__title">
+              Every rand,{' '}
+              <span className="res-budget__accent">on purpose.</span>
+            </h2>
+
+            <p className="res-budget__lede">
+              A working monthly budget in Excel — income, giving, essentials and
+              savings already laid out. Open it, change the numbers, and plan the
+              month before it starts.
+            </p>
+
+            <dl className="res-budget__facts">
+              <div>
+                <dt>Format</dt>
+                <dd>Excel .xlsx</dd>
+              </div>
+              <div>
+                <dt>Size</dt>
+                <dd>14 KB</dd>
+              </div>
+              <div>
+                <dt>Cost</dt>
+                <dd>Free</dd>
+              </div>
+            </dl>
+
+            <div className="res-budget__actions">
+              <a
+                className="res-budget__btn"
+                href="/Monthly%20Budget%20Template.xlsx"
+                download="Monthly-Budget-Template.xlsx"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 3v12" />
+                  <path d="m7 12 5 5 5-5" />
+                  <path d="M4 21h16" />
+                </svg>
+                Download the budgeting tool
+              </a>
+              <p className="res-budget__note">
+                No sign-up. Opens in Excel, Numbers or Google Sheets.
+              </p>
+            </div>
+          </div>
+
+          {/* Decorative representation of the sheet. The facts above carry
+              the information; this is here to show, not to tell. */}
+          <div className="res-budget__preview" aria-hidden="true">
+            <div className="res-budget__sheet">
+              <div className="res-budget__sheet-bar">
+                <span className="res-budget__sheet-name">Monthly Budget</span>
+                <span className="res-budget__sheet-chip">Nov 2026</span>
+              </div>
+
+              <div className="res-budget__rows">
+                {BUDGET_ROWS.map((row) => (
+                  <div key={row.label} className="res-budget__row">
+                    <span className="res-budget__row-label">{row.label}</span>
+                    <span className="res-budget__row-value">{row.value}</span>
+                    <span className="res-budget__track">
+                      <span
+                        className="res-budget__fill"
+                        style={{ width: `${row.pct}%` }}
+                      />
+                    </span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="res-budget__sheet-foot">
+                <span>Remaining</span>
+                <strong>R 7 100</strong>
+              </div>
+            </div>
+          </div>
+        </motion.div>
       </section>
 
       {/* ═══ HOW TO EVANGELIZE ═══ */}
