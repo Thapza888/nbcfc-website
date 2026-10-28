@@ -543,6 +543,23 @@ const staticEvents = [
     image: '/baptism-card-4x3.jpg',
   },
   {
+    id: 'baptism-sunday-2026-11-22',
+    name: 'Baptism Sunday',
+    slug: 'baptism-sunday-2026-11-22',
+    date: '2026-11-22',
+    time: '8:30 AM · 10:30 AM · 5:00 PM',
+    timeShort: '8:30 AM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'services',
+    badge: 'in-person',
+    ctaText: 'Sign up',
+    registerUrl: '',
+    linkHref: '/baptism',
+    description:
+      'Take the next step in your faith journey. Join us Sunday 22 November 2026 at 8:30 AM, 10:30 AM or 5:00 PM. Sign up at nbcfc.co.za.',
+    image: '/baptism-card-22-nov-2026-4x3.jpg',
+  },
+  {
     id: 'sbi-open-day-2026-10-24',
     name: 'SBI Open Day',
     slug: 'sbi-open-day-2026-10-24',
@@ -653,8 +670,8 @@ const staticEvents = [
   {
     // November cycle. Growth Track runs on the first three Sundays of the month
     // (Sep: 6/13/20, Oct: 4/11/18), so with Step 1 on 1 Nov the next two fall on
-    // 8 and 15 Nov. The dates are derived from that pattern, not from a board
-    // card — confirm before advertising them.
+    // 8 and 15 Nov. The official posters (GT STEP 2 08-11-26, GT STEP 3 15-11-26)
+    // confirm both dates; the card art below is cropped from them.
     id: 'growth-track-step-2-2026-11-08',
     name: 'Growth Track — Step 2: Discover Your Design',
     slug: 'growth-track-step-2-2026-11-08',
@@ -670,7 +687,7 @@ const staticEvents = [
     linkHref: '/growth-track',
     description:
       'Growth Track Step 2 — Discover Your Design. Join us Sunday 8 November 2026 at 8:30 AM, 10:30 AM, or 5:00 PM. Take the Motivational Gifts Test and discover the unique gifts God has placed within you.',
-    image: '/growth-track-step-2-nov-2026.jpg',
+    image: '/growth-track-step-2-08-nov-2026-4x3.jpg',
   },
   {
     id: 'growth-track-step-3-2026-11-15',
@@ -688,7 +705,7 @@ const staticEvents = [
     linkHref: '/growth-track',
     description:
       'Growth Track Step 3: Join a Team. Join us Sunday 15 November 2026 at 8:30 AM, 10:30 AM, or 5:00 PM. Come and see the teams that keep NBCFC running, then join the one that fits how God made you.',
-    image: '/growth-track-step-3-nov-2026.jpg',
+    image: '/growth-track-step-3-15-nov-2026-4x3.jpg',
   },
   {
     id: 'child-dedication-2026-10-18',
@@ -843,7 +860,19 @@ function buildRecurringEvents(from = new Date(), monthsAhead = 1) {
   return out;
 }
 
-export const events = [...staticEvents, ...buildRecurringEvents()];
+// Static entries are listed first, so a hand-added event beats the generated one
+// on a shared id. Without this, the November Baptism Sunday added ahead of its
+// month would appear twice the moment the generator reaches November.
+function dedupeById(list) {
+  const seen = new Set();
+  return list.filter((ev) => {
+    if (!ev?.id || seen.has(ev.id)) return false;
+    seen.add(ev.id);
+    return true;
+  });
+}
+
+export const events = dedupeById([...staticEvents, ...buildRecurringEvents()]);
 
 // March 2026 calendar key dates for the calendar strip (Growth Track excluded – see /growth-track)
 export const february2026Calendar = [
