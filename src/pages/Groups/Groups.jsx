@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAnalytics } from '../../hooks/useAnalytics';
 import { ChevronDown, ChevronRight, Check } from 'lucide-react';
@@ -327,20 +328,9 @@ function Groups() {
 
   return (
     <div className="groups groups--modern">
-      {/* Hero — Elevation-style */}
+      {/* Hero — brand field, copy left, portrait poster card right */}
       <section className="groups__hero" aria-label="Small Groups">
-        <div className="groups__hero-bg">
-          <motion.img
-            src={HERO_IMAGE}
-            alt=""
-            className="groups__hero-img"
-            decoding="async"
-            initial={{ scale: 1.08, opacity: 0 }}
-            animate={{ scale: 1, opacity: 0.88 }}
-            transition={{ duration: 1.2, ease: 'easeOut' }}
-          />
-          <div className="groups__hero-overlay" />
-        </div>
+        <div className="groups__hero-field" aria-hidden="true" />
         <motion.div
           className="groups__hero-content"
           initial={heroContentTransition.initial}
@@ -362,6 +352,20 @@ function Groups() {
                 How It Works
               </Link>
             </div>
+          </div>
+
+          <div className="groups__hero-right">
+            <figure className="groups__hero-poster">
+              <Image
+                src={HERO_IMAGE}
+                alt="Young adults from NBCFC laughing together holding Bibles — What if church isn't boring?"
+                className="groups__hero-poster-img"
+                width={1080}
+                height={1350}
+                sizes="(max-width: 960px) 250px, 430px"
+                priority
+              />
+            </figure>
           </div>
         </motion.div>
       </section>
