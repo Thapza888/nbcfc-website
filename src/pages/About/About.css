@@ -353,24 +353,27 @@
 
 .about__hero-btn--primary {
   background: #ffffff;
-  color: var(--nbcfc-primary);
+  /* Primary as 14.9px text on white is 4.14:1; dim is 5.70:1. */
+  color: var(--nbcfc-primary-dim);
   border-color: #ffffff;
 }
 .about__hero-btn--primary:hover {
   background: #f0f0f0;
   border-color: #f0f0f0;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-dim);
   transform: translateY(-2px);
 }
 
 .about__hero-btn--secondary {
-  background: var(--nbcfc-primary);
+  /* White 14.9px label: primary fill 4.14:1, dim 5.70:1. */
+  background: var(--nbcfc-primary-dim);
   color: #fff;
-  border-color: var(--nbcfc-primary);
+  border-color: var(--nbcfc-primary-dim);
 }
 .about__hero-btn--secondary:hover {
-  background: var(--nbcfc-secondary);
-  border-color: var(--nbcfc-secondary);
+  /* #5d9c7e under white is only 3.22:1 — hover deepens instead. */
+  background: color-mix(in srgb, var(--nbcfc-primary-dim) 84%, #000);
+  border-color: color-mix(in srgb, var(--nbcfc-primary-dim) 84%, #000);
   color: #fff;
   transform: translateY(-2px);
 }

@@ -36,7 +36,8 @@
 
 .notfound-link {
   display: inline-block;
-  background: var(--nbcfc-primary);
+  /* 16px white label: primary fill 4.14:1, dim 5.70:1. */
+  background: var(--nbcfc-primary-dim);
   color: #ffffff;
   text-decoration: none;
   padding: 12px 24px;
@@ -46,7 +47,8 @@
 }
 
 .notfound-link:hover {
-  background: var(--nbcfc-secondary);
+  /* #5d9c7e under white is 3.22:1 — hover deepens instead. */
+  background: color-mix(in srgb, var(--nbcfc-primary-dim) 84%, #000);
   transform: translateY(-1px);
 }
 

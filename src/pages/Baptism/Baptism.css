@@ -200,7 +200,8 @@
 }
 
 .baptism__hero-btn--primary {
-  background: var(--nbcfc-primary);
+  /* White label on primary is 4.14:1; dim fill is 5.70:1. */
+  background: var(--nbcfc-primary-dim);
   color: white;
 }
 
@@ -410,7 +411,8 @@
 
 .baptism__btn--primary {
   color: white;
-  background: var(--nbcfc-primary);
+  /* White label on primary is 4.14:1; dim fill is 5.70:1. */
+  background: var(--nbcfc-primary-dim);
 }
 
 @media (hover: hover) {
@@ -604,7 +606,9 @@
   gap: 1rem;
   padding: 1.5rem;
   border-radius: 16px;
-  background: var(--nbcfc-primary);
+  /* Blue-white date block: month/year at 0.95rem needs 4.5:1 — primary is
+     4.14:1, dim is 5.70:1. */
+  background: var(--nbcfc-primary-dim);
   color: white;
 }
 

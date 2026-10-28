@@ -227,7 +227,9 @@
 }
 
 .hero__button--primary {
-  background: var(--nbcfc-primary, #458787);
+  /* White on --nbcfc-primary is 4.14:1 at 13px — below AA. --nbcfc-primary-dim
+     is the documented fill for surfaces carrying white text: 5.70:1. */
+  background: var(--nbcfc-primary-dim, #3a6f6f);
   color: #ffffff;
   border: none;
   box-shadow: 0 12px 24px rgba(69, 135, 134, 0.3);
@@ -243,14 +245,14 @@
 }
 
 .hero__button--primary:hover {
-  background: #3a6f6f;
+  background: color-mix(in srgb, var(--nbcfc-primary-dim, #3a6f6f) 84%, #000);
   transform: translateY(-2px);
   box-shadow: 0 16px 32px rgba(69, 135, 134, 0.4);
 }
 
 .hero__button--secondary:hover {
   background: #ffffff;
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-dim, #3a6f6f);
   border-color: #ffffff;
   transform: translateY(-2px);
   box-shadow: 0 16px 32px rgba(0, 0, 0, 0.3);

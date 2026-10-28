@@ -73,7 +73,8 @@
   padding: 0.55rem 1.4rem;
   border-radius: 999px;
   border: none;
-  background: var(--nbcfc-primary, #458787);
+  /* 11.5px white label needs 4.5:1; primary fill gives 4.14:1, dim gives 5.70:1. */
+  background: var(--nbcfc-primary-dim, #3a6f6f);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   box-shadow: 0 8px 20px rgba(69, 135, 134, 0.3);

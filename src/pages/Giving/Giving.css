@@ -24,7 +24,9 @@
   --giving-radius-md: 18px;
   --giving-radius-lg: 22px;
   --giving-radius-pill: 999px;
-  --giving-cta-gradient: var(--nbcfc-primary);
+  /* Every Giving CTA puts a white label on this fill. --nbcfc-primary yields
+     4.14:1 at these sizes; the dim counterpart yields 5.70:1. */
+  --giving-cta-gradient: var(--nbcfc-primary-dim);
   --giving-accent-gradient: var(--nbcfc-primary);
   --giving-shadow-soft: 0 8px 32px rgba(0, 0, 0, 0.08);
   --giving-shadow-cta: 0 10px 28px color-mix(in srgb, var(--nbcfc-primary) 35%, transparent);
@@ -1177,7 +1179,8 @@
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: #fff;
-  background: var(--nbcfc-primary);
+  /* 11.2px uppercase white label: primary fill = 4.14:1, dim = 5.70:1. */
+  background: var(--nbcfc-primary-dim);
   padding: 0.4rem 0.75rem;
   border-radius: 100px;
 }
