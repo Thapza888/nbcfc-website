@@ -745,6 +745,29 @@ const staticEvents = [
       'Weekend of Hope kicks off with 418 Youth on Friday 2 October at 6:30 PM — for ages 12–18. Bring a friend and come expectant.',
     image: '/weekend-of-hope-418-youth-card-4x3.jpg',
   },
+  {
+    // Two dates, one outreach: the packing night and the hand-over day. The
+    // event is dated on the outreach day because that is what the public is
+    // registering to attend; the packing night is named in the description so
+    // nobody turns up on the wrong Saturday. Church Center publishes no time
+    // for the outreach itself, so the card shows the date only.
+    id: 'operation-giving-hope-2026-12-05',
+    name: 'Operation Giving Hope',
+    slug: 'operation-giving-hope-2026-12-05',
+    date: '2026-12-05',
+    dateDisplay: 'Saturday 5 Dec 2026',
+    time: '',
+    timeShort: '',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'services',
+    badge: 'in-person',
+    ctaText: 'Register Now',
+    registerUrl: 'https://nbcfc.churchcenter.com/registrations/events/3990373',
+    linkHref: '',
+    description:
+      'Operation Giving Hope is our Christmas outreach to children in the community — each child receives a gift set of a toy and sweet treats, packed by hand and prayed over by the team. This year’s goal is 100 children. Packing night is Wednesday 2 December 2026 at 7:00 PM; the outreach day is Saturday 5 December 2026. Registration is free and open now.',
+    image: '/operation-giving-hope-2026-4x3.jpg',
+  },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────

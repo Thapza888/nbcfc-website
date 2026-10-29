@@ -1023,7 +1023,12 @@
   width: 100%;
   height: 100%;
   min-height: 320px;
-  object-fit: cover;
+  /* The media box is 420x320 (1.31) while the flyers are cut to 4:3 (1.33),
+     close enough that cover only nibbles the sides — but several of the
+     current posters set type hard against the edge, and a 1.6% crop cuts the
+     first and last letter. Contain shows the whole flyer; the box behind it
+     is already a dark gradient, so the sliver either side is invisible. */
+  object-fit: contain;
   display: block;
 }
 
