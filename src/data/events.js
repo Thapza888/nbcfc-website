@@ -665,7 +665,7 @@ const staticEvents = [
     linkHref: '/growth-track',
     description:
       'Growth Track Step 1 — Become a Member. Join us Sunday 1 November 2026 at 8:30 AM, 10:30 AM, or 5:00 PM to take your next step and become a member at NBCFC. Sign up at nbcfc.co.za.',
-    image: '/growth-track-step-1-nov-2026.jpg',
+    image: '/growth-track-step-1-01-nov-2026-4x3.jpg',
   },
   {
     // November cycle. Growth Track runs on the first three Sundays of the month
