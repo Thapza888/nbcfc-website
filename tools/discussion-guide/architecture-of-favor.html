@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<title>The Architecture of Favor — Discussion Guide</title>
+<meta name="author" content="New Beginnings Christian Family Church">
+<meta name="description" content="Faith, Money, Legacy — a discussion guide on divine favor. The ten benefits of favor and six practical steps to activate it, from the NBCFC testimony.">
+<meta name="keywords" content="NBCFC, discussion guide, faith, money, legacy, favor, divine favor, Psalm 5:12">
+<style>
+/* ============================================================
+   NBCFC DISCUSSION GUIDE — print system  ·  4-page format
+   Brand: #458787 (primary teal) · #5d9c7e (secondary green) · #3a6f6f (accent)
+   Type:  Montserrat (display) · Poppins (text)
+   Page:  A4 · 210 x 297 mm
+   ============================================================ */
+
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-400.ttf') format('truetype');font-weight:400;font-display:block}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-500.ttf') format('truetype');font-weight:500;font-display:block}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-600.ttf') format('truetype');font-weight:600;font-display:block}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-700.ttf') format('truetype');font-weight:700;font-display:block}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-800.ttf') format('truetype');font-weight:800;font-display:block}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-900.ttf') format('truetype');font-weight:900;font-display:block}
+@font-face{font-family:'Poppins';src:url('./fonts/Poppins-300.ttf') format('truetype');font-weight:300;font-display:block}
+@font-face{font-family:'Poppins';src:url('./fonts/Poppins-400.ttf') format('truetype');font-weight:400;font-display:block}
+@font-face{font-family:'Poppins';src:url('./fonts/Poppins-500.ttf') format('truetype');font-weight:500;font-display:block}
+@font-face{font-family:'Poppins';src:url('./fonts/Poppins-600.ttf') format('truetype');font-weight:600;font-display:block}
+@font-face{font-family:'Poppins';src:url('./fonts/Poppins-700.ttf') format('truetype');font-weight:700;font-display:block}
+
+:root{
+  --teal:#458787;
+  --teal-deep:#356b6b;
+  --accent:#3a6f6f;
+  --green:#5d9c7e;
+  --teal-light:#8bb8b8;
+  --teal-wash:#eef4f4;
+  --paper:#ffffff;
+  --ink:#122a2a;
+  --ink-soft:#3c5a5a;
+  --ink-mute:#6f8787;
+  --hair:rgba(69,135,135,.24);
+  --hair-soft:rgba(69,135,135,.13);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+@page{size:A4;margin:0}
+
+html,body{
+  background:#8f8f8f;
+  font-family:'Poppins',sans-serif;
+  color:var(--ink);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  text-rendering:geometricPrecision;font-kerning:normal;
+}
+
+.page{
+  position:relative;width:210mm;height:297mm;
+  background:var(--paper);overflow:hidden;
+  page-break-after:always;break-after:page;
+  margin:0 auto 8mm;
+}
+.page:last-child{page-break-after:auto;break-after:auto;margin-bottom:0}
+@media print{html,body{background:#fff}.page{margin:0}}
+
+/* ══════════════════════════ COVER ══════════════════════════ */
+.cover{background:var(--teal);color:#fff;position:relative;overflow:hidden}
+.cover__grid{
+  position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 15mm),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 15mm);
+}
+.cover__glow{
+  position:absolute;left:-20%;bottom:-34%;width:130%;height:80%;
+  background:radial-gradient(ellipse at 32% 100%,rgba(255,255,255,.17) 0%,rgba(255,255,255,0) 64%);
+}
+.cover__shade{
+  position:absolute;inset:0;
+  background:linear-gradient(178deg,rgba(18,54,54,.34) 0%,rgba(18,54,54,0) 32%,rgba(18,54,54,0) 58%,rgba(18,54,54,.44) 100%);
+}
+.cover__arc,.cover__arc2,.cover__arc3{position:absolute;border-radius:50%;pointer-events:none}
+.cover__arc{right:-56mm;top:-48mm;width:186mm;height:186mm;border:1px solid rgba(255,255,255,.15)}
+.cover__arc2{right:-28mm;top:-20mm;width:186mm;height:186mm;border:1px solid rgba(255,255,255,.10)}
+.cover__arc3{right:0mm;top:8mm;width:186mm;height:186mm;border:1px solid rgba(255,255,255,.065)}
+
+.cover__inner{
+  position:relative;z-index:3;height:100%;
+  padding:15mm 16mm 13mm;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.cover__top{display:flex;align-items:flex-start;justify-content:space-between;gap:8mm}
+.cover__lock{display:flex;align-items:center;gap:3.6mm}
+.cover__flame{height:16mm;width:auto;display:block}
+.cover__church{
+  font-family:'Montserrat',sans-serif;
+  font-size:6.5pt;font-weight:600;letter-spacing:.20em;text-transform:uppercase;
+  line-height:1.8;color:rgba(255,255,255,.86);
+}
+.cover__church b{font-weight:800;color:#fff}
+.cover__tag{
+  text-align:right;font-family:'Montserrat',sans-serif;
+  font-size:7pt;font-weight:700;letter-spacing:.34em;text-transform:uppercase;
+  color:rgba(255,255,255,.9);padding-top:1.6mm;white-space:nowrap;
+}
+.cover__mid{display:flex;flex-direction:column;padding-bottom:2mm}
+.cover__series{
+  align-self:flex-start;
+  display:inline-flex;align-items:center;gap:4.2mm;
+  font-family:'Montserrat',sans-serif;
+  font-size:7.4pt;font-weight:600;letter-spacing:.30em;text-transform:uppercase;
+  color:#fff;border:1px solid rgba(255,255,255,.42);
+  border-radius:999px;padding:1.9mm 5.6mm 1.7mm;margin-bottom:8mm;
+}
+.cover__series .lbl{font-weight:800;letter-spacing:.34em;color:rgba(255,255,255,.58)}
+.cover__series .sep{flex:0 0 auto;display:block;width:1px;height:3.6mm;background:rgba(255,255,255,.38)}
+.cover__num{
+  font-family:'Montserrat',sans-serif;
+  font-weight:900;font-size:54pt;line-height:.82;letter-spacing:-.045em;
+  color:rgba(255,255,255,.96);margin-bottom:4.5mm;
+}
+.cover__title{
+  font-family:'Montserrat',sans-serif;
+  font-weight:900;font-size:35pt;line-height:1.0;
+  letter-spacing:-.024em;text-transform:uppercase;color:#fff;max-width:158mm;
+}
+.cover__title span{display:block}
+.cover__title .l2{color:rgba(255,255,255,.85)}
+.cover__rule{width:36mm;height:2.8pt;background:#fff;margin:9mm 0 6.5mm;opacity:.94}
+.cover__key{
+  font-family:'Montserrat',sans-serif;
+  font-size:10pt;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:#fff;
+}
+.cover__keysub{
+  font-family:'Poppins',sans-serif;
+  font-size:9.4pt;font-weight:300;letter-spacing:.05em;
+  color:rgba(255,255,255,.76);margin-top:3mm;
+}
+.cover__toc{margin-top:11mm;padding-top:6mm;border-top:1px solid rgba(255,255,255,.32)}
+.cover__toc h4{
+  font-family:'Montserrat',sans-serif;
+  font-size:6.4pt;font-weight:700;letter-spacing:.30em;text-transform:uppercase;
+  color:rgba(255,255,255,.72);margin-bottom:4mm;
+}
+.cover__toc ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:3.2mm 10mm}
+.cover__toc li{
+  display:flex;gap:3.4mm;align-items:baseline;
+  font-family:'Poppins',sans-serif;font-size:9pt;font-weight:400;color:rgba(255,255,255,.94);
+}
+.cover__toc li i{
+  font-family:'Montserrat',sans-serif;font-style:normal;
+  font-size:7pt;font-weight:800;letter-spacing:.06em;color:rgba(255,255,255,.68);
+}
+.cover__foot{
+  border-top:1px solid rgba(255,255,255,.30);padding-top:5.4mm;
+  display:grid;grid-template-columns:1.2fr 1.3fr .8fr;gap:6mm;
+}
+.cover__foot div{font-size:6.8pt;line-height:1.75;color:rgba(255,255,255,.86);letter-spacing:.03em}
+.cover__foot h4{
+  font-family:'Montserrat',sans-serif;
+  font-size:6.3pt;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+  color:#fff;margin-bottom:2mm;
+}
+.cover__foot .r{text-align:right}
+
+/* ═══════════════════════ CONTENT PAGES ═══════════════════════ */
+.sheet{height:297mm;padding:13mm 15mm 11mm;display:flex;flex-direction:column;background:var(--paper)}
+
+.rh{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6mm;
+  padding-bottom:3.2mm;border-bottom:1px solid var(--hair);margin-bottom:6.5mm;
+}
+.rh__l{display:flex;align-items:center;gap:2.8mm}
+.rh__mark{width:2.6mm;height:2.6mm;background:var(--teal);display:block}
+.rh__series{
+  font-family:'Montserrat',sans-serif;
+  font-size:7pt;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--teal);
+}
+.rh__r{
+  font-family:'Poppins',sans-serif;
+  font-size:7pt;font-weight:400;letter-spacing:.10em;text-transform:uppercase;color:var(--ink-mute);
+}
+.pf{
+  flex:0 0 auto;margin-top:auto;padding-top:3.6mm;border-top:1px solid var(--hair);
+  display:flex;align-items:center;justify-content:space-between;gap:6mm;
+}
+.pf span{
+  font-family:'Montserrat',sans-serif;
+  font-size:6.2pt;font-weight:600;letter-spacing:.20em;text-transform:uppercase;color:var(--ink-mute);
+}
+.pf .pf__pg{color:var(--teal);font-weight:700;letter-spacing:.14em}
+
+.body{
+  flex:1 1 auto;min-height:0;padding-bottom:5mm;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.grp{flex:0 0 auto}
+.grp + .grp .eyebrow{margin-top:1.5mm}
+.body > .grp:last-child{margin-bottom:3mm}
+
+.eyebrow{
+  display:flex;align-items:center;gap:3mm;
+  font-family:'Montserrat',sans-serif;
+  font-size:7.2pt;font-weight:700;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:3.6mm;
+}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--hair)}
+
+h1.pt{
+  font-family:'Montserrat',sans-serif;
+  font-size:22pt;font-weight:900;line-height:1.06;letter-spacing:-.018em;
+  color:var(--ink);text-transform:uppercase;margin-bottom:4mm;
+}
+h1.pt em{font-style:normal;color:var(--teal)}
+h2.sh{
+  font-family:'Montserrat',sans-serif;
+  font-size:15.5pt;font-weight:800;line-height:1.16;letter-spacing:-.008em;
+  color:var(--ink);text-transform:uppercase;margin-bottom:4mm;
+}
+.lede{
+  font-family:'Poppins',sans-serif;
+  font-size:11.6pt;font-weight:300;line-height:1.54;color:var(--ink-soft);
+  padding-left:4.6mm;border-left:2.2pt solid var(--teal-light);margin-bottom:5mm;
+}
+
+p{font-size:10.6pt;line-height:1.68;color:var(--ink-soft);font-weight:400;margin-bottom:3.4mm}
+p:last-child{margin-bottom:0}
+p strong{font-weight:600;color:var(--ink)}
+
+.epigraph{
+  border-left:2.2pt solid var(--teal-light);padding-left:5mm;margin-bottom:1mm;
+}
+.epigraph p{
+  font-family:'Poppins',sans-serif;font-style:italic;font-weight:300;
+  font-size:10.4pt;line-height:1.58;color:var(--accent);margin:0;
+}
+.epigraph__src{
+  font-family:'Montserrat',sans-serif;font-size:6.6pt;font-weight:700;
+  letter-spacing:.26em;text-transform:uppercase;color:var(--ink-mute);margin-top:2.6mm;
+}
+
+.pull{
+  background:var(--teal-wash);border-left:3pt solid var(--teal);
+  padding:4.8mm 6mm;margin:0;
+}
+.pull__q{font-family:'Poppins',sans-serif;font-size:11.2pt;font-weight:300;line-height:1.56;color:var(--accent)}
+.pull__src{
+  font-family:'Montserrat',sans-serif;
+  font-size:7pt;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--teal);margin-top:2.6mm;
+}
+
+.block{display:flex;gap:4.6mm;margin-bottom:3mm;break-inside:avoid}
+.block:last-child{margin-bottom:0}
+.block__n{
+  flex:0 0 auto;width:8.6mm;height:8.6mm;border:1.4pt solid var(--teal);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Montserrat',sans-serif;font-size:9.6pt;font-weight:800;color:var(--teal);line-height:1;
+}
+.block__n--fill{background:var(--teal);color:#fff;border-color:var(--teal)}
+.block__body{flex:1;min-width:0}
+.block__t{
+  font-family:'Montserrat',sans-serif;
+  font-size:11.4pt;font-weight:800;line-height:1.24;letter-spacing:-.006em;
+  color:var(--ink);margin-bottom:1.6mm;
+}
+.block__ref{
+  display:block;font-family:'Montserrat',sans-serif;
+  font-size:7.2pt;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:2.2mm;
+}
+.block__body p{font-size:10.4pt;line-height:1.64;margin-bottom:1.8mm}
+
+ul.dash{list-style:none;margin:2.4mm 0 2.6mm}
+ul.dash li{
+  position:relative;padding-left:6.2mm;
+  font-size:10.4pt;line-height:1.6;color:var(--ink-soft);margin-bottom:1.6mm;
+}
+ul.dash li::before{
+  content:"";position:absolute;left:.4mm;top:2.8mm;width:3.4mm;height:1.3pt;background:var(--teal);
+}
+
+.callout{background:var(--teal);color:#fff;padding:4.4mm 6.2mm;margin-top:4mm}
+.callout p{color:rgba(255,255,255,.96);font-family:'Poppins',sans-serif;font-size:10.6pt;font-weight:400;line-height:1.6;margin:0}
+
+.panel{border:1px solid var(--hair);background:#fbfcfc;padding:4mm 5.4mm 3.8mm;margin:0}
+.panel__t{
+  font-family:'Montserrat',sans-serif;
+  font-size:8pt;font-weight:800;letter-spacing:.17em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:3.2mm;
+}
+.panel__grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm 7mm}
+.panel__item{display:flex;align-items:flex-start;gap:2.8mm;font-size:10.2pt;line-height:1.44;color:var(--ink-soft)}
+.panel__box{flex:0 0 auto;width:3.2mm;height:3.2mm;border:1.2pt solid var(--teal);margin-top:1.1mm}
+
+/* ── favor is / is not contrast ── */
+.tac{display:flex;gap:7mm}
+.tac__col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2.8mm}
+.tac__i{display:flex;align-items:flex-start;gap:2.8mm;break-inside:avoid}
+.tac__box{flex:0 0 auto;width:3.2mm;height:3.2mm;border:1.2pt solid var(--teal);margin-top:1.2mm}
+.tac__b{flex:1;min-width:0}
+.tac__n{
+  display:block;font-family:'Montserrat',sans-serif;
+  font-size:8.2pt;font-weight:800;letter-spacing:.02em;color:var(--ink);
+  line-height:1.25;margin-bottom:.6mm;
+}
+.tac__x{display:block;font-size:9pt;line-height:1.4;color:var(--ink-soft)}
+.tac__note{
+  margin-top:4.5mm;padding-top:3.2mm;border-top:1px solid var(--hair-soft);
+  font-family:'Poppins',sans-serif;font-size:9.4pt;font-weight:400;line-height:1.5;
+  color:var(--accent);
+}
+
+/* ── ten benefits ledger ── */
+.keys{margin-top:1mm}
+.key{display:flex;gap:3.6mm;padding:2.85mm 0;border-bottom:1px solid var(--hair-soft);break-inside:avoid}
+.key:last-child{border-bottom:0;padding-bottom:0}
+.key__n{
+  flex:0 0 auto;width:6.4mm;
+  font-family:'Montserrat',sans-serif;font-size:8.4pt;font-weight:800;
+  letter-spacing:.02em;color:var(--teal);line-height:1.5;
+}
+.key__b{flex:1;min-width:0}
+.key__t{
+  font-family:'Montserrat',sans-serif;font-size:9.7pt;font-weight:800;
+  line-height:1.22;color:var(--ink);letter-spacing:-.004em;
+}
+.key__ref{
+  font-family:'Montserrat',sans-serif;font-style:normal;font-size:8pt;font-weight:500;
+  letter-spacing:.01em;color:var(--teal);margin-left:1.5mm;
+}
+.key__x{
+  font-family:'Poppins',sans-serif;font-size:9pt;font-weight:400;
+  line-height:1.44;color:var(--ink-soft);margin-top:.9mm;
+}
+
+.act{display:flex;gap:4.6mm;padding:2.15mm 0;border-bottom:1px solid var(--hair-soft);break-inside:avoid}
+.act:last-child{border-bottom:0;padding-bottom:0}
+.act__n{
+  flex:0 0 auto;width:8.2mm;height:8.2mm;background:var(--teal);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Montserrat',sans-serif;font-size:9.4pt;font-weight:800;line-height:1;
+}
+.act__t{font-family:'Montserrat',sans-serif;font-size:10.6pt;font-weight:800;color:var(--ink);margin-bottom:1.2mm;line-height:1.24}
+.act__b{font-size:9.8pt;line-height:1.5;color:var(--ink-soft)}
+
+.q{display:flex;gap:4.6mm;padding-top:1.8mm;break-inside:avoid}
+.q__n{
+  flex:0 0 auto;width:7.2mm;height:7.2mm;border-radius:50%;border:1.4pt solid var(--teal);
+  color:var(--teal);display:flex;align-items:center;justify-content:center;
+  font-family:'Montserrat',sans-serif;font-size:8.6pt;font-weight:800;line-height:1;
+}
+.q__b{flex:1;min-width:0}
+.q__t{font-family:'Poppins',sans-serif;font-size:10.2pt;font-weight:500;line-height:1.5;color:var(--ink)}
+
+.prayer{background:var(--teal-wash);border-top:2.6pt solid var(--teal);padding:5mm 6.4mm}
+.prayer p{font-family:'Poppins',sans-serif;font-size:10.2pt;font-weight:300;line-height:1.66;color:var(--accent);margin-bottom:2.6mm}
+.prayer p:last-child{margin-bottom:0}
+.prayer .amen{
+  font-family:'Montserrat',sans-serif;font-size:7.8pt;font-weight:700;
+  letter-spacing:.28em;text-transform:uppercase;color:var(--teal);margin-top:3.2mm;
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════ 01 — COVER ══════════════════════════ -->
+<section class="page cover">
+  <div class="cover__grid"></div>
+  <div class="cover__arc"></div><div class="cover__arc2"></div><div class="cover__arc3"></div>
+  <div class="cover__glow"></div><div class="cover__shade"></div>
+
+  <div class="cover__inner">
+
+    <div class="cover__top">
+      <div class="cover__lock">
+        <img class="cover__flame" src="./nbcfc-mark-white.png" alt="">
+        <div class="cover__church">
+          <b>New Beginnings</b><br>Christian Family Church
+        </div>
+      </div>
+      <div class="cover__tag">Discussion Guide</div>
+    </div>
+
+    <div class="cover__mid">
+      <div class="cover__series">
+        <span class="lbl">Series</span><span class="sep"></span><span>Faith, Money, Legacy</span>
+      </div>
+
+      <div class="cover__num">11</div>
+
+      <h1 class="cover__title">
+        <span>The Architecture</span>
+        <span class="l2">of Favor</span>
+      </h1>
+
+      <div class="cover__rule"></div>
+      <div class="cover__key">Psalm 5:12 &nbsp;&middot;&nbsp; NIV</div>
+      <div class="cover__keysub">How God builds the impossible.</div>
+
+      <div class="cover__toc">
+        <h4>In This Guide</h4>
+        <ol>
+          <li><i>01</i> Part I &middot; The Theology of Favor</li>
+          <li><i>02</i> Part II &middot; The Ten Benefits</li>
+          <li><i>03</i> Part III &middot; Activating Favor</li>
+          <li><i>04</i> Conclusion &middot; The Expectation</li>
+          <li><i>05</i> Talk About It</li>
+          <li><i>06</i> Prayer</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="cover__foot">
+      <div><h4>Sunday Services</h4>8:30 AM &middot; 10:30 AM<br>5:00 PM</div>
+      <div><h4>Find Us</h4>5 Huckleberry Road<br>Freeway Park, Boksburg</div>
+      <div class="r"><h4>Online</h4>nbcfc.co.za</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════ 02 — THEOLOGY OF FAVOR + FAVOR IS / IS NOT ═══════════════ -->
+<section class="page">
+  <div class="sheet">
+    <header class="rh">
+      <div class="rh__l"><span class="rh__mark"></span><span class="rh__series">Faith, Money, Legacy Series</span></div>
+      <div class="rh__r">Part I &middot; The Theology of Favor</div>
+    </header>
+
+    <div class="body">
+      <div class="grp">
+        <div class="epigraph">
+          <p>&ldquo;You don&rsquo;t just hope for favor &mdash; you expect it. Look no further than the live testimony of NBCFC to see what happens when a church stops looking at the obstacles and starts walking in God&rsquo;s immeasurable favor.&rdquo;</p>
+          <div class="epigraph__src">Sermon Introduction</div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="eyebrow">Part I &middot; The Theology of Favor</div>
+        <h1 class="pt">Expecting the <em>Supernatural</em></h1>
+        <p class="lede">God&rsquo;s favor is an active, supernatural force. Many believers live far below their privileges because they don&rsquo;t realise they are crowned.</p>
+      </div>
+
+      <div class="grp">
+        <div class="eyebrow">Two Keystones</div>
+        <h2 class="sh">Crowned, Not Hoping</h2>
+
+        <div class="block">
+          <div class="block__n block__n--fill">1</div>
+          <div class="block__body">
+            <div class="block__t">Favor is a gift of kindness, not a wage.</div>
+            <p>You do not earn favor through human hustle. It is God&rsquo;s kindness, designed to endorse you, support you, and make your assignment easier.</p>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block__n block__n--fill">2</div>
+          <div class="block__body">
+            <div class="block__t">You are already crowned.</div>
+            <span class="block__ref">Psalm 8:5 &middot; NIV</span>
+            <p>You are crowned with glory and honour &mdash; not hoping to be. Live from expectation, never from desperation.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="pull">
+          <div class="pull__q">Favor is not something you earn through human hustle; it is a gift of kindness from God.</div>
+          <div class="pull__src">The Theology of Favor</div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="eyebrow">The Two Sides of Favor</div>
+        <div class="panel">
+          <div class="panel__t">What it is &mdash; and what it is not</div>
+          <div class="tac">
+            <div class="tac__col">
+              <div class="tac__i"><span class="tac__box"></span><div class="tac__b"><span class="tac__n">Not a wage for hustle</span><span class="tac__x">You cannot outwork your way into it.</span></div></div>
+              <div class="tac__i"><span class="tac__box"></span><div class="tac__b"><span class="tac__n">Not spiritual luck</span><span class="tac__x">It is not random or occasional.</span></div></div>
+              <div class="tac__i"><span class="tac__box"></span><div class="tac__b"><span class="tac__n">Not reserved for a few</span><span class="tac__x">It is every believer&rsquo;s inheritance.</span></div></div>
+              <div class="tac__i"><span class="tac__box"></span><div class="tac__b"><span class="tac__n">Not a promise to wait for</span><span class="tac__x">It is an active force, now.</span></div></div>
+            </div>
+            <div class="tac__col">
+              <div class="tac__i"><span class="tac__box"></span><div class="tac__b"><span class="tac__n">A gift of kindness</span><span class="tac__x">God&rsquo;s active endorsement of you.</span></div></div>
+              <div class="tac__i"><span class="tac__box"></span><div class="tac__b"><span class="tac__n">Your crowning</span><span class="tac__x">Crowned with glory and honour.</span></div></div>
+              <div class="tac__i"><span class="tac__box"></span><div class="tac__b"><span class="tac__n">An active force</span><span class="tac__x">It makes your assignment easier.</span></div></div>
+              <div class="tac__i"><span class="tac__box"></span><div class="tac__b"><span class="tac__n">Something to expect</span><span class="tac__x">You expect it &mdash; not just hope for it.</span></div></div>
+            </div>
+          </div>
+          <div class="tac__note">Many believers live far below their privileges because they don&rsquo;t realise they are already crowned.</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="pf">
+      <span>New Beginnings Christian Family Church</span>
+      <span class="pf__pg">Page 02 / 04</span>
+    </footer>
+  </div>
+</section>
+
+<!-- ═══════════════ 03 — THE TEN BENEFITS ═══════════════ -->
+<section class="page">
+  <div class="sheet">
+    <header class="rh">
+      <div class="rh__l"><span class="rh__mark"></span><span class="rh__series">Faith, Money, Legacy Series</span></div>
+      <div class="rh__r">Part II &middot; The Ten Benefits</div>
+    </header>
+
+    <div class="body">
+      <div class="grp">
+        <div class="eyebrow">Part II &middot; The Ten Benefits of Favor</div>
+        <h2 class="sh">What Favor Does</h2>
+        <p style="font-size:10.2pt;line-height:1.62;margin-bottom:3mm">Ten demonstrations of divine favor &mdash; each carried by a biblical principle and a live NBCFC testimony.</p>
+
+        <div class="keys">
+          <div class="key">
+            <div class="key__n">01</div>
+            <div class="key__b">
+              <div class="key__t">Supernatural Increase and Promotion<span class="key__ref">Genesis 39:21</span></div>
+              <div class="key__x">Favor advances you beyond natural qualifications. From a crèche in Germiston and a bank that refused us, to multiple private bankers and millions in yearly turnover.</div>
+            </div>
+          </div>
+          <div class="key">
+            <div class="key__n">02</div>
+            <div class="key__b">
+              <div class="key__t">Restoration of Everything Stolen<span class="key__ref">Exodus 3:21</span></div>
+              <div class="key__x">Favor reverses losses. Years of fruitless searching turned around &mdash; a Baptist church in Freeway Park gave us a home for R3,500 a month.</div>
+            </div>
+          </div>
+          <div class="key">
+            <div class="key__n">03</div>
+            <div class="key__b">
+              <div class="key__t">Honor in the Midst of Adversaries<span class="key__ref">Exodus 11:3</span></div>
+              <div class="key__x">Favor produces credibility opposition cannot erase. Six months of coffee with a reluctant pastor ended with, &ldquo;There is no difference between us &mdash; you are only loud.&rdquo;</div>
+            </div>
+          </div>
+          <div class="key">
+            <div class="key__n">04</div>
+            <div class="key__b">
+              <div class="key__t">Increase in Assets, Land &amp; Real Estate<span class="key__ref">Deuteronomy 33:23</span></div>
+              <div class="key__x">Favor secures what natural financing cannot. With R10,000 and fifty members, NBCFC bought its property cash, debt-free &mdash; today the asset base exceeds R100 million.</div>
+            </div>
+          </div>
+          <div class="key">
+            <div class="key__n">05</div>
+            <div class="key__b">
+              <div class="key__t">Great Victories in Great Impossibilities<span class="key__ref">Joshua 11:20</span></div>
+              <div class="key__x">Favor turns impossible odds into breakthrough. A hard deadline &mdash; September 17, 2010 &mdash; and God provided every cent, down to a R100,000 floor sown from the gym.</div>
+            </div>
+          </div>
+          <div class="key">
+            <div class="key__n">06</div>
+            <div class="key__b">
+              <div class="key__t">Recognition When You Seem Least Likely<span class="key__ref">1 Samuel 16:22</span></div>
+              <div class="key__x">David, the youngest, was drawn into the king&rsquo;s house. A growing local church was granted over seven years on television for a fraction of the cost.</div>
+            </div>
+          </div>
+          <div class="key">
+            <div class="key__n">07</div>
+            <div class="key__b">
+              <div class="key__t">Preferential Treatment<span class="key__ref">Esther 2:17</span></div>
+              <div class="key__x">Esther was chosen above all others. Roofers installed at their own cost; carpet suppliers gave twelve months to pay; sound and structure fell into place.</div>
+            </div>
+          </div>
+          <div class="key">
+            <div class="key__n">08</div>
+            <div class="key__b">
+              <div class="key__t">Petitions Granted by Authorities<span class="key__ref">Esther 5:8</span></div>
+              <div class="key__x">Favor opens doors within institutional systems. Municipal hurdles cleared within months &mdash; without the usual bureaucratic nightmares.</div>
+            </div>
+          </div>
+          <div class="key">
+            <div class="key__n">09</div>
+            <div class="key__b">
+              <div class="key__t">Policies, Rules &amp; Laws Changed<span class="key__ref">Esther 8:5</span></div>
+              <div class="key__x">Decrees reversed; new guidelines issued. Zoning applications and structural barriers shifted out of the way so God&rsquo;s vision could keep moving.</div>
+            </div>
+          </div>
+          <div class="key">
+            <div class="key__n">10</div>
+            <div class="key__b">
+              <div class="key__t">Battles You Never Have to Fight<span class="key__ref">Psalm 44:3</span></div>
+              <div class="key__x">Not by your own sword, but by God&rsquo;s right hand. During lockdown we built a R4.5 million extension strictly in cash &mdash; God fought the economy for us.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="pf">
+      <span>New Beginnings Christian Family Church</span>
+      <span class="pf__pg">Page 03 / 04</span>
+    </footer>
+  </div>
+</section>
+
+<!-- ══════════ 04 — ACTIVATION + CONCLUSION + TALK ABOUT IT + PRAYER ══════════ -->
+<section class="page">
+  <div class="sheet">
+    <header class="rh">
+      <div class="rh__l"><span class="rh__mark"></span><span class="rh__series">Faith, Money, Legacy Series</span></div>
+      <div class="rh__r">Part III &middot; Activating Favor</div>
+    </header>
+
+    <div class="body">
+      <div class="grp">
+        <div class="eyebrow">Part III &middot; The Practical Side</div>
+        <h2 class="sh">How to Activate Favor</h2>
+
+        <div class="act">
+          <div class="act__n">1</div>
+          <div>
+            <div class="act__t">Have a Vision</div>
+            <div class="act__b">Write the vision down <strong>(Habakkuk 2:2)</strong> &mdash; favor needs a target.</div>
+          </div>
+        </div>
+
+        <div class="act">
+          <div class="act__n">2</div>
+          <div>
+            <div class="act__t">Sow Seeds Towards the Vision</div>
+            <div class="act__b">No seed, no harvest-level favor. We sowed our last R10,000 &mdash; the businessman called that night.</div>
+          </div>
+        </div>
+
+        <div class="act">
+          <div class="act__n">3</div>
+          <div>
+            <div class="act__t">Be Patient</div>
+            <div class="act__b">Through faith and patience you inherit <strong>(Hebrews 6:12)</strong> &mdash; victory over time.</div>
+          </div>
+        </div>
+
+        <div class="act">
+          <div class="act__n">4</div>
+          <div>
+            <div class="act__t">Confession of Faith</div>
+            <div class="act__b">Life and death are in the tongue <strong>(Proverbs 18:21)</strong> &mdash; speak the Word.</div>
+          </div>
+        </div>
+
+        <div class="act">
+          <div class="act__n">5</div>
+          <div>
+            <div class="act__t">Get Knowledge &amp; Understanding</div>
+            <div class="act__b">People perish for lack of knowledge <strong>(Hosea 4:6)</strong> &mdash; faith needs a deadline.</div>
+          </div>
+        </div>
+
+        <div class="act">
+          <div class="act__n">6</div>
+          <div>
+            <div class="act__t">Make a Vow to God</div>
+            <div class="act__b">Covenant your work to God <strong>(Ecclesiastes 5:4&ndash;5)</strong> &mdash; He commits His favor.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="eyebrow">Conclusion &middot; Walk in the Expectation of Favor</div>
+        <div class="callout">
+          <p>You&rsquo;ll only get what you expect. Cast your vision, sow your seed, speak your confession &mdash; step into the expectation of favor today.</p>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="eyebrow">Talk About It</div>
+        <div class="q">
+          <div class="q__n">1</div>
+          <div class="q__b"><div class="q__t">Where have you been treating favor as something to earn &mdash; instead of something you already carry?</div></div>
+        </div>
+        <div class="q">
+          <div class="q__n">2</div>
+          <div class="q__b"><div class="q__t">Which of the ten benefits have you seen God operate &mdash; and where are you still waiting to see it?</div></div>
+        </div>
+        <div class="q">
+          <div class="q__n">3</div>
+          <div class="q__b"><div class="q__t">Which of the six steps is God asking you to take first &mdash; and what would &ldquo;skin in the game&rdquo; look like?</div></div>
+        </div>
+        <div class="q">
+          <div class="q__n">4</div>
+          <div class="q__b"><div class="q__t">What impossible thing would you stop fighting if you truly expected favor &mdash; and what changes if you do?</div></div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="eyebrow">Prayer</div>
+        <div class="prayer">
+          <p>Lord, thank You that Your favor is not a wage we earn but a gift You give. Forgive us for living below what You have crowned us with. Give us vision, seed, and patience until favor manifests.</p>
+          <p>We speak what Your Word says, not what our circumstances say. Go ahead of us and win the battles we cannot fight. In Jesus&rsquo; name.</p>
+          <div class="amen">Amen</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="pf">
+      <span>New Beginnings Christian Family Church</span>
+      <span class="pf__pg">Page 04 / 04</span>
+    </footer>
+  </div>
+</section>
+
+</body>
+</html>

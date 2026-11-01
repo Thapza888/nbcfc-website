@@ -117,13 +117,12 @@
 
 .ministries-grid {
   display: flex;
-  gap: clamp(1rem, 3vw, 2rem);
+  gap: clamp(1.5rem, 3vw, 2.5rem); /* increased gap for reduced density */
   overflow-x: auto;
   overflow-y: hidden;
   padding: 1rem 0.5rem 2rem;
-  margin: -1rem -0.5rem -2rem; /* visually compensates for the padding */
+  margin: -1rem -0.5rem -2rem;
   scroll-snap-type: x proximity;
-  scroll-padding-inline: 0.5rem;
   scroll-behavior: smooth;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
@@ -145,7 +144,7 @@
   background: #111;
   border: 1px solid rgba(15, 23, 42, 0.08);
   box-shadow: 0 12px 32px rgba(15, 23, 42, 0.08);
-  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  transition: box-shadow 0.35s ease, border-color 0.35s ease, transform 0.35s ease;
 }
 
 .ministry-card::after {
@@ -159,9 +158,9 @@
 }
 
 .ministry-card:hover {
-  transform: translateY(-8px);
+  transform: translateY(-3px);
   border-color: rgba(69, 135, 134, 0.4);
-  box-shadow: 0 30px 60px rgba(15, 23, 42, 0.15), 0 0 0 1px rgba(69, 135, 134, 0.2);
+  box-shadow: 0 26px 54px rgba(15, 23, 42, 0.16), 0 0 0 1px rgba(69, 135, 134, 0.2);
 }
 
 .ministry-card:focus-visible {
@@ -403,5 +402,22 @@ html.dark .ministry-card:hover,
 
   .ministry-content {
     padding: 1.25rem;
+  }
+}
+
+/* Respect reduced-motion — no hover lift or image zoom for users who ask for it */
+@media (prefers-reduced-motion: reduce) {
+  .ministry-card,
+  .ministry-card:hover,
+  .ministry-image,
+  .ministry-card:hover .ministry-image,
+  .ministries-nav__btn,
+  .ministries-nav__btn:hover {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .ministries-grid {
+    scroll-behavior: auto;
   }
 }

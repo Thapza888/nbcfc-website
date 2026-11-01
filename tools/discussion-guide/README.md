@@ -7,7 +7,8 @@ in one place and re-editing copy never breaks the layout.
 
 | File | Purpose |
 | --- | --- |
-| `biblical-framework-wealth.html` | The document. Edit copy and layout here. |
+| `biblical-framework-wealth.html` | Guide 01 — A Biblical Framework for Wealth. Edit copy and layout here. |
+| `covenant-keys-out-of-debt.html` | Guide 02 — 10 Covenant Keys to Come Out of Debt. Same skeleton, adds `.epigraph` (sermon opening quote), `.strip` (testimony timeline), `.keys` (ten-key ledger), `.tac` (five tactics), `.decree`. |
 | `build.sh` | Renders the HTML to A4 PDF via headless Chrome. |
 | `series-card-image.html` | The resources-card image (1920x1080). |
 | `build-card.sh` | Renders that HTML to PNG, downsampled from a 2x render. |
@@ -139,6 +140,15 @@ explicitly. Two places carry it, and both must be updated for a new series:
 - **Running header** — `Faith, Money, Legacy Series` on the general teaching pages
   (`.rh__series`). Section-specific pages (Part One/Two/Three, Make It Practical,
   Talk About It) use their own contextual label instead.
+
+## Part labelling (guide 02 onward)
+
+Guides built from a sermon blueprint carry the blueprint's own part structure on the page —
+`Part I · The Foundation`, `Part II · The Master Story`, and so on — in the `.eyebrow` slot.
+Do not substitute generic labels like "Opening Thought" or "Make It Practical": the parts are
+the pastor's outline and the congregation should be able to follow the sermon in the guide.
+Discussion apparatus that is not in the source (Talk About It, Prayer) keeps a plain eyebrow.
+Order the pages by part number, even where the guide's own logic would put something else last.
 
 ## Layout rules to respect
 

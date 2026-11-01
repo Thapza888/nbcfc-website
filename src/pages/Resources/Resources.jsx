@@ -456,17 +456,16 @@ export default function Resources() {
 
           <div className="res-cards__grid">
 
-            {/* Discussion Guide — Covenant Keys to Come Out of Debt (Galatians 3:13)
-                Series: Faith, Money, Legacy · Guide 10
-                unlocks Sunday 25 Oct 2026, 7:00 AM SAST */}
+            {/* Discussion Guide — The Architecture of Favor (Psalm 5:12)
+                Series: Faith, Money, Legacy · Guide 11 · released 1 Nov 2026 */}
             {(activeFilter === 'All' || activeFilter === 'Sermon Notes') && (
             <ScheduledCard
-              releaseDate={new Date('2026-10-25T07:00:00+02:00')}
-              pdfPath="/Covenant%20Keys%20to%20Come%20Out%20of%20Debt%20-%20Discussion%20Guide.pdf"
-              title="Covenant Keys to Come Out of Debt"
-              description="Discussion guide, Galatians 3:13. Debt is not a number — it is a covenant issue. Ten covenant keys drawn from 2 Peter 1:5–11."
+              releaseDate={new Date('2026-11-01T07:00:00+02:00')}
+              pdfPath="/The%20Architecture%20of%20Favor%20-%20Discussion%20Guide.pdf"
+              title="The Architecture of Favor"
+              description="Discussion guide, Psalm 5:12. How God builds the impossible — ten benefits of divine favor and six steps to activate it."
               downloadLabel="Download discussion guide"
-              thumbnail="/covenant-keys-thumb.jpg"
+              thumbnail="/architecture-of-favor-thumb.jpg"
               thumbPosition="center"
               onMouseMove={handleCardMouseMove}
               onMouseLeave={handleCardMouseLeave}

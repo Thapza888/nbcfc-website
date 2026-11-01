@@ -39,7 +39,7 @@ function WhatsHappening() {
         </motion.h2>
 
         <motion.p className="whats-happening__lede" {...rise(0.12)}>
-          Come and see — Sunday services, youth nights, kids ministry, small groups and conferences.
+          Come and see: Sunday services, youth nights, kids ministry, small groups and conferences.
         </motion.p>
 
         <motion.div className="whats-happening__action" {...rise(0.18)}>

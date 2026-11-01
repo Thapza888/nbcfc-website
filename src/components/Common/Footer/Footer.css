@@ -24,6 +24,13 @@
 }
 
 .footer__link {
+  /* WCAG 2.2 AA target size (2.5.8): minimum 24×24 CSS px. Text-only links
+     measured 18px tall before this. inline-flex + min-height gives the hit
+     area without changing the visual weight of the label. */
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding: 0 2px;
   font-size: 0.8rem;
   color: var(--nbcfc-primary);
   text-decoration: none;
@@ -41,6 +48,16 @@
 @media (max-width: 768px) {
   .footer__container {
     padding: 0 15px;
+  }
+
+  /* Thumb comfort on touch widths — 32px hit area, WCAG 2.2 AAA (2.5.5) */
+  .footer__link {
+    min-height: 32px;
+    padding: 0 6px;
+  }
+
+  .footer__links {
+    gap: 0.25rem 0.5rem;
   }
 }
 

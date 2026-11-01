@@ -213,7 +213,7 @@ function Ministries() {
           </span>
           <h2 id="ministries-title" className="ministries-title">Explore Ministry Life at NBCFC</h2>
           <p className="ministries-subtitle">
-            From discipleship to community and outreach, every ministry is a doorway
+            Discipleship, community, outreach. Every ministry here is a doorway
             to belonging, growth, and purpose.
           </p>
         </div>

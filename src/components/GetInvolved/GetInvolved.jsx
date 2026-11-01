@@ -73,9 +73,8 @@ function GetInvolved() {
             Growing the next generation in faith and purpose.
           </h2>
           <p className="get-involved__subtitle">
-            We are creating spaces where children and young people can belong,
-            encounter God, build real friendships, and grow into all He has
-            called them to be.
+            Children and young people need somewhere to belong, encounter God,
+            build real friendships, and grow into all He has called them to be.
           </p>
         </div>
 
@@ -91,7 +90,7 @@ function GetInvolved() {
             imageUrl="https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_1200/v1773232878/518306714_1117486480404083_228670603915786544_n_fvmkgp.jpg"
             alt="418 Youth ministry"
             title="418 Youth"
-            description="Our 418 Youth ministry creates an environment where young people can discover their purpose."
+            description="418 Youth gives young people room to discover their purpose."
             href="/youth"
           />
         </div>

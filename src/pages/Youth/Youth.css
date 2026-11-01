@@ -163,6 +163,10 @@ html.dark .youth-418 {
 }
 
 .youth-418__link {
+  /* WCAG 2.2 AA target size (2.5.8): 24×24 minimum. Measured 18px tall. */
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
   color: var(--nbcfc-primary);
   font-size: 0.8rem;
   font-weight: 700;
@@ -1083,21 +1087,57 @@ html.dark .youth-418__connect p {
   transform: translateX(-50%);
   z-index: 3;
   display: flex;
-  gap: 0.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  /* 14 dots × 24px = 336px, which fits inside a 375px viewport. Gap 0 keeps
+     the single-row layout; the 24px buttons already space the dots visually. */
+  gap: 0;
+  width: max-content;
+  max-width: calc(100% - 1rem);
 }
 
+/* Narrow screens: 14 dots do not fit one row, so split them into two even
+   rows of seven instead of an unbalanced 12 + 2. */
+@media (max-width: 480px) {
+  .youth-418__gallery-dots {
+    width: 168px; /* 7 × 24px */
+  }
+}
+
+/* WCAG 2.2 AA target size (2.5.8): the button is a 24×24 hit area. The
+   visible 10px dot is drawn by ::before so the design is unchanged but the
+   touch target is real. Sixteen 24px targets do not fit 375px on one row,
+   so the row wraps rather than overflowing. */
 .youth-418__gallery-dot {
-  width: 10px;
-  height: 10px;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
   border-radius: 50%;
   border: none;
   padding: 0;
-  background: rgba(255, 255, 255, 0.4);
+  background: transparent;
   cursor: pointer;
 }
 
-.youth-418__gallery-dot--active {
+.youth-418__gallery-dot::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.4);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.youth-418__gallery-dot:focus-visible {
+  outline: 2px solid var(--nbcfc-primary);
+  outline-offset: 2px;
+}
+
+.youth-418__gallery-dot--active::before {
   background: var(--nbcfc-primary);
+  transform: scale(1.2);
 }
 
 /* Image fill system (Next/Image + Cloudinary loader) */

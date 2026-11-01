@@ -985,7 +985,7 @@
   flex-shrink: 0;
   width: 80px;
 }
-.visit__contact-link { color: var(--text-primary); text-decoration: none; font-weight: 500; transition: color 0.2s ease; }
+.visit__contact-link { display: inline-flex; align-items: center; min-height: 24px; color: var(--text-primary); text-decoration: none; font-weight: 500; transition: color 0.2s ease; }
 .visit__contact-link:hover { color: var(--nbcfc-primary); text-decoration: underline; }
 .visit__contact-link:focus-visible { outline: 2px solid var(--nbcfc-primary); outline-offset: 2px; border-radius: 2px; }
 

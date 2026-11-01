@@ -12,7 +12,8 @@
   background-attachment: scroll;
   /* Changed from fixed - much better performance */
   /* Elevation's philosophy: 5rem (80px) on every major section */
-  --home-band-pad: 10px;
+  /* Vertical rhythm between home bands — responsive, mobile-first */
+  --home-band-pad: clamp(1.25rem, 3vw, 2.25rem);
   position: relative;
   isolation: isolate;
 }

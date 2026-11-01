@@ -728,6 +728,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
+  /* WCAG 2.2 AA target size (2.5.8): 24×24 minimum. Measured 21px tall. */
+  min-height: 24px;
   font-weight: 600;
   font-size: 0.88rem;
   color: var(--nbcfc-primary);

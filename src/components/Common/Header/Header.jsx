@@ -37,7 +37,6 @@ function WhatsAppIcon({ size = 16, className = '' }) {
 
 /* ─── nav structure ─── */
 const NAV_ITEMS = [
-  { label: 'Home', href: '/' },
   {
     label: 'About',
     href: '/about',
@@ -45,6 +44,10 @@ const NAV_ITEMS = [
       { label: 'Who We Are', href: '/about', icon: Info, desc: 'About NBCFC' },
       { label: 'Our Pastors', href: '/about/pastors', icon: UserCheck, desc: 'Meet our leadership team' },
       { label: 'Our Story', href: '/about/story', icon: BookOpen, desc: 'The NBCFC journey' },
+      { label: 'Statement of Faith', href: '/statement-of-faith', icon: Shield, desc: 'What we believe' },
+      { label: 'Locations', href: '/locations', icon: MapPin, desc: 'Where to find us' },
+      { label: 'New Building', href: '/new-building-project', icon: Building2, desc: 'Our building project' },
+      { label: 'Contact Us', href: '/contact', icon: Mail, desc: 'Get in touch' },
     ],
   },
   {
@@ -56,23 +59,34 @@ const NAV_ITEMS = [
     ],
   },
   {
-    label: 'Get Connected',
+    label: 'Next Steps',
     menuOnly: true,
     dropdown: [
+      { label: 'Plan Your Visit', href: '/visit', icon: Eye, desc: 'First time? Start here' },
       { label: 'New Believers', href: '/new-believers', icon: Sparkles, desc: 'Welcome & next steps' },
-      { label: 'Small Groups', href: '/small-groups', icon: Users, desc: 'Community & fellowship' },
       { label: 'Growth Track', href: '/growth-track', icon: ArrowRight, desc: 'Discover your purpose' },
-      { label: 'Bible Institute', href: '/supernatural-bible-institute', icon: Zap, desc: 'Supernatural Bible Institute' },
-      { label: 'Sermons', href: '/sermons', icon: PlayCircle, desc: 'Watch & listen' },
-      { label: 'Resources', href: '/resources', icon: BookOpen, desc: 'Tools, guides & content' },
-      { label: 'Events', href: '/events', icon: Calendar, desc: 'Upcoming events' },
-      { label: 'NBCFC Worship', href: '/worship', icon: Music, desc: 'Our worship music' },
       { label: 'Baptism', href: '/baptism', icon: Droplets, desc: 'Water baptism' },
-      { label: 'NBCFC Cares', href: '/nbcfc-cares', icon: Heart, desc: 'Care requests and support' },
+      { label: 'Small Groups', href: '/small-groups', icon: Users, desc: 'Community & fellowship' },
     ],
   },
-  { label: 'New Building', href: '/new-building-project' },
-  { label: 'Contact Us', href: '/contact' },
+  {
+    label: 'Watch & Listen',
+    menuOnly: true,
+    dropdown: [
+      { label: 'Sermons', href: '/sermons', icon: PlayCircle, desc: 'Watch & listen' },
+      { label: 'Events', href: '/events', icon: Calendar, desc: 'Upcoming events' },
+      { label: 'Resources', href: '/resources', icon: BookOpen, desc: 'Tools, guides & content' },
+    ],
+  },
+  {
+    label: 'Ministries',
+    menuOnly: true,
+    dropdown: [
+      { label: 'Bible Institute', href: '/supernatural-bible-institute', icon: Zap, desc: 'Supernatural Bible Institute' },
+      { label: 'NBCFC Cares', href: '/nbcfc-cares', icon: Heart, desc: 'Care requests and support' },
+      { label: 'NBCFC Worship', href: '/worship', icon: Music, desc: 'Our worship music' },
+    ],
+  },
 ];
 
 /* ─── Search Highlight function ─── */
@@ -439,6 +453,10 @@ export default function Header() {
 
             <ThemeSwitcher />
 
+            <a href="/visit" className="header__visit-btn">
+              Plan a Visit
+            </a>
+
             <a href="/giving" className="header__give-btn">
               Give
             </a>
@@ -700,7 +718,11 @@ export default function Header() {
                 <DrawerSection key={item.label} item={item} idx={idx} onClose={() => setMobileOpen(false)} isActive={isActive} />
               ))}
 
-              {/* Give CTA */}
+              {/* Primary drawer CTAs — visit first, then give */}
+              <a href="/visit" className="drawer__visit" onClick={() => setMobileOpen(false)}>
+                <MapPin size={16} aria-hidden="true" /> Plan a Visit
+              </a>
+
               <a href="/giving" className="drawer__give" onClick={() => setMobileOpen(false)}>
                 Give Online
               </a>
@@ -710,7 +732,6 @@ export default function Header() {
                 <a href="/nbcfc-cares" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><MessageCircle size={15} /> Prayer Request</a>
                 <a href="/privacy-policy" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><FileText size={15} /> Privacy Policy</a>
                 <a href="/kids-church-survey" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><FileText size={15} /> Kids Church Survey</a>
-                <a href="/visit" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><MapPin size={15} /> Visit Us</a>
               </div>
 
               {/* Contact & Socials Section */}
