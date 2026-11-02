@@ -1,0 +1,180 @@
+# Pledge — admin guide
+
+One page. Three jobs. Read once.
+
+The feature is a **pledge intent-capture** page on the New Building Project site,
+plus the back-office tools to update the **Received to date** barometer and
+manage the pledge ledger. This guide is for the church-office staff who
+operate it weekly.
+
+---
+
+## 1. Where it lives
+
+| URL | Purpose |
+|---|---|
+| `/new-building-project#pledge` | The public pledge section. Everything a visitor needs. |
+| `/pledge` | Short URL → 301 to the section above. QR-coded on cards and slides. |
+| `/admin/pledge` | Back-office. Behind magic-link login. |
+| `/admin/login` | Email-only sign-in. The link is single-use, expires in 15 minutes. |
+
+**Hidden.** The page is reachable from the *New Building* menu item and from
+*Give* (cross-link at the bottom of the form saying "Want to give today?
+Visit our Giving page"). No button competition on the homepage.
+
+---
+
+## 2. The two barometers
+
+| Barometer | Reads from | Updated by | Visible to public |
+|---|---|---|---|
+| **Pledged** | `SUM(Pledge.total_cents)` excluding soft-deleted rows | every successful pledge submission, automatically | yes |
+| **Received** | `CampaignSettings.received_cents` | the church office, weekly or monthly | yes |
+
+**Per §7 of `DESIGN.md`:** no individual pledger names or amounts ever
+appear publicly. Only totals. The percentages are honest — they clamp to
+110% so a bar visually past 100% reads as "over target" without breaking
+layout, but the percentage text shows the actual figure.
+
+---
+
+## 3. How to update **Received to date**
+
+This is the only manual update. Once a week (or once a month), finance tells
+you the figure in rands. Five minutes.
+
+![Sign in to admin](docs/pledge-admin-1-signin.png)
+
+1. Open `/admin/pledge`. Enter the office email. Open the link from the
+   inbox on the same browser. The link is single-use and expires in 15
+   minutes. If it expires, request a new one.
+
+![Campaign settings card](docs/pledge-admin-2-settings.png)
+
+2. The first card is **Campaign barometer settings**. Fields:
+   - **Goal (R)** — the project target. Already pre-filled; change only when finance re-baselines.
+   - **Received to date (R)** — type this week's figure. Whole Rands.
+   - **Section heading**, **Section body**, **Hero image URL** — copy and image the visitor sees. Optional, defaulted to strong language.
+
+3. Click **Save**. The page reloads; the small line under the form reads
+   *"Last updated: 20 November 2026 · by office@nbcfc.org.za"* with the
+   server timestamp and your email address.
+
+![Barometer updated](docs/pledge-admin-3-barometer.png)
+
+4. Open `/new-building-project#pledge` in another tab to verify the new
+   figure shows. Both barometers are read at first paint; the **Received**
+   one shows the new number with an animation that respects
+   `prefers-reduced-motion`.
+
+---
+
+## 4. How to manage the **Pledge ledger**
+
+![Pledges ledger](docs/pledge-admin-4-ledger.png)
+
+The second card is the **Pledges ledger**.
+
+- Filter buttons: **Active / All / Deleted** — toggle to inspect deleted
+  (un-deleted if needed by PATCHing `deletedAt` to null via direct DB access;
+  the UI does not expose un-delete so accidental undoes don't happen).
+- Search: name or email (`%`-substring, case-insensitive).
+- **Export CSV** downloads a finance-ready file with: id, created date,
+  first name, surname, email, monthly cents, total cents, deleted-at.
+
+### Edit a row
+
+Click **Edit** in the row. A modal opens with the same fields as the form,
+but **save** mutates without re-sending emails. Use this for typos, not for
+double pledges.
+
+### Delete (soft) a row
+
+Click **Delete**. The row stays in the database but is excluded from
+`SUM(Pledge.total_cents)` — total never drops unexpectedly to zero from a
+soft-delete.
+
+### Pre-launch wipe
+
+The third card, **Pre-launch wipe**, is destructive on purpose.
+
+![Pre-launch wipe](docs/pledge-admin-5-wipe.png)
+
+The Saturday before launch:
+
+1. Confirm finance has reconciled everything you want kept.
+2. Type `WIPE` in the input (uppercase, no quotes).
+3. Click **Wipe all active pledges**. Confirm the second `confirm()` dialog.
+4. The page reloads. The Pledged barometer now reads R0.
+
+There is **no undo** via this interface. Wiped rows remain in the database
+with a `deletedAt` stamp; recovers via direct SQL by your developer if
+truly needed.
+
+---
+
+## 5. Configuration checklist
+
+Before launch, confirm the following env vars are set in Vercel:
+
+```
+SESSION_SECRET=                # openssl rand -base64 48
+NEXT_PUBLIC_RECAPTCHA_SITE_KEY=
+RECAPTCHA_SECRET=
+ADMIN_EMAILS=office@nbcfc.org.za,admin@nbcfc.org.za
+OFFICE_EMAIL=office@nbcfc.org.za
+NEXT_PUBLIC_SITE_URL=https://nbcfc.co.za
+```
+
+Without any one of these, the page renders correctly but:
+
+| Missing | What the visitor sees | What the office sees |
+|---|---|---|
+| `RECAPTCHA_SECRET` / `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` | "Pledge form is in test mode" banner, submit disabled | — |
+| `ADMIN_EMAILS` or `SESSION_SECRET` | — | login page shows "Admin login is not configured" warning |
+
+Generate the keys at https://www.google.com/recaptcha/admin/create (v3, score-based).
+
+---
+
+## 6. The migration
+
+Run once, on the production database, before launch:
+
+```bash
+npx prisma migrate deploy
+```
+
+This applies `prisma/migrations/20261102150000_add_pledge_campaign/` which
+adds the two new tables (`pledges`, `campaign_settings`). It touches
+nothing else.
+
+---
+
+## 7. What not to do
+
+- **Don't** edit pledges through a SQL client unless you know the audit
+  implications. The UI is the supported path.
+- **Don't** rotate `SESSION_SECRET` while office staff are signed in —
+  every active session invalidates without warning.
+- **Don't** widen `ADMIN_EMAILS` publicly. Magic-link auth is gated; the
+  list is the only thing that prevents arbitrary email→admin-receive.
+- **Don't** print the magic link itself; it is single-use but logs in
+  whoever uses it first.
+
+---
+
+## 8. Where things live in code
+
+| Concern | File |
+|---|---|
+| Public POST + GET | `src/app/api/pledge/{route,public/route}.ts` |
+| Admin auth (link request, callback, signout) | `src/app/api/admin/auth/*` |
+| Admin ledger | `src/app/api/admin/{pledge,campaign}/...` |
+| Tokens / sessions / rate limits / reCAPTCHA | `src/lib/pledge/{session,magicLink,rateLimit,reCAPTCHA}.{ts}` |
+| Total formatting | `src/lib/pledge/format.ts` |
+| Emails (pledger + office) | `src/lib/pledge/emails.ts` |
+| Components | `src/components/Pledge/{PledgeSection,PledgeBarometer,PledgeForm,AdminPanel,LoginForm}.tsx` |
+| Pages | `src/app/admin/{page,login/page,pledge/page}.tsx`, `src/app/pledge/route.ts` |
+| Migration | `prisma/migrations/20261102150000_add_pledge_campaign/migration.sql` |
+| Visual contract | `DESIGN.md` |

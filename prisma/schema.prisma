@@ -110,6 +110,49 @@ enum GivingCategory {
   SPECIAL
 }
 
+// ────────────────────────────────────────────────────────────────────────────
+// New Building Project — pledge intake + campaign settings
+//
+// `Pledge` is append-only public: every successful submission becomes a row,
+// and the public barometer reads `SUM(total_cents) WHERE deletedAt IS NULL`.
+// `CampaignSettings` is a single-row mutable admin surface for the goal and the
+// manual "received to date" figure. Storing money in integer cents avoids
+// float drift on sums — never use a float for a barometer total.
+// ────────────────────────────────────────────────────────────────────────────
+model Pledge {
+  id                   String    @id @default(cuid())
+  firstName            String
+  surname              String
+  email                String
+  normalizedEmail      String
+  monthlyCents         Int
+  totalCents           Int
+  consentAt            DateTime
+  ipHash               String?
+  userAgent            String?
+  recaptchaScore       Float?
+  deletedAt            DateTime?
+  createdAt            DateTime  @default(now())
+
+  @@index([deletedAt, createdAt])
+  @@index([normalizedEmail, createdAt])
+  @@map("pledges")
+}
+
+model CampaignSettings {
+  id                       String    @id @default("default")
+  goalCents                Int       @default(200000000) // R2,000,000 default
+  receivedCents            Int       @default(0)
+  receivedUpdatedAt        DateTime?
+  receivedUpdatedBy        String?
+  pledgeHeading            String    @default("Pledge towards the new NBCFC campus")
+  pledgeBody               String    @default("A pledge is a commitment of intent, not a payment. We promise what we plan to give; finance confirms what we have received.")
+  pledgeHeroImageUrl       String?
+  updatedAt                DateTime  @updatedAt
+
+  @@map("campaign_settings")
+}
+
 model Survey {
   id        String   @id @default(cuid())
   duration  String?

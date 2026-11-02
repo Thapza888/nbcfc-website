@@ -4,11 +4,19 @@
 // Programmer: Thapza
 
 import React, { useState, useEffect } from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { fadeUp, staggerContainer } from '../../components/Animations/Animations';
 import './NewBuilding.css';
+
+// Section after the existing give-now CTA. Lazy-loaded because it carries
+// its own bundle and the modal form fires only when a user opens it.
+const PledgeSection = dynamic(() => import('../../components/Pledge/PledgeSection'), {
+  ssr: false,
+  loading: () => null,
+});
 
 const HERO_IMAGE =
   'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/a190e651-a807-4341-8189-a4e57db41cd1/NBCFC_Renders_33.webp?content-type=image%2Fwebp';
@@ -256,6 +264,8 @@ const NewBuilding = () => {
             </p>
           </div>
         </motion.section>
+
+        <PledgeSection />
 
       </main>
     </div>

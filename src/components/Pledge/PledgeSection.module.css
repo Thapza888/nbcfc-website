@@ -1,0 +1,262 @@
+.section {
+  position: relative;
+  padding: clamp(2.5rem, 7vw, 5.5rem) 0;
+  background: var(--bg-primary);
+}
+
+.container {
+  width: min(1240px, calc(100% - 2rem));
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  border-radius: 20px;
+  overflow: hidden;
+  aspect-ratio: 16/9;
+  border: 1px solid var(--border-color);
+}
+
+.header {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 60ch;
+}
+
+.eyebrow {
+  font-family: var(--font-display, 'Montserrat', system-ui, sans-serif);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--nbcfc-primary-dim, #3a6f6f);
+}
+
+.heading {
+  font-family: var(--font-display, 'Montserrat', system-ui, sans-serif);
+  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.body {
+  font-family: var(--font-body, 'Poppins', system-ui, sans-serif);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.barometers {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+}
+
+.ctaRow {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.cta {
+  font-family: var(--font-display, 'Montserrat', system-ui, sans-serif);
+  font-weight: 700;
+  font-size: 1.0625rem;
+  height: 56px;
+  border-radius: 999px;
+  padding: 0 2rem;
+  background: var(--nbcfc-primary-dim, #3a6f6f);
+  color: var(--nbcfc-on-primary, #fff);
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.02em;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.cta:hover {
+  background: var(--nbcfc-primary, #458787);
+  transform: translateY(-1px);
+}
+
+.cta:focus-visible {
+  outline: 2px solid var(--nbcfc-primary);
+  outline-offset: 3px;
+}
+
+.ctaArrow {
+  transition: transform 0.18s ease;
+}
+
+.cta:hover .ctaArrow {
+  transform: translateX(4px);
+}
+
+.stickyBar {
+  display: none;
+}
+
+.stickyInner {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom)) 1rem;
+  background: rgba(18, 18, 18, 0.92);
+  backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border-color);
+}
+
+.stickyLabel {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display, 'Montserrat', system-ui, sans-serif);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.stickyAmount {
+  font-size: 1.125rem;
+  font-weight: 800;
+}
+
+.stickyMeta {
+  font-size: 0.6875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-tertiary);
+  font-weight: 500;
+}
+
+.stickyCta {
+  font-family: var(--font-display, 'Montserrat', system-ui, sans-serif);
+  font-weight: 700;
+  font-size: 1rem;
+  height: 44px;
+  border-radius: 999px;
+  padding: 0 1.25rem;
+  background: var(--nbcfc-primary-dim, #3a6f6f);
+  color: var(--nbcfc-on-primary, #fff);
+  border: none;
+  cursor: pointer;
+}
+
+.stickyCta:focus-visible {
+  outline: 2px solid var(--nbcfc-primary);
+  outline-offset: 3px;
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: var(--overlay-bg, rgba(0, 0, 0, 0.6));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  overflow: auto;
+}
+
+.modal {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-modal, 24px);
+  width: min(640px, 100%);
+  max-height: 92vh;
+  overflow: auto;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  position: relative;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
+}
+
+.modalClose {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+}
+
+.modalClose:hover {
+  background: var(--input-bg);
+  color: var(--text-primary);
+}
+
+.modalClose:focus-visible {
+  outline: 2px solid var(--nbcfc-primary);
+  outline-offset: 2px;
+}
+
+.modalHead {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  margin-bottom: 1.25rem;
+}
+
+.modalEyebrow {
+  font-family: var(--font-display, 'Montserrat', system-ui, sans-serif);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--nbcfc-primary-dim, #3a6f6f);
+}
+
+.modalTitle {
+  font-family: var(--font-display, 'Montserrat', system-ui, sans-serif);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+  line-height: 1.2;
+}
+
+.modalSub {
+  font-family: var(--font-body, 'Poppins', system-ui, sans-serif);
+  font-size: 0.9375rem;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  .barometers {
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .stickyBar {
+    display: block;
+  }
+  .ctaRow {
+    display: none;
+  }
+}
