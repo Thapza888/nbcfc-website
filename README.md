@@ -203,6 +203,56 @@ requires typing `WIPE`; it is refused otherwise.
 `node scripts/contrast-audit.mjs` re-checks every authored colour pair (84
 measurements). Captures at 375 and 1280 live in `docs/verification/`.
 
+Measured on the production build in the built-in browser: CLS `0` (zero layout
+shifts), LCP `140 ms` on the hero render, TTFB `13 ms`, and `0` console errors
+(16 pre-existing repo-wide warnings, none pledge-related). Those timing figures
+are localhost with a warm cache, so they are not field numbers.
+
+**Not verified, and not claimed:** Lighthouse performance, LCP under throttled
+4G, and INP. The built-in browser exposes no network throttling and its
+Lighthouse is pinned to accessibility / SEO / best-practices, so the mobile
+performance rows of the verification gate remain open. A click-to-next-paint of
+`33 ms` was observed on the pledge CTA, but that is a synthetic-click proxy for
+INP, not INP, and should not be read as passing that row. The bundle budget was
+measured at build time instead: `152 kB` first load, against a `170 kB` ceiling.
+
+### Security pass — findings outstanding (G4)
+
+Run 2 November 2026 against the pledge submission path and the admin surface.
+**This pass was not closed by its owner** (`web-security`); the verdicts below
+are the principal's observations, not an independent sign-off.
+
+Cleared:
+
+- Admin session cookie is `HttpOnly`, `Secure` in production, `SameSite=Strict`,
+  `Path=/`, with a `Max-Age`.
+- Every mutating `/api/admin/*` route resolves auth through `requireAdmin()` in
+  `src/app/api/admin/_guard.ts`. The three `/api/admin/auth/*` routes are the
+  auth flow itself and correctly have no guard.
+- No mass assignment: `PATCH /api/admin/pledge/[id]` and the campaign route each
+  build an explicit field allowlist rather than spreading the request body.
+- No injection surface: no `$queryRawUnsafe`, `executeRawUnsafe`,
+  `dangerouslySetInnerHTML`, `eval` or `new Function` in the pledge or admin
+  code.
+- No secret reachable from the client: 2.33 MB of `.next/static` scanned for
+  known key prefixes and for three live env values (`DATABASE_URL`,
+  `RESEND_API_KEY`, `SESSION_SECRET`) — zero hits.
+- `.env.local`, `.env`, `.env.production.local` and `.env.preview.local` are all
+  gitignored; only `.env.example` is tracked.
+- The custom `cloudinary-loader.js` only rewrites `res.cloudinary.com` URLs and
+  passes anything else through verbatim, so it never fetches the
+  admin-editable `pledgeHeroImageUrl` server-side — no SSRF path.
+
+Outstanding:
+
+| Severity | Finding | Note |
+|---|---|---|
+| High | `Content-Security-Policy` sets `script-src 'self' 'unsafe-inline' 'unsafe-eval' …`, which under the project's own standard makes the policy decorative. | Pre-existing and site-wide, not introduced by the pledge feature. Fixing it needs a per-response nonce plus `strict-dynamic`, and touches Google Tag Manager, Analytics and the Meta pixel. `object-src 'none'` and `default-src 'self'` are already correct. Also missing `frame-ancestors` (only `X-Frame-Options: SAMEORIGIN` is set). |
+| Medium | Rate limiting in `src/lib/pledge/rateLimit.ts` is an in-process `Map`. | Per-instance on Vercel serverless, so it does not bound abuse across instances. Needs Redis/Postgres to be real. `429` responses also omit `Retry-After`. |
+| Medium | `POST /api/pledge` accepts `submissionId` but never reads it, so there is no idempotency. | A double-tap or a retry writes two pledge rows, inflating the public pledged total and sending duplicate office notifications. Either implement the key (unique index) or delete the field so it does not read as a control. |
+| Medium | The magic-link token travels in a query string, which the project's standard forbids for tokens. | Mitigated by a 15-minute TTL, a single-use JTI cache, HMAC signing, and an `HttpOnly`/`Secure`/`SameSite=Strict` cookie set on callback. `Referrer-Policy: strict-origin-when-cross-origin` limits referer leakage. |
+| Low | No `Strict-Transport-Security` and no `Permissions-Policy` header. | Add both to the `vercel.json` headers block. |
+
 ---
 
 **Status**: ✅ **Migration Complete** - Ready for development!
