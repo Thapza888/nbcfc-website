@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Building Pledge — End-to-End Manual | NBCFC</title>
+<meta name="description" content="How the NBCFC New Building pledge system works, how to run it, and how it was verified.">
+<style>
+  :root{
+    --primary:#458787;
+    --primary-dim:#3a6f6f;
+    --primary-text:#6fb0b0;
+    --warning:#d4a14a;
+    --warning-text:#d4a14a;
+    --bg:#0a0a0a;
+    --bg-2:#121212;
+    --bg-3:#1a1a1a;
+    --text:#ffffff;
+    --text-2:rgba(255,255,255,.72);
+    --text-3:rgba(255,255,255,.5);
+    --border:rgba(255,255,255,.1);
+    --radius-card:16px;
+    --radius-input:4px;
+    --font-display:Montserrat,'Helvetica Neue',Arial,sans-serif;
+    --font-body:Poppins,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  }
+  @media (prefers-color-scheme: light){
+    :root{
+      --primary-text:#3a6f6f;
+      --warning-text:#6d4f0c;
+      --bg:#f5f5f5;
+      --bg-2:#ffffff;
+      --bg-3:#e8e8e8;
+      --text:#1a1a1a;
+      --text-2:rgba(26,26,26,.78);
+      --text-3:rgba(26,26,26,.6);
+      --border:rgba(0,0,0,.12);
+    }
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    font-size:16px;
+    line-height:1.65;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px 96px}
+
+  /* ── masthead ── */
+  .masthead{
+    border-bottom:1px solid var(--border);
+    background:var(--bg-2);
+    padding:48px 0 40px;
+    margin-bottom:8px;
+  }
+  .eyebrow{
+    font-family:var(--font-display);
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    color:var(--primary-text);
+    margin:0 0 14px;
+  }
+  h1{
+    font-family:var(--font-display);
+    font-size:clamp(28px,5vw,44px);
+    line-height:1.1;
+    font-weight:700;
+    letter-spacing:-.01em;
+    margin:0 0 16px;
+  }
+  .lede{
+    font-size:18px;
+    line-height:1.6;
+    color:var(--text-2);
+    max-width:62ch;
+    margin:0;
+  }
+  .meta{
+    display:flex;
+    flex-wrap:wrap;
+    gap:8px 20px;
+    margin-top:26px;
+    font-size:13px;
+    color:var(--text-3);
+    font-variant-numeric:tabular-nums;
+  }
+  .meta b{color:var(--text-2);font-weight:500}
+
+  /* ── sections ── */
+  section{padding-top:52px}
+  h2{
+    font-family:var(--font-display);
+    font-size:clamp(20px,3vw,26px);
+    font-weight:600;
+    line-height:1.2;
+    margin:0 0 6px;
+    padding-bottom:12px;
+    border-bottom:1px solid var(--border);
+  }
+  h3{
+    font-family:var(--font-display);
+    font-size:17px;
+    font-weight:600;
+    margin:34px 0 10px;
+    color:var(--text);
+  }
+  h4{
+    font-family:var(--font-display);
+    font-size:14px;
+    font-weight:600;
+    letter-spacing:.04em;
+    text-transform:uppercase;
+    color:var(--text-3);
+    margin:26px 0 8px;
+  }
+  p{margin:0 0 14px;max-width:70ch}
+  a{color:var(--primary-text)}
+  a:focus-visible,summary:focus-visible{
+    outline:2px solid var(--primary);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+  strong{font-weight:600}
+  ul,ol{margin:0 0 14px;padding-left:22px;max-width:70ch}
+  li{margin-bottom:7px}
+  code{
+    font-family:var(--mono);
+    font-size:.875em;
+    background:var(--bg-3);
+    border:1px solid var(--border);
+    border-radius:var(--radius-input);
+    padding:1px 5px;
+    white-space:nowrap;
+  }
+  pre{
+    font-family:var(--mono);
+    font-size:12.5px;
+    line-height:1.6;
+    background:var(--bg-3);
+    border:1px solid var(--border);
+    border-radius:var(--radius-card);
+    padding:16px 18px;
+    overflow-x:auto;
+    margin:0 0 16px;
+  }
+  pre code{background:none;border:0;padding:0;white-space:pre}
+
+  /* ── toc ── */
+  .toc{
+    background:var(--bg-2);
+    border:1px solid var(--border);
+    border-radius:var(--radius-card);
+    padding:22px 26px;
+    margin-top:36px;
+  }
+  .toc h4{margin-top:0}
+  .toc ol{margin:0;padding-left:20px;max-width:none;columns:2;column-gap:32px}
+  @media (max-width:640px){.toc ol{columns:1}}
+  .toc li{margin-bottom:5px;font-size:14.5px}
+  .toc a{text-decoration:none}
+  .toc a:hover{text-decoration:underline}
+
+  /* ── tables ── */
+  .tw{overflow-x:auto;margin:0 0 18px;border:1px solid var(--border);border-radius:var(--radius-card)}
+  table{border-collapse:collapse;width:100%;font-size:14px;min-width:520px}
+  th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--border);vertical-align:top}
+  th{
+    font-family:var(--font-display);
+    font-size:11.5px;
+    font-weight:600;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--text-3);
+    background:var(--bg-3);
+    white-space:nowrap;
+  }
+  tbody tr:last-child td{border-bottom:0}
+  td code{white-space:nowrap}
+
+  /* ── callouts ── */
+  .note{
+    border-left:3px solid var(--primary);
+    background:rgba(69,135,135,.10);
+    border-radius:0 var(--radius-input) var(--radius-input) 0;
+    padding:14px 18px;
+    margin:0 0 18px;
+    max-width:70ch;
+  }
+  .note.warn{
+    border-left-color:var(--warning);
+    background:rgba(212,161,74,.12);
+  }
+  .note p:last-child{margin-bottom:0}
+  .note .label{
+    display:block;
+    font-family:var(--font-display);
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--primary-text);
+    margin-bottom:6px;
+  }
+  .note.warn .label{color:var(--warning-text)}
+
+  /* ── steps ── */
+  ol.steps{list-style:none;padding:0;counter-reset:s;max-width:70ch}
+  ol.steps>li{
+    counter-increment:s;
+    position:relative;
+    padding-left:44px;
+    margin-bottom:20px;
+  }
+  ol.steps>li::before{
+    content:counter(s);
+    position:absolute;
+    left:0;top:1px;
+    width:28px;height:28px;
+    border-radius:999px;
+    background:rgba(69,135,135,.18);
+    border:1px solid rgba(69,135,135,.45);
+    color:var(--primary-text);
+    font-family:var(--font-display);
+    font-size:13px;font-weight:600;
+    display:flex;align-items:center;justify-content:center;
+  }
+  ol.steps>li b{display:block;margin-bottom:2px}
+
+  /* ── figures ── */
+  figure{margin:0 0 22px}
+  figure img{
+    display:block;
+    width:100%;
+    height:auto;
+    border:1px solid var(--border);
+    border-radius:var(--radius-card);
+    background:var(--bg-3);
+  }
+  figcaption{
+    font-size:13px;
+    color:var(--text-3);
+    margin-top:9px;
+    max-width:70ch;
+  }
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:640px){.grid2{grid-template-columns:1fr}}
+
+  /* ── flow diagram ── */
+  .flow{display:grid;gap:10px;margin:0 0 20px;max-width:70ch}
+  .flow-row{
+    display:grid;
+    grid-template-columns:150px 1fr;
+    gap:16px;
+    align-items:start;
+    background:var(--bg-2);
+    border:1px solid var(--border);
+    border-radius:var(--radius-input);
+    padding:12px 16px;
+  }
+  @media (max-width:640px){.flow-row{grid-template-columns:1fr;gap:4px}}
+  .flow-row .who{
+    font-family:var(--font-display);
+    font-size:11px;
+    font-weight:600;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--primary-text);
+    padding-top:3px;
+  }
+  .flow-row .what{font-size:14.5px;color:var(--text-2)}
+  .flow-row .what b{color:var(--text);font-weight:600}
+
+  /* ── pills ── */
+  .pill{
+    display:inline-block;
+    font-family:var(--font-display);
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    padding:3px 9px;
+    border-radius:999px;
+    vertical-align:middle;
+  }
+  .pill.ok{background:rgba(69,135,135,.18);color:var(--primary-text);border:1px solid rgba(69,135,135,.45)}
+  .pill.warn{background:rgba(212,161,74,.16);color:var(--warning-text);border:1px solid rgba(212,161,74,.45)}
+  .pill.bad{background:rgba(190,70,70,.16);color:#e08585;border:1px solid rgba(190,70,70,.5)}
+  @media (prefers-color-scheme: light){.pill.bad{color:#9b2c2c}}
+
+  hr{border:0;border-top:1px solid var(--border);margin:44px 0}
+  footer{
+    border-top:1px solid var(--border);
+    margin-top:56px;
+    padding-top:26px;
+    font-size:13.5px;
+    color:var(--text-3);
+    max-width:70ch;
+  }
+
+  @media print{
+    :root{
+      --bg:#fff;--bg-2:#fff;--bg-3:#f4f4f4;
+      --text:#000;--text-2:#222;--text-3:#555;--border:rgba(0,0,0,.25);
+      --primary-text:#2b5f5f;--warning-text:#6d4f0c;
+    }
+    body{font-size:11pt}
+    .wrap{max-width:none;padding:0}
+    .toc{break-inside:avoid}
+    section{padding-top:26px;break-before:auto}
+    h2,h3{break-after:avoid}
+    figure,table,.note,pre,ol.steps>li{break-inside:avoid}
+    a{text-decoration:none;color:#000}
+    a[href^="http"]::after{content:" (" attr(href) ")";font-size:9pt;color:#555}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <p class="eyebrow">NBCFC · New Building Project</p>
+    <h1>Pledge system — end-to-end manual</h1>
+    <p class="lede">What was built, how it works from the first click to the confirmation email, how to use every part of it, and exactly what has been proven to work.</p>
+    <div class="meta">
+      <span><b>Built</b> 2 November 2026</span>
+      <span><b>Branch</b> feat/pledge-section</span>
+      <span><b>Commit</b> 8340397</span>
+      <span><b>Stack</b> Next.js 15.5.7 · Prisma · Neon Postgres · Resend</span>
+      <span><b>Status</b> built and verified locally, not yet deployed</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+<nav class="toc" aria-labelledby="toc-h">
+  <h4 id="toc-h">Contents</h4>
+  <ol>
+    <li><a href="#what">What this is</a></li>
+    <li><a href="#urls">URLs and quick start</a></li>
+    <li><a href="#visitor">For the visitor</a></li>
+    <li><a href="#office">For the office — the weekly update</a></li>
+    <li><a href="#admin">For the admin — the pledge ledger</a></li>
+    <li><a href="#flow">What happens end to end</a></li>
+    <li><a href="#barometers">The two barometers</a></li>
+    <li><a href="#spam">Spam protection and its limits</a></li>
+    <li><a href="#config">Configuration</a></li>
+    <li><a href="#technical">Technical reference</a></li>
+    <li><a href="#verified">Verification record</a></li>
+    <li><a href="#open">Known limitations</a></li>
+    <li><a href="#trouble">Troubleshooting</a></li>
+    <li><a href="#deploy">Going live and rolling back</a></li>
+  </ol>
+</nav>
+
+<!-- ══════════════════════════════════════ -->
+<section id="what">
+  <h2>1 · What this is</h2>
+  <p>A pledge page for the new NBCFC campus. People commit to what they <em>intend</em> to give; the church separately records what has actually been <em>received</em>. Two figures, two different sources of truth, shown side by side so nobody has to guess and nobody is misled.</p>
+  <p>It is one page, one form, one admin screen, and one small database table. Four things have to be true for it to be doing its job:</p>
+  <ul>
+    <li>A person can pledge in under a minute, on a phone, during a Sunday service.</li>
+    <li>The <strong>Pledged</strong> figure raises itself the moment somebody pledges — no staff action.</li>
+    <li>The <strong>Received</strong> figure is updated by a person, once a week or once a month, in about five minutes.</li>
+    <li>Names and amounts are never public. Only the totals are.</li>
+  </ul>
+  <div class="note">
+    <span class="label">The rule that matters most</span>
+    <p>A pledge is a commitment of intent, not a payment. The pledge form never takes money and never pretends to. Anyone who wants to give is sent to the Giving page. This is stated on the form itself, in the confirmation email, and on the admin screen.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<section id="urls">
+  <h2>2 · URLs and quick start</h2>
+  <div class="tw">
+  <table>
+    <thead><tr><th>What</th><th>Address</th><th>Who uses it</th></tr></thead>
+    <tbody>
+      <tr><td>Campaign page</td><td><code>/new-building-project</code></td><td>Everyone</td></tr>
+      <tr><td>Straight to the form</td><td><code>/new-building-project#pledge</code></td><td>Everyone</td></tr>
+      <tr><td>Short link for QR codes</td><td><code>/pledge</code> → 301 redirect</td><td>Print, slides, QR</td></tr>
+      <tr><td>Admin sign-in</td><td><code>/admin/login</code></td><td>admins only</td></tr>
+      <tr><td>Admin console</td><td><code>/admin/pledge</code></td><td>admins only</td></tr>
+      <tr><td>Public totals (JSON)</td><td><code>/api/pledge/public</code></td><td>The page itself</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p>Use <code>/pledge</code> on anything printed or projected. It resolves to the live domain and jumps to the form, so a QR code printed today still works after any redesign.</p>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<section id="visitor">
+  <h2>3 · For the visitor</h2>
+  <p>The section sits on the campaign page and is built for a phone held in one hand during a service.</p>
+  <ol class="steps">
+    <li><b>They open the page.</b> The campaign heading, the description, and the two barometers appear above the form. The scale is shared between both rails, so the two figures are directly comparable at a glance.</li>
+    <li><b>They press “Make a pledge”.</b> A modal opens. Focus moves into it, and the rest of the page is made inert — you cannot tab out of the dialog, and pressing Escape closes it and returns focus to the button that opened it.</li>
+    <li><b>They fill five fields and one checkbox.</b> First name, surname, email, monthly pledge in whole Rands, total pledge in whole Rands, and the POPIA consent checkbox. All six are required. Amounts must be whole numbers greater than zero.</li>
+    <li><b>They press “Pledge”.</b> The button shows a busy state and cannot be double-pressed in the same instant. Behind the scenes the form posts to the server, which validates everything again — the browser checks are a courtesy, not the control.</li>
+    <li><b>They see confirmation and their figure is already counted.</b> The panel reads “Thank you, <em>name</em>. Your pledge of R<em>amount</em> is now part of the campaign”, and the Pledged barometer has already moved. No page reload.</li>
+  </ol>
+  <h3>What the visitor receives</h3>
+  <p>One email, immediately, confirming the amounts and linking to the Giving page and back to the campaign page. If they pledged twice in quick succession with identical amounts, the second submission is recognised as the same pledge: they still see a success message, but it is counted once and says so.</p>
+  <h3>What they never see</h3>
+  <p>No other person's name, no other person's amount, no list. Only the totals: pledged, received, the goal, and how many pledges have been made.</p>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<section id="office">
+  <h2>4 · For the office — the weekly update</h2>
+  <p>This is the only manual step in the whole system. Once a week or once a month, finance gives the office the received figure in Rands. Updating it takes about five minutes.</p>
+  <div class="note warn">
+    <span class="label">Sign in with an admin address</span>
+    <p>Magic-link sign-in only issues a link to <code>admin@nbcfc.org.za</code> or <code>thapelo@nbcfc.org.za</code>. No other address will receive one — not <code>office@</code>. If the office is to do this update, one of those two addresses must be used, or the allowlist must be changed deliberately.</p>
+  </div>
+  <ol class="steps">
+    <li><b>Open the sign-in page and request a link.</b> Enter an admin address. Wait for the email.</li>
+    <li><b>Open the link in the same browser.</b> The link is single-use and expires after 15 minutes. If it expires, request a new one. Opening it signs you in and takes you to the console.</li>
+    <li><b>Find “Campaign barometer settings”.</b> This is the first card on the page.</li>
+    <li><b>Type the new received figure</b> into “Received to date (R)”. Whole Rands, no commas, no “R”. Leave the goal alone unless finance has re-baselined the project.</li>
+    <li><b>Press Save.</b> The page reloads and a line under the form shows the timestamp and the address that saved it — for example <em>“Last updated: 20 November 2026 · by admin@nbcfc.org.za”</em>.</li>
+    <li><b>Check it.</b> Open the campaign page in another tab. The Received barometer should show the new figure and its new length. “Last updated” on the public page matches what you just saved.</li>
+  </ol>
+
+  <h3>Screenshots</h3>
+  <figure>
+    <img src="pledge-admin-1-signin.png" alt="The admin sign-in screen, with an email field and a button to request a sign-in link.">
+    <figcaption>Step 1 — the sign-in screen. Only the two allow-listed addresses will receive a link.</figcaption>
+  </figure>
+  <figure>
+    <img src="pledge-admin-2-settings.png" alt="The Campaign barometer settings card, showing a goal field and a received-to-date field.">
+    <figcaption>Step 3–5 — the settings card. “Received to date (R)” is the figure finance supplies.</figcaption>
+  </figure>
+  <figure>
+    <img src="pledge-admin-3-barometer.png" alt="The public page showing the Received barometer updated to the new figure.">
+    <figcaption>Step 6 — the public barometer after the update, with “last updated” stamped automatically.</figcaption>
+  </figure>
+
+  <div class="note">
+    <span class="label">Why only the received figure is manual</span>
+    <p>The Pledged figure is calculated from the pledges themselves, so it cannot go stale and cannot be typed in wrongly. The Received figure comes from the bank, and only a person can know it. Keeping them separate means one can never quietly overwrite the other.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<section id="admin">
+  <h2>5 · For the admin — the pledge ledger</h2>
+  <p>Below the settings card on <code>/admin/pledge</code> is the ledger: every active pledge, newest first, with name, email, monthly amount, total, and when it arrived.</p>
+
+  <h3>Export to CSV</h3>
+  <p>There is an <strong>Export CSV</strong> button. It downloads exactly what is on screen, respecting the current filter, for finance or for a mail merge.</p>
+
+  <h3>Correcting a pledge</h3>
+  <p>Amounts and details can be edited. When an amount changes, the public Pledged total recalculates immediately — there is no separate figure to fix up.</p>
+
+  <h3>Deleting a pledge</h3>
+  <p>Deleting is a <strong>soft delete</strong>. The row is marked removed and drops out of the totals, but it stays in the database so a mistake can be reversed by a developer. This is deliberate: a figure the church reports should never be quietly destroyed.</p>
+
+  <figure>
+    <img src="pledge-admin-4-ledger.png" alt="The pledge ledger table listing pledges with amounts and an export button.">
+    <figcaption>The ledger. Export CSV downloads the current filtered view.</figcaption>
+  </figure>
+
+  <h3>Clearing test pledges before launch</h3>
+  <p>At the bottom of the console is a <strong>Wipe</strong> action. It requires typing the word <code>WIPE</code>; anything else is refused. Use it once, immediately before launch, to remove every test pledge so the public total starts honest.</p>
+  <figure>
+    <img src="pledge-admin-5-wipe.png" alt="The wipe section requiring the word WIPE to be typed before it will run.">
+    <figcaption>Wipe — the typed confirmation. Refused unless the word matches exactly.</figcaption>
+  </figure>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<section id="flow">
+  <h2>6 · What happens end to end</h2>
+  <p>The complete journey of one pledge, in order. This is the sequence that was tested for real.</p>
+  <div class="flow">
+    <div class="flow-row"><div class="who">Visitor</div><div class="what">Fills the form in the modal and presses <b>Pledge</b>.</div></div>
+    <div class="flow-row"><div class="who">Browser</div><div class="what">Posts JSON to <b>POST /api/pledge</b> with the amounts converted to cents.</div></div>
+    <div class="flow-row"><div class="who">Server</div><div class="what">Checks the rate limit for the IP, then for the email address. Rejects with <b>429</b> if either is over.</div></div>
+    <div class="flow-row"><div class="who">Server</div><div class="what">Checks the honeypot field. If a bot filled it, returns a fake success and writes nothing.</div></div>
+    <div class="flow-row"><div class="who">Server</div><div class="what">Checks the <b>Origin</b> header. A post from another site is rejected with <b>403</b>.</div></div>
+    <div class="flow-row"><div class="who">Server</div><div class="what">Validates every field again: name lengths, email shape, consent present, both amounts whole numbers above zero. Rejects with <b>400</b> and says which field failed.</div></div>
+    <div class="flow-row"><div class="who">Server</div><div class="what">Looks for an identical pledge from the same email inside a <b>2-minute window</b>. If found, returns the existing pledge instead of creating a second one.</div></div>
+    <div class="flow-row"><div class="who">Database</div><div class="what">Writes the row: names, email, both amounts, consent timestamp, a truncated hash of the IP, and the user agent.</div></div>
+    <div class="flow-row"><div class="who">Server</div><div class="what">Fires <b>two emails</b> without waiting: a confirmation to the pledger, and a notification to the office address.</div></div>
+    <div class="flow-row"><div class="who">Server</div><div class="what">Recalculates the totals and returns them with the new pledge id, status <b>201</b>.</div></div>
+    <div class="flow-row"><div class="who">Browser</div><div class="what">Shows the confirmation panel and animates the Pledged barometer to the new value. No reload.</div></div>
+    <div class="flow-row"><div class="who">Visitor</div><div class="what">Receives the confirmation email, with a link to give now if they wish.</div></div>
+  </div>
+  <div class="note">
+    <span class="label">If email fails, the pledge still counts</span>
+    <p>Emails are sent after the row is saved and are not waited on. A mail outage never loses a pledge or blocks a visitor. Failures are written to the server log and visible in the Resend dashboard.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<section id="barometers">
+  <h2>7 · The two barometers</h2>
+  <p>They share one scale, so the comparison between them is honest. Each has its own fill and its own label.</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th></th><th>Pledged</th><th>Received</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Source</strong></td><td>Sum of every active pledge</td><td>Typed in by an admin</td></tr>
+      <tr><td><strong>Updates</strong></td><td>Automatically, per pledge</td><td>Manually, weekly or monthly</td></tr>
+      <tr><td><strong>Can go stale</strong></td><td>No</td><td>Yes, until someone updates it</td></tr>
+      <tr><td><strong>Extra line</strong></td><td>Number of pledges made</td><td>When it was last updated</td></tr>
+      <tr><td><strong>Colour</strong></td><td>Primary — visually dominant</td><td>One step down</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <h3>What happens past 100%</h3>
+  <p>The fill stops at the end of its track and the caption changes to state the overshoot in words, for example <em>“125% — over target”</em>. The bar never escapes its container and never draws over its neighbour, at any screen width. This was tested with a temporarily lowered goal to force the condition.</p>
+  <h3>The goal is never hard-coded</h3>
+  <p>It lives in the database and is editable in the admin console. The default is <strong>R2 000 000</strong>. Changing it changes both percentages immediately; it does not touch any pledge.</p>
+  <div class="grid2">
+    <figure><img src="verification/pledge-375.png" alt="The pledge section on a 375 pixel wide screen, showing the two barometers stacked."><figcaption>Phone, 375px — stacked, sticky “Make a pledge” bar.</figcaption></figure>
+    <figure><img src="verification/pledge-1280.png" alt="The pledge section on a 1280 pixel wide screen, showing the two barometers side by side."><figcaption>Desktop, 1280px — side by side on one shared scale.</figcaption></figure>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<section id="spam">
+  <h2>8 · Spam protection and its limits</h2>
+  <p><strong>There is no CAPTCHA.</strong> reCAPTCHA was removed deliberately, at the client's request; it appears nowhere in the codebase and no environment variable for it is read.</p>
+  <p>What does guard the form:</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th>Control</th><th>What it stops</th></tr></thead>
+    <tbody>
+      <tr><td>Honeypot field</td><td>Bots that fill every field they can find. They get a fake success and learn nothing, and no row is written.</td></tr>
+      <tr><td>Same-origin check</td><td>Scripted posts from other websites, rejected with 403. A request with no Origin header is allowed, so a real pledge can never be caught by it.</td></tr>
+      <tr><td>Rate limit per IP</td><td>10 submissions per address per 15 minutes.</td></tr>
+      <tr><td>Rate limit per email</td><td>20 submissions per email address per hour.</td></tr>
+      <tr><td>Strict validation</td><td>Names bounded and character-filtered, email shape checked, both amounts whole numbers above zero, consent required.</td></tr>
+      <tr><td>Duplicate window</td><td>An identical pledge from the same address inside 2 minutes is counted once — a double-tap cannot inflate the total.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note warn">
+    <span class="label">Honest limit</span>
+    <p>This is a <strong>weaker bar than a CAPTCHA</strong> and is not being described as equivalent. A determined attacker can still add junk rows to the ledger. The practical consequences are bounded: the public page shows only totals, the office can delete any row, and <strong>Wipe</strong> clears everything in one action before launch. If the form is ever targeted, a CAPTCHA or a server-side queue can be added back — the endpoint has one place where a check would go.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<section id="config">
+  <h2>9 · Configuration</h2>
+  <p>These are set in Vercel for Production and Preview. Values are never committed; the repository only carries the names.</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th>Variable</th><th>Purpose</th></tr></thead>
+    <tbody>
+      <tr><td><code>DATABASE_URL</code></td><td>Postgres connection (Neon)</td></tr>
+      <tr><td><code>SESSION_SECRET</code></td><td>Signs the admin session cookie. 48 random bytes of base64.</td></tr>
+      <tr><td><code>ADMIN_EMAILS</code></td><td><code>admin@nbcfc.org.za,thapelo@nbcfc.org.za</code> — the only addresses that can sign in</td></tr>
+      <tr><td><code>OFFICE_EMAIL</code></td><td>Where new-pledge notifications go. Currently <code>thapelo@nbcfc.org.za</code> — see the warning below.</td></tr>
+      <tr><td><code>NEXT_PUBLIC_SITE_URL</code></td><td><code>https://www.nbcfc.co.za</code> — used to build links inside emails</td></tr>
+      <tr><td><code>RESEND_API_KEY</code></td><td>Resend sending key</td></tr>
+      <tr><td><code>RESEND_FROM</code></td><td>Verified sending address</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="note warn">
+    <span class="label">office@nbcfc.org.za bounces</span>
+    <p>A live test showed the office notification <strong>bouncing</strong> when sent to <code>office@nbcfc.org.za</code>. <code>admin@</code> and <code>thapelo@</code> on the same domain both deliver, so that mailbox does not exist. Notifications were routed to <code>thapelo@nbcfc.org.za</code> so the alert actually arrives. <strong>Change this to the real office mailbox as soon as it exists</strong>, and send one test pledge to confirm before trusting it.</p>
+  </div>
+  <div class="note">
+    <span class="label">Do not add CAPTCHA keys</span>
+    <p><code>RECAPTCHA_SECRET</code> and <code>NEXT_PUBLIC_RECAPTCHA_SITE_KEY</code> are absent on purpose. Nothing reads them.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<section id="technical">
+  <h2>10 · Technical reference</h2>
+
+  <h3>Where things live</h3>
+  <pre><code>src/app/new-building-project/page.tsx     the campaign route
+src/app/pledge/route.ts                    /pledge → 301 redirect
+src/app/api/pledge/route.ts                POST — accepts a pledge
+src/app/api/pledge/public/route.ts         GET  — public totals, cached 15s
+src/app/api/admin/auth/*                   magic-link sign in / out
+src/app/api/admin/pledge/route.ts          GET ledger, GET ?format=csv
+src/app/api/admin/pledge/[id]/route.ts     PATCH edit, DELETE soft-delete
+src/app/api/admin/pledge/wipe-tests/route.ts  POST wipe (needs "WIPE")
+src/app/api/admin/campaign/route.ts        PATCH goal, received, copy, image
+src/app/api/admin/_guard.ts                server-side auth for every admin route
+src/app/admin/pledge/page.tsx              the admin console
+src/components/Pledge/PledgeSection.tsx    section shell, sticky bar, modal, polling
+src/components/Pledge/PledgeConsole.tsx    the two barometers on one scale
+src/components/Pledge/PledgeForm.tsx       the pledge form
+src/components/Pledge/AdminPanel.tsx       ledger + settings + wipe
+src/lib/pledge/totals.ts                   totals calculation
+src/lib/pledge/emails.ts                   both email templates
+src/lib/pledge/session.ts                  signed session cookie
+src/lib/pledge/magicLink.ts                signed, single-use, 15-minute tokens
+src/lib/pledge/rateLimit.ts                per-IP and per-email limits
+src/lib/theme-init.ts                      pre-hydration theme bootstrap
+src/middleware.ts                          Content-Security-Policy, per request
+prisma/migrations/20261102150000_add_pledge_campaign/</code></pre>
+
+  <h3>Data</h3>
+  <p>Two tables. <code>pledges</code> holds one row per pledge — names, email, both amounts in cents, the consent timestamp, a truncated IP hash, the user agent, and a soft-delete marker. <code>campaign_settings</code> holds exactly one row, <code>id = 'default'</code>, with the goal, the received figure, who last changed it, and the public heading, body and hero image.</p>
+  <div class="note">
+    <span class="label">Amounts are integers</span>
+    <p>Everything is stored in whole cents as an integer. No floating point, so no rounding drift in a total that gets reported to the congregation.</p>
+  </div>
+
+  <h3>Access</h3>
+  <p>Admin sign-in is by emailed magic link. The link is signed with <code>SESSION_SECRET</code>, expires in 15 minutes, and can be used once. The resulting cookie is <code>HttpOnly</code>, <code>Secure</code> in production, <code>SameSite=Strict</code>, and scoped to <code>/</code>. Every mutating admin route resolves its own session on the server — hiding a button in the interface is never the control.</p>
+
+  <h3>Security posture</h3>
+  <p>The Content-Security-Policy is generated per request and is strict on the routes that carry sign-in and personal information (<code>/admin*</code> and <code>/new-building-project</code>): nonce plus <code>strict-dynamic</code>, with no <code>unsafe-inline</code>. On pages that are prerendered and cached at the edge it retains <code>unsafe-inline</code>, because a nonce cannot be injected into a page that was generated before any request existed. <code>unsafe-eval</code> is gone everywhere. Only totals are ever exposed publicly; no name or individual amount leaves the admin surface.</p>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<section id="verified">
+  <h2>11 · Verification record</h2>
+  <p>What follows was measured on the production build, not asserted.</p>
+
+  <h4>End-to-end, through the real page</h4>
+  <div class="tw">
+  <table>
+    <thead><tr><th>Check</th><th>Result</th><th></th></tr></thead>
+    <tbody>
+      <tr><td>Form filled and submitted in a real browser</td><td>Success panel, amounts echoed correctly</td><td><span class="pill ok">Pass</span></td></tr>
+      <tr><td>Row written to Postgres</td><td><code>monthlyCents 25000</code>, <code>totalCents 150000</code>, consent stamped</td><td><span class="pill ok">Pass</span></td></tr>
+      <tr><td>Pledged barometer auto-raised</td><td>R0 → <strong>R1 500</strong>, “1 pledge made”, no reload</td><td><span class="pill ok">Pass</span></td></tr>
+      <tr><td>Received barometer left alone</td><td>Stayed <strong>R0</strong> — the two rails are independent</td><td><span class="pill ok">Pass</span></td></tr>
+      <tr><td>Confirmation email</td><td><code>delivered</code></td><td><span class="pill ok">Pass</span></td></tr>
+      <tr><td>Office notification email</td><td><code>bounced</code> to <code>office@</code>, then fixed</td><td><span class="pill warn">Fixed</span></td></tr>
+      <tr><td>Console errors</td><td>0</td><td><span class="pill ok">Pass</span></td></tr>
+      <tr><td>Production database untouched</td><td>0 pledges</td><td><span class="pill ok">Pass</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h4>Submission rules</h4>
+  <div class="tw">
+  <table>
+    <thead><tr><th>Case</th><th>Expected</th><th>Observed</th></tr></thead>
+    <tbody>
+      <tr><td>Valid pledge</td><td>201 + new totals</td><td>201, totals raised <span class="pill ok">Pass</span></td></tr>
+      <tr><td>Honeypot filled</td><td>Fake success, nothing written</td><td>200 <code>ignored:true</code>, no row <span class="pill ok">Pass</span></td></tr>
+      <tr><td>Surname empty</td><td>400 naming the field</td><td>400 <code>field: surname</code> <span class="pill ok">Pass</span></td></tr>
+      <tr><td>Consent unticked</td><td>400 naming the field</td><td>400 <code>field: consent</code> <span class="pill ok">Pass</span></td></tr>
+      <tr><td>Monthly amount zero</td><td>400 naming the field</td><td>400 <code>field: monthlyCents</code> <span class="pill ok">Pass</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h4>Interface and accessibility</h4>
+  <div class="tw">
+  <table>
+    <thead><tr><th>Check</th><th>Result</th></tr></thead>
+    <tbody>
+      <tr><td>Lighthouse accessibility / best practices / SEO</td><td>1.00 · 1.00 · 1.00, zero failing audits</td></tr>
+      <tr><td>Colour contrast, every authored pair</td><td>84 measurements, 0 failures</td></tr>
+      <tr><td>Keyboard-only walkthrough of the modal</td><td>9 focus stops, wraps cleanly, 0 escapes, one visible ring on every control</td></tr>
+      <tr><td>Escape closes the modal</td><td>Yes, and focus returns to the button that opened it</td></tr>
+      <tr><td>Over-target behaviour</td><td>Caption states “125% — over target”, the fill stops at the track</td></tr>
+      <tr><td>375px sticky bar vs “back to top”</td><td>Clears it by 8px, no overlap</td></tr>
+      <tr><td>Page weight, first load</td><td>152 kB against a 170 kB ceiling</td></tr>
+      <tr><td>Content-Security-Policy on public routes</td><td>0 violations across 7 routes</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <div class="note">
+    <span class="label">Not verified — and not claimed</span>
+    <p>Lighthouse <em>performance</em>, LCP under throttled 4G, and INP were not measured: the verification browser has no network throttling and its Lighthouse omits the performance category. Locally the page showed CLS 0, LCP 140 ms and 0 console errors, but those are localhost with a warm cache and are not field numbers. Re-measure after the first production deploy.</p>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<section id="open">
+  <h2>12 · Known limitations</h2>
+  <p>Written down so nobody discovers them by surprise.</p>
+  <div class="tw">
+  <table>
+    <thead><tr><th>Severity</th><th>Item</th><th>Effect</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><span class="pill warn">Medium</span></td>
+        <td>No CAPTCHA on the pledge form</td>
+        <td>A determined attacker can add junk rows. Mitigated by the controls in section 8; accepted deliberately.</td>
+      </tr>
+      <tr>
+        <td><span class="pill warn">Medium</span></td>
+        <td>Rate limits are per server instance</td>
+        <td>On serverless hosting each instance keeps its own counter, so the true limit under real abuse is higher than the published number. Needs a shared store to be exact. 429 responses also omit a <code>Retry-After</code> header.</td>
+      </tr>
+      <tr>
+        <td><span class="pill warn">Medium</span></td>
+        <td><code>unsafe-inline</code> remains on prerendered pages</td>
+        <td>A nonce cannot be injected into a page built before any request exists. Strict on <code>/admin*</code> and <code>/new-building-project</code>; relaxed elsewhere.</td>
+      </tr>
+      <tr>
+        <td><span class="pill warn">Medium</span></td>
+        <td>The sign-in link carries its token in the URL</td>
+        <td>Standard for magic links. Bounded by a 15-minute expiry, single use, HMAC signing, an <code>HttpOnly</code> cookie, and a strict referrer policy.</td>
+      </tr>
+      <tr>
+        <td><span class="pill warn">Low</span></td>
+        <td>HSTS is set without <code>includeSubDomains</code> or <code>preload</code></td>
+        <td>Deliberate: that pair would force HTTPS across every subdomain and submit the domain to a browser preload list, which is effectively one-way. Escalate once the subdomain inventory is confirmed.</td>
+      </tr>
+      <tr>
+        <td><span class="pill warn">Low</span></td>
+        <td>The service worker caches responses including their headers</td>
+        <td>After a deploy, a returning visitor may briefly see a cached page before the network copy wins. It resolves on the next navigation.</td>
+      </tr>
+      <tr>
+        <td><span class="pill warn">Low</span></td>
+        <td><code>recaptchaScore</code> remains as an unused column</td>
+        <td>Left in place rather than migrated away. Every new row writes <code>null</code>. Harmless, but it is dead weight.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<section id="trouble">
+  <h2>13 · Troubleshooting</h2>
+  <div class="tw">
+  <table>
+    <thead><tr><th>Symptom</th><th>Cause and fix</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>The visitor says they pledged but nothing appears</td>
+        <td>Get them to check for the confirmation email. If it arrived, the pledge is saved; refresh the campaign page. If it did not, ask them to submit again — the duplicate window means a genuine retry cannot double-count.</td>
+      </tr>
+      <tr>
+        <td>No office notification arrived</td>
+        <td>Check the Resend dashboard for a bounce on that address. Confirm <code>OFFICE_EMAIL</code> is a mailbox that actually receives — <code>office@nbcfc.org.za</code> does not.</td>
+      </tr>
+      <tr>
+        <td>Sign-in link never arrives</td>
+        <td>The address is not on <code>ADMIN_EMAILS</code>. Only <code>admin@</code> and <code>thapelo@</code> are accepted. Check spam, and remember the link expires in 15 minutes.</td>
+      </tr>
+      <tr>
+        <td>“Admin login is not configured”</td>
+        <td><code>ADMIN_EMAILS</code> or <code>SESSION_SECRET</code> is missing in that environment.</td>
+      </tr>
+      <tr>
+        <td>Pledge submit says it could not be saved</td>
+        <td><code>DATABASE_URL</code> is unreachable, or the tables are missing in that environment. The migration was applied to production on 2 November 2026.</td>
+      </tr>
+      <tr>
+        <td>Received barometer will not move</td>
+        <td>Check the “Last updated” line. If the timestamp is old, Save did not commit — re-enter the figure and save again.</td>
+      </tr>
+      <tr>
+        <td>The percentage looks wrong</td>
+        <td>Compare against the goal shown in the console. Changing the goal changes both percentages and touches no pledge.</td>
+      </tr>
+      <tr>
+        <td>Junk pledges in the ledger</td>
+        <td>Delete them individually, or use Wipe before launch. Deleting is reversible by a developer.</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- ══════════════════════════════════════ -->
+<section id="deploy">
+  <h2>14 · Going live and rolling back</h2>
+  <h3>State right now</h3>
+  <ul>
+    <li>The work is on <code>feat/pledge-section</code>, <strong>10 commits ahead of <code>master</code></strong>. Nothing has been pushed and nothing has been deployed.</li>
+    <li>The database migration <strong>is already applied to production</strong>. Do not run <code>prisma migrate deploy</code>; it would find the migration recorded and skip it.</li>
+    <li>All required environment variables are set in Vercel for Production.</li>
+    <li>Before the first real pledge, press <strong>Wipe</strong> to clear any test data.</li>
+  </ul>
+  <h3>To launch</h3>
+  <ol class="steps">
+    <li><b>Merge <code>feat/pledge-section</code> into <code>master</code> and push.</b> Vercel builds from <code>master</code>.</li>
+    <li><b>Wait for the deployment to report READY.</b></li>
+    <li><b>Open <code>/pledge</code> on the live domain.</b> Confirm it redirects to the campaign page and lands on the form.</li>
+    <li><b>Send one real test pledge</b> from a phone, then confirm the row appears in the ledger, the Pledged figure moves, and both emails arrive. Delete that test pledge afterwards.</li>
+    <li><b>Press Wipe</b> if anything test-like remains, then confirm the public total reads zero and the goal is correct.</li>
+  </ol>
+  <h3>To roll back</h3>
+  <p>The migration only adds two tables and two indexes; it changes nothing that existed before. Reverting the deploy leaves all existing data intact and the pledge tables simply sit unused. Nothing else on the site depends on them.</p>
+  <h3>Running it locally</h3>
+  <pre><code>npm run build
+set -a &amp;&amp; . ./.env.local &amp;&amp; set +a
+npx next start</code></pre>
+  <p>Then open <code>http://localhost:3000/new-building-project</code>. The build must be re-run after any source change; <code>next build</code> replaces <code>.next</code> and stops a running server.</p>
+</section>
+
+<footer>
+  <p>NBCFC New Building Project — pledge system manual. Written 2 November 2026 against <code>feat/pledge-section</code> at <code>8340397</code>.</p>
+  <p>Every figure and every pass in section 11 was measured, not estimated. Where something was not measured it is listed in section 12 as a limitation rather than left to be assumed working.</p>
+</footer>
+
+</div>
+</body>
+</html>
