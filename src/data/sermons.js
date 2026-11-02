@@ -1,72 +1,181 @@
-const NBCFC_LOGO = 'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/ff8c2cf3-913b-4bf7-baeb-1958d23656fe/logo_brand_500x500_transparent.png?content-type=image%2Fpng';
+/**
+ * NBCFC sermon catalogue — static base layer.
+ *
+ * Sourced from youtube.com/@NBCFconline/streams on 2026-11-02, with exact
+ * publish dates and durations read from each video's own watch page.
+ *
+ * Why this exists: YouTube returns HTTP 404 for this channel's RSS feed
+ * (tested 2026-11-02 against /feeds/videos.xml with channel_id, playlist_id
+ * and user= variants — all 404, while control channels return 200), and
+ * YOUTUBE_API_KEY is not set. Without a feed, the dynamic path returns an
+ * empty array and this list is what visitors see.
+ *
+ * Maintenance: add new Sunday streams at the top. When YOUTUBE_API_KEY is
+ * configured the API path takes precedence and this list is only a fallback.
+ * A stream ID can be read from any video URL: /watch?v=<ID>.
+ */
 
 export const sermons = [
   {
-    id: 'supernatural-power-series',
-    title: 'Supernatural Power',
-    speaker: 'Pastor NBCFC',
-    date: '2025-01-26',
-    thumbnail: NBCFC_LOGO,
-    description: 'Discover the supernatural power available to every believer in Christ. Activate this generation in the supernatural power of God.',
-    series: 'Supernatural Power Series',
-    duration: '45:30',
-    videoUrl: 'https://www.youtube.com/@NBCFConline'
+    id: 'oWvKDQCVJ60',
+    title: 'Faith | Pastor Tshepiso Malahlela',
+    speaker: 'Pastor Tshepiso Malahlela',
+    date: '2026-11-02',
+    duration: '2:12:45',
+    videoUrl: 'https://www.youtube.com/watch?v=oWvKDQCVJ60',
   },
   {
-    id: 'encounter-god-moment',
-    title: 'Encounter God',
-    speaker: 'Pastor NBCFC',
-    date: '2025-01-19',
-    thumbnail: NBCFC_LOGO,
-    description: 'Experience a powerful encounter with God that transforms your life. Learn how to encounter God in your daily walk.',
-    series: 'Encounter God Series',
-    duration: '42:15',
-    videoUrl: 'https://www.youtube.com/@NBCFConline'
+    id: '-1b8EzWawao',
+    title: 'The architecture of Favor | Apostle Nicky Van Der Westhuizen',
+    speaker: 'Apostle Nicky Van Der Westhuizen',
+    date: '2026-11-01',
+    duration: '47:41',
+    videoUrl: 'https://www.youtube.com/watch?v=-1b8EzWawao',
   },
   {
-    id: 'live-in-freedom',
-    title: 'Live in Freedom',
-    speaker: 'Pastor NBCFC',
-    date: '2025-01-12',
-    thumbnail: NBCFC_LOGO,
-    description: 'Break free from bondage and walk in the freedom Christ provides. Experience true freedom in every area of your life.',
-    series: 'Live in Freedom Series',
-    duration: '48:20',
-    videoUrl: 'https://www.youtube.com/@NBCFConline'
+    id: 'TrnejFmPdcM',
+    title: 'Let us Advance | Ps Thabo Marais',
+    speaker: 'Ps Thabo Marais',
+    date: '2026-10-26',
+    duration: '59:03',
+    videoUrl: 'https://www.youtube.com/watch?v=TrnejFmPdcM',
   },
   {
-    id: 'discover-your-purpose',
-    title: 'Discover Your Purpose',
-    speaker: 'Pastor NBCFC',
-    date: '2025-01-05',
-    thumbnail: NBCFC_LOGO,
-    description: 'Find your God-given purpose and calling for your life. Discover how God has uniquely designed you for His kingdom.',
-    series: 'Discover Purpose Series',
-    duration: '44:10',
-    videoUrl: 'https://www.youtube.com/@NBCFConline'
+    id: 'yE09hXQWHaA',
+    title: 'Breaking the Bondage of Debt | Apostle Nicky Van Der Westhuizen',
+    speaker: 'Apostle Nicky Van Der Westhuizen',
+    date: '2026-10-26',
+    duration: '54:36',
+    videoUrl: 'https://www.youtube.com/watch?v=yE09hXQWHaA',
   },
   {
-    id: 'make-a-difference',
-    title: 'Make a Difference',
-    speaker: 'Pastor NBCFC',
-    date: '2024-12-29',
-    thumbnail: NBCFC_LOGO,
-    description: 'Learn how to impact your community and make a lasting difference. Be a light in your world for Christ.',
-    series: 'Make a Difference Series',
-    duration: '46:45',
-    videoUrl: 'https://www.youtube.com/@NBCFConline'
+    id: 'NFZRq_OJFcc',
+    title: 'Do Christians still have a sin nature? | Ps Nicky Van Der Westhuizen',
+    speaker: 'Ps Nicky Van Der Westhuizen',
+    date: '2026-10-21',
+    duration: '1:00:29',
+    videoUrl: 'https://www.youtube.com/watch?v=NFZRq_OJFcc',
   },
   {
-    id: 'walking-in-faith',
-    title: 'Walking in Faith and Miracles',
-    speaker: 'Pastor NBCFC',
-    date: '2024-12-22',
-    thumbnail: NBCFC_LOGO,
-    description: 'Understanding faith and how to see miracles in your life. Walk in the supernatural power of God through faith.',
-    series: 'Faith and Miracles Series',
-    duration: '49:30',
-    videoUrl: 'https://www.youtube.com/@NBCFConline'
-  }
+    id: 'geqgPQbM8-U',
+    title: 'The Lord will provide | NBCFC',
+    speaker: 'NBCFC',
+    date: '2026-10-19',
+    duration: '45:00',
+    videoUrl: 'https://www.youtube.com/watch?v=geqgPQbM8-U',
+  },
+  {
+    id: 'HbNUZGJW1hA',
+    title: 'A Biblical framework for wealth | NBCFC',
+    speaker: 'NBCFC',
+    date: '2026-10-18',
+    duration: '45:23',
+    videoUrl: 'https://www.youtube.com/watch?v=HbNUZGJW1hA',
+  },
+  {
+    id: 'YuehClnRISs',
+    title: 'Night of Healing | Apostle Nicky Van Der Westhuizen',
+    speaker: 'Apostle Nicky Van Der Westhuizen',
+    date: '2026-10-12',
+    duration: '1:31:14',
+    videoUrl: 'https://www.youtube.com/watch?v=YuehClnRISs',
+  },
+  {
+    id: 'kyZndHeoiOw',
+    title: 'The Unmerited Favor of God | Pastor Nicky Van Der Westhuizen',
+    speaker: 'Pastor Nicky Van Der Westhuizen',
+    date: '2026-10-11',
+    duration: '45:23',
+    videoUrl: 'https://www.youtube.com/watch?v=kyZndHeoiOw',
+  },
+  {
+    id: 'kQrJyMc8Dkk',
+    title: 'The Greatest Miracle Is That Your Sins Are Forgiven | Weekend of Hope | Pastor Kabelo Mabalane',
+    speaker: 'Pastor Kabelo Mabalane',
+    date: '2026-10-05',
+    duration: '1:09:29',
+    videoUrl: 'https://www.youtube.com/watch?v=kQrJyMc8Dkk',
+  },
+  {
+    id: 'qzM80xVVFOM',
+    title: 'When Hope Walks In | Weekend of Hope | Pastor Nicky van der Westhuizen',
+    speaker: 'Pastor Nicky van der Westhuizen',
+    date: '2026-10-05',
+    duration: '42:21',
+    videoUrl: 'https://www.youtube.com/watch?v=qzM80xVVFOM',
+  },
+  {
+    id: 'UepQRdZ2u8A',
+    title: 'Get Out and Compel Them To Come In | Pastor Andrew Walton',
+    speaker: 'Pastor Andrew Walton',
+    date: '2026-09-27',
+    duration: '41:41',
+    videoUrl: 'https://www.youtube.com/watch?v=UepQRdZ2u8A',
+  },
+  {
+    id: '12TtcEOdkCE',
+    title: 'From Prayer to Rebuilding The Home | Apostle Nicky van der Westhuizen',
+    speaker: 'Apostle Nicky van der Westhuizen',
+    date: '2026-09-21',
+    duration: '1:14:33',
+    videoUrl: 'https://www.youtube.com/watch?v=12TtcEOdkCE',
+  },
+  {
+    id: '9aG9mECiHf4',
+    title: 'Being A Godly Man | Nicky van der Westhuizen',
+    speaker: 'Nicky van der Westhuizen',
+    date: '2026-09-20',
+    duration: '41:02',
+    videoUrl: 'https://www.youtube.com/watch?v=9aG9mECiHf4',
+  },
+  {
+    id: 'qLK7OJ4QhrA',
+    title: 'See What God Sees | Pastor Nicky van der Westhuizen',
+    speaker: 'Pastor Nicky van der Westhuizen',
+    date: '2026-09-19',
+    duration: '1:07:30',
+    videoUrl: 'https://www.youtube.com/watch?v=qLK7OJ4QhrA',
+  },
+  {
+    id: '3koohVCWf9I',
+    title: 'Prayer Rally | NBCFC',
+    speaker: 'NBCFC',
+    date: '2026-09-17',
+    duration: '1:11:20',
+    videoUrl: 'https://www.youtube.com/watch?v=3koohVCWf9I',
+  },
+  {
+    id: 'p37Td7oJZS0',
+    title: 'Confidence In Prayer | Pastor Nicky van der Westhuizen',
+    speaker: 'Pastor Nicky van der Westhuizen',
+    date: '2026-09-14',
+    duration: '40:22',
+    videoUrl: 'https://www.youtube.com/watch?v=p37Td7oJZS0',
+  },
+  {
+    id: 'WPbzbw-Axoc',
+    title: 'Pray First, Act Second | Pastor Nicky van der Westhuizen',
+    speaker: 'Pastor Nicky van der Westhuizen',
+    date: '2026-09-13',
+    duration: '40:21',
+    videoUrl: 'https://www.youtube.com/watch?v=WPbzbw-Axoc',
+  },
+  {
+    id: '_nHOpgMKnag',
+    title: 'Living Under An Open Heaven | Apostle Nicky van der Westhuizen',
+    speaker: 'Apostle Nicky van der Westhuizen',
+    date: '2026-09-07',
+    duration: '53:39',
+    videoUrl: 'https://www.youtube.com/watch?v=_nHOpgMKnag',
+  },
+  {
+    id: 'Gu50aWPLFU4',
+    title: 'When His Presence Becomes Our Culture | Apostle Nicky van der Westhuizen',
+    speaker: 'Apostle Nicky van der Westhuizen',
+    date: '2026-09-06',
+    duration: '35:31',
+    videoUrl: 'https://www.youtube.com/watch?v=Gu50aWPLFU4',
+  },
 ];
 
-
+export default sermons;

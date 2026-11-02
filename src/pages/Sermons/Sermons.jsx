@@ -12,6 +12,7 @@ import { fadeInUp, staggerContainer } from '../../components/Animations/Animatio
 import { Play, Calendar, Youtube, ExternalLink } from 'lucide-react';
 import { sermonThumbnailAlt } from '../../lib/image-alt';
 import { trackEvent, AnalyticsEvents } from '../../lib/analytics';
+import { sermons as sermonsData } from '../../data/sermons';
 import './Sermons.css';
 
 const SermonPlayerModal = dynamic(() => import('./SermonPlayerModal'), {
@@ -146,16 +147,18 @@ function sortVideos(arr, by) {
 }
 
 /* Neutral placeholder when no thumbnail (no logo fallback) */
-const PLACEHOLDER_THUMB = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'%3E%3Crect fill='%23e5e7eb' width='640' height='360'/%3E%3C/svg%3E";
+const PLACEHOLDER_THUMB = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'%3E%3Crect fill='%23e5e7eb' width='640' height='360'%3E%3C/rect%3E%3C/svg%3E";
 
-const FALLBACK_VIDEOS = [
-  { id: 'fallback-1', title: 'Activating the Supernatural Power of God', description: 'Learn how to walk in the miraculous power of God in your daily life.', thumbnail: PLACEHOLDER_THUMB, videoUrl: 'https://www.youtube.com/@NBCFConline', publishedAt: new Date().toISOString(), duration: '50:30' },
-  { id: 'fallback-2', title: 'Living in Freedom Through Christ', description: 'Discover the freedom that comes from walking with Jesus.', thumbnail: PLACEHOLDER_THUMB, videoUrl: 'https://www.youtube.com/@NBCFConline', publishedAt: new Date(Date.now() - 7 * 864e5).toISOString(), duration: '45:15' },
-  { id: 'fallback-3', title: 'Discovering Your God-Given Purpose', description: "Find your unique calling and purpose in God's kingdom.", thumbnail: PLACEHOLDER_THUMB, videoUrl: 'https://www.youtube.com/@NBCFConline', publishedAt: new Date(Date.now() - 14 * 864e5).toISOString(), duration: '48:20' },
-  { id: 'fallback-4', title: 'Making a Difference in Your Community', description: 'How to impact your world for Christ and make a lasting difference.', thumbnail: PLACEHOLDER_THUMB, videoUrl: 'https://www.youtube.com/@NBCFConline', publishedAt: new Date(Date.now() - 21 * 864e5).toISOString(), duration: '52:10' },
-  { id: 'fallback-5', title: 'Encountering God in Worship', description: 'Experience the presence of God through authentic worship.', thumbnail: PLACEHOLDER_THUMB, videoUrl: 'https://www.youtube.com/@NBCFConline', publishedAt: new Date(Date.now() - 28 * 864e5).toISOString(), duration: '46:45' },
-  { id: 'fallback-6', title: 'Walking in Faith and Miracles', description: 'Understanding faith and how to see miracles in your life.', thumbnail: PLACEHOLDER_THUMB, videoUrl: 'https://www.youtube.com/@NBCFConline', publishedAt: new Date(Date.now() - 35 * 864e5).toISOString(), duration: '49:30' },
-];
+/**
+ * Real, curated sermon list — the base layer the page renders immediately.
+ * The API path upgrades it only when it returns data. YouTube serves HTTP 404
+ * for this channel's RSS feed, so until a YOUTUBE_API_KEY is set the API
+ * returns an empty array and this list stays on screen.
+ */
+const STATIC_SERMONS = sermonsData.map((s) => ({
+  ...s,
+  publishedAt: s.date || s.publishedAt,
+}));
 
 /* ─── main component ─── */
 function Sermons() {
@@ -260,10 +263,10 @@ function Sermons() {
       >
         <div className="sermons__container">
           <div className="sermons__cta-content">
-            <p className="sermons__cta-label">We'd Love to See You</p>
+            <p className="sermons__cta-label">We&rsquo;d Love to See You</p>
             <h3 id="cta-title" className="sermons__cta-title">Join Us This Sunday</h3>
             <p className="sermons__cta-desc">
-              Experience powerful teaching and worship in person. There's always room for you at NBCFC.
+              Experience powerful teaching and worship in person. There&rsquo;s always room for you at NBCFC.
             </p>
             <div className="sermons__cta-actions">
               <Link href="/about#visit-us" className="sermons__cta-btn sermons__cta-btn--white">
@@ -290,13 +293,12 @@ function Sermons() {
    LATEST SERMONS GRID
 ───────────────────────────────────── */
 function LatestSermonsGrid({ onPlay }) {
-  const [videos, setVideos] = useState([]);
-  const [loading, setLoading] = useState(true);
+  // Static, real catalogue renders on first paint; the API may upgrade it.
+  const [videos, setVideos] = useState(STATIC_SERMONS);
 
   useEffect(() => {
     let cancelled = false;
     (async () => {
-      setLoading(true);
       try {
         let sourceVideos = [];
 
@@ -316,23 +318,17 @@ function LatestSermonsGrid({ onPlay }) {
           }
         }
 
-        if (cancelled) return;
+        if (cancelled || sourceVideos.length === 0) return;
 
-        if (sourceVideos.length) {
-          const clean = getNewestSermons(sourceVideos).map(v => ({
-            ...v,
-            thumbnail: thumbUrl(v) || PLACEHOLDER_THUMB,
-            videoUrl: v.videoUrl || (v.id ? `https://www.youtube.com/watch?v=${v.id}` : 'https://www.youtube.com/@NBCFConline'),
-          }));
+        const clean = getNewestSermons(sourceVideos).map(v => ({
+          ...v,
+          thumbnail: thumbUrl(v) || PLACEHOLDER_THUMB,
+          videoUrl: v.videoUrl || (v.id ? `https://www.youtube.com/watch?v=${v.id}` : 'https://www.youtube.com/@NBCFConline'),
+        }));
 
-          setVideos(clean.length ? clean.slice(0, 12) : FALLBACK_VIDEOS);
-        } else {
-          setVideos(FALLBACK_VIDEOS);
-        }
+        if (clean.length) setVideos(clean.slice(0, 12));
       } catch (_) {
-        if (!cancelled) setVideos(FALLBACK_VIDEOS);
-      } finally {
-        if (!cancelled) setLoading(false);
+        // Static list stays on screen — no empty state to fall into.
       }
     })();
     return () => { cancelled = true; };
@@ -340,12 +336,7 @@ function LatestSermonsGrid({ onPlay }) {
 
   return (
     <>
-      {loading ? (
-        <div className="sermons__loading-wrap">
-          <div className="sermons__spinner" role="status" aria-label="Loading sermons" />
-          <p className="sermons__loading-text">Loading sermons…</p>
-        </div>
-      ) : videos.length === 0 ? (
+      {videos.length === 0 ? (
         <div className="sermons__empty" role="status">
           <p>No sermons available at the moment.</p>
         </div>
@@ -375,8 +366,8 @@ function LatestSermonsGrid({ onPlay }) {
    FEATURED GRID
 ───────────────────────────────────── */
 function FeaturedGrid({ onPlay }) {
-  const [items, setItems] = useState([]);
-  const [loading, setLoading] = useState(true);
+  // Static, real catalogue renders on first paint; the API may upgrade it.
+  const [items, setItems] = useState(STATIC_SERMONS.slice(0, 6));
 
   useEffect(() => {
     let mounted = true;
@@ -395,28 +386,13 @@ function FeaturedGrid({ onPlay }) {
             return;
           }
         }
-        // fallback: static data or placeholder
-        try {
-          const { sermons } = await import('../../data/sermons');
-          if (mounted) setItems(sermons.slice(0, 6).map(s => ({ ...s, publishedAt: s.date || s.publishedAt })));
-        } catch (_) {
-          if (mounted) setItems(FALLBACK_VIDEOS.slice(0, 6));
-        }
+        // API returned nothing — the static list already on screen stands.
       } catch (_) {
-        if (mounted) setItems(FALLBACK_VIDEOS.slice(0, 6));
-      } finally {
-        if (mounted) setLoading(false);
+        // Static list stays on screen — no empty state to fall into.
       }
     })();
     return () => { mounted = false; };
   }, []);
-
-  if (loading && items.length === 0) return (
-    <div className="sermons__loading-wrap">
-      <div className="sermons__spinner" role="status" aria-label="Loading" />
-      <p className="sermons__loading-text">Loading featured messages…</p>
-    </div>
-  );
 
   if (items.length === 0) return null;
 
