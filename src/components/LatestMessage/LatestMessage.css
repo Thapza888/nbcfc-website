@@ -90,14 +90,20 @@
     linear-gradient(180deg, rgba(13, 17, 23, 0.05) 0%, rgba(13, 17, 23, 0.25) 100%);
 }
 
-/* Pulsing broadcast play button */
+/* Pulsing broadcast play button.
+   Sits in the lower-right of the frame, not dead centre: sermon thumbnails
+   carry their own title art across the middle, and a centred button covered
+   the words. The lower-right keeps it clear of the artwork and still lands
+   inside a comfortable thumb arc on mobile. */
 .latest-sermon-card__play {
   position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-50%, -50%);
-  width: 82px;
-  height: 82px;
+  right: clamp(0.75rem, 2.5vw, 1.35rem);
+  bottom: clamp(0.75rem, 2.5vw, 1.35rem);
+  top: auto;
+  left: auto;
+  width: 72px;
+  height: 72px;
+  transform: none;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.96);
   border: none;
