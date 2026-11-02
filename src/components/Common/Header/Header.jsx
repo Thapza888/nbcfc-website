@@ -443,8 +443,10 @@ export default function Header() {
           {/* ── RIGHT: search + theme + give ── */}
           <div className="header__right">
             <button
+              type="button"
               className="header__search-btn"
               onClick={() => setSearchOpen(true)}
+              aria-label="Search"
             >
               <Search className="header__search-icon" aria-hidden="true" />
               <span className="header__search-label">Search</span>

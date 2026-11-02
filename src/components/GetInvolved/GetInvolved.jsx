@@ -41,6 +41,10 @@ const ProgramCard = memo(function ProgramCard({
         <p className="get-involved__card-description">{description}</p>
         <Link href={href} className="get-involved__card-link">
           Learn more
+          {/* The visible label stays short; the hidden suffix gives the link a
+              unique accessible name so a screen-reader link list and a crawler
+              do not see two identical "Learn more" targets. */}
+          <span className="visually-hidden"> about {title}</span>
         </Link>
       </div>
     </article>

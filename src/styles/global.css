@@ -12,6 +12,21 @@
   box-sizing: border-box;
 }
 
+/* Available to assistive technology, removed from the visual layout.
+   Used to give repeated short links ("Learn more") a unique accessible name. */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
 body {
   font-family: var(--font-poppins), 'Poppins', sans-serif;
   margin: 0;
