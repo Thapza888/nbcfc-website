@@ -140,9 +140,9 @@ Before launch, confirm the following env vars are set in Vercel:
 SESSION_SECRET=                # openssl rand -base64 48
 NEXT_PUBLIC_RECAPTCHA_SITE_KEY=
 RECAPTCHA_SECRET=
-ADMIN_EMAILS=office@nbcfc.org.za,admin@nbcfc.org.za
+ADMIN_EMAILS=admin@nbcfc.org.za,thapelo@nbcfc.org.za
 OFFICE_EMAIL=office@nbcfc.org.za
-NEXT_PUBLIC_SITE_URL=https://nbcfc.co.za
+NEXT_PUBLIC_SITE_URL=https://www.nbcfc.co.za
 ```
 
 Without any one of these, the page renders correctly but:

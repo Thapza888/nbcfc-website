@@ -165,15 +165,21 @@ form shows its test-mode notice, by design.
 
 ### Go-live requirement
 
-**The pledge tables do not exist on the production database yet.** Migrations
-were applied to the development branch only, so against production
-`prisma.pledge.count()` fails with `P2021` ("table `public.pledges` does not
-exist"). Run this against the production `DATABASE_URL` before, or as part of,
-the first deploy:
+**The migration is already applied to production.** On 2 November 2026 the
+DDL and its `_prisma_migrations` bookkeeping row were applied to the production
+branch by hand, and the resulting schema was diffed against the development
+branch: tables, columns, indexes and the migration row all match. Do **not**
+run `prisma migrate deploy` — it would find the migration already recorded and
+skip it, which is harmless but unnecessary.
 
-```bash
-npx prisma migrate deploy
-```
+What is still outstanding before the form can accept a pledge in production is
+the **reCAPTCHA v3 key pair**. `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` and
+`RECAPTCHA_SECRET` are not set, so `isRecaptchaConfigured()` is false and
+`POST /api/pledge` answers `503`. Create a v3 key at
+https://www.google.com/recaptcha/admin/create, add the `www.nbcfc.co.za`
+domain, and set both variables in Vercel for Production. `vercel.json`'s build
+command is `prisma generate && next build`; it does not run migrations, so
+schema changes are always a deliberate act.
 
 ### Where content lives
 
@@ -194,7 +200,7 @@ requires typing `WIPE`; it is refused otherwise.
 
 ### Verification
 
-`node scripts/contrast-audit.mjs` re-checks every authored colour pair (76
+`node scripts/contrast-audit.mjs` re-checks every authored colour pair (84
 measurements). Captures at 375 and 1280 live in `docs/verification/`.
 
 ---
