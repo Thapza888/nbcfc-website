@@ -110,11 +110,14 @@ The project now runs on Next.js development server:
 
 ## New Building Project — pledge campaign
 
-**What it is.** A pledge form and a pair of live barometers on
-`/new-building-project#pledge`. `GET /pledge` 301-redirects there so the QR code
-can stay short. Pledges are an *intention*, not a payment; the Giving page takes
-the money. An admin surface lists, exports, edits and deletes pledges and lets
-the office update the "received" figure by hand.
+**What it is.** A pledge form and a live **pledge console** on
+`/new-building-project#pledge`. The console is one card carrying two measures on
+a single shared `R0 → goal` scale — **Pledged** (sum of pledges, raised
+automatically) and **Received** (deposits confirmed, updated by hand). `GET
+/pledge` 301-redirects to the section so the QR code can stay short. Pledges are
+an *intention*, not a payment; the Giving page takes the money. An admin surface
+lists, exports, edits and deletes pledges and lets the office update the
+"received" figure.
 
 **Stack.** Next.js 15.5.7 (App Router, with legacy `src/pages` still serving most
 routes), Prisma 6.19.0 with Postgres on Neon, Resend for email, reCAPTCHA v3 on

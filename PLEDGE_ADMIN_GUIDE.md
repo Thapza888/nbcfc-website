@@ -24,23 +24,36 @@ Visit our Giving page"). No button competition on the homepage.
 
 ---
 
-## 2. The two barometers
+## 2. The two measures
 
-| Barometer | Reads from | Updated by | Visible to public |
+A visitor sees **one card** — not two separate progress bars. Inside it:
+
+- the **Pledged** figure, in large type (the headline number, and the one that
+  climbs on its own), and the **Received** figure one step smaller;
+- below them, **two bars of identical width**, both measured against the same
+  `R0 → goal` scale, so the shorter bar is visibly shorter than the longer one.
+
+| Measure | Reads from | Updated by | Visible to public |
 |---|---|---|---|
 | **Pledged** | `SUM(Pledge.total_cents)` excluding soft-deleted rows | every successful pledge submission, automatically | yes |
 | **Received** | `CampaignSettings.received_cents` | the church office, weekly or monthly | yes |
 
 **Per §7 of `DESIGN.md`:** no individual pledger names or amounts ever
-appear publicly. Only totals. The percentages are honest — they clamp to
-110% so a bar visually past 100% reads as "over target" without breaking
-layout, but the percentage text shows the actual figure.
+appear publicly. Only totals.
+
+The percentages are honest. A bar is **capped at the end of its track and never
+overshoots it**; a campaign past its goal says so in words — *"112% — over
+target"*, in the warning colour — while the bar itself stops at the goal line.
+The figure you read is always the real one.
 
 **While the pledge section is on screen the page re-reads the totals every
 30 seconds** and refreshes once when a backgrounded phone is unlocked again.
-So the barometer a visitor is looking at keeps climbing as pledges arrive
+So the figure a visitor is looking at keeps climbing as pledges arrive
 during the service — it is not frozen at their first page load. Nothing polls
 while the section is off screen.
+
+> The screenshots in this guide are real captures of the built admin, taken
+> through the actual sign-in flow.
 
 ---
 
@@ -69,9 +82,8 @@ you the figure in rands. Five minutes.
 ![Barometer updated](docs/pledge-admin-3-barometer.png)
 
 4. Open `/new-building-project#pledge` in another tab to verify the new
-   figure shows. Both barometers are read at first paint; the **Received**
-   one shows the new number with an animation that respects
-   `prefers-reduced-motion`.
+   figure shows. Both figures are read at first paint; the **Received** one
+   animates to its new length unless the device asks for reduced motion.
 
 ---
 
@@ -181,7 +193,7 @@ nothing else.
 | Tokens / sessions / rate limits / reCAPTCHA | `src/lib/pledge/{session,magicLink,rateLimit,reCAPTCHA}.{ts}` |
 | Total formatting | `src/lib/pledge/format.ts` |
 | Emails (pledger + office) | `src/lib/pledge/emails.ts` |
-| Components | `src/components/Pledge/{PledgeSection,PledgeBarometer,PledgeForm,AdminPanel,LoginForm}.tsx` |
+| Components | `src/components/Pledge/{PledgeSection,PledgeConsole,PledgeForm,AdminPanel,LoginForm}.tsx` |
 | Pages | `src/app/admin/{page,login/page,pledge/page}.tsx`, `src/app/pledge/route.ts` |
 | Migration | `prisma/migrations/20261102150000_add_pledge_campaign/migration.sql` |
 | Visual contract | `DESIGN.md` |
