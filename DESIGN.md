@@ -100,6 +100,50 @@ outer border — which sits at 1.34:1 by design.
 
 `2px solid var(--nbcfc-primary)` with `outline-offset: 3px`. Passes 3:1 vs both `--bg-primary` (dark) and `--bg-primary` (light). Required on every interactive element.
 
+### Landing-page alignment contract
+
+The pledge section is a **sibling section** on `/new-building-project`. It does
+not get to invent its own rhythm; it inherits that page's language. Every value
+below was read off the built page, not copied from intent.
+
+| Property | Landing page value | Source |
+|---|---|---|
+| Section rhythm | `padding: 6rem 1.5rem`; `4rem 1.25rem` at ≤768 | `.building__section` |
+| Container | `max-width: 1100px; margin: 0 auto` (padding lives on the section, not the container) | `.building__container` |
+| Section heading | `font-family: var(--font-heading, 'Oswald', sans-serif)`; `clamp(2rem, 4vw, 3rem)`; `700`; `text-transform: uppercase`; `text-align: center`; `margin-bottom: 1.5rem` | `.building__section-title` |
+| Section intro | `max-width: 800px`; `margin: 0 auto 3rem`; `1.125rem`; `line-height: 1.8`; `text-align: center`; `--text-secondary` | `.building__section-intro` |
+| Card | `border-radius: 16px`; `border: 1px solid var(--border-color)`; `background: var(--card-bg)` | `.building__why-card` |
+| Button | `padding: 1rem 2.25rem`; `border-radius: 999px`; `600`; `1rem`; fill `--nbcfc-primary-dim`; `2px solid transparent` border; hover `translateY(-2px)`; full width ≤768 | `.building__btn`, `.building__btn--primary` |
+| Entrance | `variants={fadeUp}` + `whileInView`, `viewport={{ once: true, amount: 0.15 }}` | `NewBuilding.jsx` |
+
+Adopting this contract is the whole of the alignment fix: the pledge heading was
+Montserrat / sentence case / left-aligned / `clamp(1.75rem, 3.6vw, 2.5rem)` in a
+`1240px` container at `clamp(2.5rem, 7vw, 5.5rem)` padding — four independent
+mismatches against the page it sits inside.
+
+**Constraint, not a preference.** The entrance animation is applied to
+`.container`, never to a wrapper around the whole `<section>`. The sticky bar and
+the modal overlay are `position: fixed` children of the section; a
+`transform`/`filter` on any ancestor turns that ancestor into a containing block
+and pins both to the section box instead of the viewport. The sticky/modal pair
+are siblings of `.container`, so animating `.container` is safe and animating the
+section is not.
+
+**Known repo-wide defect — recorded, not fixed here.** `--font-heading` is
+referenced by `.building__hero-title` and `.building__section-title` and is
+**defined in no stylesheet**; `src/app/lib/fonts.ts` imports Bebas_Neue, Inter,
+Montserrat and Poppins and never Oswald. The landing page's display face is
+therefore whatever the visitor's operating system supplies, or `sans-serif` when
+the OS has no Oswald — the page does not ship its own heading face. Measured on
+the built page, the live heading renders "Vision" at **162.70px**, identical to
+generic `sans-serif` (**162.70**) and unlike `'Oswald'` (**170.72**).
+
+The pledge section references the *same token*, so both sections agree on every
+device. The defect is escalated for a separate decision — ship Oswald as a
+webfont, or replace the token with a loaded face — rather than fixed
+unilaterally inside a typographic-alignment task, because either fix changes the
+hero title and every section heading on the page.
+
 ---
 
 ## 3. Typography Rules
@@ -107,6 +151,8 @@ outer border — which sits at 1.34:1 by design.
 ### Pairing
 
 - **Display / H1 / H2**: Montserrat via `src/app/lib/fonts.ts` (`--font-montserrat`). Variable; axes: weight (300–900) — single font, not a stack.
+- **Page section headings on `/new-building-project`** are the one exception: they take the *host page's* token, `var(--font-heading, 'Oswald', sans-serif)` (§2). The pledge section's heading does the same, so it sits in the page's rhythm instead of arguing with the five sections above it.
+- **Figures** — the `Pledged` and `Received` amounts — stay on `--font-display` (Montserrat) with tabular numerals at every size. Two faces do the section's work: the host page's face for the heading, the design system's face for the data. A third is not added.
 - **Body / labels / inputs**: Poppins (`--font-poppins`). Wght 300–900.
 - **Numbers in barometers**: Montserrat with `font-feature-settings: 'tnum' 1`. Tabular numerals so the 0 doesn't shift while the figure animates.
 - **Stack strings** (CSS variable ready):
@@ -168,17 +214,42 @@ Anatomy: button element, optional leading icon (decorative only — no icons on 
 
 Sizes follow container-driven: sm = 36px tall (admin), md = 44px tall (pledger primary action; one-thumb reach), lg = 56px tall (homepage hero CTA never larger than this).
 
-#### `PledgeBarometer` (pledged | received)
+#### `PledgeConsole` — the single campaign instrument (`PledgeConsole.tsx`)
 
-Anatomy: 16px-tall rail, 4px-tall fill, label left-aligned, amount + percentage right-aligned in tabular numerals. Sub-label: "of R2,000,000" / "1.5%". Below rail: meta (Last updated, pledge count for pledged variant).
+**One card, one shared scale, two series — not two progress cards.** The
+pledged/received pair is a *comparison*, and two independent cards with two
+independent rails force the reader to hold one width in their head while
+looking at the other. The console puts both rows on one `0 → goal` axis, in
+aligned columns, so the shorter bar is legibly shorter than the longer one.
+
+Anatomy, top to bottom:
+
+1. **Figures band** — a two-up readout, equal weight, no redundancy with the
+   rails below. Left cell: `PLEDGED` meta label → amount (`--font-display`,
+   `clamp(1.875rem, 4.5vw, 2.75rem)`, `800`, tabular) → `3.4% of goal`. Right
+   cell: `RECEIVED` meta label → amount (`clamp(1.5rem, 3.4vw, 2rem)`, `800`,
+   tabular) → `0.6% of goal`. `1px` `--border-color` divider between cells on
+   desktop; row border on stacked mobile. Pledged is the larger figure because
+   it is the campaign's headline measure and the one that moves on its own.
+2. **Scale band** — two rows, `[label 8ch] [rail 1fr]`, both rails the **same
+   width** by construction (shared grid), so equal goal-eighths land on equal
+   pixels. Row 1 `Pledged` → `--nbcfc-primary`. Row 2 `Received` →
+   `--nbcfc-secondary-dim`. Rails are `aria-hidden` decoration; every figure the
+   rails encode is already in band 1 as text.
+3. **Foot band** — `12 pledges` · `Received last updated 2 November 2026`, in
+   `caption`/`--text-meta`. Never the operator's name (§7 Don't #5).
 
 | State | Tokens | Behaviour | ARIA | Test |
 |---|---|---|---|---|
-| default | rail `--bg-tertiary` on `--bg-secondary` raised; fill `--nbcfc-primary` (pledged) or `--nbcfc-secondary` (received) | fill width = `clamp(0, sum/goal, 1.10)` (1.10 to render 110% as slightly over) | wrapper has `role="status"`; fill has `aria-hidden="true"` | axe: aria-allowed-attr |
-| loading | shimmer: 8% alpha mask sliding L→R, 1.4s | none | `aria-busy="true"` on section | query selector for shimmer during fetch |
-| over-target | fill `--nbcfc-primary` extends past 100% width with a thin `--nbcfc-secondary` overlay at 100%-108% | percentage text reads "110% — over target" | — | axe: text contrast |
-| reduced-motion | no shimmer, fill animates from 0 to final width over 0ms | instant | `prefers-reduced-motion` honoured at CSS layer | `matchMedia('(prefers-reduced-motion: reduce)')` |
-| error-fetching | rail stays muted, percentage shows "—" | none | `aria-live="polite"` announces fetch error | — |
+| default | card `--bg-secondary` + `1px --border-color` + `16px` radius; rails `--bg-tertiary`; fills as above | fill width = `clamp(0, sum/goal, 1)` — capped at the end of the rail, because the rail *is* the goal line | wrapper `role="status"`, `aria-label` carries both labelled figures; fills `aria-hidden="true"` | axe: aria-allowed-attr |
+| loading | rails render at 0 | no shimmer; section carries `aria-busy` | `aria-busy="true"` on section | query `[aria-busy]` during fetch |
+| over-target | rail fill still caps at 100%; the percentage text turns `--nbcfc-warning-text` and reads `112% — over target` | the overshoot is stated in words, never drawn as a bar leaving its track | — | axe: text contrast; label contains "over target" |
+| reduced-motion | fill animates 0 → final over `0ms` | instant, at both CSS and JS layer | `prefers-reduced-motion` honoured | `matchMedia('(prefers-reduced-motion: reduce)')` |
+| error-fetching | last good figures retained | a failed poll never repaints `R0 of R0` | `role="status"` re-announces only on value change | stub the endpoint, assert figures unmoved |
+
+**Drift corrected.** This table previously specified `clamp(0, sum/goal, 1.10)`
+"to render 110% as slightly over", which contradicts §1 and §7 (Don't #4) and
+never matched the shipped code. The fill caps at **1**; overshoot is words.
 
 #### `PledgeForm` (modal)
 
@@ -230,9 +301,12 @@ The pledge feature reuses the existing `Modal` (SbiPromoPopup instance) and `The
 | `--space-16` | `64px` | 16 | Section padding desktop step-down |
 | `--space-24` | `96px` | 24 | Outer section padding desktop |
 
-Section pledge: `padding: clamp(2.5rem, 7vw, 5.5rem) 0` (one declaration; one number to remember). The pledge section on the new building project page inherits the existing section rhythm of 96/56 — no override.
+Section pledge: `padding: 6rem 1.5rem`, stepping to `4rem 1.25rem` at ≤768. This
+is the `/new-building-project` section rhythm (§2), not the generic design-system
+step — the pledge section sits between two sections that use it, so it uses it
+too. One declaration, one number to remember.
 
-**Grid.** 12 columns, 24px gutter desktop / 16px gutter mobile. Container `max-width: 1200px`. Barometer pair: 6 cols each on desktop, stack to 12 on mobile.
+**Grid.** 12 columns, 24px gutter desktop / 16px gutter mobile. Container `max-width: 1200px`; the pledge section on `/new-building-project` uses that page's `1100px` container per §2, because it is a section of that page and not a surface of its own. The console's two rail rows share a single width (§4) rather than sitting in 6/6 columns — aligned rows are the point.
 
 **Edge padding per breakpoint.**
 
@@ -250,8 +324,8 @@ Section pledge: `padding: clamp(2.5rem, 7vw, 5.5rem) 0` (one declaration; one nu
 | `--radius-input` | `4px` | Inputs, buttons-as-link |
 | `--radius-pill` | `999px` | Primary buttons |
 | `--radius-rail` | `16px` | Barometer rails |
-| `--radius-card` | `20px` | Cards |
-| `--radius-modal` | `24px` | Modal dialogs |
+| `--radius-card` | `16px` | Cards |
+| `--radius-modal` | `16px` | Modal dialogs |
 
 **Whitespace philosophy.** Pledged/Received bars live in a row of equal-weight panels; the eye reads top-down — heading, copy, barometer pair, then pledge CTA. The pledge button is anchored at the bottom of the section via `position: sticky; bottom: 0` only `≤480px` so it stays a thumb's reach on a phone.
 
@@ -269,7 +343,7 @@ Section pledge: `padding: clamp(2.5rem, 7vw, 5.5rem) 0` (one declaration; one nu
 
 ## 6. Depth & Elevation
 
-Border-vs-shadow policy: **borders carry separation by default; shadows carry elevation**. Cards use `border-radius: 20px` + `border: 1px solid var(--card-border)` + a soft shadow only when the card sits above content (over a hero image, for example). Forms use borders only. Barometer rails use shadows only when nested in a `raised` surface (over a hero), otherwise border-only.
+Border-vs-shadow policy: **borders carry separation by default; shadows carry elevation**. Cards use `border-radius: 16px` + `border: 1px solid var(--card-border)` + a soft shadow only when the card sits above content (over a hero image, for example). Forms use borders only. Barometer rails use shadows only when nested in a `raised` surface (over a hero), otherwise border-only.
 
 | Tier | Shadow string (dark mode) | Use |
 |---|---|---|
@@ -292,7 +366,7 @@ Light mode shadows reduce alpha by half.
 **Do.**
 
 1. Use the existing `--nbcfc-primary-dim` for any primary button background; never `--nbcfc-primary` direct (AA failure for white text).
-2. Show numbers as R{amount}, formatted with thousands separator (`R30,000`, not `R30000` or `R30 000`).
+2. Show numbers as `R` + `formatRand()`'s output, grouped per `en-ZA` (`R30 000`). The grouping separator is **U+00A0** (no-break space), not a comma — verified against the shipped formatter, and changed only in `formatRand`, because emails, the CSV export and the admin table all read the same function.
 3. Animate barometer fills over 900ms with `cubic-bezier(0.16, 1, 0.3, 1)` and respect `prefers-reduced-motion`.
 4. Carry the `last_updated_at` date from `CampaignSettings` and render it in `caption` size, UPPERCASE, in `--text-tertiary`.
 5. On pledge success, send focus to the confirmation heading; do not return focus to the trigger.
@@ -375,20 +449,20 @@ Light mode shadows reduce alpha by half.
 base spacing:   4px
 radius rail:    16px
 radius pill:    999px
-radius modal:   24px
+radius modal:   16px
 
-barometer fill: clamp(0, sum/goal, 1.10)
+barometer fill: clamp(0, sum/goal, 1)
 barometer anim: 900ms cubic-bezier(0.16, 1, 0.3, 1)
 breakpoints:    360 / 480 / 768 / 1024 / 1280 / 1536
 ```
 
 ### Three worked prompts (for an agent that must reproduce one feature from this spec alone)
 
-**Prompt 1 — Add the Pledged barometer above the existing campaign renders.**
-"Render two horizontal rails on `/new-building-project` inside `#pledge`. Each rail is 16px tall, radius 16px, fill width `clamp(0, sum/goal, 1.10)`. The fill colour is `--nbcfc-primary` for the Pledged barometer and `--nbcfc-secondary` for the Received barometer. Above each rail show the label (Montserrat 700, clamp), to the right show the amount in tabular numerals and the percentage. Read totals from `GET /api/pledge/public` with `Cache-Control: public, max-age=15`. Use `--space-24`/`--space-12` for vertical rhythm. Sticky bottom CTA only at ≤480. Honour `prefers-reduced-motion`."
+**Prompt 1 — Build the pledge console on `/new-building-project`.**
+"Render one console card inside `#pledge` on `/new-building-project`, on the host page's rhythm: section padding `6rem 1.5rem` (`4rem 1.25rem` at ≤768), container `max-width: 1100px`, a centred uppercase heading in `var(--font-heading, 'Oswald', sans-serif)` at `clamp(2rem, 4vw, 3rem)` weight 700, and a centred 800px intro at `1.125rem` / `line-height: 1.8` in `--text-secondary`. The console is one `--card-bg` card, `16px` radius, `1px solid var(--border-color)`, in three bands: (1) a two-up figures readout — `Pledged` dominant at `clamp(1.875rem, 4.5vw, 2.75rem)` and `Received` one step down at `clamp(1.5rem, 3.4vw, 2rem)`, both weight 800 in `--font-display` with tabular numerals, each captioned `X% of goal`; (2) two rails of **identical width** sharing one `0 → goal` axis and one fixed label column, Pledged filled `--nbcfc-primary` and Received `--nbcfc-secondary-dim`, with an `R0` / `Goal R2 000 000` axis caption beneath; (3) a foot carrying the pledge count and the received last-updated date in `--text-meta`. Fill width is `clamp(0, sum/goal, 1)` — capped at the goal line, never escaping the track; an over-target campaign reads `112% — over target` in `--nbcfc-warning-text`. Rails carry `aria-hidden`; every figure they encode is present as text above them. Read totals from `GET /api/pledge/public` with `Cache-Control: public, max-age=0, s-maxage=15, stale-while-revalidate=30`. Sticky bottom CTA only at ≤480. Honour `prefers-reduced-motion`."
 
 **Prompt 2 — Add the Pledge modal trigger + form.**
-"Add a sticky bottom button on mobile (`≤480`) and an inline button in the `#pledge` section on desktop. Both open a modal with `role="dialog" aria-modal="true"` and `aria-labelledby` pointing at the modal heading. Form has: Name, Surname, Email (email-typed, validated), Monthly amount (number, required, > 0), Total amount (number, required, > 0), Consent (required), honeypot (hidden). Submit button is disabled until reCAPTCHA v3 returns score ≥ 0.5. On success, fetch new totals and update both barometers without page reload. Server-side error → keep focus on the failed field with `aria-invalid` and `aria-describedby`."
+"Add a sticky bottom button on mobile (`≤480`) and an inline button in the `#pledge` section on desktop. Both open a modal with `role="dialog" aria-modal="true"` and `aria-labelledby` pointing at the modal heading. Form has: Name, Surname, Email (email-typed, validated), Monthly amount (number, required, > 0), Total amount (number, required, > 0), Consent (required), honeypot (hidden). Submit button is disabled until reCAPTCHA v3 returns score ≥ 0.5. On success, fetch new totals and update the console without page reload. Server-side error → keep focus on the failed field with `aria-invalid` and `aria-describedby`."
 
 **Prompt 3 — Build the admin received-figure update widget.**
 "Add `/admin/pledge` route. Single-row table of `CampaignSettings`. Fields: `goal_amount_cents`, `received_amount_cents`, `received_updated_at`, `received_updated_by`. Number inputs use tabular numerals. Save updates the database via `PUT /api/admin/campaign` and sets `received_updated_at = NOW()`. Show the last-saved date in caption size, UPPERCASE, in `--text-tertiary`. No individual pledger data exposes here — a separate `/admin/pledge/ledger` route handles the pledge list."

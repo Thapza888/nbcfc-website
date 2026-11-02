@@ -3,18 +3,20 @@
 // PledgeSection — the public face of the new-building campaign pledge.
 //
 // Three parts:
-//   1. Heading + project copy + (optional) hero image
-//   2. PledgeBarometer pair (pledged | received)
+//   1. Heading + project copy (both in the host page's rhythm — DESIGN.md §2)
+//   2. The pledge console (pledged | received on one shared goal scale)
 //   3. Sticky Pledge CTA on mobile, in-flow button on desktop, opens <PledgeForm />
 //
-// On mount the section fetches /api/pledge/public to render the up-to-date
-// totals. The barometers internally animate from 0 → target. After a pledge
-// submission, the totals prop is replaced and the barometers re-animate.
+// On mount the section fetches /api/pledge/public for the live totals, then
+// polls every 30s while it is on screen and the tab is visible. After a pledge
+// submission the totals prop is replaced and the console re-animates.
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
-import PledgeBarometer from './PledgeBarometer';
+import { motion, useReducedMotion } from 'framer-motion';
+import { fadeUp } from '../Animations/Animations';
+import PledgeConsole from './PledgeConsole';
 import { DEFAULT_GOAL_CENTS, formatRand } from '../../lib/pledge/format';
 import styles from './PledgeSection.module.css';
 
@@ -48,21 +50,22 @@ export default function PledgeSection({ copy, initial }: Props) {
   const sectionRef = useRef<HTMLElement | null>(null);
   const modalRef = useRef<HTMLDivElement | null>(null);
   const lastFocusRef = useRef<HTMLElement | null>(null);
+  const prefersReducedMotion = useReducedMotion();
 
   const refresh = useCallback(async () => {
     try {
       const res = await fetch('/api/pledge/public', { cache: 'no-store' });
       // A non-OK response is not a totals payload. The 503 error body carries
-      // zeros and `pledgedCents` is still a number, so the old guard accepted
-      // it and silently repainted the campaign as "R0 of R0, 0%" — a worse
-      // lie than holding the last good figures.
+      // zeros and `pledgedCents` is still a number, so a truthiness guard
+      // accepted it and silently repainted the campaign as "R0 of R0, 0%" —
+      // a worse lie than holding the last good figures.
       if (!res.ok) return;
-      const data = await res.json().catch(() => null) as Partial<Totals> | null;
+      const data = (await res.json().catch(() => null)) as Partial<Totals> | null;
       if (!data || typeof data.pledgedCents !== 'number') return;
       setTotals({
         pledgedCents: data.pledgedCents,
         receivedCents: data.receivedCents ?? 0,
-        // Never adopt a zero or missing goal — that collapses the rail and
+        // Never adopt a zero or missing goal — that collapses the scale and
         // reads as "no goal set". Fall back to the real figure.
         goalCents:
           typeof data.goalCents === 'number' && data.goalCents > 0
@@ -83,14 +86,14 @@ export default function PledgeSection({ copy, initial }: Props) {
   }, [refresh]);
 
   // Live climb. Most pledges arrive from phones during the service, and the
-  // whole point of the barometer is watching it move. Without this the number
-  // a visitor sees is frozen at their first page load.
+  // whole point of the console is watching it move. Without this the number a
+  // visitor sees is frozen at their first page load.
   //
   // Two guards keep it cheap and honest:
   //   • only polls while the section is on screen (IntersectionObserver,
   //     200px root margin so it is warm before scrolling into view);
-  //   • only polls while the tab is visible, and refreshes once immediately
-  //     on return — a backgrounded phone must not wake the origin every 30s.
+  //   • only polls while the tab is visible, and refreshes once immediately on
+  //     return — a backgrounded phone must not wake the origin every 30s.
   useEffect(() => {
     const el = sectionRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
@@ -106,13 +109,21 @@ export default function PledgeSection({ copy, initial }: Props) {
       if (timer == null) timer = window.setInterval(tick, INTERVAL_MS);
     };
     const stopTimer = () => {
-      if (timer != null) { window.clearInterval(timer); timer = null; }
+      if (timer != null) {
+        window.clearInterval(timer);
+        timer = null;
+      }
     };
 
     const observer = new IntersectionObserver(
       (entries) => {
         onScreen = entries.some((e) => e.isIntersecting);
-        if (onScreen) { refresh(); startTimer(); } else stopTimer();
+        if (onScreen) {
+          refresh();
+          startTimer();
+        } else {
+          stopTimer();
+        }
       },
       { rootMargin: '200px' }
     );
@@ -131,11 +142,15 @@ export default function PledgeSection({ copy, initial }: Props) {
   }, [refresh]);
 
   const heading = copy?.heading?.trim() || 'Pledge towards the new NBCFC campus';
-  const body = copy?.body?.trim() ||
-    'A pledge is a commitment of intent, not a payment. Promise what you plan to give — the barometer below tracks every pledge the NBCFC family has made. We update "Received to date" when finance confirms new deposits.';
+  const body =
+    copy?.body?.trim() ||
+    'A pledge is a commitment of intent, not a payment. Promise what you plan to give — the scale below tracks every pledge the NBCFC family has made, and the office updates “Received to date” each time finance confirms deposits.';
   const heroSrc = copy?.heroImageUrl || null;
 
-  const openModal = () => { lastFocusRef.current = document.activeElement as HTMLElement | null; setOpen(true); };
+  const openModal = () => {
+    lastFocusRef.current = document.activeElement as HTMLElement | null;
+    setOpen(true);
+  };
   const closeModal = () => {
     setOpen(false);
     // Return the keyboard user to whatever opened the dialog — never drop them
@@ -195,39 +210,46 @@ export default function PledgeSection({ copy, initial }: Props) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
-
   return (
     <section id="pledge" ref={sectionRef} className={styles.section} aria-labelledby="pledge-heading">
-      <div className={styles.container}>
+      {/* The page's own entrance, and the only element that can safely carry it.
+          The sticky bar and the modal overlay are siblings of this container;
+          a transform on an ancestor would break their `position: fixed`. */}
+      <motion.div
+        className={styles.container}
+        variants={fadeUp}
+        initial={prefersReducedMotion ? 'animate' : 'initial'}
+        whileInView="animate"
+        viewport={{ once: true, amount: 0.15 }}
+      >
         {heroSrc && (
           <div className={styles.hero}>
             <Image
               src={heroSrc}
               alt="Architectural rendering of the new NBCFC campus"
               fill
-              sizes="(max-width: 768px) 100vw, 1200px"
+              sizes="(max-width: 768px) 100vw, 1100px"
               priority={false}
             />
           </div>
         )}
 
-        <header className={styles.header}>
-          <h2 id="pledge-heading" className={styles.heading}>{heading}</h2>
-          <p className={styles.body}>{body}</p>
-        </header>
+        <h2 id="pledge-heading" className={styles.heading}>
+          {heading}
+        </h2>
+        <p className={styles.intro}>{body}</p>
 
-        <div className={styles.barometers} aria-busy={busy}>
-          <PledgeBarometer variant="pledged" totals={totals} />
-          <PledgeBarometer variant="received" totals={totals} />
-        </div>
+        <PledgeConsole totals={totals} busy={busy} />
 
         <div className={styles.ctaRow}>
           <button type="button" className={styles.cta} onClick={openModal} aria-haspopup="dialog">
-            Pledge
-            <span className={styles.ctaArrow} aria-hidden="true">→</span>
+            Make a pledge
+            <span className={styles.ctaArrow} aria-hidden="true">
+              →
+            </span>
           </button>
         </div>
-      </div>
+      </motion.div>
 
       {/* Sticky CTA on mobile */}
       <div className={styles.stickyBar}>
@@ -236,7 +258,9 @@ export default function PledgeSection({ copy, initial }: Props) {
             <span className={styles.stickyAmount}>{formatRand(totals.pledgedCents)}</span>
             <span className={styles.stickyMeta}>pledged of {formatRand(totals.goalCents)}</span>
           </span>
-          <button type="button" className={styles.stickyCta} onClick={openModal}>Pledge</button>
+          <button type="button" className={styles.stickyCta} onClick={openModal}>
+            Pledge
+          </button>
         </div>
       </div>
 
@@ -246,21 +270,23 @@ export default function PledgeSection({ copy, initial }: Props) {
           role="dialog"
           aria-modal="true"
           aria-labelledby="pledge-modal-title"
-          onClick={(e) => { if (e.target === e.currentTarget) closeModal(); }}
+          onClick={(e) => {
+            if (e.target === e.currentTarget) closeModal();
+          }}
         >
           <div className={styles.modal} ref={modalRef} tabIndex={-1}>
-            <button
-              type="button"
-              className={styles.modalClose}
-              onClick={closeModal}
-              aria-label="Close pledge form"
-            >
+            <button type="button" className={styles.modalClose} onClick={closeModal} aria-label="Close pledge form">
               ×
             </button>
             <header className={styles.modalHead}>
               <span className={styles.modalEyebrow}>Make a pledge</span>
-              <h3 id="pledge-modal-title" className={styles.modalTitle}>Become part of the new campus story</h3>
-              <p className={styles.modalSub}>Tell us what you intend to give — we&rsquo;ll follow up with monthly statements and a final receipt. The barometer updates with every pledge.</p>
+              <h3 id="pledge-modal-title" className={styles.modalTitle}>
+                Become part of the new campus story
+              </h3>
+              <p className={styles.modalSub}>
+                Tell us what you intend to give — we&rsquo;ll follow up with monthly statements and a final
+                receipt. The scale updates with every pledge.
+              </p>
             </header>
             <PledgeForm onTotals={(t) => setTotals(t)} />
           </div>

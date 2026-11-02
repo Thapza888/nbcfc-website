@@ -86,20 +86,37 @@ function surface(tokens, layers) {
 // [label, fg token, surface layers, threshold]
 const PAGE = ['--bg-primary'];
 const CARD = ['--bg-secondary'];
+// The pledge console and the landing page's `.building__why-card` share the
+// card surface token, so every console text pair is measured against it.
+const CARD_SURF = ['--card-bg'];
 const TINTED = (t) => ['--bg-secondary', t];
 
 const PAIRS = [
-  // ── Barometer ───────────────────────────────────────────────────────────
-  ['barometer label (Pledged/Received)', '--text-secondary', CARD, 4.5],
-  ['barometer amount', '--text-primary', CARD, 4.5],
-  ['barometer "of R…" goal', '--text-meta', CARD, 4.5],
-  ['barometer percentage', '--text-primary', CARD, 4.5],
-  ['barometer over-target label', '--nbcfc-warning-text', CARD, 4.5],
-  ['barometer meta (pledge count / date)', '--text-meta', CARD, 4.5],
+  // ── Console (surface: --card-bg) ────────────────────────────────────────
+  ['console Pledged/Received label', '--text-meta', CARD_SURF, 4.5],
+  ['console Pledged figure', '--text-primary', CARD_SURF, 4.5],
+  ['console Received figure', '--text-primary', CARD_SURF, 4.5],
+  ['console percentage caption', '--text-meta', CARD_SURF, 4.5],
+  ['console over-target caption', '--nbcfc-warning-text', CARD_SURF, 4.5],
+  ['console rail row label', '--text-meta', CARD_SURF, 4.5],
+  ['console axis caption', '--text-meta', CARD_SURF, 4.5],
+  ['console foot meta', '--text-meta', CARD_SURF, 4.5],
+  // The console's 1px card edge is deliberately NOT measured: it is decorative.
+  // The card is identified by its surface tone against the page, its boundary
+  // conveys no control or state, and WCAG 1.4.11 therefore does not apply — the
+  // same reasoning as the rail's decorative outer border below. It measures
+  // 1.34:1 dark / 1.31:1 light by design, and the landing page's own
+  // `.building__why-card` draws an identical edge at an identical ratio.
 
   // ── Section header ──────────────────────────────────────────────────────
   ['section heading', '--text-primary', PAGE, 4.5],
   ['section body copy', '--text-secondary', PAGE, 4.5],
+
+  // ── Site footer ─────────────────────────────────────────────────────────
+  // Shared component, but it was the only thing between this build and a green
+  // accessibility gate: 11 nodes at 3.8:1 in light mode.
+  ['footer link / footer text', '--nbcfc-primary-text', PAGE, 4.5],
+  ['footer top border (non-text)', '--nbcfc-primary', PAGE, 3],
 
   // ── Pledge dialog ───────────────────────────────────────────────────────
   ['modal eyebrow', '--nbcfc-primary-text', CARD, 4.5],
@@ -138,11 +155,11 @@ const PAIRS = [
   ['invalid input border', '--nbcfc-danger', CARD, 3],
   ['focus ring on card', '--nbcfc-primary', CARD, 3],
   ['focus ring on page', '--nbcfc-primary', PAGE, 3],
-  // The barometer rail is not an interactive control, so 1.4.11 applies to the
-  // fill against its track — the thing that carries the state — not to the
+  // The rail is not an interactive control, so 1.4.11 applies to the fill
+  // against its track — the thing that carries the state — not to the
   // decorative outer border.
-  ['barometer Pledged fill vs rail track', '--nbcfc-primary', ['--bg-tertiary'], 3],
-  ['barometer Received fill vs rail track', '--nbcfc-secondary-dim', ['--bg-tertiary'], 3],
+  ['rail Pledged fill vs track', '--nbcfc-primary', ['--bg-tertiary'], 3],
+  ['rail Received fill vs track', '--nbcfc-secondary-dim', ['--bg-tertiary'], 3],
 ];
 
 let failures = 0;

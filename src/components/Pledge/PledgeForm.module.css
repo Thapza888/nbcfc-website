@@ -48,11 +48,18 @@
   appearance: none;
 }
 
+/* Pointer feedback is the border + fill; the ring is keyboard-only. Splitting
+   them stops a mouse click from drawing a focus ring, which is what
+   `:focus` alone does. */
 .input:focus {
-  outline: 2px solid var(--nbcfc-primary);
-  outline-offset: 2px;
   border-color: var(--nbcfc-primary-dim);
   background: var(--input-hover);
+}
+
+/* DESIGN.md §2: one ring, on every interactive element, at 3px offset. */
+.input:focus-visible {
+  outline: 2px solid var(--nbcfc-primary);
+  outline-offset: 3px;
 }
 
 .input.invalid {
@@ -82,6 +89,13 @@
   accent-color: var(--nbcfc-primary-dim);
   margin-top: 1px;
   flex-shrink: 0;
+}
+
+/* A checkbox gets no authored ring from `accent-color`, so it fell back to the
+   browser's `1px auto` default — a different ring from every other control. */
+.consent input[type='checkbox']:focus-visible {
+  outline: 2px solid var(--nbcfc-primary);
+  outline-offset: 3px;
 }
 
 /* Visually hidden, still in the DOM for the bot to find. Not `display: none`,
@@ -118,6 +132,16 @@
 .note a {
   color: var(--nbcfc-primary-text);
   text-decoration: underline;
+}
+
+/* Inline links: same ring as every other control (it fell back to `1px auto`
+   before). `outline-offset: 1px` on an inline link was also a second, different
+   offset for no reason. */
+.note a:focus-visible,
+.giveLink:focus-visible {
+  outline: 2px solid var(--nbcfc-primary);
+  outline-offset: 3px;
+  border-radius: 2px;
 }
 
 .actions {

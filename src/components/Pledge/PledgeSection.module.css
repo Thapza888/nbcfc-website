@@ -1,86 +1,102 @@
+/*
+  PledgeSection — a sibling section of /new-building-project.
+
+  Every layout value here is the host page's, not the pledge feature's: the
+  `6rem 1.5rem` rhythm, the `1100px` container, the centred uppercase heading,
+  and the centred 800px / 1.8 measure for the intro. That is the whole of the
+  alignment fix — the section previously ran a 1240px container at
+  `clamp(2.5rem, 7vw, 5.5rem)` with a Montserrat, sentence-case, left-aligned
+  heading. See DESIGN.md §2.
+
+  The container is animated for the entrance (see PledgeSection.tsx), so it
+  carries a transform. That is safe only because the sticky bar and the modal
+  overlay are *siblings* of `.container`, not descendants: a transformed
+  ancestor becomes a containing block and would pin `position: fixed` children
+  to the section box instead of the viewport.
+*/
+
 .section {
   position: relative;
-  padding: clamp(2.5rem, 7vw, 5.5rem) 0;
+  padding: 6rem 1.5rem;
   background: var(--bg-primary);
 }
 
 .container {
-  width: min(1240px, calc(100% - 2rem));
+  max-width: 1100px;
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: clamp(1.5rem, 3vw, 2.5rem);
 }
 
+/* Font is the host page's heading token, so this heading sits in the same voice
+   as the five `.building__section-title`s above it. Sentence case in the DOM,
+   uppercased in CSS — identical to the page, and screen readers still get
+   ordinary sentence casing. */
+.heading {
+  font-family: var(--font-heading, 'Oswald', sans-serif);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin: 0 0 1.5rem;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  text-align: center;
+}
+
+.intro {
+  max-width: 800px;
+  margin: 0 auto 3rem;
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.8;
+  color: var(--text-secondary);
+  text-align: center;
+}
+
+/* Optional client-supplied campus render. Not populated: the page above this
+   section already carries three renders, three progress photographs and a
+   video, so a fourth image would be repetition rather than evidence. */
 .hero {
   position: relative;
   width: 100%;
+  aspect-ratio: 16 / 9;
   border-radius: var(--radius-card);
   overflow: hidden;
-  aspect-ratio: 16 / 9;
   border: 1px solid var(--border-color);
+  margin-bottom: 3rem;
 }
 
-.header {
-  display: flex;
-  flex-direction: column;
-  gap: 0.75rem;
-  max-width: 60ch;
-}
-
-.heading {
-  font-family: var(--font-display);
-  font-size: clamp(1.75rem, 3.6vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-  color: var(--text-primary);
-  margin: 0;
-}
-
-.body {
-  font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.7;
-  color: var(--text-secondary);
-  margin: 0;
-}
-
-/* Stacked on a phone, side by side from 768px. The reading order is always
-   Pledged then Received — the automatic number first, the hand-updated one
-   second, so nobody has to work out which is which. */
-.barometers {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
-}
+/* ── Call to action ───────────────────────────────────────────────────────── */
 
 .ctaRow {
   display: flex;
-  justify-content: flex-start;
+  justify-content: center;
+  margin-top: 2rem;
 }
 
+/* Matches `.building__btn` + `.building__btn--primary` exactly: same padding,
+   radius, weight, fill, shadow and hover translate. */
 .cta {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1.0625rem;
-  height: 56px;
-  border-radius: var(--radius-pill);
-  padding: 0 2rem;
-  background: var(--nbcfc-primary-dim);
-  color: var(--nbcfc-on-primary);
-  border: none;
-  cursor: pointer;
-  letter-spacing: 0.02em;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.65rem;
-  transition: background-color 0.18s ease, transform 0.18s ease;
+  padding: 1rem 2.25rem;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1rem;
+  border: 2px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  background: var(--nbcfc-primary-dim);
+  color: var(--nbcfc-on-primary);
+  box-shadow: 0 10px 25px rgba(69, 135, 135, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
 }
 
 .cta:hover {
-  background: var(--nbcfc-primary);
-  transform: translateY(-1px);
+  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--nbcfc-primary-dim) 80%, black 20%);
+  box-shadow: 0 15px 35px rgba(69, 135, 135, 0.5);
 }
 
 .cta:focus-visible {
@@ -95,6 +111,8 @@
 .cta:hover .ctaArrow {
   transform: translateX(4px);
 }
+
+/* ── Sticky CTA (phones) ──────────────────────────────────────────────────── */
 
 .stickyBar {
   display: none;
@@ -112,8 +130,8 @@
   flex-wrap: nowrap;
   gap: 1rem;
   /* Pinned to the shared token so the back-to-top control below can clear
-     exactly this band. If the content ever needed more room the two would
-     drift, so the contents are kept on one line by design. */
+     exactly this band. If the contents ever needed more room the two would
+     drift, so they are kept on one line by design. */
   min-height: var(--pledge-sticky-h);
   padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom)) 1rem;
   /* Theme-aware: a hard-coded near-black here turned the bar into a black slab
@@ -127,39 +145,35 @@
   display: flex;
   flex-direction: column;
   min-width: 0;
-  font-family: var(--font-display);
-  font-variant-numeric: tabular-nums;
   color: var(--text-primary);
-  line-height: 1.1;
+  line-height: 1.15;
 }
 
-/* Spans cannot inherit here — see the note in PledgeBarometer.module.css. */
 .stickyAmount {
   font-family: var(--font-display);
   font-variant-numeric: tabular-nums;
   font-feature-settings: 'tnum' 1;
   font-size: 1.125rem;
   font-weight: 800;
+  letter-spacing: -0.01em;
 }
-
-
 
 .stickyMeta {
   font-family: var(--font-body);
   font-size: 0.6875rem;
-  text-transform: uppercase;
   letter-spacing: 0.06em;
+  text-transform: uppercase;
   color: var(--text-meta);
   font-weight: 500;
   white-space: nowrap;
 }
 
 .stickyCta {
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 1rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.9375rem;
   height: 44px;
-  border-radius: var(--radius-pill);
+  border-radius: 999px;
   padding: 0 1.25rem;
   background: var(--nbcfc-primary-dim);
   color: var(--nbcfc-on-primary);
@@ -172,6 +186,8 @@
   outline: 2px solid var(--nbcfc-primary);
   outline-offset: 3px;
 }
+
+/* ── Modal ────────────────────────────────────────────────────────────────── */
 
 .modalOverlay {
   position: fixed;
@@ -207,7 +223,7 @@
   right: 0.5rem;
   width: 40px;
   height: 40px;
-  border-radius: var(--radius-pill);
+  border-radius: 999px;
   border: none;
   background: transparent;
   color: var(--text-secondary);
@@ -225,7 +241,7 @@
 
 .modalClose:focus-visible {
   outline: 2px solid var(--nbcfc-primary);
-  outline-offset: 2px;
+  outline-offset: 3px;
 }
 
 .modalHead {
@@ -236,6 +252,8 @@
   padding-right: 2.5rem;
 }
 
+/* The section eyebrow was removed at the client's request; this one stays
+   because it labels the dialog, which is a job a heading alone does not do. */
 .modalEyebrow {
   font-family: var(--font-display);
   font-size: 0.6875rem;
@@ -262,20 +280,27 @@
   line-height: 1.5;
 }
 
-@media (min-width: 768px) {
-  .barometers {
-    grid-template-columns: 1fr 1fr;
-    gap: 1.25rem;
+/* ── Responsive ───────────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .section {
+    padding: 4rem 1.25rem;
+  }
+
+  /* Matches `.building__btn { width: 100% }` at this breakpoint. */
+  .cta {
+    width: 100%;
   }
 }
 
-/* The sticky bar is a phone affordance: below 480px the thumb can't reach the
+/* The sticky bar is a phone affordance: below 480px the thumb cannot reach the
    in-flow button, so one appears under it. Above that, the in-flow button wins
    and the sticky one is never rendered. */
 @media (max-width: 480px) {
   .stickyBar {
     display: block;
   }
+
   .ctaRow {
     display: none;
   }
