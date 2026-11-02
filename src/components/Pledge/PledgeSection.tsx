@@ -212,7 +212,6 @@ export default function PledgeSection({ copy, initial }: Props) {
         )}
 
         <header className={styles.header}>
-          <span className={styles.eyebrow}>New Building Project</span>
           <h2 id="pledge-heading" className={styles.heading}>{heading}</h2>
           <p className={styles.body}>{body}</p>
         </header>

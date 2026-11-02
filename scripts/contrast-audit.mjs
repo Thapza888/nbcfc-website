@@ -98,9 +98,11 @@ const PAIRS = [
   ['barometer meta (pledge count / date)', '--text-meta', CARD, 4.5],
 
   // ── Section header ──────────────────────────────────────────────────────
-  ['section eyebrow', '--nbcfc-primary-text', PAGE, 4.5],
   ['section heading', '--text-primary', PAGE, 4.5],
   ['section body copy', '--text-secondary', PAGE, 4.5],
+
+  // ── Pledge dialog ───────────────────────────────────────────────────────
+  ['modal eyebrow', '--nbcfc-primary-text', CARD, 4.5],
 
   // ── Pledge form ─────────────────────────────────────────────────────────
   ['form label', '--text-secondary', CARD, 4.5],
