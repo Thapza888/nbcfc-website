@@ -13,6 +13,66 @@
   --nbcfc-secondary: #5d9c7e;
   --nbcfc-gray: #6b7280;
   --nbcfc-light: #8bb8b8;
+
+  /* Warning — "pledged over goal" copy. DESIGN.md §2 State semantics. */
+  --nbcfc-warning: #d4a14a;
+  --nbcfc-warning-tint: rgba(212, 161, 74, 0.12);
+
+  /* Danger / success — form validation and confirmations. DESIGN.md §2.
+     Each semantic colour has three roles, because one hex cannot satisfy WCAG
+     on a dark surface and a light one:
+       --nbcfc-{x}        borders, icons, indicators (needs 3:1)
+       --nbcfc-{x}-text   copy (needs 4.5:1) — theme-specific
+       --nbcfc-{x}-strong red/green fill carrying white text (needs 4.5:1)
+     Verified by `node scripts/contrast-audit.mjs`. */
+  --nbcfc-warning-text: #d4a14a;
+  --nbcfc-danger: #c75450;
+  --nbcfc-danger-text: #e07a76;
+  --nbcfc-danger-strong: #b9453f;
+  --nbcfc-danger-tint: rgba(199, 84, 80, 0.12);
+  --nbcfc-success: #5d9c7e;
+  --nbcfc-success-text: #7fbf9d;
+  --nbcfc-success-tint: rgba(93, 156, 126, 0.18);
+
+  /* Teal that carries *text*. --nbcfc-primary-dim is tuned for light surfaces
+     and measures only 3.29:1 on --bg-primary dark; this is its dark-theme
+     counterpart (7.06:1 on a card). */
+  --nbcfc-primary-text: #6fb0b0;
+
+  /* Barometer fill for the manually-updated "Received" rail. Needs a variant
+     per theme: #5d9c7e on the light rail track (#dcdcdc) is only 2.35:1, under
+     the 3:1 floor for a state indicator. */
+  --nbcfc-secondary-dim: #5d9c7e;
+
+  /* Control boundary strong enough to satisfy WCAG 1.4.11 (3:1). The global
+     --input-border measures 1.59:1 here, so the Pledge and admin forms use
+     this instead. Deliberately scoped: promoting it to the global token would
+     restyle every form on the site, which is the owner's decision, not a
+     silent side effect of this feature. */
+  --input-border-strong: rgba(255, 255, 255, 0.35);
+
+  /* Type stacks — DESIGN.md §3. `--font-montserrat` and `--font-poppins` come
+     from next/font on <html>; these alias them into the display/body roles so
+     components never hard-code a font family. A fallback chain is kept because
+     the aliases resolve lazily and a missing next/font variable must degrade to
+     a metrically sane stack, not to the browser default. */
+  --font-display: var(--font-montserrat), 'Montserrat', system-ui, sans-serif;
+  --font-body: var(--font-poppins), 'Poppins', system-ui, sans-serif;
+
+  /* Radius scale — DESIGN.md §1: 4px inputs, 16px rails and cards, no bubbles. */
+  --radius-input: 4px;
+  --radius-rail: 16px;
+  --radius-card: 16px;
+  --radius-modal: 16px;
+  --radius-pill: 999px;
+
+  /* Height reserved by the campaign sticky bar on phones. It lives here rather
+     than in the component so the site-wide back-to-top control can clear it
+     instead of landing on top of its call to action — one value, two owners,
+     no drift. In rem so it scales with the user's root font size exactly as the
+     bar's own rem-based padding and type do. */
+  --pledge-sticky-h: 4.3125rem;
+
   --nbcfc-primary-tint: rgba(69, 135, 135, 0.15);
   --nbcfc-primary-border: rgba(69, 135, 135, 0.4);
   --nbcfc-on-primary: #ffffff;
@@ -27,6 +87,10 @@
   --text-primary: #ffffff;
   --text-secondary: rgba(255, 255, 255, 0.7);
   --text-tertiary: rgba(255, 255, 255, 0.5);
+  /* Small uppercase metadata (barometer labels, timestamps, captions). One step
+     stronger than --text-tertiary so it clears 4.5:1 on a *card* surface, not
+     just on the page background. */
+  --text-meta: rgba(255, 255, 255, 0.55);
   --border-color: rgba(255, 255, 255, 0.1);
   --border-hover: rgba(255, 255, 255, 0.25);
   --card-bg: #1a1a1a;
@@ -53,6 +117,18 @@
   --input-bg: rgba(0, 0, 0, 0.06);
   --input-border: rgba(0, 0, 0, 0.12);
   --input-hover: rgba(0, 0, 0, 0.1);
+
+  /* Text-role overrides for light mode. The dark-theme ambers and reds are
+     tuned for a near-black card; on a light card they drop under 4.5:1, so
+     each one has a darker counterpart. Values measured, not guessed —
+     `node scripts/contrast-audit.mjs`. */
+  --nbcfc-warning-text: #6d4f0c;
+  --nbcfc-danger-text: #a8342f;
+  --nbcfc-success-text: #2f5c45;
+  --nbcfc-primary-text: #3a6f6f;
+  --nbcfc-secondary-dim: #3d7359;
+  --input-border-strong: rgba(0, 0, 0, 0.5);
+  --text-meta: rgba(26, 26, 26, 0.68);
 }
 
 /* Legacy variables for backward compatibility */

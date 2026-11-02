@@ -37,7 +37,10 @@ export async function PUT(req: Request) {
   if (typeof body.goalCents === 'number' && body.goalCents >= 0) data.goalCents = Math.trunc(body.goalCents);
   if (typeof body.receivedCents === 'number' && body.receivedCents >= 0) {
     data.receivedCents = Math.trunc(body.receivedCents);
+    // Attribute the update. The admin panel renders "· by <email>", so leaving
+    // this null made the UI promise an attribution that never arrived.
     data.receivedUpdatedAt = new Date();
+    data.receivedUpdatedBy = auth.email;
   }
   if (typeof body.pledgeHeading === 'string') data.pledgeHeading = body.pledgeHeading.trim().slice(0, 200);
   if (typeof body.pledgeBody === 'string') data.pledgeBody = body.pledgeBody.trim().slice(0, 800);

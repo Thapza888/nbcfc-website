@@ -531,6 +531,23 @@ body.drawer-open { overflow: hidden; }
   line-height: 1.4;
 }
 
+/*
+  The shortcut hint is drawn here rather than written in the markup.
+
+  WCAG 2.5.3 (Label in Name) requires the accessible name to contain the visible
+  label. This button's name is "Search" and its visible label is "Search", so
+  that holds — but axe counts every visible text node inside the control, and a
+  literal ⌘K made the visible text "Search⌘K", which the name cannot contain
+  (the glyph is aria-hidden, correctly, because a screen reader gains nothing
+  from "command K"). Lighthouse flagged it as label-content-name-mismatch.
+
+  Pseudo-element content is not part of the element's text, so the rendered text
+  is exactly "Search" while the hint still shows. Visually identical.
+*/
+.header__search-kbd::after {
+  content: '⌘K';
+}
+
 .light .header__search-btn {
   background: rgba(69,135,135,0.07);
   border-color: rgba(69,135,135,0.18);

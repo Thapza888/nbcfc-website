@@ -1,21 +1,22 @@
 'use client';
 
-// PledgeBarometer
+// PledgeBarometer — one horizontal rail, one number, one honest percentage.
 //
-// A self-contained horizontal rail with a fill that animates to its target
-// width on mount and on prop changes. Two variants:
+// Two variants, distinguished by fill token only:
+//   • "pledged"  — automatic, `--nbcfc-primary`
+//   • "received" — manual, `--nbcfc-secondary`
 //
-//   • "pledged"  — fill `--nbcfc-primary`
-//   • "received" — fill `--nbcfc-secondary`
+// The rail maps 0 → goal. The fill is capped at the end of the rail, so an
+// over-target campaign is expressed in the label ("112% — over target", in the
+// warning token) rather than by a bar escaping its track. DESIGN.md §1.
 //
-// Width is clamped to [0, 1.1] so 110% reads visually as "over target" without
-// breaking layout. The actual percentage label is un-clamped.
-//
-// Reduced motion is honoured at the CSS layer — `prefers-reduced-motion:
-// reduce` short-circuits the fill animation to 0ms. The number itself still
-// animates via tabulation; opt-out is granular and intentional.
+// Motion: the fill eases 900ms cubic-out on mount and whenever the target
+// actually changes — never on a poll that returned the same number, because
+// `target` is the effect dependency. `prefers-reduced-motion: reduce` snaps
+// straight to the final width, at both the CSS and the JS layer.
 
-import React, { useEffect, useState, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { formatRand, percentage, percentageLabel } from '../../lib/pledge/format';
 import styles from './PledgeBarometer.module.css';
 
 type Totals = {
@@ -33,107 +34,99 @@ type Props = {
   totals: Totals;
 };
 
-function rand(cents: number) {
-  const rands = Math.floor((cents ?? 0) / 100);
-  return 'R' + rands.toLocaleString('en-ZA');
-}
-
-function fmtDate(iso: string | null) {
+function fmtDate(iso: string | null): string {
   if (!iso) return '—';
   const d = new Date(iso);
   if (Number.isNaN(d.getTime())) return '—';
   return d.toLocaleDateString('en-ZA', { year: 'numeric', month: 'long', day: 'numeric' });
 }
 
-function pct(numCents: number, goalCents: number) {
-  if (!goalCents || goalCents <= 0) return 0;
-  return Math.max(0, Math.min(1.1, numCents / goalCents));
-}
-
-function pctLabel(numCents: number, goalCents: number) {
-  if (!goalCents || goalCents <= 0) return '0%';
-  const p = (numCents / goalCents) * 100;
-  if (p >= 100) return `${p.toFixed(0)}% — over target`;
-  if (p <= 0) return '0%';
-  return `${p.toFixed(1).replace(/\.0$/, '')}%`;
-}
-
 export default function PledgeBarometer({ variant, totals }: Props) {
   const isPledged = variant === 'pledged';
   const amount = isPledged ? totals.pledgedCents : totals.receivedCents;
-  const labelAmount = isPledged ? rand(totals.pledgedCents) : rand(totals.receivedCents);
-  const goalText = rand(totals.goalCents);
-  const target = pct(amount, totals.goalCents);
+  const amountLabel = formatRand(amount);
+  const goalLabel = formatRand(totals.goalCents);
+  const target = percentage(amount, totals.goalCents);
+  const pctText = percentageLabel(amount, totals.goalCents);
+
   const [drawn, setDrawn] = useState(0);
   const rafRef = useRef<number | null>(null);
-  const reducedMotionRef = useRef<boolean>(false);
+  const reducedMotionRef = useRef(false);
 
   useEffect(() => {
     if (typeof window === 'undefined') return;
     const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    reducedMotionRef.current = mq.matches;
-    const trigger = () => {
+
+    const animateTo = (to: number) => {
       if (rafRef.current != null) cancelAnimationFrame(rafRef.current);
       if (reducedMotionRef.current) {
-        setDrawn(target);
+        setDrawn(to);
         return;
       }
+      const from = drawn;
       const start = performance.now();
       const duration = 900;
-      const from = drawn;
-      const to = target;
       const tick = (now: number) => {
         const t = Math.min(1, (now - start) / duration);
         const eased = 1 - Math.pow(1 - t, 3);
         setDrawn(from + (to - from) * eased);
-        if (t < 1) rafRef.current = requestAnimationFrame(tick);
-        else rafRef.current = null;
+        rafRef.current = t < 1 ? requestAnimationFrame(tick) : null;
       };
       rafRef.current = requestAnimationFrame(tick);
     };
-    trigger();
-    const onChange = () => { reducedMotionRef.current = mq.matches; trigger(); };
-    mq.addEventListener?.('change', onChange);
+
+    reducedMotionRef.current = mq.matches;
+    animateTo(target.pct);
+
+    const onPrefChange = () => {
+      reducedMotionRef.current = mq.matches;
+      animateTo(target.pct);
+    };
+    mq.addEventListener?.('change', onPrefChange);
     return () => {
-      mq.removeEventListener?.('change', onChange);
+      mq.removeEventListener?.('change', onPrefChange);
       if (rafRef.current != null) cancelAnimationFrame(rafRef.current);
     };
+    // `drawn` intentionally omitted: it is the animation's own state, and
+    // reading it here would restart the tween on every frame.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [target]);
+  }, [target.pct]);
 
-  const fillPct = Math.max(0, Math.min(1.1, drawn)) * 100;
-  const overTarget = amount > totals.goalCents && totals.goalCents > 0;
+  const fillPct = Math.max(0, Math.min(1, drawn)) * 100;
+  const label = isPledged ? 'Pledged' : 'Received';
 
   return (
     <div
       className={`${styles.barometer} ${isPledged ? styles.pledged : styles.received}`}
       role="status"
-      aria-label={`${isPledged ? 'Total pledged' : 'Received to date'}: ${labelAmount} of ${goalText}, ${pctLabel(amount, totals.goalCents)}`}
+      aria-label={`${label === 'Pledged' ? 'Total pledged' : 'Received to date'}: ${amountLabel} of ${goalLabel}, ${pctText}`}
     >
       <div className={styles.head}>
-        <span className={styles.label}>{isPledged ? 'Pledged' : 'Received'}</span>
+        <span className={styles.label}>{label}</span>
         <span className={styles.amount}>
-          <span className={styles.amountValue}>{labelAmount}</span>
-          <span className={styles.amountGoal}>of {goalText}</span>
+          <span className={styles.amountValue}>{amountLabel}</span>
+          <span className={styles.amountGoal}>of {goalLabel}</span>
         </span>
       </div>
 
-      <div className={styles.rail} aria-hidden="true">
-        <div className={styles.fill} style={{ width: `${fillPct}%` }}>
-          {overTarget && <span className={styles.overMarker} />}
-        </div>
-        <span className={styles.centermark} style={{ left: '100%' }} />
+      <div className={styles.rail}>
+        <div className={styles.fill} style={{ width: `${fillPct}%` }} />
       </div>
 
       <div className={styles.foot}>
-        <span className={styles.percentage}>{pctLabel(amount, totals.goalCents)}</span>
+        <span className={`${styles.percentage} ${target.overTarget ? styles.overTarget : ''}`}>
+          {pctText}
+        </span>
         {isPledged ? (
           <span className={styles.meta}>
             {totals.pledgeCount} {totals.pledgeCount === 1 ? 'pledge' : 'pledges'}
           </span>
         ) : (
           <span className={styles.meta}>
-            Last updated: <time dateTime={totals.receivedUpdatedAt ?? undefined}>{fmtDate(totals.receivedUpdatedAt)}</time>
+            Last updated:{' '}
+            <time dateTime={totals.receivedUpdatedAt ?? undefined}>
+              {fmtDate(totals.receivedUpdatedAt)}
+            </time>
           </span>
         )}
       </div>

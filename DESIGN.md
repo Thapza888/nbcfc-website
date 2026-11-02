@@ -16,7 +16,7 @@ pledge feature are declared in §5 and §6.
 |---|---|
 | **Grounded** | Inter for headings over `clamp(1.25rem, 2.6vw, 1.875rem)` — never larger than 30px on body; weight 700 only for primary actions. Hero/H1 may go to 56px but the second-tier heading never escapes 30px. The barometers are horizontal rails (no diagonal/thermometer theatrics) — a construction-fund tool, not a startup pitch deck. |
 | **Quiet warmth** | Brand teal `#458787` (`--nbcfc-primary`), not neon. Backgrounds are `#121212` (dark default) and `#f5f5f5` (light) — never `#ffffff`. Section padding 96px / 56px (desktop / mobile). Radius 4px on inputs and 16px on barometer rails; no 24px bubbles. |
-| **Honest** | Barometer percentages are calculated from real sums, never fabricated. The pledged barometer's fill width is `clamp(min 100% max, pledged/goal, %)`. Numbers are written in plain Rand, not engineered. No celebratory language ("You're amazing!") above R0. |
+| **Honest** | Barometer percentages are calculated from real sums, never fabricated. The rail maps 0 → goal and the fill is clamped to the end of it; an overshoot is stated in words — "112% — over target" in the warning token — never drawn as a bar escaping its own track. Numbers are written in plain Rand, not engineered. No celebratory language ("You're amazing!") above R0. |
 
 **Density.** `balanced`. Vertical rhythm 56px section padding mobile / 96px desktop, 24px inside a card, 16px inside a group, 8px between an icon and its label.
 
@@ -50,11 +50,16 @@ Tokens live in `src/styles/variables.css`. Both modes fully authored — dark is
 
 `--bg-primary`, `--bg-secondary`, `--bg-tertiary`, `--card-bg`, `--card-border`, `--border-color`, `--border-hover`, plus the text scale:
 
-| Token | Dark | Light | Role | Contrast against its surface |
+| Token | Dark | Light | Role | Measured contrast |
 |---|---|---|---|---|
-| `--text-primary` | `#ffffff` | `#1a1a1a` | Headlines, h2, primary CTA text | 17.78:1 dark, 16.10:1 light — AAA |
-| `--text-secondary` | `rgba(255,255,255,0.7)` | `rgba(26,26,26,0.75)` | Body, descriptions | 9.69:1 dark, 8.20:1 light — AAA |
-| `--text-tertiary` | `rgba(255,255,255,0.5)` | `rgba(26,26,26,0.6)` | Metadata, helper text | 5.93:1 dark, 5.95:1 light — AA |
+| `--text-primary` | `#ffffff` | `#1a1a1a` | Headlines, h2, primary CTA text | 17.40:1 dark / 14.20:1 light on a card — AAA |
+| `--text-secondary` | `rgba(255,255,255,0.7)` | `rgba(26,26,26,0.75)` | Body, descriptions | 9.00:1 / 6.84:1 on a card — AAA |
+| `--text-tertiary` | `rgba(255,255,255,0.5)` | `rgba(26,26,26,0.6)` | Metadata on the page background only | 5.32:1 / 4.44:1 on `--bg-primary` |
+| `--text-meta` | `rgba(255,255,255,0.55)` | `rgba(26,26,26,0.68)` | Small uppercase metadata **on a card** (barometer labels, timestamps, helper text) | 6.03:1 / 5.46:1 |
+
+`--text-tertiary` clears 4.5:1 on the page background but **not** on a card
+(4.44:1 light), so anything sitting inside a card uses `--text-meta`. Every
+figure above is produced by `node scripts/contrast-audit.mjs`, not estimated.
 
 ### Surfaces
 
@@ -70,14 +75,26 @@ Tokens live in `src/styles/variables.css`. Both modes fully authored — dark is
 
 ### Semantic
 
-| Token | Hex | Use |
-|---|---|---|
-| success | `#5d9c7e` (--nbcfc-secondary) | Pledge submission success, `Received` barometer fill |
-| warning | `#d4a14a` | "Pledge over goal — choose next goal" copy |
-| danger | `#c75450` | Form errors, validation messaging |
-| info | `#458787` (--nbcfc-primary) | Helper text, banners |
+Each semantic colour needs **three** roles. One hex cannot clear WCAG on a
+near-black card and a light one at the same time, and the measurement below is
+what forced the split — the single-hex version passed on dark and failed on
+light.
 
-Each semantic token has a paired surface variant at 12% alpha for backgrounds.
+| Role | Dark | Light | Purpose | Threshold |
+|---|---|---|---|---|
+| `--nbcfc-primary-text` | `#6fb0b0` | `#3a6f6f` | Teal that carries *text* (eyebrow, links). `--nbcfc-primary-dim` is tuned for light surfaces and only measures 3.29:1 on dark | 4.5:1 — 7.59 / 5.23 |
+| `--nbcfc-success-text` | `#7fbf9d` | `#2f5c45` | Success copy and the Active badge | 4.5:1 — 6.60 / 5.50 |
+| `--nbcfc-warning-text` | `#d4a14a` | `#6d4f0c` | "Pledge over goal" copy | 4.5:1 — 7.46 / 6.18 |
+| `--nbcfc-danger-text` | `#e07a76` | `#a8342f` | Error copy, Deleted badge | 4.5:1 — 5.98 / 5.36 |
+| `--nbcfc-danger-strong` | `#b9453f` | `#b9453f` | Red fill carrying white text (Wipe button). `--nbcfc-danger` gives only 4.36:1 under white | 4.5:1 — 5.27 |
+| `--nbcfc-secondary-dim` | `#5d9c7e` | `#3d7359` | `Received` barometer fill against the rail track | 3:1 — 6.15 / 4.04 |
+| `--nbcfc-{success,warning,danger}` | as specified | as specified | Borders, icons, indicators — never text | 3:1 |
+| `--input-border-strong` | `rgba(255,255,255,0.35)` | `rgba(0,0,0,0.5)` | Identifiable form-control boundary (WCAG 1.4.11). The global `--input-border` measures 1.59:1 / 1.31:1 and is left alone — promoting it would restyle every form on the site | 3:1 — 3.22 / 3.81 |
+| `--nbcfc-{x}-tint` | 12% alpha | 12% alpha | Paired surface variant for backgrounds | n/a |
+
+The barometer's rail is not an interactive control, so WCAG 1.4.11 applies to
+**fill against track** (the thing carrying the state), not to the decorative
+outer border — which sits at 1.34:1 by design.
 
 ### Focus ring
 

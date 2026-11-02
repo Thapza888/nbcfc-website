@@ -12,6 +12,7 @@
 // Every action re-renders and re-fetches so totals stay in lockstep.
 
 import React, { useCallback, useEffect, useState } from 'react';
+import { DEFAULT_GOAL_CENTS, formatRand } from '../../lib/pledge/format';
 import styles from './AdminPanel.module.css';
 
 type PledgeRow = {
@@ -40,7 +41,7 @@ type Props = {
 };
 
 const EMPTY_SETTINGS: CampaignSettings = {
-  goalCents: 200000000,
+  goalCents: DEFAULT_GOAL_CENTS,
   receivedCents: 0,
   receivedUpdatedAt: null,
   receivedUpdatedBy: null,
@@ -48,10 +49,6 @@ const EMPTY_SETTINGS: CampaignSettings = {
   pledgeBody: '',
   pledgeHeroImageUrl: null,
 };
-
-function randLabel(cents: number) {
-  return 'R' + Math.floor(cents / 100).toLocaleString('en-ZA');
-}
 
 function fmtDate(iso: string | null) {
   if (!iso) return '—';
@@ -315,8 +312,8 @@ export default function AdminPanel({ adminEmail }: Props) {
                   <td>{r.firstName}</td>
                   <td>{r.surname}</td>
                   <td>{r.email}</td>
-                  <td className={styles.numCol}>{randLabel(r.monthlyCents)}</td>
-                  <td className={styles.numCol}><strong>{randLabel(r.totalCents)}</strong></td>
+                  <td className={styles.numCol}>{formatRand(r.monthlyCents)}</td>
+                  <td className={styles.numCol}><strong>{formatRand(r.totalCents)}</strong></td>
                   <td>{r.deletedAt ? <span className={styles.badgeRed}>Deleted</span> : <span className={styles.badgeGreen}>Active</span>}</td>
                   <td>
                     {!r.deletedAt && (

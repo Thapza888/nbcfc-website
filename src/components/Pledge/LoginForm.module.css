@@ -1,0 +1,115 @@
+.shell {
+  width: min(440px, calc(100% - 2rem));
+  margin: 6rem auto;
+}
+
+.card {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  padding: clamp(1.5rem, 3vw, 2rem);
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0 0 0.5rem 0;
+}
+
+.intro {
+  font-family: var(--font-body);
+  color: var(--text-secondary);
+  margin: 0 0 1.5rem 0;
+  line-height: 1.6;
+  font-size: 0.9375rem;
+}
+
+.notice {
+  border-radius: var(--radius-input);
+  padding: 0.75rem 1rem;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.noticeDanger {
+  background: var(--nbcfc-danger-tint);
+  border: 1px solid var(--nbcfc-danger);
+  color: var(--nbcfc-danger-text);
+}
+
+.noticeSuccess {
+  background: var(--nbcfc-success-tint);
+  border: 1px solid var(--nbcfc-secondary);
+  color: var(--nbcfc-success-text);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.input {
+  font-family: var(--font-body);
+  font-size: 1rem;
+  height: 48px;
+  padding: 0 12px;
+  background: var(--input-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--input-border-strong);
+  border-radius: var(--radius-input);
+}
+
+.input:focus {
+  outline: 2px solid var(--nbcfc-primary);
+  outline-offset: 2px;
+  border-color: var(--nbcfc-primary-dim);
+}
+
+.submit {
+  margin-top: 16px;
+  width: 100%;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  height: 48px;
+  border-radius: var(--radius-pill);
+  padding: 0 1.5rem;
+  background: var(--nbcfc-primary-dim);
+  color: var(--nbcfc-on-primary);
+  border: none;
+  cursor: pointer;
+}
+
+.submit:hover:not(:disabled) {
+  background: var(--nbcfc-primary);
+}
+
+.submit:focus-visible {
+  outline: 2px solid var(--nbcfc-primary);
+  outline-offset: 3px;
+}
+
+.submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.error {
+  margin-top: 12px;
+}
+
+.code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.875em;
+}

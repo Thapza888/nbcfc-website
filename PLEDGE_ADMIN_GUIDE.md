@@ -36,6 +36,12 @@ appear publicly. Only totals. The percentages are honest — they clamp to
 110% so a bar visually past 100% reads as "over target" without breaking
 layout, but the percentage text shows the actual figure.
 
+**While the pledge section is on screen the page re-reads the totals every
+30 seconds** and refreshes once when a backgrounded phone is unlocked again.
+So the barometer a visitor is looking at keeps climbing as pledges arrive
+during the service — it is not frozen at their first page load. Nothing polls
+while the section is off screen.
+
 ---
 
 ## 3. How to update **Received to date**
@@ -75,9 +81,10 @@ you the figure in rands. Five minutes.
 
 The second card is the **Pledges ledger**.
 
-- Filter buttons: **Active / All / Deleted** — toggle to inspect deleted
-  (un-deleted if needed by PATCHing `deletedAt` to null via direct DB access;
-  the UI does not expose un-delete so accidental undoes don't happen).
+- Filter buttons: **Active / All / Deleted** — toggle to inspect deleted.
+  There is **no un-delete in the UI on purpose** (an accidental tap must not
+  resurrect a pledge into the public total). Recovery requires your developer
+  to clear `deletedAt` on that row directly in the database.
 - Search: name or email (`%`-substring, case-insensitive).
 - **Export CSV** downloads a finance-ready file with: id, created date,
   first name, surname, email, monthly cents, total cents, deleted-at.

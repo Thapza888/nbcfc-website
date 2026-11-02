@@ -13,6 +13,7 @@
 // never learns anything.
 
 import React, { useEffect, useId, useRef, useState } from 'react';
+import { formatRand } from '../../lib/pledge/format';
 import styles from './PledgeForm.module.css';
 
 declare global {
@@ -52,10 +53,6 @@ type Props = {
 };
 
 const EMPTY: Fields = { firstName: '', surname: '', email: '', monthlyCents: '', totalCents: '', consent: false };
-
-function randLabel(cents: number) {
-  return 'R' + Math.floor(cents / 100).toLocaleString('en-ZA');
-}
 
 async function executeRecaptcha(siteKey: string): Promise<string | null> {
   if (typeof window === 'undefined' || !window.grecaptcha) return null;
@@ -129,7 +126,7 @@ export default function PledgeForm({ onTotals }: Props) {
         onTotals(data.totals);
         setState({
           phase: 'success',
-          message: `Thank you, ${fields.firstName}. Your pledge of ${randLabel(Number(fields.totalCents) * 100)} is now part of the campaign.`,
+          message: `Thank you, ${fields.firstName}. Your pledge of ${formatRand(Number(fields.totalCents) * 100)} is now part of the campaign.`,
           firstName: fields.firstName,
           totalCents: Number(fields.totalCents) * 100,
         });

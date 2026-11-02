@@ -107,14 +107,18 @@
 }
 
 .building__btn--primary {
-  background: var(--nbcfc-primary);
+  /* --nbcfc-primary (#458787) under white text measures 4.14:1 — under WCAG AA's
+     4.5:1 for 16px/400 text. axe/Lighthouse flagged this on both hero and give
+     CTAs on this route. --nbcfc-primary-dim (#3a6f6f) measures 5.70:1 and is the
+     same hue, so the brand reads identically. */
+  background: var(--nbcfc-primary-dim);
   color: #fff;
   box-shadow: 0 10px 25px rgba(69, 135, 135, 0.35);
 }
 
 .building__btn--primary:hover {
   transform: translateY(-2px);
-  background: color-mix(in srgb, var(--nbcfc-primary) 80%, black 20%);
+  background: color-mix(in srgb, var(--nbcfc-primary-dim) 80%, black 20%);
   box-shadow: 0 15px 35px rgba(69, 135, 135, 0.5);
 }
 

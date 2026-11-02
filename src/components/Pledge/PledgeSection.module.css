@@ -15,9 +15,9 @@
 .hero {
   position: relative;
   width: 100%;
-  border-radius: 20px;
+  border-radius: var(--radius-card);
   overflow: hidden;
-  aspect-ratio: 16/9;
+  aspect-ratio: 16 / 9;
   border: 1px solid var(--border-color);
 }
 
@@ -29,16 +29,16 @@
 }
 
 .eyebrow {
-  font-family: var(--font-display, 'Montserrat', system-ui, sans-serif);
+  font-family: var(--font-display);
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--nbcfc-primary-dim, #3a6f6f);
+  color: var(--nbcfc-primary-text);
 }
 
 .heading {
-  font-family: var(--font-display, 'Montserrat', system-ui, sans-serif);
+  font-family: var(--font-display);
   font-size: clamp(1.75rem, 3.6vw, 2.5rem);
   font-weight: 700;
   line-height: 1.15;
@@ -48,13 +48,16 @@
 }
 
 .body {
-  font-family: var(--font-body, 'Poppins', system-ui, sans-serif);
+  font-family: var(--font-body);
   font-size: 1.0625rem;
   line-height: 1.7;
   color: var(--text-secondary);
   margin: 0;
 }
 
+/* Stacked on a phone, side by side from 768px. The reading order is always
+   Pledged then Received — the automatic number first, the hand-updated one
+   second, so nobody has to work out which is which. */
 .barometers {
   display: grid;
   grid-template-columns: 1fr;
@@ -67,14 +70,14 @@
 }
 
 .cta {
-  font-family: var(--font-display, 'Montserrat', system-ui, sans-serif);
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.0625rem;
   height: 56px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 0 2rem;
-  background: var(--nbcfc-primary-dim, #3a6f6f);
-  color: var(--nbcfc-on-primary, #fff);
+  background: var(--nbcfc-primary-dim);
+  color: var(--nbcfc-on-primary);
   border: none;
   cursor: pointer;
   letter-spacing: 0.02em;
@@ -85,7 +88,7 @@
 }
 
 .cta:hover {
-  background: var(--nbcfc-primary, #458787);
+  background: var(--nbcfc-primary);
   transform: translateY(-1px);
 }
 
@@ -115,9 +118,16 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
+  flex-wrap: nowrap;
   gap: 1rem;
+  /* Pinned to the shared token so the back-to-top control below can clear
+     exactly this band. If the content ever needed more room the two would
+     drift, so the contents are kept on one line by design. */
+  min-height: var(--pledge-sticky-h);
   padding: 0.75rem 1rem calc(0.75rem + env(safe-area-inset-bottom)) 1rem;
-  background: rgba(18, 18, 18, 0.92);
+  /* Theme-aware: a hard-coded near-black here turned the bar into a black slab
+     the moment the visitor switched to light mode. */
+  background: color-mix(in srgb, var(--bg-primary) 92%, transparent);
   backdrop-filter: blur(12px);
   border-top: 1px solid var(--border-color);
 }
@@ -125,36 +135,46 @@
 .stickyLabel {
   display: flex;
   flex-direction: column;
-  font-family: var(--font-display, 'Montserrat', system-ui, sans-serif);
+  min-width: 0;
+  font-family: var(--font-display);
   font-variant-numeric: tabular-nums;
   color: var(--text-primary);
   line-height: 1.1;
 }
 
+/* Spans cannot inherit here — see the note in PledgeBarometer.module.css. */
 .stickyAmount {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
   font-size: 1.125rem;
   font-weight: 800;
 }
 
+
+
 .stickyMeta {
+  font-family: var(--font-body);
   font-size: 0.6875rem;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--text-tertiary);
+  color: var(--text-meta);
   font-weight: 500;
+  white-space: nowrap;
 }
 
 .stickyCta {
-  font-family: var(--font-display, 'Montserrat', system-ui, sans-serif);
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1rem;
   height: 44px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 0 1.25rem;
-  background: var(--nbcfc-primary-dim, #3a6f6f);
-  color: var(--nbcfc-on-primary, #fff);
+  background: var(--nbcfc-primary-dim);
+  color: var(--nbcfc-on-primary);
   border: none;
   cursor: pointer;
+  flex-shrink: 0;
 }
 
 .stickyCta:focus-visible {
@@ -166,7 +186,7 @@
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: var(--overlay-bg, rgba(0, 0, 0, 0.6));
+  background: var(--overlay-bg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -177,7 +197,7 @@
 .modal {
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
-  border-radius: var(--radius-modal, 24px);
+  border-radius: var(--radius-modal);
   width: min(640px, 100%);
   max-height: 92vh;
   overflow: auto;
@@ -186,17 +206,22 @@
   box-shadow: 0 24px 48px rgba(0, 0, 0, 0.6);
 }
 
+.modal:focus {
+  outline: none;
+}
+
 .modalClose {
   position: absolute;
   top: 0.5rem;
   right: 0.5rem;
-  width: 36px;
-  height: 36px;
-  border-radius: 999px;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-pill);
   border: none;
   background: transparent;
   color: var(--text-secondary);
   font-size: 1.5rem;
+  line-height: 1;
   cursor: pointer;
   display: grid;
   place-items: center;
@@ -217,19 +242,20 @@
   flex-direction: column;
   gap: 0.4rem;
   margin-bottom: 1.25rem;
+  padding-right: 2.5rem;
 }
 
 .modalEyebrow {
-  font-family: var(--font-display, 'Montserrat', system-ui, sans-serif);
+  font-family: var(--font-display);
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--nbcfc-primary-dim, #3a6f6f);
+  color: var(--nbcfc-primary-text);
 }
 
 .modalTitle {
-  font-family: var(--font-display, 'Montserrat', system-ui, sans-serif);
+  font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 700;
   color: var(--text-primary);
@@ -238,7 +264,7 @@
 }
 
 .modalSub {
-  font-family: var(--font-body, 'Poppins', system-ui, sans-serif);
+  font-family: var(--font-body);
   font-size: 0.9375rem;
   color: var(--text-secondary);
   margin: 0;
@@ -252,6 +278,9 @@
   }
 }
 
+/* The sticky bar is a phone affordance: below 480px the thumb can't reach the
+   in-flow button, so one appears under it. Above that, the in-flow button wins
+   and the sticky one is never rendered. */
 @media (max-width: 480px) {
   .stickyBar {
     display: block;

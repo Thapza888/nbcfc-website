@@ -65,6 +65,22 @@
   }
 }
 
+/*
+  The campaign sticky bar owns the bottom band on a phone. It is fixed at
+  z-index 50 while this control is 120, so with no offset the arrow lands
+  squarely on top of the bar's "Pledge" call to action. Lifting the control
+  clear of the bar is better than out-stacking it with z-index: the button
+  stays reachable and the call to action stays untapped.
+
+  Same device as `main:has(.sbi) ~ .back-to-top` in SBI.css. The height comes
+  from a shared token, so the two cannot drift apart.
+*/
+@media (max-width: 480px) {
+  main:has(#pledge) ~ .back-to-top {
+    bottom: calc(var(--pledge-sticky-h, 4.3125rem) + env(safe-area-inset-bottom) + 8px);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .back-to-top {
     transition: opacity 0.01ms, visibility 0.01ms, background-color 180ms ease-out;

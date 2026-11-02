@@ -450,7 +450,12 @@ export default function Header() {
             >
               <Search className="header__search-icon" aria-hidden="true" />
               <span className="header__search-label">Search</span>
-              <kbd className="header__search-kbd" aria-hidden="true">⌘K</kbd>
+              {/* The ⌘K glyph is supplied by CSS (see Header.css). As a DOM text
+                  node it counted as visible text, so this button's rendered text
+                  was "Search⌘K" while its accessible name is "Search" — axe
+                  label-content-name-mismatch / WCAG 2.5.3. Empty here, drawn in
+                  CSS, visually identical. */}
+              <kbd className="header__search-kbd" aria-hidden="true" />
             </button>
 
             <ThemeSwitcher />

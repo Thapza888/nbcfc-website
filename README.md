@@ -108,6 +108,92 @@ The project now runs on Next.js development server:
 - Fast loading on mobile networks
 - Progressive Web App ready
 
+## New Building Project — pledge campaign
+
+**What it is.** A pledge form and a pair of live barometers on
+`/new-building-project#pledge`. `GET /pledge` 301-redirects there so the QR code
+can stay short. Pledges are an *intention*, not a payment; the Giving page takes
+the money. An admin surface lists, exports, edits and deletes pledges and lets
+the office update the "received" figure by hand.
+
+**Stack.** Next.js 15.5.7 (App Router, with legacy `src/pages` still serving most
+routes), Prisma 6.19.0 with Postgres on Neon, Resend for email, reCAPTCHA v3 on
+the public form. Money is stored in integer cents everywhere.
+
+### Local run
+
+```bash
+npm install
+npx prisma migrate deploy   # apply migrations to the database in DATABASE_URL
+npm run dev                 # http://localhost:3000
+```
+
+Admin sign-in is a magic link sent by Resend; the token is single-use and expires
+after 15 minutes. Sign in at `/admin/login`.
+
+To exercise a **production** build locally against a Neon branch, export the
+branch credentials so they beat `.env.production.local`, which otherwise wins in
+production mode:
+
+```bash
+npm run build
+set -a && . ./.env.local && set +a
+npx next start
+```
+
+### Environment variables
+
+Names only — values are never committed. `.env*` is gitignored.
+
+| Variable | Purpose |
+|---|---|
+| `DATABASE_URL` | Postgres connection (Neon) |
+| `SESSION_SECRET` | Signs the admin session cookie |
+| `ADMIN_EMAILS` | Comma-separated allowlist for magic-link sign-in |
+| `OFFICE_EMAIL` | Recipient of new-pledge notifications |
+| `NEXT_PUBLIC_SITE_URL` | Absolute origin for links in emails |
+| `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` | reCAPTCHA v3 site key (public) |
+| `RECAPTCHA_SECRET` | reCAPTCHA v3 verification secret |
+| `RESEND_API_KEY` | Resend sending key |
+| `RESEND_FROM` | Verified sending address |
+
+Without the two reCAPTCHA variables the public endpoint answers `503` and the
+form shows its test-mode notice, by design.
+
+### Go-live requirement
+
+**The pledge tables do not exist on the production database yet.** Migrations
+were applied to the development branch only, so against production
+`prisma.pledge.count()` fails with `P2021` ("table `public.pledges` does not
+exist"). Run this against the production `DATABASE_URL` before, or as part of,
+the first deploy:
+
+```bash
+npx prisma migrate deploy
+```
+
+### Where content lives
+
+- Campaign goal, received figure, heading, body and hero image: the
+  `CampaignSettings` singleton row (`id = 'default'`), edited at `/admin/pledge`.
+  The goal is never hard-coded; `DEFAULT_GOAL_CENTS` in `src/lib/pledge/format.ts`
+  is only the pre-fetch fallback and must stay equal to the schema default.
+- Pledges: the `Pledge` table. Deletes are soft (`deletedAt`), so the row
+  survives and the totals recompute.
+- Default public copy: `src/components/Pledge/PledgeSection.tsx`.
+
+### Rolling back
+
+The migration is additive — it only creates the `pledges` and
+`campaign_settings` tables — so reverting the deploy leaves existing data intact.
+To clear test pledges before launch, sign in and use the Wipe action, which
+requires typing `WIPE`; it is refused otherwise.
+
+### Verification
+
+`node scripts/contrast-audit.mjs` re-checks every authored colour pair (76
+measurements). Captures at 375 and 1280 live in `docs/verification/`.
+
 ---
 
 **Status**: ✅ **Migration Complete** - Ready for development!

@@ -1,17 +1,13 @@
 // Email templates for the pledge feature.
 
 import { sendEmail } from '../sendEmail';
+import { formatRand } from './format';
 
 function siteUrl(): string {
   return (
     process.env.NEXT_PUBLIC_SITE_URL?.trim() ||
     (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'https://nbcfc.co.za')
   );
-}
-
-function formatZAR(cents: number): string {
-  const rands = Math.floor(cents / 100);
-  return 'R' + rands.toLocaleString('en-ZA');
 }
 
 type PledgeConfirmedArgs = {
@@ -23,8 +19,8 @@ type PledgeConfirmedArgs = {
 };
 
 export async function sendPledgerConfirmationEmail(args: PledgeConfirmedArgs): Promise<{ ok: boolean; error?: string }> {
-  const monthly = formatZAR(args.monthlyCents);
-  const total = formatZAR(args.totalCents);
+  const monthly = formatRand(args.monthlyCents);
+  const total = formatRand(args.totalCents);
   const url = `${siteUrl()}/new-building-project#pledge`;
 
   const subject = `Your pledge towards the new NBCFC campus — ${total}`;
@@ -76,8 +72,8 @@ export async function sendOfficeNotificationEmail(args: NotifyOfficeArgs): Promi
     console.warn('[pledge] OFFICE_EMAIL not set — office notification skipped');
     return { ok: false, skipped: true, error: 'OFFICE_EMAIL not set' };
   }
-  const monthly = formatZAR(args.monthlyCents);
-  const total = formatZAR(args.totalCents);
+  const monthly = formatRand(args.monthlyCents);
+  const total = formatRand(args.totalCents);
   const subject = `New pledge: ${args.firstName} ${args.surname} — ${total}`;
   const html = `
 <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
