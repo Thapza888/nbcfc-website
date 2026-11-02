@@ -155,31 +155,31 @@ Names only — values are never committed. `.env*` is gitignored.
 | `ADMIN_EMAILS` | Comma-separated allowlist for magic-link sign-in |
 | `OFFICE_EMAIL` | Recipient of new-pledge notifications |
 | `NEXT_PUBLIC_SITE_URL` | Absolute origin for links in emails |
-| `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` | reCAPTCHA v3 site key (public) |
-| `RECAPTCHA_SECRET` | reCAPTCHA v3 verification secret |
 | `RESEND_API_KEY` | Resend sending key |
 | `RESEND_FROM` | Verified sending address |
 
-Without the two reCAPTCHA variables the public endpoint answers `503` and the
-form shows its test-mode notice, by design.
+There is no CAPTCHA on the pledge form. Do not add `RECAPTCHA_SECRET` — nothing
+reads it any more.
+
+`OFFICE_EMAIL` is `thapelo@nbcfc.org.za`, **not** `office@`. A live end-to-end
+test on 2 November 2026 showed `office@nbcfc.org.za` bounces — the address is
+not deliverable, while `admin@` and `thapelo@` on the same domain both deliver.
+Notifications are routed to a mailbox that is proven to work. Change it once the
+office has a real one, and re-test before believing it.
 
 ### Go-live requirement
 
-**The migration is already applied to production.** On 2 November 2026 the
-DDL and its `_prisma_migrations` bookkeeping row were applied to the production
-branch by hand, and the resulting schema was diffed against the development
-branch: tables, columns, indexes and the migration row all match. Do **not**
-run `prisma migrate deploy` — it would find the migration already recorded and
-skip it, which is harmless but unnecessary.
+**The migration is already applied and the endpoint is live.** On 2 November 2026
+the DDL and its `_prisma_migrations` bookkeeping row were applied to the
+production branch by hand, and the resulting schema was diffed against the
+development branch: tables, columns, indexes and the migration row all match. Do
+**not** run `prisma migrate deploy` — it would find the migration already
+recorded and skip it, which is harmless but unnecessary.
 
-What is still outstanding before the form can accept a pledge in production is
-the **reCAPTCHA v3 key pair**. `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` and
-`RECAPTCHA_SECRET` are not set, so `isRecaptchaConfigured()` is false and
-`POST /api/pledge` answers `503`. Create a v3 key at
-https://www.google.com/recaptcha/admin/create, add the `www.nbcfc.co.za`
-domain, and set both variables in Vercel for Production. `vercel.json`'s build
-command is `prisma generate && next build`; it does not run migrations, so
-schema changes are always a deliberate act.
+All required environment variables are set in Vercel for Production. There is
+nothing else to configure before the form accepts a pledge. `vercel.json`'s build
+command is `prisma generate && next build`; it does not run migrations, so schema
+changes are always a deliberate act.
 
 ### Where content lives
 
@@ -242,6 +242,13 @@ Cleared:
 - The custom `cloudinary-loader.js` only rewrites `res.cloudinary.com` URLs and
   passes anything else through verbatim, so it never fetches the
   admin-editable `pledgeHeroImageUrl` server-side — no SSRF path.
+- A cross-origin `POST /api/pledge` is rejected `403` on the `Origin` header. A
+  request with no `Origin` at all is allowed, deliberately, so the check can
+  never reject a real pledge.
+- Duplicate submissions are bounded: an identical pledge from the same address
+  inside two minutes is stored once. (The `submissionId` field that was accepted
+  and never read has been deleted, so nothing on this endpoint reads as a
+  control it is not.)
 
 Outstanding:
 
@@ -249,7 +256,7 @@ Outstanding:
 |---|---|---|
 | Medium | `script-src` still carries `'unsafe-inline'` on the 42 statically prerendered routes. | See "Content-Security-Policy" below. On the strict routes it is gone. This is a limitation of prerendering, not a preference, and it is the one part of the original High finding that is not closed. |
 | Medium | Rate limiting in `src/lib/pledge/rateLimit.ts` is an in-process `Map`. | Per-instance on Vercel serverless, so it does not bound abuse across instances. Needs Redis/Postgres to be real. `429` responses also omit `Retry-After`. |
-| Medium | `POST /api/pledge` accepts `submissionId` but never reads it, so there is no idempotency. | A double-tap or a retry writes two pledge rows, inflating the public pledged total and sending duplicate office notifications. Either implement the key (unique index) or delete the field so it does not read as a control. |
+| Medium | `POST /api/pledge` has no CAPTCHA. | Intentional: reCAPTCHA was removed at the client's request and no longer appears anywhere in the codebase. What replaces it is a honeypot field, a same-origin check, per-IP (10 per 15 min) and per-email (20 per hour) rate limits, strict validation, and a two-minute duplicate window. That is a **weaker bar than a CAPTCHA**, and it is stated as such rather than presented as equivalent. A determined attacker can add junk rows; the office deletes them in the ledger, and `Wipe` clears everything before launch. Accepted residual risk. |
 | Medium | The magic-link token travels in a query string, which the project's standard forbids for tokens. | Mitigated by a 15-minute TTL, a single-use JTI cache, HMAC signing, and an `HttpOnly`/`Secure`/`SameSite=Strict` cookie set on callback. `Referrer-Policy: strict-origin-when-cross-origin` limits referer leakage. |
 | Low | HSTS is `max-age=63072000` without `includeSubDomains` or `preload`. | Deliberate. That pair would force HTTPS across every subdomain of `nbcfc.co.za` and submit the domain to the browser preload list, which is effectively one-way. Escalate once the subdomain inventory is confirmed. |
 

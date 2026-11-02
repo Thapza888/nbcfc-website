@@ -7,8 +7,20 @@
 // Hard bans / soft fails:
 //   • 400 — schema invalid (incl. honeypot tripped, where we still 200-success
 //     to a bot to avoid feedback)
+//   • 403 — the request originated from another site
 //   • 429 — per-IP or per-email rate limit
-//   • 503 — RECAPTCHA_SECRET unset, or database unavailable
+//   • 503 — database unavailable
+//
+// There is no CAPTCHA on this endpoint. What stands in for it:
+//   • the honeypot field (bots fill it, humans never see it)
+//   • a same-origin check on the Origin header
+//   • per-IP and per-email rate limits
+//   • strict field validation with hard length and integer bounds
+//   • a short duplicate window, so a double-tap cannot count twice
+//
+// That is a lower bar than a CAPTCHA, and it is deliberately not described as
+// equivalent. A determined attacker can still add junk rows; the office deletes
+// them from /admin/pledge, and `Wipe` clears test rows in one action.
 //
 // honeypot convention: a hidden field the bot fills. We return 200 with
 // `{ignored:true}` so the bot doesn't learn anything — and the database
@@ -17,7 +29,6 @@
 import { NextResponse } from 'next/server';
 import { createHash } from 'node:crypto';
 import { prisma } from '../../../lib/prisma';
-import { verifyRecaptcha, isRecaptchaConfigured } from '../../../lib/pledge/reCAPTCHA';
 import { rateLimit } from '../../../lib/pledge/rateLimit';
 import { getPublicTotals } from '../../../lib/pledge/totals';
 import {
@@ -68,19 +79,30 @@ type Body = {
   monthlyCents?: unknown;
   totalCents?: unknown;
   website?: unknown;       // honeypot
-  recaptchaToken?: unknown;
-  submissionId?: unknown;  // optional idempotency id from the form
 };
+
+// Reject a submission whose Origin belongs to another site. A same-origin
+// `fetch` either sends a matching Origin or omits it altogether, so a missing
+// header is allowed rather than refused — this must never block a real pledge.
+function fromAnotherSite(req: Request): boolean {
+  const origin = req.headers.get('origin');
+  if (!origin) return false;
+  try {
+    const claimed = new URL(origin).host;
+    const host = req.headers.get('host');
+    return host ? claimed !== host : false;
+  } catch {
+    return true;
+  }
+}
+
+// A double-tap, a retry after a timeout, or an impatient second press would
+// otherwise write two rows and inflate a public figure. Same person, same
+// amounts, inside this window, is treated as one pledge.
+const DUPLICATE_WINDOW_MS = 120_000;
 
 export async function POST(req: Request) {
   try {
-    if (!isRecaptchaConfigured()) {
-      return NextResponse.json(
-        { success: false, error: 'Pledges are temporarily unavailable. Please try again shortly.' },
-        { status: 503 }
-      );
-    }
-
     const ip = getIp(req);
     if (!rateLimit.perIP(ip)) {
       return NextResponse.json({ success: false, error: 'Too many submissions. Please try again later.' }, { status: 429 });
@@ -94,6 +116,10 @@ export async function POST(req: Request) {
     // Honeypot: pretend success and move on.
     if (getString(body.website)) {
       return NextResponse.json({ success: true, ignored: true });
+    }
+
+    if (fromAnotherSite(req)) {
+      return NextResponse.json({ success: false, error: 'Invalid request origin.' }, { status: 403 });
     }
 
     const firstName = getString(body.firstName);
@@ -125,18 +151,29 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: false, error: 'Too many submissions from this email. Please try again later.' }, { status: 429 });
     }
 
-    const captcha = await verifyRecaptcha(getString(body.recaptchaToken) || undefined);
-    if (!captcha.ok) {
-      const message =
-        captcha.reason === 'low-score' ? 'Submission rejected as automated. Please try again.' :
-        captcha.reason === 'unconfigured' ? 'Pledges are temporarily unavailable.' :
-        'Verification failed. Please try again.';
-      const code = captcha.reason === 'unconfigured' ? 503 : 400;
-      return NextResponse.json({ success: false, error: message }, { status: code });
-    }
-
     const normalizedEmail = email.toLowerCase();
     const userAgent = (req.headers.get('user-agent') || '').slice(0, 500);
+
+    // Same person, same amounts, moments apart: one pledge, not two.
+    const recentDuplicate = await prisma.pledge.findFirst({
+      where: {
+        normalizedEmail,
+        monthlyCents,
+        totalCents,
+        deletedAt: null,
+        createdAt: { gte: new Date(Date.now() - DUPLICATE_WINDOW_MS) },
+      },
+      select: { id: true },
+      orderBy: { createdAt: 'desc' },
+    });
+    if (recentDuplicate) {
+      return NextResponse.json({
+        success: true,
+        duplicate: true,
+        id: recentDuplicate.id,
+        totals: await getPublicTotals(),
+      });
+    }
 
     let pledgeId: string;
     try {
@@ -151,7 +188,6 @@ export async function POST(req: Request) {
           consentAt: new Date(),
           ipHash: hashIp(ip),
           userAgent,
-          recaptchaScore: captcha.score,
         },
         select: { id: true },
       });

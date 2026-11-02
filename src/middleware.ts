@@ -40,13 +40,14 @@ import { themeInitScript } from './lib/theme-init';
 // These are dynamically rendered, so a nonce actually reaches the HTML.
 const STRICT_ROUTES: RegExp[] = [/^\/admin(?:\/|$)/, /^\/new-building-project(?:\/|$)/];
 
-// Hosts the app really loads. Verified against the root layout and the pledge
-// form; the previous policy also allowed googletagmanager, google-analytics and
-// connect.facebook.net, none of which anything in this app requests.
+// Hosts the app really loads. Verified against the root layout; the previous
+// policy also allowed googletagmanager, google-analytics, connect.facebook.net
+// and www.google.com / www.gstatic.com (the latter two only for reCAPTCHA,
+// which this project no longer uses). Nothing in this app requests any of them
+// from script-src. www.google.com remains in frame-src for the Google Maps
+// embeds on /contact and /visit.
 const SCRIPT_HOSTS = [
   'https://t.mcp-analytics.com',
-  'https://www.google.com', // reCAPTCHA v3, injected by the pledge form
-  'https://www.gstatic.com',
 ].join(' ');
 
 // PayFast receives the /giving form by POST. Omitting this would break giving

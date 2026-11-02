@@ -64,8 +64,10 @@ you the figure in rands. Five minutes.
 
 ![Sign in to admin](docs/pledge-admin-1-signin.png)
 
-1. Open `/admin/pledge`. Enter the office email. Open the link from the
-   inbox on the same browser. The link is single-use and expires in 15
+1. Open `/admin/pledge`. Sign in with one of the two admin addresses —
+   `admin@nbcfc.org.za` or `thapelo@nbcfc.org.za`. Magic-link sign-in only
+   issues a link for those two; no other address receives one. Open the link
+   from the inbox on the same browser. The link is single-use and expires in 15
    minutes. If it expires, request a new one.
 
 ![Campaign settings card](docs/pledge-admin-2-settings.png)
@@ -76,8 +78,8 @@ you the figure in rands. Five minutes.
    - **Section heading**, **Section body**, **Hero image URL** — copy and image the visitor sees. Optional, defaulted to strong language.
 
 3. Click **Save**. The page reloads; the small line under the form reads
-   *"Last updated: 20 November 2026 · by office@nbcfc.org.za"* with the
-   server timestamp and your email address.
+   *"Last updated: 20 November 2026 · by admin@nbcfc.org.za"* with the
+   server timestamp and your admin address.
 
 ![Barometer updated](docs/pledge-admin-3-barometer.png)
 
@@ -137,22 +139,40 @@ truly needed.
 Before launch, confirm the following env vars are set in Vercel:
 
 ```
-SESSION_SECRET=                # openssl rand -base64 48
-NEXT_PUBLIC_RECAPTCHA_SITE_KEY=
-RECAPTCHA_SECRET=
+SESSION_SECRET=<48 bytes of random base64>
 ADMIN_EMAILS=admin@nbcfc.org.za,thapelo@nbcfc.org.za
-OFFICE_EMAIL=office@nbcfc.org.za
+OFFICE_EMAIL=thapelo@nbcfc.org.za
 NEXT_PUBLIC_SITE_URL=https://www.nbcfc.co.za
+DATABASE_URL=<Neon pooled connection string>
+RESEND_API_KEY=<Resend key>
+RESEND_FROM=NBCFC <no-reply@nbcfc.co.za>
 ```
 
-Without any one of these, the page renders correctly but:
+All of these were set in Vercel on 2 November 2026. There is **no CAPTCHA** —
+`RECAPTCHA_SECRET` and `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` are deliberately absent
+and nothing reads them.
+
+> **`OFFICE_EMAIL` is currently `thapelo@nbcfc.org.za`, not `office@`.** A live
+> end-to-end test showed `office@nbcfc.org.za` **bounces** — it is not a
+> deliverable mailbox, while `admin@` and `thapelo@` on the same domain both
+> deliver. Notifications were routed to a working address so the alert actually
+> arrives. Change this the moment the office has a real mailbox.
+
+Without one of these, the page renders correctly but:
 
 | Missing | What the visitor sees | What the office sees |
 |---|---|---|
-| `RECAPTCHA_SECRET` / `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` | "Pledge form is in test mode" banner, submit disabled | — |
+| `DATABASE_URL` | pledge submit returns "we could not save your pledge" | totals show zero |
 | `ADMIN_EMAILS` or `SESSION_SECRET` | — | login page shows "Admin login is not configured" warning |
+| `RESEND_API_KEY` | pledge saves, but no confirmation email arrives | no new-pledge notification |
+| `OFFICE_EMAIL` | — | notification is logged instead of sent |
 
-Generate the keys at https://www.google.com/recaptcha/admin/create (v3, score-based).
+Spam protection on the pledge form, for reference: a hidden honeypot field, a
+same-origin check, a limit of 10 submissions per IP per 15 minutes and 20 per
+email address per hour, and a two-minute window in which an identical pledge
+from the same address is counted only once. There is no CAPTCHA, so a determined
+attacker can still add junk rows — delete them in the ledger, or use **Wipe**
+before launch to clear everything at once.
 
 ---
 

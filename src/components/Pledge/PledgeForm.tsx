@@ -2,28 +2,22 @@
 
 // PledgeForm
 //
-// Five required fields + consent + honeypot + reCAPTCHA v3. Submits to
-// POST /api/pledge. On success, refreshes the public totals via a callback
-// (handled by the section). Errors set aria-invalid + aria-describedby and
-// keep focus on the failed field.
+// Five required fields + consent + honeypot. Submits to POST /api/pledge. On
+// success, refreshes the public totals via a callback (handled by the section).
+// Errors set aria-invalid + aria-describedby and keep focus on the failed field.
+//
+// There is no CAPTCHA. Spam control is the honeypot below, a same-origin check,
+// per-IP and per-email rate limits on the server, and a duplicate window that
+// stops a double-tap from counting twice.
 //
 // The honeypot field is rendered with `tabindex="-1"` and `aria-hidden`, and
 // styled off-screen — bots fill it; humans never see it. A non-empty value
 // causes the server to return `{success:true, ignored:true}` so the bot
 // never learns anything.
 
-import React, { useEffect, useId, useRef, useState } from 'react';
+import React, { useId, useRef, useState } from 'react';
 import { formatRand } from '../../lib/pledge/format';
 import styles from './PledgeForm.module.css';
-
-declare global {
-  interface Window {
-    grecaptcha?: {
-      ready: (cb: () => void) => void;
-      execute: (siteKey: string, opts: { action: string }) => Promise<string>;
-    };
-  }
-}
 
 type Fields = {
   firstName: string;
@@ -54,44 +48,11 @@ type Props = {
 
 const EMPTY: Fields = { firstName: '', surname: '', email: '', monthlyCents: '', totalCents: '', consent: false };
 
-async function executeRecaptcha(siteKey: string): Promise<string | null> {
-  if (typeof window === 'undefined' || !window.grecaptcha) return null;
-  return new Promise((resolve) => {
-    window.grecaptcha!.ready(async () => {
-      try {
-        const token = await window.grecaptcha!.execute(siteKey, { action: 'pledge_submit' });
-        resolve(token);
-      } catch {
-        resolve(null);
-      }
-    });
-  });
-}
-
 export default function PledgeForm({ onTotals }: Props) {
   const formId = useId();
   const [fields, setFields] = useState<Fields>(EMPTY);
   const [state, setState] = useState<SubmissionState>({ phase: 'idle' });
   const firstErrorRef = useRef<HTMLInputElement | null>(null);
-  const [recaptchaReady, setRecaptchaReady] = useState(false);
-  const siteKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY || '';
-
-  // Load reCAPTCHA v3 once, lazily, only when a key is configured.
-  useEffect(() => {
-    if (!siteKey) return;
-    if (typeof document === 'undefined') return;
-    if (document.getElementById('nbcfc-recaptcha-script')) {
-      setRecaptchaReady(true);
-      return;
-    }
-    const s = document.createElement('script');
-    s.id = 'nbcfc-recaptcha-script';
-    s.src = `https://www.google.com/recaptcha/api.js?render=${encodeURIComponent(siteKey)}`;
-    s.async = true;
-    s.defer = true;
-    s.onload = () => setRecaptchaReady(true);
-    document.head.appendChild(s);
-  }, [siteKey]);
 
   const setField = <K extends keyof Fields>(k: K, v: Fields[K]) => {
     setFields((prev) => ({ ...prev, [k]: v }));
@@ -108,11 +69,6 @@ export default function PledgeForm({ onTotals }: Props) {
       website: '',          // honeypot
     };
 
-    if (siteKey && recaptchaReady) {
-      const token = await executeRecaptcha(siteKey);
-      if (token) payload.recaptchaToken = token;
-    }
-
     try {
       const res = await fetch('/api/pledge', {
         method: 'POST',
@@ -120,13 +76,17 @@ export default function PledgeForm({ onTotals }: Props) {
         body: JSON.stringify(payload),
       });
       const data = await res.json().catch(() => null) as
-        { success?: boolean; ignored?: boolean; error?: string; field?: keyof Fields; totals?: Totals; id?: string } | null;
+        { success?: boolean; ignored?: boolean; duplicate?: boolean; error?: string; field?: keyof Fields; totals?: Totals; id?: string } | null;
 
+      // `duplicate` means the server recognised a second press of the same
+      // pledge inside its dedupe window: still a success, counted once.
       if (data?.success && data.id && data.totals) {
         onTotals(data.totals);
         setState({
           phase: 'success',
-          message: `Thank you, ${fields.firstName}. Your pledge of ${formatRand(Number(fields.totalCents) * 100)} is now part of the campaign.`,
+          message:
+            `Thank you, ${fields.firstName}. Your pledge of ${formatRand(Number(fields.totalCents) * 100)} is now part of the campaign.` +
+            (data.duplicate ? ' You had already submitted this same pledge, so it is counted once.' : ''),
           firstName: fields.firstName,
           totalCents: Number(fields.totalCents) * 100,
         });
@@ -175,11 +135,6 @@ export default function PledgeForm({ onTotals }: Props) {
         </div>
       ) : (
         <form id={formId} className={styles.form} onSubmit={onSubmit} noValidate>
-          {!siteKey && (
-            <div className={styles.configWarning} role="status">
-              The pledge form is in test mode. reCAPTCHA is not yet configured for this site, so submissions are paused. Please contact the office to complete your pledge in the meantime.
-            </div>
-          )}
           <div className={styles.row2}>
             <Field
               label="First name"
