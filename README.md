@@ -247,11 +247,62 @@ Outstanding:
 
 | Severity | Finding | Note |
 |---|---|---|
-| High | `Content-Security-Policy` sets `script-src 'self' 'unsafe-inline' 'unsafe-eval' …`, which under the project's own standard makes the policy decorative. | Pre-existing and site-wide, not introduced by the pledge feature. Fixing it needs a per-response nonce plus `strict-dynamic`, and touches Google Tag Manager, Analytics and the Meta pixel. `object-src 'none'` and `default-src 'self'` are already correct. Also missing `frame-ancestors` (only `X-Frame-Options: SAMEORIGIN` is set). |
+| Medium | `script-src` still carries `'unsafe-inline'` on the 42 statically prerendered routes. | See "Content-Security-Policy" below. On the strict routes it is gone. This is a limitation of prerendering, not a preference, and it is the one part of the original High finding that is not closed. |
 | Medium | Rate limiting in `src/lib/pledge/rateLimit.ts` is an in-process `Map`. | Per-instance on Vercel serverless, so it does not bound abuse across instances. Needs Redis/Postgres to be real. `429` responses also omit `Retry-After`. |
 | Medium | `POST /api/pledge` accepts `submissionId` but never reads it, so there is no idempotency. | A double-tap or a retry writes two pledge rows, inflating the public pledged total and sending duplicate office notifications. Either implement the key (unique index) or delete the field so it does not read as a control. |
 | Medium | The magic-link token travels in a query string, which the project's standard forbids for tokens. | Mitigated by a 15-minute TTL, a single-use JTI cache, HMAC signing, and an `HttpOnly`/`Secure`/`SameSite=Strict` cookie set on callback. `Referrer-Policy: strict-origin-when-cross-origin` limits referer leakage. |
-| Low | No `Strict-Transport-Security` and no `Permissions-Policy` header. | Add both to the `vercel.json` headers block. |
+| Low | HSTS is `max-age=63072000` without `includeSubDomains` or `preload`. | Deliberate. That pair would force HTTPS across every subdomain of `nbcfc.co.za` and submit the domain to the browser preload list, which is effectively one-way. Escalate once the subdomain inventory is confirmed. |
+
+### Content-Security-Policy
+
+The policy is generated per request in `src/middleware.ts` and is the single
+source of truth — it was removed from `vercel.json`, because two CSP headers are
+enforced as an intersection and would be near-impossible to debug. `'unsafe-eval'`
+is gone site-wide.
+
+The policy is **graded**, and the reason is structural. A nonce only reaches a
+page that is dynamically rendered; Next.js generates static pages at build time
+when no request exists, so no nonce can be injected. Those build-time inline RSC
+payload scripts (`self.__next_f.push(...)`) would carry no nonce, and browsers
+ignore `'unsafe-inline'` the moment a nonce or hash is present in `script-src`.
+Sending one nonce policy to every route would therefore deliver 42 dead pages.
+
+- **Strict** — `/admin*` and `/new-building-project`: `'nonce-…'`,
+  `'strict-dynamic'`, no `'unsafe-inline'`. These are the routes that carry
+  auth, session and personal information. `/new-building-project` was moved to
+  `force-dynamic` for this; the static route count went from 43 to 42, which is
+  the entire performance cost of the change.
+- **Everything else** — `'self' 'unsafe-inline'` plus the hosts the app really
+  loads, retained because those pages cannot carry a nonce while they stay
+  prerendered and CDN-cached.
+
+Two traps that cost real debugging time and are worth keeping written down:
+
+1. **`src/middleware.ts`, not `middleware.ts`.** Because this project has a
+   `src/` directory, a root-level `middleware.ts` is ignored **silently** — no
+   build warning, and the headers simply never appear. It must live in `src/`.
+2. **A hash disables `'unsafe-inline'`.** Adding the theme-script hash to the
+   non-strict policy turned `'unsafe-inline'` off on all 42 static routes and
+   killed every inline script on them. The hash is emitted only where there is
+   no `'unsafe-inline'` to lose.
+
+`style-src` keeps `'unsafe-inline'` on purpose: React renders inline style
+attributes, and the pledge barometer fills set their width that way. Removing it
+would zero the progress bars.
+
+`form-action` allows `https://payment.payfast.io` explicitly. Without that entry
+the `/giving` form stops reaching PayFast — a silent payments outage, which is
+why it is called out in the middleware source.
+
+The theme bootstrap lives in `src/lib/theme-init.ts` rather than inline in the
+layout, so middleware can hash the exact same string at runtime and the policy
+can never drift out of sync with the script it authorises.
+
+Verify with: `curl -sI localhost:3000/new-building-project | grep -i csp` for the
+strict policy, and a browser console on `/`, `/sermons` and `/admin/login` for
+zero CSP violations. Note that `public/sw.js` caches responses *including their
+headers*, so a stale policy string in the console can survive a deploy until the
+service worker is unregistered — clear it before believing a violation.
 
 ---
 

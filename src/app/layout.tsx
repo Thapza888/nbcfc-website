@@ -9,6 +9,7 @@ import WebsiteFeedbackFab from '../components/Common/WebsiteFeedback/WebsiteFeed
 import SmoothScroll from '../components/SmoothScroll';
 
 import { ThemeProvider } from '../contexts/ThemeContext';
+import { themeInitScript } from '../lib/theme-init';
 import { getLocalBusinessSchema, serializeJsonLd } from './lib/structured-data';
 import { poppins, rootFontClassName } from './lib/fonts';
 import '../styles/variables.css';
@@ -19,8 +20,6 @@ export const metadata: Metadata = {
   description: 'NBCFC – sermons, streaming, locations, giving, groups, events, and more. A life-giving church in the East Rand helping people encounter God, live in freedom, discover their purpose and make a difference.',
   keywords: 'church, christian, fellowship, sermons, events, giving, Boksburg, South Africa',
 };
-
-const themeInitScript = `(function(){try{var k='nbcfc-theme';var t=localStorage.getItem(k);var el=document.documentElement;el.classList.remove('light','dark');if(t==='light'){el.classList.add('light');}else{el.classList.add('dark');}}catch(_){try{document.documentElement.classList.add('dark');}catch(__){}}})();`;
 
 export default function RootLayout({
   children,
