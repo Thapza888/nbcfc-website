@@ -1,6 +1,11 @@
 .footer {
   background-color: var(--bg-primary);
-  color: var(--nbcfc-primary);
+  /* Text-carrying teal, not the decorative brand teal. `--nbcfc-primary`
+     (#458787) measures 3.8:1 on the light `--bg-primary` (#f5f5f5) and fails
+     WCAG AA for 12.8px normal text; `--nbcfc-primary-text` measures 5.23:1
+     light / 7.59:1 dark and is the token DESIGN.md §2 reserves for exactly
+     this. Lighthouse flagged 11 footer nodes before this change. */
+  color: var(--nbcfc-primary-text);
   padding: 20px 0;
   text-align: center;
   border-top: 1px solid var(--nbcfc-primary);
@@ -32,7 +37,7 @@
   min-height: 24px;
   padding: 0 2px;
   font-size: 0.8rem;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   text-decoration: none;
 }
 
@@ -69,5 +74,5 @@
 
 .footer__text {
   font-size: 0.8rem;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
 }
