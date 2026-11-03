@@ -332,7 +332,7 @@
       <span><b>Branch</b> feat/pledge-section</span>
       <span><b>Commit</b> see git log — <code>feat/pledge-section</code></span>
       <span><b>Stack</b> Next.js 15.5.7 · Prisma · Neon Postgres · Resend</span>
-      <span><b>Status</b> built and verified locally, not yet deployed</span>
+      <span><b>Status</b> live on master, deployed and verified · pledge section currently hidden, campaign page public</span>
     </div>
   </div>
 </header>
@@ -384,15 +384,15 @@
     <thead><tr><th>What</th><th>Address</th><th>Who uses it</th></tr></thead>
     <tbody>
       <tr><td>Campaign page</td><td><code>/new-building-project</code></td><td>Everyone</td></tr>
-      <tr><td>Straight to the form</td><td><code>/new-building-project#pledge</code></td><td>Everyone</td></tr>
-      <tr><td>Short link for QR codes</td><td><code>/pledge</code> → 301 redirect</td><td>Print, slides, QR</td></tr>
+      <tr><td>Straight to the form</td><td><code>/new-building-project#pledge</code></td><td>Everyone · <b>hidden right now</b></td></tr>
+      <tr><td>Short link for QR codes</td><td><code>/pledge</code> → 301 redirect</td><td>Print, slides, QR · <b>opens the page while the section is hidden</b></td></tr>
       <tr><td>Admin sign-in</td><td><code>/admin/login</code></td><td>admins only</td></tr>
       <tr><td>Admin console</td><td><code>/admin/pledge</code></td><td>admins only</td></tr>
       <tr><td>Public totals (JSON)</td><td><code>/api/pledge/public</code></td><td>The page itself</td></tr>
     </tbody>
   </table>
   </div>
-  <p>Use <code>/pledge</code> on anything printed or projected. It resolves to the live domain and jumps to the form, so a QR code printed today still works after any redesign.</p>
+  <p>Use <code>/pledge</code> on anything printed or projected. It resolves to the live domain, so a QR code printed today still works after any redesign. While the pledge section is hidden it opens the campaign page rather than the pledge form — the section is off, but the link stays valid and starts pointing at the form again when it is switched back on.</p>
 </section>
 
 <!-- ══════════════════════════════════════ -->
@@ -812,18 +812,31 @@ prisma/migrations/20261102150000_add_pledge_campaign/</code></pre>
   <h2>14 · Going live and rolling back</h2>
   <h3>State right now</h3>
   <ul>
-    <li>The work is on <code>feat/pledge-section</code>. Nothing has been pushed and nothing has been deployed.</li>
+    <li><strong>The system is live</strong> on <code>master</code>, deployed and verified on <code>www.nbcfc.co.za</code>.</li>
+    <li><strong>The pledge section is hidden, but the campaign page is not.</strong> Pledges are not being invited yet, so the barometer and the pledge form are switched off. Everything else on the page is public — see below. The admin console is unaffected and reachable throughout.</li>
     <li>The database migration <strong>is already applied to production</strong>. Do not run <code>prisma migrate deploy</code>; it would find the migration recorded and skip it.</li>
-    <li><strong><code>ADMIN_PASSWORD_HASHES</code> is not set yet.</strong> Until it is, nobody can sign in to the console. This is the one remaining task before launch.</li>
+    <li><code>ADMIN_PASSWORD_HASHES</code> <strong>is set</strong>, with a credential for <code>thapelo@nbcfc.org.za</code>. <code>admin@nbcfc.org.za</code> has no credential yet — run the script again for it if that address should work.</li>
     <li>Test pledges have been cleared. Production holds zero.</li>
   </ul>
-  <h3>To launch</h3>
+
+  <h3>Hiding or restoring the pledge section</h3>
+  <p>One line, in <code>src/lib/pledge/visibility.ts</code>:</p>
+  <pre><code>export const PLEDGE_SECTION_VISIBLE = false;   →   export const PLEDGE_SECTION_VISIBLE = true;</code></pre>
+  <p>Commit, push, wait for the deployment. Nothing else needs editing, and nothing was deleted when it was hidden, so there is no re-do.</p>
+  <p><strong>What it hides</strong> is only <code>&lt;PledgeSection /&gt;</code> at the foot of <code>/new-building-project</code> — the barometer console, the pledge heading and copy, and the pledge form with its sticky mobile button. The component is not rendered, so its code is never downloaded either.</p>
+  <p><strong>What stays public:</strong> the campaign page itself, with its hero, Vision, Why We’re Building, Current Progress, Project Overview and “Partner With Us” sections; the <em>New Building</em> entry in the header, mobile menu and search; the <code>sitemap.xml</code> entry; and the <em>Building Project</em> card on <code>/giving</code>. The <em>Give Now</em> button on the page goes to <code>/giving</code>, so giving is never affected.</p>
+  <div class="note">
+    <span class="label">While the section is hidden</span>
+    <p><code>/pledge</code> — the short QR URL — opens <code>/new-building-project</code> instead of the <code>#pledge</code> anchor, because that anchor no longer exists. It is a <code>307</code> rather than a permanent <code>301</code>, so a browser or QR scanner that followed the redirect cannot keep overriding the real destination once the section returns. A QR code printed today therefore lands on the campaign page and starts working as a pledge link again the moment the switch flips.</p>
+  </div>
+
+  <h3>To launch (already done — kept for reference)</h3>
   <ol class="steps">
     <li><b>Set each admin's password.</b> Run <code>node scripts/hash-admin-password.mjs</code> once per admin address, then push the variable to Vercel with the command the script prints. The password is typed into the script and never printed anywhere.</li>
     <li><b>Merge <code>feat/pledge-section</code> into <code>master</code> and push.</b> Vercel builds from <code>master</code>.</li>
     <li><b>Wait for the deployment to report READY.</b></li>
     <li><b>Sign in to <code>/admin/pledge</code> with the password you just set</b> — on the live domain, not locally. This is the step that proves the new sign-in works where the old one did not.</li>
-    <li><b>Open <code>/pledge</code> on the live domain.</b> Confirm it redirects to the campaign page and lands on the form.</li>
+    <li><b>Open <code>/pledge</code> on the live domain.</b> Confirm it redirects to the campaign page and lands on the form. (While the pledge section is hidden it opens the campaign page instead of the form — that is correct.)</li>
     <li><b>Send one real test pledge</b> from a phone, then confirm the row appears in the ledger, the Pledged figure moves, and both emails arrive. Delete that test pledge afterwards.</li>
     <li><b>Press Wipe</b> if anything test-like remains, then confirm the public total reads zero and the goal is correct.</li>
   </ol>

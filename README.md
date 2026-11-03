@@ -114,10 +114,29 @@ The project now runs on Next.js development server:
 `/new-building-project#pledge`. The console is one card carrying two measures on
 a single shared `R0 → goal` scale — **Pledged** (sum of pledges, raised
 automatically) and **Received** (deposits confirmed, updated by hand). `GET
-/pledge` 301-redirects to the section so the QR code can stay short. Pledges are
+/pledge` redirects to the section so the QR code can stay short. Pledges are
 an *intention*, not a payment; the Giving page takes the money. An admin surface
 lists, exports, edits and deletes pledges and lets the office update the
 "received" figure.
+
+**The pledge section is currently hidden — the page is not.** One switch,
+`PLEDGE_SECTION_VISIBLE` in `src/lib/pledge/visibility.ts`, is set to `false`
+while pledges are not being invited yet. It withdraws exactly one thing: the
+`<PledgeSection />` rendered at the foot of `/new-building-project` — the
+barometer console, the pledge heading and copy, and the pledge form.
+
+Everything else stays public and unchanged: `/new-building-project` itself with
+its Vision, Progress, Project Overview and "Partner With Us" sections, the
+"New Building" entry in the header and search, the sitemap entry, and the
+"Building Project" card on `/giving`. The `Give Now` button on the page goes to
+`/giving`, so giving is unaffected.
+
+`/pledge` — the short QR URL — redirects to the campaign page with a `307` while
+the section is hidden, because the `#pledge` anchor it normally targets no longer
+exists. It is a `307` and not a `301` so a cached redirect cannot outlive the
+hidden state. Nothing was deleted, and `/admin/pledge` and `/admin/login` are
+untouched. Set it to `true`, push, and the section returns exactly as it was. See
+the admin guide §9.
 
 **Stack.** Next.js 15.5.7 (App Router, with legacy `src/pages` still serving most
 routes), Prisma 6.19.0 with Postgres on Neon, Resend for email. There is no

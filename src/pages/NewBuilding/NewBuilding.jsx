@@ -9,10 +9,17 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 import { fadeUp, staggerContainer } from '../../components/Animations/Animations';
+import { PLEDGE_SECTION_VISIBLE } from '../../lib/pledge/visibility';
 import './NewBuilding.css';
 
 // Section after the existing give-now CTA. Lazy-loaded because it carries
 // its own bundle and the modal form fires only when a user opens it.
+//
+// While the pledge section is hidden this component is never rendered, so the
+// chunk is never requested either — `dynamic()` only triggers its import on
+// first render. The rest of this page is unaffected: the vision, progress and
+// "Partner With Us" sections stay public, and that CTA points at /giving, not
+// at the pledge form.
 const PledgeSection = dynamic(() => import('../../components/Pledge/PledgeSection'), {
   ssr: false,
   loading: () => null,
@@ -265,7 +272,9 @@ const NewBuilding = () => {
           </div>
         </motion.section>
 
-        <PledgeSection />
+        {/* The pledge section — barometer console plus the pledge form. This
+            is the only thing hidden; everything above it stays public. */}
+        {PLEDGE_SECTION_VISIBLE && <PledgeSection />}
 
       </main>
     </div>

@@ -13,14 +13,20 @@ operate it weekly.
 
 | URL | Purpose |
 |---|---|
-| `/new-building-project#pledge` | The public pledge section. Everything a visitor needs. |
-| `/pledge` | Short URL → 301 to the section above. QR-coded on cards and slides. |
-| `/admin/pledge` | Back-office. Behind email + password sign-in. |
+| `/new-building-project` | The public campaign page — hero, Vision, Why We're Building, Current Progress, Project Overview, Partner With Us. **Live and public.** |
+| `/new-building-project#pledge` | The pledge section at the foot of that page. **Currently hidden.** |
+| `/pledge` | Short URL, QR-coded on cards and slides. Normally lands on the pledge section; while hidden it opens the campaign page instead. |
+| `/admin/pledge` | Back-office. Behind email + password sign-in. **Always works.** |
 | `/admin/login` | Email + password sign-in. No emailed link. |
 
-**Hidden.** The page is reachable from the *New Building* menu item and from
-*Give* (cross-link at the bottom of the form saying "Want to give today?
-Visit our Giving page"). No button competition on the homepage.
+> **Only the pledge section is hidden, not the page.** The campaign page is still
+> public and still linked from the *New Building* menu item and the *Building
+> Project* card on *Giving* — visitors can read about the project and give
+> through the *Giving* page as normal. What is gone for now is the pledge
+> barometer and the pledge form at the bottom of the page, because pledges are
+> not being invited yet. **The back-office is unaffected** — sign in at
+> `/admin/login` and everything is exactly where this guide says it is. To bring
+> the section back, see §9.
 
 ---
 
@@ -229,3 +235,36 @@ nothing else.
 | Pages | `src/app/admin/{page,login/page,pledge/page}.tsx`, `src/app/pledge/route.ts` |
 | Migration | `prisma/migrations/20261102150000_add_pledge_campaign/migration.sql` |
 | Visual contract | `DESIGN.md` |
+| The one visibility switch | `src/lib/pledge/visibility.ts` |
+
+---
+
+## 9. Hiding or restoring the pledge section
+
+The pledge section is hidden by **one line**, in `src/lib/pledge/visibility.ts`:
+
+```
+export const PLEDGE_SECTION_VISIBLE = false;     ← section hidden
+export const PLEDGE_SECTION_VISIBLE = true;      ← section shown
+```
+
+Change it, commit, push, and wait for the deploy. Nothing else needs editing.
+
+**What it controls:** only `<PledgeSection />` at the foot of
+`/new-building-project` — the barometer console, the pledge heading and copy, and
+the pledge form with its sticky mobile button. The component is not rendered at
+all, so its code is never even downloaded by the browser.
+
+**What it deliberately does not touch:** the campaign page itself, its Vision,
+Progress, Project Overview and "Partner With Us" sections, the *New Building*
+menu entry, the sitemap entry, and the *Building Project* card on *Giving*. Giving
+runs through `/giving` throughout and is never affected.
+
+`/pledge` is the only other thing that changes: while the section is hidden it
+opens `/new-building-project` rather than the `#pledge` anchor, since that anchor
+would no longer exist. It uses a temporary redirect so that a browser or QR
+scanner which followed it will not keep overriding the real destination once the
+section is back.
+
+**The admin console is never affected** in either state, so the ledger and the
+Received figure stay available to you the whole time.
