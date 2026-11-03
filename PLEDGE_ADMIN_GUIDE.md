@@ -15,8 +15,8 @@ operate it weekly.
 |---|---|
 | `/new-building-project#pledge` | The public pledge section. Everything a visitor needs. |
 | `/pledge` | Short URL → 301 to the section above. QR-coded on cards and slides. |
-| `/admin/pledge` | Back-office. Behind magic-link login. |
-| `/admin/login` | Email-only sign-in. The link is single-use, expires in 15 minutes. |
+| `/admin/pledge` | Back-office. Behind email + password sign-in. |
+| `/admin/login` | Email + password sign-in. No emailed link. |
 
 **Hidden.** The page is reachable from the *New Building* menu item and from
 *Give* (cross-link at the bottom of the form saying "Want to give today?
@@ -64,11 +64,12 @@ you the figure in rands. Five minutes.
 
 ![Sign in to admin](docs/pledge-admin-1-signin.png)
 
-1. Open `/admin/pledge`. Sign in with one of the two admin addresses —
-   `admin@nbcfc.org.za` or `thapelo@nbcfc.org.za`. Magic-link sign-in only
-   issues a link for those two; no other address receives one. Open the link
-   from the inbox on the same browser. The link is single-use and expires in 15
-   minutes. If it expires, request a new one.
+1. Open `/admin/login` (or `/admin/pledge`, which sends you there). Enter your
+   admin email and your password, then press **Sign in**. There is no emailed
+   link — the password you were given is the whole credential.
+   Five wrong attempts locks that address for 15 minutes. While locked, every
+   attempt is refused regardless of the password, and the lock does not get
+   extended by retrying — so the simplest thing is to wait the 15 minutes.
 
 ![Campaign settings card](docs/pledge-admin-2-settings.png)
 
@@ -140,7 +141,7 @@ Before launch, confirm the following env vars are set in Vercel:
 
 ```
 SESSION_SECRET=<48 bytes of random base64>
-ADMIN_EMAILS=admin@nbcfc.org.za,thapelo@nbcfc.org.za
+ADMIN_PASSWORD_HASHES=<email>:scrypt|16384|8|1|...;<email>:scrypt|16384|8|1|...
 OFFICE_EMAIL=thapelo@nbcfc.org.za
 NEXT_PUBLIC_SITE_URL=https://www.nbcfc.co.za
 DATABASE_URL=<Neon pooled connection string>
@@ -148,22 +149,30 @@ RESEND_API_KEY=<Resend key>
 RESEND_FROM=NBCFC <no-reply@nbcfc.co.za>
 ```
 
-All of these were set in Vercel on 2 November 2026. There is **no CAPTCHA** —
-`RECAPTCHA_SECRET` and `NEXT_PUBLIC_RECAPTCHA_SITE_KEY` are deliberately absent
-and nothing reads them.
+Set with `node scripts/hash-admin-password.mjs`, which writes the line to
+`.env.local` and prints the command to push it to Vercel. Run it once per
+admin. **The keys of `ADMIN_PASSWORD_HASHES` are the admin list** — an address
+with no hash in it cannot sign in, no matter what else is configured.
+
+There is **no CAPTCHA** and **no emailed sign-in link**. `RECAPTCHA_SECRET` and
+`NEXT_PUBLIC_RECAPTCHA_SITE_KEY` are deliberately absent and nothing reads them.
+`ADMIN_EMAILS` is also no longer read — `ADMIN_PASSWORD_HASHES` superseded it.
 
 > **`OFFICE_EMAIL` is currently `thapelo@nbcfc.org.za`, not `office@`.** A live
 > end-to-end test showed `office@nbcfc.org.za` **bounces** — it is not a
 > deliverable mailbox, while `admin@` and `thapelo@` on the same domain both
-> deliver. Notifications were routed to a working address so the alert actually
-> arrives. Change this the moment the office has a real mailbox.
+> deliver. Resend has since **suppressed** it, which is silent: no bounce notice
+> reaches anyone. Notifications are routed to a working address so the alert
+> actually arrives. Change this the moment the office has a real mailbox, and
+> send one test pledge to confirm before trusting it.
 
 Without one of these, the page renders correctly but:
 
 | Missing | What the visitor sees | What the office sees |
 |---|---|---|
 | `DATABASE_URL` | pledge submit returns "we could not save your pledge" | totals show zero |
-| `ADMIN_EMAILS` or `SESSION_SECRET` | — | login page shows "Admin login is not configured" warning |
+| `ADMIN_PASSWORD_HASHES` or `SESSION_SECRET` | — | login page shows "Admin sign-in is not configured" warning |
+| a hash for *your* address | — | "Email or password is incorrect", and it will be correct — the address simply has no credential |
 | `RESEND_API_KEY` | pledge saves, but no confirmation email arrives | no new-pledge notification |
 | `OFFICE_EMAIL` | — | notification is logged instead of sent |
 
@@ -196,10 +205,11 @@ nothing else.
   implications. The UI is the supported path.
 - **Don't** rotate `SESSION_SECRET` while office staff are signed in —
   every active session invalidates without warning.
-- **Don't** widen `ADMIN_EMAILS` publicly. Magic-link auth is gated; the
-  list is the only thing that prevents arbitrary email→admin-receive.
-- **Don't** print the magic link itself; it is single-use but logs in
-  whoever uses it first.
+- **Don't** widen `ADMIN_PASSWORD_HASHES` casually. Its keys are the admin
+  list, so adding a hash for an address is the same act as granting that
+  address admin.
+- **Don't** reuse a password from somewhere else. The hash is the only thing
+  standing between the public internet and the ledger.
 
 ---
 
@@ -208,9 +218,11 @@ nothing else.
 | Concern | File |
 |---|---|
 | Public POST + GET | `src/app/api/pledge/{route,public/route}.ts` |
-| Admin auth (link request, callback, signout) | `src/app/api/admin/auth/*` |
+| Admin auth (password sign-in, signout) | `src/app/api/admin/auth/{password/route,signout/route}.ts` |
 | Admin ledger | `src/app/api/admin/{pledge,campaign}/...` |
-| Tokens / sessions / rate limits / reCAPTCHA | `src/lib/pledge/{session,magicLink,rateLimit,reCAPTCHA}.{ts}` |
+| Credential verification + lockout | `src/lib/pledge/adminAuth.ts` |
+| Sessions / rate limits | `src/lib/pledge/{session,rateLimit}.ts` |
+| Password-setting script | `scripts/hash-admin-password.mjs` |
 | Total formatting | `src/lib/pledge/format.ts` |
 | Emails (pledger + office) | `src/lib/pledge/emails.ts` |
 | Components | `src/components/Pledge/{PledgeSection,PledgeConsole,PledgeForm,AdminPanel,LoginForm}.tsx` |

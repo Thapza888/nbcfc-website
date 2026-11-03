@@ -328,9 +328,9 @@
     <h1>Pledge system — end-to-end manual</h1>
     <p class="lede">What was built, how it works from the first click to the confirmation email, how to use every part of it, and exactly what has been proven to work.</p>
     <div class="meta">
-      <span><b>Built</b> 2 November 2026</span>
+      <span><b>Built</b> 2–3 November 2026</span>
       <span><b>Branch</b> feat/pledge-section</span>
-      <span><b>Commit</b> 8340397</span>
+      <span><b>Commit</b> see git log — <code>feat/pledge-section</code></span>
       <span><b>Stack</b> Next.js 15.5.7 · Prisma · Neon Postgres · Resend</span>
       <span><b>Status</b> built and verified locally, not yet deployed</span>
     </div>
@@ -418,11 +418,10 @@
   <p>This is the only manual step in the whole system. Once a week or once a month, finance gives the office the received figure in Rands. Updating it takes about five minutes.</p>
   <div class="note warn">
     <span class="label">Sign in with an admin address</span>
-    <p>Magic-link sign-in only issues a link to <code>admin@nbcfc.org.za</code> or <code>thapelo@nbcfc.org.za</code>. No other address will receive one — not <code>office@</code>. If the office is to do this update, one of those two addresses must be used, or the allowlist must be changed deliberately.</p>
+    <p>Sign-in is <strong>email + password</strong>. Only addresses that have a password set can get in — currently <code>admin@nbcfc.org.za</code> and <code>thapelo@nbcfc.org.za</code>. No other address works, and <code>office@</code> never has. Five wrong attempts locks an address for 15 minutes; while locked, every attempt is refused even with the correct password, and retrying does not extend the lock — so waiting is the fastest way back in.</p>
   </div>
   <ol class="steps">
-    <li><b>Open the sign-in page and request a link.</b> Enter an admin address. Wait for the email.</li>
-    <li><b>Open the link in the same browser.</b> The link is single-use and expires after 15 minutes. If it expires, request a new one. Opening it signs you in and takes you to the console.</li>
+    <li><b>Open the sign-in page, enter your email and password, press Sign in.</b> That is the whole step. There is no emailed link to wait for, which is deliberate: the emailed link is exactly what used to fail.</li>
     <li><b>Find “Campaign barometer settings”.</b> This is the first card on the page.</li>
     <li><b>Type the new received figure</b> into “Received to date (R)”. Whole Rands, no commas, no “R”. Leave the goal alone unless finance has re-baselined the project.</li>
     <li><b>Press Save.</b> The page reloads and a line under the form shows the timestamp and the address that saved it — for example <em>“Last updated: 20 November 2026 · by admin@nbcfc.org.za”</em>.</li>
@@ -431,16 +430,16 @@
 
   <h3>Screenshots</h3>
   <figure>
-    <img src="pledge-admin-1-signin.png" alt="The admin sign-in screen, with an email field and a button to request a sign-in link.">
-    <figcaption>Step 1 — the sign-in screen. Only the two allow-listed addresses will receive a link.</figcaption>
+    <img src="pledge-admin-1-signin.png" alt="The admin sign-in screen, with an email field, a password field with a Show button, and a Sign in button.">
+    <figcaption>Step 1 — the sign-in screen. Email and password; no link is emailed.</figcaption>
   </figure>
   <figure>
     <img src="pledge-admin-2-settings.png" alt="The Campaign barometer settings card, showing a goal field and a received-to-date field.">
-    <figcaption>Step 3–5 — the settings card. “Received to date (R)” is the figure finance supplies.</figcaption>
+    <figcaption>Steps 2–4 — the settings card. “Received to date (R)” is the figure finance supplies.</figcaption>
   </figure>
   <figure>
     <img src="pledge-admin-3-barometer.png" alt="The public page showing the Received barometer updated to the new figure.">
-    <figcaption>Step 6 — the public barometer after the update, with “last updated” stamped automatically.</figcaption>
+    <figcaption>Step 5 — the public barometer after the update, with “last updated” stamped automatically.</figcaption>
   </figure>
 
   <div class="note">
@@ -560,7 +559,7 @@
     <tbody>
       <tr><td><code>DATABASE_URL</code></td><td>Postgres connection (Neon)</td></tr>
       <tr><td><code>SESSION_SECRET</code></td><td>Signs the admin session cookie. 48 random bytes of base64.</td></tr>
-      <tr><td><code>ADMIN_EMAILS</code></td><td><code>admin@nbcfc.org.za,thapelo@nbcfc.org.za</code> — the only addresses that can sign in</td></tr>
+      <tr><td><code>ADMIN_PASSWORD_HASHES</code></td><td>Admin credentials. <strong>Its keys are the admin list</strong> — an address with no hash here cannot sign in. Set with <code>node scripts/hash-admin-password.mjs</code>.</td></tr>
       <tr><td><code>OFFICE_EMAIL</code></td><td>Where new-pledge notifications go. Currently <code>thapelo@nbcfc.org.za</code> — see the warning below.</td></tr>
       <tr><td><code>NEXT_PUBLIC_SITE_URL</code></td><td><code>https://www.nbcfc.co.za</code> — used to build links inside emails</td></tr>
       <tr><td><code>RESEND_API_KEY</code></td><td>Resend sending key</td></tr>
@@ -574,7 +573,7 @@
   </div>
   <div class="note">
     <span class="label">Do not add CAPTCHA keys</span>
-    <p><code>RECAPTCHA_SECRET</code> and <code>NEXT_PUBLIC_RECAPTCHA_SITE_KEY</code> are absent on purpose. Nothing reads them.</p>
+    <p><code>RECAPTCHA_SECRET</code> and <code>NEXT_PUBLIC_RECAPTCHA_SITE_KEY</code> are absent on purpose. Nothing reads them. <code>ADMIN_EMAILS</code> is also no longer read — <code>ADMIN_PASSWORD_HASHES</code> superseded it.</p>
   </div>
 </section>
 
@@ -587,7 +586,9 @@
 src/app/pledge/route.ts                    /pledge → 301 redirect
 src/app/api/pledge/route.ts                POST — accepts a pledge
 src/app/api/pledge/public/route.ts         GET  — public totals, cached 15s
-src/app/api/admin/auth/*                   magic-link sign in / out
+src/app/api/admin/auth/password/route.ts   POST — email + password sign in
+src/app/api/admin/auth/signout/route.ts    POST — clears the session cookie
+src/lib/pledge/adminAuth.ts                credential verification + lockout
 src/app/api/admin/pledge/route.ts          GET ledger, GET ?format=csv
 src/app/api/admin/pledge/[id]/route.ts     PATCH edit, DELETE soft-delete
 src/app/api/admin/pledge/wipe-tests/route.ts  POST wipe (needs "WIPE")
@@ -601,8 +602,8 @@ src/components/Pledge/AdminPanel.tsx       ledger + settings + wipe
 src/lib/pledge/totals.ts                   totals calculation
 src/lib/pledge/emails.ts                   both email templates
 src/lib/pledge/session.ts                  signed session cookie
-src/lib/pledge/magicLink.ts                signed, single-use, 15-minute tokens
-src/lib/pledge/rateLimit.ts                per-IP and per-email limits
+src/lib/pledge/rateLimit.ts                per-IP, per-email and per-login limits
+scripts/hash-admin-password.mjs            sets an admin password
 src/lib/theme-init.ts                      pre-hydration theme bootstrap
 src/middleware.ts                          Content-Security-Policy, per request
 prisma/migrations/20261102150000_add_pledge_campaign/</code></pre>
@@ -615,7 +616,9 @@ prisma/migrations/20261102150000_add_pledge_campaign/</code></pre>
   </div>
 
   <h3>Access</h3>
-  <p>Admin sign-in is by emailed magic link. The link is signed with <code>SESSION_SECRET</code>, expires in 15 minutes, and can be used once. The resulting cookie is <code>HttpOnly</code>, <code>Secure</code> in production, <code>SameSite=Strict</code>, and scoped to <code>/</code>. Every mutating admin route resolves its own session on the server — hiding a button in the interface is never the control.</p>
+  <p>Admin sign-in is <strong>email and password</strong>. Passwords are hashed with Node&rsquo;s built-in <code>scrypt</code> — N=16384, r=8, p=1, a 64-byte output and a 16-byte random salt per credential — and stored in one environment variable whose keys are the admin list. No dependency was added. The resulting cookie is <code>HttpOnly</code>, <code>Secure</code> in production, <code>SameSite=Strict</code>, and scoped to <code>/</code>. Every mutating admin route resolves its own session on the server — hiding a button in the interface is never the control.</p>
+  <p>An unknown address still pays a full scrypt computation and receives the same message as a wrong password, so nothing reveals whether an account exists; measured response time is identical at 0.03&nbsp;s for both. Five failures lock an address for 15 minutes, counted per address rather than per IP.</p>
+  <p><strong>Why there is no emailed link.</strong> Sign-in used to be a magic link and it failed in production. The emailed URL is a single-use token, and mail scanners at Google and Microsoft fetch links in mail, so the scanner redeemed the token and the human who clicked a moment later was told it had already been used. The session cookie is <code>SameSite=Strict</code>, and a link click is a cross-site navigation followed by an apex-to-www hop, so the cookie could be set on a host that was not the host being browsed. And the single-use cache was process-local, so it failed open across serverless instances. A form post has none of those properties.</p>
 
   <h3>Security posture</h3>
   <p>The Content-Security-Policy is generated per request and is strict on the routes that carry sign-in and personal information (<code>/admin*</code> and <code>/new-building-project</code>): nonce plus <code>strict-dynamic</code>, with no <code>unsafe-inline</code>. On pages that are prerendered and cached at the edge it retains <code>unsafe-inline</code>, because a nonce cannot be injected into a page that was generated before any request existed. <code>unsafe-eval</code> is gone everywhere. Only totals are ever exposed publicly; no name or individual amount leaves the admin surface.</p>
@@ -653,6 +656,28 @@ prisma/migrations/20261102150000_add_pledge_campaign/</code></pre>
       <tr><td>Surname empty</td><td>400 naming the field</td><td>400 <code>field: surname</code> <span class="pill ok">Pass</span></td></tr>
       <tr><td>Consent unticked</td><td>400 naming the field</td><td>400 <code>field: consent</code> <span class="pill ok">Pass</span></td></tr>
       <tr><td>Monthly amount zero</td><td>400 naming the field</td><td>400 <code>field: monthlyCents</code> <span class="pill ok">Pass</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h4>Admin sign-in (email + password)</h4>
+  <div class="tw">
+  <table>
+    <thead><tr><th>Case</th><th>Expected</th><th>Observed</th></tr></thead>
+    <tbody>
+      <tr><td>Correct credentials</td><td>200 + session cookie</td><td>200, cookie issued <span class="pill ok">Pass</span></td></tr>
+      <tr><td>Wrong password</td><td>401, generic message</td><td>401 <code>Email or password is incorrect.</code> <span class="pill ok">Pass</span></td></tr>
+      <tr><td>Unknown address</td><td>Byte-identical to a wrong password</td><td>Identical body <span class="pill ok">Pass</span></td></tr>
+      <tr><td>Response time, known vs unknown address</td><td>No measurable difference</td><td>0.03&nbsp;s vs 0.03&nbsp;s <span class="pill ok">Pass</span></td></tr>
+      <tr><td>Five failed attempts</td><td>Address locks</td><td>6th and 7th return 429 <span class="pill ok">Pass</span></td></tr>
+      <tr><td>Correct password while locked</td><td>Still refused, no cookie</td><td>429, 0 Set-Cookie headers <span class="pill ok">Pass</span></td></tr>
+      <tr><td>Recovery after the lock expires</td><td>Correct password works again</td><td>200 <span class="pill ok">Pass</span></td></tr>
+      <tr><td>Cross-origin sign-in attempt</td><td>403</td><td>403 <code>Invalid request origin.</code> <span class="pill ok">Pass</span></td></tr>
+      <tr><td>Cookie flags</td><td>HttpOnly, Secure, SameSite=Strict, Path=/</td><td>All four present, Max-Age 43200 <span class="pill ok">Pass</span></td></tr>
+      <tr><td>Session grants access</td><td>Admin API and console open</td><td>200 and 200 <span class="pill ok">Pass</span></td></tr>
+      <tr><td>No session</td><td>Denied</td><td>API 401, console 307 to login <span class="pill ok">Pass</span></td></tr>
+      <tr><td>Cookie unreadable from JavaScript</td><td>Hidden</td><td><code>document.cookie</code> does not contain it <span class="pill ok">Pass</span></td></tr>
+      <tr><td>Sign-in driven through the real form</td><td>Lands on the console</td><td>Redirected to <code>/admin/pledge</code>, 0 console errors <span class="pill ok">Pass</span></td></tr>
     </tbody>
   </table>
   </div>
@@ -704,9 +729,19 @@ prisma/migrations/20261102150000_add_pledge_campaign/</code></pre>
         <td>A nonce cannot be injected into a page built before any request exists. Strict on <code>/admin*</code> and <code>/new-building-project</code>; relaxed elsewhere.</td>
       </tr>
       <tr>
-        <td><span class="pill warn">Medium</span></td>
-        <td>The sign-in link carries its token in the URL</td>
-        <td>Standard for magic links. Bounded by a 15-minute expiry, single use, HMAC signing, an <code>HttpOnly</code> cookie, and a strict referrer policy.</td>
+        <td><span class="pill warn">Low</span></td>
+        <td>Admin lockout is per server instance</td>
+        <td>The failure count is in-process, so on serverless hosting an attacker spread across instances sees a looser bound than 5. Same caveat as the pledge rate limiter.</td>
+      </tr>
+      <tr>
+        <td><span class="pill warn">Low</span></td>
+        <td>Admin credentials live in one environment variable</td>
+        <td>Removing an admin means editing <code>ADMIN_PASSWORD_HASHES</code> and redeploying. Deliberate at two admins: no user table, no migration, no personal data in the database.</td>
+      </tr>
+      <tr>
+        <td><span class="pill warn">Low</span></td>
+        <td>A leaked hash is offline-crackable</td>
+        <td>scrypt at N=16384 with a per-credential salt makes that expensive, but it does not save a weak password. Use a long one.</td>
       </tr>
       <tr>
         <td><span class="pill warn">Low</span></td>
@@ -744,12 +779,12 @@ prisma/migrations/20261102150000_add_pledge_campaign/</code></pre>
         <td>Check the Resend dashboard for a bounce on that address. Confirm <code>OFFICE_EMAIL</code> is a mailbox that actually receives — <code>office@nbcfc.org.za</code> does not.</td>
       </tr>
       <tr>
-        <td>Sign-in link never arrives</td>
-        <td>The address is not on <code>ADMIN_EMAILS</code>. Only <code>admin@</code> and <code>thapelo@</code> are accepted. Check spam, and remember the link expires in 15 minutes.</td>
+        <td>"Email or password is incorrect" and you are certain it is right</td>
+        <td>Either the address has no credential in <code>ADMIN_PASSWORD_HASHES</code>, or the account is locked. Check for a lock — five wrong attempts is enough. A locked address is refused even with the correct password, so waiting 15 minutes is genuinely faster than retrying. If no lock is showing, that address has no password set: run <code>node scripts/hash-admin-password.mjs</code>.</td>
       </tr>
       <tr>
-        <td>“Admin login is not configured”</td>
-        <td><code>ADMIN_EMAILS</code> or <code>SESSION_SECRET</code> is missing in that environment.</td>
+        <td>"Admin sign-in is not configured"</td>
+        <td><code>ADMIN_PASSWORD_HASHES</code> or <code>SESSION_SECRET</code> is missing in that environment.</td>
       </tr>
       <tr>
         <td>Pledge submit says it could not be saved</td>
@@ -777,15 +812,17 @@ prisma/migrations/20261102150000_add_pledge_campaign/</code></pre>
   <h2>14 · Going live and rolling back</h2>
   <h3>State right now</h3>
   <ul>
-    <li>The work is on <code>feat/pledge-section</code>, <strong>10 commits ahead of <code>master</code></strong>. Nothing has been pushed and nothing has been deployed.</li>
+    <li>The work is on <code>feat/pledge-section</code>. Nothing has been pushed and nothing has been deployed.</li>
     <li>The database migration <strong>is already applied to production</strong>. Do not run <code>prisma migrate deploy</code>; it would find the migration recorded and skip it.</li>
-    <li>All required environment variables are set in Vercel for Production.</li>
-    <li>Before the first real pledge, press <strong>Wipe</strong> to clear any test data.</li>
+    <li><strong><code>ADMIN_PASSWORD_HASHES</code> is not set yet.</strong> Until it is, nobody can sign in to the console. This is the one remaining task before launch.</li>
+    <li>Test pledges have been cleared. Production holds zero.</li>
   </ul>
   <h3>To launch</h3>
   <ol class="steps">
+    <li><b>Set each admin's password.</b> Run <code>node scripts/hash-admin-password.mjs</code> once per admin address, then push the variable to Vercel with the command the script prints. The password is typed into the script and never printed anywhere.</li>
     <li><b>Merge <code>feat/pledge-section</code> into <code>master</code> and push.</b> Vercel builds from <code>master</code>.</li>
     <li><b>Wait for the deployment to report READY.</b></li>
+    <li><b>Sign in to <code>/admin/pledge</code> with the password you just set</b> — on the live domain, not locally. This is the step that proves the new sign-in works where the old one did not.</li>
     <li><b>Open <code>/pledge</code> on the live domain.</b> Confirm it redirects to the campaign page and lands on the form.</li>
     <li><b>Send one real test pledge</b> from a phone, then confirm the row appears in the ledger, the Pledged figure moves, and both emails arrive. Delete that test pledge afterwards.</li>
     <li><b>Press Wipe</b> if anything test-like remains, then confirm the public total reads zero and the goal is correct.</li>
@@ -800,7 +837,7 @@ npx next start</code></pre>
 </section>
 
 <footer>
-  <p>NBCFC New Building Project — pledge system manual. Written 2 November 2026 against <code>feat/pledge-section</code> at <code>8340397</code>.</p>
+  <p>NBCFC New Building Project — pledge system manual. Written 2–3 November 2026 against <code>feat/pledge-section</code>. Admin sign-in was changed from emailed links to email + password on 3 November 2026; section 10 records why.</p>
   <p>Every figure and every pass in section 11 was measured, not estimated. Where something was not measured it is listed in section 12 as a limitation rather than left to be assumed working.</p>
 </footer>
 

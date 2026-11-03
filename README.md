@@ -120,8 +120,8 @@ lists, exports, edits and deletes pledges and lets the office update the
 "received" figure.
 
 **Stack.** Next.js 15.5.7 (App Router, with legacy `src/pages` still serving most
-routes), Prisma 6.19.0 with Postgres on Neon, Resend for email, reCAPTCHA v3 on
-the public form. Money is stored in integer cents everywhere.
+routes), Prisma 6.19.0 with Postgres on Neon, Resend for email. There is no
+CAPTCHA on the public form. Money is stored in integer cents everywhere.
 
 ### Local run
 
@@ -131,8 +131,9 @@ npx prisma migrate deploy   # apply migrations to the database in DATABASE_URL
 npm run dev                 # http://localhost:3000
 ```
 
-Admin sign-in is a magic link sent by Resend; the token is single-use and expires
-after 15 minutes. Sign in at `/admin/login`.
+Admin sign-in is email + password. There is no emailed link: set a password
+with `node scripts/hash-admin-password.mjs`, then sign in at `/admin/login`.
+Five failed attempts against one address locks it for 15 minutes.
 
 To exercise a **production** build locally against a Neon branch, export the
 branch credentials so they beat `.env.production.local`, which otherwise wins in
@@ -152,11 +153,15 @@ Names only — values are never committed. `.env*` is gitignored.
 |---|---|
 | `DATABASE_URL` | Postgres connection (Neon) |
 | `SESSION_SECRET` | Signs the admin session cookie |
-| `ADMIN_EMAILS` | Comma-separated allowlist for magic-link sign-in |
+| `ADMIN_PASSWORD_HASHES` | Admin credentials for email+password sign-in. **Its keys are the admin list.** |
 | `OFFICE_EMAIL` | Recipient of new-pledge notifications |
 | `NEXT_PUBLIC_SITE_URL` | Absolute origin for links in emails |
 | `RESEND_API_KEY` | Resend sending key |
 | `RESEND_FROM` | Verified sending address |
+
+`ADMIN_EMAILS` is no longer read by anything. It was the magic-link allowlist;
+`ADMIN_PASSWORD_HASHES` replaced it and carries both the admin list and the
+credentials, so there is exactly one place an admin is defined.
 
 There is no CAPTCHA on the pledge form. Do not add `RECAPTCHA_SECRET` — nothing
 reads it any more.
@@ -250,6 +255,45 @@ Cleared:
   and never read has been deleted, so nothing on this endpoint reads as a
   control it is not.)
 
+### Admin sign-in
+
+Email + password. The magic-link flow was removed on 3 November 2026 because it
+failed in production for reasons that cannot be patched:
+
+- the emailed URL is a **single-use token**, and mail scanners at Google and
+  Microsoft fetch links in mail. The scanner redeems it, and the human who
+  clicks a moment later is told the link has already been used;
+- the session cookie is `SameSite=Strict`, and a link click is a cross-site
+  navigation followed by an apex→www hop, so the cookie can be set on a host
+  that is not the host being browsed. The user lands on `/admin/pledge` with no
+  session and is bounced back to the login page;
+- the single-use cache was process-local, so reuse protection silently failed
+  open across serverless instances.
+
+A form POST has none of those properties. What the new flow does:
+
+- **Hashing** — Node's built-in `scrypt`, N=16384, r=8, p=1, 64-byte output,
+  with a 16-byte random salt per credential. No dependency was added.
+- **Storage** — one env var, `ADMIN_PASSWORD_HASHES`. Its keys are the admin
+  list, so there is exactly one source of truth. `ADMIN_EMAILS` is no longer
+  read.
+- **Lockout** — 5 failures against one address locks it for 15 minutes, counted
+  per address rather than per IP, so rotating IPs buys nothing. A locked
+  address is refused even when the password is correct, and no cookie is
+  issued.
+- **Enumeration** — an unknown address still pays a full scrypt computation
+  against a dummy salt, and every failure returns the same string. Measured
+  response time is identical: 0.03 s for both.
+- **Session** — unchanged: the same signed, `HttpOnly`, `Secure`,
+  `SameSite=Strict` cookie every `/api/admin/*` route already verifies.
+- **Origin** — a cross-origin POST is refused `403`, and a request with no
+  `Origin` is allowed, so a real sign-in is never blocked by the check.
+
+Passwords are set with `node scripts/hash-admin-password.mjs`, which reads the
+password from a TTY with echo off, writes the hash to `.env.local`, and prints
+the command to push it to Vercel. The password is never printed, never written
+to disk, and never passed as an argument, so it cannot land in shell history.
+
 Outstanding:
 
 | Severity | Finding | Note |
@@ -257,7 +301,9 @@ Outstanding:
 | Medium | `script-src` still carries `'unsafe-inline'` on the 42 statically prerendered routes. | See "Content-Security-Policy" below. On the strict routes it is gone. This is a limitation of prerendering, not a preference, and it is the one part of the original High finding that is not closed. |
 | Medium | Rate limiting in `src/lib/pledge/rateLimit.ts` is an in-process `Map`. | Per-instance on Vercel serverless, so it does not bound abuse across instances. Needs Redis/Postgres to be real. `429` responses also omit `Retry-After`. |
 | Medium | `POST /api/pledge` has no CAPTCHA. | Intentional: reCAPTCHA was removed at the client's request and no longer appears anywhere in the codebase. What replaces it is a honeypot field, a same-origin check, per-IP (10 per 15 min) and per-email (20 per hour) rate limits, strict validation, and a two-minute duplicate window. That is a **weaker bar than a CAPTCHA**, and it is stated as such rather than presented as equivalent. A determined attacker can add junk rows; the office deletes them in the ledger, and `Wipe` clears everything before launch. Accepted residual risk. |
-| Medium | The magic-link token travels in a query string, which the project's standard forbids for tokens. | Mitigated by a 15-minute TTL, a single-use JTI cache, HMAC signing, and an `HttpOnly`/`Secure`/`SameSite=Strict` cookie set on callback. `Referrer-Policy: strict-origin-when-cross-origin` limits referer leakage. |
+| Low | Admin lockout and the login rate limiter are in-process `Map`s. | Same caveat as the pledge limiter: on serverless the failure count is per instance, so an attacker spread across instances sees a looser bound than 5 attempts. |
+| Low | Admin credentials live in one environment variable. | `ADMIN_PASSWORD_HASHES` replaces `ADMIN_EMAILS` and carries both the admin list and the hashes, so there is one place an admin is defined. Removing one means editing it and redeploying. Deliberate at two admins: no user table, no migration, no PII in the database. |
+| Low | A leaked `ADMIN_PASSWORD_HASHES` is offline-crackable. | scrypt at N=16384, r=8, p=1 and a 16-byte per-credential salt makes that expensive, but it is not a guarantee against a weak password. Set a long one. |
 | Low | HSTS is `max-age=63072000` without `includeSubDomains` or `preload`. | Deliberate. That pair would force HTTPS across every subdomain of `nbcfc.co.za` and submit the domain to the browser preload list, which is effectively one-way. Escalate once the subdomain inventory is confirmed. |
 
 ### Content-Security-Policy

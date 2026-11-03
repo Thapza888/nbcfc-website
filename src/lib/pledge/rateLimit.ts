@@ -33,6 +33,12 @@ export const rateLimit = {
   perAdminEmail(email: string): boolean {
     return check(`adm:${email.toLowerCase()}`, 60 * 60 * 1000, 5);
   },
+  // Sign-in attempts from one address. Deliberately tighter than the public
+  // pledge limiter: an unauthenticated POST that tests a secret deserves less
+  // patience than a form a congregation is meant to fill in.
+  perLoginIP(ip: string): boolean {
+    return check(`login-ip:${ip}`, 15 * 60 * 1000, 20);
+  },
   perIPHard(ip: string): boolean {
     return check(`ip-hard:${ip}`, 60 * 60 * 1000, 60);
   },
