@@ -3,6 +3,20 @@
 .nbcfc-cares {
     width: 100%;
     overflow-x: hidden;
+
+    /* --nbcfc-primary (#458787) is a FILL hue, and on this page it was being asked
+       to do both jobs at once. Under a white label it measures 4.14:1, and as text
+       on the dark card surface 3.38:1 — both below WCAG AA. The token itself is
+       correct and is left alone; these two aliases split it into the two roles it
+       was conflated across. Both resolve per theme already, so no .light override
+       is required:
+         --nbcfc-primary-dim    #3a6f6f in every theme      -> 5.70:1 under white
+         --nbcfc-primary-text   #6fb0b0 dark, #3a6f6f light -> 7.59:1 / 5.23:1
+       Fills that carry white labels take --cares-brand-fill. Teal that carries
+       text takes --cares-brand-text. Decorative marks stay on the raw primary,
+       where no contrast requirement applies. */
+    --cares-brand-fill: var(--nbcfc-primary-dim, #3a6f6f);
+    --cares-brand-text: var(--nbcfc-primary-text, #6fb0b0);
 }
 
 /* ── Hero: editorial split ── */
@@ -85,7 +99,7 @@
     gap: 0.6rem;
     padding: 0.9rem 1.8rem;
     border-radius: 999px;
-    background: var(--nbcfc-primary, #458787);
+    background: var(--cares-brand-fill, #3a6f6f);
     color: #ffffff;
     font-family: 'Montserrat', sans-serif;
     font-size: 0.85rem;
@@ -162,7 +176,7 @@
     font-weight: 700;
     letter-spacing: 0.2em;
     text-transform: uppercase;
-    color: var(--nbcfc-primary, #458787);
+    color: var(--cares-brand-text, #6fb0b0);
     margin-bottom: 0.9rem;
 }
 
@@ -171,7 +185,10 @@
     width: 1.5rem;
     height: 2px;
     border-radius: 2px;
-    background: var(--nbcfc-primary, #458787);
+    /* Matched to the eyebrow text: the dash and the label sit 0.5rem apart in one
+       inline-flex row and read as a single mark, so two different teals there
+       would look accidental. */
+    background: var(--cares-brand-text, #6fb0b0);
 }
 
 .nbcfc-cares__section-title {
@@ -267,7 +284,7 @@
     gap: 0.6rem;
     padding: 0.8rem 1.4rem;
     border-radius: 999px;
-    background: var(--nbcfc-primary, #458787);
+    background: var(--cares-brand-fill, #3a6f6f);
     color: #ffffff;
     font-family: 'Montserrat', sans-serif;
     font-size: 0.75rem;
@@ -362,7 +379,7 @@
     gap: 0.5rem;
     padding: 0.7rem 1.3rem;
     border-radius: 999px;
-    background: var(--nbcfc-primary, #458787);
+    background: var(--cares-brand-fill, #3a6f6f);
     color: #ffffff;
     font-family: 'Montserrat', sans-serif;
     font-size: 0.72rem;
@@ -383,7 +400,7 @@
     margin: clamp(2rem, 4vw, 3rem) 0 clamp(1.5rem, 3vw, 2.5rem);
     padding: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 4vw, 3rem);
     border-radius: 24px;
-    background: var(--nbcfc-primary, #458787);
+    background: var(--cares-brand-fill, #3a6f6f);
     text-align: center;
     position: relative;
     overflow: hidden;
