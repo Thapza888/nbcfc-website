@@ -1,94 +1,435 @@
-/* Programmer by Thapza - Elevation Church Inspired Responsive Design */
+/* Locations — the approach.
+   One campus, and how to actually get to it. The address is the headline, the map
+   is a band, the week is a ruled schedule, and the last stretch is a drawn route.
+   No cards, no gradients, no glass. Hairlines do the work.
+
+   Colour comes from documented tokens only. --nbcfc-primary is a fill hue and fails
+   AA both under white text (4.14:1) and as text on the dark surface (3.38:1), so the
+   two roles are split here exactly as they are on /nbcfc-cares:
+     --loc-fill  -> 5.70:1 under white
+     --loc-text  -> 7.59:1 dark, 5.23:1 light
+   Both resolve per theme, so no .light or .dark override is needed. */
+
 .locations {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
-  padding: 2rem;
-  background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
-  transition: background 0.3s ease;
+    width: 100%;
+    overflow-x: hidden;
+
+    --loc-fill: var(--nbcfc-primary-dim, #3a6f6f);
+    --loc-text: var(--nbcfc-primary-text, #6fb0b0);
+    --loc-hair: var(--border-color, rgba(255, 255, 255, 0.12));
 }
 
 .locations__container {
-  text-align: center;
-  max-width: 1200px;
-  width: 100%;
-  margin: 0 auto;
+    width: 100%;
+    max-width: 76rem;
+    margin: 0 auto;
+    padding: 0 clamp(1.25rem, 4vw, 2.5rem);
 }
 
-.locations__title {
-  font-size: clamp(2rem, 5vw, 3.5rem);
-  margin-bottom: 1.5rem;
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 700;
-  color: var(--nbcfc-primary, #458787);
-  line-height: 1.2;
+/* ── Hero: the address is the headline ───────────────────────────── */
+
+.locations__hero {
+    padding: clamp(3rem, 8vw, 6.5rem) 0 clamp(2rem, 5vw, 3.5rem);
 }
 
-.locations__content {
-  font-size: clamp(1rem, 2.5vw, 1.2rem);
-  color: #666;
-  line-height: 1.6;
-  max-width: 800px;
-  margin: 0 auto;
-  font-family: 'Poppins', sans-serif;
+.locations__eyebrow {
+    margin: 0 0 clamp(1.5rem, 4vw, 2.5rem);
+    font-family: var(--font-display, 'Montserrat', sans-serif);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    color: var(--loc-text);
 }
 
-/* Responsive Design - Elevation Church Style */
-@media (max-width: 768px) {
-  .locations {
-    padding: 1.5rem;
-  }
-
-  .locations__title {
-    font-size: clamp(1.8rem, 6vw, 2.5rem);
-    margin-bottom: 1.2rem;
-  }
-
-  .locations__content {
-    font-size: clamp(0.95rem, 3vw, 1.1rem);
-    padding: 0 1rem;
-  }
+.locations__address {
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.7rem, 2vw, 1.15rem);
+    margin: 0;
 }
 
-@media (max-width: 480px) {
-  .locations {
-    padding: 1rem;
-    min-height: auto;
-  }
-
-  .locations__container {
-    padding: 0 15px;
-  }
-
-  .locations__title {
-    font-size: clamp(1.6rem, 8vw, 2.2rem);
-    margin-bottom: 1rem;
-  }
-
-  .locations__content {
-    font-size: clamp(0.9rem, 4vw, 1rem);
-    padding: 0 10px;
-  }
+.locations__street {
+    font-family: var(--font-display, 'Montserrat', sans-serif);
+    font-size: clamp(2.4rem, 8.5vw, 5.5rem);
+    font-weight: 800;
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    color: var(--text-primary);
+    text-wrap: balance;
 }
 
-@media (max-width: 375px) {
-  .locations {
-    padding: 0.8rem;
-  }
-
-  .locations__container {
-    padding: 0 12px;
-  }
-
-  .locations__title {
-    font-size: clamp(1.5rem, 9vw, 2rem);
-  }
-
-  .locations__content {
-    font-size: clamp(0.85rem, 4.5vw, 0.95rem);
-  }
+.locations__rest {
+    font-family: var(--font-display, 'Montserrat', sans-serif);
+    font-size: clamp(0.95rem, 1.9vw, 1.2rem);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    color: var(--text-secondary);
 }
 
+.locations__pin {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.5rem 0.8rem;
+    margin: clamp(1.5rem, 4vw, 2.25rem) 0 0;
+}
 
+.locations__pin-label {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-meta);
+}
+
+.locations__pin-value {
+    font-family: var(--font-display, 'Montserrat', sans-serif);
+    font-size: 0.85rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.06em;
+    color: var(--text-secondary);
+}
+
+.locations__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: clamp(1.75rem, 4vw, 2.5rem);
+}
+
+.locations__btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    min-height: 48px;
+    padding: 0.85rem 1.65rem;
+    border: 1px solid transparent;
+    border-radius: var(--radius-pill, 999px);
+    font-family: var(--font-display, 'Montserrat', sans-serif);
+    font-size: 0.8rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+        background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.locations__btn svg {
+    width: 1rem;
+    height: 1rem;
+    flex-shrink: 0;
+}
+
+.locations__btn--primary {
+    background: var(--loc-fill);
+    color: #ffffff;
+}
+
+.locations__btn--ghost {
+    background: transparent;
+    color: var(--text-primary);
+    border-color: var(--loc-hair);
+}
+
+.locations__btn--ghost:hover {
+    border-color: var(--loc-text);
+}
+
+.locations__btn:hover {
+    transform: translateY(-2px);
+}
+
+.locations__btn:focus-visible {
+    outline: 2px solid var(--loc-text);
+    outline-offset: 3px;
+}
+
+/* ── The map ─────────────────────────────────────────────────────── */
+
+.locations__map-band {
+    padding: 0 0 clamp(2.5rem, 6vw, 4rem);
+}
+
+.locations__map-frame {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--loc-hair);
+    border-radius: 2px;
+}
+
+.locations__map-frame iframe {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+.locations__caption {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem 1.5rem;
+    margin: 0.9rem 0 0;
+    padding-top: 0.85rem;
+    border-top: 1px solid var(--loc-hair);
+    font-size: 0.8rem;
+}
+
+.locations__caption-name {
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+.locations__caption-addr {
+    color: var(--text-meta);
+}
+
+/* ── When we meet ────────────────────────────────────────────────── */
+
+.locations__times {
+    padding: clamp(2.5rem, 6vw, 4rem) 0;
+    border-top: 1px solid var(--loc-hair);
+}
+
+.locations__times-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(2rem, 5vw, 4rem);
+}
+
+.locations__h2 {
+    margin: 0;
+    font-family: var(--font-display, 'Montserrat', sans-serif);
+    font-size: clamp(1.6rem, 4vw, 2.4rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+}
+
+/* Space is reserved so the server-rendered fallback and the computed answer
+   occupy the same box — the readout must not shift the page when it lands.
+
+   The reservation is sized to the TALLER of the two states, not the nicer one.
+   The fallback names three Sunday times on one line, so it wraps to two lines
+   in the narrow aside column; the computed answer ("Friday · 7:00 PM") is one
+   line. Measured heights: fallback 106px at 320, 98px at 1024–1440, 86px at
+   360–414; computed answer a flat 76px everywhere. Reserving 76px therefore let
+   the fallback overflow the box and made hydration yank the page up by 22px.
+   6.625rem clears the tallest state at every width, so both states render at
+   exactly 106px and the swap is geometrically silent.
+   Content is centred so the extra height reads as a callout rather than as
+   padding left behind at the bottom. */
+.locations__next {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 0.3rem;
+    min-height: 6.625rem;
+    margin: clamp(1.25rem, 3vw, 1.75rem) 0 0;
+    padding-left: 1rem;
+    border-left: 2px solid var(--loc-text);
+}
+
+.locations__next-label {
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-meta);
+}
+
+.locations__next-value {
+    font-family: var(--font-display, 'Montserrat', sans-serif);
+    font-size: clamp(1.05rem, 2.2vw, 1.35rem);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+}
+
+.locations__next-rel {
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+.locations__office {
+    margin: 1.35rem 0 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+    color: var(--text-meta);
+}
+
+.locations__schedule {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border-top: 1px solid var(--loc-hair);
+}
+
+.locations__slot {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+        "day"
+        "time"
+        "mode";
+    gap: 0.2rem;
+    padding: 1.05rem 0;
+    border-bottom: 1px solid var(--loc-hair);
+}
+
+.locations__slot-day {
+    grid-area: day;
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-meta);
+}
+
+.locations__slot-time {
+    grid-area: time;
+    font-family: var(--font-display, 'Montserrat', sans-serif);
+    font-size: clamp(1.15rem, 2.6vw, 1.45rem);
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+}
+
+.locations__slot-mode {
+    grid-area: mode;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+/* ── Getting here: the drawn route ───────────────────────────────── */
+
+.locations__approach {
+    padding: clamp(2.5rem, 6vw, 4rem) 0;
+    border-top: 1px solid var(--loc-hair);
+}
+
+.locations__route {
+    margin: clamp(1.75rem, 4vw, 2.75rem) 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.locations__stop {
+    position: relative;
+    padding: 0 0 clamp(1.75rem, 4vw, 2.5rem) 2.25rem;
+}
+
+.locations__stop:last-child {
+    padding-bottom: 0;
+}
+
+/* The route itself: one hairline running down through the numbered stops. */
+.locations__stop::before {
+    content: "";
+    position: absolute;
+    inset-block: 1.5rem 0;
+    inset-inline-start: 0.75rem;
+    width: 1px;
+    background: var(--loc-hair);
+}
+
+.locations__stop:last-child::before {
+    content: none;
+}
+
+.locations__stop-n {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    display: grid;
+    place-items: center;
+    width: 1.5rem;
+    height: 1.5rem;
+    border: 1px solid var(--loc-hair);
+    border-radius: 50%;
+    background: var(--bg-primary);
+    font-family: var(--font-display, 'Montserrat', sans-serif);
+    font-size: 0.62rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    color: var(--loc-text);
+    line-height: 1;
+}
+
+.locations__stop-title {
+    margin: 0 0 0.3rem;
+    font-family: var(--font-display, 'Montserrat', sans-serif);
+    font-size: 1.05rem;
+    font-weight: 800;
+    line-height: 1.5rem;
+    color: var(--text-primary);
+}
+
+.locations__stop-body {
+    margin: 0;
+    max-width: 54ch;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+}
+
+/* ── The other way to be here ────────────────────────────────────── */
+
+.locations__online {
+    padding: clamp(2.5rem, 6vw, 4rem) 0;
+    border-top: 1px solid var(--loc-hair);
+}
+
+.locations__online-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.5rem, 4vw, 2.5rem);
+    align-items: start;
+}
+
+.locations__online-body {
+    margin: 1rem 0 0;
+    max-width: 56ch;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+}
+
+/* ── Wider screens ───────────────────────────────────────────────── */
+
+@media (min-width: 640px) {
+    .locations__slot {
+        grid-template-columns: 6.5rem 8.5rem minmax(0, 1fr);
+        grid-template-areas: "day time mode";
+        align-items: baseline;
+    }
+}
+
+@media (min-width: 900px) {
+    .locations__map-frame {
+        aspect-ratio: 21 / 9;
+    }
+
+    .locations__times-grid {
+        grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+        align-items: start;
+    }
+
+    .locations__online-grid {
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .locations__btn,
+    .locations__btn:hover {
+        transition: none !important;
+        transform: none !important;
+    }
+}
