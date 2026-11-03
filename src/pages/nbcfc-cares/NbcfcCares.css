@@ -464,3 +464,272 @@ html.dark .nbcfc-cares__section--bento,
     background: #16302f;
     border-color: rgba(255, 255, 255, 0.08);
 }
+
+/* ── Operation Giving Hope: the date monument ──
+   Rule-drawn, not filled. It sits between the bento (a filled, bordered box)
+   and the closing banner (a filled teal slab with a 24px radius), so the
+   contrast is the point: this band is two hairlines and one enormous numeral,
+   and nothing else. No card, no radius, no gradient, no shadow.
+
+   Every colour is a semantic token, so the band is correct in both themes with
+   no `.dark` override — which is why there is no block for it at the foot of
+   this file with the others. Type and rhythm are the page's own: the heading
+   matches `.nbcfc-cares__section-title`, the section padding matches
+   `.nbcfc-cares__section`. It inherits this page's language rather than
+   inventing a second one. */
+.nbcfc-cares__ogh {
+    padding: clamp(4rem, 8vw, 6rem) 0;
+    border-bottom: 1px solid var(--border-color, rgba(0, 0, 0, 0.12));
+}
+
+.nbcfc-cares__ogh-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: clamp(1.75rem, 5vw, 2.5rem);
+}
+
+/* The monument. Weekday above, the numeral, the month tracked wide beneath —
+   a calendar tear-off, not a badge. */
+.nbcfc-cares__ogh-date {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.nbcfc-cares__ogh-weekday {
+    font-family: var(--font-display, 'Montserrat', sans-serif);
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.28em;
+    text-transform: uppercase;
+    /* --nbcfc-primary-text, not --nbcfc-primary: the eyebrow is text, and
+       --nbcfc-primary only clears AA against the dark base. This token is the
+       one DESIGN.md §2 designates for teal that carries text — 7.59:1 dark,
+       5.23:1 light. */
+    color: var(--nbcfc-primary-text, #6fb0b0);
+    margin-bottom: 0.6rem;
+}
+
+.nbcfc-cares__ogh-day {
+    font-family: var(--font-display, 'Montserrat', sans-serif);
+    font-size: clamp(4.5rem, 15vw, 11rem);
+    font-weight: 800;
+    line-height: 0.8;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary, #ffffff);
+}
+
+.nbcfc-cares__ogh-month {
+    font-family: var(--font-display, 'Montserrat', sans-serif);
+    font-size: clamp(0.85rem, 1.6vw, 1.05rem);
+    font-weight: 700;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--text-secondary, rgba(255, 255, 255, 0.7));
+    margin-top: 0.9rem;
+}
+
+/* The copy column, marked off by a hairline carrying a short primary tick at
+   its head. The tick is decorative — it is the one brand gesture in the band
+   and it marks where the copy starts. Below 900px the same pair rotates a
+   quarter turn: the hairline runs across the top, the tick sits at its start. */
+.nbcfc-cares__ogh-body {
+    position: relative;
+    padding-block-start: 1.75rem;
+    border-top: 1px solid var(--border-color, rgba(0, 0, 0, 0.12));
+}
+
+.nbcfc-cares__ogh-body::before {
+    content: "";
+    position: absolute;
+    inset-block-start: -1px;
+    inset-inline-start: 0;
+    width: 3rem;
+    height: 2px;
+    background: var(--nbcfc-primary, #458787);
+}
+
+@media (min-width: 900px) {
+    .nbcfc-cares__ogh-grid {
+        grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr);
+        gap: clamp(2.5rem, 6vw, 5rem);
+    }
+
+    .nbcfc-cares__ogh-body {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-block-start: 0;
+        padding-inline-start: clamp(2rem, 4vw, 3.5rem);
+        border-top: 0;
+        border-inline-start: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+    }
+
+    .nbcfc-cares__ogh-body::before {
+        inset-block-start: 0;
+        inset-inline-start: -1px;
+        width: 2px;
+        height: 3rem;
+    }
+}
+
+.nbcfc-cares__ogh-title {
+    margin: 0;
+    font-family: var(--font-display, 'Montserrat', sans-serif);
+    font-size: clamp(1.9rem, 4.5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--text-primary, #ffffff);
+    text-wrap: balance;
+    /* The heading sits on two lines because that is the design — it echoes the
+       stacked date beside it — and not because the viewport happened to be too
+       narrow. At 800/43.29px "Operation Giving Hope" needs 507.7px and the
+       column offers 507px, so the break was decided by seven tenths of a pixel
+       and flipped between one line and two as the capture path rounded
+       differently. Capping the measure in `em` makes the break deliberate and
+       identical at every width, and it scales with the clamp above: 11em
+       (476px at 43.29px) cannot fit the 507.7px string, while the longest
+       resulting line, "Giving Hope", needs 273px and always does. */
+    max-width: 11em;
+}
+
+.nbcfc-cares__ogh-text {
+    margin: 1rem 0 0;
+    max-width: 46ch;
+    font-size: clamp(1rem, 1.6vw, 1.1rem);
+    line-height: 1.7;
+    color: var(--text-secondary, rgba(255, 255, 255, 0.7));
+}
+
+.nbcfc-cares__ogh-action {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.85rem 1.25rem;
+    margin-top: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+/* Pill, uppercase, Montserrat — the page's button language, unchanged. The one
+   difference is the fill: --nbcfc-primary-dim rather than --nbcfc-primary.
+   White on --nbcfc-primary measures 4.11:1 and fails AA; on primary-dim it is
+   5.70:1 and passes. DESIGN.md §7, Do #1. */
+.nbcfc-cares__ogh-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 44px;
+    padding: 0.95rem 1.75rem;
+    border-radius: var(--radius-pill, 999px);
+    background: var(--nbcfc-primary-dim, #3a6f6f);
+    color: var(--nbcfc-on-primary, #ffffff);
+    font-family: var(--font-display, 'Montserrat', sans-serif);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 10px 24px rgba(58, 111, 111, 0.28);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
+}
+
+.nbcfc-cares__ogh-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px rgba(58, 111, 111, 0.4);
+}
+
+.nbcfc-cares__ogh-btn:active {
+    transform: translateY(0);
+    box-shadow: 0 8px 18px rgba(58, 111, 111, 0.3);
+}
+
+/* Focus is designed here, and it is the only place on this page where it is:
+   the two existing buttons carry no :focus-visible rule at all and fall back
+   to the browser's. 2px at 3px offset, per DESIGN.md §2 — 3:1 against the page
+   background in both themes. */
+.nbcfc-cares__ogh-btn:focus-visible {
+    outline: 2px solid var(--nbcfc-primary, #458787);
+    outline-offset: 3px;
+}
+
+.nbcfc-cares__ogh-btn svg {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    transition: transform 100ms ease-out;
+}
+
+.nbcfc-cares__ogh-btn:hover svg {
+    transform: translateX(3px);
+}
+
+/* Helper text beside the button, so it is --text-meta rather than
+   --text-tertiary: tertiary is documented as clearing AA on the page
+   background only marginally (4.44:1 in light), and meta is the token
+   DESIGN.md names for helper text. */
+.nbcfc-cares__ogh-note {
+    margin: 0;
+    font-size: 0.8rem;
+    line-height: 1.5;
+    color: var(--text-meta, rgba(255, 255, 255, 0.55));
+    max-width: 22ch;
+}
+
+/* ── Entrance ──
+   Armed by JavaScript, never by default. With the attribute absent — which is
+   the server-rendered state, and the state with JavaScript unavailable — every
+   rule below is inert and the band is simply visible. The client only sets
+   `ready` while the band is below the fold, and `in` when it arrives.
+
+   The transition is declared on the *revealed* state rather than on the base,
+   so arming is instant — it happens off-screen either way, and a fade-out the
+   visitor never sees cannot be a fade-out the visitor accidentally catches.
+   Only the arrival animates. Durations and easing are the motion spec's:
+   300ms, standard curve, 40ms stagger, done inside 400ms.
+
+   The reduced-motion block is a second belt: the attribute is never set when
+   the preference is reduce, and even if it were, nothing here would move. */
+.nbcfc-cares__ogh[data-reveal="ready"] .nbcfc-cares__ogh-date,
+.nbcfc-cares__ogh[data-reveal="ready"] .nbcfc-cares__ogh-body,
+.nbcfc-cares__ogh[data-reveal="ready"] .nbcfc-cares__ogh-action {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.nbcfc-cares__ogh[data-reveal="in"] .nbcfc-cares__ogh-date,
+.nbcfc-cares__ogh[data-reveal="in"] .nbcfc-cares__ogh-body,
+.nbcfc-cares__ogh[data-reveal="in"] .nbcfc-cares__ogh-action {
+    opacity: 1;
+    transform: translateY(0);
+    transition: opacity 300ms cubic-bezier(0.2, 0, 0, 1),
+        transform 300ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.nbcfc-cares__ogh[data-reveal="in"] .nbcfc-cares__ogh-body {
+    transition-delay: 40ms;
+}
+
+.nbcfc-cares__ogh[data-reveal="in"] .nbcfc-cares__ogh-action {
+    transition-delay: 80ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .nbcfc-cares__ogh-date,
+    .nbcfc-cares__ogh-body,
+    .nbcfc-cares__ogh-action {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+    }
+
+    .nbcfc-cares__ogh-btn:hover,
+    .nbcfc-cares__ogh-btn:active {
+        transform: none;
+    }
+
+    .nbcfc-cares__ogh-btn:hover svg {
+        transform: none;
+    }
+}

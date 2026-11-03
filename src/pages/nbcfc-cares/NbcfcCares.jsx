@@ -1,6 +1,6 @@
 'use client';
 
-import React from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import './NbcfcCares.css';
 
 const CARE_LINKS = [
@@ -51,7 +51,66 @@ const ACTION_LINKS = [
     },
 ];
 
+// Operation Giving Hope — Saturday 5 December 2026.
+//
+// Name, date and registration link are the client's. No time, venue, cost or
+// capacity was supplied, so none is invented: the date is stated as given and
+// the registration page — which is Church Center's, not ours — carries the
+// rest. Registration is deliberately not re-implemented here.
+const GIVING_HOPE = {
+    title: 'Operation Giving Hope',
+    weekday: 'Saturday',
+    day: '05',
+    month: 'December 2026',
+    date: '2026-12-05',
+    href: 'https://nbcfc.churchcenter.com/registrations/events/3990373',
+};
+
+// Reveal-on-scroll for the Operation Giving Hope band, and nothing else.
+//
+// Not the house `fadeUp` variant on purpose. That variant is seeded at
+// `opacity: 0` in the server-rendered HTML, so anywhere JavaScript does not
+// run the section it decorates is simply invisible — and this band carries a
+// date and a registration link. Here the server renders the band fully
+// visible; the client only *arms* it, and only while the band is still below
+// the fold. Arming something a visitor can already see would flash it out and
+// back in, so a band already in view is left alone. Under
+// `prefers-reduced-motion: reduce` it is never armed at all — the CSS then
+// has no hidden state to be in.
+//
+// Durations follow the motion spec: 300ms, standard easing, 40ms stagger.
+function useBelowFoldReveal() {
+    const ref = useRef(null);
+    const [state, setState] = useState('off');
+
+    useEffect(() => {
+        const node = ref.current;
+        if (!node) return;
+        if (typeof IntersectionObserver === 'undefined') return;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (node.getBoundingClientRect().top < window.innerHeight) return;
+
+        setState('ready');
+
+        const observer = new IntersectionObserver(
+            (entries) => {
+                if (entries.some((entry) => entry.isIntersecting)) {
+                    setState('in');
+                    observer.disconnect();
+                }
+            },
+            { rootMargin: '0px 0px -10% 0px' }
+        );
+        observer.observe(node);
+        return () => observer.disconnect();
+    }, []);
+
+    return [ref, state];
+}
+
 export default function NbcfcCares() {
+    const [givingHopeRef, givingHopeReveal] = useBelowFoldReveal();
+
     return (
         <div className="nbcfc-cares">
             {/* ── Hero: editorial split ── */}
@@ -171,6 +230,59 @@ export default function NbcfcCares() {
                                 </div>
                             </article>
                         ))}
+                    </div>
+                </div>
+            </section>
+
+            {/* ── Operation Giving Hope: date monument ── */}
+            {/* Sits between Stay Connected and the closing banner deliberately.
+                The event is what care leads to, not a gate in front of it, so
+                the prayer, pastoral and welfare paths keep the top of the page;
+                and "You are not alone" keeps the last word. */}
+            <section
+                id="giving-hope"
+                ref={givingHopeRef}
+                data-reveal={givingHopeReveal}
+                className="nbcfc-cares__ogh"
+                aria-labelledby="nbcfc-cares-ogh-title"
+            >
+                <div className="nbcfc-cares__container">
+                    <div className="nbcfc-cares__ogh-grid">
+                        {/* Whitespace-only text between flex items is not
+                            rendered, so these separators are invisible but
+                            leave the element's text content readable:
+                            "Saturday 05 December 2026". */}
+                        <time className="nbcfc-cares__ogh-date" dateTime={GIVING_HOPE.date}>
+                            <span className="nbcfc-cares__ogh-weekday">{GIVING_HOPE.weekday}</span>{' '}
+                            <span className="nbcfc-cares__ogh-day">{GIVING_HOPE.day}</span>{' '}
+                            <span className="nbcfc-cares__ogh-month">{GIVING_HOPE.month}</span>
+                        </time>
+
+                        <div className="nbcfc-cares__ogh-body">
+                            <h2 id="nbcfc-cares-ogh-title" className="nbcfc-cares__ogh-title">
+                                {GIVING_HOPE.title}
+                            </h2>
+                            <p className="nbcfc-cares__ogh-text">
+                                Our outreach on Saturday 5 December 2026 — registration is open now on Church Center.
+                            </p>
+                            <div className="nbcfc-cares__ogh-action">
+                                <a
+                                    href={GIVING_HOPE.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="nbcfc-cares__ogh-btn"
+                                    aria-describedby="nbcfc-cares-ogh-note"
+                                >
+                                    Register now
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                        <path d="M5 12h14M12 5l7 7-7 7" />
+                                    </svg>
+                                </a>
+                                <p id="nbcfc-cares-ogh-note" className="nbcfc-cares__ogh-note">
+                                    Opens Church Center in a new tab.
+                                </p>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </section>
