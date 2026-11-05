@@ -26,8 +26,8 @@ const FALLBACK_IMAGE = 'https://images.squarespace-cdn.com/content/66866fed2ede4
 // Church News video — schedule-aware.
 // Before the go-live time we show CHURCH_NEWS_VIDEO_NOW; from that moment
 // onward we switch to CHURCH_NEWS_VIDEO_LIVE (the current week's live video).
-const CHURCH_NEWS_VIDEO_NOW = 'https://youtu.be/OxeZUlyJFoY';
-const CHURCH_NEWS_VIDEO_LIVE = 'https://youtu.be/OxeZUlyJFoY';
+const CHURCH_NEWS_VIDEO_NOW = 'https://youtu.be/Ltl3wnuLrcY';
+const CHURCH_NEWS_VIDEO_LIVE = 'https://youtu.be/Ltl3wnuLrcY';
 // Sunday 28 September 2026, 7:00 AM SAST (UTC+2).
 const CHURCH_NEWS_GO_LIVE_AT = new Date('2026-09-28T05:00:00.000Z');
 // Thumbnail for Church News: leave empty to use YouTube thumbnail, or set to a custom image URL.
@@ -98,7 +98,7 @@ function getCalendarLinks(ev) {
   const formatUTC = (date) => {
     try {
       return date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
-    } catch (e) {
+    } catch {
       return '';
     }
   };
@@ -268,7 +268,7 @@ function EventsHero() {
         transition={heroContentTransition.transition}
       >
         <h1 className="events__hero-title">
-          What's Happening <span>at NBCFC</span>
+          What&rsquo;s Happening <span>at NBCFC</span>
         </h1>
         <p className="events__hero-subtitle">
           Discover upcoming events and gatherings at NBCFC where we come together to grow in faith and community.
@@ -397,7 +397,7 @@ function EventsChurchNews() {
           </span>
           <h3 className="events__news-coming-title">New Church News Update Coming Soon</h3>
           <p className="events__news-coming-text">
-            We're preparing this week's church news update. Check back soon for the latest highlights, upcoming events, and ministry moments from NBCFC.
+            We&rsquo;re preparing this week&rsquo;s church news update. Check back soon for the latest highlights, upcoming events, and ministry moments from NBCFC.
           </p>
         </div>
       )}
@@ -542,7 +542,7 @@ function EventsUpcoming() {
     <motion.section className="events__upcoming" variants={staggerContainer} initial="initial" whileInView="animate" viewport={{ once: true, margin: '-100px' }} aria-labelledby="upcoming-events-heading">
       <div className="events__upcoming-header">
         <div className="events__upcoming-heading-group">
-          <span className="events__upcoming-eyebrow-label">What's on</span>
+          <span className="events__upcoming-eyebrow-label">What&rsquo;s on</span>
           <h2 id="upcoming-events-heading" className="events__upcoming-heading">
             Upcoming Events
           </h2>
@@ -580,7 +580,7 @@ function EventsUpcoming() {
             <EmptyCalendarIcon />
           </div>
           <h3>No matching events found</h3>
-          <p>Try adjusting your search or category filter to find what you're looking for.</p>
+          <p>Try adjusting your search or category filter to find what you&rsquo;re looking for.</p>
         </div>
       ) : (
         <div className="events__grid">
@@ -933,7 +933,7 @@ function EventsCta() {
   return (
     <motion.section className="events__cta" variants={fadeInUp} initial="initial" whileInView="animate" viewport={{ once: true, margin: '-100px' }}>
       <div className="events__cta-content">
-        <h2 className="events__cta-title">Don't Miss Out</h2>
+        <h2 className="events__cta-title">Don&rsquo;t Miss Out</h2>
         <p className="events__cta-description">
           Stay connected with our community and never miss an important event or opportunity to grow.
         </p>
