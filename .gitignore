@@ -50,5 +50,8 @@ next-env.d.ts
 # local QC artefacts (screenshots, lighthouse reports)
 .qc/
 
+# third-party study captures — reference only, their artwork, not ours to store
+docs/verification/coh-marquee/*.jpeg
+
 # browser-agent capture output (screenshots, per-group artefacts)
 .opencode/browser/
