@@ -9,7 +9,7 @@
  * `true`  → the approved Christmas artwork replaces the video hero (DESIGN.md §10).
  * `false` → the cinematic video hero returns exactly as it shipped.
  */
-export const CHRISTMAS_HERO = true;
+export const CHRISTMAS_HERO = false;
 
 /**
  * Seasonal homepage surface (DESIGN.md §11).
@@ -24,7 +24,7 @@ export const CHRISTMAS_HERO = true;
  * Read by the scope wrapper and the header, so the scope and the chrome cannot
  * disagree.
  */
-export const SEASONAL_HOME = true;
+export const SEASONAL_HOME = false;
 
 /** Retired for the season. Preloaded only while the video hero is active. */
 export const HERO_VIDEO_SRC = '/hero-timeline.mp4?v=5';

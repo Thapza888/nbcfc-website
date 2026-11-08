@@ -406,7 +406,7 @@ Light mode shadows reduce alpha by half.
 5. **Don't** use the existing `--nbcfc-primary` (`#458787`) as text on `--bg-primary` (#121212); contrast is 3.01:1, fails AA at body size. Use `--nbcfc-primary-dim` on primary backgrounds only, paired with `--nbcfc-on-primary` text.
 6. **Don't** paginate the admin list above 50 rows. Larger pages require a server-side query, not in-memory filter, and the design contract does not govern query plans.
 7. **Don't** ship a wiped pledges count anywhere public (e.g., "× pledges from × families"). Consequence: a sparse barometer in week one reads as failed-the-launched-not-the-project.
-8. **Don't** add a third display face without a named job for it. The repo already loads Bebas_Neue and Inter unused. One exception is on record: `Playfair Display` 600 is loaded for the homepage service-times strip, because the hero's poster face (`WelcomeChristmas`) cannot be served (§10.1) and the strip sits directly under it. One weight, latin subset, `swap` — not a family licence to add a third typeface per section.
+8. **Don't** add a third display face without a named job for it. The repo already loads Bebas_Neue and Inter unused. One exception was on record: `Playfair Display` 600, loaded for the homepage service-times strip because the hero's poster face (`WelcomeChristmas`) cannot be served (§10.1). **That exception is closed.** The poster is retired, the strip is back in Montserrat, and the face was deleted from `fonts.ts` rather than left in the root class with no rule pointing at it. There are no open exceptions.
 9. **Don't** set seasonal text in `--nbcfc-primary-dim` on the hero wall — it measures **3.68:1** against `--seasonal-wall-1`, below the 4.5:1 AA floor. The retired ramp's base stop `#D3BDA6` was worse (oxblood 4.22:1, teal 3.15:1). Per §10.4 no text sits on the wall at all; the plate carries it.
 
 ---
@@ -537,6 +537,12 @@ preload exactly as before.
 `false` and the video hero returns byte-for-byte, because the original branch was
 left intact rather than rewritten. A seasonal surface that cannot be switched
 off in one line is a seasonal surface that never gets switched off.
+
+**Status, 2026-11-08: off.** `CHRISTMAS_HERO = false`, so `/` renders the video
+hero and the artwork is retired rather than deleted — the files remain in
+`public/images/hero-christmas/` and the branch remains in `Hero.jsx`. Flipping
+the flag back to `true` restores this section exactly. Nothing else was touched
+to turn it off.
 
 ### 10.1 Why the headline is pixels and the address is text
 
@@ -977,6 +983,18 @@ ServiceTimesStrip "Plan your visit" pill is gone from the JSX (11.3).
 **The before-picture** (measured this session, dark mode; the state
 `SEASONAL_HOME = false` must reproduce exactly).
 
+**Status, 2026-11-08: off.** `SEASONAL_HOME = false` and `CHRISTMAS_HERO = false`
+together return `/` to that before-picture: no scope wrapper, no seasonal class
+on bar or drawer, the teal `Give` fill and the white logo back, the fixed widgets
+teal again, the video hero in place of the artwork. The palette and every scoped
+rule still ship — inert, because nothing on `/` emits the class. Measured live:
+header `rgba(10,10,10,0.45)`, `--nbcfc-primary #458787`, `.seasonal-scope` absent,
+video `360 × 585` at 375 and playing.
+The one seasonal leftover that survived the flag flip — the ServiceTimesStrip
+`__times` face (11.3), which its selector never tied to the flag — is now gone
+too: the strip is Montserrat 700 / `0.15em` again, and `Playfair Display` is no
+longer loaded at all. Nothing seasonal remains in the served output.
+
 | Band | Background today | Text today |
 |---|---|---|
 | ServiceTimesStrip | `#0D1117` | `#FFFFFF` |
@@ -1155,6 +1173,15 @@ Didone stand-in rather than sitting in a flat geometric sans under a high-contra
 serif. `__address` stays Montserrat 500 — that *is* the poster's own supporting
 face, the one that sets "CHRISTMAS AT NBCFC" and "ISAIAH 9:6". One added weight,
 latin subset, `display: swap`; §7 don't #8 records it as a named exception.
+
+**Type, 2026-11-08: reverted.** The direction was withdrawn with the poster. The
+strip is Montserrat 700 / `0.15em` at `0.95rem` (`0.85rem` and `0.12em` ≤768,
+`0.06em` ≤480) — the exact pre-season values, not a re-invention. The paragraph
+above is kept as the record of why the serif existed; the exception in §7 don't
+#8 is closed, and `playfairDisplay` is deleted from `src/app/lib/fonts.ts` so the
+face stops loading on every route. Measured after: `font-family: Montserrat,
+sans-serif`, `700`, `15.2px`, `2.28px` tracking at 1280; `13.6px` / `0.816px` at
+375; no `Playfair Display` face in `document.fonts`.
 
 #### WhatsHappening · homepage-only
 

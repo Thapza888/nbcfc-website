@@ -110,16 +110,23 @@ The project now runs on Next.js development server:
 
 ## Christmas hero — seasonal surface
 
-The homepage hero ships the approved Christmas artwork for the 2026 season in
-place of the cinematic video. It is one surface: the homepage `<Hero>`. No other
-route's output changes.
+While the seasonal flag is on, the homepage hero ships the approved Christmas
+artwork in place of the cinematic video. It is one surface: the homepage
+`<Hero>`. No other route's output changes.
+
+**Status: off.** `CHRISTMAS_HERO` and `SEASONAL_HOME` are `false`, so the video
+hero is live and the artwork is retired, not deleted. Turn them on to restore the
+2026 Christmas surface exactly.
 
 ### Reverting
 
 `src/components/Hero/heroVariant.ts` holds the single switch:
 
-- `CHRISTMAS_HERO = true` → the Christmas artwork (currently live).
-- `CHRISTMAS_HERO = false` → the video hero returns exactly as it shipped before.
+- `CHRISTMAS_HERO = true` → the Christmas artwork.
+- `CHRISTMAS_HERO = false` → the video hero, as it shipped before (current).
+- `SEASONAL_HOME` is the second switch: it dresses the rest of `/` in the same
+  palette. Leave it matched to `CHRISTMAS_HERO`; a cream bar over a dark video
+  hero is two surfaces arguing.
 
 The video branch in `Hero.jsx` was left intact rather than rewritten, so the flip
 is a genuine one-line revert. `src/app/layout.tsx` imports the same flag, so the
