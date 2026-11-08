@@ -40,17 +40,15 @@
 .service-times-strip__times {
   display: inline-flex;
   align-items: center;
-  /* The poster's own face for "HE WILL BE CALLED" is `WelcomeChristmas`, which
-     lives in the approved PSD and cannot be served (DESIGN.md §10.1). The
-     display serif is the nearest available stand-in; the strip then speaks in
-     the same register as the line above it. The address below stays Montserrat,
-     which is the face the poster actually uses for "CHRISTMAS AT NBCFC" and
-     "ISAIAH 9:6". */
-  font-family: var(--font-display-serif), 'Playfair Display', Georgia, serif;
-  font-size: 1.05rem;
-  font-weight: 600;
+  /* The church's own face. The season once set this line in the display serif
+     to match the Christmas poster's `WelcomeChristmas`; the poster is retired,
+     so the strip speaks in Montserrat again, at the weight and tracking the
+     strip was designed with. */
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
   color: var(--text-primary, #ffffff);
-  letter-spacing: 0.04em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
 }
 
@@ -91,8 +89,8 @@ html.dark .service-times-strip,
   }
 
   .service-times-strip__times {
-    font-size: 0.95rem;
-    letter-spacing: 0.03em;
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
   }
   
   .service-times-strip__address {
@@ -130,8 +128,8 @@ html.dark .service-times-strip,
   }
 
   .service-times-strip__times {
-    font-size: 0.95rem;
-    letter-spacing: 0.03em;
+    font-size: 0.85rem;
+    letter-spacing: 0.06em;
     overflow-wrap: break-word;
     word-break: break-word;
     text-align: center;
