@@ -9,6 +9,8 @@ in one place and re-editing copy never breaks the layout.
 | --- | --- |
 | `biblical-framework-wealth.html` | Guide 01 — A Biblical Framework for Wealth. Edit copy and layout here. |
 | `covenant-keys-out-of-debt.html` | Guide 02 — 10 Covenant Keys to Come Out of Debt. Same skeleton, adds `.epigraph` (sermon opening quote), `.strip` (testimony timeline), `.keys` (ten-key ledger), `.tac` (five tactics), `.decree`. |
+| `architecture-of-favor.html` | Guide 11 — The Architecture of Favor. Cover + three teaching pages + Talk/Prayer. |
+| `wisdom-that-leads-to-wealth.html` | Guide 12 — Wisdom That Leads to Wealth. Part I, then the sermon's five principles split 01 on page 2 and 02–04 on page 3, 05 + practical + Talk + Prayer on page 4. Adds no new components: `.epigraph`, `.block`, `.pull`, `.panel`, `.keys`, `.act`, `.q`, `.prayer`. |
 | `build.sh` | Renders the HTML to A4 PDF via headless Chrome. |
 | `series-card-image.html` | The resources-card image (1920x1080). |
 | `build-card.sh` | Renders that HTML to PNG, downsampled from a 2x render. |

@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<title>Wisdom That Leads to Wealth — Discussion Guide</title>
+<meta name="author" content="New Beginnings Christian Family Church">
+<meta name="description" content="Faith, Money, Legacy — a discussion guide on handling money God's way. Five principles: a budget with a mission, debt paid off for good, the right circle, saving and investing, and generosity.">
+<meta name="keywords" content="NBCFC, discussion guide, faith, money, legacy, wealth, budget, debt, saving, generosity">
+<style>
+/* ============================================================
+   NBCFC DISCUSSION GUIDE — print system  ·  4-page format
+   Brand: #458787 (primary teal) · #5d9c7e (secondary green) · #3a6f6f (accent)
+   Type:  Montserrat (display) · Poppins (text)
+   Page:  A4 · 210 x 297 mm
+   ============================================================ */
+
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-400.ttf') format('truetype');font-weight:400;font-display:block}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-500.ttf') format('truetype');font-weight:500;font-display:block}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-600.ttf') format('truetype');font-weight:600;font-display:block}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-700.ttf') format('truetype');font-weight:700;font-display:block}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-800.ttf') format('truetype');font-weight:800;font-display:block}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-900.ttf') format('truetype');font-weight:900;font-display:block}
+@font-face{font-family:'Poppins';src:url('./fonts/Poppins-300.ttf') format('truetype');font-weight:300;font-display:block}
+@font-face{font-family:'Poppins';src:url('./fonts/Poppins-400.ttf') format('truetype');font-weight:400;font-display:block}
+@font-face{font-family:'Poppins';src:url('./fonts/Poppins-500.ttf') format('truetype');font-weight:500;font-display:block}
+@font-face{font-family:'Poppins';src:url('./fonts/Poppins-600.ttf') format('truetype');font-weight:600;font-display:block}
+@font-face{font-family:'Poppins';src:url('./fonts/Poppins-700.ttf') format('truetype');font-weight:700;font-display:block}
+
+:root{
+  --teal:#458787;
+  --teal-deep:#356b6b;
+  --accent:#3a6f6f;
+  --green:#5d9c7e;
+  --teal-light:#8bb8b8;
+  --teal-wash:#eef4f4;
+  --paper:#ffffff;
+  --ink:#122a2a;
+  --ink-soft:#3c5a5a;
+  --ink-mute:#6f8787;
+  --hair:rgba(69,135,135,.24);
+  --hair-soft:rgba(69,135,135,.13);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+@page{size:A4;margin:0}
+
+html,body{
+  background:#8f8f8f;
+  font-family:'Poppins',sans-serif;
+  color:var(--ink);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  text-rendering:geometricPrecision;font-kerning:normal;
+}
+
+.page{
+  position:relative;width:210mm;height:297mm;
+  background:var(--paper);overflow:hidden;
+  page-break-after:always;break-after:page;
+  margin:0 auto 8mm;
+}
+.page:last-child{page-break-after:auto;break-after:auto;margin-bottom:0}
+@media print{html,body{background:#fff}.page{margin:0}}
+
+/* ══════════════════════════ COVER ══════════════════════════ */
+.cover{background:var(--teal);color:#fff;position:relative;overflow:hidden}
+.cover__grid{
+  position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 15mm),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 15mm);
+}
+.cover__glow{
+  position:absolute;left:-20%;bottom:-34%;width:130%;height:80%;
+  background:radial-gradient(ellipse at 32% 100%,rgba(255,255,255,.17) 0%,rgba(255,255,255,0) 64%);
+}
+.cover__shade{
+  position:absolute;inset:0;
+  background:linear-gradient(178deg,rgba(18,54,54,.34) 0%,rgba(18,54,54,0) 32%,rgba(18,54,54,0) 58%,rgba(18,54,54,.44) 100%);
+}
+.cover__arc,.cover__arc2,.cover__arc3{position:absolute;border-radius:50%;pointer-events:none}
+.cover__arc{right:-56mm;top:-48mm;width:186mm;height:186mm;border:1px solid rgba(255,255,255,.15)}
+.cover__arc2{right:-28mm;top:-20mm;width:186mm;height:186mm;border:1px solid rgba(255,255,255,.10)}
+.cover__arc3{right:0mm;top:8mm;width:186mm;height:186mm;border:1px solid rgba(255,255,255,.065)}
+
+.cover__inner{
+  position:relative;z-index:3;height:100%;
+  padding:15mm 16mm 13mm;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.cover__top{display:flex;align-items:flex-start;justify-content:space-between;gap:8mm}
+.cover__lock{display:flex;align-items:center;gap:3.6mm}
+.cover__flame{height:16mm;width:auto;display:block}
+.cover__church{
+  font-family:'Montserrat',sans-serif;
+  font-size:6.5pt;font-weight:600;letter-spacing:.20em;text-transform:uppercase;
+  line-height:1.8;color:rgba(255,255,255,.86);
+}
+.cover__church b{font-weight:800;color:#fff}
+.cover__tag{
+  text-align:right;font-family:'Montserrat',sans-serif;
+  font-size:7pt;font-weight:700;letter-spacing:.34em;text-transform:uppercase;
+  color:rgba(255,255,255,.9);padding-top:1.6mm;white-space:nowrap;
+}
+.cover__mid{display:flex;flex-direction:column;padding-bottom:2mm}
+.cover__series{
+  align-self:flex-start;
+  display:inline-flex;align-items:center;gap:4.2mm;
+  font-family:'Montserrat',sans-serif;
+  font-size:7.4pt;font-weight:600;letter-spacing:.30em;text-transform:uppercase;
+  color:#fff;border:1px solid rgba(255,255,255,.42);
+  border-radius:999px;padding:1.9mm 5.6mm 1.7mm;margin-bottom:8mm;
+}
+.cover__series .lbl{font-weight:800;letter-spacing:.34em;color:rgba(255,255,255,.58)}
+.cover__series .sep{flex:0 0 auto;display:block;width:1px;height:3.6mm;background:rgba(255,255,255,.38)}
+.cover__num{
+  font-family:'Montserrat',sans-serif;
+  font-weight:900;font-size:54pt;line-height:.82;letter-spacing:-.045em;
+  color:rgba(255,255,255,.96);margin-bottom:4.5mm;
+}
+.cover__title{
+  font-family:'Montserrat',sans-serif;
+  font-weight:900;font-size:35pt;line-height:1.0;
+  letter-spacing:-.024em;text-transform:uppercase;color:#fff;max-width:158mm;
+}
+.cover__title span{display:block}
+.cover__title .l2{color:rgba(255,255,255,.85)}
+.cover__rule{width:36mm;height:2.8pt;background:#fff;margin:9mm 0 6.5mm;opacity:.94}
+.cover__key{
+  font-family:'Montserrat',sans-serif;
+  font-size:10pt;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:#fff;
+}
+.cover__keysub{
+  font-family:'Poppins',sans-serif;
+  font-size:9.4pt;font-weight:300;letter-spacing:.05em;
+  color:rgba(255,255,255,.76);margin-top:3mm;
+}
+.cover__toc{margin-top:11mm;padding-top:6mm;border-top:1px solid rgba(255,255,255,.32)}
+.cover__toc h4{
+  font-family:'Montserrat',sans-serif;
+  font-size:6.4pt;font-weight:700;letter-spacing:.30em;text-transform:uppercase;
+  color:rgba(255,255,255,.72);margin-bottom:4mm;
+}
+.cover__toc ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:3.2mm 10mm}
+.cover__toc li{
+  display:flex;gap:3.4mm;align-items:baseline;
+  font-family:'Poppins',sans-serif;font-size:9pt;font-weight:400;color:rgba(255,255,255,.94);
+}
+.cover__toc li i{
+  font-family:'Montserrat',sans-serif;font-style:normal;
+  font-size:7pt;font-weight:800;letter-spacing:.06em;color:rgba(255,255,255,.68);
+}
+.cover__foot{
+  border-top:1px solid rgba(255,255,255,.30);padding-top:5.4mm;
+  display:grid;grid-template-columns:1.2fr 1.3fr .8fr;gap:6mm;
+}
+.cover__foot div{font-size:6.8pt;line-height:1.75;color:rgba(255,255,255,.86);letter-spacing:.03em}
+.cover__foot h4{
+  font-family:'Montserrat',sans-serif;
+  font-size:6.3pt;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+  color:#fff;margin-bottom:2mm;
+}
+.cover__foot .r{text-align:right}
+
+/* ═══════════════════════ CONTENT PAGES ═══════════════════════ */
+.sheet{height:297mm;padding:13mm 15mm 11mm;display:flex;flex-direction:column;background:var(--paper)}
+
+.rh{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6mm;
+  padding-bottom:3.2mm;border-bottom:1px solid var(--hair);margin-bottom:6.5mm;
+}
+.rh__l{display:flex;align-items:center;gap:2.8mm}
+.rh__mark{width:2.6mm;height:2.6mm;background:var(--teal);display:block}
+.rh__series{
+  font-family:'Montserrat',sans-serif;
+  font-size:7pt;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--teal);
+}
+.rh__r{
+  font-family:'Poppins',sans-serif;
+  font-size:7pt;font-weight:400;letter-spacing:.10em;text-transform:uppercase;color:var(--ink-mute);
+}
+.pf{
+  flex:0 0 auto;margin-top:auto;padding-top:3.6mm;border-top:1px solid var(--hair);
+  display:flex;align-items:center;justify-content:space-between;gap:6mm;
+}
+.pf span{
+  font-family:'Montserrat',sans-serif;
+  font-size:6.2pt;font-weight:600;letter-spacing:.20em;text-transform:uppercase;color:var(--ink-mute);
+}
+.pf .pf__pg{color:var(--teal);font-weight:700;letter-spacing:.14em}
+
+.body{
+  flex:1 1 auto;min-height:0;padding-bottom:5mm;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.grp{flex:0 0 auto}
+.grp + .grp .eyebrow{margin-top:1.5mm}
+.body > .grp:last-child{margin-bottom:3mm}
+
+.eyebrow{
+  display:flex;align-items:center;gap:3mm;
+  font-family:'Montserrat',sans-serif;
+  font-size:7.2pt;font-weight:700;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:3.6mm;
+}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--hair)}
+
+h1.pt{
+  font-family:'Montserrat',sans-serif;
+  font-size:22pt;font-weight:900;line-height:1.06;letter-spacing:-.018em;
+  color:var(--ink);text-transform:uppercase;margin-bottom:4mm;
+}
+h1.pt em{font-style:normal;color:var(--teal)}
+h2.sh{
+  font-family:'Montserrat',sans-serif;
+  font-size:15.5pt;font-weight:800;line-height:1.16;letter-spacing:-.008em;
+  color:var(--ink);text-transform:uppercase;margin-bottom:4mm;
+}
+.lede{
+  font-family:'Poppins',sans-serif;
+  font-size:11.6pt;font-weight:300;line-height:1.54;color:var(--ink-soft);
+  padding-left:4.6mm;border-left:2.2pt solid var(--teal-light);margin-bottom:5mm;
+}
+
+p{font-size:10.6pt;line-height:1.68;color:var(--ink-soft);font-weight:400;margin-bottom:3.4mm}
+p:last-child{margin-bottom:0}
+p strong{font-weight:600;color:var(--ink)}
+
+.epigraph{
+  border-left:2.2pt solid var(--teal-light);padding-left:5mm;margin-bottom:1mm;
+}
+.epigraph p{
+  font-family:'Poppins',sans-serif;font-style:italic;font-weight:300;
+  font-size:10.4pt;line-height:1.58;color:var(--accent);margin:0;
+}
+.epigraph__src{
+  font-family:'Montserrat',sans-serif;font-size:6.6pt;font-weight:700;
+  letter-spacing:.26em;text-transform:uppercase;color:var(--ink-mute);margin-top:2.6mm;
+}
+
+.pull{
+  background:var(--teal-wash);border-left:3pt solid var(--teal);
+  padding:4.8mm 6mm;margin:0;
+}
+.pull__q{font-family:'Poppins',sans-serif;font-size:11.2pt;font-weight:300;line-height:1.56;color:var(--accent)}
+.pull__src{
+  font-family:'Montserrat',sans-serif;
+  font-size:7pt;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--teal);margin-top:2.6mm;
+}
+
+.block{display:flex;gap:4.6mm;margin-bottom:3mm;break-inside:avoid}
+.block:last-child{margin-bottom:0}
+.block__n{
+  flex:0 0 auto;width:8.6mm;height:8.6mm;border:1.4pt solid var(--teal);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Montserrat',sans-serif;font-size:9.6pt;font-weight:800;color:var(--teal);line-height:1;
+}
+.block__n--fill{background:var(--teal);color:#fff;border-color:var(--teal)}
+.block__body{flex:1;min-width:0}
+.block__t{
+  font-family:'Montserrat',sans-serif;
+  font-size:11.4pt;font-weight:800;line-height:1.24;letter-spacing:-.006em;
+  color:var(--ink);margin-bottom:1.6mm;
+}
+.block__ref{
+  display:block;font-family:'Montserrat',sans-serif;
+  font-size:7.2pt;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:2.2mm;
+}
+.block__body p{font-size:10.4pt;line-height:1.64;margin-bottom:1.8mm}
+
+ul.dash{list-style:none;margin:2.4mm 0 2.6mm}
+ul.dash li{
+  position:relative;padding-left:6.2mm;
+  font-size:10.4pt;line-height:1.6;color:var(--ink-soft);margin-bottom:1.6mm;
+}
+ul.dash li::before{
+  content:"";position:absolute;left:.4mm;top:2.8mm;width:3.4mm;height:1.3pt;background:var(--teal);
+}
+
+.callout{background:var(--teal);color:#fff;padding:4.4mm 6.2mm;margin-top:4mm}
+.callout p{color:rgba(255,255,255,.96);font-family:'Poppins',sans-serif;font-size:10.6pt;font-weight:400;line-height:1.6;margin:0}
+
+.panel{border:1px solid var(--hair);background:#fbfcfc;padding:4mm 5.4mm 3.8mm;margin:0}
+.panel__t{
+  font-family:'Montserrat',sans-serif;
+  font-size:8pt;font-weight:800;letter-spacing:.17em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:3.2mm;
+}
+.panel__grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm 7mm}
+.panel__item{display:flex;align-items:flex-start;gap:2.8mm;font-size:10.2pt;line-height:1.44;color:var(--ink-soft)}
+.panel__box{flex:0 0 auto;width:3.2mm;height:3.2mm;border:1.2pt solid var(--teal);margin-top:1.1mm}
+
+/* ── favor is / is not contrast ── */
+.tac{display:flex;gap:7mm}
+.tac__col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;gap:2.8mm}
+.tac__i{display:flex;align-items:flex-start;gap:2.8mm;break-inside:avoid}
+.tac__box{flex:0 0 auto;width:3.2mm;height:3.2mm;border:1.2pt solid var(--teal);margin-top:1.2mm}
+.tac__b{flex:1;min-width:0}
+.tac__n{
+  display:block;font-family:'Montserrat',sans-serif;
+  font-size:8.2pt;font-weight:800;letter-spacing:.02em;color:var(--ink);
+  line-height:1.25;margin-bottom:.6mm;
+}
+.tac__x{display:block;font-size:9pt;line-height:1.4;color:var(--ink-soft)}
+.tac__note{
+  margin-top:4.5mm;padding-top:3.2mm;border-top:1px solid var(--hair-soft);
+  font-family:'Poppins',sans-serif;font-size:9.4pt;font-weight:400;line-height:1.5;
+  color:var(--accent);
+}
+
+/* ── ten benefits ledger ── */
+.keys{margin-top:1mm}
+.key{display:flex;gap:3.6mm;padding:2.85mm 0;border-bottom:1px solid var(--hair-soft);break-inside:avoid}
+.key:last-child{border-bottom:0;padding-bottom:0}
+.key__n{
+  flex:0 0 auto;width:6.4mm;
+  font-family:'Montserrat',sans-serif;font-size:8.4pt;font-weight:800;
+  letter-spacing:.02em;color:var(--teal);line-height:1.5;
+}
+.key__b{flex:1;min-width:0}
+.key__t{
+  font-family:'Montserrat',sans-serif;font-size:9.7pt;font-weight:800;
+  line-height:1.22;color:var(--ink);letter-spacing:-.004em;
+}
+.key__ref{
+  font-family:'Montserrat',sans-serif;font-style:normal;font-size:8pt;font-weight:500;
+  letter-spacing:.01em;color:var(--teal);margin-left:1.5mm;
+}
+.key__x{
+  font-family:'Poppins',sans-serif;font-size:9pt;font-weight:400;
+  line-height:1.44;color:var(--ink-soft);margin-top:.9mm;
+}
+
+.act{display:flex;gap:4.6mm;padding:2.15mm 0;border-bottom:1px solid var(--hair-soft);break-inside:avoid}
+.act:last-child{border-bottom:0;padding-bottom:0}
+.act__n{
+  flex:0 0 auto;width:8.2mm;height:8.2mm;background:var(--teal);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Montserrat',sans-serif;font-size:9.4pt;font-weight:800;line-height:1;
+}
+.act__t{font-family:'Montserrat',sans-serif;font-size:10.6pt;font-weight:800;color:var(--ink);margin-bottom:1.2mm;line-height:1.24}
+.act__b{font-size:9.8pt;line-height:1.5;color:var(--ink-soft)}
+
+.q{display:flex;gap:4.6mm;padding-top:1.8mm;break-inside:avoid}
+.q__n{
+  flex:0 0 auto;width:7.2mm;height:7.2mm;border-radius:50%;border:1.4pt solid var(--teal);
+  color:var(--teal);display:flex;align-items:center;justify-content:center;
+  font-family:'Montserrat',sans-serif;font-size:8.6pt;font-weight:800;line-height:1;
+}
+.q__b{flex:1;min-width:0}
+.q__t{font-family:'Poppins',sans-serif;font-size:10.2pt;font-weight:500;line-height:1.5;color:var(--ink)}
+
+.prayer{background:var(--teal-wash);border-top:2.6pt solid var(--teal);padding:5mm 6.4mm}
+.prayer p{font-family:'Poppins',sans-serif;font-size:10.2pt;font-weight:300;line-height:1.66;color:var(--accent);margin-bottom:2.6mm}
+.prayer p:last-child{margin-bottom:0}
+.prayer .amen{
+  font-family:'Montserrat',sans-serif;font-size:7.8pt;font-weight:700;
+  letter-spacing:.28em;text-transform:uppercase;color:var(--teal);margin-top:3.2mm;
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════ 01 — COVER ══════════════════════════ -->
+<section class="page cover">
+  <div class="cover__grid"></div>
+  <div class="cover__arc"></div><div class="cover__arc2"></div><div class="cover__arc3"></div>
+  <div class="cover__glow"></div><div class="cover__shade"></div>
+
+  <div class="cover__inner">
+
+    <div class="cover__top">
+      <div class="cover__lock">
+        <img class="cover__flame" src="./nbcfc-mark-white.png" alt="">
+        <div class="cover__church">
+          <b>New Beginnings</b><br>Christian Family Church
+        </div>
+      </div>
+      <div class="cover__tag">Discussion Guide</div>
+    </div>
+
+    <div class="cover__mid">
+      <div class="cover__series">
+        <span class="lbl">Series</span><span class="sep"></span><span>Faith, Money, Legacy</span>
+      </div>
+
+      <div class="cover__num">12</div>
+
+      <h1 class="cover__title">
+        <span>Wisdom That</span>
+        <span class="l2">Leads to Wealth</span>
+      </h1>
+
+      <div class="cover__rule"></div>
+      <div class="cover__key">Proverbs 21:20 &nbsp;&middot;&nbsp; TLB</div>
+      <div class="cover__keysub">It is easy to make money. It is not easy to keep it.</div>
+
+      <div class="cover__toc">
+        <h4>In This Guide</h4>
+        <ol>
+          <li><i>01</i> Part I &middot; Why Money Matters</li>
+          <li><i>02</i> Principle 01 &middot; Get on a Budget</li>
+          <li><i>03</i> Principle 02 &middot; Get Out of Debt</li>
+          <li><i>04</i> Principles 03&ndash;04 &middot; Circle &amp; Savings</li>
+          <li><i>05</i> Principle 05 &middot; Give Generously</li>
+          <li><i>06</i> Make It Practical &middot; Talk &middot; Prayer</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="cover__foot">
+      <div><h4>Sunday Services</h4>8:30 AM &middot; 10:30 AM<br>5:00 PM</div>
+      <div><h4>Find Us</h4>5 Huckleberry Road<br>Freeway Park, Boksburg</div>
+      <div class="r"><h4>Online</h4>nbcfc.co.za</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════ 02 — WHY MONEY MATTERS + PRINCIPLE 01 ═══════════════ -->
+<section class="page">
+  <div class="sheet">
+    <header class="rh">
+      <div class="rh__l"><span class="rh__mark"></span><span class="rh__series">Faith, Money, Legacy Series</span></div>
+      <div class="rh__r">Part I &middot; Why Money Matters</div>
+    </header>
+
+    <div class="body">
+      <div class="grp">
+        <div class="epigraph">
+          <p>&ldquo;Money is not evil &mdash; it is the love of it that is evil. There are over 2,000 scriptures that speak about money, so it must matter to God how we handle finances.&rdquo;</p>
+          <div class="epigraph__src">Sermon Introduction</div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="eyebrow" style="margin-top:4.5mm">Part I &middot; Why Money Matters</div>
+        <h1 class="pt">God&rsquo;s Way <em>Works</em></h1>
+        <p class="lede">For too long we have followed the world&rsquo;s way with our money. It is time to follow God&rsquo;s way with our money.</p>
+        <p>When you follow God&rsquo;s way of handling money, you get God-kind of results in your finances. Why? Because God&rsquo;s way works.</p>
+        <p>What follows is a gameplan for your money &mdash; guaranteed to give you results if you do these principles consistently over time. They are easy to understand and tough to do.</p>
+      </div>
+
+      <div class="grp">
+        <div class="pull">
+          <div class="pull__q">If you have made mistakes with money, don&rsquo;t condemn yourself. It just means you are older than 12.</div>
+          <div class="pull__src">Why Money Matters</div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="eyebrow">Principle 01</div>
+        <h2 class="sh">Get on a Budget</h2>
+        <span class="block__ref" style="margin-bottom:2.4mm">Luke 14:28&ndash;32 &middot; NIV</span>
+        <p>Write it down <strong>before</strong> you get paid, not after you get paid. Every rand must have a mission. Praying for money is not a strategy &mdash; you need to apply financial principles that attract money.</p>
+
+        <div class="block">
+          <div class="block__n block__n--fill">1</div>
+          <div class="block__body">
+            <div class="block__t">A budget is faith in action.</div>
+            <p>Many Christians don&rsquo;t want to budget because they don&rsquo;t see it as faith. But it is faith in action: you are telling your money where it must go and what it must accomplish, instead of wondering where it went.</p>
+          </div>
+        </div>
+
+        <div class="block">
+          <div class="block__n block__n--fill">2</div>
+          <div class="block__body">
+            <div class="block__t">Aim at something.</div>
+            <p>If you aim at nothing, you will hit it every time (Zig Ziglar). If you are still asking at the end of every month, &ldquo;where did all my money go?&rdquo;, you are in financial trouble.</p>
+          </div>
+        </div>
+
+        <div class="panel" style="margin-top:3.4mm">
+          <div class="panel__t">Do this</div>
+          <div class="panel__grid">
+            <div class="panel__item"><span class="panel__box"></span><div>Use the budgeting tool on our website (Resources, then Budget tools) and take one night this week to complete it.</div></div>
+            <div class="panel__item"><span class="panel__box"></span><div>Then follow the gameplan next month. If the R5&nbsp;000 entertainment line is gone in the first week, the rest of the month you are chilling at home or fasting for 21 days &mdash; that is how serious a budget has to be.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="pf">
+      <span>New Beginnings Christian Family Church</span>
+      <span class="pf__pg">Page 02 / 04</span>
+    </footer>
+  </div>
+</section>
+
+<!-- ═══════════════ 03 — PRINCIPLES 02–04 ═══════════════ -->
+<section class="page">
+  <div class="sheet">
+    <header class="rh">
+      <div class="rh__l"><span class="rh__mark"></span><span class="rh__series">Faith, Money, Legacy Series</span></div>
+      <div class="rh__r">Principles 02&ndash;04</div>
+    </header>
+
+    <div class="body">
+      <div class="grp">
+        <div class="eyebrow">Principle 02</div>
+        <h2 class="sh">Get Out &mdash; and Stay Out &mdash; of Debt</h2>
+        <span class="block__ref" style="margin-bottom:2.4mm">Proverbs 22:7 (NIV) &nbsp;&middot;&nbsp; Deuteronomy 28:12 (NKJV)</span>
+        <p>We are not called to be the borrowers. We are not called to be at the bottom. We are called to be the ones lending to many nations, and we are called to stay on top.</p>
+
+        <div class="panel">
+          <div class="panel__t">The snowball &mdash; how to get out of debt</div>
+          <div class="act" style="border-bottom:1px solid var(--hair-soft);padding:1.5mm 0">
+            <div class="act__n">1</div>
+            <div><div class="act__t">List your debts from smallest to biggest.</div></div>
+          </div>
+          <div class="act" style="border-bottom:1px solid var(--hair-soft);padding:1.5mm 0">
+            <div class="act__n">2</div>
+            <div><div class="act__t">Put every extra rand on the smallest debt.</div>
+              <div class="act__b">A R10,000 clothing account paying R200 a month gets an extra R200 &mdash; R400 in total.</div></div>
+          </div>
+          <div class="act" style="border-bottom:1px solid var(--hair-soft);padding:1.5mm 0">
+            <div class="act__n">3</div>
+            <div><div class="act__t">When it clears, roll the payment onto the next.</div>
+              <div class="act__b">The R400 goes onto the credit card with the R600 already there &mdash; now you pay R1,000.</div></div>
+          </div>
+          <div class="act" style="padding:1.5mm 0">
+            <div class="act__n">4</div>
+            <div><div class="act__t">Repeat until every debt is paid. Then stay out of debt.</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="eyebrow">Principle 03</div>
+        <h2 class="sh">Build Quality Relationships</h2>
+        <span class="block__ref" style="margin-bottom:2.4mm">1 Corinthians 15:33 &middot; NIV</span>
+        <p>Relationships are the greatest source of wealth you will ever have &mdash; you can have lots of money and, with no meaningful relationships, still be broke. Your income will be directly related to who you hang around with, so choose your circle wisely. Join a small group at NBCFC: there you learn to live in freedom, grow spiritually and build meaningful relationships.</p>
+      </div>
+
+      <div class="grp">
+        <div class="eyebrow">Principle 04</div>
+        <h2 class="sh">Save and Invest</h2>
+        <span class="block__ref" style="margin-bottom:2.4mm">Proverbs 21:20 &middot; TLB</span>
+        <p>It is very easy to make money; it is not easy keeping it. Save for three basic things.</p>
+
+        <div class="keys">
+          <div class="key">
+            <div class="key__n">01</div>
+            <div class="key__b">
+              <div class="key__t">An emergency fund<span class="key__ref">3&ndash;6 months of expenses</span></div>
+              <div class="key__x">Don&rsquo;t save or invest for anything else until this is fully funded. It replaces the tyres or the appliance, so the rainy day does not become debt.</div>
+            </div>
+          </div>
+          <div class="key">
+            <div class="key__n">02</div>
+            <div class="key__b">
+              <div class="key__t">Save and pay cash<span class="key__ref">not houses and cars</span></div>
+              <div class="key__x">You don&rsquo;t have to make debt for everything. Save and pay cash for the things you want and the holidays you want to take.</div>
+            </div>
+          </div>
+          <div class="key">
+            <div class="key__n">03</div>
+            <div class="key__b">
+              <div class="key__t">Long-term investing<span class="key__ref">start today</span></div>
+              <div class="key__x">Open a retirement annuity. Start small, but start. See a financial advisor &mdash; the best time to start was 20 years ago; the second-best is today. You cannot leave an inheritance for your children&rsquo;s children without a long-term plan.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="pf">
+      <span>New Beginnings Christian Family Church</span>
+      <span class="pf__pg">Page 03 / 04</span>
+    </footer>
+  </div>
+</section>
+
+<!-- ══════════ 04 — PRINCIPLE 05 + PRACTICAL + TALK + PRAYER ══════════ -->
+<section class="page">
+  <div class="sheet">
+    <header class="rh">
+      <div class="rh__l"><span class="rh__mark"></span><span class="rh__series">Faith, Money, Legacy Series</span></div>
+      <div class="rh__r">Principle 05 &middot; Make It Practical</div>
+    </header>
+
+    <div class="body">
+      <div class="grp">
+        <div class="eyebrow">Principle 05</div>
+        <h2 class="sh">Give Generously</h2>
+        <span class="block__ref" style="margin-bottom:2.4mm">Proverbs 11:24 &middot; MSG</span>
+        <p>You will never win with money until you learn to give. The previous four combined cannot do for you what giving will do for you. Generous people attract quality relationships &mdash; when you become generous, God enlarges your world with better quality relationships and more resources than you can handle.</p>
+
+        <div class="callout">
+          <p>These principles are easy to understand but hard to do.</p>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="eyebrow">Make It Practical</div>
+        <div class="act">
+          <div class="act__n">1</div>
+          <div>
+            <div class="act__t">Complete the budget</div>
+            <div class="act__b">Take one night this week and write it down before the next payday.</div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act__n">2</div>
+          <div>
+            <div class="act__t">Start the snowball</div>
+            <div class="act__b">List your debts smallest to biggest and put the first extra rand on number one.</div>
+          </div>
+        </div>
+        <div class="act">
+          <div class="act__n">3</div>
+          <div>
+            <div class="act__t">Choose your circle</div>
+            <div class="act__b">Join a small group at NBCFC &mdash; the people around you shape the money around you.</div>
+          </div>
+        </div>
+        <div class="act" style="border-bottom:0">
+          <div class="act__n">4</div>
+          <div>
+            <div class="act__t">Start small, start today</div>
+            <div class="act__b">Open a retirement annuity, book the advisor, and give something this week.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="eyebrow">Talk About It</div>
+        <div class="q">
+          <div class="q__n">1</div>
+          <div class="q__b"><div class="q__t">Where does your money go without a mission &mdash; and what changes if every rand has one?</div></div>
+        </div>
+        <div class="q">
+          <div class="q__n">2</div>
+          <div class="q__b"><div class="q__t">Which debt are you still tolerating, and what would the snowball look like in your house this month?</div></div>
+        </div>
+        <div class="q">
+          <div class="q__n">3</div>
+          <div class="q__b"><div class="q__t">Is the circle you spend your week in pulling your finances up or holding them down?</div></div>
+        </div>
+        <div class="q">
+          <div class="q__n">4</div>
+          <div class="q__b"><div class="q__t">What would generosity look like from where you are right now &mdash; not from where you hope to be?</div></div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="eyebrow">Prayer</div>
+        <div class="prayer">
+          <p>Lord, thank You that money is a tool in Your hands and not a master over us. Forgive us for following the world&rsquo;s way with our finances. Teach us to budget with faith, to get out and stay out of debt, and to choose the circle that sharpens us.</p>
+          <p>Make us generous people, because You enlarge the world of those who give. In Jesus&rsquo; name.</p>
+          <div class="amen">Amen</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="pf">
+      <span>New Beginnings Christian Family Church</span>
+      <span class="pf__pg">Page 04 / 04</span>
+    </footer>
+  </div>
+</section>
+
+</body>
+</html>

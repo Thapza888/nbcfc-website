@@ -456,16 +456,16 @@ export default function Resources() {
 
           <div className="res-cards__grid">
 
-            {/* Discussion Guide — The Architecture of Favor (Psalm 5:12)
-                Series: Faith, Money, Legacy · Guide 11 · released 1 Nov 2026 */}
+            {/* Discussion Guide — Wisdom That Leads to Wealth (Proverbs 21:20)
+                Series: Faith, Money, Legacy · Guide 12 · released 8 Nov 2026 */}
             {(activeFilter === 'All' || activeFilter === 'Sermon Notes') && (
             <ScheduledCard
-              releaseDate={new Date('2026-11-01T07:00:00+02:00')}
-              pdfPath="/The%20Architecture%20of%20Favor%20-%20Discussion%20Guide.pdf"
-              title="The Architecture of Favor"
-              description="Discussion guide, Psalm 5:12. How God builds the impossible — ten benefits of divine favor and six steps to activate it."
+              releaseDate={new Date('2026-11-08T07:00:00+02:00')}
+              pdfPath="/Wisdom%20That%20Leads%20to%20Wealth%20-%20Discussion%20Guide.pdf"
+              title="Wisdom That Leads to Wealth"
+              description="Discussion guide, Proverbs 21:20. Five principles for your money — budget with a mission, break the debt cycle, choose your circle, save and invest, give generously."
               downloadLabel="Download discussion guide"
-              thumbnail="/architecture-of-favor-thumb.jpg"
+              thumbnail="/wisdom-that-leads-to-wealth-thumb.jpg"
               thumbPosition="center"
               onMouseMove={handleCardMouseMove}
               onMouseLeave={handleCardMouseLeave}

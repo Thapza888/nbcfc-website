@@ -137,6 +137,13 @@ body.drawer-open { overflow: hidden; }
   display: none;
 }
 
+/* Seasonal-only marks (Home.css §11). Inert off `/`: the spans exist in the
+   header on every route, so they must cost nothing and show nothing. */
+.header__logo-flame,
+.drawer__brand-flame {
+  display: none;
+}
+
 .header__logo:hover .header__logo-img {
   transform: scale(1.06);
 }

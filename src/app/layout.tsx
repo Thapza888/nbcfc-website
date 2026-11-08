@@ -6,7 +6,9 @@ import Header from '../components/Common/Header/Header';
 import Footer from '../components/Common/Footer/Footer';
 import BackToTop from '../components/Common/BackToTop/BackToTop';
 import WebsiteFeedbackFab from '../components/Common/WebsiteFeedback/WebsiteFeedbackFab';
+import SeasonalScope from '../components/SeasonalScope/SeasonalScope';
 import SmoothScroll from '../components/SmoothScroll';
+import { CHRISTMAS_HERO, HERO_VIDEO_SRC } from '../components/Hero/heroVariant';
 
 import { ThemeProvider } from '../contexts/ThemeContext';
 import { themeInitScript } from '../lib/theme-init';
@@ -29,12 +31,14 @@ export default function RootLayout({
   return (
     <html lang="en" className={rootFontClassName} suppressHydrationWarning>
       <head>
-        <link
-          rel="preload"
-          as="video"
-          href="/hero-timeline.mp4"
-          type="video/mp4"
-        />
+        {!CHRISTMAS_HERO && (
+          <link
+            rel="preload"
+            as="video"
+            href={HERO_VIDEO_SRC}
+            type="video/mp4"
+          />
+        )}
         <link
           rel="preload"
           href="/fonts/Legothick.ttf"
@@ -84,8 +88,11 @@ export default function RootLayout({
         <ThemeProvider>
           <div className="app">
             <Header />
-            <main>{children}</main>
-            <Footer />
+            {/* scope stops below the Header, reaches <main> and <Footer> — DESIGN.md §11.6 */}
+            <SeasonalScope>
+              <main>{children}</main>
+              <Footer />
+            </SeasonalScope>
             <BackToTop />
             <WebsiteFeedbackFab />
           </div>

@@ -150,6 +150,13 @@ for (const file of listFiles(PUBLIC_DIR)) {
     }
   } else if (ext === '.txt' || ext === '' || ext === '.md') {
     /* text files — nothing to check */
+  } else if (ext === '.avif') {
+    /* AVIF is ISO-BMFF: bytes 4-7 must be the box type "ftyp". */
+    if (hexPrefix(head, 16).slice(8, 16) !== '66747970') {
+      errors.push(
+        `CORRUPT: ${rel} — extension ".avif" but bytes 4-7 are not the ISO-BMFF "ftyp" box (0x${hexPrefix(head, 16)}).`
+      );
+    }
   } else {
     warnings.push(`UNKNOWN TYPE: ${rel} — unverified extension "${ext}"`);
   }

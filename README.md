@@ -108,6 +108,65 @@ The project now runs on Next.js development server:
 - Fast loading on mobile networks
 - Progressive Web App ready
 
+## Christmas hero — seasonal surface
+
+The homepage hero ships the approved Christmas artwork for the 2026 season in
+place of the cinematic video. It is one surface: the homepage `<Hero>`. No other
+route's output changes.
+
+### Reverting
+
+`src/components/Hero/heroVariant.ts` holds the single switch:
+
+- `CHRISTMAS_HERO = true` → the Christmas artwork (currently live).
+- `CHRISTMAS_HERO = false` → the video hero returns exactly as it shipped before.
+
+The video branch in `Hero.jsx` was left intact rather than rewritten, so the flip
+is a genuine one-line revert. `src/app/layout.tsx` imports the same flag, so the
+document head cannot preload the retired video while the artwork is live.
+
+### Where the artwork lives
+
+`public/images/hero-christmas/` — 18 files: `desk-{860,1080,1620}` (4:5 crop,
+`≥1024`) and `mob-{750,1080,1620}` (1080:1650), each as `.avif` (q50) /
+`.webp` (q72) / `.jpg` (q80). The `<picture>` selects by breakpoint and then by
+format in that order. The PSD is the design source outside this repo; it is not
+a build input, and nothing regenerates these files.
+
+`scripts/validate-assets.js` checks the AVIF signature (ISO-BMFF `ftyp` at bytes
+4–7), so a corrupt AVIF blocks the build instead of passing as an unknown type.
+
+### Rolling back
+
+Set `CHRISTMAS_HERO = false` in `src/components/Hero/heroVariant.ts` and rebuild.
+No database change, no migration, no deleted asset — the artwork can stay in
+`public/` unused, or be removed once the flag is off.
+
+### Verification
+
+Measured on the production build in the built-in browser: Lighthouse
+accessibility `100`, best-practices `100`, SEO `100`, zero failed audits
+(lighthouse 13.4.1); CLS `0` on two separate loads; `0` console errors; keyboard
+walkthrough reaches every control with a visible focus ring. Homepage first-load
+JS `159 kB` against the `170 kB` ceiling. Captures:
+`docs/verification/christmas-hero/hero-375.png` and `hero-1280.png`.
+
+**Not verified, and not claimed:** Lighthouse performance (this harness exposes
+no performance category), LCP under throttled 4G and INP (no measurement path —
+this Chrome build does not deliver `largest-contentful-paint` entries to a
+buffered observer at all), and screen-reader pairings (no screen reader is
+available in this environment).
+
+### Open items on this route, pre-existing
+
+`web-seo` returned BLOCK on `/` for site-wide metadata debt that predates the
+seasonal change: no `link rel="canonical"`, no Open Graph or Twitter card tags,
+`lang="en"` rather than `en-ZA`, title 46 characters (target 50–60), and meta
+description 203 characters (target 140–160). None were introduced here, and
+Lighthouse SEO still scores `100` because its SEO category tests none of those
+five. Fixing them rewrites the `<head>` of every route, so it belongs to its own
+piece of work rather than to a hero swap.
+
 ## New Building Project — pledge campaign
 
 **What it is.** A pledge form and a live **pledge console** on
