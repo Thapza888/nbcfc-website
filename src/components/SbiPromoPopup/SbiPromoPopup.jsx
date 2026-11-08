@@ -10,29 +10,52 @@ import './SbiPromoPopup.css';
 const SBI_POPUP_IMAGE = '/sbi-popup-oct-2026.jpg';
 
 /**
- * A dismissed promo stays dismissed for a week.
- * Before this, every reload re-opened it three seconds in — which reads as a
- * broken modal, not a promotion. One visit, one ask.
+ * Shown at most once per calendar day.
+ * Before this a dismissal silenced it for a week, and before that it re-opened
+ * three seconds into every reload — which reads as a broken modal, not a
+ * promotion. Once a day is the rule now: the first visit of the day gets the
+ * offer, the rest of the day is quiet, and tomorrow starts clean.
+ *
+ * The day is stamped when the popup *appears*, not when it is closed. A visitor
+ * who reloads without dismissing has still been asked once; asking again on the
+ * next reload would be the same bug in a new coat.
  */
-const DISMISS_STORAGE_KEY = 'nbcfc:sbi-promo:dismissed';
-const DISMISS_DAYS = 7;
+const SEEN_STORAGE_KEY = 'nbcfc:sbi-promo:seen';
+const LEGACY_DISMISS_KEY = 'nbcfc:sbi-promo:dismissed';
 
-function wasDismissedRecently() {
+/** Local calendar day, not UTC — "today" is the visitor's today. */
+function localDayKey(date = new Date()) {
+  const year = date.getFullYear();
+  const month = String(date.getMonth() + 1).padStart(2, '0');
+  const day = String(date.getDate()).padStart(2, '0');
+  return `${year}-${month}-${day}`;
+}
+
+function wasSeenToday() {
   try {
-    const raw = window.localStorage.getItem(DISMISS_STORAGE_KEY);
-    if (!raw) return false;
-    const dismissedAt = Date.parse(raw);
-    if (Number.isNaN(dismissedAt)) return false;
-    return Date.now() - dismissedAt < DISMISS_DAYS * 24 * 60 * 60 * 1000;
+    const today = localDayKey();
+    if (window.localStorage.getItem(SEEN_STORAGE_KEY) === today) return true;
+
+    // Carry-over: a dismissal stamped under the old seven-day rule still counts
+    // if it landed today, so nobody is re-asked minutes after closing the popup.
+    const legacy = window.localStorage.getItem(LEGACY_DISMISS_KEY);
+    if (legacy) {
+      const legacyDate = new Date(legacy);
+      if (!Number.isNaN(legacyDate.getTime()) && localDayKey(legacyDate) === today) {
+        window.localStorage.setItem(SEEN_STORAGE_KEY, today);
+        return true;
+      }
+    }
+    return false;
   } catch {
     // Private mode / storage disabled: show the promo, it simply will not persist.
     return false;
   }
 }
 
-function rememberDismissal() {
+function rememberSeenToday() {
   try {
-    window.localStorage.setItem(DISMISS_STORAGE_KEY, new Date().toISOString());
+    window.localStorage.setItem(SEEN_STORAGE_KEY, localDayKey());
   } catch {
     /* no-op — nothing to persist to */
   }
@@ -46,15 +69,18 @@ export default function SbiPromoPopup({ delay = 3000 }) {
 
   useEffect(() => {
     if (!isClient) return;
-    if (wasDismissedRecently()) return;
+    if (wasSeenToday()) return;
 
-    const t = setTimeout(() => setVisible(true), delay);
+    const t = setTimeout(() => {
+      rememberSeenToday();
+      setVisible(true);
+    }, delay);
     return () => clearTimeout(t);
   }, [delay, isClient]);
 
   const handleDismiss = useCallback(() => {
     setVisible(false);
-    rememberDismissal();
+    rememberSeenToday();
   }, []);
 
   // The dialog takes focus while it is open and hands it back on close, so a
