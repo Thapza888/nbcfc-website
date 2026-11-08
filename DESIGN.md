@@ -37,10 +37,10 @@ Tokens live in `src/styles/variables.css`. Both modes fully authored — dark is
 
 | Token | Hex | HSL | Role | Contrast against own foreground |
 |---|---|---|---|---|
-| `--nbcfc-primary` | `#458787` | `hsl(180 31% 40%)` | Primary actions, accessible barometer fill, focus ring | 3.01:1 vs white (decorative); not used for text |
+| `--nbcfc-primary` | `#458787` | `hsl(180 31% 40%)` | Primary actions, accessible barometer fill, focus ring | 4.14:1 vs white — fails AA for text and for a white label; decorative, never text |
 | `--nbcfc-primary-dim` | `#3a6f6f` | `hsl(180 31% 33%)` | Primary carrying text, button backgrounds with white text | 5.70:1 vs white — passes WCAG AA for normal text |
 | `--nbcfc-on-primary` | `#ffffff` | — | Text on `--nbcfc-primary-dim` | 5.70:1, AA |
-| `--nbcfc-secondary` | `#5d9c7e` | `hsl(146 25% 46%)` | Success state, `Received` barometer fill, confirmations | 3.65:1 vs white — large text only |
+| `--nbcfc-secondary` | `#5d9c7e` | `hsl(146 25% 46%)` | Success state, `Received` barometer fill, confirmations | 3.22:1 vs white — large text only |
 | `--nbcfc-primary-tint` | `rgba(69,135,135,0.15)` | — | Hover surface on primary backgrounds | n/a |
 | `--nbcfc-primary-border` | `rgba(69,135,135,0.4)` | — | Form input borders in focus state | n/a |
 
@@ -52,7 +52,7 @@ Tokens live in `src/styles/variables.css`. Both modes fully authored — dark is
 
 | Token | Dark | Light | Role | Measured contrast |
 |---|---|---|---|---|
-| `--text-primary` | `#ffffff` | `#1a1a1a` | Headlines, h2, primary CTA text | 17.40:1 dark / 14.20:1 light on a card — AAA |
+| `--text-primary` | `#ffffff` | `#1a1a1a` | Headlines, h2, primary CTA text | 17.40:1 dark / 16.67:1 light on a card — AAA |
 | `--text-secondary` | `rgba(255,255,255,0.7)` | `rgba(26,26,26,0.75)` | Body, descriptions | 9.00:1 / 6.84:1 on a card — AAA |
 | `--text-tertiary` | `rgba(255,255,255,0.5)` | `rgba(26,26,26,0.6)` | Metadata on the page background only | 5.32:1 / 4.44:1 on `--bg-primary` |
 | `--text-meta` | `rgba(255,255,255,0.55)` | `rgba(26,26,26,0.68)` | Small uppercase metadata **on a card** (barometer labels, timestamps, helper text) | 6.03:1 / 5.46:1 |
@@ -99,6 +99,20 @@ outer border — which sits at 1.34:1 by design.
 ### Focus ring
 
 `2px solid var(--nbcfc-primary)` with `outline-offset: 3px`. Passes 3:1 vs both `--bg-primary` (dark) and `--bg-primary` (light). Required on every interactive element.
+
+### Seasonal surface (Christmas hero)
+
+The homepage hero is a seasonal poster surface with its own palette, declared
+**once and not per mode** — a reasoned exception to the "both modes authored"
+rule above. The artwork's colours are fixed pixels and the surface must render
+identically in dark and light. Everything else on the site keeps its
+mode-specific tokens untouched.
+
+It introduces the `--seasonal-*` tokens. On this surface `--nbcfc-primary-dim`
+is **forbidden**: it measures 3.68:1 against the hero wall at its lightest stop
+and 3.15:1 at its base (AA needs 4.5:1) and
+reads as a second accent arguing with the artwork's oxblood. Full spec, with
+every contrast ratio measured on the built page: **§10**.
 
 ### Landing-page alignment contract
 
@@ -182,7 +196,7 @@ Every step uses `clamp()` for display/heading; body is fixed.
 
 **Fluid type**: `clamp()` on display and heading steps only. Body stays fixed at 16px; fluid body breaks zoom behaviour.
 
-**Weights in use**: 400, 500, 700, 800. Loaded weights 300, 400, 500, 600, 700, 800, 900; 300/600/900 generated but unused — **performance defect to address at next font audit**: drop unused weights from `fonts.ts`. Until then, the faces ship unused weights.
+**Weights in use**: 400, 500, 600, 700, 800, and **900** — 600 is the §3 `caption` token (last-updated label) and 900's only recorded consumer was the hero's church block, removed in §10.9. Loaded weights 300, 400, 500, 600, 700, 800, 900; 300 generated but unused — **performance defect to address at next font audit**: drop 300 from `fonts.ts`. **600 must not be dropped** (used by `caption`); **900's consumer left with §10.9**, so 900 is now a removal candidate — confirm with a repo-wide `font-weight: 900` check first. Until then, the faces ship one unused weight.
 
 **Loading**: next/font with `display: swap`, `size-adjust` to suppress CLS. Latin subset. (South Africa is bilingual English/Afrikaans on this site; Afrikaans glyph coverage is in Latin-1, so the Latin subset is sufficient. Future multilingual support is a §3 revisit.)
 
@@ -327,7 +341,7 @@ too. One declaration, one number to remember.
 | `--radius-card` | `16px` | Cards |
 | `--radius-modal` | `16px` | Modal dialogs |
 
-**Whitespace philosophy.** Pledged/Received bars live in a row of equal-weight panels; the eye reads top-down — heading, copy, barometer pair, then pledge CTA. The pledge button is anchored at the bottom of the section via `position: sticky; bottom: 0` only `≤480px` so it stays a thumb's reach on a phone.
+**Whitespace philosophy.** Pledged/Received bars live in a row of equal-weight panels; the eye reads top-down — heading, copy, barometer pair, then pledge CTA. The pledge CTA is a `position: fixed` bar rendered only `≤480px`, so it stays a thumb's reach on a phone; above 480 the in-flow button is the only one rendered.
 
 **z-ladder.**
 
@@ -338,6 +352,14 @@ too. One declaration, one number to remember.
 | `--z-modal` | `100` | Modal dialogs |
 | `--z-toast` | `200` | Status banners |
 | `--z-skip` | `1000` | Skip-to-content link (always on top, focusable first) |
+
+**Header stack (shipped raw — recorded, not renamed).** `Header.css` places the
+bar at `200`, the mega panel at `300`, the drawer scrim at `300` and the drawer
+at `400`. The bar therefore collides with `--z-toast`, and the panel/scrim/drawer
+sit above `--z-modal` (`100`). This is a pre-existing defect of the shared
+header, outside the §11 colour pass; it is recorded here so the ladder is not
+read as complete. Correcting it means renaming four raw values into the ladder
+above, which changes stacking on every route and needs its own verification.
 
 ---
 
@@ -373,6 +395,7 @@ Light mode shadows reduce alpha by half.
 6. Require consent before submission; if the consent box is unchecked, the submit button is `disabled` with `aria-disabled="true"` and `aria-describedby` pointing at the helper explaining why.
 7. Render the pledge button as a sticky element on phones ≤480 so it stays a thumb's reach.
 8. Store every total in cents, not Rands, in the database. Float drift is a real payment-correctness issue; cents with `Int` is the only correct choice.
+9. On the Christmas hero, carry the primary CTA fill in `--seasonal-oxblood` (`#8A3A3A`) inside the plate, where it measures **4.60:1** against `--seasonal-ground` and `7.64:1` carrying white. The `4.93:1` figure belonged to the wall, which no longer hosts text. See §10.
 
 **Don't.**
 
@@ -383,7 +406,8 @@ Light mode shadows reduce alpha by half.
 5. **Don't** use the existing `--nbcfc-primary` (`#458787`) as text on `--bg-primary` (#121212); contrast is 3.01:1, fails AA at body size. Use `--nbcfc-primary-dim` on primary backgrounds only, paired with `--nbcfc-on-primary` text.
 6. **Don't** paginate the admin list above 50 rows. Larger pages require a server-side query, not in-memory filter, and the design contract does not govern query plans.
 7. **Don't** ship a wiped pledges count anywhere public (e.g., "× pledges from × families"). Consequence: a sparse barometer in week one reads as failed-the-launched-not-the-project.
-8. **Don't** add a third display face. The repo already loads Bebas_Neue and Inter unused — adding another costs 40–60 KB and buys nothing the existing pair cannot do.
+8. **Don't** add a third display face without a named job for it. The repo already loads Bebas_Neue and Inter unused. One exception is on record: `Playfair Display` 600 is loaded for the homepage service-times strip, because the hero's poster face (`WelcomeChristmas`) cannot be served (§10.1) and the strip sits directly under it. One weight, latin subset, `swap` — not a family licence to add a third typeface per section.
+9. **Don't** set seasonal text in `--nbcfc-primary-dim` on the hero wall — it measures **3.68:1** against `--seasonal-wall-1`, below the 4.5:1 AA floor. The retired ramp's base stop `#D3BDA6` was worse (oxblood 4.22:1, teal 3.15:1). Per §10.4 no text sits on the wall at all; the plate carries it.
 
 ---
 
@@ -391,24 +415,30 @@ Light mode shadows reduce alpha by half.
 
 **Breakpoints.** Each breakpoint exists because a specific trigger happens there.
 
-| Width | Reason | Behaviour |
+| Width | Trigger | Behaviour |
 |---|---|---|
-| 360 | Floor — tightest real device |
-| 480 | Two-column inputs become one-column (480 = upper bound of "thumb reach only") |
-| 768 | Barometer pair stacks to a single column. Header sticky pledge CTA flips to in-flow. |
-| 1024 | Desktop nav is shown. Donate / pledge sticky CTA returns to in-flow content instead of fixed bar. |
-| 1280 | Container caps at 1200px center-justified. Above this, the design does not stretch — it stays centered. |
-| 1536 | Canvas ceiling. Above, content remains centered with `max-width: 1200px`. |
+| 360 | Floor — tightest real device | Layout holds; no horizontal scroll |
+| 480 | Upper bound of "thumb reach only" | Two-column inputs become one-column |
+| 640 | Header right group no longer fits | Header hides Give; container padding drops to 1rem (`0.75rem` at ≤375) |
+| 768 | Barometer pair stops fitting | Pair stacks to one column |
+| 1024 | Nav needs the room | Desktop nav shown |
+| 1180 | Nav + all CTAs stop fitting | Header hides Plan a Visit; the nav is still shown (overflow defect at 1024–1180, §11.8) |
+| 1280 | Container maximum | Caps at 1200px, centred; above this the design does not stretch |
+| 1536 | Canvas ceiling | Content remains centred with `max-width: 1200px` |
 
 **Collapsing strategy.**
 
 - Nav `≥1024` → drawer/modal `<1024`.
-- Header "Plan a Visit" + "Give" buttons collapse into a single "Menu" trigger `≤768`.
+- Header "Plan a Visit" hides `≤1180`; "Give" hides `≤640`. There is no single
+  "Menu" trigger: the hamburger is always present and the drawer carries both
+  CTAs.
 - Barometer pair `≥768` side-by-side, `<768` stacked. The sticky CTA stands `≤480` only.
 - Admin table `≥1024` full columns, `<1024` collapses Date / Name columns first into a card list with action buttons; status column last to go.
 - Barometer pill labels always visible — never collapse to icons alone.
 
 **Touch targets.** Minimum 44×44 CSS px. Adjacent targets minimum 8px gap. Single-thumb pledge button on mobile is exactly 56px tall so it sits dead-centre for a one-thumb pledge.
+
+**Header density exception (recorded; §11.8 brings the bar into the colour scope).** The bar ships search, Give and Plan a Visit at `min-height: 38px`, and the hamburger at `40×40` — below the 44px floor but above WCAG 2.2 AA's 24×24. Nav links sit in a 4px flex gap, and their 0.9rem horizontal padding is inside the hit box, so adjacent hit boxes are 4px apart, not 8. The 44/8 floor governs page and pledge CTAs; the bar is dense chrome. These are pre-existing box values, unchanged by the colour pass; re-boxing them is a separate geometry pass with its own verification.
 
 **Type.**
 
@@ -422,6 +452,7 @@ Light mode shadows reduce alpha by half.
 - Pledge section hero image gets `sizes="(max-width: 768px) 100vw, 1200px"` and srcset `640/960/1200`.
 - Section image is cropped centered; no art-direction changes per breakpoint.
 - The pledge section has a fallback if the hero image is missing: a 24px-tall `--nbcfc-primary` rail pointing at the section heading, no actual image rendered.
+- **Christmas hero (`/`, seasonal).** Art-directed, not resized. `≥1024`: the 4:5 cut (`desk-*`, 860/1080/1620, ratio 0.8) in the centred poster, with `sizes="min(624px, calc(70.4vh - 84.8px - 1.6 * clamp(20px, 3.2vh, 40px)))"` — the slot is `0.8 × var(--tier-poster-h)` written out, so the browser selects for the box the layout actually draws (372px at 1024×700, 503px at 1024×900, 620px at 1920×1080). `<1024`: the 1080:1650 cut with a synthesised ground below it (`mob-*`, 750/1080/1620, ratio 0.6545), `sizes="100vw"`. Three formats per breakpoint (AVIF, WebP, JPEG), selected by `<source type>` in that order. The `<img>` carries explicit `width`/`height` (the mobile 1080:1650 pair) **and** each branch declares its own `aspect-ratio` in CSS — 1080:1350 at ≥1024, 1080:1400 below — so the reserved box never depends on the loaded file's intrinsic size. The sub-1024 box is shorter than the file on purpose and crops with `object-fit: cover; object-position: center top`: the mobile artwork's bottom fifth is empty cream, and rendering the full frame read as a ~250px gap above the CTA band at 1012 and below. See §10.
 
 **Overflow policy.**
 
@@ -483,3 +514,1109 @@ When the rendered feature feels wrong, change in this order:
 3. **Adding a third font for "the barometer number deserves something special".** It does not. Montserrat with tabular numerals is correct.
 4. **Forgetting `aria-busy` on the barometer wrapper during fetch.** Screen-reader users don't know that an update is in flight.
 5. **Showing "last updated by Thapza" on the Received barometer in production.** The barometer shows the date, never the operator. Operator name lives in the admin audit log, not on the public surface.
+
+---
+
+## 10. Seasonal Variant — Christmas Hero
+
+**Scope.** One rendered surface: the homepage `<Hero>`
+(`src/components/Hero/Hero.jsx`). It replaces the cinematic video hero with the
+approved Christmas artwork for the 2026 season. No other route's output changes,
+no shared token changes, no global stylesheet changes.
+
+One file outside the hero *does* change, and it is recorded here so the scope
+statement is not read as broader than it is: `src/app/layout.tsx` gated its
+`<link rel="preload" as="video" href="/hero-timeline.mp4">` behind the same
+`CHRISTMAS_HERO` flag. Without that, every page load fetched the retired hero
+video for nothing. The flag lives in `src/components/Hero/heroVariant.ts` and is
+imported by both the layout and the component, so the head and the DOM cannot
+disagree about which hero is live. When the flag is `false` the layout emits the
+preload exactly as before.
+
+**Revert.** `const CHRISTMAS_HERO = true` at the top of `Hero.jsx`. Set it to
+`false` and the video hero returns byte-for-byte, because the original branch was
+left intact rather than rewritten. A seasonal surface that cannot be switched
+off in one line is a seasonal surface that never gets switched off.
+
+### 10.1 Why the headline is pixels and the address is text
+
+The artwork is the client's approved design — `Approved Christmas Look and
+Feel.psd`, 1080×1350, RGB, 300 ppi, nine layers. Its document font set is
+`Montserrat-Black`, `Montserrat-Bold`, `Montserrat-Medium`, `Montserrat-Regular`
+and `WelcomeChristmas`. The last of those is a display face that ships inside the
+PSD and nowhere else: it is not on Google Fonts, it is not in
+`src/app/lib/fonts.ts`, and it cannot legally or technically be served as a
+webfont here.
+
+Consequence, and the reason this section exists: **the display headline must be
+served as baked pixels, and a hero whose only heading is a PNG has no `<h1>`.**
+So the hero ships a visually-hidden `<h1>` and the copy that can be live text
+*is* live text.
+
+### 10.2 The bake-versus-DOM split
+
+| Artwork element | Treatment | Why |
+|---|---|---|
+| `“HE WILL BE  CALLED”` | Baked | Set in `WelcomeChristmas` — not reproducible as a webfont. |
+| `ISAIAH 9:6` | Baked | Same face. |
+| `CHRISTMAS AT NBCFC` | Baked | Same face; also the reason the hero needs the hidden `<h1>`. |
+| ~~New Beginnings Christian Family Church / 5 Huckleberry Road, Freeway Park, Boksburg~~ | **Removed (§10.9)** | Was the one movable element. Removed on user instruction: it duplicated the `ServiceTimesStrip` directly below, which carries the same address as real text. |
+
+**Typography of the church block — removed (§10.9).** Kept only as the record
+of what was deleted: `Montserrat` 900 / 500, tracking `0.02em`, line 2 at
+`0.92em` (the artwork's 23.2 / 25.21). No element on the hero consumes it now.
+Do not reintroduce the block without re-measuring its contrast against §10.3.
+
+**Text the hero exposes to assistive technology**, all visually-hidden:
+`<h1>` = `Christmas at NBCFC`; one paragraph = `“He will be called” Isaiah 9:6`.
+The artwork `<img>` is `alt=""` — decorative — because every word in it is
+present as text. No information on this hero lives only in pixels.
+
+**Constraint.** The two hidden strings are transcriptions of the artwork, not new
+copy: they must keep the artwork's words and order, and must not acquire invented
+punctuation. Changing them changes the accessible content of the page.
+
+### 10.3 Colour — the seasonal surface
+
+Declared once and **not per mode**. This is a reasoned exception to §2's
+"both modes authored" rule: the hero is a photograph of a printed poster, its
+colours are the artwork's, and it must look identical in dark and light. The
+surrounding page keeps its mode-specific tokens untouched.
+
+| Token | Hex | HSL | Role | Measured contrast |
+|---|---|---|---|---|
+| `--seasonal-oxblood` | `#8A3A3A` | `hsl(0 41% 38%)` | Primary CTA fill (the church-block text consumer was removed in §10.9) | 7.64:1 carrying white; the 4.93 / 4.60 wall pairs are now unused |
+| `--seasonal-oxblood-deep` | `#722F2F` | `hsl(0 42% 32%)` | Primary CTA hover / active | 9.71:1 carrying white |
+| `--seasonal-wall-1` | `#DACEBE` | `hsl(34 27% 80%)` | The desktop wall, solid. Sampled from the artwork's own right edge (219,207,191) | — |
+| `--seasonal-ground` | `#D8C6B0` | `hsl(33 34% 77%)` | The CTA plate at every width — mobile band (`<1024`) and the desktop plate (`≥1024`) | oxblood 4.60:1 — AA |
+| `--seasonal-live` | `#C0392B` | `hsl(6 63% 46%)` | `LIVE NOW` fill | white 5.44:1 |
+| `--seasonal-live-deep` | `#A93226` | `hsl(5 63% 41%)` | `LIVE NOW` hover | white 6.62:1 |
+| `--seasonal-focus` | `#6E2B2B` | `hsl(0 44% 30%)` | Focus ring on this surface | **6.18:1** on `--seasonal-ground` — its real backdrop, since the CTA sits inside the plate at every width · 6.63:1 on `--seasonal-wall-1` |
+
+**The wall is CSS, not a baked extension.** Beyond the print the hero is one
+solid `--seasonal-wall-1` (`#DACEBE`), sampled from the artwork's own right-hand
+edge, plus an inline-SVG `feTurbulence` grain over the whole hero at `≥1024`.
+(Below 1024 the layer is `display: none`; the mobile masters carry their own
+baked grain — see §10.5.) The four-stop
+ramp that shipped with variant D is retired with it: a ramp existed to hide the
+artwork's right edge where the artwork bled into the wall, and a centred print
+has no such edge. Two grain opacities multiply:
+the grain layer is `opacity: .30`, and the SVG rect inside it carries
+`opacity="0.16"`, so the rendered tooth is ≈ 0.048, not 0.30. The `.30` alone
+would read as noise; `.048` is the visible value. Layer also sets
+`mix-blend-mode: multiply; background-size: 180px`, `z-index: 2`. Reproducing the wall in CSS instead of baking a 3150px
+master saves ~250 KB of the largest asset on the page. Measured: the wall against
+the artwork's right edge differs by **≤ 0.2 tone** across the top 78% of the
+hero — a *tone* throughout this document is one step of an 8-bit channel, i.e.
+1/255, so 0.2 tone is a mean delta under one channel step — that is why the
+print needs a hairline on its brighter *left* edge and
+almost nothing on its right.
+
+**Two measured fails that shaped the layout.**
+
+1. The mobile band's first colour, `#C6B09A`, measured **3.67:1** against
+   oxblood — below AA for body text. The band ships as `#D8C6B0`, **4.60:1**.
+   The synthesised artwork ground resolves to `#D6C4AE` (mean of the extension
+   tail), ~2.5 tone from the band, so the photograph-to-DOM seam is invisible.
+2. Oxblood on the ramp's base stop `#D3BDA6` measured **4.22:1**, below AA.
+   That stop is gone. The only text the hero carries is inside the plate, and
+   both CTAs carry their own fills, so no readable text sits directly on the
+   wall. The focus ring is the only indicator that still needs a contrast figure:
+   6.18:1, measured on the plate it actually sits in.
+
+**Forbidden on this surface:** `--nbcfc-primary-dim` (`#3a6f6f`). It measures
+**3.68:1** against `--seasonal-wall-1` — below the 4.5:1 AA floor for text and
+above 3:1 only as a non-text element. §7 Do #1 is scoped to surfaces that carry
+white text; this surface does not use it at all.
+
+### 10.4 Composition — desktop (`≥1024`)
+
+One composition at every desktop width: a framed print centred on the wall, with
+the CTA in a full-width plate beneath it. Variant D — artwork flush-left, copy
+column right — is retired. Its copy column was `min(46rem, calc(100% − 80cqh −
+10cqw))`, i.e. it always took whatever was left, so removing the church block
+left an empty area that *grew* with width: 492×369 at 1024, 704×386 at 1280,
+736×605 at 1920. Extending the centred poster to all widths removes the void and
+the breakpoint seam in one move (§10.9 records the decision).
+
+| Property | Value | Why |
+|---|---|---|
+| hero frame | `display: block; height: auto; aspect-ratio: auto; padding-top: var(--tier-pad-y)` | the 21:9 box is gone. Height is now poster + air + plate, so it tracks the viewport instead of fighting it |
+| `--tier-pad-y` | `clamp(20px, 3.2vh, 40px)` | air above **and** below the print — 28.8px at 900 tall, 34.6px at 1080. Without it the artwork butts the header at the top and is cropped by the plate at the foot |
+| `--tier-poster-h` | `min(780px, calc(88vh - 106px - 2 * var(--tier-pad-y)))` | the poster is height-driven. 106px is the plate (`26 + 48 + 32`); subtracting both pads makes the whole hero land on or under `88vh`, which is what keeps the only CTA inside the fold |
+| artwork | `position: static; height: var(--tier-poster-h); width: auto; aspect-ratio: 1080/1350; max-width: min(72%, 624px); margin: 0 auto var(--tier-pad-y)` | centred. 72% of the 1009px content box is 726px, so the 624px cap always binds first — the percentage is a guard for narrower content boxes, not the active arm |
+| edge treatment | `mask: none` + `box-shadow: 0 0 0 1px rgba(110,43,43,.3), 0 24px 60px -28px rgba(110,43,43,.35)` | see below — the asset cannot be feathered and must not be matted |
+| plate | full-width `--seasonal-ground` band, `padding: 26px 24px 32px`, `justify-content: center` on the row | the CTA needs a surface once the copy column is gone |
+
+**Why a hard edge and not a feather.** Measured from the shipped
+`desk-1080.jpg`, per-edge bands: the **right** edge is wall — `219,207,191`,
+within 1–2 units of the page's `#DACEBE`. The **left** edge is not: it holds
+near `239,232,216` down its full height — brighter than the wall by
+**21 / 26 / 26** on the sampled row, by **20 / 24 / 21** averaged over the full
+height — and the foliage branch enters at x=1 in the lower third. Two bases,
+stated so neither is quoted out of
+context. **One sample at the edge:** left `239 / 232 / 216` against the page wall
+`#DACEBE` = `218 / 206 / 190` — brighter by **21 / 26 / 26**; right
+`219 / 207 / 191` — brighter by **1**. **Full-height mean:** left
+`237.6 / 230.4 / 211.3` — brighter by **20 / 24 / 21**. Symmetric feathering therefore paints over the branch and
+haloes the corner: it hides one seam by inventing a worse one. A 10px matte in
+`--seasonal-ground` was built and rejected on screenshot — it read as a framed
+web card and produced a double edge at the foot of the artwork. What ships is a
+uniform 1px hairline (`rgba(110,43,43,.3)`). The spread is drawn *outside* the
+image box, so it composites over the **wall** — ≈`#B99D92`, ≈`#B4958A` with the
+grain sampled from the 1280 capture — never over the bright edge, which the image
+covers. Needed most on the left, drawn on all four sides because a print with one
+ruled edge reads as a mistake.
+
+**Measured** (Chromium device-metrics override, built page, DPR 1):
+
+| Viewport | Hero | Poster | Left / right gap | Plate top | CTA bottom | In fold |
+|---|---|---|---|---|---|---|
+| 1024 × 900 | 792 (= 88vh) | 503 × 628 | 253 / 268 | 755 | 829 | yes |
+| 1024 × 700 | 616 (= 88vh) | 372 × 465 | 318 / 333 | 579 | 653 | yes |
+| 1280 × 900 | 792 | 503 × 628 | 381 / 396 | 755 | 829 | yes |
+| 1920 × 1080 | 950 (= 88vh) | 620 × 775 | 642 / 657 | 913 | 987 | yes |
+| 2560 × 1440 | 966 (capped) | 624 × 780 | 961 / 976 | 929 | 1003 | yes |
+
+The constant 15px delta between left and right gap is the scrollbar, not an
+off-centre render. The identity is `left + width + (right − 15) = content width`:
+at 1024, `253 + 503 + (268 − 15) = 1009`, which is `1024 − 15`. The print is
+centred in the document's content box, not the viewport. At 2560×1440 the
+780px cap binds and the hero stops growing, leaving 966px of hero on a 1440px
+screen — deliberate, and the reason the cap exists.
+
+**The fold guarantee has one dependency.** `88vh` is measured against the
+viewport and the hero begins after a 69px in-flow header, so the guarantee is
+`0.88vh + 69 ≤ vh`, which holds for every `vh` above 575. That is why the hero
+bottom lands at 861 on a 900-tall viewport and 1019 on a 1080-tall one. Change
+the header and 69 is the number to re-check; a header past ~12vh breaks the
+guarantee at these viewports without any change to the hero.
+
+**Off-scale exception, stated so §5 and §10.4 do not contradict.** Both plates
+keep their authored rhythm: desktop `26 / 24 / 32` around a `48px` button
+(`106px`), mobile `28 / 24 / 34` around a `50px` button (`112px`). Every value is
+on the 2px grid — 24 is a §5 step, 26, 28, 34 and 50 are not — and none is
+`--space-*`. They are deliberate, not leftovers: `106` and `112` are the constants
+the two branches subtract, so re-basing them on the scale would silently change
+the hero's height and the desktop fold guarantee. No `--space-*` token is consumed
+on this surface.
+
+**769–1023 runs the mobile composition, and that has a cost.** Between the two
+documented ends the artwork stays full-bleed, cropped to 0.7714 of its width
+(1080:1400, anchored top), so the hero grows faster than the viewport in
+portrait: 1373px at 768×1024, 1853px at 1023×900. The crop exists because the
+mob artwork's bottom ~250px is empty cream — at 1012 it stacked a quarter-screen
+of nothing above the CTA band. The CTA is a 320px box centred in the plate —
+centred at every width below 1024 so it sits on the `ServiceTimesStrip`'s axis,
+whose row is already `justify-content: center` — and the 768/769 boundary is
+seamless (button 320 wide at left 216.5 at 768 and 217 at 769, band 112 at both
+widths). The tablet band fixed an earlier leap from **320 to ~706** across that
+1px; before this pass the CTA sat at left 24 under the strip's centred line.
+(312 is the 375 band's inner
+width, not the 768 value.) Whether this range should keep the
+mobile composition or take the desktop poster is an open design decision, not
+something this pass decided.
+
+**Rejected during design, recorded so it is not relitigated.** A: copy hugging
+the artwork, which wrapped the church name to three lines and left a left-heavy
+void. B: copy bottom-right only, leaving a large central void. C: copy centred in
+the right zone — this broke the container maths and blew the hero to 2397×1027.
+E: copy vertically centred, which read as floating. D: shipped, then retired in
+§10.9 once the church block left it empty.
+
+### 10.5 Composition — mobile (`<1024`)
+
+The desktop frame is abandoned entirely rather than scaled down. Two stacked
+masses:
+
+1. the mobile master, full width (`375×573` at a 375px content box, `360×550` in the 375px viewport actually measured);
+2. a cream band `#D8C6B0` carrying the CTAs. (It carried the church block too
+   until §10.9 removed it.) The band
+   box is `padding: 28px 24px 34px`, with `display: block` and `aspect-ratio:
+   auto` on the hero — the desktop frame is switched off, not scaled.
+
+Measured on the built page at a 375px viewport (360px content box, scrollbar
+present), with no live service — the shipped default: artwork **360×550**, band
+**112px**, hero **662px**, artwork bottom **exactly equal** to band top (gap
+0px), and `scrollWidth === clientWidth` — no horizontal overflow. A `LIVE NOW`
+button adds a second row to the band and moves both numbers; 112/662 are not
+valid in the live state. The band lost 90px when the church block left it in
+§10.9; its four-row wrap measurements (14 / 12.9px, 900 / 500) went with it.
+
+**The plate is in flow, not pinned.** Below 1024 the CTA follows the artwork,
+so it leaves the fold once the viewport is tall enough for the artwork to exceed
+it: at 768×1024 the button's top is **1247px**, well below the fold, and it is in
+the fold at 375×812 (top 639). The fold guarantee is a property of the desktop
+plate only; the mobile band never claims it.
+
+The CTA row's width is **not** set by §10. Below 769 it inherits
+`max-width: 320px` from the base `@media (max-width: 768px)` rule; from 769 to
+1023 §10's tablet rule holds the same 320px basis (`flex: 0 0 320px`). At 375 the
+band's inner width is 312px, so the button fills the band; at 768 the cap binds
+and it measures 320px. §10.6's `flex: 1 1 auto` widens the button to whichever is
+smaller — it does not lift the cap. Any change to the ≤768 rule changes this.
+
+The mobile masters carry a synthesised ground below the artwork so the
+photograph and the DOM band are the same colour family. It is a deterministic
+Bézier fade — from the artwork's exact bottom row, through a horizontally blurred
+anchor whose radius grows with distance, to the flat band colour, with grain
+matched to each resolution's measured high-pass amplitude (std 8.8–9.8). Verified
+at all three widths: seam mean delta ≤ 0.03 tone, extension worst row delta ≤ 2.27
+tone, zero red specks. Two earlier approaches were rejected with measurements: tiling the
+bottom band produced vertical streaking; mirroring produced a 30.3-tone step and
+a 36,941px dark blob.
+
+### 10.6 Component state row sets
+
+Format: `state → tokens consumed → behaviour → ARIA → test`.
+
+#### `HeroPrimaryCTA` — `Watch Latest Message`
+
+| State | Tokens | Behaviour | ARIA | Test |
+|---|---|---|---|---|
+| default | `--seasonal-oxblood` fill, `#ffffff` text, `999px` radius | `min-height: 48px`, padding `0 26px`, `font-size: 0.9375rem`, `font-weight: 700`, `letter-spacing: 0.1em`, `text-transform: uppercase`. Weight and tracking are declared **explicitly** on the seasonal rule, not inherited from the base `.hero__button` — a later edit to that rule must not silently reshape this CTA. | implicit link role; visible text is the accessible name | axe: `link-name` |
+| hover | `--seasonal-oxblood-deep` | `translateY(-2px)`, `220ms ease-out` | — | — |
+| focus-visible | `3px solid --seasonal-focus`, offset `3px` | ring sits inside the plate, on `--seasonal-ground` (**6.18:1**), not on the fill and not on the wall. It must appear **instantly**: `outline` is excluded from the seasonal `transition` list, because the inherited `transition: all .3s` animated `outline-color` from `currentColor` — white on this button — and the ring faded in from invisible. | — | axe: `focus-order`; keyboard tab reaches it from the skip link |
+| active | `--seasonal-oxblood-deep` | `translateY(0)`, `transition-duration: 0.12s` | — | — |
+| mobile (`<769`) | as default | `min-height: 50px`, padding `0 18px`, `font-size: 0.90625rem`, `flex: 1 1 auto` — the button fills the band's inner width, which is narrower than the inherited 320px cap; the row itself is centred with `margin-inline: auto` | — | measured at 375: **312px** wide (band inner width), 50px tall, centred; 320px at 768, where the cap binds, left 217 |
+| tablet (`769–1023`) | as default | same box, `flex: 0 0 320px`, row `justify-content: center` — content-sized would be 261px, and growing would be ~706px | — | measured at 769: 320px wide at left 217, band 112; centre 377 = the strip info's centre |
+| reduced-motion | as default | no transform, no transition | `prefers-reduced-motion` honoured by the stylesheet | `matchMedia('(prefers-reduced-motion: reduce)')` |
+
+The CTA takes the site's **999px pill radius**, the same as every other homepage
+button (`whats-happening__cta`, `get-involved__primary-link`, `ministry-link`,
+`get-involved__card-link` all measure `999px`). The hero is not a separate
+control family: one radius for one page. (An earlier revision used the 4px radius
+on the argument that a rectilinear poster wants a hard-edged plate; that argument
+was overruled by direction.)
+
+#### `HeroLiveCTA` — `LIVE NOW` (rendered only while the stream is live)
+
+| State | Tokens | Behaviour | ARIA | Test |
+|---|---|---|---|---|
+| default | `--seasonal-live` fill, `#ffffff` text, 999px radius | `min-height: 48px`, padding `0 26px`, `font-size: 0.9375rem`, `font-weight: 700`, `letter-spacing: 0.1em`, `text-transform: uppercase` — both CTAs share one rule, so the live button carries the same type as the primary | `aria-label="Watch NBCFC Sunday Celebration live on YouTube"` | axe: `link-name` |
+| hover | `--seasonal-live-deep` | `translateY(-2px)` | — | — |
+| active | `--seasonal-live-deep` | `translateY(0)`, `transition-duration: 0.12s` | — | — |
+| focus-visible | `3px solid --seasonal-focus`, offset `3px` | ring is instant — `outline` is excluded from the transition list | — | keyboard reach |
+| mobile (`<769`) | as default | `min-height: 50px`, padding `0 18px`, `font-size: 0.90625rem`, `flex: 1 1 auto`, sharing the row with the primary | — | measured at 375 |
+| tablet (`769–1023`) | as default | `flex: 0 0 320px`; the live and primary CTAs measure 320 + 12 + 320 = 652 inside a 706px row (the tablet gap is 12px), so neither shrinks | — | measured at 769 |
+| absent | — | when `isLive` is false the element is **not rendered**; the row must not reserve its space | — | DOM: element absent, no empty flex cell |
+
+#### Anatomy, sizes, do/don't
+
+**`HeroPrimaryCTA` anatomy.** A single `<a>` (`next/link`) containing one text
+node. No wrapper element, no icon, no badge, no trailing chevron — the artwork
+supplies all ornament. Because it is an anchor, it needs no `role`, no
+`tabindex`, and no key handler.
+
+**`HeroLiveCTA` anatomy.** A single `<a href>` to the YouTube live URL, opening
+in a new tab (`target="_blank" rel="noopener noreferrer"`), carrying
+`aria-label` because the visible text `LIVE NOW` does not name its destination.
+
+**Sizes.** One size only, at both breakpoints, and that is deliberate: the hero
+hosts exactly one primary action plus one conditional live action. A `sm`/`md`/`lg`
+ladder here would be three classes, two of them dead. Desktop `md` is
+`min-height: 48px`, `padding: 0 26px`, `0.9375rem`; mobile is the same component
+expanded to fill the band (`min-height: 50px`, `padding: 0 18px`,
+`0.90625rem`, `flex: 1 1 auto`). Between 769 and 1023 the same box holds a 320px
+basis instead of growing, because a 706px button on a tablet band reads as a
+mistake. The size difference is a container change, not a second size variant.
+
+**Do / don't.**
+
+| | Do | Don't |
+|---|---|---|
+| `HeroPrimaryCTA` | Keep the 4px radius — it matches the artwork's hard-edged frame and its hairline rule. | Don't use `--radius-pill`; a 9999px pill reads as a generic web button dropped on a printed poster. |
+| `HeroPrimaryCTA` | Carry the label at `700` / `0.1em`, uppercase — the same discipline the base hero button uses. | Don't tighten tracking to the artwork's `0.02em`; that value belonged to the church block's mixed-case text (removed §10.9), not to a small uppercase label. |
+| `HeroLiveCTA` | Render it only when `isLive` is true, so the primary action sits alone at the band's base. | Don't render a disabled or greyed live button when the stream is offline — it advertises a state that does not exist. |
+
+### 10.7 Assets
+
+Six sources × three formats, in `public/images/hero-christmas/`. AVIF q50 /
+WebP q72 / JPEG q80 — AVIF is the quality-per-byte lever on this artwork
+specifically because it is intentionally grainy, which is what AVIF and WebP
+handle worst. q50 was verified to preserve both the type and the grain before
+being adopted (at 1080 a lighter setting cost 208 KB versus 113 KB).
+
+| Source | Pixels | Ratio | Bytes (AVIF / WebP / JPEG) | Breakpoint |
+|---|---|---|---|---|
+| `desk-860` | 860×1075 | 0.800 | 60 / 115 / 178 KB | `≥1024` |
+| `desk-1080` | 1080×1350 | 0.800 | 113 / 206 / 293 KB | `≥1024` |
+| `desk-1620` | 1620×2025 | 0.800 | 246 / 395 / 642 KB | `≥1024` |
+| `mob-750` | 750×1146 | 0.6545 | 48 / 96 / 152 KB | `<1024` |
+| `mob-1080` | 1080×1650 | 0.6545 | 128 / 230 / 337 KB | `<1024` |
+| `mob-1620` | 1620×2475 | 0.6545 | 267 / 456 / 731 KB | `<1024` |
+
+All three sizes within a branch share one ratio, so `srcset` selection can never
+change the rendered box. Verified on disk: every file decodes, every magic-byte
+signature is correct, every pixel dimension matches its intended size.
+
+`scripts/validate-assets.js` gained an `.avif` signature for this — ISO-BMFF
+`ftyp` at bytes 4–7 — so a corrupt AVIF now blocks the build instead of passing
+as an unknown type. Verified both ways: the real tree passes, a seeded bad file
+fails with exit 1.
+
+### 10.8 Verification log
+
+| Check | Value | Method |
+|---|---|---|
+| Desktop seam, wall vs artwork edge | mean ≤ 0.2 tone, worst row ≤ 8 tone across the top 78% (a tone = 1/255, §10.3) | screenshot pixel analysis at 1280, bands of the hero |
+| Poster/plate overlap | impossible — the plate follows the poster in flow at every width | rect-measured at 1024, 1280, 1920 and 2560 |
+| Mobile horizontal overflow | none | `scrollWidth === innerWidth` at 375 |
+| Mobile artwork / band / hero | 360×550 / 112px / 662px | measured at a 375px viewport (360px content box, scrollbar present), **no live service** |
+| Mobile seam | mean ≤ 0.03 tone; extension worst row ≤ 2.27 tone (a tone = 1/255, §10.3) | measured at 750 / 1080 / 1620 |
+| CLS contribution of the hero | 0 | box reserved by `aspect-ratio` + `width`/`height`, not by the loaded file |
+| ~~Church block contrast~~ | removed with the block (§10.9) | — |
+| CTA contrast | 7.64:1 default, 9.71:1 hover | computed from the shipped hexes |
+| Focus ring contrast | **6.18:1** on the plate (its real backdrop at every width); 6.63:1 if placed on the wall | computed from the shipped hexes |
+| Focus ring appears instantly | `transitionProperty` = `background-color, color, transform, box-shadow` — no `outline` | read on the focused element in the built page |
+| Hero artwork/band gap at 375 | 0px (was 7px) | `art.bottom === copy.top`, rect-measured in the built page |
+
+**Not verified, and must not be reported as verified:** Lighthouse on the built
+route, throttled-4G LCP/INP, screen-reader pairings, and live-host byte
+measurements. These are measured after the build and recorded separately.
+
+---
+
+### 10.9 Amendment — church block removed, variant D retired
+
+Three user-directed changes after the §10 surface shipped. The normative text
+above has been rewritten in place; this section records what changed, the
+measurements behind it, and what was rejected.
+
+**1. The church block is removed from the hero DOM** (`.hero__church`, name and
+address). It duplicated the `ServiceTimesStrip` immediately below, which carries
+the same address as real text. No content is lost to assistive technology: the
+address remains real DOM text in the strip, and the visually-hidden `<h1>` and
+Isaiah 9:6 paragraph are unchanged. The `HUCKLBERRY` typo correction of §10.2 no
+longer has a hero carrier; the strip was always spelled correctly.
+
+**2. The desktop hero is a centred poster at every width ≥1024** (§10.4 holds
+the normative table). The first pass applied this only at 1024–1279 and left
+variant D above that. The specialist's measurement killed that split: D's void
+is *larger* above 1280 than at 1024, because the copy column always took the
+remainder. Two compositions would have meant the fix shrank as the screen grew.
+
+**3. Dead CSS removed, not left silent.** With both branches (`≥1024`, `<1024`)
+declaring complete geometry, the old base rules were unreachable:
+
+| Deleted | Was |
+|---|---|
+| `.hero--christmas` frame props | `aspect-ratio: 21/9; min-height: 520px; max-height: 88vh; justify-content/align-items: flex-end` |
+| `.hero--christmas` wall gradient | the four-stop `180deg` ramp — the desktop now paints a solid `--seasonal-wall-1`, mobile paints `none` |
+| `.hero--christmas .hero__art` | absolute positioning, `height: 100%`, the right-only 56px feather, `aspect-ratio` |
+| `.hero--christmas .hero__copy` | the whole desktop column: `padding: 15.5cqh`, `margin-right: 5cqw`, `width: min(46rem, calc(100% - 80cqh - 10cqw))` |
+| `@supports (container-type: size)` block | `container-type: size` + the `cqh`/`cqw` copy maths |
+
+Nothing reads `cqh` or `cqw` on this surface any more. Proof of inertness, not
+assertion: computed styles and rects were captured at 375, 768, 1024 and 1280
+before and after the deletion. Every box measurement — hero height, poster
+width/height/top/left, plate top, CTA width/height/top/left — is identical. The
+only diffs are `justify-content` and `align-items` reverting from `flex-end` to
+the `.hero` base's `center`, which cannot apply because both branches set
+`display: block`. One wall token survives: `--seasonal-wall-1`, the solid the
+desktop paints. `wall-2/3/4`
+went with the gradient — §10.3 lists one stop, not a ramp. `--seasonal-wall-1` is
+declared once at `:root` (§11.1), consumed by `.hero--christmas` at ≥1024, and
+aliased as `--seasonal-page` for the flat body below the hero — one source, two
+roles.
+
+**`sizes` corrected, three times.** The desk `<source>` now declares
+
+```
+sizes="min(624px, calc(70.4vh - 84.8px - 1.6 * clamp(20px, 3.2vh, 40px)))"
+```
+
+which is `0.8 × var(--tier-poster-h)` written out, term for term — the poster's
+height is `88vh − 106px − 2 × pad`, so its width carries `− 1.6 × pad`. Dropping
+that last term (the second attempt did) declares `0.8 × (88vh − 106)` instead:
+**548.8px where the layout draws 502.7px** at 900 tall. At DPR 2 that is
+1098 device px against a 1005px requirement — it crosses the 1080/1620 boundary
+and buys `desk-1620` (246KB AVIF) where `desk-1080` (113KB) is enough. Verified
+by `currentSrc` after the fix: 1024×700 → `desk-860` (372px slot); 1024×900 →
+`desk-860` (503px); 1440×900 @2× → `desk-1080` (1005 device px); 1920×1080 @2× →
+`desk-1620` (1240 device px). Earlier values were wrong in other directions:
+`34.5vw` described variant D's absolute-positioned artwork, and `520px` was right
+only while the 520px cap existed. An engine that cannot parse the expression
+falls back to `100vw`, which over-selects — the safe direction.
+
+**Still open, and a parent decision.** The theme toggle stays visible but inert on
+`/`, because §11 makes the homepage parchment in both modes. It is not a §10
+property and it is not changed here. (The dark translucent header that used to be
+the companion item is no longer open: §11.8 paints the bar opaque paper at both
+scroll states and measures `backdrop-filter: none`.)
+
+## 11. Seasonal Homepage Surface
+
+**Scope.** One rendered route: `/` — `src/pages/Home/Home.jsx` — plus the shared
+footer `src/components/Common/Footer/Footer` and, from §11.8, the shared header
+`src/components/Common/Header/Header`, each **only as it renders on `/`**. §10
+dressed the hero; §11 dresses the six bands beneath it, then the bar, mega menu
+and mobile drawer. No other route's output changes and no shared stylesheet's
+existing rule changes; the only global addition is the seasonal palette itself
+(§11.1), whose names no other route reads.
+
+**Mode exception — written down, not implied.** The homepage is one surface and
+it renders identically in dark and light. This is the same reasoned exception
+§10.3 makes for the hero, extended to the whole page: the ground is a
+photographed cream poster, its colours belong to the artwork, and a mode-flipped
+poster is not the same poster. Consequence, stated so it is not a surprise: on
+`/` the theme toggle changes nothing on the seasonal page or the bar; it still
+flips the overlays that sit outside both classes (the search palette, the drawer
+pill's label, the fixed widgets — 11.8). It keeps working normally on every other
+route, because every seasonal class exists only on `/` and the palette's names,
+declared once at `:root`, are read by nothing outside those classes.
+
+**Revert.** One boolean. §10 uses `CHRISTMAS_HERO`; §11 uses `SEASONAL_HOME`,
+declared once and read by the route wrapper and the header, so the scope and the
+chrome cannot disagree. With `SEASONAL_HOME = false` no `.seasonal-scope` class
+is emitted, no override rule matches, and the six bands return to the mode-driven
+output measured below. Off `/` the wrapper is not rendered at all (11.6), so no
+other route's DOM changes. One deletion is permanent regardless of the flag: the
+ServiceTimesStrip "Plan your visit" pill is gone from the JSX (11.3).
+
+**The before-picture** (measured this session, dark mode; the state
+`SEASONAL_HOME = false` must reproduce exactly).
+
+| Band | Background today | Text today |
+|---|---|---|
+| ServiceTimesStrip | `#0D1117` | `#FFFFFF` |
+| Leadership | inherits `#121212` | `#FFFFFF` |
+| WhatsHappening | inherits `#121212` | teal `#458787` accent |
+| LatestMessage | `#0D1117` | `#FFFFFF` / `#F8FAFC` |
+| Ministries | `#0D1117` | teal accent `#458787` |
+| GetInvolved | `#0D1117` | teal accent `#458787` |
+| Footer (shared) | `#121212` | `#6FB0B0` |
+
+Across the six homepage stylesheets there are **17 distinct hardcoded hexes in
+104 occurrences**. Two of them — teal `#458787` and `#3A6F6F` — can never pass AA
+on the wall at any size (measurements in 11.7) and are retired on this surface.
+
+### 11.1 The scoped token layer
+
+Declared **once**, at `:root` in `src/styles/variables.css`, and read by four
+class scopes: `.hero--christmas` (§10, itself a descendant of the page scope on
+`/`), `.seasonal-scope` (11.6), `.header--seasonal` and `.drawer--seasonal`
+(11.8) — the last two are separate DOM trees. The drawer's scrim class is a fifth
+selector that reads two keys, not a fifth scope. Not per section, not per mode.
+Seventeen declarations, one source; the same values inside each root would have
+been four copies that can drift. The names are the guard: no rule outside the
+seasonal classes reads them, so no other route resolves differently.
+
+The five §10 fills and the focus ring are the §10 palette unchanged. `--seasonal-wall-1`,
+`--seasonal-ground` and the §11 keys are all present at the root; the hero consumes
+`--seasonal-wall-1` for its desktop solid (§10.4) and the page consumes
+`--seasonal-page` for the same value under its second role.
+
+| Token | Value | Role on this surface | Measured (11.7) |
+|---|---|---|---|
+| `--seasonal-oxblood` | `#8A3A3A` | **Fill** carrying a white label (buttons, pills, CTA). Never text on the wall. | white `7.64:1` |
+| `--seasonal-oxblood-deep` | `#722F2F` | Fill hover / active | white `9.71:1` |
+| `--seasonal-ground` | `#D8C6B0` | Band surface (ServiceTimes strip, CTA host) | ink `6.18:1` |
+| `--seasonal-live` | `#C0392B` | `LIVE NOW` fill (hero only, §10) | white `5.44:1` |
+| `--seasonal-live-deep` | `#A93226` | `LIVE NOW` hover | white `6.62:1` |
+| `--seasonal-focus` | `#6E2B2B` | Focus ring on this surface | `6.63:1` wall · `6.18:1` band |
+| **`--seasonal-page`** | `#DACEBE` | **Flat page body** — see "why flat" below | — |
+| **`--seasonal-ink`** | `#6E2B2B` | **All wall text** (headings, body, ledes, eyebrows, links) | `6.63:1` on the flat page · `6.18:1` on the band |
+| **`--seasonal-ink-2`** | `rgba(110,43,43,0.85)` | Secondary / meta text on the wall — renders `#7E4341` on the page | `4.90:1` wall · `4.61:1` band |
+| **`--seasonal-rule`** | `rgba(110,43,43,0.28)` | Hairline / card border on the wall (decorative) | — |
+| **`--seasonal-rule-strong`** | `rgba(110,43,43,0.45)` | Hover / active boundary on the wall | — |
+| **`--seasonal-wash`** | `rgba(110,43,43,0.08)` | Eyebrow pill / frame wash on the wall | — |
+| **`--seasonal-chip`** | `rgba(110,43,43,0.14)` | Icon chip on the wall | — |
+| **`--seasonal-on-oxblood`** | `#FFFFFF` | Label on a seasonal fill | `7.64:1` |
+| `--seasonal-wall-1` | `#DACEBE` | Hero desktop solid (§10.4); `--seasonal-page` aliases it | ink `6.63:1` |
+| `--seasonal-paper-raised` | `#FFFFFF` | Raised card / link hover on the wall — the second role of white | ink `10.28:1` |
+| `--seasonal-scrim` | `rgba(58,26,26,0.6)` | Drawer scrim on `/`; oxblood at 30% luminance | decorative |
+
+**Provenance of the four new hex keys.** `--seasonal-page` and `--seasonal-ink`
+are the hero wall's `#DACEBE` and the focus `#6E2B2B` respectively — the same
+locked hexes, each given one declared second role, the pattern §2 already uses
+(`#ffffff` is both `--nbcfc-on-primary` and `--text-primary`). `--seasonal-ink-2`
+and the `rgba()` rules are alpha derivations of `--seasonal-ink`, not new source
+colours. **No hue outside §10's palette enters the surface.**
+
+**Why the page is one flat stop and not the gradient.** A gradient page makes
+every text pair's ratio a function of scroll position: oxblood on `#DACEBE` is
+`4.93:1` but on `#D3BDA6` it is `4.22:1`. Reading two ways is a defect (§2
+doctrine), so the wall below the hero is pinned to `#DACEBE`, and the hero's wall is that
+same solid (§10.4) — one tone from the top of the page to the footer. The hero's
+CTAs carry their own fills, so they never depend on the tone behind them. One
+backdrop, one measured ratio per pair, at every scroll position.
+
+**Role remap — so token-driven components recolour without a selector each.**
+These are declared on the scope wrapper; descendants resolve them before the
+`:root` / `.light` values, so every `var(--text-primary)`, `var(--card-bg)`,
+`var(--border-color)` etc. in a shared stylesheet lands on the seasonal surface
+without that stylesheet being edited:
+
+```css
+--bg-primary: var(--seasonal-page);      --text-primary:   var(--seasonal-ink);
+--bg-secondary: var(--seasonal-page);    --text-secondary: var(--seasonal-ink-2);
+--bg-tertiary: var(--seasonal-ground);   --text-tertiary:  var(--seasonal-ink-2);
+--card-bg: var(--seasonal-page);         --text-meta:      var(--seasonal-ink-2);
+--card-border: var(--seasonal-rule);     --border-color:   var(--seasonal-rule);
+--border-hover: var(--seasonal-rule-strong);
+--nbcfc-on-primary: #ffffff;
+```
+
+**Deliberately not remapped inside `.seasonal-scope`:** `--nbcfc-primary`,
+`--nbcfc-primary-text`, and `--nbcfc-primary-dim`. The first two are dual-role
+inside the shared sheets — the same token is a fill in one rule and text in
+another — so a single override value cannot be correct for both, and it is bound
+per selector instead (11.3). The header class is the one exception (11.8): there,
+oxblood is the only palette value that clears 4.5:1 as text (`4.93:1`) *and* 4.5:1
+as a fill under white (`7.64:1`), so the re-point is both safe and necessary —
+the teal it replaces did neither.
+`--nbcfc-primary-dim` (`#3A6F6F`) is **forbidden on this surface** (§10.3, `3.68:1`
+on the wall) and every occurrence is replaced; it is never remapped to a value,
+because §7 reserves its role for surfaces that carry white text and this surface
+uses `--seasonal-oxblood` for that role instead.
+
+### 11.2 The cascade contract — the one rule that must not bend
+
+**No base rule in any shared stylesheet may be edited. No leakage is permitted.**
+The five section stylesheets are shared: `LatestMessage` renders on `/resources`,
+and `Ministries` on `/sbi`, `/pastors` and inside the Header.
+`ServiceTimesStrip`, `WhatsHappening` and `GetInvolved` are homepage-only today
+but are authored shared and are treated as shared. §11 adds
+**no** rule to those files. The only global addition is the palette block in
+`variables.css` (§11.1) — custom-property declarations whose names are read only
+inside the seasonal classes. Every styled seasonal rule lives in the
+homepage-owned `Home.css`: the six bands under `.seasonal-scope`, and the header
+and drawer under `.header--seasonal` / `.drawer--seasonal` (§11.8).
+
+**The override idiom, and why it is doubled.** The shared sheets ship
+mode rules of the form `html.dark .ministries-title { color: #f8fafc }` —
+specificity `(0,2,1)`. A seasonal rule written as `.seasonal-scope
+.ministries-title` is `(0,2,0)` and **loses**, order-independently. Every seasonal
+override is therefore written with the scope class **repeated once**:
+
+```css
+.seasonal-scope.seasonal-scope .ministries-title { color: var(--seasonal-ink); }
+```
+
+`(0,3,0)` dominates `(0,2,1)` at every source order, and also dominates the
+`html.light …` variants (`#336767`, `#275050`, `#2A5656`). The repetition is a
+specificity device, stated as such — not a typo and not a coincidence. It is the
+only construction that neutralises *both* shipped modes without editing either.
+
+### 11.3 Per-section hex → token mapping
+
+Legend — **T** reached by the token layer alone · **S** needs a scoped selector
+override · **R** insert-internal, retained unchanged · **⛔** retired / forbidden.
+
+#### Home wrapper · `src/pages/Home/Home.css`
+
+| Current | Where | Role today | Seasonal | Class |
+|---|---|---|---|---|
+| `var(--bg-primary)` + `color-mix(… --nbcfc-primary 8% …)` | `.home` background gradient | page base | flat `var(--seasonal-page)` | T / S |
+| `rgba(69,135,135,.15/.2)`, `rgba(93,156,126,.12/.16)`, `rgba(139,184,184,.07/.1)` | `.home::before` mesh glow | teal atmosphere | `none` (grain replaces it) | S |
+
+#### Leadership · `Home.css`
+
+| Current | Where | Seasonal | Class |
+|---|---|---|---|
+| `#0f172a` | `__title` / `__handle-name` via `--text-primary` | `var(--seasonal-ink)` | **T** |
+| `#64748b` | `__lead` / `__handle-at` via `--text-secondary` | `var(--seasonal-ink-2)` | **T** |
+| `#fafafa` | `__handle` fill via `--card-bg` | `var(--seasonal-page)` | **T** |
+| `#458787` | `__eyebrow`, `__highlight`, `__handle-at:hover`, icon colour, icon hover fill, focus outline | ink · oxblood fill · focus | S |
+| `#336767` | `.light …__handle-at` | `var(--seasonal-ink)` (neutralised) | S |
+| `rgba(69,135,135,.14)` | `__handle-icon` chip | `var(--seasonal-chip)` | S |
+| `rgba(69,135,135,.22)` / `rgba(93,156,126,.1)` | `__frame-accent` gradient | `rgba(138,58,58,.18)` / `rgba(110,43,43,.10)` | S |
+| `rgba(69,135,135,.55)` | `__handle:hover` border | `var(--seasonal-rule-strong)` | S |
+| `rgba(69,135,135,.16)`, `rgba(15,23,42,.25)` | hover shadow, portrait shadow | warm shadow `rgba(110,43,43,.18)` | S |
+| `rgba(15,23,42,.1)` | `__portrait` border fallback | `var(--seasonal-rule)` | T |
+
+The whole Leadership block is token-driven — it is the one band reached with **no**
+selector except its accent teals.
+
+#### ServiceTimesStrip · homepage-only (`/`)
+
+The strip renders on `/` only — `/locations` does not mount it. Its
+"Plan your visit" pill was removed on user instruction; the band now carries
+service times and address, centred by the shipped `justify-content: center`.
+
+| Current | Where | Seasonal | Class |
+|---|---|---|---|
+| `#1a1f2e` | strip fill via `--bg-secondary` | `var(--seasonal-ground)` band | T → S (see dark row) |
+| `#0d1117` | `html.dark .service-times-strip` fill | `var(--seasonal-ground)` | S |
+| `#ffffff` | `__times` via `--text-primary` | `var(--seasonal-ink)` | T |
+| `rgba(69,135,134,.15/.1)` | `::before` radials | `none` | S |
+
+`__link` fill, label, shadow and focus rows are gone with the element: the rules
+were deleted from `ServiceTimesStrip.css` (base, hover, focus-visible, dark,
+`max-width: 480px`) and from `Home.css` §11, so no dead selector survives.
+
+**Type (user direction).** `__times` moves from Montserrat 700 / `0.15em` tracking
+to `--font-display-serif` (Playfair Display 600) / `0.04em`, at `1.05rem`
+(`0.95rem` ≤768 and ≤480). The reason is the poster directly above it: its
+headline face is `WelcomeChristmas`, which is embedded in the approved PSD and
+cannot be served as a webfont (§10.1), so the strip takes the nearest available
+Didone stand-in rather than sitting in a flat geometric sans under a high-contrast
+serif. `__address` stays Montserrat 500 — that *is* the poster's own supporting
+face, the one that sets "CHRISTMAS AT NBCFC" and "ISAIAH 9:6". One added weight,
+latin subset, `display: swap`; §7 don't #8 records it as a named exception.
+
+#### WhatsHappening · homepage-only
+
+| Current | Where | Seasonal | Class |
+|---|---|---|---|
+| `#0f172a` | `__title` via `--text-primary` | `var(--seasonal-ink)` | **T** |
+| `rgba(255,255,255,.7)` fallback | `__lede` via `--text-secondary` | `var(--seasonal-ink-2)` | **T** |
+| `#458787` | `__eyebrow`, `__accent` | `var(--seasonal-ink)` | S |
+| `#458787` | `__cta` fill | `var(--seasonal-oxblood)` | S |
+| `#ffffff` | `__cta` label | keep (`7.64:1`) | T |
+| `#2a5656` | `__cta:hover` | `var(--seasonal-oxblood-deep)` | S |
+| `#336767`, `#275050` | `.light __cta`, `.light __cta:hover` | `--seasonal-oxblood`, `-deep` | S |
+
+#### LatestMessage · shared (`/` **and** `/resources`)
+
+The card is a **media insert**: a video thumbnail plus a deep panel. It already
+renders identically in both modes (`background: #0d1117` on the card, `#10201f`
+panel) and its text is white-on-dark everywhere. §11 retones only the section
+band around it and the one pair that fails; the insert's internals are retained.
+
+| Current | Where | Seasonal | Class |
+|---|---|---|---|
+| `var(--bg-primary)`, `#0d1117` | `.latest-message` band | `transparent` (wall shows) | S |
+| teal `::before` radials | `.latest-message::before` | `none` | S |
+| `#0d1117` | `.latest-sermon-card` fill | **retained** (insert) | R |
+| `#10201f` | `__content` panel | **retained** | R |
+| `#000` | `__media` | **retained** | R |
+| `#6fd1cb` | `__date` (`9.34:1` on panel) | **retained** | R |
+| `#f8fafc` | `__title`, `__secondary` label | **retained** | R |
+| `#3d7a7a`, `#336767` | `__primary`, `:hover` | `--seasonal-oxblood`, `-deep` | S |
+| `#458787` | `__tertiary` colour | **`#f8fafc`** — fixes `4.06:1` fail (11.7) | S |
+| `#458787` | `__play-icon` on white circle | `var(--seasonal-ink)` (`10.28:1`) | S |
+| `rgba(69,135,134,…)` | borders, shadow, focus | warm rule · `var(--seasonal-focus)` | S |
+
+#### Ministries · shared (`/`, `/sbi`, `/pastors`, Header)
+
+Photo cards. Card backs, overlays and on-photo text are retained; the section,
+headings, nav control and the link pill are retoned.
+
+| Current | Where | Seasonal | Class |
+|---|---|---|---|
+| `var(--bg-primary)`, `#0d1117` | `.ministries` band | `transparent` | S |
+| teal `::before` radials | `.ministries::before` | `none` | S |
+| `#111` | `.ministry-card` backdrop | **retained** | R |
+| `#000` | `.ministry-image-wrapper` | **retained** | R |
+| `#fff`, `rgba(255,255,255,.85/.15/.2)` | category chip, card title, description | **retained** (over photo) | R |
+| `#0f172a` | `__title`, nav-btn colour via `--text-primary` | `var(--seasonal-ink)` | **S** |
+| `#f8fafc` | `html.dark __title` | `var(--seasonal-ink)` | S |
+| `#458787` | eyebrow, nav hover, dark overrides | `var(--seasonal-ink)` | S |
+| `#3a6f6f` | `.ministry-link` fill + hover label | `var(--seasonal-oxblood)` / `-deep` | **⛔ S** |
+| `rgba(69,135,134,…)`, `rgba(255,255,255,.05)` | chips, borders, nav dark | `--seasonal-wash`, `--seasonal-rule` | S |
+
+#### GetInvolved · homepage-only
+
+| Current | Where | Seasonal | Class |
+|---|---|---|---|
+| `var(--bg-primary)`, `#0d1117` | `.get-involved` band | `transparent` | S |
+| teal `::before` radials | `.get-involved::before` | `none` | S |
+| `#111`, `#000` | card backdrop, media | **retained** | R |
+| `#ffffff`, `rgba(255,255,255,.15/.2)` | card badges over photo | **retained** | R |
+| `var(--card-bg)`, `rgba(15,23,42,.62)` | `__card-body`, `__cta` fills | `var(--seasonal-page)` | S |
+| `#0f172a` | `__title`, `__card-title`, `__cta-title`, `h4` via `--text-primary` | `var(--seasonal-ink)` | **S** |
+| `#f8fafc` | `html.dark` heading overrides | `var(--seasonal-ink)` | S |
+| `rgba(255,255,255,.7)` fallback | `__subtitle`, `p` via `--text-secondary` | `var(--seasonal-ink-2)` | S |
+| `#458787` | eyebrows, icons, `__secondary-link` | `var(--seasonal-ink)` | S |
+| `#3a6f6f` | `__card-link`, `__primary-link` fills | `var(--seasonal-oxblood)` | **⛔ S** |
+| `#336767` | `.light __secondary-link` | `var(--seasonal-ink)` | S |
+| `rgba(69,135,134,…)`, `rgba(255,255,255,.6)` | washes, borders, glass social btn | `--seasonal-wash`, `--seasonal-rule`, seasonal card | S |
+
+#### Footer · shared (`/` **and** every route)
+
+`Footer.css` carries no raw hex; it is entirely token-driven, which is why §11
+could retone it without editing the sheet. Its only source colour is
+`--nbcfc-primary-text` `#6FB0B0`, declared in `variables.css` and therefore
+outside the six-sheet count.
+
+| Current | Where | Seasonal | Class |
+|---|---|---|---|
+| `var(--bg-primary)` | `.footer` fill | `var(--seasonal-page)` | S |
+| `var(--nbcfc-primary)` | `.footer` border-top | `var(--seasonal-oxblood)` | S |
+| `var(--nbcfc-primary-text)` `#6fb0b0` | `.footer`, `.footer__link`, `.footer__text` | `var(--seasonal-ink)` | **S** |
+| `var(--nbcfc-primary)` | `.footer__link:focus-visible` outline | `var(--seasonal-focus)` | S |
+
+Reconciliation: **17** is the six homepage stylesheets' distinct-hex count; the
+footer adds one source colour (`#6FB0B0`) from the global token layer, so the
+surface's total is **18**. The 17/104 figures below are scoped to those six
+sheets and do not include the footer.
+
+### 11.4 Grain — one layer, on the wrapper
+
+**One** grain layer for the whole surface, on the scope wrapper. Not one per
+section, not one per band. It is §10's layer verbatim, because the tooth must be
+identical to the hero's or the poster has a visible density seam where the hero
+ends:
+
+- inline-SVG `feTurbulence` `type=fractalNoise baseFrequency=0.85 numOctaves=3 stitchTiles=stitch`, desaturated by `feColorMatrix type=saturate values=0`;
+- `background-size: 180px 180px`;
+- the layer is `opacity: .30`; the `<rect>` inside the SVG is `opacity="0.16"`;
+- the two multiply → rendered tooth **≈ 0.048**;
+- `mix-blend-mode: multiply`, `pointer-events: none`, `z-index: 1`;
+- the wrapper is `position: relative` and `isolation: isolate`, so the multiply blends against the wall and nothing behind the page, and the layer paints above section content without capturing a click.
+
+`position: relative` on the wrapper is safe for the fixed Header / popups /
+`BackToTop`: only `transform`, `filter`, `perspective`, `will-change` and
+`contain` make an ancestor a containing block for `position: fixed`, and the
+wrapper sets none of them.
+
+**Suppress the hero's own grain on this surface** so the toast never doubles:
+`.seasonal-scope.seasonal-scope .hero--christmas::after { display: none }`. The
+hero region then gets grain from the one wrapper layer instead of two stacked
+layers (which would render ≈ 0.093 — twice the intended tooth). §10 owns the
+hero's grain when the scope is absent; the hero renders only on `/`, so the two
+never coexist.
+
+### 11.5 State-matrix inheritance
+
+**The six bands below author no new component states.** Every interactive
+element in them keeps its §4 / §10.6 / `references/component-states.md` row
+exactly: same behaviour, same ARIA, same test. Only the **tokens** column is
+re-pointed, by the mapping in 11.3. A state row is inherited complete; none is
+re-opened.
+
+**The header and drawer are the exception (§11.8).** §4 documents pledge
+components only — it has no row for a nav link, mega row, search button, theme
+pill, hamburger, Give, Visit or any drawer control — so a state set is authored
+there rather than inherited, including the `aria-expanded` and reduced-motion
+states the shared chrome already ships.
+
+| Component | States inherited | Re-pointed tokens | Ratio |
+|---|---|---|---|
+| ServiceTimes __link | removed (see 11.3, ServiceTimesStrip) | — | — |
+| WhatsHappening CTA | default · hover · focus-visible · active · reduced-motion | fill `oxblood` → `oxblood-deep`; outline `seasonal-focus` | `7.64` · `9.71` |
+| LatestMessage primary | default · hover · focus-visible · active · reduced-motion | fill `oxblood` → `oxblood-deep` | `7.64` · `9.71` |
+| LatestMessage secondary | default · hover · focus-visible | border `seasonal-rule-strong`; text `#f8fafc` | `16.08` |
+| LatestMessage tertiary | default · hover · focus-visible | text **`#f8fafc`** (was `4.06` fail) | `16.08` |
+| Ministries nav button | default · hover · focus-visible | surface `seasonal-page`; text `ink`; border `rule` → `rule-strong` | `6.63` |
+| Ministries card link | default · hover · focus-visible | fill `oxblood` → `oxblood-deep` | `7.64` · `9.71` |
+| GetInvolved card link | default · hover · focus-visible | fill `oxblood` | `7.64` |
+| GetInvolved primary link | default · hover · focus-visible | fill `oxblood` | `7.64` |
+| GetInvolved secondary link | default · hover · focus-visible | text `ink`; border `seasonal-rule` | `6.63` |
+| GetInvolved social button | default · hover · focus-visible | surface `seasonal-page`; text `ink`; icon `ink` | `6.63` |
+| Footer links | default · hover · focus-visible | text `ink`; outline `seasonal-focus` | `6.63` |
+
+### 11.6 Route-scoped footer mechanism
+
+The footer is rendered from `src/app/layout.tsx` (line 94) and is shared by every
+route, so it cannot be reached by a class on `.home`. It is reached by hoisting
+the scope to a wrapper **above the footer and below the header**:
+
+```
+<div className="app">
+  <Header />                                   ← retoned by its own class (§11.8)
+  <div className="seasonal-scope">             ← rendered on `/` only
+    <main>{children}</main>                    ← the six bands
+    <Footer />                                 ← recoloured on `/` only
+  </div>
+  <BackToTop /> <WebsiteFeedbackFab />         ← fixed widgets, unchanged
+</div>
+```
+
+- **The wrapper exists on `/` and nowhere else.** A small client component reads
+  `usePathname()` and returns the wrapper only when the pathname is exactly `/`;
+  on every other route it returns a fragment, so no element is inserted and every
+  shipped sibling combinator (`main:has(#pledge) ~ .back-to-top`,
+  `main:has(.sbi) ~ .back-to-top`) still matches. `usePathname` resolves during
+  SSR, so the class is present in the first paint — no flash, no post-hydration
+  reflow.
+- **On `/` the wrapper is layout-neutral.** `.app` and `main` carry no
+  box-generating styles in this repo (verified: no `.app` / `main` rules), so a
+  plain block `<div>` wrapping `<main>` + `<footer>` renders identically.
+  **Constraint:** if `.app` ever becomes a flex/grid container, the wrapper must
+  move to `display: contents` and the grain must move to
+  `.home--seasonal::after`, because a `display: contents` element generates no
+  box for `inset: 0` to resolve against.
+- **The Header keeps its own switch.** The header's generic-token rules were
+  authored for dark chrome: before §11.8, seasonal ink inherited over the dark bar
+  measured **1.82:1** on the page body behind it and **2.28:1** over cream. Since
+  §11.8 paints the bar opaque paper, that hazard is gone — but the separate class
+  is still right, because the drawer is rendered *beside* the header, not inside
+  it, and a scope above the header would repaint chrome that has its own contract.
+  Both classes read the same `usePathname()` and `SEASONAL_HOME` flag.
+- **Footer override** (in `Home.css`, under the scope): background
+  `var(--seasonal-page)`, text and links `var(--seasonal-ink)` (`6.63:1`), top
+  border `var(--seasonal-oxblood)`, focus ring `var(--seasonal-focus)`. Written
+  `.seasonal-scope.seasonal-scope .footer { … }` — `(0,3,0)`, per the doubled-scope
+  idiom in 11.2 — which beats the footer's own `(0,1,0)` base rules; the footer
+  ships no `html.dark`/`html.light` competitor.
+- **No other route changes.** Both seasonal classes are absent everywhere but `/`,
+  the wrapper element itself is absent everywhere but `/`, and the rules are dead
+  CSS on `/locations`, `/resources`, `/sbi`, `/pastors` and on the Header and
+  drawer there. The shared components keep their shipped tokens.
+
+### 11.7 Measured contrast — every text/surface pair on the page surface
+
+Computed from the shipped hexes (`node`, WCAG 2.x relative-luminance formula).
+Body text needs `4.5:1`; UI/graphics and text `≥24px` (or `≥18.66px` bold) need
+`3:1`. The header and drawer pairs are measured in §11.8.
+
+| # | Foreground | Surface | Ratio | Verdict |
+|---|---|---|---|---|
+| 1 | `--seasonal-ink` `#6E2B2B` | `--seasonal-page` `#DACEBE` | **6.63** | AA body, all sizes |
+| 2 | `--seasonal-ink-2` → `#7E4341` | `--seasonal-page` `#DACEBE` | **4.90** | AA body |
+| 3 | `--seasonal-ink` `#6E2B2B` | `--seasonal-ground` `#D8C6B0` | **6.18** | AA body |
+| 4 | `--seasonal-ink-2` → `#7E423F` | `--seasonal-ground` `#D8C6B0` | **4.61** | AA body |
+| 5 | `#ffffff` | `--seasonal-oxblood` `#8A3A3A` | **7.64** | AAA |
+| 6 | `#ffffff` | `--seasonal-oxblood-deep` `#722F2F` | **9.71** | AAA |
+| 7 | `#ffffff` | `--seasonal-live` `#C0392B` | **5.44** | AA body |
+| 8 | `#ffffff` | `--seasonal-live-deep` `#A93226` | **6.62** | AAA |
+| 9 | `--seasonal-ink` as fill under white | `#6E2B2B` | **10.28** | AAA |
+| 10 | `--seasonal-focus` ring | `--seasonal-page` `#DACEBE` | **6.63** | ≥3 UI |
+| 11 | `--seasonal-focus` ring | `--seasonal-ground` `#D8C6B0` | **6.18** | ≥3 UI |
+| 12 | `--seasonal-oxblood` boundary | `--seasonal-page` `#DACEBE` | **4.93** | ≥3 UI |
+| 13 | Footer text `--seasonal-ink` | `--seasonal-page` `#DACEBE` | **6.63** | AA body |
+| 14 | `#f8fafc` (insert title, secondary, tertiary) | `#10201f` panel | **16.08** | AAA |
+| 15 | `#6fd1cb` (insert date) | `#10201f` panel | **9.34** | AAA |
+| 16 | `#ffffff` (insert card copy) | `#0d1117` card | **18.92** | AAA |
+| 17 | `#ffffff` (photo-card copy) | `#111` / `#000` + overlay | `18.88` / `21.00` | AAA |
+| 18 | `--seasonal-ink` `#6E2B2B` | `--seasonal-paper-raised` `#FFFFFF` | **10.28** | AAA |
+| R1 | teal `#458787` | `--seasonal-page` `#DACEBE` | 2.67 | **removed** — was the eyebrow/link/accent colour |
+| R2 | `#3A6F6F` (`--nbcfc-primary-dim`) | `--seasonal-page` `#DACEBE` | 3.68 | **removed** — forbidden by §10.3 |
+| R3 | `#3A6F6F` | `--seasonal-ground` `#D8C6B0` | 3.43 | **removed** |
+| R4 | `#458787` (LatestMessage tertiary) | `#10201f` panel | 4.06 | **fixed** → `#f8fafc` `16.08`, row 14 |
+
+**Fixes applied to pairs that would otherwise fail:** every wall pair that today
+rides on teal is re-pointed to `--seasonal-ink` (rows 1/3) or `--seasonal-oxblood`
+fills (row 5), retiring R1–R3; the one shared-stylesheet text pair that fails on
+its own dark panel (R4, `#458787` at 13px on `#10201f` = `4.06:1`) is re-pointed to
+`#f8fafc` on this surface.
+
+**No mapped pair fails.** Every §11-introduced text/surface pair is ≥ 4.5 body /
+≥ 3 UI, measured, not estimated.
+
+**Named, not rounded up — pairs §11 cannot make AA by token alone.** Two families
+of text on this surface sit on **imagery**, so their ratio is a function of the
+photograph, not of a token:
+
+1. `LatestMessage` card copy over the video thumbnail, and the Ministries /
+   GetInvolved card titles and descriptions over their photos. These are white on
+   a dark overlay (`rgba(5,5,5,0.2→0.95)` vertical gradient, `rgba(13,17,23,…)` on
+   the message card); they are AA against the overlay's **bottom**, and are only as
+   strong as the top of the photo where the overlay is thin. Unchanged by §11 and
+   **not** claimed as verified against arbitrary artwork.
+2. The `.ministry-category` glass chip sits at the **top** of the card, where the
+   overlay is only `rgba(5,5,5,0.2)`. A white chip label on a light photo region
+   can fall under 4.5:1. This is a pre-existing property of the shared card,
+   introduced by neither §10 nor §11; it is recorded here, not fixed, because the
+   fix (a stronger top overlay) would change the card on `/sbi` and `/pastors`.
+
+### 11.8 Header bar, mega menu and mobile drawer on `/`
+
+**Mechanism.** The Header is rendered above the page scope, so it cannot inherit
+`.seasonal-scope`. It carries its own switch, read from the same two sources:
+`SEASONAL_HOME` and `usePathname()`. On `/` the `<header>` gets
+`header--seasonal`; the drawer (rendered beside the header, outside it) gets
+`drawer--seasonal`; the drawer's scrim gets `drawer-overlay--seasonal`. On every
+other route none of the three classes is emitted. The search palette is
+deliberately **not** retoned: it is a modal overlay above the page, not a nav
+surface, and a dark modal over a cream page is a legible layer choice rather than
+a mismatched bar. If it ever moves into scope, it gets its own class, not a
+parent selector.
+
+**What the theme toggle still changes on `/`.** It changes nothing on the
+seasonal page or the bar. It does still flip three surfaces that are outside
+both seasonal classes and visible here: the search palette
+(`.light .search-palette`), the drawer's own theme pill (retinted by §11.8, still
+mode-aware), and the fixed `WebsiteFeedbackFab` / back-to-top widgets. That is
+the accepted boundary: the poster is one surface, the overlays are another.
+
+**Surface — paper, not glass.** `--seasonal-page` is opaque at both scroll
+states and `backdrop-filter` is removed. On `/` the header is sticky and in flow,
+so nothing sits behind it at rest; the 0.45/0.92 alpha and two blur radii bought
+nothing and read as the frosted default this build rejects. The two states differ
+by a hairline and a warm shadow only:
+
+| State | Background | Border-bottom | Shadow |
+|---|---|---|---|
+| `.header--top` | `#DACEBE` | `transparent` | `none` |
+| `.header--scrolled` | `#DACEBE` | `--seasonal-rule` | `0 4px 24px rgba(110,43,43,.14)` |
+
+**Token wiring.** The Header re-points two accent tokens inside its own class —
+`--nbcfc-primary: --seasonal-oxblood` and `--nbcfc-primary-dim:
+--seasonal-oxblood-deep` — because `Header.css` uses the brand teal in exactly
+those two roles (accent ink and white-label fill). That one re-point makes the
+active link, the underline, every focus ring, the mega icons and Give's safety
+colour resolve correctly without editing a base rule. The drawer, which also uses
+the generic text/surface tokens, additionally re-points `--bg-primary`,
+`--text-primary`, `--text-secondary` and `--border-color` to the seasonal pair.
+No other route sees those values; the declarations live under the seasonal
+classes only.
+
+**Logo — the flame, relit.** On `/` the bar and the drawer no longer carry
+`/logo-black.png`. They carry the same silhouette as a **CSS mask**:
+`/logo-flame-mask.png` is `/logo-white.png`'s alpha trimmed to its own bounding
+box (174,56 → 303,456, i.e. 129×400, plus 4px of padding so antialiasing is not
+clipped, 137×408). Masked, not redrawn — the shape is the brand asset's own edge,
+not an eyeballed trace. The mark is filled with a candle gradient built only from
+§10.3 stops: `--seasonal-oxblood-deep` at the tip, `--seasonal-oxblood` through
+the body, `--seasonal-live` at the shoulder, and a near-white base
+(`#f6e7d8` plus a white radial at 74% × 20% centred on 50%/92%) so the flame reads
+as lit from below rather than tinted from above.
+
+**The halo lives on the link, not in the mark.** `mask` clips an element's
+descendants as well as its own paint, so a glow drawn inside the span would be cut
+to the flame's own edge and never glow. It sits on `.header__logo::before`: a
+radial at `1.45 × --flame-h`, `rgba(192,57,43,.18) → .07 at 38% → 0 at 72%`. Two
+earlier builds — 1.9× at .24, then 1.45× at .24/.12 — read as a rose rounded-square
+stain on cream. On a flat paper bar a halo that can be measured as a shape is a
+smudge, not light; the shipped value is a warm presence with no discernible edge.
+
+**Sizing and hit area.** `--flame-h: clamp(30px, 2.9vw, 38px)` drives both the
+mark and its halo, so the glow can never become a larger object than the flame it
+lights. Measured: 30 × 10.1 at 375, 37 × 12.5 at 1280. The link keeps the old
+`/logo-black.png` footprint as its target — `min-width/min-height: 46px` below
+1024, `40px` at ≥1024 — so the bar's rhythm is unchanged and the mark clears
+WCAG 2.2's 24×24 floor with room to spare. The drawer mark is `3.5rem`
+(18.6 × 55.4) inside the 5.5rem orbit and keeps its slow breathe;
+`prefers-reduced-motion` sets it to `animation: none`, as it already did for the
+old drawer logo. Off `/` both spans are `display: none` in base `Header.css` and
+the seasonal rules never match, so the mark costs nothing on any other route and
+the mask is a single 11.6 KB PNG.
+
+**State matrix.** Five fields per row, per the contract's own format. ARIA and
+tests are named per element; behaviour is the shipped interaction, unchanged by
+this pass. "Ring" means `2px solid var(--seasonal-focus)`.
+
+| Element | States | Tokens consumed | Behaviour + ARIA | Test |
+|---|---|---|---|---|
+| Nav link | default · hover · focus-visible · active | ink-2 → ink on wash; ring | `<a>`; active page adds `.header__nav-link--active` | computed style per state; Tab |
+| Nav trigger | default · hover · focus-visible · expanded | ink-2 → ink on wash; ring | `<button aria-expanded aria-haspopup="menu">` | Tab, Enter/Space opens mega |
+| Active nav link | default · hover · focus-visible | oxblood on paper (`4.93:1`), weight 600, oxblood underline | `aria-current` from shipped header | computed style |
+| Mega panel | closed · open | paper, rule border, warm shadow, no blur | positioned, `visibility`/`opacity` transition | open with hover/Enter, inspect |
+| Mega row | default · hover · focus-visible | label ink; desc ink-2 → ink on wash; icon oxblood on chip; ring | `<a>` inside panel | hover + Tab |
+| Search button | default · hover · focus-visible | ink on wash → ink on chip; ring | `<button aria-label="Search">` | hover + Tab |
+| Search palette | dark in both modes — **outside scope** | shipped mode tokens | modal overlay, focus trap as shipped | documented exception; not retoned |
+| Theme pill (bar) | default · hover · focus-visible | ink on wash → ink on chip; ring; `!important` matched | `<button aria-label="Switch to … theme">`; visible but inert on the seasonal page | computed style; click changes overlays only |
+| Theme pill (drawer) | default · hover · focus-visible | ink on wash → ink on chip; ring; `!important` matched | same component, rendered outside `<header>`; label/glyph flips theme, palette does not | computed style; 5.86:1 |
+| Hamburger | default · hover · focus-visible · pressed | ink bars on wash; chip on hover; ring | `<button aria-label aria-expanded aria-controls>` | Tab, click opens drawer |
+| Plan a Visit | default · hover · focus-visible · hidden `≤1180` | ink, rule-strong border → ink on wash | `<a>` | hover + Tab |
+| Give (bar) | default · hover · focus-visible | white on oxblood-deep (`9.71:1`) → `#602727`; ring | `<a>` | hover + Tab |
+| Logo | default · hover · focus-visible | black mark at `0.9`; ring | `<a aria-label="NBCFC Home">` | hover + Tab |
+| Drawer scrim | open | `--seasonal-scrim`, no blur | `aria-hidden="true"`, click closes | open drawer, inspect |
+| Drawer brand | default · hover · focus-visible | black mark; ring | `<a aria-label>` | Tab |
+| Drawer close | default · hover · focus-visible | ink on wash → chip; ring | `<button aria-label="Close menu">` | Tab, Escape closes |
+| Drawer row / section | default · hover · focus-visible · expanded | ink / ink-2 on paper → ink on wash; ring | section trigger carries `aria-expanded` | Tab, Enter |
+| Drawer active row | default · focus-visible | ink on chip (top) or wash (section/sub) | `is-active` from shipped header | navigate, reopen |
+| Drawer view-all | default · hover · focus-visible | ink on wash → chip; rule-strong; ring | `<button>` | hover + Tab |
+| Drawer Visit | default · hover · focus-visible | ink, rule-strong border → ink on wash; ring | `<a>` | hover + Tab |
+| Drawer Give | default · hover · focus-visible | white on oxblood (`7.64:1`); ring | `<a>` | hover + Tab |
+| Extras pill | default · hover · focus-visible | ink on wash → chip; ring | `<a>` | hover + Tab |
+| Contact item | default · hover · focus-visible | ink-2 on paper (`4.90:1`); ring | `<a>` | Tab |
+| Social circle | default · hover · focus-visible | ink-2 icon on wash → white on oxblood; ring | `<a>` | hover + Tab |
+| All drawer motion | reduced-motion | — | breathe, sweep, slide-in suppressed | emulate `prefers-reduced-motion` |
+
+**Text on a tint is ink, never ink-2 and never oxblood.** The measured pairs are
+the constraint: ink-2 on wash is `4.33:1` and oxblood on wash is `4.36:1`, both
+under AA for normal text; ink on wash is `5.86:1` and ink on chip is `5.33:1`.
+That is why the search label, mega description on hover, drawer extras and every
+active row step up to ink. Icons are the one exception: they need `3:1`, and
+oxblood on a tint clears it (`3.96:1` on chip, `4.36:1` on wash), which is why
+the mega icons stay oxblood.
+
+**Measured contrast (sRGB, relative luminance), all shipped values.**
+
+| Foreground | Surface | Ratio | Use |
+|---|---|---|---|
+| ink `#6E2B2B` | page `#DACEBE` | **6.63:1** | nav text, drawer rows, focus ring |
+| ink-2 `rgba(110,43,43,.85)` | page | **4.90:1** | idle nav links, mega descriptions |
+| ink | wash (`8%` ink) | **5.86:1** | text on hovered controls |
+| ink | chip (`14%` ink) | **5.33:1** | text on active drawer rows |
+| oxblood `#8A3A3A` | page | **4.93:1** | active nav link |
+| white | oxblood-deep `#722F2F` | **9.71:1** | bar Give |
+| white | oxblood `#8A3A3A` | **7.64:1** | drawer Give |
+| focus `#6E2B2B` | page | **6.63:1** | ring, needs 3:1 |
+
+**Fixed widgets — Resources tab and back-to-top.** Both are rendered beside the
+page scope, not inside it, and both shipped in brand teal. They are retoned by a
+sibling combinator, `.seasonal-scope.seasonal-scope ~ .website-feedback-fab
+.website-feedback-fab__tab` and `.seasonal-scope.seasonal-scope ~ .back-to-top`.
+`.seasonal-scope` is the element that exists on `/` only, so the combinator is the
+route scope: no class is added to either widget, nothing off `/` matches, and
+there is no flag to keep in sync.
+
+| Widget | Fill | Label / glyph | Hover | Ring |
+|---|---|---|---|---|
+| Resources tab | `--seasonal-oxblood` `#8A3A3A` | white `7.64:1` | `--seasonal-oxblood-deep` `#722F2F` | 2px `--seasonal-focus`, offset 2 |
+| Back-to-top | `--seasonal-oxblood`, 2px white border | white arrow `7.64:1` | `--seasonal-oxblood-deep` | 2px `--seasonal-focus`, offset 3 |
+
+Both shadows are the warm `rgba(110,43,43,…)` family rather than black; a cool
+drop shadow under an oxblood control on cream is the one place a black shadow
+reads as dirt.
+
+**Not changed.** Every *geometry* value — heights, padding, gaps, radii, type
+sizes, the mega-menu geometry and the drawer's 360px width — is the shipped
+value. This pass moves colour, removes the gloss sweep (a motion rule plus its
+pseudo-element), swaps which logo file is displayed, and drops the drawer
+scrim's blur; it moves no box. Every override is a selector in `Home.css`; not
+one base rule in `Header.css` or `ThemeSwitcher.css` is edited, and the theme
+pills' `!important` declarations are matched rather than stripped.
+
+**Two pre-existing defects found while verifying, not fixed here.** (1) At
+1024–1180 the full desktop nav plus the full right group overflow the container:
+the right group ends at x=1090 on a 1009px client width, so Give is clipped. It
+reproduces on `/about` with the seasonal class absent, so it predates this pass;
+the likely fix is to move the nav's collapse breakpoint from 1023 to 1180, where
+the header already drops Plan a Visit (the drawer itself takes over at ≤1023).
+(2) `body { overflow-x: hidden }` makes the body a scroll container, so
+`position: sticky` never sticks: the header's top offset tracks `-scrollY`
+exactly and the scrolled state is unreachable in practice — it was forced by
+toggling the class for the §11.9 verification log. Also pre-existing and route-independent;
+`overflow-x: clip` is the one-line candidate fix. Both are escalated, not
+smuggled into this colour pass.
+
+### 11.9 Verification log
+
+| Check | Value | Method |
+|---|---|---|
+| Distinct hardcoded hexes in scope | 17 (104 occurrences) | `grep -oiE '#[0-9a-f]{3,8}'` across the six stylesheets, minus the dead `.home-series-row` and out-of-scope heartbeat blocks |
+| Reached by the token layer alone | 3 (`#0f172a`, `#64748b`, `#fafafa`) | no selector needed — the Leadership band is fully token-driven |
+| Requiring a scoped selector | 10 (`#458787`, `#ffffff`, `#336767`, `#1a1f2e`, `#3a6f6f`, `#0d1117`, `#2a5656`, `#275050`, `#f8fafc`, `#3d7a7a`) | each ships an `html.dark`/`html.light` competitor or a hardcoded hex |
+| Insert-internal hexes retained | 4 (`#000`, `#111`, `#10201f`, `#6fd1cb`) | media inserts, identical in both modes |
+| Reconciliation | 3 + 10 + 4 = 17 | the distinct-hex total |
+| Retired outright (within the 10) | 2 (`#458787`, `#3A6F6F`) | cannot pass AA on the wall at any size |
+| Shared base rules edited | **0 retone edits, 1 disclosed deletion** | six-sheet diff: `ServiceTimesStrip.css` loses 47 lines of retired `__link` rules (11.3); `variables.css` gains 17 palette declarations (11.1); `Footer.css`, `Header.css`, `ThemeSwitcher.css`, `global.css` untouched |
+| Page-surface pairs sampled | 18 — 14 wall pairs + 4 insert/photo pairs — all ≥ 4.5 body / ≥ 3 UI | computed from shipped hexes; rows 1–13 and 18 are wall, rows 14–17 are the dark insert and photo inserts |
+| Grain layers on `/` | 1 (hero suppresses its own) | selectors, 11.4 |
+| Header pairs sampled | 8 (11.8) | computed from shipped hexes; every text pair ≥ 4.5:1 |
+| Header surface measured | `rgb(218, 206, 190)`, `backdrop-filter: none` | live computed style at 1280 and 1024, both scroll states |
+| Header token re-point | `--nbcfc-primary: #8a3a3a`, `--nbcfc-primary-dim: #722f2f` | live `getComputedStyle` on `.header--seasonal` |
+| Mega panel measured | paper fill, `rgba(110,43,43,.28)` border, no blur | live computed style with the panel open |
+| Drawer measured | paper fill, `rgba(110,43,43,.28)` left border, black logo, oxblood Give `#8a3a3a` | live computed style at 375 |
+| Drawer theme pill | found untoned at **1.24:1** on paper; now ink on wash (`5.86:1`) | computed style in the open drawer, before and after the fix |
+| Focus outlines | `rgb(110, 43, 43) solid 2px` on hamburger, nav links, logo, drawer rows/close/brand/extras/social/contact, both theme pills | keyboard `Tab` walk, `:focus-visible` computed, read after the 0.25s transition settles |
+| Logo mark | mask `137 × 408` at `src: /logo-flame-mask.png`; 30 × 10.1 at 375, 37 × 12.5 at 1280; link 46 × 46 / 40 × 40 | live `getBoundingClientRect` + computed `mask-image` at three widths |
+| Logo halo | `1.45 × --flame-h` = 43.5 px at 4x, `rgba(192,57,43,.18) → .07 → 0` | computed `::before` |
+| Drawer mark | 18.6 × 55.4, `drawer__brand-logo--black` `display: none`, breathe on | live computed style in the open drawer at 375 (2×4 DPR capture) |
+| Header sticky | **fails sitewide, pre-existing** — `html` and `body` both set `overflow-x: hidden`, which computes body to a scroll container (`overflow-y: auto`), so `position: sticky` never sticks: header top `−600` at `scrollY 600` on `/` **and** `/about`. `header--scrolled` is styled correctly but unreachable in the shipped build | live computed style + `scrollTo` on both routes |
+| Reduced motion | drawer logo, drawer rows, drawer and scrim `animation: none`; header logo none | `prefers-reduced-motion: reduce` emulated, computed |
+| Route leak test | `/events` header `rgba(10,10,10,0.45)` + `blur(16px)`, white logo, teal Give; `/about` header carries no seasonal class | live computed style, after navigating by URL |
+| Build | exit 0; `/` 159 kB First Load JS | `npm run build`; served with `next start` and re-verified there |
+| First-load JS vs church budget | **159 kB against the church reference's stricter 120 kB — 39 kB over.** Under the 170 kB global ceiling. Pre-existing; this pass adds CSS only | `next build` route table; `references/church.md` §performance |
+| TypeScript | **13 errors — all pre-existing, none in this pass's change set** | `npx tsc --noEmit`; every file named (`api/beyond-survey-preview`, `api/survey-email`, `lib/latest-sermon-schema`, `lib/structured-data`, `worship/*`) is untouched by §11 |
+| Lint on touched files | `Header.jsx` 0 errors, 8 pre-existing warnings | `npx eslint` |
+| Console (production build) | 1 error: `/manifest.webmanifest` is upgraded to `https://localhost:3101` by the shipped `upgrade-insecure-requests` CSP on a plain-http origin → `ERR_SSL_PROTOCOL_ERROR`. Not reproducible on https; no other console error | devtools console and network log against `next start` |
+| Duplicate manifest | 2 `<link rel="manifest">` — `/manifest.json` (`layout.tsx:79`) and `/manifest.webmanifest` (`app/manifest.ts`), plus a `next.config.js` redirect between them. Pre-existing, outside this pass | served HTML head |
+| Lighthouse (homepage) | accessibility 100, best-practices 100, SEO 100, zero failures | built-in browser, native tab, against `next start` |
+| G1 verdict | **PASS, 15/15** — third `web-design-system` pass, four-item close-out | specialist verdict |
+
+**Not verified, and must not be reported as verified.** Contrast of on-photo text
+against arbitrary imagery (11.7, named); throttled-4G LCP/INP; Lighthouse
+*performance* (the built-in browser audits accessibility, SEO and best practices
+only); axe; and every screen-reader pairing (§4 of the bench notes — VoiceOver,
+NVDA, TalkBack each need their native browser and none was run). The built-in
+browser has no viewport control, so 375 / 768 / 1024 / 1280 captures were taken
+in the chrome-devtools page at those emulated widths; they are real renders of
+the built build, not a substitute for a device matrix. The body/overscroll
+background on `/` remains mode-driven (open item below).
+
+**Open item (decision outside this role).** The scope wrapper covers `<main>` and
+`<Footer>` but not `<body>`. On `/` the `body` background stays mode-driven
+(`#121212` dark), so it surfaces only in an overscroll bounce: the header is now
+opaque paper and no longer lets it through. Extending the paper to `<body>`
+would require the route class on the body, which would drag every shared consumer
+of the generic tokens — including the Header, before its own switch runs — onto
+the surface. Escalated as a decision: accept the mode-driven body on `/`, or put
+the route class on `<body>` and re-derive the token boundary there.

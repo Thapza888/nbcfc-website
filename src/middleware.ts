@@ -54,6 +54,17 @@ const SCRIPT_HOSTS = [
 // the moment `form-action` is enforced — money, silently.
 const FORM_ACTION = "'self' https://payment.payfast.io";
 
+// `next dev` compiles modules with eval-based source maps, so its client runtime
+// needs `'unsafe-eval'`. The production build needs nothing of the kind — that
+// claim in the header comment above was true of production and silently false of
+// development, which made every `next dev` session fail to hydrate: no Lenis, no
+// scroll reveals, no nav handlers, and a console that looked like a code bug
+// rather than a policy one.
+//
+// Scoped to development deliberately. In production DEV_EVAL is the empty string,
+// so the served policy is byte-identical to the one that was verified.
+const DEV_EVAL = process.env.NODE_ENV === 'development' ? " 'unsafe-eval'" : '';
+
 function makeNonce(): string {
   const bytes = new Uint8Array(16);
   crypto.getRandomValues(bytes);
@@ -102,9 +113,11 @@ export async function middleware(request: NextRequest) {
   // routes, and hashes stay valid under 'strict-dynamic'.
   const themeHash = await themeScriptHash();
 
+  // DEV_EVAL carries its own leading space when set, so production (empty) yields
+  // exactly the original single-spaced policy — byte-identical, not near-identical.
   const scriptSrc = nonce
-    ? `'self' 'nonce-${nonce}' 'strict-dynamic' 'sha256-${themeHash}' ${SCRIPT_HOSTS}`
-    : `'self' 'unsafe-inline' ${SCRIPT_HOSTS}`;
+    ? `'self' 'nonce-${nonce}' 'strict-dynamic' 'sha256-${themeHash}'${DEV_EVAL} ${SCRIPT_HOSTS}`
+    : `'self' 'unsafe-inline'${DEV_EVAL} ${SCRIPT_HOSTS}`;
 
   const csp = buildPolicy(scriptSrc);
 

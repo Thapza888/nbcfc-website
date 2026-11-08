@@ -9,9 +9,11 @@ import {
   Mail, Facebook, Instagram, Youtube
 } from 'lucide-react';
 import { usePathname, useRouter } from 'next/navigation';
+import Link from 'next/link';
 import ThemeSwitcher from '../ThemeSwitcher/ThemeSwitcher';
 import { NBCFC_LOGO_ALT } from '../../../lib/image-alt';
 import { isBeyondSurveyOpen } from '../../../lib/beyondSurveySchedule';
+import { SEASONAL_HOME } from '../../Hero/heroVariant';
 import './Header.css';
 
 const NBCFC_LOGO_SRC = '/logo-white.png';
@@ -172,6 +174,7 @@ export default function Header() {
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const pathname = usePathname();
+  const seasonalHome = SEASONAL_HOME && pathname === '/';
   const router = useRouter();
   const dropdownTimer = useRef(null);
   const searchInputRef = useRef(null);
@@ -330,7 +333,7 @@ export default function Header() {
 
   return (
     <>
-      <header className={`header ${scrolled ? 'header--scrolled' : 'header--top'}`} role="banner">
+      <header className={`header ${scrolled ? 'header--scrolled' : 'header--top'}${seasonalHome ? ' header--seasonal' : ''}`} role="banner">
         <div className="header__container">
 
           {/* ── LEFT: hamburger + logo ── */}
@@ -348,7 +351,7 @@ export default function Header() {
               <span className="header__hamburger-bar" />
             </button>
 
-            <a
+            <Link
               href="/"
               className={`header__logo${mobileOpen ? ' header__logo--shimmer' : ''}`}
               aria-label="NBCFC Home"
@@ -364,7 +367,12 @@ export default function Header() {
                 aria-hidden="true"
                 className="header__logo-img header__logo-img--black"
               />
-            </a>
+              {/* Seasonal homepage mark: the same flame, cut out of a candle
+                  gradient. Masked rather than redrawn, so the silhouette is the
+                  brand asset itself and nothing was traced by eye. Decorative —
+                  the link already carries the name. */}
+              <span className="header__logo-flame" aria-hidden="true" />
+            </Link>
           </div>
 
           {/* ── CENTRE: desktop nav ── */}
@@ -630,7 +638,7 @@ export default function Header() {
               {filteredResults.length === 0 && searchQuery.trim() && (
                 <div className="search-palette__no-results">
                   <p className="search-palette__no-results-text">
-                    No pages found for "<strong>{searchQuery}</strong>"
+                    No pages found for &quot;<strong>{searchQuery}</strong>&quot;
                     {selectedCategory !== 'All' ? ` in ${selectedCategory}` : ''}
                   </p>
                   <p className="search-palette__no-results-hint">Try searching for:</p>
@@ -678,10 +686,10 @@ export default function Header() {
       {/* ══════════════ MOBILE DRAWER ══════════════ */}
       {mobileOpen && (
         <>
-          <div className="drawer-overlay" onClick={() => setMobileOpen(false)} aria-hidden="true" />
+          <div className={`drawer-overlay${seasonalHome ? ' drawer-overlay--seasonal' : ''}`} onClick={() => setMobileOpen(false)} aria-hidden="true" />
           <aside
             id="mobile-navigation-drawer"
-            className="drawer"
+            className={`drawer${seasonalHome ? ' drawer--seasonal' : ''}`}
             aria-label="Mobile navigation"
             role="dialog"
             aria-modal="true"
@@ -691,7 +699,7 @@ export default function Header() {
 
             {/* Drawer header */}
             <div className="drawer__head">
-              <a
+              <Link
                 href="/"
                 className="drawer__brand"
                 onClick={() => setMobileOpen(false)}
@@ -712,7 +720,8 @@ export default function Header() {
                   aria-hidden="true"
                   className="drawer__brand-logo drawer__brand-logo--shimmer drawer__brand-logo--black"
                 />
-              </a>
+                <span className="drawer__brand-flame" aria-hidden="true" />
+              </Link>
               <button ref={drawerCloseRef} className="drawer__close" onClick={() => setMobileOpen(false)} aria-label="Close menu">
                 <X className="drawer__close-icon" aria-hidden="true" />
               </button>

@@ -342,3 +342,303 @@
     transform: none !important;
   }
 }
+
+/* ============================================================================
+   Seasonal surface — Christmas hero (2026)
+   ----------------------------------------------------------------------------
+   Self-contained: identical in dark and light mode, because it is a photograph
+   of a printed poster. Toggled by CHRISTMAS_HERO in Hero.jsx.
+   Every colour and ratio below is measured and recorded in DESIGN.md §10.
+   ============================================================================ */
+
+.hero--christmas {
+  /* Seasonal palette now lives once, at `:root` (styles/variables.css), because
+     the header and drawer consume it too and neither is inside this element.
+     One wall tone, not a ramp: the desktop hero paints a solid, and the ramp's
+     three extra stops died with variant D's full-bleed gradient. */
+
+  /* The 21:9 desktop frame that used to live here is gone: the composition is
+     now a single centred poster at every width ≥1024 (§10.4, §10.9), and the
+     mobile branch below owns <1024 outright. Declaring a frame here would be a
+     third, dead geometry that neither branch reads. */
+  text-align: left;
+  color: var(--seasonal-oxblood);
+}
+
+/* Film grain across the whole hero at ≥1024, so the CSS wall carries the
+   artwork's tooth. z-index 2 with the artwork and the copy both `z-index: auto`
+   means the grain paints over the print *and* the plate — deliberate: it is what
+   makes the plate read as the same paper as the poster. Below 1024 it is hidden
+   and the mobile masters carry baked grain. */
+.hero--christmas::after,
+.light .hero--christmas::after {
+  content: "";
+  background: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='0.16'/></svg>");
+  background-size: 180px 180px;
+  opacity: 0.3;
+  mix-blend-mode: multiply;
+  z-index: 2;
+}
+
+/* <picture> is a semantic wrapper only — drop its box so the artwork is not also
+   a zero-width flex item. */
+.hero__art-picture {
+  display: contents;
+}
+
+/* `.hero__art`'s own geometry lives in the two branches below, which are
+   exhaustive (≥1024 and <1024). There is no base rule: a third set of values
+   here would be unreachable code that the next edit could mistake for live.
+   Both branches set `display: block` for one reason — an inline image sits on
+   the text baseline and leaves a ~7px descender gap, which on the mobile branch
+   exposed the hero's background as a visible bar between artwork and band. */
+
+/* `.hero__copy`'s box is likewise declared in full by each branch. The old
+   desktop-column geometry (including the `container-type: size` / `cqh` maths)
+   was deleted with variant D in §10.9 — nothing reads `cqh` or `cqw` on this
+   surface any more. */
+
+.hero--christmas .hero__buttons {
+  justify-content: flex-start;
+  gap: 14px;
+  margin-top: auto;
+}
+
+/* Page-wide pill radius, per user direction: the seasonal CTAs take the same
+   999px radius as every other homepage button (`whats-happening__cta`,
+   `get-involved__primary-link`, `ministry-link`), so the hero CTA no longer
+   reads as a different control family. */
+.hero--christmas .hero__button,
+.hero--christmas .hero__live-button {
+  border-radius: 999px;
+  min-height: 48px;
+  padding: 0 26px;
+  font-size: 0.9375rem;
+  /* Declared explicitly rather than inherited from the base `.hero__button`, so
+     a later change to that rule cannot silently reshape the seasonal CTA.
+     DESIGN.md §10.6 records these two values. */
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  box-shadow: none;
+  /* Explicit list, not `all`: the shipped base rule transitions `all .3s`, which
+     also animates outline-color from `currentColor` — white on these buttons —
+     so the focus ring faded in from invisible. A focus indicator must not
+     animate. */
+  transition:
+    background-color 0.22s ease-out,
+    color 0.22s ease-out,
+    transform 0.22s ease-out,
+    box-shadow 0.22s ease-out;
+}
+
+.hero--christmas .hero__button--primary {
+  background: var(--seasonal-oxblood);
+  color: #ffffff;
+}
+
+.hero--christmas .hero__button--primary:hover {
+  background: var(--seasonal-oxblood-deep);
+  color: #ffffff;
+  box-shadow: none;
+}
+
+.hero--christmas .hero__live-button {
+  background: var(--seasonal-live);
+  color: #ffffff;
+}
+
+.hero--christmas .hero__live-button:hover {
+  background: var(--seasonal-live-deep);
+  box-shadow: none;
+}
+
+/* Pressed state — §10.6 documents it, so it ships. The 120ms step returns the
+   lift to 0 faster than the 220ms hover lift, so the press reads as contact. */
+.hero--christmas .hero__button:active,
+.hero--christmas .hero__live-button:active {
+  transform: translateY(0);
+  transition-duration: 0.12s;
+}
+
+.hero--christmas .hero__button--primary:active {
+  background: var(--seasonal-oxblood-deep);
+}
+
+.hero--christmas .hero__live-button:active {
+  background: var(--seasonal-live-deep);
+}
+
+/* The shipped focus ring is white — invisible on cream. This one measures 6.18:1
+   on `--seasonal-ground`, which is the ring's real backdrop: the CTA sits inside
+   the plate at every width, not on the wall. (6.63:1 against `--seasonal-wall-1`
+   if it ever did.) */
+.hero--christmas .hero__button:focus-visible,
+.hero--christmas .hero__live-button:focus-visible {
+  outline: 3px solid var(--seasonal-focus);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------------------------
+   Desktop (≥1024) — the centred poster.
+   Replaces variant D at every desktop width (user decision, DESIGN.md §10.9):
+   D's copy column always took the remainder, so its empty area only grew with
+   width — 492×369 at 1024, 704×386 at 1280, 736×605 at 1920. One composition,
+   no void.
+   --------------------------------------------------------------------------- */
+@media (min-width: 1024px) {
+  .hero--christmas {
+    /* Air above the poster. Without it the artwork's top edge butts straight
+       against the header and reads as a cropped crop, not a mounted print. The
+       pad is subtracted from the poster's height so the 88vh fold guarantee
+       holds unchanged. */
+    --tier-pad-y: clamp(20px, 3.2vh, 40px);
+    /* Height-driven, not width-driven. The poster scales with viewport height
+       up to a 780px cap; 88vh − 106px (the CTA band) − 2 pads keeps the whole
+       hero inside the fold, so the only CTA never drops below it (§10.4). */
+    --tier-poster-h: min(780px, calc(88vh - 106px - 2 * var(--tier-pad-y)));
+    display: block !important;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: auto;
+    container-type: normal;
+    padding-top: var(--tier-pad-y);
+    /* Consumes the root-declared wall (§11.1). The palette block is
+       unconditional, so this tier is cream regardless of SEASONAL_HOME. */
+    background: var(--seasonal-wall-1);
+  }
+
+  .hero--christmas .hero__art {
+    display: block;
+    position: static;
+    height: var(--tier-poster-h);
+    width: auto;
+    max-width: min(72%, 624px);
+    /* Air on all four sides: the print floats on the wall, and the CTA band
+       below reads as a plate under it rather than a crop across its foot. */
+    margin: 0 auto var(--tier-pad-y);
+    aspect-ratio: 1080 / 1350;
+    z-index: auto;
+    /* Measured from desk-1080.jpg. RIGHT edge, one sample: 219/207/191 against
+       the page wall #DACEBE = 218/206/190 — a delta of 1. LEFT edge: sample
+       239/232/216, full-height mean 237.6/230.4/211.3 — brighter than the wall by
+       21/26/26 at the sample and 20/24/21 on the mean. The foliage branch enters
+       at x=1 in the lower third. A symmetric feather would paint over the branch
+       and halo the corner, so the print takes a hard edge and a uniform 1px
+       hairline (needed most on the left, where the step is). A 10px matte was
+       built and rejected on screenshot: it read as a framed web card and
+       produced a double edge at the foot. */
+    -webkit-mask-image: none;
+    mask-image: none;
+    box-shadow:
+      0 0 0 1px rgba(110, 43, 43, 0.3),
+      0 24px 60px -28px rgba(110, 43, 43, 0.35);
+  }
+
+  .hero--christmas .hero__copy {
+    position: static;
+    display: block;
+    align-self: auto;
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 26px 24px 32px;
+    background: var(--seasonal-ground);
+    color: var(--seasonal-oxblood);
+  }
+
+  .hero--christmas .hero__buttons {
+    justify-content: center;
+    margin-top: 0;
+    gap: 14px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Mobile / tablet — the desktop frame is abandoned, not scaled down.
+   Artwork full width, then a cream band carrying the church block and CTAs.
+   --------------------------------------------------------------------------- */
+@media (max-width: 1023px) {
+  .hero--christmas {
+    display: block !important;
+    height: auto;
+    min-height: 0;
+    max-height: none;
+    aspect-ratio: auto;
+    container-type: normal;
+    background: none;
+  }
+
+  .hero--christmas::after,
+  .light .hero--christmas::after {
+    display: none;
+  }
+
+  .hero--christmas .hero__art {
+    display: block;
+    position: static;
+    width: 100%;
+    height: auto;
+    /* The mobile cut is 1080×1650 and its bottom ~250px is empty cream — the
+       artwork fades out well above the frame edge. Rendering the full frame
+       stacked that dead cream on top of the CTA band and read as a ~250px gap
+       at 1012 and below. The box is cropped to 1080:1400 and anchored to the
+       top, so the cloth's last threads sit ~70px above the band instead of the
+       page showing a quarter-screen of nothing. */
+    aspect-ratio: 1080 / 1400;
+    object-fit: cover;
+    object-position: center top;
+    z-index: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .hero--christmas .hero__copy {
+    position: static;
+    align-self: auto;
+    display: block;
+    margin-right: 0;
+    width: auto;
+    max-width: none;
+    padding: 28px 24px 34px;
+    background: var(--seasonal-ground);
+    color: var(--seasonal-oxblood);
+  }
+
+  .hero--christmas .hero__buttons {
+    /* At ≤768 the shared rule caps this row at 320px and left-aligns it, so
+       `margin-inline: auto` centres the row itself. At 769–1023 the row is
+       full-width again, so `justify-content: center` centres the 320px button
+       inside it. Either way the CTA lands on the ServiceTimesStrip's centre
+       axis, which is already `justify-content: center`. */
+    justify-content: center;
+    margin-inline: auto;
+    margin-top: 0;
+    gap: 12px;
+  }
+
+  .hero--christmas .hero__button,
+  .hero--christmas .hero__live-button {
+    flex: 1 1 auto;
+    min-height: 50px;
+    padding: 0 18px;
+    font-size: 0.90625rem;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Tablet band — 769–1023.
+   The ≤768 rule caps the CTA row at 320px, so at 769 that cap disappeared while
+   `flex: 1 1 auto` remained: the single CTA leapt from 320px to ~706px across a
+   1px viewport change. Here the buttons hold the same 320px basis. Centring
+   comes from the ≤1023 block, so at 768 and 769 the *button* is 320 wide and
+   centred — the row is 320 at 768 and 706 at 769 — and the boundary moves the
+   CTA by half a pixel, not a leap.
+   --------------------------------------------------------------------------- */
+@media (min-width: 769px) and (max-width: 1023px) {
+  .hero--christmas .hero__button,
+  .hero--christmas .hero__live-button {
+    flex: 0 0 320px;
+  }
+}

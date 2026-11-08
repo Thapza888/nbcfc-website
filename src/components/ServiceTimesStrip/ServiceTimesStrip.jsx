@@ -1,7 +1,6 @@
 'use client';
 
 import React from 'react';
-import Link from 'next/link';
 import './ServiceTimesStrip.css';
 
 export default function ServiceTimesStrip() {
@@ -17,9 +16,6 @@ export default function ServiceTimesStrip() {
             5 Huckleberry Road, Freeway Park, Boksburg
           </span>
         </div>
-        <Link href="/visit" className="service-times-strip__link">
-          Plan your visit
-        </Link>
       </div>
     </section>
   );
