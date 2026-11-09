@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { sermonThumbnailAlt } from '../../lib/image-alt';
 import './LatestMessage.css';
 
-const PREFERRED_LATEST_VIDEO_ID = '-1b8EzWawao';
+const PREFERRED_LATEST_VIDEO_ID = 'nf6W6D6OoAM';
 
 const PLACEHOLDER_THUMB =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'%3E%3Crect fill='%23e5e7eb' width='640' height='360'/%3E%3C/svg%3E";
@@ -50,11 +50,15 @@ const LATEST_SERMON = {
   id: PREFERRED_LATEST_VIDEO_ID,
   // Title mirrors the YouTube video title verbatim. The component's convention:
   // text before the "|" is the headline, text after it is the preacher.
-  title: 'The architecture of Favor | Apostle Nicky Van Der Westhuizen',
+  //
+  // This week's stream is titled for the service, not for a sermon: the video
+  // metadata names no preacher and no message, so neither is written here. The
+  // trailing "NBCFC" is the channel, not a speaker — the guard below drops it.
+  title: 'Sunday Celebration | NBCFC',
   description: '',
-  publishedAt: '2026-11-01',
-  videoUrl: 'https://youtu.be/-1b8EzWawao',
-  thumbnail: 'https://i.ytimg.com/vi/-1b8EzWawao/maxresdefault.jpg',
+  publishedAt: '2026-11-08',
+  videoUrl: 'https://youtu.be/nf6W6D6OoAM',
+  thumbnail: 'https://i.ytimg.com/vi/nf6W6D6OoAM/maxresdefault.jpg',
 };
 
 export default function LatestMessage() {
@@ -86,7 +90,11 @@ export default function LatestMessage() {
   const rawTitle = displayVideo.title || '';
   const titleParts = rawTitle.split('|').map((part) => part.trim()).filter(Boolean);
   const sermonTitle = titleParts[0] || rawTitle;
-  const speaker = titleParts.length > 1 ? titleParts[titleParts.length - 1] : '';
+  // Streams titled for the service rather than the sermon sign off with the
+  // channel name ("Sunday Celebration | NBCFC"). That is not a preacher, so it
+  // is dropped and the meta line falls back to the date alone.
+  const speakerSegment = titleParts.length > 1 ? titleParts[titleParts.length - 1] : '';
+  const speaker = speakerSegment.toLowerCase() === 'nbcfc' ? '' : speakerSegment;
   const description = displayVideo.description;
   const dateLabel = formatDate(displayVideo.publishedAt);
   const watchUrl = displayVideo.videoUrl || '/sermons';
