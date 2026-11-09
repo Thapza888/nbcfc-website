@@ -10,41 +10,31 @@ import './SbiPromoPopup.css';
 const SBI_POPUP_IMAGE = '/sbi-popup-oct-2026.jpg';
 
 /**
- * Shown at most once per calendar day.
- * Before this a dismissal silenced it for a week, and before that it re-opened
- * three seconds into every reload — which reads as a broken modal, not a
- * promotion. Once a day is the rule now: the first visit of the day gets the
- * offer, the rest of the day is quiet, and tomorrow starts clean.
+ * Shown once, ever — one impression per visitor, then permanently silent.
+ * The first visit that reaches this popup gets the offer and stamps the marker;
+ * no later visit shows it again. Before this it was once per calendar day, and
+ * before that a week, and before that it re-opened three seconds into every
+ * reload. Daily still reads as "again and again" to anyone who visits often.
+ * One impression per visitor is the rule now.
  *
- * The day is stamped when the popup *appears*, not when it is closed. A visitor
+ * The marker is set when the popup *appears*, not when it is closed. A visitor
  * who reloads without dismissing has still been asked once; asking again on the
  * next reload would be the same bug in a new coat.
  */
 const SEEN_STORAGE_KEY = 'nbcfc:sbi-promo:seen';
 const LEGACY_DISMISS_KEY = 'nbcfc:sbi-promo:dismissed';
 
-/** Local calendar day, not UTC — "today" is the visitor's today. */
-function localDayKey(date = new Date()) {
-  const year = date.getFullYear();
-  const month = String(date.getMonth() + 1).padStart(2, '0');
-  const day = String(date.getDate()).padStart(2, '0');
-  return `${year}-${month}-${day}`;
-}
-
-function wasSeenToday() {
+function wasSeen() {
   try {
-    const today = localDayKey();
-    if (window.localStorage.getItem(SEEN_STORAGE_KEY) === today) return true;
+    // Any stored value counts — the key may still hold an old day string
+    // ("2026-11-09") from the previous rule, and that visitor is already done.
+    if (window.localStorage.getItem(SEEN_STORAGE_KEY)) return true;
 
-    // Carry-over: a dismissal stamped under the old seven-day rule still counts
-    // if it landed today, so nobody is re-asked minutes after closing the popup.
-    const legacy = window.localStorage.getItem(LEGACY_DISMISS_KEY);
-    if (legacy) {
-      const legacyDate = new Date(legacy);
-      if (!Number.isNaN(legacyDate.getTime()) && localDayKey(legacyDate) === today) {
-        window.localStorage.setItem(SEEN_STORAGE_KEY, today);
-        return true;
-      }
+    // Carry-over: anyone who dismissed under the old day/week rule is done too.
+    // Stamp the marker so the legacy key is never consulted again.
+    if (window.localStorage.getItem(LEGACY_DISMISS_KEY)) {
+      window.localStorage.setItem(SEEN_STORAGE_KEY, '1');
+      return true;
     }
     return false;
   } catch {
@@ -53,9 +43,9 @@ function wasSeenToday() {
   }
 }
 
-function rememberSeenToday() {
+function rememberSeen() {
   try {
-    window.localStorage.setItem(SEEN_STORAGE_KEY, localDayKey());
+    window.localStorage.setItem(SEEN_STORAGE_KEY, '1');
   } catch {
     /* no-op — nothing to persist to */
   }
@@ -69,10 +59,10 @@ export default function SbiPromoPopup({ delay = 3000 }) {
 
   useEffect(() => {
     if (!isClient) return;
-    if (wasSeenToday()) return;
+    if (wasSeen()) return;
 
     const t = setTimeout(() => {
-      rememberSeenToday();
+      rememberSeen();
       setVisible(true);
     }, delay);
     return () => clearTimeout(t);
@@ -80,7 +70,7 @@ export default function SbiPromoPopup({ delay = 3000 }) {
 
   const handleDismiss = useCallback(() => {
     setVisible(false);
-    rememberSeenToday();
+    rememberSeen();
   }, []);
 
   // The dialog takes focus while it is open and hands it back on close, so a
