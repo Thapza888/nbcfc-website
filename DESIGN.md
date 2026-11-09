@@ -403,7 +403,7 @@ Light mode shadows reduce alpha by half.
 2. **Don't** autoplay any success animation that lasts > 600ms. Consequence: violates `prefers-reduced-motion` and tanked a sermon page at /sermons in a prior session.
 3. **Don't** hardcode the goal as `R2,000,000` anywhere in code. Always read from `CampaignSettings`. Consequence: every finance update requires code.
 4. **Don't** show individual pledger names or amounts on the public page. Only the totals. Consequence: POPIA breach + a public donation list becomes a competitive status game.
-5. **Don't** use the existing `--nbcfc-primary` (`#458787`) as text on `--bg-primary` (#121212); contrast is 3.01:1, fails AA at body size. Use `--nbcfc-primary-dim` on primary backgrounds only, paired with `--nbcfc-on-primary` text.
+5. **Don't** use the existing `--nbcfc-primary` (`#458787`) as text on `--bg-primary`. Measured: **4.52:1** on dark `#121212` (0.02 over the floor — fragile) and **3.80:1** on light `#f5f5f5`, which fails. The earlier 3.01:1 figure was not reproducible on either surface and is corrected here. For text use `--nbcfc-primary-text`; on primary fills use `--nbcfc-primary-dim` paired with `--nbcfc-on-primary`.
 6. **Don't** paginate the admin list above 50 rows. Larger pages require a server-side query, not in-memory filter, and the design contract does not govern query plans.
 7. **Don't** ship a wiped pledges count anywhere public (e.g., "× pledges from × families"). Consequence: a sparse barometer in week one reads as failed-the-launched-not-the-project.
 8. **Don't** add a third display face without a named job for it. The repo already loads Bebas_Neue and Inter unused. One exception was on record: `Playfair Display` 600, loaded for the homepage service-times strip because the hero's poster face (`WelcomeChristmas`) cannot be served (§10.1). **That exception is closed.** The poster is retired, the strip is back in Montserrat, and the face was deleted from `fonts.ts` rather than left in the root class with no rule pointing at it. There are no open exceptions.
@@ -1647,3 +1647,554 @@ would require the route class on the body, which would drag every shared consume
 of the generic tokens — including the Header, before its own switch runs — onto
 the surface. Escalated as a decision: accept the mode-driven body on `/`, or put
 the route class on `<body>` and re-derive the token boundary there.
+
+---
+
+## 12. Sermons Archive & Sermon Detail
+
+**Scope.** Two rendered routes and nothing else: `/sermons`
+(`src/app/sermons/page.tsx` → `src/pages/Sermons/Sermons.jsx`) and
+`/sermons/[id]` (`src/app/sermons/[id]/page.tsx` → a rewritten `SermonDetail`).
+The shared header and footer are inherited untouched and gain no rule.
+
+**What is removed on `/sermons`.** The grid's modal path (`SermonPlayerModal` and
+its `onPlay` plumbing) is retired: cards become links and the detail page is the
+player. `FeaturedGrid` — defined and never rendered — is deleted. The `.sermons__search-input`
+rules stop being orphans because the toolbar reuses that class name.
+`.sermons__spotlight*` (no JSX consumer) is deleted in the same pass. The hero,
+the archive section and the "Join Us This Sunday" CTA section remain; no section
+is added or removed.
+
+**Hero scope is two text nodes inside one stat cell.** The number node `48+`
+becomes the computed catalogue count; the label node `Sermons` is unchanged. The
+second stat ("Weekly / New Content") is untouched. ~~No hero geometry, imagery,
+type or colour changes in this pass.~~ **Superseded by §12.9** — the owner later
+ordered the hero modernized; §12.9 is now the controlling contract for its frame,
+type ramp, composition and palette.
+
+**Route classification — archive, decided.** The owner's order ("do your order")
+locks this: `/sermons` is the archive, not a shop window. Consequences: the
+catalogue is browsable in full, every curated entry is addressable, filtering is
+local and instant, and the newest sermon is a card position, not a wall that
+hides the other twenty.
+
+**Mode.** Both modes authored through the semantic tokens. No fixed palette
+(**exception: the §12.9.5 hero palette — a declared, mode-invariant photographic
+surface**), no seasonal scope, no `filter: invert`.
+
+### 12.1 Content contract — one source of truth
+
+`src/data/sermons.js` is canonical, ordered newest-first, and that order is never
+recomputed from a network response.
+
+| Layer | Rule |
+|---|---|
+| Curated base | Rendered on first paint in file order. Never filtered out, never re-dated, never dropped. |
+| Feed append | A feed item is **prepended only** when its id is absent from the base **and** its publish date is strictly newer than the newest curated date. All other feed items are discarded. |
+| Feed replace | Forbidden. `setVideos(feed)` is removed; no code path replaces the catalogue. |
+| Duration | Feed items carry none. They render with no badge — never `0:00`, never a guess. |
+| Feed item routing | Appended feed items are unvetted (no verified speaker; a feed date already observed 24 days wrong). Their cards are marked `external` and open YouTube in a new tab. They receive no `/sermons/[id]` page and no sitemap entry. |
+| Structured data | `VideoObject.uploadDate` comes from the newest **curated** entry as `${date}T10:00:00+02:00`. The feed's `publishedAt` is never used for a date. |
+| Sitemap | One entry **per curated id** only (`/sermons/${id}`), newest-first. Feed-only ids are not listed. |
+| Hero stat | Number node `48+` becomes `${merged.length}`; label node `Sermons` is unchanged, so the cell reads e.g. `21` + `Sermons`. Second stat untouched. |
+| Counts in copy | No count is hardcoded. Result count renders `${n} sermons` / `${n} of ${total} sermons`; the load-more label renders `Load ${Math.min(PAGE_SIZE, remaining)} more`. There is no "never exceeds N renders" claim. |
+
+`PAGE_SIZE = 12`. Any filter change resets `visible` to `PAGE_SIZE`.
+
+**Result-count region.** Directly above the grid: `<p class="sermons__result-count"
+role="status" aria-live="polite" aria-atomic="true">`, `body-sm` 14px,
+`--text-meta`, 16px below it to the grid. Copy from §12.1. It is the only live
+region on the route — the search input carries no live attribute, so a keystroke
+produces exactly one announcement.
+
+### 12.2 Layout
+
+| Element | Value |
+|---|---|
+| Archive section padding | `96px 0` desktop, `56px 0` at ≤768 (§1); no other breakpoint |
+| Container | existing `.sermons__container`, `max-width: 1200px`, `padding-inline: 24px` — unchanged |
+| Container deviation | §5's 20/24/32/40 ladder is **not** applied here: `.sermons__container` is shared with the hero on this route, so re-padding it would move the hero. Recorded deviation, measured consequence: 327px of usable width at 375, 312px at the 360 floor |
+| Toolbar → grid | 32px ≥768, 24px <768 (§5 `--space-8` / `--space-6`) |
+| Grid | `repeat(3,minmax(0,1fr))` ≥1024; `repeat(2,minmax(0,1fr))` 640–1023; `1fr` <640. Gap 24px ≥640, 16px <640 |
+| Load-more row | 32px ≥768 / 24px <768 above |
+| Detail section padding | `96px 0` desktop, `56px 0` at ≤768 |
+| Detail content width | 960px max (player and title block share it) |
+| Player | 16:9, radius 16px, no autoplay |
+| Related grid | 3 / 2 / 1 columns at 1024 / 640, gap 24px / 16px |
+
+**Toolbar responsive transitions.** Every transition lands on a house breakpoint.
+
+| Width | Layout |
+|---|---|
+| ≥1024 | one row: `minmax(0,1fr) 220px 160px auto`, gap 12px |
+| 768–1023 | two rows: search `grid-column: 1 / -1`; row two is `minmax(0,1fr) minmax(0,1fr) auto` — speaker, year, clear |
+| 640–767 | search full width; speaker and year share one row as `minmax(0,1fr) minmax(0,1fr)`; clear full width beneath, only when active |
+| <640 | search full width; speaker and year `minmax(0,1fr) minmax(0,1fr)`; clear full width when active. At 375 each select is `(327 − 12) / 2 = 157.5px` — no fixed widths, no overflow at the 360 floor |
+
+Fixed widths exist only at ≥1024, where the container gives 1,200 − 48 = 1,152px
+and `220 + 160 + 12 × 3 = 416px` leaves the search 736px. Below 1024 every
+control is `minmax(0,1fr)`.
+
+**Year select is conditional.** Every current entry is 2026, so a year filter
+would render a single option. The select renders only when the catalogue spans
+two or more distinct years; otherwise it is absent from the DOM, not disabled.
+
+**Card.** One link, one tab stop, one accessible name.
+
+- `<motion.div>` wrapper for entrance; `<Link className="sermons__card" href="/sermons/{id}">` inside it, carrying the existing card classes so the shell is unchanged.
+- The inner `role="button"` / `tabIndex={0}` and `onPlay` are removed.
+- Hover: `translateY(-4px)` — the shipped value, not −6px. Active: `translateY(-2px)`, 120ms.
+- Thumbnail `alt=""`; the adjacent title is the link's accessible name.
+- Thumbnail source `hqdefault` (480×360; measured 10,990 B and 12,127 B on two
+  catalogue ids). The 4:3 letterbox bars are cropped by the existing
+  `object-fit: cover`. `maxresdefault` stays on the detail page.
+- Duration badge, date and title type are unchanged except the date colour.
+- External feed cards: same shell, `<a target="_blank" rel="noopener noreferrer">`,
+  16px `YouTube` glyph rendered `aria-hidden`, and a visually hidden
+  `" (opens on YouTube)"` inside the accessible name.
+
+**Section heading copy.** H2 changes from "Latest Sermons" to "Sermon Archive",
+subtitle to "Every message we have published, in one place."
+**Draft copy — flagged for owner approval.**
+
+### 12.3 Component state rows
+
+Format `state → tokens → behaviour → ARIA → test`. Tokens are semantic only; no
+raw hex appears in a component.
+
+| Component | State | Tokens | Behaviour | ARIA | Test |
+|---|---|---|---|---|---|
+| Search input | default | fill `--input-bg`; border 1px `--input-border-strong`; text `--text-primary`; placeholder `--text-secondary` | 44px tall; full remaining width; `padding: 0 16px` (§5 `--space-4`); no icon — the shipped `2.8rem` left inset is removed; native `type="search"` clear | visually hidden `<label for>`; no `aria-label` duplication | axe `label`; contrast computed |
+| | hover | fill and border unchanged | no border change — the shipped `--border-hover` would drop the boundary to 2.2:1 | — | computed border ratio ≥3:1 |
+| | focus-visible | +2px `--nbcfc-primary-text` outline, 3px offset | ring outside the border, no layout shift | — | keyboard Tab; computed outline colour |
+| | with value | unchanged | native clear affordance shown | `aria-live` count announces the new total | type 3 chars, read status |
+| | disabled | n/a | never rendered disabled | — | — |
+| Speaker select | default | same fill/border/text as search | 44px tall; native `<select>` chrome | visible or visually hidden label "Filter by speaker" | axe `label` |
+| | hover | unchanged border | no inversion | — | computed |
+| | focus-visible | 2px `--nbcfc-primary-text` ring, 3px offset | — | — | keyboard |
+| | open / selected | same tokens | options from catalogue, alphabetised; "All speakers" first | `aria-expanded` native | open + select |
+| Year select | default, hover | identical to speaker | 44px tall; rendered only when ≥2 distinct years | label "Filter by year" | DOM absence at one year; axe when present |
+| | focus-visible | 2px `--nbcfc-primary-text` ring, 3px offset | — | — | keyboard |
+| Clear filters | default | text `--text-secondary`; transparent fill; no border | 44px min hit box; rendered only when a filter is applied | `button` with text "Clear filters" | axe `button-name`; DOM absence when clean |
+| | hover | text `--text-primary`; underline | 2px underline offset | — | computed |
+| | focus-visible | 2px `--nbcfc-primary-text` ring, 3px offset | — | — | keyboard |
+| | active | unchanged | no transform | — | — |
+| Load more | default | transparent fill; border 1.5px `--nbcfc-primary-text`; text `--nbcfc-primary-text`; radius 999px | 44px tall; label computed `Load N more` | `button`; text is the name | axe `button-name` |
+| | hover | fill `--nbcfc-primary-tint` | background only, border unchanged | — | computed |
+| | focus-visible | 2px `--nbcfc-primary-text` ring, 3px offset | — | — | keyboard |
+| | active | unchanged | `translateY(0)` | — | — |
+| | exhausted | — | element not rendered when `visible ≥ results` | — | DOM absence |
+| Card (curated) | default | fill `--card-bg`; border 1px `--card-border`; shadow tier 0 (none) | 16px radius; whole card is the link | `<a href>`; accessible name = title text | axe `link-name` |
+| | hover | border `--border-hover`; shadow tier 1 `0 1px 2px rgba(0,0,0,0.4)` dark / `0 1px 2px rgba(0,0,0,0.2)` light (§6 halves light alpha) | `translateY(-4px)`; thumbnail `scale(1.04)`; 250ms / 400ms ease | — | computed transform |
+| | focus-visible | 2px `--nbcfc-primary-text` ring, 3px offset | ring on the link, not the wrapper | — | keyboard Tab ×N |
+| | active | unchanged | `translateY(-2px)`, 120ms ease | — | pointer |
+| | visited | unchanged | card colours are tokens, not link colours | — | computed |
+| Card (external) | all states | as curated | `target="_blank"`; `rel="noopener noreferrer"` | visually hidden " (opens on YouTube)" | axe; attribute read |
+| Breadcrumb link | default | text `--text-secondary` | 14px; `nav[aria-label="Breadcrumb"]` → `ol > li` | `aria-current="page"` on the last item | axe `landmark`; heading/landmark order |
+| | hover | underline | — | — | — |
+| | focus-visible | 2px `--nbcfc-primary-text` ring, 3px offset | — | — | keyboard |
+| Watch on YouTube | default | border 1.5px `--nbcfc-primary-text`; text `--nbcfc-primary-text`; transparent fill | 44px tall; radius 999px; `target="_blank"`; `rel="noopener noreferrer"` | name "Watch on YouTube" + visually hidden " (opens in a new tab)" | axe `link-name` |
+| | hover | fill `--nbcfc-primary-tint` | — | — | — |
+| | active | unchanged | `translateY(0)` | — | — |
+| | visited | unchanged | token colour is not link colour | — | — |
+| | focus-visible | 2px `--nbcfc-primary-text` ring, 3px offset | — | — | keyboard |
+| All sermons link | default | text `--nbcfc-primary-text`; underline | inline text link, 44px hit box via padding | `<a href="/sermons">All sermons</a>` | axe |
+| | hover | text `--nbcfc-primary-text`; underline thickens to 2px | — | — | — |
+| | active | unchanged | no transform | — | — |
+| | focus-visible | 2px `--nbcfc-primary-text` ring, 3px offset | — | — | keyboard |
+| Empty state | zero results | fill `--bg-secondary`; border 1px dashed `--border-color`; radius 16px; padding 32px 16px; text `--text-secondary`; button = Clear filters row | centred block; message "No sermons match those filters." + Clear button; 16px apart | not live — the result-count region announces instead | filter to zero, read `role="status"` |
+| Detail not found | — | — | `notFound()`; the app's existing 404 renders | — | request an unknown id |
+
+### 12.4 Colour — both modes, measured
+
+Ten existing rules change on `/sermons`, and each is a defect repair:
+
+1. `.sermons__card-date` colour → `--nbcfc-primary-text` (was `--nbcfc-primary`, 4.20:1 on the card).
+2. `.sermons__card:focus-visible` outline → `2px solid var(--nbcfc-primary-text)`, offset 3px (§2's offset; was `--nbcfc-primary`).
+3. `.sermons__yt-link` colour and border → `--nbcfc-primary-text` (was `--nbcfc-primary` used as text: 4.52:1 dark, 0.02 over the floor, and 3.80:1 light, a fail — §7 Don't #5).
+4. `.sermons__card` border → `var(--card-border)` (was `rgba(255,255,255,0.05)`, invisible in light mode).
+5. `.sermons__card:hover` shadow → tier 1 only, border → `var(--border-hover)` (was `0 16px 40px rgba(0,0,0,0.25)`, not on the §6 ladder, plus `rgba(107,190,162,0.2)`).
+6. `.light .sermons__card:hover` deleted — tokens cover both modes.
+7. `.light .sermons__card { background:#fff; border-color:rgba(0,0,0,0.06) }` deleted — `#fff` is forbidden by §1/§2 and the card must ship `--card-bg #fafafa`, the surface every light ratio below is measured on.
+8. `.sermons__search-input` rewritten: fill `--input-bg`, border `--input-border-strong`, text `--text-primary`, placeholder `--text-secondary`, `padding: 0 16px` (the shipped `padding-left: 2.8rem` reserved an icon the toolbar does not render), `:focus-visible` outline `2px var(--nbcfc-primary-text)` offset 3px. The shipped `:focus` box-shadow and `rgba(255,255,255,0.35)` placeholder go.
+9. `.light .sermons__search-input` and its `::placeholder` override deleted — that block's `rgba(69,135,135,0.35)` border measures **1.50:1** on `#f5f5f5` and its `#f0f0f0` fill is not a token.
+10. `.sermons__empty` rewritten: 2px dashed `rgba(107,190,162,0.25)` → 1px dashed `var(--border-color)`; padding 64px 16px → 32px 16px; `.light .sermons__empty` deleted (its `#f5f5f5` fill is not `--bg-secondary`).
+
+| Pair | Dark | Light | Floor |
+|---|---|---|---|
+| Card date `--nbcfc-primary-text` on `--card-bg` | `#6fb0b0` on `#1a1a1a` = **7.06:1** | `#3a6f6f` on `#fafafa` = **5.46:1** | 4.5 |
+| Card title `--text-primary` on `--card-bg` | 17.40:1 | 16.67:1 | 4.5 |
+| Card meta `--text-meta` over `--card-bg` | 6.03:1 | 5.84:1 | 4.5 |
+| Input text `--text-primary` on `--input-bg` | 15.33:1 | 13.95:1 | 4.5 |
+| Placeholder `--text-secondary` on `--input-bg` | 8.25:1 | 6.77:1 | 4.5 |
+| Input border `--input-border-strong` vs page | 3.21:1 | 3.94:1 | 3.0 (1.4.11) |
+| Focus ring `--nbcfc-primary-text` vs page | 7.59:1 | 5.23:1 | 3.0 (2.4.11) |
+| Breadcrumb / body `--text-secondary` vs page | 9.44:1 | 7.28:1 | 4.5 |
+| Duration badge white on `rgba(0,0,0,0.75)` | ≥ **10.37:1** worst case (over a white frame) | same | 4.5 |
+| "Watch on YouTube" / "Load more" text `--nbcfc-primary-text` vs page | 7.59:1 | 5.23:1 | 4.5 |
+
+`--text-tertiary` is **not used for text on this surface**: light mode measures
+4.41:1 on `--bg-primary`, under the 4.5 floor. The breadcrumb uses
+`--text-secondary`.
+
+**Recorded exceptions, unchanged.** Thumbnail letterbox background `#111` (never
+visible once the image paints; it is an image placeholder, not a surface); the
+play glyph and the 30%-black hover scrim (decorative, `aria-hidden`); the 52px
+play circle fill `--nbcfc-primary` (decorative over photography, no text); the
+`rgba(0,0,0,0.75)` duration-badge fill (decorative scrim under white text, 10.37:1
+worst case). The
+card hover shadow is now tier 1, so no border-plus-full-strength-shadow pairing
+remains (§6).
+
+### 12.5 Type and spacing
+
+| Element | Token | Notes |
+|---|---|---|
+| Detail H1 | `display-xl` — `clamp(2rem, 4vw, 2.75rem)`, 1.1, −0.015em, **700** | §3 token, not a new clamp |
+| Detail meta row | `body-sm` 14px, `--text-meta` | date in `<time dateTime>` |
+| Breadcrumb | `body-sm` 14px, `--text-secondary` | — |
+| Related H2 | `display-md` — `clamp(1.25rem, 2.6vw, 1.875rem)`, 1.2, 700 | §3 token |
+| Section H2 | `display-md` | existing `.sermons__section-title` class |
+| Body / empty-state text | `body-md` 16px | — |
+| Card title | `0.95rem` (15.2px), 700 | **recorded exception**: existing shell, unchanged in this pass |
+| Card meta | `0.8rem` (12.8px) | recorded exception |
+| Card date | `0.75rem` (12px) = `caption` size | matches the §3 caption step |
+| Duration badge | `0.72rem` (11.52px) | **recorded exception**: an image overlay, not body copy; 10.37:1 worst case; below the 12px caption step and flagged for the next type audit |
+
+**Measure.** The detail page has no prose block, so no `ch` measure applies. The
+player and title block cap at 960px (the grid's second row at 1280), and the H1
+is allowed the full width — a sermon title is a label, not a paragraph.
+
+**Spacing.** Gaps come from §5's ladder (4 / 8 / 12 / 16 / 24 / 32). The 96px
+desktop section padding is §5 `--space-24` ("outer section padding desktop"); the
+56px mobile padding is §1's page rhythm and is not a §5 token, so it is used only
+for section padding. No 72px value anywhere (the earlier draft's 72/72 is removed).
+
+### 12.6 Motion
+
+| Element | Property | Duration | Easing | Reduced motion |
+|---|---|---|---|---|
+| Card entrance | `opacity 0→1`, `translateY(60px)→0` (`fadeInUp`) | 0.6s | `easeOut` | duration 0, `y` 0 |
+| Card stagger | transition delay per child | 0.05s | linear | stagger 0 |
+| Card hover | `transform`, `border-color`, `box-shadow` | 250ms | `ease` | transform removed; colour/shadow kept |
+| Thumbnail hover | `transform: scale(1.04)` | 400ms | `ease` | `scale(1)` |
+| Card active | `transform: translateY(-2px)` | 120ms | `ease` | transform removed |
+| Load-more append | same `fadeInUp`, keyed by id | 0.6s | `easeOut` | duration 0 |
+
+`useReducedMotion()` is read once in the grid and drives entrance and stagger;
+the CSS `@media (prefers-reduced-motion: reduce)` block removes the thumbnail
+scale, the hover/active transform, and shrinks transitions to colour and shadow
+only. Detail-page H1 focus is instant — no animation, no programmatic scroll.
+
+### 12.7 Metadata and structured data
+
+`generateMetadata` for `/sermons/[id]`:
+
+- `title`: `${title} • NBCFC`
+- `description`: `${title} — ${speaker}, ${formattedDate}. Watch the full message from New Beginnings Christian Family Church.` **Draft copy, flagged for approval.**
+- `alternates.canonical`: `https://www.nbcfc.co.za/sermons/${id}`
+- `openGraph`: `type: 'video.other'`, title, description, `images: [maxresdefault]`, `videos: [{ url: 'https://www.youtube.com/watch?v=${id}' }]`
+- `twitter`: `summary_large_image`, same image
+
+JSON-LD: one `VideoObject` per detail page — `name`, `description`,
+`thumbnailUrl` (maxresdefault), `embedUrl`, `uploadDate` from the curated date,
+`mainEntityOfPage` = canonical, serialised through `serializeJsonLd`.
+
+`/sermons` keeps its existing `VideoObject` with the date corrected to the newest
+curated entry, and gains `alternates.canonical` plus OG title/image.
+
+Title splitting for display: strip a trailing ` | <speaker>` only when the string
+ends with that exact segment **and** what remains is non-empty. Only the final
+segment is removed, so a two-pipe title keeps its middle segment.
+
+**Detail-page focus.** The H1 carries `tabIndex={-1}` and receives focus after
+client-side navigation from the archive, so keyboard and screen-reader users do
+not remain on the card they clicked.
+
+### 12.8 Verification log
+
+Filled from the built output only. An empty cell is unverified, not passed.
+Measured against `npx next start -p 3100` serving the production build; the
+archive is `/sermons`, the detail route is `/sermons/nf6W6D6OoAM`.
+
+| Check | Value | Method |
+|---|---|---|
+| Catalogue rendered / in data | 21 curated + 1 feed item = **22 cards**; **21** when the RSS request fails | DOM count `.sermons__grid a`; both states observed on the same build |
+| Feed append cannot replace | `XL6zCKX9LF4` ("Revival Night\| NBCFC", 2026-11-09) prepended as external, `target="_blank"`, `rel="noopener noreferrer"`; no curated id replaced | `/api/youtube` response (15 videos) + DOM attribute read |
+| Filters, load more, empty state | "faith" → 1 of 22, 1 card, Load more removed; clear → 22 sermons, 12 cards, 0 filters; Load 10 more → 22 cards, button gone; zero-result → "No sermons match those filters." + 2 clear buttons | click/input events on the built route |
+| Unknown id | HTTP **404**, existing app 404 document | `GET /sermons/does-not-exist` |
+| JSON-LD `uploadDate` | `2026-11-08T10:00:00+02:00` (curated date, not the feed's 22:57 UTC) | `.next/server/app/sermons/nf6W6D6OoAM.html` |
+| Detail `<title>` / `og:title` | `Sunday Celebration • NBCFC` / `Sunday Celebration` | prerendered HTML |
+| Card date contrast, both modes | **7.06:1** dark (`#6fb0b0` on `#1a1a1a`), **5.46:1** light (`#3a6f6f` on `#fafafa`) | computed style + WCAG formula |
+| Detail text contrast, both modes | title 18.73:1 / 15.96:1; meta 6.20:1 / 5.76:1; breadcrumb 9.43:1 / 7.31:1; buttons 7.59:1 / 5.23:1 | same |
+| Card thumbnail transfer | **not re-measured this pass**; earlier pass: `hqdefault` 10,990 B / 12,127 B vs `maxresdefault` 79,648 B / 117,139 B | `PerformanceResourceTiming.decodedBodySize` |
+| Grid by width (375 / 640 / 768 / 1024 / 1280 / 1536) | columns **1 / 2 / 2 / 3 / 3 / 3**; gap 16 / 24 / 24 / 24 / 24 / 24; card 327×285 / 284×261 / 348×297 / 309×275 / 368×308 / 368×308; horizontal overflow **0** at every width | `chrome-devtools` viewport emulation + `getBoundingClientRect` |
+| Toolbar by width | 2 rows ≤ 767 (search, then speaker), 1 row ≥ 1024; input 44px tall at every width | same |
+| Screenshots | `docs/verification/sermons-review/`: `archive-1280/375`, `archive-grid-1280/375`, `detail-1280/375` | `chrome-devtools` — the built-in browser cannot set a viewport (fixed 953px window) |
+| Player | 16:9 at every width: 327×184 → 592×333 → 720×405 → 960×540; shared overlay `display: none` on the detail page | same |
+| Target size | **0** interactive elements under 24×24 CSS px on either route at any width | rect scan of `a[href]`, `button`, `input`, `select` |
+| Keyboard walk | search → speaker → card, each with `2px solid rgb(111,176,176)` at 3px offset; detail H1 receives focus on arrival | `press_key` + `document.activeElement` |
+| Reduced motion | card `transition: none`, `prefers-reduced-motion: reduce` matched | emulated media feature |
+| Console errors | **0** at both routes. One warning remains: `<link rel=preload> as="video"` is unsupported by Chrome, so the hero preload is a no-op on every route (site-wide, pre-existing) | `list_console_messages` |
+| `npm run build` | **exit 0**, 120/120 static pages, `/sermons` 2.58 kB / **155 kB** first load, `/sermons/[id]` 2.64 kB / 155 kB, 21 detail pages | build log |
+| Lighthouse (mobile, navigation) | accessibility **100**, best-practices **100**, SEO **100**; performance category is not emitted by either Lighthouse integration available here | `lighthouse_audit`; report in `docs/verification/sermons-review/lighthouse/` |
+| axe-core | **0 critical, 0 serious**; 1 moderate `region` (site furniture — feedback tab, back-to-top — sits outside a landmark) | axe-core injected into the built route |
+| LCP / CLS / INP | CLS **0.00** both routes. LCP **0.94 s** archive (375 @ Slow 4G + 4× CPU), **2.40 s** detail (375 @ Slow 4G, no CPU throttle) and **5.34 s** detail with 4× CPU throttling — the 2.5 s row is met in the plain 4G run and missed in the harsher one. Warm cache; no cold-cache run. INP **not measured** | `PerformanceObserver` with buffered entries |
+
+**Repairs made because verification found them.**
+
+1. `YouTubePlayer.css` was never imported by `YouTubePlayer.tsx`, so the detail
+   page rendered an un-styled 300×150 iframe at every width. The stylesheet is
+   now imported by the component; the player fills its 16:9 box.
+2. `.sermons__video-loading` had no rule, so the dynamically imported player
+   replaced a zero-height node and shifted the page. It now reserves the same
+   16:9 box.
+3. Breadcrumb links measured 42×21 and 62×21. `display: inline-flex;
+   min-height: 24px` on `.sermons__breadcrumb a` brings them to the 24px floor
+   without changing the line.
+4. `layout.tsx` shipped a manual `<link rel="manifest" href="/manifest.json">`
+   alongside the one `app/manifest.ts` emits. The redirect to
+   `/manifest.webmanifest` failed in Chromium (`net::ERR_FAILED`, a console
+   error on every route). The manual tag is removed; one manifest link remains.
+
+**Known, not fixed here.** The fixed feedback tab overlaps the right edge of the
+sermons grid at 375–1024 (site-wide furniture, pre-existing). The header's
+`as="video"` preload is dead code in Chrome. Both are outside the sermons
+contract and are reported, not silently repaired.
+
+**Specialist verdict — G1 open.** The re-validation spawn for this pass failed
+(`Insufficient account funds`), so no `web-design-system` verdict covers the four
+repairs above. §12 therefore stands at its last PASS (four rounds, zero defects)
+plus four unreviewed deltas. G1 is **not** signed.
+
+### 12.9 Hero — modernized
+
+Owner's order: *modernize the hero, do not change the image, make it responsive
+for all devices, remove `class="sermons__hero-eyebrow"`.* §12's earlier "no hero
+geometry, type or colour changes" is superseded for the frame, type ramp,
+composition, palette and the dead rules listed below; the supersession is marked
+at its old location in the §12 preamble. **The image is not touched**: same
+Cloudinary URL, same `fill`, same `priority`, same `sizes="100vw"`, same
+`filter` and `object-position`.
+
+This section was validated by `web-design-system`, the G1 owner. Round 1:
+**BLOCK, 11/15** — untokenised hero colour and `--nbcfc-primary` used as text
+against its §2 "decorative, never text" role (checks 2, 15); the H1 accent
+unmeasured and un-named (check 5); the type rows missing weight, tracking and
+line-height (check 6); an off-ladder radius and a `caption` mislabel (checks 10,
+15). All causes were repaired and re-checked: round 2 returned **PASS, 15/15**
+with zero remaining defects. **G1 is signed.** Log: §12.9.6.
+
+#### 12.9.1 Frame and rhythm — mobile-first
+
+| Item | Rule | Why the old value failed |
+|---|---|---|
+| Frame height | `min-height: min(88vh, 52rem)` then `min-height: min(88svh, 52rem)` | `height: 90vh` + `min-height: 560px` + `max-height: 900px` locked the box: at 640×375 landscape the hero was forced to 560px against a 375px viewport, so the page opened on an unscrollable-into hero. `svh` keeps the box stable while the iOS URL bar moves; the `min()` cap replaces the separate `max-height`. |
+| Frame growth | content-driven — no `height`, no `max-height` | a fixed height cannot fit the content of a 320px phone and a 1536px desktop at once |
+| Vertical padding | `padding-block: clamp(1rem, 4vw, 2rem) clamp(2.5rem, 6vw, 5rem)` | the shipped `padding: 5rem 0 3.5rem` at ≤768 (and `4.5rem 0 2rem` at ≤375) reserved 80px at the top for a header that is `position: sticky` and already in flow |
+| Inline padding | `padding-inline: 1.5rem`, `max-width: 1200px`, `margin-inline: auto` | the body used its own `0 1.75rem` and no max-width, so the hero text did not align with `.sermons__container`. The `clamp(1.25rem, 5vw, 1.5rem)` I first shipped resolved to **20px** below 480px and did *not* align (container 24px vs hero 20px); a fixed `1.5rem` matches it exactly. Measured: `24px` on both at 1280; the hero text column is now `width − 48` at every width (**272** at 320, **327** at 375, **312** at the 360 floor — the last two match §12.2's recorded usable widths of 327 / 312) |
+| Alignment | `align-content: end` on the grid | replaced `justify-content: flex-end` on a column flex box, which is what let the ≤430 stats overflow the fold |
+| Short viewport | `@media (max-height: 26rem)`: `min-height: min(74vh, 52rem)` / `min(74svh, 52rem)`, tighter padding, `clamp(1.6rem, 2.2vw + 1rem, 2.4rem)` H1 | the width ramp read a landscape phone's 640px width and set 40px type in a 375px-tall frame; 88svh of 375 still overran the fold once the header's 61px is added, so the frame drops to 74svh (measured: hero 271px at 640×360, all in view) |
+| Breakpoints | base, ≥1280 (two-column split), `max-height: 26rem` (short), `prefers-reduced-motion` | the hero shipped four ad-hoc blocks (1024 / 768 / 560 / 430) that overrode one another; the house set is 375 / 640 / 768 / 1024 / 1280 / 1536, and the split waits for 1280 (§12.9.2) |
+
+#### 12.9.2 Composition
+
+- **Body**: one column, **left-aligned at every width.** The ≤767 centred variant
+  is removed — it is the "centred hero" §1 rejects, and at 375 it produced a
+  four-line centred subtitle inside 327px.
+- **≥1280**: `grid-template-columns: minmax(0, 1fr) auto; align-items: end` — the
+  stats sit in the right column, bottom-aligned with the subtitle. This is the
+  asymmetry the composition was already reaching for ("Elevation-style"): content
+  lower-left, a small instrument cluster lower-right. The split waits for **1280**,
+  not 1024: at 1024 it left the text column 516px and broke the H1 into three
+  lines (measured), so 1024–1279 renders single-column with the stats below the
+  copy. Measured columns: `961px` single at 1024, `684px 420px` from 1280 up.
+- **Stats**: `grid-template-columns: repeat(2, minmax(0, 1fr))`, `width: 420px;
+  max-width: 100%` **at every width.** Two cells, never one, never four-across.
+  The ≤430 vertical stack and the 768–1023 `width: 100%` stretch (which made the
+  strip span the full 1200px row under the text) are deleted. It is `width` (not
+  `max-width`) with a `100%` cap: it holds 420px in the ≥1280 right column and
+  shrinks only when the viewport is narrower than the strip.
+- **Glows**: sized in `clamp()` (`clamp(280px, 40vw, 500px)` and
+  `clamp(220px, 32vw, 400px)`), so they scale instead of hanging 120px off a
+  375px frame.
+- **Scroll hint**: only `@media (min-width: 1280px) and (min-height: 48rem) and
+  (hover: hover) and (pointer: fine)`; `display: none` otherwise. The query needs
+  height *and* width *and* a fine pointer: at 1280×720 (720px < 768px) there is no
+  room for it under the copy and it stays off; it appears at 1280×800. Its
+  `bounce-hint` keyframes are stopped under `prefers-reduced-motion: reduce` — the
+  shipped rule animated it unconditionally, which is WCAG 2.2.2.
+- **`@media (max-height: 26rem)`**: landscape phones and split-screen. Width-based
+  type ramps read the 640px width and set 40px headings in a 375px-tall frame; the
+  frame drops to `min(74vh, 52rem)` / `min(74svh, 52rem)` with reduced padding and
+  `clamp(1.6rem, 2.2vw + 1rem, 2.4rem)` H1. Listed in §12.9.1 as well because it
+  is the block that delivers "content above the fold" on a rotated phone.
+- **Legacy overrides deleted.** Two blocks at the tail of `Sermons.css` were
+  silently defeating the new frame and are gone: `@media (max-width: 375px)` set
+  `.sermons__hero { padding: 4.5rem 0 2rem }` plus H1/subtitle overrides, and
+  `@media (max-height: 600px) and (orientation: landscape)` set
+  `.sermons__hero { min-height: unset; height: auto; padding: 5rem 0 2.5rem }` —
+  the `min-height: unset` was overriding §12.9.1's `74svh` and pushed the stats
+  **83px below the fold** at 640×360. Both were found by walking the CSSOM at
+  640×360, not by reading the stylesheet (a source grep returns only the intended
+  rules; the offenders were the last two media blocks, missed by the first sweep).
+  Removing them moved 640×360 from `padTop 80px / minH 0px / hero 352px` to
+  `padTop 12.8px / minH 266.4px / hero 271px`, fully above the fold.
+- **Removed nodes**: `.sermons__hero-eyebrow` (the pill) and
+  `.sermons__hero-eyebrow-dot`. The chip restated the route the user is already
+  on, wrapped to two lines inside its own pill at 375, and carried the only
+  infinite `pulse-dot` animation in the section.
+- **Removed dead CSS** (no JSX consumer on `/sermons`): `.sermons__hero-actions`,
+  `.sermons__hero-btn`, `.sermons__hero-btn--primary`, `.sermons__hero-btn--ghost`,
+  both `:hover` rules, `.sermons__hero-btn:focus-visible`,
+  `.sermons__hero-btn-icon`, `@keyframes pulse-dot`, and every responsive override
+  for those selectors.
+- **Retired player-modal code deleted.** `SermonPlayerModal.jsx` had **no
+  importer** (grep across `src/` returns only the file itself), yet its
+  `.sermons__player-backdrop` carried `z-index: 9999` — dead CSS contradicting the
+  §12 preamble, which retires the in-page modal in favour of the detail page. The
+  component and its whole CSS block (`.sermons__player-backdrop / -modal / -close /
+  -close-icon / -embed-wrap / -iframe / -title`, `@keyframes fadeInModal`, and the
+  ≤430 overrides) are removed. `.sermons__player` — the detail page's
+  `YouTubePlayer` wrapper — is a different selector and stays. Prerendered routes
+  drop 120 → 119.
+
+#### 12.9.3 Type
+
+Every hero text node, complete — size, line-height, tracking, weight, colour
+token, use. Colour tokens are the hero palette (§12.9.5); none is a raw hex.
+
+| Element | Size | Line-height | Tracking | Weight | Colour token | Use |
+|---|---|---|---|---|---|---|
+| H1 | `clamp(1.75rem, 3.6vw + 1.1rem, 4.25rem)` | `1.08` | `−0.02em` | `800` | `--hero-text` (`#ffffff`) | page title; `text-wrap: balance` |
+| H1 accent | inherits the H1 ramp | `1.08` | `−0.02em` | `800` | `--hero-accent` (`#6fb0b0`) | second line, `display: block` |
+| Subtitle | `clamp(0.9375rem, 0.35vw + 0.85rem, 1.125rem)` | `1.6` | `0` | `400` | `--hero-text-secondary` (`rgba(255,255,255,0.72)`) | one-sentence summary; `max-width: 46ch`; `text-wrap: pretty` |
+| Stat number | `clamp(1.25rem, 1.2vw + 1rem, 1.75rem)` | `1` | `0` | `800` | `--hero-accent` (`#6fb0b0`) | the catalogue count |
+| Stat label | `0.6875rem` (11px) | `1.2` | `0.06em` | `500` | `--hero-text-meta` (`rgba(255,255,255,0.55)`) | caption under the count; uppercase; `white-space: nowrap` |
+
+Measured sizes: H1 29.1px at 320 (3 lines), 31.1px at 375 (2 lines), 45.2px at
+768, 54.5px at 1024, 63.7px at 1280, 68px capped from 1440 up. Subtitle 14.9px at
+375, 18px at 1280. The ramp is `vw + rem`, so the size never collapses on a small
+phone the way `6vw` alone did (22.5px at 375).
+
+`0.6875rem` (11px) is **not** §3's `caption` token (`0.75rem` / 12px). It is a
+bespoke size for the stat cell, chosen so `NEW CONTENT` stays on one line inside
+its half of the 420px strip; the two must not be conflated.
+
+Copy is unchanged. The h1's accessible name stays `Powerful Teaching Every Week`
+(the accent span keeps its leading space, which JSX would otherwise collapse
+against the block node).
+
+#### 12.9.4 Verification — measured
+
+**Owner's order:** modernize the hero, do not change the image, responsive at all
+devices, remove `class="sermons__hero-eyebrow"`. Built against the production
+bundle (`npx next start -p 3100`), swept with `chrome-devtools` `emulate` at 17
+viewports, screenshots in `docs/verification/sermons-hero/`.
+
+**Frame and fold.** `fold margin` is `hero.bottom − viewport.height`; **negative
+means the whole hero sits above the fold.** `overflow` is
+`documentElement.scrollWidth − clientWidth`.
+
+| Viewport | Hero h | Fold margin | H1 | Stats | Hint | Overflow |
+|---|---|---|---|---|---|---|
+| 320×568 | 500 | −7 | 29.1px / 3 lines | 2 col | off | 0 |
+| 360×740 | 651 | −28 | 30.6px / 2 lines | 2 col | off | 0 |
+| 375×667 | 587 | −19 | 31.1px / 2 lines | 2 col | off | 0 |
+| 375×812 | 715 | −36 | 31.1px / 2 lines | 2 col | off | 0 |
+| 390×844 | 743 | −40 | 31.6px / 2 lines | 2 col | off | 0 |
+| 412×915 | 805 | −49 | 32.4px / 2 lines | 2 col | off | 0 |
+| 640×360 (landscape) | 267 | −32 | 30.1px / 2 lines | 2 col | off | 0 |
+| 667×375 (landscape) | 278 | −28 | 30.7px / 2 lines | 2 col | off | 0 |
+| 768×1024 | 832 | −123 | 45.2px / 2 lines | 2 col | off | 0 |
+| 834×1112 | 832 | −211 | 47.6px / 2 lines | 2 col | off | 0 |
+| 1024×768 | 676 | −23 | 54.5px / 2 lines | 2 col | off | 0 |
+| 1280×720 | 634 | −17 | 63.7px / 2 lines | 2 col | off (< 48rem) | 0 |
+| 1280×800 | 704 | −27 | 63.7px / 2 lines | 2 col | on, 11px clear | 0 |
+| 1366×768 | 676 | −23 | 66.8px / 2 lines | 2 col | on, 16px clear | 0 |
+| 1440×900 | 792 | −39 | 68px / 2 lines | 2 col | on, 15px clear | 0 |
+| 1536×864 | 760 | −35 | 68px / 2 lines | 2 col | on, 17px clear | 0 |
+| 1920×1080 | 832 | −179 | 68px / 2 lines | 2 col | on, 16px clear | 0 |
+
+Horizontal overflow is **0 at all 17 viewports**; the strip is **2 columns at all
+17**, and **0 of 34 stat cells clip** (`scrollWidth > clientWidth + 1`). Before
+this pass, 640×360 put the stats 83px below the fold and reserved 80px at the top
+(the deleted landscape override — §12.9.2).
+
+**Contrast — sampled from rendered pixels**, not from the token. PNG captured at
+1280×900 DPR 1, darkest 10% of each element's rect taken as the backdrop, declared
+text colour composited over it, and cross-checked against the 99th percentile of
+the rendered glyphs (the two agree to ≤0.1).
+
+| Role | Token | Sampled backdrop | Ratio | Floor | Verdict |
+|---|---|---|---|---|---|
+| H1 | `--hero-text` `#ffffff` | `rgb(0,6,11)` | **20.4:1** | 3:1 (large) | pass |
+| H1 accent | `--hero-accent` `#6fb0b0` | `rgb(0,4,8)` | **8.3:1** | 3:1 (large) | pass |
+| Subtitle | `--hero-text-secondary` `rgba(255,255,255,0.72)` | `rgb(0,1,1)` | **10.5:1** | 4.5:1 | pass |
+| Stat number | `--hero-accent` `#6fb0b0` | `rgb(14,16,18)` | **7.7:1** | 3:1 (28px / 800) | pass |
+| Stat label | `--hero-text-meta` `rgba(255,255,255,0.55)` | `rgb(13,18,22)` | **6.2:1** | 4.5:1 (11px) | pass |
+
+Every ratio is read against the *lighter* translucent stats-strip backdrop; the
+raw gradient beneath is darker, so each figure is the conservative worst case.
+
+**The accent changed colour, and it is stronger for it.** It shipped as
+`--nbcfc-primary` `#458787`, which the G1 validator failed (check 15): §2 and §7
+Don't #5 permit `#458787` **decorative only, never text**. It is now
+`--hero-accent` `#6fb0b0` — the value §2 already uses for teal *text*. Measured
+contrast rose **4.6 → 8.3:1** on the H1 accent and **4.6 → 7.7:1** on the stat
+number. This is a deliberate, visible colour change inside the modernization
+order, and the one delta to look for against pre-fix screenshots.
+
+**Screenshots.** `hero-320.jpeg`, `hero-375.jpeg`, `hero-640x375.jpeg`,
+`hero-1024.jpeg`, `hero-1280.jpeg`, `hero-1536.jpeg` in
+`docs/verification/sermons-hero/`, plus `contrast-1280.png` (the contrast capture).
+
+**Image untouched.** `naturalWidth 1920 × naturalHeight 1080` at 1280
+(`currentSrc` `…/w_1920,q_80,dpr_auto/608538939_…jpg`), `filter: brightness(0.35)
+saturate(1.2)`, `object-position: 50% 25%` — same Cloudinary URL, `fill`,
+`priority` and `sizes="100vw"` as before this pass.
+
+**Build.** `npm run build` exit 0, **119/119** pages, `/sermons` 2.55 kB / 155 kB
+first load. Console: 0 errors (the site-wide `preload as="video"` warning only).
+
+#### 12.9.5 Hero palette — mode-invariant photographic surface
+
+The hero sits on a fixed photograph. The mode-aware `--text-*` tokens flip to
+dark ink under `.light` and would vanish against the image, so this surface
+declares its own palette **once** — the same reasoned exception §2 already grants
+the homepage poster surface. It is the hero's answer to G1 check 2 ("every colour
+has a semantic name and a role"), and it scopes the §12 preamble line "no fixed
+palette" to everything **except** this declared block.
+
+Declared on `.sermons__hero` in `Sermons.css`. No rule in the hero block below
+that declaration uses a raw colour.
+
+| Token | Value | Role | Measured |
+|---|---|---|---|
+| `--hero-text` | `#ffffff` | H1 | 20.4:1 |
+| `--hero-text-secondary` | `rgba(255,255,255,0.72)` | subtitle | 10.5:1 |
+| `--hero-text-meta` | `rgba(255,255,255,0.55)` | stat label | 6.2:1 |
+| `--hero-accent` | `#6fb0b0` | H1 accent line, stat number | 8.3 / 7.7:1 |
+| `--hero-scroll-text` | `rgba(255,255,255,0.4)` | scroll-hint label (decorative, `aria-hidden`) | n/a |
+| `--hero-scroll-bar` | `rgba(111,176,176,0.6)` | scroll-hint tick | n/a |
+| `--hero-scrim-soft` | `rgba(0,0,0,0.2)` | gradient top stop | n/a |
+| `--hero-scrim-mid` | `rgba(0,0,0,0.5)` | gradient mid stop | n/a |
+| `--hero-scrim-strong` | `rgba(0,0,0,0.88)` | gradient bottom stop — the backdrop every ratio above is read against | n/a |
+| `--hero-glow` | `rgba(69,135,135,0.18)` | decorative top-left glow | n/a |
+| `--hero-glow-soft` | `rgba(69,135,135,0.14)` | decorative bottom-right glow | n/a |
+| `--hero-rule` | `rgba(255,255,255,0.12)` | stats-strip border | 3:1 non-text |
+| `--hero-cell-rule` | `rgba(255,255,255,0.1)` | divider between the two stat cells | 3:1 non-text |
+| `--hero-glass` | `rgba(255,255,255,0.05)` | stats-strip fill | n/a |
+
+The glows and scrim are `--nbcfc-primary`-family values used **decoratively** —
+that token's §2 role. The accent is the *text* teal. Radius uses `--radius-card`
+(16px, §5 ladder), replacing the off-ladder `18px` the validator flagged.
+
+#### 12.9.6 Validation log — G1
+
+| Round | Verdict | Findings |
+|---|---|---|
+| 1 | **BLOCK — 11/15** | Checks 2, 5, 6, 15 failed. Defects: `--nbcfc-primary` used as text; H1 accent unmeasured; type rows missing weight/tracking/line-height; undeclared hex and raw colours; ambiguous token value (`#6bbea2` fallback ≠ `#458787`); off-ladder 18px radius; `caption` mislabel; §12.2 ↔ §12.9.1 padding conflict; fixed palette vs §12 "no fixed palette". |
+| 2 | **PASS — 15/15**, zero remaining defects | Every repair verified against source: accent `#6fb0b0` via `--hero-accent` (no `--nbcfc-primary`-as-text in the hero); 14 palette tokens = 14 declarations, raw colour only inside that block; §12.9.3 seven columns × five rows matching CSS to the digit; `padding-inline: 1.5rem` = container 24px; `--radius-card`; stats `width: 420px; max-width: 100%`; `SermonPlayerModal.jsx` deleted with zero `player-backdrop` / `player-modal` matches. Contrast re-derived independently and held (accent 8.24, stat number 7.72). |
+
+**G1 is signed** on the round-2 PASS. §12.9 is the controlling hero contract.

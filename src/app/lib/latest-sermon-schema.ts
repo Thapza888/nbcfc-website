@@ -1,36 +1,33 @@
-import { sermons as fallbackSermons } from '../../data/sermons';
-import { getLatestYouTubeVideo } from './youtube';
+// Programmer by Thapza
+/**
+ * The VideoObject for /sermons.
+ *
+ * The date comes from the curated newest entry — never from the YouTube feed.
+ * The feed has already been observed stamping a 2026-11-08 stream as
+ * 2026-10-15T10:06:42Z, which told Google the newest sermon was three weeks old.
+ * DESIGN.md §12.1 / §12.7.
+ */
+
+import { getCuratedSermons, newestCuratedDate, youtubeIdFromUrl } from '../../lib/sermon-catalogue';
 import type { VideoSchemaInput } from './structured-data';
 
-function youtubeIdFromUrl(url: string): string | null {
-  const match = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\n?#]+)/);
-  return match?.[1] ?? null;
-}
-
 export async function getLatestSermonVideoInput(): Promise<VideoSchemaInput | null> {
-  const latest = await getLatestYouTubeVideo();
+  const curated = getCuratedSermons();
+  const newest = newestCuratedDate(curated);
+  if (!newest) return null;
 
-  if (latest?.id) {
-    return {
-      title: latest.title,
-      description: latest.description || `${latest.title} — latest sermon from NBCFC.`,
-      thumbnailUrl: latest.thumbnail,
-      embedUrl: latest.embedUrl,
-      uploadDate: latest.publishedAt || undefined,
-    };
-  }
+  const latest = curated.find((sermon) => sermon.date === newest);
+  if (!latest) return null;
 
-  const fallback = fallbackSermons[0];
-  if (!fallback) return null;
-
-  const videoId = fallback.videoUrl ? youtubeIdFromUrl(fallback.videoUrl) : null;
+  const videoId = youtubeIdFromUrl(latest.videoUrl) || latest.id;
   if (!videoId) return null;
 
   return {
-    title: fallback.title,
-    description: fallback.description,
-    thumbnailUrl: fallback.thumbnail,
+    title: latest.title,
+    // Draft copy — flagged for owner approval (DESIGN.md §12.7).
+    description: `${latest.title} — the latest message from NBCFC.`,
+    thumbnailUrl: `https://i.ytimg.com/vi/${videoId}/maxresdefault.jpg`,
     embedUrl: `https://www.youtube.com/embed/${videoId}`,
-    uploadDate: fallback.date ? `${fallback.date}T10:00:00+02:00` : undefined,
+    uploadDate: `${latest.date}T10:00:00+02:00`,
   };
 }

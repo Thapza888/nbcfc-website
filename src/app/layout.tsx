@@ -76,7 +76,7 @@ export default function RootLayout({
         <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
         <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
         <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
-        <link rel="manifest" href="/manifest.json" />
+        {/* app/manifest.ts emits the single canonical manifest link. */}
         <meta name="theme-color" content="#0a0a0a" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
       </head>

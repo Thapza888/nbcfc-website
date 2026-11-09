@@ -6,6 +6,7 @@
 import React from 'react';
 import { sermonThumbnailAlt } from '../../lib/image-alt';
 import { Play, ExternalLink } from 'lucide-react';
+import './YouTubePlayer.css';
 
 interface YouTubePlayerProps {
   videoId: string;
@@ -20,14 +21,6 @@ export default function YouTubePlayer({
   className = "",
   autoplay = false 
 }: YouTubePlayerProps) {
-  // Debug logging
-  console.log('YouTubePlayer Debug:', {
-    videoId,
-    title,
-    className,
-    autoplay
-  });
-  
   const embedUrl = `https://www.youtube.com/embed/${videoId}?autoplay=${autoplay ? 1 : 0}&controls=1&rel=0&modestbranding=1`;
 
   return (
