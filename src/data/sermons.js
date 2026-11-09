@@ -17,6 +17,14 @@
 
 export const sermons = [
   {
+    id: 'nf6W6D6OoAM',
+    title: 'Sunday Celebration | NBCFC',
+    speaker: 'NBCFC',
+    date: '2026-11-08',
+    duration: '1:59:15',
+    videoUrl: 'https://www.youtube.com/watch?v=nf6W6D6OoAM',
+  },
+  {
     id: 'oWvKDQCVJ60',
     title: 'Faith | Pastor Tshepiso Malahlela',
     speaker: 'Pastor Tshepiso Malahlela',

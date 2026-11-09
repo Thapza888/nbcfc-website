@@ -1,24 +1,24 @@
 // Programmer by Thapza
-// NBCFC EPIC Sermons Page — Redesigned
+// NBCFC EPIC Sermons Page — archive + addressable detail (DESIGN.md §12)
 
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import dynamic from 'next/dynamic';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { fadeInUp, staggerContainer } from '../../components/Animations/Animations';
-import { Play, Calendar, Youtube, ExternalLink } from 'lucide-react';
-import { sermonThumbnailAlt } from '../../lib/image-alt';
-import { trackEvent, AnalyticsEvents } from '../../lib/analytics';
-import { sermons as sermonsData } from '../../data/sermons';
+import { Calendar, ExternalLink, Youtube } from 'lucide-react';
+import {
+  getCuratedSermons,
+  mergeFeed,
+  speakersOf,
+  yearsOf,
+  filterSermons,
+  PAGE_SIZE,
+} from '../../lib/sermon-catalogue';
+import SermonCard from './SermonCard';
 import './Sermons.css';
-
-const SermonPlayerModal = dynamic(() => import('./SermonPlayerModal'), {
-  ssr: false,
-  loading: () => null,
-});
 
 /* Same hero transition as Our Story: fade up, 0.9s, 0.2s delay, easeOut */
 const heroContentTransition = {
@@ -27,156 +27,52 @@ const heroContentTransition = {
   transition: { duration: 0.9, delay: 0.2, ease: 'easeOut' },
 };
 
-/* ─── helpers ─── */
-const SERMON_KEYWORDS = [
-  'pastor nicky van der westhuizen',
-  'apostle nicky van der westhuizen',
-  'ps nicky van der westhuizen',
-  'pastor nicky van der',
-  'apostle nicky van der',
-  'ps nicky van der',
-  'pastor andrew walton',
-  'ps andrew walton',
-  'pastor tshepiso malahlela',
-  'ps tshepiso malahlela',
-];
-
-const SERMON_EXCLUDE_PATTERNS = [
-  '#',
-  'shorts',
-  're-broadcast',
-  'rebroadcast',
-  'manhood gone wrong',
-  'ways to get it back',
-  'worship',
-  'experience easter',
-  'trailer',
-  'teaser',
-  'announcement',
-  'holy week',
-  'morning live prayer',
-  'sermonrecap',
-  'why did jesus curse the fig tree',
-];
-
-// Manual content curation list: excludes non-sermon uploads from Latest Sermon and grids.
-const SERMON_EXCLUDE_VIDEO_IDS = new Set([
-  '2Z5b9FiidEo', // Copy of Dealing with Betrayal
-  '04F9JoJ050s', // Dealing with Betrayal
-  'PzoP1IJbUAk', // Why did Jesus curse the fig tree?
-  'D22wSTEEhVY', // Holy Week Devotional
-  'JndaeATaaJk', // Morning Live Prayer
-]);
-
-function getVideoId(video) {
-  if (!video) return '';
-  if (video.id && !String(video.id).startsWith('fallback-')) return String(video.id);
-  return extractId(video.videoUrl) || '';
-}
-
-function isCopyUploadTitle(title) {
-  return /^\s*copy of\b/i.test(title || '');
-}
-
-function isSermonOnly(v) {
-  const title = `${v?.title || ''}`.toLowerCase();
-  const text = `${v?.title || ''} ${v?.description || ''}`.toLowerCase();
-
-  if (SERMON_EXCLUDE_VIDEO_IDS.has(getVideoId(v))) return false;
-  if (isCopyUploadTitle(v?.title)) return false;
-  if (SERMON_EXCLUDE_PATTERNS.some((word) => title.includes(word))) return false;
-  if (SERMON_KEYWORDS.some((word) => text.includes(word))) return true;
-
-  // Many current uploads use "Ps ..." plus a pipe-delimited sermon title.
-  if (title.includes('|') && (title.includes(' ps ') || title.startsWith('ps '))) return true;
-
-  // Keep latest uploads visible unless explicitly excluded above.
-  return true;
-}
-
-function byNewestFirst(a, b) {
-  return new Date(b?.publishedAt || 0) - new Date(a?.publishedAt || 0);
-}
-
-function getNewestSermons(videos) {
-  if (!Array.isArray(videos)) return [];
-  return videos.filter(isSermonOnly).sort(byNewestFirst);
-}
-
-function extractId(url) {
-  if (!url) return null;
-  const m = url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/)([^&\n?#]+)/);
-  return m ? m[1] : null;
-}
-
-function getThumbCandidates(video) {
-  if (!video) return [];
-
-  const id = video.id && !String(video.id).startsWith('fallback-') ? video.id : extractId(video.videoUrl);
-  const rawThumb = typeof video.thumbnail === 'string' ? video.thumbnail.trim() : '';
-  const isYouTubeThumb = /(?:i\.ytimg\.com|img\.youtube\.com)/i.test(rawThumb);
-
-  if (id) {
-    const candidates = [
-      `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`,
-      `https://i.ytimg.com/vi/${id}/sddefault.jpg`,
-      `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
-      `https://i.ytimg.com/vi/${id}/mqdefault.jpg`,
-      `https://i.ytimg.com/vi/${id}/default.jpg`,
-    ];
-
-    return (rawThumb && !isYouTubeThumb)
-      ? [rawThumb, ...candidates]
-      : candidates;
-  }
-
-  return rawThumb ? [rawThumb] : [];
-}
-
-function thumbUrl(video) {
-  const candidates = getThumbCandidates(video);
-  return candidates[0] || video?.thumbnail || null;
-}
-
-function sortVideos(arr, by) {
-  const sorted = [...arr];
-  if (by === 'oldest') sorted.sort((a, b) => new Date(a.publishedAt || 0) - new Date(b.publishedAt || 0));
-  else if (by === 'popular') sorted.sort((a, b) => (parseInt(b.viewCount) || 0) - (parseInt(a.viewCount) || 0));
-  else sorted.sort((a, b) => new Date(b.publishedAt || 0) - new Date(a.publishedAt || 0));
-  return sorted;
-}
-
-/* Neutral placeholder when no thumbnail (no logo fallback) */
-const PLACEHOLDER_THUMB = "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'%3E%3Crect fill='%23e5e7eb' width='640' height='360'%3E%3C/rect%3E%3C/svg%3E";
-
-/**
- * Real, curated sermon list — the base layer the page renders immediately.
- * The API path upgrades it only when it returns data. YouTube serves HTTP 404
- * for this channel's RSS feed, so until a YOUTUBE_API_KEY is set the API
- * returns an empty array and this list stays on screen.
- */
-const STATIC_SERMONS = sermonsData.map((s) => ({
-  ...s,
-  publishedAt: s.date || s.publishedAt,
-}));
+const STATIC_SERMONS = getCuratedSermons();
 
 /* ─── main component ─── */
 function Sermons() {
-  const [playingVideo, setPlayingVideo] = useState(null);
+  const [videos, setVideos] = useState(STATIC_SERMONS);
+  const reduceMotion = useReducedMotion();
 
-  const handlePlay = (item) => {
-    const id = item.id && !String(item.id).startsWith('fallback-') ? item.id : extractId(item.videoUrl);
-    trackEvent(AnalyticsEvents.SERMON_PLAY, { title: item.title || 'Sermon', video_id: id || 'unknown' });
-    if (id) setPlayingVideo({ videoId: id, title: item.title || 'Sermon' });
-    else window.open(item.videoUrl || 'https://www.youtube.com/@NBCFConline', '_blank', 'noopener,noreferrer');
-  };
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        let sourceVideos = [];
+
+        // Prefer RSS for stable published dates and channel ordering.
+        const rssRes = await fetch('/api/youtube?action=latest&source=rss&maxResults=24', { cache: 'no-store' });
+        const rssData = await rssRes.json();
+        if (Array.isArray(rssData?.videos) && rssData.videos.length) {
+          sourceVideos = rssData.videos;
+        }
+
+        if (sourceVideos.length === 0) {
+          const latestRes = await fetch('/api/youtube?action=latest&maxResults=24', { cache: 'no-store' });
+          const latestData = await latestRes.json();
+          if (Array.isArray(latestData?.videos) && latestData.videos.length) {
+            sourceVideos = latestData.videos;
+          }
+        }
+
+        if (cancelled || sourceVideos.length === 0) return;
+
+        // Prepend-only. The curated catalogue is never replaced, re-dated or
+        // dropped; feed items carry no duration and no verified speaker, so
+        // they stay external and keep their own date (DESIGN.md §12.1).
+        setVideos((current) => mergeFeed(current, sourceVideos));
+      } catch (_) {
+        // The curated list stays on screen. There is no empty state to fall into.
+      }
+    })();
+    return () => { cancelled = true; };
+  }, []);
 
   return (
     <div className="sermons">
 
       {/* ══════════════ HERO ══════════════ */}
       <section className="sermons__hero" aria-label="Sermons hero">
-        {/* Background */}
         <div className="sermons__hero-bg">
           <Image
             src="https://res.cloudinary.com/dzqygyvhx/image/upload/v1771505821/608538939_1257790976373632_2075495197447707153_n_useuty.jpg"
@@ -189,28 +85,19 @@ function Sermons() {
           />
         </div>
 
-        {/* Glow blobs */}
         <div className="sermons__hero-glow" aria-hidden="true" />
         <div className="sermons__hero-glow sermons__hero-glow--right" aria-hidden="true" />
 
-        {/* Main content */}
         <motion.div
           className="sermons__hero-body"
-          initial={heroContentTransition.initial}
+          initial={reduceMotion ? false : heroContentTransition.initial}
           animate={heroContentTransition.animate}
           transition={heroContentTransition.transition}
         >
           <div className="sermons__hero-text">
-            <div>
-              <span className="sermons__hero-eyebrow">
-                <span className="sermons__hero-eyebrow-dot" aria-hidden="true" />
-                NBCFC Sermons
-              </span>
-            </div>
-
             <h1 className="sermons__hero-title">
               Powerful Teaching
-              <span className="sermons__hero-title-accent">Every Week</span>
+              <span className="sermons__hero-title-accent"> Every Week</span>
             </h1>
 
             <p className="sermons__hero-subtitle">
@@ -221,7 +108,7 @@ function Sermons() {
 
           <div className="sermons__hero-stats" aria-label="Sermon statistics">
             <div className="sermons__hero-stat">
-              <span className="sermons__hero-stat-number">48+</span>
+              <span className="sermons__hero-stat-number">{videos.length}</span>
               <span className="sermons__hero-stat-label">Sermons</span>
             </div>
             <div className="sermons__hero-stat">
@@ -231,14 +118,13 @@ function Sermons() {
           </div>
         </motion.div>
 
-        {/* Scroll hint */}
         <div className="sermons__hero-scroll" aria-hidden="true">
           <span>Scroll</span>
           <span className="sermons__hero-scroll-bar" />
         </div>
       </section>
 
-      {/* ══════════════ LATEST SERMONS GRID ══════════════ */}
+      {/* ══════════════ SERMON ARCHIVE ══════════════ */}
       <motion.section
         id="latest-sermons"
         className="sermons__youtube-section"
@@ -247,11 +133,11 @@ function Sermons() {
       >
         <div className="sermons__container">
           <div className="sermons__section-head">
-            <h2 id="latest-sermons-title" className="sermons__section-title">Latest Sermons</h2>
-            <p className="sermons__section-subtitle">New messages uploaded weekly straight from our Sunday services</p>
+            <h2 id="latest-sermons-title" className="sermons__section-title">Sermon Archive</h2>
+            <p className="sermons__section-subtitle">Every message we have published, in one place.</p>
           </div>
 
-          <LatestSermonsGrid onPlay={handlePlay} />
+          <SermonArchive videos={videos} reduceMotion={Boolean(reduceMotion)} />
         </div>
       </motion.section>
 
@@ -270,83 +156,148 @@ function Sermons() {
             </p>
             <div className="sermons__cta-actions">
               <Link href="/about#visit-us" className="sermons__cta-btn sermons__cta-btn--white">
-                <Calendar className="sermons__cta-btn-icon" />
+                <Calendar className="sermons__cta-btn-icon" aria-hidden="true" />
                 Service Times
               </Link>
               <Link href="/about#visit-us" className="sermons__cta-btn sermons__cta-btn--outline">
-                <ExternalLink className="sermons__cta-btn-icon" />
+                <ExternalLink className="sermons__cta-btn-icon" aria-hidden="true" />
                 Find Us
               </Link>
             </div>
           </div>
         </div>
       </motion.section>
-
-      {playingVideo ? (
-        <SermonPlayerModal playingVideo={playingVideo} onClose={() => setPlayingVideo(null)} />
-      ) : null}
     </div>
   );
 }
 
 /* ─────────────────────────────────────
-   LATEST SERMONS GRID
+   ARCHIVE — toolbar, count, grid, load more
 ───────────────────────────────────── */
-function LatestSermonsGrid({ onPlay }) {
-  // Static, real catalogue renders on first paint; the API may upgrade it.
-  const [videos, setVideos] = useState(STATIC_SERMONS);
+function SermonArchive({ videos, reduceMotion }) {
+  const [query, setQuery] = useState('');
+  const [speaker, setSpeaker] = useState('');
+  const [year, setYear] = useState('');
+  const [visible, setVisible] = useState(PAGE_SIZE);
+
+  const speakers = useMemo(() => speakersOf(videos), [videos]);
+  const years = useMemo(() => yearsOf(videos), [videos]);
+  const hasFilters = Boolean(query.trim() || speaker || year);
+
+  const filtered = useMemo(
+    () => filterSermons(videos, { query, speaker, year }),
+    [videos, query, speaker, year],
+  );
 
   useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        let sourceVideos = [];
+    setVisible(PAGE_SIZE);
+  }, [query, speaker, year]);
 
-        // Prefer RSS source for stable published dates and channel ordering.
-        const rssRes = await fetch('/api/youtube?action=latest&source=rss&maxResults=24', { cache: 'no-store' });
-        const rssData = await rssRes.json();
-        if (Array.isArray(rssData?.videos) && rssData.videos.length) {
-          sourceVideos = rssData.videos;
-        }
+  const visibleList = filtered.slice(0, visible);
+  const remaining = filtered.length - visibleList.length;
+  const countLabel = filtered.length === 0
+    ? 'No sermons match those filters'
+    : hasFilters
+      ? `${filtered.length} of ${videos.length} sermons`
+      : `${videos.length} sermons`;
 
-        // Fallback to default latest endpoint when RSS has no results.
-        if (sourceVideos.length === 0) {
-          const latestRes = await fetch('/api/youtube?action=latest&maxResults=24', { cache: 'no-store' });
-          const latestData = await latestRes.json();
-          if (Array.isArray(latestData?.videos) && latestData.videos.length) {
-            sourceVideos = latestData.videos;
-          }
-        }
-
-        if (cancelled || sourceVideos.length === 0) return;
-
-        const clean = getNewestSermons(sourceVideos).map(v => ({
-          ...v,
-          thumbnail: thumbUrl(v) || PLACEHOLDER_THUMB,
-          videoUrl: v.videoUrl || (v.id ? `https://www.youtube.com/watch?v=${v.id}` : 'https://www.youtube.com/@NBCFConline'),
-        }));
-
-        if (clean.length) setVideos(clean.slice(0, 12));
-      } catch (_) {
-        // Static list stays on screen — no empty state to fall into.
-      }
-    })();
-    return () => { cancelled = true; };
-  }, []);
+  const clearFilters = () => {
+    setQuery('');
+    setSpeaker('');
+    setYear('');
+  };
 
   return (
     <>
-      {videos.length === 0 ? (
-        <div className="sermons__empty" role="status">
-          <p>No sermons available at the moment.</p>
+      <div className="sermons__toolbar" role="search">
+        <div className="sermons__field sermons__field--search">
+          <label className="sermons__sr-only" htmlFor="sermon-search">Search sermons</label>
+          <input
+            id="sermon-search"
+            className="sermons__search-input"
+            type="search"
+            placeholder="Search sermons"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+          />
+        </div>
+
+        {speakers.length > 0 ? (
+          <div className="sermons__field sermons__field--speaker">
+            <label className="sermons__sr-only" htmlFor="sermon-speaker">Filter by speaker</label>
+            <select
+              id="sermon-speaker"
+              className="sermons__select"
+              value={speaker}
+              onChange={(event) => setSpeaker(event.target.value)}
+            >
+              <option value="">All speakers</option>
+              {speakers.map((name) => (
+                <option key={name} value={name}>{name}</option>
+              ))}
+            </select>
+          </div>
+        ) : null}
+
+        {years.length > 1 ? (
+          <div className="sermons__field sermons__field--year">
+            <label className="sermons__sr-only" htmlFor="sermon-year">Filter by year</label>
+            <select
+              id="sermon-year"
+              className="sermons__select"
+              value={year}
+              onChange={(event) => setYear(event.target.value)}
+            >
+              <option value="">All years</option>
+              {years.map((value) => (
+                <option key={value} value={value}>{value}</option>
+              ))}
+            </select>
+          </div>
+        ) : null}
+
+        {hasFilters ? (
+          <button type="button" className="sermons__clear" onClick={clearFilters}>
+            Clear filters
+          </button>
+        ) : null}
+      </div>
+
+      <p className="sermons__result-count" role="status" aria-live="polite" aria-atomic="true">
+        {countLabel}
+      </p>
+
+      {filtered.length === 0 ? (
+        <div className="sermons__empty">
+          <p>No sermons match those filters.</p>
+          <button type="button" className="sermons__clear" onClick={clearFilters}>
+            Clear filters
+          </button>
         </div>
       ) : (
         <div className="sermons__grid">
-          {videos.map((v, i) => (
-            <SermonCard key={v.id || i} video={v} index={i} onPlay={onPlay} />
+          {visibleList.map((sermon, index) => (
+            <SermonCard
+              key={sermon.id}
+              sermon={sermon}
+              index={index}
+              reducedMotion={reduceMotion}
+            />
           ))}
         </div>
       )}
+
+      {remaining > 0 ? (
+        <div className="sermons__load-more-row">
+          <button
+            type="button"
+            className="sermons__load-more"
+            onClick={() => setVisible((count) => count + PAGE_SIZE)}
+          >
+            {`Load ${Math.min(PAGE_SIZE, remaining)} more`}
+          </button>
+        </div>
+      ) : null}
 
       <div className="sermons__load-more-row">
         <a
@@ -354,146 +305,11 @@ function LatestSermonsGrid({ onPlay }) {
           target="_blank" rel="noopener noreferrer"
           className="sermons__yt-link"
         >
-          <Youtube className="sermons__yt-link-icon" />
+          <Youtube className="sermons__yt-link-icon" aria-hidden="true" />
           View All on YouTube
         </a>
       </div>
     </>
-  );
-}
-
-/* ─────────────────────────────────────
-   FEATURED GRID
-───────────────────────────────────── */
-function FeaturedGrid({ onPlay }) {
-  // Static, real catalogue renders on first paint; the API may upgrade it.
-  const [items, setItems] = useState(STATIC_SERMONS.slice(0, 6));
-
-  useEffect(() => {
-    let mounted = true;
-    (async () => {
-      try {
-        const res = await fetch('/api/youtube?action=latest&source=rss&maxResults=20', { cache: 'no-store' });
-        const data = await res.json();
-        if (mounted && data.videos?.length) {
-          const clean = getNewestSermons(data.videos).slice(0, 6).map(v => ({
-            ...v,
-            thumbnail: thumbUrl(v) || PLACEHOLDER_THUMB,
-            videoUrl: v.videoUrl || (v.id ? `https://www.youtube.com/watch?v=${v.id}` : 'https://www.youtube.com/@NBCFConline'),
-          }));
-          if (clean.length > 0) {
-            setItems(clean);
-            return;
-          }
-        }
-        // API returned nothing — the static list already on screen stands.
-      } catch (_) {
-        // Static list stays on screen — no empty state to fall into.
-      }
-    })();
-    return () => { mounted = false; };
-  }, []);
-
-  if (items.length === 0) return null;
-
-  return (
-    <div className="sermons__grid">
-      {items.map((v, i) => (
-        <SermonCard key={v.id || i} video={v} index={i} onPlay={onPlay} />
-      ))}
-    </div>
-  );
-}
-
-/* ─────────────────────────────────────
-   REUSABLE SERMON CARD
-───────────────────────────────────── */
-function SermonCard({ video, index, onPlay }) {
-  const thumbCandidates = useMemo(() => {
-    const candidates = getThumbCandidates(video);
-    return candidates.length ? [...candidates, PLACEHOLDER_THUMB] : [PLACEHOLDER_THUMB];
-  }, [video?.id, video?.videoUrl, video?.thumbnail]);
-
-  const [imgCandidateIndex, setImgCandidateIndex] = useState(0);
-  const imgSrc = thumbCandidates[Math.min(imgCandidateIndex, thumbCandidates.length - 1)];
-
-  useEffect(() => {
-    setImgCandidateIndex(0);
-  }, [video?.id, video?.videoUrl, video?.thumbnail]);
-
-  const handleClick = () => onPlay(video);
-
-  const handleImgError = () => {
-    setImgCandidateIndex((prev) => Math.min(prev + 1, thumbCandidates.length - 1));
-  };
-
-  const dateStr = video.publishedAt
-    ? new Date(video.publishedAt).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })
-    : '';
-
-  const views = video.viewCount
-    ? (parseInt(video.viewCount) >= 1000 ? `${(parseInt(video.viewCount) / 1000).toFixed(1)}K views` : `${video.viewCount} views`)
-    : '';
-
-  return (
-    <motion.div
-      className="sermons__card"
-      variants={fadeInUp}
-      initial="initial"
-      animate="animate"
-      transition={{ delay: index * 0.07 }}
-      whileHover={{ scale: 1.01 }}
-      onClick={handleClick}
-      onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); handleClick(); } }}
-      role="button"
-      tabIndex={0}
-      aria-label={`Play: ${video.title}`}
-    >
-      {/* Thumbnail */}
-      <div className="sermons__card-thumb">
-        {imgSrc === PLACEHOLDER_THUMB ? (
-          <img
-            src={imgSrc}
-            alt=""
-            className="sermons__card-img"
-            width={640}
-            height={360}
-            loading="lazy"
-          />
-        ) : (
-          <Image
-            src={imgSrc}
-            alt={sermonThumbnailAlt(video.title)}
-            className="sermons__card-img"
-            onError={handleImgError}
-            loading="lazy"
-            width={640}
-            height={360}
-            sizes="(max-width: 768px) 100vw, 360px"
-          />
-        )}
-        <div className="sermons__card-overlay">
-          <div className="sermons__card-play-btn">
-            <Play className="sermons__card-play-icon" aria-hidden="true" />
-          </div>
-        </div>
-        {video.duration && (
-          <span className="sermons__card-duration">{video.duration}</span>
-        )}
-      </div>
-
-      {/* Body */}
-      <div className="sermons__card-body">
-        <h3 className="sermons__card-title">{video.title}</h3>
-        {video.description && (
-          <p className="sermons__card-desc">{video.description}</p>
-        )}
-        <div className="sermons__card-meta">
-          {dateStr && <span className="sermons__card-date">{dateStr}</span>}
-          {views && <span className="sermons__card-views">{views}</span>}
-        </div>
-      </div>
-    </motion.div>
   );
 }
 
