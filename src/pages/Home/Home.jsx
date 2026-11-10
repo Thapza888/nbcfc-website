@@ -8,7 +8,6 @@ import WhatsHappening from '../../components/WhatsHappening/WhatsHappening';
 import LatestMessage from '../../components/LatestMessage/LatestMessage';
 import Ministries from '../../components/Ministries/Ministries';
 import GetInvolved from '../../components/GetInvolved/GetInvolved';
-import SbiPromoPopup from '../../components/SbiPromoPopup/SbiPromoPopup';
 import './Home.css';
 
 function Home() {
@@ -94,7 +93,6 @@ function Home() {
       <Ministries />
 
       <GetInvolved />
-      <SbiPromoPopup />
     </div>
   );
 }
