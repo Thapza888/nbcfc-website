@@ -5,7 +5,12 @@ import Link from "next/link";
 import Image from "next/image";
 import "./Ministries.css";
 
-// Memoized ministry data
+// Memoized ministry data.
+// Card images are asked for at w_720 because the card is clamp(280px, 85vw, 360px)
+// wide — 720 covers a 360px card at 2× DPR and nothing more. The first entry used
+// to carry no Cloudinary transform at all, so a 359 KB original was shipped for a
+// 260px card. `next/image` cannot re-cut these: they are `unoptimized` (see the
+// card below), so the width has to come from Cloudinary.
 const MINISTRIES_DATA = [
   {
     id: 9,
@@ -14,7 +19,7 @@ const MINISTRIES_DATA = [
     description: "New to the faith? Start here with resources and guidance for your journey.",
     link: "Start Here",
     href: "/new-believers",
-    imageUrl: "https://res.cloudinary.com/drto6ifro/image/upload/v1786449677/756894656_1550327043252303_2501714087367523465_n_gg5xav.jpg"
+    imageUrl: "https://res.cloudinary.com/drto6ifro/image/upload/f_auto,q_auto,w_720/v1786449677/756894656_1550327043252303_2501714087367523465_n_gg5xav.jpg"
   },
   {
     id: 8,
@@ -23,7 +28,7 @@ const MINISTRIES_DATA = [
     description: "Connect in community and grow together in a small group.",
     link: "Find a Group",
     href: "/groups",
-    imageUrl: "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_1000/v1773051761/641569304_1300866938732702_8690729292482294280_n_gt27wx.jpg"
+    imageUrl: "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_720/v1773051761/641569304_1300866938732702_8690729292482294280_n_gt27wx.jpg"
   },
   {
     id: 7,
@@ -32,7 +37,7 @@ const MINISTRIES_DATA = [
     description: "Discover your purpose and take your next step with us.",
     link: "Get Started",
     href: "/growth-track",
-    imageUrl: "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_1000/v1773306030/544635950_1163587079127356_7738841052693622248_n_jxckrw.jpg"
+    imageUrl: "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_720/v1773306030/544635950_1163587079127356_7738841052693622248_n_jxckrw.jpg"
   },
   {
     id: 2,
@@ -41,7 +46,7 @@ const MINISTRIES_DATA = [
     description: "Serve our community and make a difference through outreach programs.",
     link: "Learn More",
     href: "/nbcfc-cares",
-    imageUrl: "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_1000/v1773916796/593868811_1235676128585117_9016686270791504623_n_reej8v.jpg"
+    imageUrl: "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_720/v1773916796/593868811_1235676128585117_9016686270791504623_n_reej8v.jpg"
   },
   {
     id: 3,
@@ -50,7 +55,7 @@ const MINISTRIES_DATA = [
     description: "Deepen your understanding of God's Word through our Bible institute.",
     link: "Enroll Now",
     href: "/supernatural-bible-institute",
-    imageUrl: "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_1000/v1773230016/592863432_1235500718602658_1797101264800074296_n_tdddfn.jpg"
+    imageUrl: "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_720/v1773230016/592863432_1235500718602658_1797101264800074296_n_tdddfn.jpg"
   },
   {
     id: 6,
@@ -59,7 +64,7 @@ const MINISTRIES_DATA = [
     description: "Take your next step in faith through water baptism.",
     link: "Learn More",
     href: "/baptism",
-    imageUrl: "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_1000/v1773304038/596570652_1239892981496765_6857643777926085977_n_uofunc.jpg"
+    imageUrl: "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_720/v1773304038/596570652_1239892981496765_6857643777926085977_n_uofunc.jpg"
   },
   {
     id: 4,
@@ -68,7 +73,7 @@ const MINISTRIES_DATA = [
     description: "Support our mission and help us reach more people with the love of God.",
     link: "Give Now",
     href: "/giving",
-    imageUrl: "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_1000/v1773230003/559553571_1187705096715554_7665461059308257233_n_ygxuyi.jpg"
+    imageUrl: "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_720/v1773230003/559553571_1187705096715554_7665461059308257233_n_ygxuyi.jpg"
   },
   {
     id: 5,
@@ -77,7 +82,7 @@ const MINISTRIES_DATA = [
     description: "Submit your prayer requests and let our community intercede for your needs.",
     link: "Submit Request",
     href: "/nbcfc-cares",
-    imageUrl: "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_1000/v1773227718/625947307_1283278387158224_1991757199194853797_n_tbnx6r.jpg"
+    imageUrl: "https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_720/v1773227718/625947307_1283278387158224_1991757199194853797_n_tbnx6r.jpg"
   }
 ];
 

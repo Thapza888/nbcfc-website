@@ -27,4 +27,4 @@ export const CHRISTMAS_HERO = false;
 export const SEASONAL_HOME = false;
 
 /** Retired for the season. Preloaded only while the video hero is active. */
-export const HERO_VIDEO_SRC = '/hero-timeline.mp4?v=5';
+export const HERO_VIDEO_SRC = '/hero-timeline.mp4?v=6';

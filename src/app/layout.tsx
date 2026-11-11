@@ -37,32 +37,14 @@ export default function RootLayout({
   return (
     <html lang="en-ZA" className={rootFontClassName} suppressHydrationWarning>
       <head>
-        {/* The hero video plays on the homepage only. Preloading it here put an
-            11.6 MB fetch on EVERY route — /contact, /sermons, /giving, all of
-            them — competing with the page the visitor actually asked for. The
-            <video> element already declares preload="metadata", so the hero
-            still streams when it plays. */}
-        <link
-          rel="preload"
-          href="/fonts/Legothick.ttf"
-          as="font"
-          type="font/ttf"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="/fonts/SoccerLeagueCollege.ttf"
-          as="font"
-          type="font/ttf"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="/fonts/SoccerLeagueCollege-Italic.ttf"
-          as="font"
-          type="font/ttf"
-          crossOrigin="anonymous"
-        />
+        {/* No font preloads here, deliberately.
+            These three faces are used by exactly two routes — Legothick by /kids,
+            SoccerLeagueCollege (+ italic) by the Supernatural Bible Institute
+            page. Preloading them in the root layout put three font fetches on the
+            critical path of every route in the site, including routes that never
+            render them: Chrome logged "preloaded but not used" warnings for all
+            three on `/`. The stylesheets that reference them still fetch them, and
+            only where they are actually painted. */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <Script
           id="mcpa-analytics"

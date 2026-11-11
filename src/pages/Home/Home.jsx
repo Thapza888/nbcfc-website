@@ -28,7 +28,7 @@ function Home() {
               <span className="home-leadership__frame-accent" aria-hidden="true" />
               <div className="home-leadership__portrait">
                 <img
-                  src="https://res.cloudinary.com/drto6ifro/image/upload/q_auto:good,f_auto,w_1000,c_limit/v1786972198/1E6A4653_zijzdm.webp"
+                  src="https://res.cloudinary.com/drto6ifro/image/upload/f_auto,q_auto,w_832,c_limit/v1786972198/1E6A4653_zijzdm.webp"
                   alt="Ps Nicky & Ps Tyneal van der Westhuizen — Senior Pastors of NBCFC"
                   className="home-leadership__photo"
                   loading="lazy"

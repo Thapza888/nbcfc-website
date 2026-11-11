@@ -109,7 +109,6 @@ export default function LatestMessage() {
         className="latest-sermon-card__media-img"
         fill
         sizes="(max-width: 768px) 100vw, (max-width: 1240px) 60vw, 700px"
-        priority
         unoptimized
         onError={() => {
           const list = getThumbnailCandidates(displayVideo);

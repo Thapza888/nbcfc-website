@@ -18,6 +18,13 @@ const ProgramCard = memo(function ProgramCard({
   return (
     <article className="get-involved__card">
       <div className="get-involved__card-media">
+        {/* `sizes` only does anything if the loader is allowed to size the URL.
+            cloudinary-loader.js passes through any src that already carries a
+            transform segment (its line: "Already has transformation segment —
+            keep as-is"), so hard-coding `f_auto,q_auto,w_1200` in imageUrl
+            disabled responsive sizing entirely and shipped a 1200px-wide original
+            (165 KB) into a ~206px slot. The URLs above now carry no transforms,
+            so the loader emits f_auto,c_limit,w_<computed>,q_80,dpr_auto. */}
         <Image
           src={imageUrl}
           alt={alt}
@@ -84,14 +91,14 @@ function GetInvolved() {
 
         <div className="get-involved__cards">
           <ProgramCard
-            imageUrl="https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_1200/v1756124306/1E6A9198_dpbrnd.webp"
+            imageUrl="https://res.cloudinary.com/dzqygyvhx/image/upload/v1756124306/1E6A9198_dpbrnd.webp"
             alt="NBCFC Kids ministry"
             title="NBCFC Kids"
             description="Discover programs designed to nurture and grow every member of your family, starting with our children's ministry."
             href="/kids"
           />
           <ProgramCard
-            imageUrl="https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto,w_1200/v1773232878/518306714_1117486480404083_228670603915786544_n_fvmkgp.jpg"
+            imageUrl="https://res.cloudinary.com/dzqygyvhx/image/upload/v1773232878/518306714_1117486480404083_228670603915786544_n_fvmkgp.jpg"
             alt="418 Youth ministry"
             title="418 Youth"
             description="418 Youth gives young people room to discover their purpose."

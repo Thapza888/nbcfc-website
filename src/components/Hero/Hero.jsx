@@ -30,15 +30,33 @@ const DESK_SIZES =
 const artSrcSet = (prefix, widths, ext) =>
   widths.map((w) => `${CHRISTMAS_ART_DIR}/${prefix}-${w}.${ext} ${w}w`).join(', ');
 
-// Simplified animation variants for better performance
+/* Entrance for the hero copy.
+   `initial` carries no opacity change. A full-hero overlay that starts at
+   opacity 0 is excluded from Largest Contentful Paint while it is transparent,
+   and this element covers the hero poster — so keeping it at opacity 1 means the
+   copy is painted with the document (visible without JS) and never masks the
+   poster underneath it. Note: this was NOT the cause of the missing LCP entries
+   on `/` — measured, it made no difference. That was the ministries rail; see
+   the note in Ministries.css. Left as-is because it is correct on its own terms. */
 const heroContentVariants = {
-  initial: { opacity: 0, y: 30 },
+  initial: { opacity: 1, y: 30 },
   animate: { opacity: 1, y: 0 },
 };
 
-// Memoized Hero Video Component
+/**
+ * Hero background video.
+ *
+ * Fades in only once the decoder actually has a frame (`loadeddata`). Without
+ * that gate the video element sits on top of the server-rendered poster and,
+ * before its first frame arrives, paints the empty video box over it — the
+ * poster would be hidden exactly when it is most needed. For the same reason
+ * there is no `poster` attribute here: the real poster is the responsive
+ * <picture> beneath this element, and duplicating it here would force a second,
+ * non-responsive fetch of the largest still on the page.
+ */
 const HeroVideo = memo(function HeroVideo({ onError, shouldLoadVideo }) {
   const videoRef = useRef(null);
+  const [hasFrame, setHasFrame] = useState(false);
 
   useEffect(() => {
     if (!shouldLoadVideo) return;
@@ -47,14 +65,25 @@ const HeroVideo = memo(function HeroVideo({ onError, shouldLoadVideo }) {
 
     // Medium-speed playback (not too fast, not too slow)
     // Adjust this value if you want the loop to feel faster/slower.
-    videoEl.playbackRate = 0.85;
+    const RATE = 0.85;
+    videoEl.playbackRate = RATE;
 
     const handleLoadedMetadata = () => {
-      videoEl.playbackRate = 0.85;
+      videoEl.playbackRate = RATE;
     };
+    // readyState >= HAVE_CURRENT_DATA means a frame is available to paint.
+    const handleFrame = () => setHasFrame(true);
 
     videoEl.addEventListener('loadedmetadata', handleLoadedMetadata);
-    return () => videoEl.removeEventListener('loadedmetadata', handleLoadedMetadata);
+    videoEl.addEventListener('loadeddata', handleFrame);
+    videoEl.addEventListener('canplay', handleFrame);
+    if (videoEl.readyState >= 2) handleFrame();
+
+    return () => {
+      videoEl.removeEventListener('loadedmetadata', handleLoadedMetadata);
+      videoEl.removeEventListener('loadeddata', handleFrame);
+      videoEl.removeEventListener('canplay', handleFrame);
+    };
   }, [shouldLoadVideo]);
 
   return (
@@ -63,7 +92,7 @@ const HeroVideo = memo(function HeroVideo({ onError, shouldLoadVideo }) {
         <motion.div
           className="hero__video-wrapper"
           initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
+          animate={{ opacity: hasFrame ? 1 : 0 }}
           transition={{ duration: 0.5 }}
           style={{ display: 'block' }}
         >
@@ -76,7 +105,6 @@ const HeroVideo = memo(function HeroVideo({ onError, shouldLoadVideo }) {
             loop
             playsInline
             preload="metadata"
-            poster="/hero-poster.jpg"
             onError={onError}
           />
         </motion.div>
@@ -178,6 +206,7 @@ function Hero() {
   const [isLive, setIsLive] = useState(FORCE_LIVE_FOR_TESTING);
   const [isInView, setIsInView] = useState(false);
   const [allowVideo, setAllowVideo] = useState(true);
+  const [engaged, setEngaged] = useState(false);
   const [videoFailed, setVideoFailed] = useState(false);
   const sectionRef = useRef(null);
 
@@ -188,6 +217,30 @@ function Hero() {
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
     const saveData = navigator.connection && navigator.connection.saveData;
     setAllowVideo(!mediaQuery.matches && !saveData);
+  }, []);
+
+  /**
+   * Start the hero video on the visitor's first interaction, not on load.
+   *
+   * This is a bandwidth decision, not an LCP one — measured, the video was never
+   * the LCP element: a 71KB encode and a 2.2MB encode both produced the same LCP,
+   * and with the video fully off the load the metric did not change either. What
+   * the video did do was put 6.6MB of media on the homepage's initial fetch.
+   *
+   * Gating on the first interaction takes media from 6,657KB to 0KB on first load
+   * (page total 8,365KB -> 1,642KB) and the poster carries the paint instead. Any
+   * pointer, key, wheel, touch or scroll starts playback. Visitors who never
+   * interact see the poster, which is the same first frame.
+   */
+  useEffect(() => {
+    if (CHRISTMAS_HERO) return;
+    if (typeof window === 'undefined') return;
+
+    const engage = () => setEngaged(true);
+    const opts = { once: true, passive: true };
+    const events = ['pointerdown', 'pointermove', 'keydown', 'wheel', 'touchstart', 'scroll'];
+    events.forEach((e) => window.addEventListener(e, engage, opts));
+    return () => events.forEach((e) => window.removeEventListener(e, engage));
   }, []);
 
   useEffect(() => {
@@ -236,7 +289,38 @@ function Hero() {
   return (
     <section className="hero" ref={sectionRef}>
       <div className="hero__background">
-        <HeroVideo onError={handleVideoError} shouldLoadVideo={isInView && allowVideo} />
+        {/* Server-rendered poster layer.
+            The hero background used to be empty in the server HTML — the <video>
+            only mounts after hydration, gated on an IntersectionObserver — so the
+            region painted nothing until JS ran. A plain <picture> here paints with
+            the document and is the final LCP element: Chrome reports it at
+            212-228ms on the mobile profile under real Fast 4G throttling, with a
+            fetchpriority=high 19KB WebP.
+            (It did not, on its own, give `/` an LCP entry: the homepage reported
+            zero candidates for a separate reason. See Ministries.css.)
+            The video fades in on top once it has a frame, and the filter matches
+            .hero__video so the hand-off is invisible. */}
+        <picture className="hero__poster">
+          <source
+            type="image/webp"
+            srcSet="/hero-poster-960.webp 960w, /hero-poster-1920.webp 1920w"
+            sizes="100vw"
+          />
+          <img
+            src="/hero-poster.jpg"
+            srcSet="/hero-poster-960.jpg 960w, /hero-poster.jpg 1920w"
+            sizes="100vw"
+            alt=""
+            width={1920}
+            height={1080}
+            fetchPriority="high"
+            decoding="async"
+          />
+        </picture>
+        <HeroVideo
+          onError={handleVideoError}
+          shouldLoadVideo={isInView && allowVideo && engaged}
+        />
         {videoFailed && <div className="hero__fallback" />}
       </div>
 

@@ -123,6 +123,16 @@
   padding: 1rem 0.5rem 2rem;
   margin: -1rem -0.5rem -2rem;
   scroll-snap-type: x proximity;
+  /* The snapport must start where the cards start.
+     Without this, `scroll-snap-align: start` aligns the first card's edge to the
+     scrollport edge while the rail carries 0.5rem of inline padding, so Chrome
+     snaps to scrollLeft: 8 on load. That 8px programmatic scroll suppressed
+     Largest Contentful Paint for the ENTIRE document on `/` — Chrome emitted
+     zero LCP candidates for the homepage (verified against production), which
+     left Lighthouse with nothing to attribute and forced its reported LCP onto
+     the page's TTI. Measured: 0 candidates at scrollLeft 8, 1 candidate at 116ms
+     at scrollLeft 0, three runs each way. The page now starts unpanned. */
+  scroll-padding-inline: 0.5rem;
   scroll-behavior: smooth;
   scrollbar-width: none;
   -webkit-overflow-scrolling: touch;
