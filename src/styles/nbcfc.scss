@@ -1083,85 +1083,7 @@ $nbcfc-dark: #121212;
   min-width: 0;
 }
 
-.contact__hero {
-  position: relative;
-  min-height: clamp(360px, 58vh, 560px);
-  max-height: min(72vh, 640px);
-  height: clamp(360px, 58vh, 640px);
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  overflow: hidden;
-  padding: 0 0 clamp(2.5rem, 7vw, 4.5rem);
-  box-sizing: border-box;
-}
-
-.contact__hero-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0
-}
-
-.contact__hero-img {
-  width: 100%;
-  height: 100%;
-  -o-object-fit: cover;
-  object-fit: cover;
-  -o-object-position: center 30%;
-  object-position: center 30%
-}
-
-.contact__hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, .25) 0, rgba(0, 0, 0, .6) 60%, rgba(0, 0, 0, .85));
-  z-index: 1
-}
-
-.contact__hero-content {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 1140px;
-  margin: 0 auto;
-  padding: 0 var(--contact-inline-pad);
-  box-sizing: border-box;
-}
-
-.contact__hero-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0;
-  max-width: 40rem;
-  text-align: left;
-}
-
-@media (max-width: 767px) {
-  .contact__hero-copy {
-    align-items: center;
-    text-align: center;
-    margin: 0 auto;
-  }
-}
-
-.contact__hero-title {
-  font-family: Montserrat, sans-serif;
-  font-size: clamp(2.1rem, 5vw, 3.6rem);
-  font-weight: 800;
-  line-height: 1.1;
-  margin: 0 0 1rem;
-  color: #fff;
-  text-shadow: 0 4px 24px rgba(0, 0, 0, .5)
-}
-
-.contact__hero-subtitle {
-  font-family: Poppins, sans-serif;
-  font-size: clamp(.98rem, 2.1vw, 1.18rem);
-  line-height: 1.8;
-  color: rgba(255, 255, 255, .9);
-  margin: 0
-}
+.contact__hero-img {-o-object-fit: cover; -o-object-position: center 30%; object-position: center 30%; opacity: 0.4;}
 
 .contact__container {
   max-width: 1140px;
@@ -1974,11 +1896,6 @@ html.dark .contact__modern-map-iframe,
 }
 
 @media (min-width: 1024px) {
-  .contact__hero {
-    min-height: clamp(420px, 52vh, 600px);
-    max-height: min(68vh, 680px);
-    height: clamp(420px, 52vh, 680px);
-  }
 
   .contact__cards {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1992,15 +1909,6 @@ html.dark .contact__modern-map-iframe,
 @media (max-width: 767px) {
   .contact__form-grid {
     grid-template-columns: 1fr;
-  }
-}
-
-@media (max-width: 767px) and (orientation: landscape) and (max-height: 500px) {
-  .contact__hero {
-    min-height: 0;
-    max-height: min(88vh, 280px);
-    height: min(88vh, 280px);
-    padding-bottom: 1.25rem;
   }
 }
 

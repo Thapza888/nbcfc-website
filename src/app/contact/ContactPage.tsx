@@ -93,15 +93,15 @@ export default function ContactPage() {
     return (
         <div className="contact contact--modern">
             <div className="contact__main">
-                <section className="contact__hero" aria-label="Contact us">
-                    <div className="contact__hero-bg" aria-hidden="true">
-                        <img src={CONTACT_HERO_SRC} srcSet={CONTACT_HERO_SRC_SET} sizes="100vw" alt="" className="contact__hero-img" fetchPriority="high" decoding="async" />
+                <section className="contact__hero page-hero" aria-label="Contact us">
+                    <div className="contact__hero-bg page-hero__bg" aria-hidden="true">
+                        <img src={CONTACT_HERO_SRC} srcSet={CONTACT_HERO_SRC_SET} sizes="100vw" alt="" className="contact__hero-img page-hero__media" fetchPriority="high" decoding="async" />
                     </div>
-                    <div className="contact__hero-overlay" aria-hidden="true" />
-                    <motion.div className="contact__hero-content" initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: 'easeOut' }}>
-                        <div className="contact__hero-copy">
-                            <h1 className="contact__hero-title">Contact Us</h1>
-                            <p className="contact__hero-subtitle">
+                    <div className="contact__hero-overlay page-hero__overlay" aria-hidden="true" />
+                    <motion.div className="contact__hero-content page-hero__content" initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: 'easeOut' }}>
+                        <div className="contact__hero-copy page-hero__text">
+                            <h1 className="contact__hero-title page-hero__title">Contact Us</h1>
+                            <p className="contact__hero-subtitle page-hero__subtitle">
                                 We&apos;d love to hear from you. Whether you have a question, need prayer, or want to get involved — we&apos;re here to help.
                             </p>
                         </div>

@@ -1,0 +1,358 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   Page hero — the single shell every full-bleed inner-page hero uses.
+
+   Reference implementation: the About hero (`.about__hero`). Every
+   declaration below was read off the measured, shipped About hero, not
+   invented. Contract: DESIGN.md §13.
+
+   Composition, at 1280:
+     90dvh tall (560–900px), photo full-bleed, bottom-anchored.
+     Row layout — title + subtitle on the left, CTAs on the right, both
+     sitting on the same baseline, `clamp(3rem, 8vw, 5rem)` above the fold.
+   Composition, at 375:
+     Photo full-bleed, everything centred, same 2.5rem bottom inset.
+
+   Eleven routes carry these classes.
+
+   Converted to the shell (7) — each had its superseded declarations removed
+   from its own stylesheet, so this file is the only source for the shell:
+     /baptism, /new-building-project, /events, /contact, /sermons,
+     /resources, /new-believers
+
+   Already on the reference (4) — the reference and its peers; only the black
+   backing was added:
+     /about, /giving, /visit, /about/story
+
+   Routes deliberately NOT converted — they keep their own idiom and do not
+   carry these classes. Two reasons, never mixed:
+
+     Held back by direction:
+       /supernatural-bible-institute   video surface (`/sbi-hero.mp4`)
+       /kids                           LEGO-themed split
+       /youth                          campaign masthead
+       /growth-track, /next-steps      graphic-panel hero
+       /nbcfc-cares                    solid two-column split
+       /worship                        `worship-modern-hero`
+
+     Held back because there is no full-bleed photo stage to inherit:
+       /groups, /small-groups          solid two-column split with a poster
+                                       (same idiom as /nbcfc-cares)
+       /about/pastors, /locations      typographic mastheads
+       /easter                         embedded YouTube frame, no photo
+       /heartbeat-conference-promo, /promo, /survey   bespoke campaign pages
+
+   `/giving`, `/visit` and `/about/story` keep their own tuned title clamps,
+   because a photograph-driven clamp on a four-letter word reads sparse. See
+   DESIGN.md §13.4. This file supplies one shared default.
+   ───────────────────────────────────────────────────────────────────────── */
+
+/* ── Palette ──────────────────────────────────────────────────────────── */
+
+/* The hero is a photographic surface. `--text-*` (§2) are mode-aware and flip
+   to dark ink under `.light`, where they would vanish into the photograph —
+   and this surface is theme-invariant by design (DESIGN.md §13.6). It
+   therefore declares its own palette once, here, and no rule below sets a text
+   or background colour outside this block.
+
+   (The two `text-shadow` strings below stay literal. §6 owns shadows, they are
+   authored strings rather than default elevations, and they are recorded in
+   §13.4.)
+
+   Promoted from `.sermons__hero` (DESIGN.md §12.9.5), where the same values
+   were declared route-scoped. Values are unchanged and nothing was invented:
+   the family previously re-declared these numbers as literals while the named
+   originals stayed local to one route. `/sermons` now consumes this block.
+
+   Measured per route in DESIGN.md §13.9. */
+
+/* Declared on every hero root, not just the shell's. The four pre-existing
+   canonical heroes are older than the shell and are not on the `.page-hero`
+   class, so a shared declaration here is what stops each of them carrying its
+   own raw `background-color: #000`. */
+.page-hero,
+.about__hero,
+.giving__hero,
+.our-story__hero,
+.visit__hero {
+  --hero-backing: #000;
+  --hero-text: #ffffff;
+  --hero-text-secondary: rgba(255, 255, 255, 0.88);
+  --hero-text-meta: rgba(255, 255, 255, 0.55);
+  --hero-accent: #6fb0b0;
+  --hero-scrim-soft: rgba(0, 0, 0, 0.2);
+  --hero-scrim-mid: rgba(0, 0, 0, 0.5);
+  --hero-scrim-strong: rgba(0, 0, 0, 0.88);
+  --hero-scroll-text: rgba(255, 255, 255, 0.55);
+  --hero-scroll-bar: rgba(111, 176, 176, 0.6);
+  --hero-glow: rgba(69, 135, 135, 0.18);
+  --hero-glow-soft: rgba(69, 135, 135, 0.14);
+  --hero-rule: rgba(255, 255, 255, 0.12);
+  --hero-cell-rule: rgba(255, 255, 255, 0.1);
+  --hero-glass: rgba(255, 255, 255, 0.05);
+}
+
+/* ── Shell ────────────────────────────────────────────────────────────── */
+
+.page-hero {
+  position: relative;
+  height: 90vh;
+  height: 90dvh;
+  min-height: 560px;
+  max-height: 900px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 0 clamp(3rem, 8vw, 5rem);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  box-sizing: border-box;
+  /* The photo is a partial-opacity layer, so it composites over whatever is
+     behind it. Behind it is this element. Left transparent, that means the
+     *page* background — and the photo washes out to near-white in light mode,
+     where the page is #f5f5f5. A black backing makes the photographic surface
+     theme-invariant, which is the whole point of a fixed scrim. */
+  background-color: var(--hero-backing);
+}
+
+/* ── Background layer ─────────────────────────────────────────────────── */
+
+.page-hero__bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.page-hero__bg picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* The photo fill. `object-position` is deliberately NOT set here: framing is
+   per-photo art direction, and the canonical set already runs centre 10% to
+   centre 30%. Each converted page keeps its own. */
+.page-hero__media,
+.page-hero__bg > img,
+.page-hero__bg > picture > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Scrim. Three stops, darker as it falls, so white type clears 4.5:1 against
+   the brightest frame of any hero photo. Identical in both themes: the hero is
+   a photographic surface, not a themed one. */
+.page-hero__overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: linear-gradient(
+    to bottom,
+    var(--hero-scrim-soft) 0%,
+    var(--hero-scrim-mid) 50%,
+    var(--hero-scrim-strong) 100%
+  );
+}
+
+/* ── Content ──────────────────────────────────────────────────────────── */
+
+.page-hero__content {
+  position: relative;
+  z-index: 3;
+  /* Was a raw #fff. This wrapper is the shell's, and the shell's text colour is
+     `--hero-text`; leaving the literal here made the family's own palette
+     incomplete. */
+  color: var(--hero-text);
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 1.75rem;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+  text-align: center;
+}
+
+.page-hero__text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+/* ── Type ─────────────────────────────────────────────────────────────── */
+
+.page-hero__title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.85rem, 6vw, 5rem);
+  font-weight: 800;
+  margin: 0 0 1.1rem;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--hero-text);
+  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
+}
+
+/* Mode-invariant, and it has to be. `--nbcfc-primary-text` (§2) is authored
+   per mode — #6fb0b0 dark, #3a6f6f light — so using it here made one hero's
+   accent follow the theme while the surface did not, and dropped `/sermons`
+   and `/events` to 3.15:1 and 3.63:1 against the photographic backing. The
+   hero accent is `--hero-accent`, dark teal in both modes. */
+.page-hero__accent {
+  display: block;
+  color: var(--hero-accent);
+}
+
+.page-hero__subtitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(0.92rem, 2vw, 1.2rem);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--hero-text-secondary);
+  /* A measure, not a container width. Heroes without a CTA on the right
+     (Contact, Sermons) would otherwise run a 1200px line of body copy. */
+  max-width: 40rem;
+  margin: 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+/* ── Actions ──────────────────────────────────────────────────────────── */
+
+.page-hero__cta {
+  display: flex;
+  gap: 1rem;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+/* ── Reflow ───────────────────────────────────────────────────────────── */
+
+/* Single column, everything centred, same bottom inset. */
+@media (max-width: 767px) {
+  .page-hero__text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .page-hero__title,
+  .page-hero__subtitle {
+    text-align: center;
+  }
+
+  .page-hero__cta {
+    width: 100%;
+    justify-content: center;
+    align-items: stretch;
+  }
+}
+
+/* Tablets and up: row layout, nothing centred. */
+@media (min-width: 768px) {
+  .page-hero__content {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    text-align: left;
+  }
+
+  .page-hero__cta {
+    justify-content: flex-end;
+  }
+}
+
+/* The hero shortens as the viewport narrows so the first section below it
+   stays partly visible. Bottom inset is preserved at every step — a hero whose
+   text sits flush against its own bottom edge reads as broken, and the
+   pre-consolidation About sheet dropped it to 0 between 431px and 768px.
+
+   `padding-block`, not `padding`: the shorthand would reset the inline
+   safe-area insets declared on the base rule to 0. */
+@media (max-width: 768px) {
+  .page-hero {
+    height: 80vh;
+    height: 80dvh;
+    min-height: 480px;
+    padding-block: 4.5rem clamp(2.25rem, 6vw, 3rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .page-hero {
+    height: 85vh;
+    height: 85dvh;
+    min-height: 460px;
+    padding-block: 4rem clamp(2rem, 7vw, 2.5rem);
+  }
+}
+
+@media (max-width: 430px) {
+  .page-hero {
+    height: 88vh;
+    height: 88dvh;
+    min-height: 440px;
+    padding-block: 4rem 2.5rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .page-hero {
+    height: 90vh;
+    height: 90dvh;
+    min-height: 400px;
+  }
+}
+
+/* Landscape phones: a fixed 90dvh hero would eat the whole screen. */
+@media (max-height: 580px) and (orientation: landscape) {
+  .page-hero {
+    height: auto;
+    min-height: unset;
+    padding-block: 5rem 3rem;
+  }
+}
+
+/* ── Type ramp ────────────────────────────────────────────────────────── */
+
+/* The reference ramps its title *up* as the viewport narrows, so the heading
+   keeps its share of a shrinking hero. A single clamp cannot do that — at
+   375px the base term resolves to 29.6px where the reference renders 32px, and
+   at 430px 29.6px against 35.2px. These four steps are the reference's own
+   values, read off the shipped About sheet, and they reproduce it exactly:
+   32 / 35.2 / 48px at 375 / 430 / 768. Narrower queries come later so the
+   tighter step wins. */
+@media (max-width: 768px) {
+  .page-hero__title {
+    font-size: clamp(1.75rem, 7vw, 3rem);
+  }
+
+  .page-hero__subtitle {
+    font-size: clamp(0.9rem, 2.5vw, 1.08rem);
+  }
+}
+
+@media (max-width: 600px) {
+  .page-hero__title {
+    font-size: clamp(1.6rem, 8.5vw, 2.5rem);
+  }
+}
+
+@media (max-width: 430px) {
+  .page-hero__title {
+    font-size: clamp(1.5rem, 9vw, 2.2rem);
+  }
+
+  .page-hero__subtitle {
+    font-size: 0.875rem;
+  }
+}
+
+@media (max-width: 375px) {
+  .page-hero__title {
+    font-size: clamp(1.42rem, 9.5vw, 2rem);
+  }
+}

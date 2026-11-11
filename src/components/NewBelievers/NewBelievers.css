@@ -39,162 +39,37 @@
   min-width: 0;
 }
 
-/* ─── Hero ─── */
-.newbelievers__hero {
-  position: relative;
-  width: 100%;
-  min-height: clamp(360px, 58vh, 640px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  overflow: hidden;
-  margin-bottom: 0;
-}
+/* ─── Hero ───
+   Shell, scrim, content geometry and type come from src/styles/page-hero.css
+   (contract: DESIGN.md §13). What remains here is only this page's own: the
+   photo framing and the entrance transition.
 
-.newbelievers__hero-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  overflow: hidden;
-  background: #050816;
-}
+   Removed and now family defaults:
 
-.newbelievers__hero-bg picture {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
+     root    min-height clamp(360px,58vh,640px) and centred content, plus the
+             portrait `aspect-ratio: 3/4` frame, the 68–72vh caps and the 88vh
+             landscape override. All replaced by the shared 90dvh ladder.
+     bg      `background: #050816` — the shell's #000 backing owns this now.
+     scrim   two stacked gradients, replaced by the shared three-stop vertical
+             scrim. Re-measured in the §13 verification log.
+     type    clamp(2.8rem,6vw,4.5rem) on the H1 — the family default applies.
+*/
 .newbelievers__hero-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 100%;
-  object-fit: contain;
-  object-position: center center;
-  opacity: 0.9;
+  object-position: center 25%;
+  /* Family band is 0.35–0.40 (About 0.35, Giving/Visit/Events 0.40). This
+     photo sat at 0.9. */
+  opacity: 0.4;
   transform: scale(1.04);
   transition: transform 0.8s ease, opacity 0.8s ease;
 }
 
 .newbelievers--loaded .newbelievers__hero-img {
-  opacity: 0.9;
+  opacity: 0.4;
   transform: scale(1);
 }
 
-/* Mobile: portrait frame — aspect-ratio capped so 600–767px widths don't produce ~1000px heroes */
-@media (max-width: 767px) {
-  .newbelievers__hero {
-    aspect-ratio: 3 / 4;
-    width: 100%;
-    height: auto;
-    min-height: clamp(360px, 50vh, 520px);
-    max-height: min(72vh, 560px);
-  }
-
-  .newbelievers__hero-img {
-    object-fit: cover;
-    object-position: center center;
-  }
-}
-
-/* Landscape phones: keep hero to roughly one screen */
-@media (max-width: 767px) and (orientation: landscape) and (max-height: 500px) {
-  .newbelievers__hero {
-    aspect-ratio: unset;
-    min-height: 0;
-    height: min(88vh, 300px);
-    max-height: min(88vh, 300px);
-  }
-}
-
-/* Large phones near tablet breakpoint */
-@media (min-width: 600px) and (max-width: 767px) {
-  .newbelievers__hero {
-    max-height: min(68vh, 520px);
-  }
-}
-
-/*
- * Tablet/desktop: wide hero band + portrait source → cover fills edge-to-edge;
- * sides trim, faces stay centered (same 3:4 crop as mobile, c_fill not c_fit).
- */
-@media (min-width: 768px) {
-  .newbelievers__hero {
-    width: 100%;
-    aspect-ratio: unset;
-    height: clamp(440px, 60vh, 640px);
-    min-height: 440px;
-    max-height: 640px;
-    align-items: flex-end;
-    padding-bottom: clamp(3rem, 8vw, 5rem);
-  }
-
-  .newbelievers__hero-img {
-    object-fit: cover;
-    object-position: center 25%; /* shift image up so headline avoids faces */
-  }
-}
-
-@media (min-width: 1024px) {
-  .newbelievers__hero {
-    height: clamp(480px, 62vh, 680px);
-    min-height: 480px;
-    max-height: 680px;
-  }
-}
-
-@media (min-width: 768px) {
-  .newbelievers__hero-overlay {
-    background:
-      linear-gradient(
-        180deg,
-        rgba(5, 10, 24, 0.5) 0%,
-        rgba(5, 10, 24, 0.15) 24%,
-        transparent 42%
-      ),
-      linear-gradient(
-        to bottom,
-        transparent 38%,
-        rgba(0, 0, 0, 0.2) 65%,
-        rgba(5, 10, 24, 0.58) 100%
-      );
-  }
-}
-
-.newbelievers__hero-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  background:
-    linear-gradient(
-      180deg,
-      rgba(5, 10, 24, 0.72) 0%,
-      rgba(5, 10, 24, 0.28) 28%,
-      transparent 48%
-    ),
-    linear-gradient(
-      to bottom,
-      transparent 35%,
-      rgba(0, 0, 0, 0.22) 62%,
-      rgba(5, 10, 24, 0.62) 100%
-    );
-}
-
+/* Entrance only. Layout, padding and text-align are the shell's. */
 .newbelievers__hero-content {
-  position: relative;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  width: 100%;
-  max-width: 1200px;
-  padding: clamp(1.5rem, 5vw, 4rem) var(--nb-inline-pad);
-  margin: 0 auto;
-  box-sizing: border-box;
   opacity: 0;
   transform: translateY(50px);
   transition: opacity 0.8s ease, transform 0.8s ease;
@@ -205,17 +80,7 @@
   transform: translateY(0);
 }
 
-
-.newbelievers__hero-title {
-  margin: 0 0 1.1rem;
-  font-family: 'Montserrat', sans-serif;
-  font-size: clamp(2.8rem, 6vw, 4.5rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  color: #ffffff;
-  text-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
-}
+/* Height, framing and object-fit for every viewport now come from .page-hero. */
 
 
 /* ─── Sections ─── */
@@ -902,10 +767,6 @@
 }
 
 @media (max-width: 480px) {
-  .newbelievers__hero-title {
-    font-size: clamp(2rem, 8vw, 2.5rem);
-  }
-
   .newbelievers__cta {
     width: 100%;
     max-width: min(100%, 20rem);

@@ -246,8 +246,8 @@ const MotionImage = motion(Image);
 
 function EventsHero() {
   return (
-    <section className="events__hero" aria-label="Events">
-      <div className="events__hero-background">
+    <section className="events__hero page-hero" aria-label="Events">
+      <div className="events__hero-background page-hero__bg">
         <MotionImage
           src={HERO_IMAGE}
           alt=""
@@ -256,24 +256,26 @@ function EventsHero() {
           priority
           sizes="100vw"
           initial={{ scale: 1.1, opacity: 0 }}
-          animate={{ scale: 1, opacity: 0.55 }}
+          animate={{ scale: 1, opacity: 0.4 }}
           transition={{ duration: 1.2, ease: 'easeOut' }}
         />
-        <div className="events__hero-overlay" />
+        <div className="events__hero-overlay page-hero__overlay" />
       </div>
       <motion.div
-        className="events__hero-content"
+        className="events__hero-content page-hero__content"
         initial={heroContentTransition.initial}
         animate={heroContentTransition.animate}
         transition={heroContentTransition.transition}
       >
-        <h1 className="events__hero-title">
-          What&rsquo;s Happening <span>at NBCFC</span>
-        </h1>
-        <p className="events__hero-subtitle">
-          Discover upcoming events and gatherings at NBCFC where we come together to grow in faith and community.
-        </p>
-        <div className="events__hero-meta">
+        <div className="page-hero__text">
+          <h1 className="events__hero-title page-hero__title">
+            What&rsquo;s Happening <span className="page-hero__accent">at NBCFC</span>
+          </h1>
+          <p className="events__hero-subtitle page-hero__subtitle">
+            Discover upcoming events and gatherings at NBCFC where we come together to grow in faith and community.
+          </p>
+        </div>
+        <div className="events__hero-meta page-hero__cta">
           <span className="events__hero-meta-chip">
             <CalendarIcon />
             Sundays · 8:30 AM · 10:30 AM · 5:00 PM

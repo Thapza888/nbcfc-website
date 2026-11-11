@@ -508,8 +508,8 @@
 
 /* Hero background: photo + brand tinted overlay */
 .hero-background {
-  --hero-logo: radial-gradient(circle at 50% 35%, rgba(69, 135, 135, 0.45), rgba(93, 156, 126, 0.12) 55%, transparent 85%);
-  --hero-photo: url('https://res.cloudinary.com/dzqygyvhx/image/upload/v1773322326/535012169_1146985320787532_1015738963257027618_n_rs9mqv.jpg');
+  --next-steps-logo: radial-gradient(circle at 50% 35%, rgba(69, 135, 135, 0.45), rgba(93, 156, 126, 0.12) 55%, transparent 85%);
+  --next-steps-photo: url('https://res.cloudinary.com/dzqygyvhx/image/upload/v1773322326/535012169_1146985320787532_1015738963257027618_n_rs9mqv.jpg');
   position: absolute;
   top: 0;
   left: 0;
@@ -517,7 +517,7 @@
   height: 100%;
   z-index: 1;
   background-color: #1f1f1f;
-  background-image: var(--hero-logo), var(--hero-photo);
+  background-image: var(--next-steps-logo), var(--next-steps-photo);
   background-size: 14rem, cover;
   /* first position = logo overlay (static), second = photo (parallax via CSS custom prop) */
   background-position: center 20%, center calc(55% + var(--hero-parallax, 0px));
@@ -534,7 +534,7 @@
   right: 8%;
   width: 8rem;
   height: 8rem;
-  background-image: var(--hero-logo);
+  background-image: var(--next-steps-logo);
   background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
@@ -4527,7 +4527,7 @@ html {
 
 .light .hero-background {
   background-color: transparent;
-  --hero-logo: radial-gradient(circle at 50% 35%, rgba(69, 135, 135, 0.35), rgba(93, 156, 126, 0.1) 55%, transparent 80%);
+  --next-steps-logo: radial-gradient(circle at 50% 35%, rgba(69, 135, 135, 0.35), rgba(93, 156, 126, 0.1) 55%, transparent 80%);
   filter: drop-shadow(0 0 1.5rem rgba(90, 160, 146, 0.25)) drop-shadow(0 0 3rem rgba(90, 160, 146, 0.12));
 }
 

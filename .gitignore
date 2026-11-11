@@ -65,3 +65,18 @@ docs/verification/contrast/*-plate-*.png
 # machine-generated Lighthouse JSON (6MB, one file per route). Regenerate with
 # scripts/lh-a11y-batch.sh; only the summary belongs in the commit message.
 docs/verification/lh/
+
+# Hero-capture scratch. The rounds that a DESIGN.md table does NOT cite are
+# intermediate work — early contrast plates (plate2/3/4), pre-consolidation
+# frames (before_*), rendered-state frames (after*/final*/light*/audit*) — and
+# together they are ~90MB of PNG. The four families below are the ones §13.9
+# cites by name as evidence, so those are kept and this is a cost decision
+# about the rest, not a claim that they were never taken. Unlike
+# docs/verification/contrast/, there is no companion node JSON for these
+# plates: no script reproduces them, so the cited subset is the only pixel
+# evidence that exists and is therefore committed.
+docs/verification/heroes/*.png
+!docs/verification/heroes/plate5-*.png
+!docs/verification/heroes/plate5light-*.png
+!docs/verification/heroes/plate6*.png
+!docs/verification/heroes/lcp-*.png

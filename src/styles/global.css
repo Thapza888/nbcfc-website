@@ -8,6 +8,11 @@
 /* Import NBCFC Sass styles */
 @import './nbcfc.scss';
 
+/* Canonical page-hero shell. Loaded after nbcfc.scss so it wins where the two
+   ever meet; the per-page hero declarations it replaces are removed in the
+   same pass, so in practice nothing competes. */
+@import './page-hero.css';
+
 * {
   box-sizing: border-box;
 }

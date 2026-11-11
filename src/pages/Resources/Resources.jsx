@@ -361,34 +361,40 @@ export default function Resources() {
   const content = (
     <div className="resources-page">
 
-      {/* ═══ HERO ═══ */}
-      <section className="res-hero">
-        {/* Optimised poster behind the video — this is what reduced-motion
-            users see, since the video is hidden under that preference. */}
-        <NextImage
-          src={HERO_BG}
-          alt=""
-          fill
-          priority
-          sizes="100vw"
-          className="res-hero__img"
-          aria-hidden="true"
-        />
-        <video
-          className="res-hero__video"
-          src="/res-hero.mp4"
-          poster="/res-hero-poster.jpg"
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
-          aria-hidden="true"
-        />
-        <div className="res-hero__shade" aria-hidden="true" />
-        <div className="res-hero__cell">
-          <h1 className="res-hero__title">Resources</h1>
-          <p className="res-hero__sub">Tools, guides, and content to help you grow in your faith and navigate your journey with Christ.</p>
+      {/* ═══ HERO ═══
+          Shell from src/styles/page-hero.css. The poster and the video share a
+          single layer and the layer carries the 0.40 opacity — see the CSS
+          comment: at 0.40 apiece the video can no longer cover the poster and
+          the two frames blend into a visible double exposure. */}
+      <section className="res-hero page-hero">
+        <div className="res-hero__layer page-hero__bg" aria-hidden="true">
+          {/* Optimised poster behind the video — this is what reduced-motion
+              users see, since the video is hidden under that preference. */}
+          <NextImage
+            src={HERO_BG}
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="res-hero__img"
+          />
+          <video
+            className="res-hero__video"
+            src="/res-hero.mp4"
+            poster="/res-hero-poster.jpg"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="auto"
+          />
+        </div>
+        <div className="res-hero__shade page-hero__overlay" aria-hidden="true" />
+        <div className="res-hero__cell page-hero__content">
+          <div className="page-hero__text">
+            <h1 className="res-hero__title page-hero__title">Resources</h1>
+            <p className="res-hero__sub page-hero__subtitle">Tools, guides, and content to help you grow in your faith and navigate your journey with Christ.</p>
+          </div>
         </div>
       </section>
 

@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { trackEvent, AnalyticsEvents } from '../../lib/analytics';
+import { cldHeroSrc, cldSrcSet, cldImage } from '../../lib/hero-image';
 import ExperienceSurveyModal from './ExperienceSurveyModal';
 import LiveStreamPlayer from '../../components/LiveStreamPlayer/LiveStreamPlayer';
 import './Visit.css';
@@ -41,6 +42,13 @@ const MAPS_URL =
 
 const HERO_IMAGE =
   'https://res.cloudinary.com/dzqygyvhx/image/upload/v1773058601/621462179_1276431744509555_6468373231994034278_n_vi5caw.jpg';
+
+/* Hero + journey photographs shipped as raw delivery URLs: the hero at 625 KB
+   and five journey images at 457–600 KB each, roughly 3 MB of the page. The
+   helper rewrites them to transformed responsive URLs. */
+const HERO_SRC = cldHeroSrc(HERO_IMAGE);
+const HERO_SRC_SET = cldSrcSet(HERO_IMAGE);
+const JOURNEY_WIDTHS = [320, 480, 640, 960];
 
 const WHAT_TO_EXPECT = [
   {
@@ -300,7 +308,11 @@ function Visit() {
         <section className="visit__hero" aria-label="Plan your visit">
           <div className="visit__hero-bg" aria-hidden="true">
             <motion.img
-              src={HERO_IMAGE}
+              src={HERO_SRC}
+              srcSet={HERO_SRC_SET}
+              sizes="100vw"
+              fetchPriority="high"
+              decoding="async"
               alt=""
               className="visit__hero-img"
               initial={{ scale: 1.08, opacity: 0 }}
@@ -429,7 +441,14 @@ function Visit() {
                   transition={{ duration: 0.55, delay: index * 0.07, ease: 'easeOut' }}
                 >
                   <div className="visit__journey-media">
-                    <img src={step.image} alt={step.imageAlt} loading="lazy" />
+                    <img
+                      src={cldImage(step.image, 640)}
+                      srcSet={cldSrcSet(step.image, JOURNEY_WIDTHS)}
+                      sizes="(max-width: 900px) 100vw, 480px"
+                      alt={step.imageAlt}
+                      loading="lazy"
+                      decoding="async"
+                    />
                   </div>
                   <div className="visit__journey-content">
                     <div className="visit__journey-step-label">

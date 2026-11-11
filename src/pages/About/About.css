@@ -196,6 +196,12 @@
   padding-left: env(safe-area-inset-left);
   padding-right: env(safe-area-inset-right);
   box-sizing: border-box;
+  /* The photo sits at 0.35 opacity, so it composites over whatever is behind
+     it — this element. Left transparent that means the page background, and in
+     light mode (#f5f5f5) the whole hero washes out. `--hero-backing` keeps the
+     photographic surface identical in both themes; it is declared with the
+     rest of the hero palette in src/styles/page-hero.css. */
+  background-color: var(--hero-backing);
 }
 
 .about__hero-background {
@@ -282,12 +288,18 @@
   margin: 0 0 1.1rem;
   line-height: 1.1;
   letter-spacing: -0.02em;
-  color: #fff;
+  color: var(--hero-text);
   text-shadow: 0 4px 24px rgba(0, 0, 0, 0.4);
 }
 
+/* `--hero-accent`, not `--nbcfc-primary-text`. §2 authors the latter per mode
+   (#6fb0b0 dark / #3a6f6f light), so on a surface §13.6 declares
+   theme-invariant it made this accent the one element on the reference hero
+   that followed the theme — measured 3.47:1 in light against 8.02:1 in dark,
+   on identical pixels. This is the third and last accent rule in the family;
+   all three now read the same token. */
 .about__title-accent {
-  color: var(--nbcfc-primary-text);
+  color: var(--hero-accent);
   display: block;
 }
 
@@ -295,7 +307,7 @@
   font-family: 'Poppins', sans-serif;
   font-size: clamp(0.92rem, 2vw, 1.2rem);
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.88);
+  color: var(--hero-text-secondary);
   margin: 0;
   text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
 }

@@ -30,48 +30,13 @@
    HERO — mobile-first, content-anchored
    DESIGN.md §12.9
    ===================================== */
+/* The §12.9.5 palette block used to sit here, route-scoped. It is now declared
+   once on `.page-hero` in `src/styles/page-hero.css`, so the family stops
+   re-declaring the same numbers as literals and `/sermons` consumes the shared
+   block instead of owning a private copy. Values are unchanged. */
 .sermons__hero {
-  /* ── Hero palette — mode-invariant (photographic surface, §12.9.5) ──
-     Fixed pixels under a fixed photo. The mode-aware `--text-*` tokens flip
-     to dark ink in `.light` and would vanish against the image, so this
-     surface declares its own palette once — the same reasoned exception §2
-     grants the homepage poster surface. Every value is listed with its role
-     and measured contrast in DESIGN.md §12.9.5. No raw colour is used below
-     this block. */
-  --hero-text: #ffffff;
-  --hero-text-secondary: rgba(255, 255, 255, 0.72);
-  --hero-text-meta: rgba(255, 255, 255, 0.55);
-  --hero-scroll-text: rgba(255, 255, 255, 0.55);
-  --hero-accent: #6fb0b0;
-  --hero-scroll-bar: rgba(111, 176, 176, 0.6);
-  --hero-scrim-soft: rgba(0, 0, 0, 0.2);
-  --hero-scrim-mid: rgba(0, 0, 0, 0.5);
-  --hero-scrim-strong: rgba(0, 0, 0, 0.88);
-  --hero-glow: rgba(69, 135, 135, 0.18);
-  --hero-glow-soft: rgba(69, 135, 135, 0.14);
-  --hero-rule: rgba(255, 255, 255, 0.12);
-  --hero-cell-rule: rgba(255, 255, 255, 0.1);
-  --hero-glass: rgba(255, 255, 255, 0.05);
-
   position: relative;
-  display: grid;
-  align-content: end;
   overflow: hidden;
-  /* vh first for older engines; min() replaces the old fixed height +
-     min-height 560px + max-height 900px, which forced a 560px hero onto a
-     375px-tall landscape phone. svh keeps the box stable while the iOS URL
-     bar slides. Content still wins: there is no height, so a short viewport
-     grows the hero to fit. */
-  min-height: min(88vh, 52rem);
-  min-height: min(88svh, 52rem);
-  padding-block: clamp(1rem, 4vw, 2rem) clamp(2.5rem, 6vw, 5rem);
-  box-sizing: border-box;
-}
-
-.sermons__hero-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
 }
 
 .sermons__hero-bg-img {
@@ -79,7 +44,11 @@
   height: 100%;
   object-fit: cover;
   object-position: center 25%;
-  filter: brightness(0.35) saturate(1.2);
+  /* Was `filter: brightness(0.35) saturate(1.2)` — the same darkening achieved
+     by a different mechanism, which made this the one hero a future reader
+     would have to reverse-engineer. Family treatment is opacity over the
+     shell's black backing, which composites identically. */
+  opacity: 0.4;
 }
 
 /* Gradient overlay — bottom-heavy, so the copy sits on the darkest stop */
@@ -113,58 +82,6 @@
   width: clamp(220px, 32vw, 400px);
   height: clamp(220px, 32vw, 400px);
   background: radial-gradient(circle, var(--hero-glow-soft) 0%, transparent 70%);
-}
-
-/* Content block — the container measure exactly: 1200px / 1.5rem (§12.2) */
-.sermons__hero-body {
-  position: relative;
-  z-index: 2;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(1.5rem, 4vw, 2.5rem);
-  align-content: end;
-  width: 100%;
-  max-width: 1200px;
-  margin-inline: auto;
-  padding-inline: 1.5rem;
-  box-sizing: border-box;
-  text-align: left;
-}
-
-.sermons__hero-text {
-  min-width: 0;
-}
-
-.sermons__hero-title {
-  font-family: 'Montserrat', sans-serif;
-  /* 31px at 375 → 64px at 1280 → 68px capped. A vw+rem ramp: 6vw alone gave
-     22.5px on a 375 phone. */
-  font-size: clamp(1.75rem, 3.6vw + 1.1rem, 4.25rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-  color: var(--hero-text);
-  margin: 0 0 1rem;
-  text-wrap: balance;
-}
-
-.sermons__hero-title-accent {
-  color: var(--hero-accent);
-  display: block;
-}
-
-.sermons__hero-subtitle {
-  font-family: 'Poppins', sans-serif;
-  font-size: clamp(0.9375rem, 0.35vw + 0.85rem, 1.125rem);
-  font-weight: 400;
-  line-height: 1.6;
-  letter-spacing: 0;
-  color: var(--hero-text-secondary);
-  /* 46ch: deliberately under §3's 60–75ch body range. At ≥1280 the subtitle
-     sits beside the stats cell and must not run under it. */
-  max-width: 46ch;
-  margin: 0;
-  text-wrap: pretty;
 }
 
 /* Stats strip — two cells at every width, never a vertical stack */
@@ -251,42 +168,10 @@
   50% { transform: translateX(-50%) translateY(6px); opacity: 1; }
 }
 
-/* ≥1280: text lower-left, stats lower-right — the composition's asymmetry made
-   load-bearing instead of accidental. The split waits for 1280 because at 1024
-   it left the text column 516px and broke the H1 into three lines. */
-@media (min-width: 1280px) {
-  .sermons__hero-body {
-    grid-template-columns: minmax(0, 1fr) auto;
-    align-items: end;
-    gap: clamp(2rem, 4vw, 3rem);
-  }
-}
-
-/* Short viewports (landscape phones, split-screen). The width-based ramp reads
-   the 640px width and sets 40px type in a 375px-tall frame, which pushed the
-   stats 83px below the fold. Height, not width, is the constraint here. */
-@media (max-height: 26rem) {
-  .sermons__hero {
-    /* 88svh of a 375px frame still overran the fold once the header's 61px is
-       added. 74svh lands the whole hero inside a landscape phone. */
-    min-height: min(74vh, 52rem);
-    min-height: min(74svh, 52rem);
-    padding-block: clamp(0.75rem, 2vw, 1.25rem) clamp(1.25rem, 4vw, 2rem);
-  }
-
-  .sermons__hero-body {
-    gap: 1rem;
-  }
-
-  .sermons__hero-title {
-    font-size: clamp(1.6rem, 2.2vw + 1rem, 2.4rem);
-    margin-bottom: 0.5rem;
-  }
-
-  .sermons__hero-subtitle {
-    font-size: 0.9375rem;
-  }
-}
+/* The ≥1280 two-column split and the short-viewport ramp that used to live
+   here are both owned by .page-hero / .page-hero__content now — the hero shell
+   already places text left and the stats panel right, bottom-aligned, at every
+   breakpoint. Keeping a second copy here is what let the shells drift apart. */
 
 /* =====================================
    SECTION HEADER

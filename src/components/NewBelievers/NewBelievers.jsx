@@ -110,8 +110,8 @@ export default function NewBelievers() {
   return (
     <div className={`newbelievers${isPageReady ? ' newbelievers--loaded' : ''}`}>
       <div className="newbelievers__main">
-      <section className="newbelievers__hero" aria-labelledby="newbelievers-hero-title">
-        <div className="newbelievers__hero-bg" aria-hidden="true">
+      <section className="newbelievers__hero page-hero" aria-labelledby="newbelievers-hero-title">
+        <div className="newbelievers__hero-bg page-hero__bg" aria-hidden="true">
           <picture>
             <source media="(min-width: 1024px)" srcSet={NEW_BELIEVERS_HERO.desktop} />
             <source media="(min-width: 768px)" srcSet={NEW_BELIEVERS_HERO.tablet} />
@@ -123,11 +123,13 @@ export default function NewBelievers() {
             />
           </picture>
         </div>
-        <div className="newbelievers__hero-overlay" aria-hidden="true" />
-        <div className="newbelievers__hero-content">
-          <h1 id="newbelievers-hero-title" className="newbelievers__hero-title">
-            New Believers
-          </h1>
+        <div className="newbelievers__hero-overlay page-hero__overlay" aria-hidden="true" />
+        <div className="newbelievers__hero-content page-hero__content">
+          <div className="page-hero__text">
+            <h1 id="newbelievers-hero-title" className="newbelievers__hero-title page-hero__title">
+              New Believers
+            </h1>
+          </div>
         </div>
       </section>
 

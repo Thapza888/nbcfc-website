@@ -3,7 +3,16 @@
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { staggerContainer } from '../../components/Animations/Animations';
+import { cldHeroSrc, cldSrcSet } from '../../lib/hero-image';
 import './About.css';
+
+/* The hero shipped as a raw Cloudinary URL, which returns the upload at full
+   size — 3667 KB, and the single cause of this route's 22.7s simulated LCP.
+   The same asset at w_1920 is 258 KB and at w_1024 91 KB. */
+const ABOUT_HERO_IMAGE =
+  'https://res.cloudinary.com/dzqygyvhx/image/upload/v1751467275/1E6A4271_m6kodl.webp';
+const ABOUT_HERO_SRC = cldHeroSrc(ABOUT_HERO_IMAGE);
+const ABOUT_HERO_SRC_SET = cldSrcSet(ABOUT_HERO_IMAGE);
 
 /* ── local animation variants (transition correctly nested inside animate) ── */
 const fadeUp = {
@@ -154,7 +163,11 @@ export default function About() {
       <section className="about__hero">
         <div className="about__hero-background">
           <motion.img
-            src="https://res.cloudinary.com/dzqygyvhx/image/upload/v1751467275/1E6A4271_m6kodl.webp"
+            src={ABOUT_HERO_SRC}
+            srcSet={ABOUT_HERO_SRC_SET}
+            sizes="100vw"
+            fetchPriority="high"
+            decoding="async"
             alt=""
             className="about__hero-image"
             aria-hidden="true"

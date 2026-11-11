@@ -26,7 +26,14 @@ const PledgeSection = dynamic(() => import('../../components/Pledge/PledgeSectio
 });
 
 const HERO_IMAGE =
-  'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/a190e651-a807-4341-8189-a4e57db41cd1/NBCFC_Renders_33.webp?content-type=image%2Fwebp';
+  'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/a190e651-a807-4341-8189-a4e57db41cd1/NBCFC_Renders_33.webp?content-type=image%2Fwebp&format=1500w';
+
+/* Squarespace's CDN derives width variants from `format=<N>w`, and only at
+   certain steps: measured from the origin, no parameter returns 499,290 B,
+   `format=1600w` also returns 499,290 B (inert), while 1500w / 1400w / 1200w
+   all return 192,890 B and 1000w returns 91,942 B. 1500w is the widest step
+   that actually derives. This is a CSS background-image, so no srcSet is
+   available — a single capped width is the honest ceiling here. */
 
 const VISION_IMAGES = [
   {
@@ -93,28 +100,30 @@ const NewBuilding = () => {
 
   return (
     <div className={`building${isPageReady ? ' building--loaded' : ''}`}>
-      <section className="building__hero" aria-label="New Building Project">
+      <section className="building__hero page-hero" aria-label="New Building Project">
         <div
-          className="building__hero-bg"
+          className="building__hero-bg page-hero__bg"
           style={{ backgroundImage: `url("${HERO_IMAGE}")` }}
           aria-hidden="true"
-        >
-          <div className="building__hero-overlay" aria-hidden="true" />
-        </div>
+        />
+
+        {/* The scrim sits outside the background layer so the photo can be
+            dimmed to the house 0.40 without dimming the scrim with it. */}
+        <div className="building__hero-overlay page-hero__overlay" aria-hidden="true" />
 
         <motion.div
-          className="building__hero-content"
+          className="building__hero-content page-hero__content"
           initial={heroContentTransition.initial}
           animate={heroContentTransition.animate}
           transition={heroContentTransition.transition}
         >
-          <div className="building__hero-text">
-            <h1 className="building__hero-title">LEGACY PROJECT</h1>
-            <p className="building__hero-subtitle">
+          <div className="building__hero-text page-hero__text">
+            <h1 className="building__hero-title page-hero__title">Legacy Project</h1>
+            <p className="building__hero-subtitle page-hero__subtitle">
               We’re building for the next generation. Partner with us to create a lasting home for our church family and community.
             </p>
           </div>
-          <div className="building__hero-cta">
+          <div className="building__hero-cta page-hero__cta">
             <a className="building__btn building__btn--primary" href="#give">
               Give to the Project
             </a>

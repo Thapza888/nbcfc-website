@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { useAnalytics } from '../../hooks/useAnalytics';
 import { trackEvent, AnalyticsEvents } from '../../lib/analytics';
+import { cldHeroSrc, cldSrcSet } from '../../lib/hero-image';
 import './Giving.css';
 
 const fadeUp = {
@@ -22,6 +23,10 @@ const PAYFAST_NOTIFY_URL = 'https://nbcfc.co.za/api/payfast/notify';
 
 const HERO_IMAGE =
   'https://res.cloudinary.com/dzqygyvhx/image/upload/v1780559205/1E6A7406_vll1dv.jpg';
+
+/* Raw delivery URL before this: 657 KB at upload size. w_1920 is ~250 KB. */
+const HERO_SRC = cldHeroSrc(HERO_IMAGE);
+const HERO_SRC_SET = cldSrcSet(HERO_IMAGE);
 
 const BANKING = {
   bank: 'FNB',
@@ -145,7 +150,11 @@ function Giving() {
         <section className="giving__hero" aria-label="Give">
           <div className="giving__hero-bg" aria-hidden="true">
             <motion.img
-              src={HERO_IMAGE}
+              src={HERO_SRC}
+              srcSet={HERO_SRC_SET}
+              sizes="100vw"
+              fetchPriority="high"
+              decoding="async"
               alt=""
               className="giving__hero-img"
               initial={{ scale: 1.08, opacity: 0 }}

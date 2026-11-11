@@ -54,8 +54,8 @@ function Sermons() {
     <div className="sermons">
 
       {/* ══════════════ HERO ══════════════ */}
-      <section className="sermons__hero" aria-label="Sermons hero">
-        <div className="sermons__hero-bg">
+      <section className="sermons__hero page-hero" aria-label="Sermons hero">
+        <div className="sermons__hero-bg page-hero__bg">
           <Image
             src="https://res.cloudinary.com/dzqygyvhx/image/upload/v1771505821/608538939_1257790976373632_2075495197447707153_n_useuty.jpg"
             alt=""
@@ -71,18 +71,18 @@ function Sermons() {
         <div className="sermons__hero-glow sermons__hero-glow--right" aria-hidden="true" />
 
         <motion.div
-          className="sermons__hero-body"
+          className="sermons__hero-body page-hero__content"
           initial={reduceMotion ? false : heroContentTransition.initial}
           animate={heroContentTransition.animate}
           transition={heroContentTransition.transition}
         >
-          <div className="sermons__hero-text">
-            <h1 className="sermons__hero-title">
+          <div className="sermons__hero-text page-hero__text">
+            <h1 className="sermons__hero-title page-hero__title">
               Powerful Teaching
-              <span className="sermons__hero-title-accent"> Every Week</span>
+              <span className="sermons__hero-title-accent page-hero__accent"> Every Week</span>
             </h1>
 
-            <p className="sermons__hero-subtitle">
+            <p className="sermons__hero-subtitle page-hero__subtitle">
               Discover messages that will transform your life, deepen your faith,
               and activate the supernatural power of God in you from our Sunday services.
             </p>

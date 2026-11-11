@@ -2169,16 +2169,24 @@ the homepage poster surface. It is the hero's answer to G1 check 2 ("every colou
 has a semantic name and a role"), and it scopes the §12 preamble line "no fixed
 palette" to everything **except** this declared block.
 
-Declared on `.sermons__hero` in `Sermons.css`. No rule in the hero block below
-that declaration uses a raw colour.
+Originally declared on `.sermons__hero` in `Sermons.css`. No rule in the hero
+block below that declaration uses a raw colour.
+
+> **Moved by §13.** The block is now declared on every hero root in
+> `src/styles/page-hero.css`. The family surface is wider than one route and was
+> otherwise re-declaring these same numbers as un-named literals, which is the
+> defect §12.9.5 exists to prevent. Values are unchanged except the two noted
+> under the table. `/sermons` now consumes the shared block instead of owning a
+> private copy.
 
 | Token | Value | Role | Measured |
 |---|---|---|---|
+| `--hero-backing` | `#000` | the surface behind the photo; keeps the partial-opacity photo theme-invariant | n/a |
 | `--hero-text` | `#ffffff` | H1 | 20.4:1 |
-| `--hero-text-secondary` | `rgba(255,255,255,0.72)` | subtitle | 10.5:1 |
+| `--hero-text-secondary` | `rgba(255,255,255,0.88)` | subtitle | 14.39:1 (§13.9) |
 | `--hero-text-meta` | `rgba(255,255,255,0.55)` | stat label | 6.2:1 |
-| `--hero-accent` | `#6fb0b0` | H1 accent line, stat number | 8.3 / 7.7:1 |
-| `--hero-scroll-text` | `rgba(255,255,255,0.4)` | scroll-hint label (decorative, `aria-hidden`) | n/a |
+| `--hero-accent` | `#6fb0b0` | H1 accent line, stat number | 7.28–8.48:1 (§13.9) |
+| `--hero-scroll-text` | `rgba(255,255,255,0.55)` | scroll-hint label (decorative, `aria-hidden`) | n/a |
 | `--hero-scroll-bar` | `rgba(111,176,176,0.6)` | scroll-hint tick | n/a |
 | `--hero-scrim-soft` | `rgba(0,0,0,0.2)` | gradient top stop | n/a |
 | `--hero-scrim-mid` | `rgba(0,0,0,0.5)` | gradient mid stop | n/a |
@@ -2189,9 +2197,25 @@ that declaration uses a raw colour.
 | `--hero-cell-rule` | `rgba(255,255,255,0.1)` | divider between the two stat cells | 3:1 non-text |
 | `--hero-glass` | `rgba(255,255,255,0.05)` | stats-strip fill | n/a |
 
+**Two values were corrected when the block moved, so that one role reads one way:**
+
+- `--hero-text-secondary` was recorded as `rgba(255,255,255,0.72)` at 10.5:1 and
+  was consumed by nothing. Once §13 joined this hero to the family shell, the
+  shipped subtitle became `.page-hero__subtitle` at `0.88`, measured **14.39:1**
+  at 375. The token now carries the value that actually renders, and the family
+  consumes it.
+- `--hero-scroll-text` was recorded as `0.4`; the shipped declaration was
+  `0.55`. The table now matches the code.
+
+`--hero-backing` is new and is the one addition: the §13 black backing had no
+name. Everything else in this table existed and was carried over unchanged.
+
 The glows and scrim are `--nbcfc-primary`-family values used **decoratively** —
-that token's §2 role. The accent is the *text* teal. Radius uses `--radius-card`
-(16px, §5 ladder), replacing the off-ladder `18px` the validator flagged.
+that token's §2 role. The accent is the *text* teal and is **mode-invariant**:
+`--nbcfc-primary-text` (§2) is authored per mode (`#6fb0b0` dark / `#3a6f6f`
+light) and must never be used as hero text — see §13.4. Radius uses
+`--radius-card` (16px, §5 ladder), replacing the off-ladder `18px` the validator
+flagged.
 
 #### 12.9.6 Validation log — G1
 
@@ -2200,4 +2224,1085 @@ that token's §2 role. The accent is the *text* teal. Radius uses `--radius-card
 | 1 | **BLOCK — 11/15** | Checks 2, 5, 6, 15 failed. Defects: `--nbcfc-primary` used as text; H1 accent unmeasured; type rows missing weight/tracking/line-height; undeclared hex and raw colours; ambiguous token value (`#6bbea2` fallback ≠ `#458787`); off-ladder 18px radius; `caption` mislabel; §12.2 ↔ §12.9.1 padding conflict; fixed palette vs §12 "no fixed palette". |
 | 2 | **PASS — 15/15**, zero remaining defects | Every repair verified against source: accent `#6fb0b0` via `--hero-accent` (no `--nbcfc-primary`-as-text in the hero); 14 palette tokens = 14 declarations, raw colour only inside that block; §12.9.3 seven columns × five rows matching CSS to the digit; `padding-inline: 1.5rem` = container 24px; `--radius-card`; stats `width: 420px; max-width: 100%`; `SermonPlayerModal.jsx` deleted with zero `player-backdrop` / `player-modal` matches. Contrast re-derived independently and held (accent 8.24, stat number 7.72). |
 
-**G1 is signed** on the round-2 PASS. §12.9 is the controlling hero contract.
+**G1 is signed** on the round-2 PASS, for the Sermons hero as it stood before consolidation.
+
+**Superseded by §13.** §12.9.5's palette block no longer lives on `.sermons__hero`; it was promoted to the shared family in `src/styles/page-hero.css` when that hero joined the shell, because §13's surface is wider and was re-declaring the same numbers as raw literals. §12.9.5 below is retained as the **record of the values and their first measurement**, with the promotion noted in place. §12.9's shell and type declarations are likewise superseded by §13.
+
+What §12.9 still owns outright, because nothing else uses it: the **stats strip** (`--hero-glass`, `--hero-rule`, `--hero-cell-rule`), the two **decorative glows**, and the **scroll hint** (`--hero-scroll-text`, `--hero-scroll-bar`). Those tokens are still consumed only by `.sermons__hero*` rules.
+
+---
+
+## 13. Page Hero — the shared inner-page shell
+
+**Status: implemented, visually verified, contrast measured on painted pixels across all 11 routes in both themes. G1 was BLOCKed at 13/15 in round 1 and the causes were fixed; the round-2 verdict is recorded in §13.10.**
+
+### 13.1 The problem, measured
+
+Every inner page had grown its own hero. Measured on the live build at 1280×900 before consolidation:
+
+| Route | Hero class | Height | H1 | Typeface |
+|---|---|---|---|---|
+| `/easter` | `easter-hero` | 100% | 72px | Montserrat |
+| `/nbcfc-cares` | `nbcfc-cares__hero` | 92% | 68px | Montserrat |
+| `/about` | `about__hero` | **90%** | **77px** | Montserrat 800 |
+| `/giving` | `giving__hero` | 90% | 64px | Montserrat |
+| `/visit` | `visit__hero` | 90% | 72px | Montserrat |
+| `/about/story` | `our-story__hero` | 90% | 72px | Montserrat |
+| `/resources` | `res-hero` | 90% | 64px | Montserrat **900** |
+| `/supernatural-bible-institute` | `sbi__hero` | 90% | 56px | Soccer League College |
+| `/sermons` | `sermons__hero` | 88% | 64px | Montserrat |
+| `/youth` | `youth-418__hero` | 88% | **144px** | Outfit |
+| `/groups` | `groups__hero` | 86% | 77px | **Poppins** |
+| `/baptism` | `baptism__hero` | 82% | 56px | Montserrat |
+| `/new-building-project` | `building__hero` | 70% | 72px | **Oswald** |
+| `/events` | `events__hero` | 69% | 64px | Montserrat |
+| `/kids` | `kids-hero-section` | 59% | 88px | LegoThick |
+| `/locations` | `locations__hero` | 54% | **32px** | Montserrat |
+| `/contact` | `contact__hero` | **52%** | 58px | Montserrat |
+
+Heights ran 47%–100%. Titles ran 32px–144px across six typefaces. `NewBuilding` set its title in all-caps Oswald; `Groups` in Poppins; `Resources` at weight 900 with `-0.03em` tracking.
+
+They were also **three different idioms**, not one design with drift:
+
+1. **Full-bleed photo stage, text bottom-left** — About, Giving, OurStory, Visit, SBI, Resources, Contact.
+2. **Photo stage, divergent geometry** — Baptism, NewBuilding, Groups, Events, Sermons, NextSteps, Easter, Youth.
+3. **No full-bleed photo** — nbcfc-cares (solid split), Groups (solid split), Pastors and Locations (typographic mastheads), Kids (LEGO theme).
+
+Idiom 3 cannot inherit a shell that assumes a background photo. Converting it is a design decision, not a normalisation, so those routes are out of scope by construction and the reason is recorded per route in §13.7.
+
+### 13.2 The shell — single source of truth
+
+`src/styles/page-hero.css`, imported from `src/styles/global.css` immediately after `nbcfc.scss`. Class contract:
+
+| Class | Role |
+|---|---|
+| `.page-hero` | the frame — height ladder, bottom-anchored flex, black backing |
+| `.page-hero__bg` | absolute background container (`inset: 0`, `z-index: 1`) |
+| `.page-hero__media` | the photo/video fill. `object-fit: cover`; **no** `object-position` |
+| `.page-hero__overlay` | the scrim (`z-index: 2`) |
+| `.page-hero__content` | the content row (`z-index: 3`) |
+| `.page-hero__text` | `flex: 1 1 auto; min-width: 0` — the copy column |
+| `.page-hero__title` | H1 |
+| `.page-hero__accent` | the contrasting second line, `display: block` |
+| `.page-hero__subtitle` | body copy |
+| `.page-hero__cta` | the action group |
+
+Frame, read off the shipped About hero — every value below is a copy, not an invention:
+
+```css
+.page-hero {
+  position: relative;
+  height: 90vh; height: 90dvh;
+  min-height: 560px; max-height: 900px;
+  display: flex; align-items: flex-end; justify-content: center;
+  overflow: hidden;
+  padding: 0 0 clamp(3rem, 8vw, 5rem);
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  box-sizing: border-box;
+  background-color: var(--hero-backing);
+}
+```
+
+#### 13.2.1 Palette
+
+The hero is a photographic surface, so `--text-*` (§2) cannot be used on it:
+those tokens flip to dark ink under `.light` and would vanish into the photo.
+The surface declares its own palette — the same reasoned exception §2 grants the
+homepage poster surface, and the same block §12.9.5 declared route-scoped. It is
+declared here so one role has one value across all eleven routes.
+
+| Token | Value | Role |
+|---|---|---|
+| `--hero-backing` | `#000` | the surface behind the photo; makes a partial-opacity photo theme-invariant |
+| `--hero-text` | `#ffffff` | H1, and the content wrapper's inherited colour |
+| `--hero-text-secondary` | `rgba(255,255,255,0.88)` | subtitle |
+| `--hero-text-meta` | `rgba(255,255,255,0.55)` | stat label (`/sermons`) |
+| `--hero-accent` | `#6fb0b0` | H1 accent line, stat number |
+| `--hero-scrim-soft` / `-mid` / `-strong` | `rgba(0,0,0,0.2 / 0.5 / 0.88)` | the three-stop scrim |
+| `--hero-scroll-text` / `-bar` | `rgba(255,255,255,0.55)` / `rgba(111,176,176,0.6)` | scroll hint (`/sermons`, decorative, `aria-hidden`) |
+| `--hero-glow` / `-glow-soft` | `rgba(69,135,135,0.18 / 0.14)` | decorative glows (`/sermons`) |
+| `--hero-rule` / `-cell-rule` / `-glass` | `rgba(255,255,255,0.12 / 0.1 / 0.05)` | stats-strip border, divider, fill (`/sermons`) |
+
+Declared on `.page-hero, .about__hero, .giving__hero, .our-story__hero,
+.visit__hero` — every hero root, including the four canonical heroes that are
+older than the shell. No rule in `page-hero.css` uses a raw colour outside this
+block. The full table with per-token contrast is §12.9.5.
+
+**The accent is the one place this matters most.** `--nbcfc-primary-text` (§2) is
+authored per mode — `#6fb0b0` dark, `#3a6f6f` light. Using it as hero text made
+one hero's accent follow the theme while the surface did not, and dropped the
+accent to **3.15:1** on `/sermons` and **3.63:1** on `/events` in light mode,
+against a 3:1 large-text floor. `--hero-accent` is `#6fb0b0` in both modes, and
+now measures **7.28–8.48:1** (§13.9).
+
+### 13.3 Composition
+
+| | 375 | 1280 |
+|---|---|---|
+| Height | `90dvh`, `min-height: 400px` | `90dvh`, 560–900px |
+| Text anchor | centred, single column | `flex-end`, left |
+| Content | `flex-direction: column; align-items: center; text-align: center` | `row`, `space-between`, `align-items: flex-end`, `text-align: left` |
+| Bottom inset | `2.5rem` | `clamp(3rem, 8vw, 5rem)` |
+| CTA | full width, centred | right-hand side, `flex-shrink: 0` |
+
+The measured reflow ladder, and the reason the bottom inset is preserved at every step:
+
+| Query | Height | `min-height` | `padding-block` |
+|---|---|---|---|
+| base | `90dvh` | 560px | `0 0 clamp(3rem,8vw,5rem)` |
+| `≤768` | `80dvh` | 480px | `4.5rem clamp(2.25rem,6vw,3rem)` |
+| `≤600` | `85dvh` | 460px | `4rem clamp(2rem,7vw,2.5rem)` |
+| `≤430` | `88dvh` | 440px | `4rem 2.5rem` |
+| `≤375` | `90dvh` | 400px | *(inherited)* |
+| `max-height: 580px` + landscape | `auto` | `unset` | `5rem 3rem` |
+
+Two defects were fixed in the reference while lifting it:
+
+- **Bottom inset collapsed to 0 between 431px and 768px.** The reference set `padding: 4.5rem 0` at `≤768`, which zeroes the bottom inset — text sat flush against the hero edge. The shared ladder preserves a bottom inset at every step while reproducing the reference's exact values at 375 (`90dvh`, `min-height: 400px`, `4rem 0 2.5rem`) and 1280.
+- **The `padding` shorthand zeroed the safe-area insets.** `padding-block`, not `padding`, is used in every reflow query so `env(safe-area-inset-*)` survives the cascade.
+
+### 13.4 Type
+
+**Family:** Montserrat 800, `letter-spacing: -0.02em`, `line-height: 1.1`, colour `var(--hero-text)`, `text-shadow: 0 4px 24px rgba(0,0,0,0.4)`. Subtitle Poppins 400, `line-height: 1.65`, colour `var(--hero-text-secondary)` (`rgba(255,255,255,0.88)`), `text-shadow: 0 2px 8px rgba(0,0,0,0.3)`, `max-width: 40rem`.
+
+The `max-width` on the subtitle is a *measure*, not a box: heroes with no right-hand CTA (Contact, Sermons) would otherwise run a 1200px line of body copy.
+
+**The accent line is `var(--hero-accent)`, never `var(--nbcfc-primary-text)`.** §2 authors that token per mode — `#6fb0b0` dark, `#3a6f6f` light — so using it as hero text made the accent follow the theme while the surface did not, and measured 3.15:1 on `/sermons`, 3.63:1 on `/events` and 3.47:1 on `/about` in light mode. The hero accent is `#6fb0b0` in both modes and measures 7.28–8.48:1 (§13.9). Three rules use it: `.page-hero__accent`, `.sermons__hero-stat-number` and `.about__title-accent` — and because all three read the same token, they can no longer disagree. The `/about` rule was the last one migrated, and it is the one that matters most: it sits on the reference hero the whole family is defined against.
+
+**Title size is per headline.** The family default is About's clamp — `clamp(1.85rem, 6vw, 5rem)`. Three pre-existing canonical routes keep their own tuned clamps, because a photograph-driven clamp on a four-letter word reads sparse:
+
+| Route | Title clamp | 1280 | 375 | Basis |
+|---|---|---|---|---|
+| `/about` + all converted routes | `clamp(1.85rem, 6vw, 5rem)` | 76.8px | 32px | family default |
+| `/giving` | `clamp(2.25rem, 5vw, 4rem)` | 64px | 33.75px | tuned |
+| `/visit` | `clamp(2.8rem, 6vw, 4.5rem)` | 72px | 37.5px | tuned |
+| `/about/story` | `clamp(2.8rem, 6vw, 4.5rem)` | 72px | 44.8px | tuned |
+
+**The mobile ramp is load-bearing.** A single clamp cannot match the reference: at 375px the base term resolves to 29.6px where the reference renders 32px, and at 430px 29.6px against 35.2px. The shared layer therefore carries the reference's own four steps, which reproduce it to the pixel:
+
+| Query | Title | Subtitle |
+|---|---|---|
+| `≤768` | `clamp(1.75rem, 7vw, 3rem)` | `clamp(0.9rem, 2.5vw, 1.08rem)` |
+| `≤600` | `clamp(1.6rem, 8.5vw, 2.5rem)` | — |
+| `≤430` | `clamp(1.5rem, 9vw, 2.2rem)` | `0.875rem` |
+| `≤375` | `clamp(1.42rem, 9.5vw, 2rem)` | — |
+
+Measured result — converted routes now match the reference at every step:
+
+| Width | `/about` | converted routes |
+|---|---|---|
+| 1280 | 77px | 77px |
+| 768 | 48px | 48px |
+| 430 | 35px | 35px |
+| 375 | 32px | 32px |
+
+### 13.5 Photo treatment
+
+`opacity: 0.40`, `object-fit: cover`. The canonical set measured **0.35** (About), **0.38** (OurStory), **0.40** (Giving, Visit, Events). 0.40 is the family value.
+
+`object-position` is deliberately **not** set in the shared layer — framing is per-photo art direction and legitimately varies centre 10% (Visit) → centre 25% (About) → centre 30% (Giving, OurStory, Resources).
+
+**Where the opacity lives matters.** A hero with both a poster and a video must put the opacity on a shared layer, never on each medium: set per-medium, the video falls to 0.40 as well and can no longer cover the poster, so both frames show through as a visible double exposure. `/resources` is the worked example — it was caught in exactly that state during verification and restructured to a single `.res-hero__layer` carrying the 0.40.
+
+### 13.6 Theme invariance — the black backing
+
+The photo is a partial-opacity layer, so it composites over whatever is behind it. Behind it is the hero element. Left transparent, that is the **page** background — `#f5f5f5` in light mode — and the hero washed out to near-white. About was affected too: the defect was latent in the reference, not introduced by consolidation.
+
+The fix is `background-color: var(--hero-backing)` on the hero root, applied to `.page-hero` and to each pre-existing canonical hero (`.about__hero`, `.giving__hero`, `.our-story__hero`, `.visit__hero`). The token is declared with the rest of the palette in `page-hero.css` so the value has one owner. Dark-mode page background is `#121212`, so dark mode is visually unchanged; light mode now renders the photographic surface identically.
+
+One other backing value existed and is gone: `.building__hero-bg` carried a raw navy `#0f172a` under its own 0.40 opacity. The photo is opaque and covers, so it was never visible — it is now `var(--hero-backing)`, which removes the only second backing value in the family.
+
+### 13.7 Scope
+
+**Converted — 7 routes** (Baptism, NewBuilding, Events, Contact, Sermons, Resources, New Believers). Each carries the shell classes, and its superseded declarations were removed from its own stylesheet so the shared layer is the only source.
+
+**Already canonical — 4 routes** (About, Giving, Visit, OurStory). They were the reference and the reference's peers: they take the shared palette and backing, and keep their own shell geometry and tuned title clamps.
+
+**Excluded — 15 route names across 11 rows**, with the reason stated per route. Three reasons, and they are kept apart because they call for different futures:
+
+*Reason 1 — held back by the client's direction.* Photo heroes that could inherit the shell, excluded on instruction. These are not defects and are not candidates for conversion without a new instruction.
+
+| Route | Hero class |
+|---|---|
+| `/supernatural-bible-institute` | `sbi__hero` — video surface (`/sbi-hero.mp4`) |
+| `/kids` | `kids-hero-section` — LEGO-themed split |
+| `/youth` | `youth-418__hero` — campaign masthead |
+| `/growth-track`, `/next-steps` | `.next-steps-hero` — graphic-panel hero |
+| `/nbcfc-cares` | `nbcfc-cares__hero` — solid two-column split |
+| `/worship` | `worship-modern-hero` |
+
+*Reason 2 — no full-bleed photo stage to inherit.* Converting these would be a redesign, not a normalisation: there is nothing for the shell to be the shell *of*.
+
+| Route | Hero class | What it actually is |
+|---|---|---|
+| `/groups`, `/small-groups` | `groups__hero` | solid two-column split with a poster |
+| `/about/pastors` | `pastor-hero` | typographic masthead |
+| `/locations` | `locations__hero` | typographic masthead |
+| `/easter` | `easter-hero` | embedded YouTube frame, no photo |
+
+*Reason 3 — bespoke campaign landings.* Purpose-built art direction and type; the shell would destroy the thing that makes them work.
+
+| Route | Note |
+|---|---|
+| `/heartbeat-conference-promo`, `/promo`, `/resources/series/*`, `/survey` | own branded composition, own type, own CTA idiom |
+
+A note on counting: an earlier revision said "9 routes" over a table that named 15, and described two reasons while its own last row was a third. The list was right and the arithmetic was not. Counting *rows* gives 11 because three rows state two or more routes; counting *route names* gives 15. This section now names both.
+
+`/resources` and `/new-believers` were initially recorded as already canonical on a single-width measurement. That was wrong: both diverge sharply below 1024 — `/resources` fell to a 325px banner at 375px against the family's 731px, and `/new-believers` capped at 62% with a portrait `aspect-ratio: 3/4` frame. Both are photo heroes not held back by direction, so they are in scope and were converted.
+
+### 13.8 Subordinate differences deliberately retained
+
+These are documented, not overlooked:
+
+- **Button skins stay per page.** Baptism's primary CTA is a teal fill; About's is white. The CTA *container* is unified (`gap: 1rem`, `flex-shrink: 0`, right-aligned at ≥768, full-width and centred below); the button appearance is not.
+- **Three tuned title clamps** (§13.4) on the pre-existing canonical routes.
+- **`Sermons` stats panel does not carry `page-hero__cta`.** It is a two-column grid and `page-hero__cta` sets `display: flex`; forcing it would be a source-order fight over a component that is not a CTA group.
+- **The Sermons scroll hint stays absolutely positioned** and `aria-hidden`. The flex shell is safe because the hint is out of flow.
+
+### 13.9 Verification log — measured
+
+Every number below was read off the production build (`next build` + `next start`
+on port 3100), not off the stylesheets.
+
+**Geometry.** Eight of the eleven unified routes take the family default title
+clamp; three keep their own, as §13.4 records.
+
+| Width | Height | `align-items` | H1 (family default, 8 routes) | Subtitle | Subtitle measure | Backing |
+|---|---|---|---|---|---|---|
+| 1280 | 90% | `flex-end` | 76.8px / 800 / −1.536px | 19.2px | 640px | `#000` |
+| 768 | 80% | `flex-end` | 48px / 800 / −0.96px | 17.28px | 640px | `#000` |
+| 430 | 88% | `flex-end` | 35.2px / 800 / −0.704px | 14px | 640px | `#000` |
+| 375 | 90% | `flex-end` | 32px / 800 / −0.64px | 14px | 640px | `#000` |
+
+Per-route H1, measured live at both ends of the range:
+
+| Route | 1280 | 375 | Basis |
+|---|---|---|---|
+| `/about` | 76.8px | 32px | family default |
+| `/baptism` | 76.8px | 32px | family default |
+| `/new-building-project` | 76.8px | 32px | family default |
+| `/events` | 76.8px | 32px | family default |
+| `/contact` | 76.8px | 32px | family default |
+| `/sermons` | 76.8px | 32px | family default |
+| `/resources` | 76.8px | 32px | family default |
+| `/new-believers` | 76.8px | 32px | family default |
+| `/giving` | 64px | **33.75px** | tuned (§13.4) |
+| `/visit` | 72px | **37.5px** | tuned (§13.4) |
+| `/about/story` | 72px | **44.8px** | tuned (§13.4) |
+
+That last group is the reason this table is per-route rather than per-shell: an
+earlier revision captioned a single "11 unified routes" table whose H1 column
+was true for eight of them. Both numbers are correct; they describe different
+sets.
+
+**Contrast** — measured on painted pixels via `scripts/pixel-contrast.mjs`: the
+page is screenshotted twice, once normally for the text geometry and once with
+every glyph forced transparent, which yields a background plate. A rectangle
+sampled on the plate under a text node is the true composited background for
+that node — gradient, photograph and opacity included — with text-shadow
+removed, so the reading is text-against-photo and not text-against-its-own
+shadow.
+
+All eleven routes, both ends of the range:
+
+| Route | 1280 h1 (3:1) | 1280 sub (4.5:1) | 375 h1 (3:1) | 375 sub (4.5:1) |
+|---|---|---|---|---|
+| `/about` | 20.11 | 15.74 | 19.78 | 15.61 |
+| `/giving` | 18.17 | 13.96 | 16.82 | 14.14 |
+| `/visit` | 17.31 | 14.47 | 17.11 | 13.96 |
+| `/about/story` | 19.27 | 15.33 | 18.71 | 15.38 |
+| `/resources` | 17.02 | 15.10 | 18.92 | 15.39 |
+| `/baptism` | 17.93 | 14.83 | 16.39 | 14.07 |
+| `/new-building-project` | 19.71 | 15.49 | 18.71 | 15.25 |
+| `/events` | 20.59 | 15.97 | 20.39 | 15.90 |
+| `/contact` | 17.90 | 15.53 | 19.15 | 15.04 |
+| `/sermons` | 18.93 | 15.57 | 17.23 | 14.39 |
+| `/new-believers` | 18.52 | — | 19.68 | — |
+
+Worst body-text pair across the set is **13.96:1** against a 4.5:1 floor — more
+than three times the requirement. Nothing sampled failed.
+
+**The accent, both themes.** Three heroes carry an accent line — `/about`
+("Christian Family Church"), `/sermons` ("*Every Week*") and `/events` ("at
+NBCFC"). This is the row that caught a real defect twice: the accent was
+`var(--nbcfc-primary-text)`, which §2 authors per mode, so it followed the theme
+while the surface did not. `/sermons` and `/events` were migrated first;
+`/about` — the reference hero itself — was still off-token until round 2 of G1
+found it.
+
+| Route | Width | Dark | Light | Floor | Verdict |
+|---|---|---|---|---|---|
+| `/about` | 1280 | 8.15 | 8.15 | 3 | PASS |
+| `/about` | 375 | 8.01 | 8.01 | 3 | PASS |
+| `/sermons` | 1280 | 7.83 | 7.83 | 3 | PASS |
+| `/sermons` | 375 | 7.28 | 7.28 | 3 | PASS |
+| `/events` | 1280 | 8.48 | 8.48 | 3 | PASS |
+| `/events` | 375 | 8.39 | 8.39 | 3 | PASS |
+
+Dark and light are identical to two decimals because both sides of the pair are
+now mode-invariant: `--hero-accent` is `#6fb0b0` in both modes, and the backing,
+photograph and scrim are too. Before the fixes the light-mode accent measured
+**3.15:1** on `/sermons`, **3.63:1** on `/events` and **3.47:1 at 375 / 3.53:1 at
+1280** on `/about` — all above the 3:1 floor, so none was a contrast failure, but
+each made one glyph on a theme-invariant surface change with the theme. Plates:
+`docs/verification/heroes/plate6about-accent-<theme>-<width>.png`.
+
+**Light mode.** Page background `#f5f5f5` on every route with the hero backed by
+`rgb(0,0,0)`; the photographic surface composites identically and does not wash
+out. Checked by measurement on all eleven and visually on the eight that carry a
+photo at 1280.
+
+**Captures.** Four families are committed as evidence, all in
+`docs/verification/heroes/`: `plate5-<route>-<width>.png` and
+`plate5light-sermons|events-<width>.png` — background plates for the contrast
+table in this section; `plate6about-accent-<theme>-<width>.png` — the both-theme
+`/about` accent plates; and `lcp-<route>-<width>.png` — the post-LCP-work
+rendered state at 1280 and 375.
+
+The intermediate rounds are **not** committed: early plates (`plate2*`,
+`plate3*`, `plate4*`), pre-consolidation frames (`before*`) and rendered-state
+frames (`after*`, `afterv2*`, `final*`, `final2*`, `light*`, `lightv2*`,
+`audit*`). They are roughly 90 MB of working captures; `.gitignore` carries the
+reasoning. They were taken and read — they are simply not evidence this document
+tables against, and unlike the `docs/verification/contrast/` plates no script
+reproduces them, so the cited four families above are the only pixel evidence
+that exists and are committed for that reason.
+
+**Accessibility sweep.** All 32 routes run through `scripts/lh-a11y-batch.sh`.
+The four routes the image fix touched (`/about`, `/giving`, `/visit`,
+`/new-building-project`) were each re-run against the build that route actually
+ships on, after that build — `/about` and `/new-building-project` on the final
+rebuild, `/giving` and `/visit` on the one immediately preceding it, which those
+two are unchanged by. All 32 JSONs score `accessibility: 1.0` with zero failing
+audits.
+
+#### 13.9.1 Performance budgets — measured, and failing
+
+The church standard sets two budgets that override the global floor:
+**first-load JS < 120 KB gzip** and **LCP < 2.5 s on throttled 4G**. Neither had
+evidence in this repo before this pass: the accessibility sweep writes
+`--only-categories=accessibility` JSON, which contains no LCP audit at all.
+`scripts/lh-perf-batch.sh` was written to produce it, and
+`docs/verification/lh-perf/<route>.json` is the result. Every number below is a
+Lighthouse 13.6.0 mobile-preset run (simulated 4G: 150 ms RTT / 1.6 Mbps, 4×
+CPU) against `next build` + `next start` — not a dev server.
+
+**First-load JS.** Two metrics are reported, because they measure different
+things and only one of them is the framework's own accounting:
+
+- **Next's "First Load JS"** — the route chunk plus shared chunks, gzip, as
+  printed by `next build`. Artifact: `docs/verification/perf/build-output.txt`.
+  Shared baseline is **103 KB**.
+- **Wire gzip of the document's initial `<script src>` set** — every chunk the
+  browser actually downloads before the route is interactive, gzipped from the
+  built files on disk. Artifact: `docs/verification/perf/js-budget.csv`,
+  produced by `scripts/js-budget.mjs`.
+
+The second is the number the budget is really about, and it is **54.6–59.5 KB**
+higher than the first, because Next's figure does not count every chunk the app
+router emits. Reporting only the framework number would flatter the site.
+
+| Route | Next First Load JS | Wire gzip | vs 120 KB |
+|---|---|---|---|
+| `/baptism` | 108 KB | 167.5 KB | **BREACH** |
+| `/new-believers` | 111 KB | 167.5 KB | **BREACH** |
+| `/about` | 144 KB | 203.2 KB | **BREACH** |
+| `/contact` | 145 KB | 203.9 KB | **BREACH** |
+| `/giving` | 146 KB | 204.7 KB | **BREACH** |
+| `/visit` | 150 KB | 209.0 KB | **BREACH** |
+| `/about/story` | 152 KB | 206.8 KB | **BREACH** |
+| `/new-building-project` | 152 KB | 207.3 KB | **BREACH** |
+| `/sermons` | 154 KB | 209.3 KB | **BREACH** |
+| `/resources` | 159 KB | 213.6 KB | **BREACH** |
+| `/events` | 163 KB | 218.5 KB | **BREACH** |
+
+By the framework metric **9 of 11** breach 120 KB; by the wire metric **11 of
+11** do. Two routes pass the framework metric at 108 and 111 KB and still ship
+167.5 KB over the wire, which is exactly why both columns are published. Under
+either metric the church budget is breached and G3's looser 170 KB ceiling is
+also breached on the wire.
+
+This pass added **zero JavaScript** — it is stylesheet consolidation plus image
+URL rewrites. The JS breach is pre-existing and is not attributable to the hero
+work. Reducing it means changing what the routes ship (framer-motion, chart and
+player bundles), which is a separate decision and a separate risk.
+
+**LCP.** Measured twice: before any image work, and after one fix pass.
+
+The first run found all 11 routes failing, worst `/about` at **22.689 s** against
+a 2.5 s budget. The cause was delivery, not design: hero photographs shipped as
+raw Cloudinary delivery URLs with no transform segment, so a phone downloaded the
+upload at full size. `/about` requested a single **3667 KB** image; the page
+total was 4323 KB. Observed (unthrottled) LCP on that route was 770 ms, which
+proves the markup and render path were sound — only the bytes were wrong.
+
+The fix was one pass, delivered through `src/lib/hero-image.js`: transform
+parameters (`f_auto,q_auto:good,c_limit,w_*`), a responsive `srcSet`, `sizes`,
+`fetchpriority="high"` and `decoding="async"` on every hero that had none.
+Cloudinary returns the same asset at **258 KB** for `w_1920` and **24 KB** for
+`w_480`, a 14× reduction at the top of the ladder. Squarespace-hosted
+`/new-building-project` moved to `format=1500w` — measured from the origin, no
+parameter returns 499,290 B and `format=1600w` returns the same 499,290 B,
+inert, while `format=1500w` returns 192,890 B. The helper returns an
+already-transformed URL untouched, so Baptism, New Believers and Sermons are
+provably unmodified.
+
+| Route | LCP before | LCP after | Change | Budget |
+|---|---|---|---|---|
+| `/about` | 22.689 s | **4.172 s** | −82% | **FAIL** |
+| `/visit` | 11.663 s | **9.250 s** | −21% | **FAIL** |
+| `/giving` | 7.006 s | **4.450 s** | −36% | **FAIL** |
+| `/new-building-project` | 6.059 s | **5.151 s** | −15% | **FAIL** |
+| `/resources` | 5.636 s | 5.636 s | not re-run | **FAIL** |
+| `/new-believers` | 5.088 s | 5.088 s | not re-run | **FAIL** |
+| `/events` | 5.032 s | 5.032 s | not re-run | **FAIL** |
+| `/about/story` | 4.685 s | 4.685 s | not re-run | **FAIL** |
+| `/contact` | 4.279 s | 4.279 s | not re-run | **FAIL** |
+| `/baptism` | 4.024 s | 4.024 s | not re-run | **FAIL** |
+| `/sermons` | 3.421 s | 3.421 s | not re-run | **FAIL** |
+| **verdict** | 0/11 pass | **0/11 pass** | worst −82% | — |
+
+**The budget is still breached on every route. That is the finding, not an
+omission.** G3 allows one fix attempt for LCP and then requires the actual
+number to be reported; this is that number.
+
+The seven rows marked "not re-run" carry the pre-fix measurement in both
+columns, because their LCP elements are provably untouched by `hero-image.js`
+(already-transformed Cloudinary URLs, a YouTube thumbnail, or the MP4). Their
+values are correctly attributed but the "before" arm is not independently
+re-measurable: `lh-perf-batch.sh` skips a route whose JSON already exists, and
+only re-run routes were re-measured.
+
+**What the residual is.** After the fix the LCP subpart breakdown changed shape
+completely: the breakdown insight reports `elementRenderDelay` of **110.9 ms** on
+`/about`, **15.4 ms** on `/giving`, **35.8 ms** on `/visit` and **25.2 ms** on
+`/new-building-project`, so the image paints almost the moment it arrives. (Those
+are observed-trace subparts; they are not the same clock as the simulated LCP in
+the table, which is why they are quoted separately rather than subtracted from
+it. Every figure is read from the `lcp-breakdown-insight` audit in the route's own
+JSON in `docs/verification/lh-perf/`.) The remaining term is simulated transfer
+time, and the hero request is no longer the reason. On `/about` the hero is
+**46 KB at priority High, requested at t≈41 ms**. The contention is the rest of
+the document: **10 font files** and **16 script requests** fetched at the same
+moment, against a 1.6 Mbps simulated link with 4× CPU throttle. The leanest
+route in the set, `/sermons` at 202 KB of images, floors at **3.421 s**. That is
+the practical ceiling of this architecture, and closing the last 0.9 s means a
+font-diet and a JS-diet decision, not another image tweak.
+
+**Two defects found and deliberately not fixed in this pass**, because they are
+not LCP-blocking and widening the pass risks the rest of the page:
+
+- `/visit` transfers **588 KB of local JPEGs that are not the hero**:
+  `experience-survey-bg.jpg` (299 KB, `Visit.css:618`) and
+  `livestream-thumb.jpg` (289 KB, `LiveStreamPlayer.css:49`). Both are CSS
+  `background-image`s on always-rendered elements, so a closed survey modal
+  still downloads its backdrop.
+- `/resources` requests **1979 KB of MP4 with `preload="auto"`** alongside a
+  185 KB poster, and it competes with LCP directly.
+
+**CLS is 0.0000 on every route** in both runs, well inside the 0.1 budget.
+
+**Reported honestly.** Lighthouse a11y 100 is *not* evidence of contrast
+compliance where the background is a photograph — axe reports those checks
+`incomplete`, not `pass`. The contrast tables above are the evidence for
+contrast; the sweep is the evidence for the rest of the a11y tree. They are
+separate claims and are not merged, and `/kids` is the standing proof that the
+two can disagree: it scores 100/100 with ten measured contrast failures.
+
+Also reported honestly: the `0.35`–`0.40` photo-opacity band, the type ramp and
+the exclusion list are all measured. The three tuned title clamps are **retained
+on the designer's judgement that per-headline sizing is craft, not drift** —
+they are a documented difference, not a verified equivalence, and §13.2.1 now
+declares them that way.
+
+**G1 verdict: recorded in §13.10.**
+
+### 13.10 Validation log — G1
+
+Validator: `web-design-system` (G1 owner). Scope: §13 and the surfaces it
+declares, plus the sections it consumes (§2, §3, §5, §6, §8), the constraint
+that governs the build (church standard: first-load JS < 120 KB gzip, LCP <
+2.5 s throttled 4G), and the §12.9 supersession §13 asserts. Twelve of fifteen
+is not a pass.
+
+**Round 1 — BLOCK, 13/15.** Checks 2 and 15 fail. Every geometry and type claim
+in §13.3, §13.4, §13.5, §13.6 and §13.9 re-measured against the production
+build and held to the digit; both failures are in the new family surface's
+*colour bookkeeping*, and both are repaired by promoting declarations that
+already exist elsewhere in this document, not by redesigning anything.
+
+| # | Check | Result | The number |
+|---|---|---|---|
+| 1 | Nine sections present, none `N/A` without a reason | PASS | §1–§9 all present (lines 11, 32, 163, 207, 302, 366, 386, 414, 467). Zero occurrences of `N/A` in the document. §3's "Mono: none required" is a stated one-line reason |
+| 2 | Every hex has a semantic name and a role | **FAIL** | The family surface's palette is undeclared — see below |
+| 3 | Neutral scale has 9 steps | PASS | §2 declares "9-step"; 11 named neutral tokens (7 non-text + 4 text roles) carried in both modes |
+| 4 | Both modes fully authored | PASS | §2 authors both modes; the photographic surface's invariance is a stated, reasoned exception (§13.6). *But see check 15 — one consumed token is mode-aware inside that surface* |
+| 5 | Contrast written for every text token, measured | PASS | §2 measures every text token (17.40/16.67, 9.00/6.84, 5.32/4.44, 6.03/5.46). §13 consumes `--nbcfc-primary-text`, which §2 measures. §13.9's surface log omits the accent row — recorded as a gap below, not as a token gap |
+| 6 | Type scale: size, line-height, tracking, weight, use per row | PASS | §3's 9 rows carry all five columns. §13.4 re-measured live: 1280 → 76.8px/800/−1.536px; 768 → 48px/−0.96px; 430 → 35.2px/−0.704px; 375 → 32px/−0.64px; subtitle 19.2/17.28/14/14px. Matches §13.4 and §13.9 to the digit |
+| 7 | Body measure stated in `ch` | PASS | §3: 60ch / 66ch. §13.4's hero subtitle measure is stated in rem (40rem) and measured 640px in §13.9 and live |
+| 8 | Every §4 component has a state row set | PASS | §4's four components each carry `state → tokens → behaviour → ARIA → test`. §13 introduces no component — a class shell over the pages' own CTAs (§13.8) — so no new row set is due |
+| 9 | Spacing derives from one stated base unit | PASS | §5: 4px |
+| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / pill 999 / rail 16 / card 16 / modal 16 |
+| 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
+| 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4, all authored. §13.4's two text-shadows are authored strings |
+| 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items |
+| 14 | §8 states collapsing strategy per component | PASS | §8 lists nav→drawer <1024, header CTAs, barometer pair <768, admin table→cards <1024; §13.3 adds the shell's own ladder |
+| 15 | No value readable two ways | **FAIL** | Four instances — see below |
+
+**Check 2 — FAIL. The family surface is the third photographic surface in this
+document and the only one without a declared palette.** §10.3 declared
+`--seasonal-*`; §12.9.5 declared fourteen `--hero-*` tokens scoped to
+`.sermons__hero`. §13 — eleven routes, the widest surface in the system —
+declares roles in §13.2's class table and colours nowhere. The values ship as
+un-named literals in `page-hero.css`: title `#fff`, subtitle
+`rgba(255,255,255,0.88)`, scrim `rgba(0,0,0,0.2 / 0.5 / 0.88)`, backing `#000`
+(named only descriptively as "the black backing"). Three of those five are
+*already named* — `--hero-scrim-soft / -mid / -strong` are those exact stops in
+§12.9.5 — but that block is route-scoped, so the family re-declares the same
+numbers as literals while the named originals stay local to `/sermons`. §12.9
+round 1 was BLOCKed for precisely this ("untokenised hero colour", checks 2 and
+15), and its round-2 PASS criterion was explicit: *14 palette tokens = 14
+declarations, raw colour only inside that block*. The family surface does not
+meet the standard this document already set for itself. Remedy is promotion,
+not invention: lift §12.9.5's block to the family and let `/sermons` consume it.
+
+**Check 15 — FAIL, on four independent values.** Determinism is the whole of
+G1: a value readable two ways is a defect.
+
+1. **The family accent resolves two ways, proven on the built page.**
+   §13.2's `.page-hero__accent` is `color: var(--nbcfc-primary-text)`, which §2
+   authors per mode (`#6fb0b0` dark / `#3a6f6f` light). §12.9.5 assigns the
+   *same role* — "H1 accent line" — to `--hero-accent` and declares its value
+   `#6fb0b0` **mode-invariant**; §12.9.6 asserts that block "is unaffected and
+   still owns that surface's colour". Measured on the production build
+   (`/sermons`, 375×812): dark `rgb(111,176,176)`, light `rgb(58,111,111)`.
+   §12.9.6 is false in light mode. It is worse than a stale sentence: in one
+   hero, one declared token paints two colours — the H1 accent follows the
+   theme while `.sermons__hero-stat-number`, the token's *other* declared
+   consumer, stays `rgb(111,176,176)` in both. And §13.6 declares the surface
+   theme-invariant, which holds for the backing and the scrim and silently
+   fails here. Sibling class `.sermons__hero-title-accent` on the same span has
+   no rule in any stylesheet, so nothing mediates this.
+2. **§12.9.5's `--hero-text-secondary` is dead and its recorded ratio describes
+   a value the page no longer renders.** §12.9.5 declares
+   `rgba(255,255,255,0.72)` for the subtitle at **10.5:1**. After §13 the
+   Sermons subtitle is `.page-hero__subtitle` at §13.4's
+   `rgba(255,255,255,0.88)`, measured **14.39:1** at 375. `--hero-text` and
+   `--hero-text-secondary` are declared in `Sermons.css` and consumed by
+   nothing in `src/`. §12.9.5's table and §13.4's prose give one role two
+   values and two ratios.
+3. **§13.7 says "Excluded — 9 routes" over a table that names 15.** Parsed from
+   the table itself: `/supernatural-bible-institute`, `/kids`, `/youth`,
+   `/growth-track`, `/next-steps`, `/nbcfc-cares`, `/worship`, `/groups`,
+   `/small-groups`, `/about/pastors`, `/locations`, `/easter`,
+   `/heartbeat-conference-promo`, `/promo`, `/resources/series/*` — 15 names in
+   11 rows. The same paragraph's "two distinct reasons, never mixed" is
+   contradicted by its own last row ("bespoke campaign landings with their own
+   art direction and type"), a third reason. The exclusion *list* is correct and
+   user-directed; the count over it is not, and the count is what a future
+   reader will quote.
+4. **§13.9's first table is captioned "11 unified routes" and its H1 column is
+   true for 8 of them.** Live at 375: `/about` 32px and all 7 converted routes
+   32px, but `/giving` 33.75px, `/visit` 37.5px, `/about/story` 44.8px — exactly
+   §13.4's 34 / 38 / 45px. Both numbers are in §13, four tables apart.
+
+**Constraint — the church budget, reported separately from the fifteen.**
+Neither arm is covered by a G1 check, so neither is counted above.
+
+- **First-load JS: breached, pre-existing, not a §13 regression.** Measured on
+  the production build as the gzip-on-the-wire sum of each route's initial
+  `<script src>` chunks: `/events` 219.4 KB, `/` 214.8, `/resources` 214.5,
+  `/sermons` 210.2, `/visit` 209.5, `/new-building-project` 208.1,
+  `/about/story` 207.6, `/giving` 205.1, `/contact` 204.7, `/about` 203.6,
+  `/new-believers` 168.3, `/baptism` 168.2 — against the 120 KB church budget.
+  This consolidation adds **zero JS** (a CSS `@import`): `page-hero.css` is
+  305 lines, 9,824 B raw / **3,152 B gzip**, shared and cached across all
+  eleven routes. The repo already records `/` at 159 KB against the same budget
+  (`docs/verification/coh-marquee/STUDY.md`), so the ceiling was blown before
+  this pass. Recorded, not attributed here.
+- **LCP < 2.5 s throttled 4G: not performed.** The per-route Lighthouse JSONs
+  in `docs/verification/lh/` are `--only-categories=accessibility` — verified:
+  `categories` contains `accessibility` only, in all 32 files, and no
+  `largest-contentful-paint` audit exists in any of them. A manual
+  `PerformanceObserver({ type: 'largest-contentful-paint', buffered: true })`
+  probe against the running server returned cache-contaminated numbers
+  (244 / 432 / 4064 ms on `/resources`, `/sermons`, `/about`) and is not a
+  measurement. **The LCP arm of the budget has no evidence in the repo.**
+
+**What the evidence does support, checked item by item.** §13.3's reflow ladder
+and §13.4's clamps match `page-hero.css` line for line; the reference's
+collapsed bottom inset at 431–768 px is real (`About.css` @≤768 `padding: 4.5rem
+0`, @≤600 `4rem 0` — bottom zero in both) and the shared ladder restores it.
+§13.5's opacity lives on the shared layer and only there (`Resources.jsx` 370,
+`.res-hero__layer { opacity: .4 }`; neither `.res-hero__img` nor
+`.res-hero__video` carries one). §13.6's backing is present on all five
+selectors (`#000` at About 203, Giving 367, OurStory 35, Visit 128, Resources
+1770) and measured `rgb(0,0,0)` on all 11 unified routes. §13.7's classification
+is exact: 7 converted routes carry `page-hero`, 4 canonical routes do not and
+keep their own clamps, `/groups` is off the shell (375: own bg `rgb(11,23,22)`,
+97.5% tall). §13.9's geometry table is fully corroborated at 1280 / 768 / 430 /
+375. The parity claim is real: `/sermons` 375 re-measured independently as
+h1 17.23:1, subtitle 14.39:1 — §13.9's recorded figures to two decimals. The
+a11y sweep is supported: 32/32 JSONs score 1.0 with zero failing audits, and
+the 11 changed routes were re-run at 13:11–13:13 against a 13:10 build. §13.9's
+honesty caveat is correct and the contrast row is genuinely the only contrast
+evidence. `Resources.css` at HEAD does record `~3.54:1 … under the 4.5:1 AA
+floor for 17.6px text`, so §13.9's citation of that history is accurate.
+
+**Also reported, not counted.** §13.9's contrast table covers 4 of the 11
+unified routes (the four the `plate2*` final run captured); the other seven
+share the shell and the identical scrim but were not individually logged.
+§13.9 cites no capture filenames at all, so its tables cannot be traced to
+`docs/verification/heroes/` from the document alone — §12.9.4 did list its
+screenshots. §13.1's "before" table and §13.7's historical `/resources` 325px /
+`/new-believers` 62% figures cannot be re-measured against the current build
+(the superseded CSS is gone); 14 `before_*` captures exist but were not
+pixel-analysed for this pass. These are gaps in the evidence trail, not defects
+in the surface.
+
+**Verdict: BLOCK — 13 of 15.** Failed checks: **2** (the family surface's
+palette is declared nowhere — promote §12.9.5's block to the family) and **15**
+(four values readable two ways: the accent's two owners, measured 7.28:1 dark /
+3.15:1 light on one route and 3.63:1 on the other, 0.15 above the large-text
+floor and absent from §13.9; `--hero-text-secondary`; "9 routes" over 15 names;
+"11 unified routes" over three tuned clamps). Neither failure is geometric and
+neither requires a redesign. G1 is **not signed**.
+
+**Round 2 — BLOCK, 14/15.**
+
+Every round-1 repair was re-measured on the shipped surface, not read off the
+prose. Method, so the numbers below can be re-run: palette declarations counted
+across `src/`; colour re-derived on painted pixels with
+`scripts/pixel-contrast.mjs` against plates captured in this session (all glyphs
+and text-shadows forced transparent, dpr 1, the repo's own sampler); geometry
+read live against `next build` + `next start` on port 3100 (build id
+`szRB5AIQZiOAobKnCShYY`, 13:56:42) at 375×812 and 1280×900; the Lighthouse JSONs
+parsed directly; image and font bytes fetched from the origin.
+
+**Section ledger.** §1 Visual Theme (11), §2 Colour (32), §3 Typography (163),
+§4 Components (207), §5 Layout (302), §6 Depth (366), §7 Do's and Don'ts (386),
+§8 Responsive (414), §9 Agent Prompt Guide (467) — all nine present, none `N/A`.
+
+| # | Check | Result | The number |
+|---|---|---|---|
+| 1 | Nine sections present, none `N/A` without a reason | PASS | §1–§9 at lines 11/32/163/207/302/366/386/414/467. `grep -c 'N/A'` returns 1, and it is the round-1 validator row itself. §3's "Mono: none required" is the stated one-line reason |
+| 2 | Every hex has a semantic name and a role | **PASS** | See below — the palette is declared once, on every hero root, and consumed by name |
+| 3 | Neutral scale has 9 steps | PASS | §2 "9-step", 11 named neutral tokens carried in both modes (§2 lines 49–62) |
+| 4 | Both modes fully authored | PASS | §2 authors both columns; the photographic surface is a declared, reasoned exception (§13.2.1, §13.6). Live: hero backing `rgb(0,0,0)` and `--hero-text-secondary` = `#ffffffe0` in **both** themes on all 11 roots |
+| 5 | Contrast written for every text token, measured | PASS | §2: 17.40/16.67, 9.00/6.84, 5.32/4.44, 6.03/5.46. §12.9.5 measures every `--hero-*` text token (0.88 → 14.39:1, 0.55 → 6.2:1, accent → 7.28–8.48:1). §13.9's four accent rows re-derived this session and held to the digit |
+| 6 | Type scale: size, line-height, tracking, weight, use per row | PASS | §3's 9 rows carry all five columns. §13.4 live at 1280/768/430/375: 76.8px/800/−1.536px · 48px/−0.96px · 35.2px/−0.704px · 32px/−0.64px |
+| 7 | Body measure stated in `ch` | PASS | §3: 60ch / 66ch. §13.4's hero measure is in rem (40rem) and resolves live to `max-width: 640px` on `.page-hero__subtitle` |
+| 8 | Every §4 component has a state row set | PASS | §4's four declared components — Button, PledgeConsole, PledgeForm, AdminPanel — each carry `state → tokens → behaviour → ARIA → test`. §13 introduces no component: a class shell over the pages' own CTAs (§13.8). Scoped to §4's own set, as in round 1 |
+| 9 | Spacing derives from one stated base unit | PASS | §5: 4px; 9 steps, 4px → 96px |
+| 10 | Radius ladder defined | PASS | §5: input 4 / pill 999 / rail 16 / card 16 / modal 16 |
+| 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
+| 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4 all authored strings. §13.4's two text-shadows are authored strings, recorded in §13.4 and declared as a carve-out in the block's own comment |
+| 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items, every Don't naming its consequence |
+| 14 | §8 states collapsing strategy per component | PASS | nav → drawer <1024; header CTAs ≤1180 / ≤640; barometer pair <768; admin table → cards <1024; §13.3 adds the shell's own ladder |
+| 15 | No value readable two ways | **FAIL** | One surviving instance — the `/about` H1 accent. See below |
+
+**Check 2 — PASS. This is the round-1 defect that was actually closed.**
+
+- `--hero-*` is declared in exactly **one** file: `src/styles/page-hero.css`
+  lines 77–91 — the 15 tokens, once each. No other stylesheet, module or route
+  declares any of them.
+- The block is declared on `.page-hero, .about__hero, .giving__hero,
+  .our-story__hero, .visit__hero` (lines 72–76), so the four canonical heroes
+  that are older than the shell inherit the same names. Live: `--hero-accent`
+  resolves to `#6fb0b0` on **all 11** hero roots, including `/about` and
+  `/giving`, whose roots carry no `.page-hero` class.
+- The canonical heroes' title and subtitle colours are tokenised: About.css
+  291/304, Giving.css 416/423, Visit.css 197/204, OurStory.css 113/120. The last
+  raw second-backing value is gone — `.building__hero-bg` is
+  `var(--hero-backing)` (NewBuilding.css:18) — and `.page-hero__content`'s raw
+  `#fff` is `var(--hero-text)` (page-hero.css:168).
+- `--hero-text-secondary` carries the shipped `0.88` and is consumed
+  (page-hero.css:79 → :213). Live on `/sermons`: token `#ffffffe0`, subtitle
+  `rgba(255, 255, 255, 0.88)`. The dead-token defect is closed.
+- The only literals outside the block are the two `text-shadow` strings, which
+  §6 owns, which §13.4 records, and which the block's comment declares in place.
+
+**Check 15 — FAIL, on one instance. The reference hero still paints its accent
+two ways.**
+
+- `.about__title-accent` (`About.css:295`) is `color: var(--nbcfc-primary-text)`,
+  which §2 authors per mode (`#6fb0b0` dark / `#3a6f6f` light).
+- Measured live on the running build at 375×812 and 1280×900:
+  **dark `rgb(111,176,176)`, light `rgb(58,111,111)`** — on a surface §13.2.1 and
+  §13.6 declare theme-invariant, where the sibling `.about__title` stays
+  `rgb(255,255,255)`, `.about__subtitle` stays `rgba(255,255,255,0.88)` and the
+  hero backing stays `rgb(0,0,0)` in both themes.
+- Re-derived on painted pixels with `scripts/pixel-contrast.mjs` (plates captured
+  this session, glyphs transparent): on `/about` the accent measures **8.02:1
+  @375 / 8.15:1 @1280 in dark** and **3.47:1 @375 / 3.53:1 @1280 in light**
+  against an identical background (`#0b0a09` / `#070707`). The light value clears
+  the 3:1 large-text floor, so this is a determinism failure rather than a
+  contrast failure — but it is the same mechanism round 1 measured at 3.15:1 on
+  `/sermons`, and it sits on the route the whole family is defined against.
+- Two prose claims are falsified by the shipped page: §13.4's "**Two rules use
+  it**: `.page-hero__accent` and `.sermons__hero-stat-number`" — there are three
+  accent rules and the third is off-token; and §13.9's "**Two heroes carry an
+  accent line** — `/sermons` … and `/events`" — `/about` carries one
+  ("Christian Family Church") and its accent row appears in no table.
+- The repair is one declaration — `.about__title-accent { color:
+  var(--hero-accent); }` — followed by a re-measure. Nothing else on `/about`
+  changes, and the other ten routes are clear: `/events` and `/sermons` use
+  `.page-hero__accent` (live `rgb(111,176,176)` in both themes), the other two
+  canonical heroes put no accent glyph in the hero, and `/about/story`'s
+  `--accent` uses are in body sections and on the white primary button, which
+  OurStory.css:160 already documents as deliberately non-themed.
+
+**Round-1 failures, re-checked one by one.**
+
+| Round-1 finding | Now | Evidence |
+|---|---|---|
+| 1 — palette undeclared (check 2) | **PASS** | One declaration site, 15 tokens, all five hero roots; canonical colours tokenised |
+| 2 — accent readable two ways (15.1) | **PASS for the shell, FAIL on `/about`** | `.page-hero__accent` is `var(--hero-accent)` (:205) and measures `rgb(111,176,176)` in both themes; `.about__title-accent` was not migrated |
+| 3 — dead `--hero-text-secondary` (15.2) | **PASS** | 0.88 at :79, consumed at :213 |
+| 4 — "9 routes" over a table naming 15 (15.3) | **PASS, one reading note** | 11 rows ✓ and 15 literal route names ✓; row 11 also names the `/resources/series/*` pattern, so a reader counting comma-separated entries reaches 16. `page-hero.css`'s parallel exclusion list independently enumerates the same 15 names |
+| 5 — "11 unified routes" over three tuned clamps (15.4) | **PASS** | §13.9 now reads "Eight of the eleven … three keep their own", and the per-route table states 8 + 3 = 11. Live at 375: 32px on the eight; `/giving` 33.75, `/visit` 37.5, `/about/story` 44.8px |
+
+**Constraint — the church standard, reported separately from the fifteen.**
+`references/church.md:108–111` states it verbatim: LCP < 2.5 s on throttled 4G,
+first-load JS < 120 KB gzip, and notes it is stricter than parent G3's 170 KB
+route ceiling.
+
+- **LCP: the failure is stated accurately.** All 11 values in §13.9.1's "after"
+  column match `docs/verification/lh-perf/*.json` to the digit — `/about` 4.6245,
+  `/visit` 9.2504, `/new-building-project` 6.0869, `/resources` 5.6361,
+  `/new-believers` 5.0880, `/events` 5.0318, `/about/story` 4.6854, `/contact`
+  4.2792, `/giving` 4.4500, `/baptism` 4.0239, `/sermons` 3.4211 s. CLS 0.0000 on
+  every route. The runs are Lighthouse 13.6.0 with `formFactor: mobile`,
+  `throttlingMethod: simulate`, `rttMs: 150`, `throughputKbps: 1638.4`,
+  `cpuSlowdownMultiplier: 4` — the config the section states — against
+  `next build` + `next start`, not a dev server. `0/11 pass` is the finding and
+  it is not concealed.
+- **But §13.9.1 states the cause wrongly for one route.** "`/new-building-project`
+  … moved to `format=1600w` (488 KB → 188 KB)" is not supported. Fetched from the
+  origin this session: without the parameter **499,290 B**; with `format=1600w`
+  **499,290 B** — byte-identical; `format=1500w` / `1400w` / `1200w` return
+  **192,890 B** (188 KB) and `format=1000w` **91,942 B**. The 188 KB figure
+  belongs to ≤1500w, so the shipped `format=1600w` is inert and the hero still
+  transfers 488 KB at priority High — which the post-fix JSON shows, and which is
+  *why* the route reports ±0%. The section's own table and its own cause sentence
+  therefore disagree about the same route; `NewBuilding.jsx:32` repeats the claim
+  in a comment.
+- **One further sub-measurement is not reproducible.** "`renderDelay` fell to
+  60–178 ms on the three routes that improved": the LCP breakdown on those routes
+  reports `elementRenderDelay` 39 ms (`/about`), 15 ms (`/giving`), 36 ms
+  (`/visit`) and 36 ms (`/new-building-project`). Likewise "the remaining term is
+  `loadDuration`" holds for `/about` (2023 ms), `/giving` (1061 ms) and `/visit`
+  (1790 ms) but not for `/new-building-project`, where `loadDuration` is 100 ms
+  against a 6.087 s simulated LCP — the shape of a 488 KB download, not of the
+  188 KB the section claims.
+- **First-load JS: the breach is correct, the metric is not the one on record and
+  I could not reproduce it.** §13.9.1's table (108–163 KB, "shared baseline
+  103 KB", "from the build output") has no artifact in the repo: `build-output.txt`
+  is the 28 September build and reports the pages-router figures. I did not
+  rebuild. The reproducible equivalent — the gzip sum of each route's initial
+  `<script src>` chunks off the 13:56 build — reproduces **round 1's** numbers to
+  ~1 KB: `/baptism` 167.9, `/new-believers` 168.0, `/about` 203.7, `/contact`
+  204.4, `/giving` 205.2, `/about/story` 207.3, `/new-building-project` 207.8,
+  `/visit` 209.6, `/sermons` 209.9, `/resources` 214.2, `/events` 219.0 KB. Both
+  metrics breach 120 KB and both sit under G3's 170 KB, so the verdict on the
+  budget is the same either way — but the number in §13.9.1 is a different metric
+  from the one round 1 recorded, and its provenance is unverifiable. Flagged, not
+  counted as a check.
+- **Not performed.** The pre-fix LCP run for the four re-run routes (`/about`
+  22.689, `/visit` 11.663, `/giving` 7.006, `/new-building-project` 6.059 s) was
+  overwritten: `lh-perf-batch.sh` skips a route whose JSON already exists, and
+  only the four deleted files were re-run. The seven routes marked "not re-run"
+  carry their pre-fix value in the "after" cell; their LCP elements are provably
+  untouched by `hero-image.js` (already-transformed Cloudinary URLs, a YouTube
+  thumbnail, or the MP4), so the values are not wrong — but the "before" arm of
+  the table is not re-measurable, the gap round 1 recorded for §13.1 and §13.7.
+- **§13.9's accessibility sentence is imprecise.** "the eleven changed routes are
+  re-run after the final build": four are (`/about` 13:58:51, `/giving` 13:59:02,
+  `/new-building-project` 13:59:13, `/visit` 13:59:25 — exactly the four the
+  image fix touched); the other seven were last captured 13:46:42–13:48:16
+  against the pre-13:56 build. The substance holds: 32/32 JSONs score
+  `accessibility` 1.0 with zero failing audits (re-parsed this session), and the
+  seven routes are ones the diff between the two builds does not touch.
+- **`--hero-parallax` remains.** The rename cleared `--hero-logo` and
+  `--hero-photo` (zero matches), but `NextSteps.css:523,567` still consume
+  `--hero-parallax`, set inline by `NextSteps.jsx:178`. It is not a family token
+  and cannot collide with the palette block, so it is a namespace residual rather
+  than a defect — recorded for the next pass.
+
+**Verdict: BLOCK — 14 of 15.** Failed check: **15**. The `/about` H1 accent
+resolves two ways on a surface §13.6 declares theme-invariant — `#6fb0b0`
+(8.02–8.15:1) in dark, `#3a6f6f` (3.47–3.53:1) in light — which also falsifies
+§13.4's "two rules use it" and §13.9's "two heroes carry an accent line". Check
+**2** now passes: the palette is declared once, on every hero root, and consumed
+by name. One declaration closes the check-15 failure. Separately, §13.9.1's
+`/new-building-project` cause claim is unsupported (`format=1600w` returns
+499,290 B, identical to the untransformed asset) and its "renderDelay fell to
+60–178 ms" is not reproducible from the JSONs it cites; the budget failures
+themselves are stated accurately. G1 is **not signed**.
+
+**Round 3 — BLOCK, 14/15.**
+
+Every number below was re-measured on the shipped surface, not read off the prose.
+Method, so it can be re-run: the `/about` accent was re-derived on painted pixels
+with `scripts/pixel-contrast.mjs` against plates captured this session (every glyph
+and text-shadow forced transparent, dpr 1) at 1280×900 and 375×812 in **both**
+themes, with node geometry read live from the build served on port 3100
+(`BUILD_ID TFphJhRcs0N66FcqlXBWC`, rebuilt 14:17; `next-server` started 14:17).
+Palette declarations were counted across `src/`. The LCP and JS artifacts were
+parsed directly (`docs/verification/lh-perf/*.json`,
+`docs/verification/perf/build-output.txt`, `docs/verification/perf/js-budget.csv`);
+`scripts/js-budget.mjs` was re-run against the live server; the Squarespace widths
+were re-fetched from the origin.
+
+**Section ledger.** §1 Visual Theme (11), §2 Colour (32), §3 Typography (163),
+§4 Components (207), §5 Layout (302), §6 Depth (366), §7 Do's and Don'ts (386),
+§8 Responsive (414), §9 Agent Prompt Guide (467) — all nine present, none `N/A`.
+The three `N/A` strings are the validator's own check rows.
+
+**Token inventory, re-counted.** Neutral steps **9** (both modes); surfaces per
+mode **3**; borders **2**; text roles **3**; semantic **4**
+(`success / warning / danger / info`, each with a surface variant); focus ring
+**1**; elevation **0–4**; radius steps **5** (4 / 999 / 16 / 16 / 16); spacing
+steps **9** from the 4px base; z-layers **5** named, plus the recorded raw header
+stack; hero palette **15** `--hero-*` tokens, declared once
+(`page-hero.css:77–91`). State row sets: §4's four components each carry
+`state → tokens → behaviour → ARIA → test`; §13 declares no component of its own
+(a class shell over the pages' own CTAs, §13.8), so no new set is due.
+
+| # | Check | Result | The number |
+|---|---|---|---|
+| 1 | Nine sections present, none `N/A` without a reason | PASS | §1–§9 at 11/32/163/207/302/366/386/414/467; three `N/A` strings, all the validator's own rows |
+| 2 | Every hex has a semantic name and a role | PASS | `--hero-*` declared once, 15 tokens at `page-hero.css:77–91`, on all five hero roots (`:72–76`); §13.2.1's table matches the block token-for-token; no rule in the file uses a raw colour outside it — only the two authored `text-shadow` strings remain |
+| 3 | Neutral scale has 9 steps | PASS | §2 "9-step"; 11 named neutral tokens carried in both modes |
+| 4 | Both modes fully authored | PASS | §2 authors both columns; the photographic surface is a declared exception (§13.2.1, §13.6). Live: `/about` hero backing `rgb(0,0,0)` and accent `rgb(111,176,176)` under **both** `dark` and `light` |
+| 5 | Contrast written for every text token, measured | PASS | §2: 17.40/16.67, 9.00/6.84, 5.32/4.44, 6.03/5.46; §12.9.5 measures every `--hero-*` text token; §13.9's three accent rows re-derived this round |
+| 6 | Type scale: size, line-height, tracking, weight, use per row | PASS | §3's 9 rows carry all five columns. §13.4 live at 1280/768/430/375: 76.8px/800/−1.536px · 48px/−0.96px · 35.2px/−0.704px · 32px/−0.64px |
+| 7 | Body measure stated in `ch` | PASS | §3: 60ch / 66ch. §13.4's hero measure is 40rem, resolving live to `max-width: 640px` on `.page-hero__subtitle` |
+| 8 | Every §4 component has a state row set | PASS | §4's four declared components each carry all five fields; §13 introduces none |
+| 9 | Spacing derives from one stated base unit | PASS | §5: 4px; 9 steps, 4px → 96px |
+| 10 | Radius ladder defined | PASS | §5: input 4 / pill 999 / rail 16 / card 16 / modal 16 |
+| 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
+| 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4 all authored strings; §13.4's two `text-shadow`s are authored strings |
+| 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items |
+| 14 | §8 states collapsing strategy per component | PASS | nav → drawer <1024; header CTAs ≤1180 / ≤640; barometer pair <768; admin table → cards <1024; §13.3 adds the shell's own ladder |
+| 15 | No value readable two ways | **FAIL** | One instance — §13.9.1's `/about` breakdown. See below |
+
+**The round-2 check-15 defect is closed — verified on painted pixels, both themes.**
+`.about__title-accent` (`About.css:301–304`) is now `color: var(--hero-accent)`, and
+`--hero-accent` is `#6fb0b0` mode-invariant (`page-hero.css:81`). Live on port 3100,
+dark **and** light: `rgb(111,176,176)`, opacity 1, hero backing `rgb(0,0,0)`.
+Re-derived with the repo's own sampler against plates captured this session:
+
+| Width | Dark | Light | Plate |
+|---|---|---|---|
+| 1280 | **8.15** | **8.15** | `plate6about-accent-dark-1280.png` / `plate6about-accent-light-1280.png` |
+| 375 | **8.01** | **8.01** | `plate6about-accent-dark-375.png` / `plate6about-accent-light-375.png` |
+
+Both themes are identical to two decimals on identical backgrounds (`#070707` at
+1280, `#0b0a09` at 375) — the pre-fix light arm read `3.47 / 3.53` on the same
+plates. `--hero-accent` has exactly **three** consumers —
+`.page-hero__accent` (`page-hero.css:205`), `.sermons__hero-stat-number`
+(`Sermons.css:117`) and `.about__title-accent` (`About.css:302`) — and the three
+accents the family renders (`/about` "Christian Family Church", `/sermons`
+" Every Week", `/events` "at NBCFC") all resolve through it. §13.4's "three rules
+use it" and §13.9's "three heroes carry an accent line" are both now true.
+
+A scan of the ten route stylesheets that carry hero rules plus `page-hero.css` and
+`NewBelievers.css` finds **zero** hero-scoped rules setting a text colour to
+`--nbcfc-primary-text`. Every remaining occurrence of that token in those files
+resolves to a non-hero selector — About's section title, timeline nav, vision,
+values and contact blocks; Giving's body cards; Visit's CTA and section blocks;
+OurStory's pillar and mission blocks; Baptism's verse and service-detail icons;
+Events' filter, card and calendar controls; Sermons' search/card/load-more
+controls; Resources' card notes; New Believers' section eyebrows and icon wraps;
+and in `nbcfc.scss` the Kids and Contact **body** sections, the Contact hero being
+`.contact__hero-img` only. The one raw second-backing value is gone:
+`.building__hero-bg` is `var(--hero-backing)` (`NewBuilding.css:18`), and
+`.page-hero__content`'s raw `#fff` is `var(--hero-text)`.
+
+**Check 15 — FAIL, on one instance. §13.9.1 now describes `/about` with two
+different measurement runs.**
+
+- §13.9.1's LCP table gives `/about` "after" = **4.172 s**. That is the 14:17-build
+  run: `docs/verification/lh-perf/about.json` (`fetchTime` 2026-11-11T12:18:07Z,
+  i.e. 14:18:07 SAST) reports `largest-contentful-paint` **4171.51 ms**.
+- §13.9.1's residual paragraph gives `/about` `elementRenderDelay` = **39 ms**.
+  That figure is not in that artifact. The same run reports **110.869 ms**
+  (TTFB 20.121, resource-load delay 20.272, resource-load duration 41.376,
+  element render delay 110.869). 39 ms was the *previous* run's value — the one
+  round 2 recorded, since overwritten.
+- So §13.9.1's own account of `/about`'s post-fix state is half run A (the table)
+  and half run B (the residual). The route's breakdown is readable two ways, and
+  the "39 ms" claim is not supported by the only `/about` LCP artifact in the repo.
+- The other two quoted subparts hold: `/giving` **15 ms** (`giving.json` 15.425)
+  and `/visit` **36 ms** (`visit.json` 35.829). The round-2 renderDelay finding is
+  therefore fixed for two routes and not for the third — the reference route.
+- Fix: re-read the three `lcp-breakdown-insight` subparts off the current
+  `about.json` and quote **111 ms**, or re-run `/about` and use one run throughout
+  §13.9.1. Nothing else there moves: the "46 KB at priority High" hero measures
+  46,371 B at `networkRequestTime` 41.0 ms, the 10 font files and 16 script
+  requests are in the same run, and the non-hero defects disclosed below reproduce
+  (202 KB of `/sermons` images; `/visit` 588 KB of non-hero JPEGs; `/resources`
+  1979 KB of MP4 beside a 185 KB poster).
+
+**Round-2 findings re-checked one by one.**
+
+| Round-2 finding | Now | Evidence |
+|---|---|---|
+| 1 — `/about` accent readable two ways (check 15) | **PASS** | `About.css:302` is `var(--hero-accent)`; 8.15 / 8.01, identical dark and light, re-derived this session |
+| 2 — Squarespace `format=1600w` inert ("moved to format=1600w, 488 KB → 188 KB") | **PASS** | Re-fetched from the origin: no parameter **499,290 B**; `format=1600w` **499,290 B**; `format=1500w` / `1400w` / `1200w` **192,890 B**; `format=1000w` **91,942 B**. `NewBuilding.jsx:28–29` ships `format=1500w`, and §13.9.1 and the code comment now state those bytes |
+| 3 — renderDelay "fell to 60–178 ms" not reproducible | **PART** | `/giving` 15 ms and `/visit` 36 ms now match their JSONs; `/about`'s 39 ms does **not** (110.869) — the check-15 instance |
+| 4 — first-load JS metric unverifiable | **PASS** | Both metrics now carry artifacts: 108–163 KB / 9-of-11 from `build-output.txt`, 167.5–218.5 KB / 11-of-11 from `js-budget.csv`. `js-budget.mjs` re-run against the live server reproduces the CSV exactly |
+| 5 — §13.9's a11y sentence imprecise | **PART** | The sentence now names the four re-run routes and the seven against the preceding build, and 32/32 JSONs still score `accessibility` 1.0 with zero failing audits — but it says the four were re-run "after the final build", and the final build is the 14:17 rebuild while the four a11y runs are 13:58:46–13:59:20 against the 13:56 build. Right substance, stale build reference by one rebuild |
+
+**Constraint — the church standard, reported separately from the fifteen.**
+`references/church.md:108–111`: LCP < 2.5 s on throttled 4G, first-load JS
+< 120 KB gzip; both stricter than G3's 170 KB.
+
+- **LCP: the failure is stated accurately.** All 11 "after" values in §13.9.1 match
+  `docs/verification/lh-perf/*.json` to the digit — `/about` 4.1715, `/visit`
+  9.2504, `/giving` 4.4500, `/new-building-project` 5.1509, `/resources` 5.6361,
+  `/new-believers` 5.0880, `/events` 5.0318, `/about/story` 4.6854, `/contact`
+  4.2792, `/baptism` 4.0239, `/sermons` 3.4211 s; CLS 0.0000 on every route,
+  Lighthouse 13.6.0 mobile-preset. `0/11 pass` is the finding and it is not
+  concealed. The residual cause sentence is accurate in substance (10 fonts, 16
+  scripts, a 46 KB priority-High hero at 41.0 ms), with the one stale
+  `elementRenderDelay` sub-figure named under check 15.
+- **First-load JS: the dual-metric block is supported by the artifacts it cites.**
+  `build-output.txt`'s app-router table prints 108–163 KB with "First Load JS
+  shared by all" = **103 kB** (line 329), exactly as §13.9.1 states, and
+  `scripts/js-budget.mjs` re-run this session against port 3100 reproduces
+  `js-budget.csv` byte-for-byte (`/baptism` 167.5 … `/events` 218.5 KB), the
+  round-2 wire figures within ~1 KB. Both metrics breach 120 KB (9/11 and 11/11);
+  this pass added zero JavaScript. One prose overstatement: §13.9.1 says the wire
+  number "is 60–70 KB higher" than the framework number; across the eleven rows
+  the gap measures **54.6–59.5 KB**.
+- **`--hero-parallax` remains.** `NextSteps.css:523,567` still consume it, set
+  inline by `NextSteps.jsx:178`. It is not a family token and cannot collide with
+  the palette block. Recorded; not claimed fixed.
+
+**Verdict: BLOCK — 14 of 15.** Failed check: **15**. The round-2 colour defect is
+closed: the `/about` accent now resolves to one value in both themes (8.15 @1280,
+8.01 @375, re-derived on painted pixels). What blocks is §13.9.1's own log — it
+reports `/about`'s post-fix state with figures from two different runs, so the
+route's breakdown reads two ways and the "39 ms" figure is unsupported by the only
+`/about` LCP artifact in the repo. One number closes it. G1 is **not signed**.
+
+**Round 4 — PASS, 15/15.**
+
+Three documentation corrections since round 3, all in §13.9 / §13.9.1; no code, markup
+or stylesheet changed, so every geometric, colour and byte figure carries the round-3
+re-derivation unless stated. What was re-read this round: the eleven
+`docs/verification/lh-perf/*.json` LCP metrics and `lcp-breakdown-insight` breakdowns,
+`docs/verification/perf/js-budget.csv` and `build-output.txt`, all 32
+`docs/verification/lh/*.json`, and the run/build timestamps against `.next/BUILD_ID`
+(14:17) and the preceding build's leftover artifact (13:56).
+
+**Section ledger.** §1 Visual Theme (11), §2 Colour (32), §3 Typography (163),
+§4 Components (207), §5 Layout (302), §6 Depth (366), §7 Do's and Don'ts (386),
+§8 Responsive (414), §9 Agent Prompt Guide (467) — all nine present, none `N/A`. The
+`N/A` strings still standing are rows in this log only.
+
+**Token inventory, re-counted.** Neutral steps **9** (both modes); surfaces per mode
+**3**; borders **2**; text roles **3**; semantic text roles **4**
+(`--nbcfc-primary-text`, `--nbcfc-success-text`, `--nbcfc-warning-text`,
+`--nbcfc-danger-text`, surface variants via `--nbcfc-{x}-tint`) — the contract's
+"info" slot is not separately named; the fourth text role is `--nbcfc-primary-text`.
+Focus ring **1**; elevation **0–4**; radius steps **5** (4 / 999 / 16 / 16 / 16);
+spacing steps **9** from the 4px base; z-layers **5** named plus the recorded raw header
+stack; hero palette **15** `--hero-*` tokens, declared once at `page-hero.css:77–91` on
+the five hero roots (`:72–76`). State row sets: §4's four components each carry
+`state → tokens → behaviour → ARIA → test`; §13 declares no component of its own (§13.8).
+
+| # | Check | Result | The number |
+|---|---|---|---|
+| 1 | Nine sections present, none `N/A` without a reason | PASS | §1–§9 at 11/32/163/207/302/366/386/414/467; every `N/A` string is a row in this log |
+| 2 | Every hex has a semantic name and a role | PASS | `--hero-*` declared once, 15 tokens at `page-hero.css:77–91`, on all five hero roots (`:72–76`); §13.2.1 matches the block token-for-token; §12.9.5's table now carries the shipped `0.88` / 14.39:1 |
+| 3 | Neutral scale has 9 steps | PASS | §2 "9-step"; 11 named neutral tokens carried in both modes |
+| 4 | Both modes fully authored | PASS | §2 authors both columns; the photographic surface is a declared exception (§13.2.1, §13.6) |
+| 5 | Contrast written for every text token, measured | PASS | §2: 17.40/16.67, 9.00/6.84, 5.32/4.44, 6.03/5.46; §12.9.5 measures every `--hero-*` text token; §13.9's accent rows 7.28–8.48:1 |
+| 6 | Type scale: size, line-height, tracking, weight, use per row | PASS | §3's 9 rows carry all five columns; §13.4 live 76.8px/800/−1.536px · 48px · 35.2px · 32px |
+| 7 | Body measure stated in `ch` | PASS | §3: 60ch / 66ch; §13.4's 40rem resolves live to `max-width: 640px` |
+| 8 | Every §4 component has a state row set | PASS | §4's four declared components each carry all five fields; §13 adds none |
+| 9 | Spacing derives from one stated base unit | PASS | §5: 4px; 9 steps, 4px → 96px |
+| 10 | Radius ladder defined | PASS | §5: input 4 / pill 999 / rail 16 / card 16 / modal 16 |
+| 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
+| 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4 all authored strings; §13.4's two `text-shadow`s authored |
+| 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items |
+| 14 | §8 states collapsing strategy per component | PASS | nav → drawer <1024; header CTAs ≤1180 / ≤640; barometer pair <768; admin table → cards <1024; §13.3 adds the shell's own ladder |
+| 15 | No value readable two ways | **PASS** | The round-3 instance is closed — §13.9.1's `/about` table row and its breakdown now come from one run. See below |
+
+**Check 15 — PASS. The round-3 failure is closed: §13.9.1's `/about` reads from a single
+run, and the two clocks are named.**
+
+| Route | §13.9.1 LCP row | route JSON `largest-contentful-paint` | §13.9.1 renderDelay | route JSON `element render delay` | `fetchTime` |
+|---|---|---|---|---|---|
+| `/about` | 4.172 s | 4171.5129 ms | 110.9 ms | 110.869 | 2026-11-11T12:18:07.900Z |
+| `/giving` | 4.450 s | 4449.978 ms | 15.4 ms | 15.425 | 2026-11-11T11:58:09.145Z |
+| `/visit` | 9.250 s | 9250.423 ms | 35.8 ms | 35.829 | 2026-11-11T11:58:21.038Z |
+| `/new-building-project` | 5.151 s | 5150.912 ms | 25.2 ms | 25.164 | 2026-11-11T12:18:21.684Z |
+
+Each route's table row and its breakdown are the same file. `/about`'s 4.172 s and
+110.9 ms are both `about.json` (12:18:07.900Z): the two-run split round 3 measured
+("39 ms" in the table's run, 110.869 in the breakdown's run) is gone, and the string
+`39 ms` survives only in this log's historical rounds. The residual paragraph now states
+the clock rule — observed-trace subparts, read from each route's own JSON, never
+subtracted from the simulated table — and quotes 110.9 / 15.4 / 35.8 / 25.2 ms.
+
+Re-verified inside the same `/about` run: the hero at priority High is **46,371 B** at
+`networkRequestTime` 41.02 ms, alongside **10** font files and **16** script requests —
+the residual cause is accurately stated. The non-hero defects reproduce: `/sermons`
+**202.4 KB** of images, `/visit` **589 KB** of non-hero JPEGs (299.5 + 289.5),
+`/resources` **1979.4 KB** MP4 beside a **185.3 KB** poster.
+
+**The other two round-3 findings.**
+
+- **JS gap.** Recomputed per route from `js-budget.csv`
+  (`wire_gzip_initial_js_kb − next_first_load_js_kb`): minimum **54.6 KB** (`/resources`
+  213.6 − 159), maximum **59.5 KB** (`/baptism` 167.5 − 108). §13.9.1's "54.6–59.5 KB"
+  holds; "60–70 KB" now lives only in this log's round-3 row. The framework column
+  re-reads `build-output.txt` (app-router table, "First Load JS shared by all" **103 kB**,
+  line 329; `/about` 144, `/events` 163 — all 11 rows match; 9 of 11 breach).
+- **Accessibility sentence.** The sentence names the four image-fix routes and the build
+  each shipped on, and the JSONs match it. All **32** `docs/verification/lh/*.json` score
+  `accessibility` **1.0** with **zero** audits at `score === 0`. Runs: `/about`
+  12:35:03.229Z and `/new-building-project` 12:35:15.175Z (14:35 SAST, after the 14:17
+  final rebuild — `.next/BUILD_ID` mtime 14:17); `/giving` 11:58:57.654Z and `/visit`
+  11:59:20.157Z (13:58 / 13:59 SAST, after the preceding build — evidenced by
+  `.next/next-minimal-server.js.nft 2.json` mtime 13:56). Description matches timestamps.
+
+**Constraint — the church standard, reported separately from the fifteen.**
+`references/church.md:108–111`: LCP < 2.5 s on throttled 4G, first-load JS < 120 KB gzip.
+Both are breached and both are stated with measured numbers and a named residual cause.
+
+- **LCP 0/11.** All eleven "after" values match `lh-perf/*.json` to three decimals —
+  `/about` 4.172, `/visit` 9.250, `/giving` 4.450, `/new-building-project` 5.151,
+  `/resources` 5.636, `/new-believers` 5.088, `/events` 5.032, `/about/story` 4.685,
+  `/contact` 4.279, `/baptism` 4.024, `/sermons` 3.421 s — CLS 0.0000 on every route,
+  Lighthouse 13.6.0 mobile-preset against `next build` + `next start`. The residual cause
+  is accurate (10 fonts, 16 scripts, a 46 KB priority-High hero at 41.0 ms); `/sermons`
+  floors at 3.421 s, 0.9 s over budget. G3's one fix attempt is spent and the number is
+  reported — a reported finding, not a documentation defect.
+- **JS 11/11 on the wire.** 167.5–218.5 KB against 120 KB, zero bytes added by this pass;
+  stated as pre-existing and not attributable to the hero work. §13.9.1 correctly reports
+  both metrics rather than only the framework number.
+- **`--hero-parallax`.** `NextSteps.css:523,567`, set inline by `NextSteps.jsx:178`.
+  Recorded residual, not claimed fixed.
+
+**Not performed this round.** `pixel-contrast.mjs` and `js-budget.mjs` were not re-run —
+no code changed since round 3's re-derivation, and the CSV's own values were re-read and
+match. The Squarespace origin bytes were not re-fetched; `NewBuilding.jsx:29` still ships
+`format=1500w`, which §13.9.1 and the code comment both state. The pre-fix LCP arm
+(22.689 / 11.663 / 7.006 / 6.059 s) remains not independently re-measurable, as §13.9.1
+discloses.
+
+**Verdict: PASS — 15 of 15.** Check 15 passes. The last value that read two ways —
+§13.9.1's `/about` breakdown, drawn from two runs in round 3 — now comes from one file
+(`about.json`, 12:18:07.900Z) for both its table row (4.172 s) and its renderDelay
+(110.9 ms), and §13.9.1 names the observed-trace clock that produces it. The accent is
+mode-invariant (8.15 @1280, 8.01 @375, round-3 re-derivation, unchanged since no code
+moved); the JS gap is 54.6–59.5 KB; the a11y sentence matches its run timestamps. The
+church budgets remain breached and are stated with their numbers — per G3 a reported
+finding, not a documentation defect. **G1 is signed.**
+

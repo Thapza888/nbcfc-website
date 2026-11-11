@@ -113,8 +113,8 @@ const Baptism = () => {
   return (
     <div className={`baptism${isPageReady ? ' baptism--loaded' : ''}`}>
       <div className="baptism__main">
-        <section className="baptism__hero" aria-label="Water Baptism">
-          <div className="baptism__hero-bg" aria-hidden="true">
+        <section className="baptism__hero page-hero" aria-label="Water Baptism">
+          <div className="baptism__hero-bg page-hero__bg" aria-hidden="true">
             <picture>
               <source media="(min-width: 1024px)" srcSet={BAPTISM_HERO.desktop} />
               <source media="(min-width: 768px)" srcSet={BAPTISM_HERO.tablet} />
@@ -126,13 +126,15 @@ const Baptism = () => {
               />
             </picture>
           </div>
-          <div className="baptism__hero-overlay" aria-hidden="true" />
-          <div className="baptism__hero-content">
-            <h1 className="baptism__hero-title">Water Baptism</h1>
-            <p className="baptism__hero-subtitle">
-              Take your next step of faith with us. Water baptism is a public declaration that you follow Jesus and trust Him for salvation.
-            </p>
-            <div className="baptism__hero-actions">
+          <div className="baptism__hero-overlay page-hero__overlay" aria-hidden="true" />
+          <div className="baptism__hero-content page-hero__content">
+            <div className="page-hero__text">
+              <h1 className="baptism__hero-title page-hero__title">Water Baptism</h1>
+              <p className="baptism__hero-subtitle page-hero__subtitle">
+                Take your next step of faith with us. Water baptism is a public declaration that you follow Jesus and trust Him for salvation.
+              </p>
+            </div>
+            <div className="baptism__hero-actions page-hero__cta">
               <a
                 href={BAPTISM_REGISTER_URL}
                 className="baptism__hero-btn baptism__hero-btn--primary"

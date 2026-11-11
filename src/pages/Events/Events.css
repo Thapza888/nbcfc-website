@@ -63,90 +63,10 @@
   display: none;
 }
 
-/* ==========================================================================
-   2. Hero — centred, image behind, gradient to the page colour
-   ========================================================================== */
-
-.events__hero {
-  position: relative;
-  /* Tall enough that the 1.5:1 photo is cropped as little as possible, and the
-     content sits optically centred rather than crowding the top. */
-  min-height: 620px;
-  padding: 132px 0 108px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  text-align: center;
-}
-
-.events__hero-background {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-}
-
-.events__hero-image {
-  object-fit: cover;
-  /* The worship team and the screen sit in the top ~55% of the frame; the bottom
+.events__hero-image {/* The worship team and the screen sit in the top ~55% of the frame; the bottom
      is dark congregation. Weighting the crop upward keeps the subject in shot
      instead of centring on a crowd of silhouettes. */
-  object-position: center 28%;
-}
-
-/* Light scrim: strong enough to hold the heading at AA over the photo, light
-   enough that the photo still reads. */
-.events__hero-overlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgba(18, 18, 18, 0.5) 0%,
-    rgba(18, 18, 18, 0.68) 55%,
-    var(--bg-primary) 100%
-  );
-}
-
-.light .events__hero-overlay {
-  background: linear-gradient(
-    180deg,
-    rgba(245, 245, 245, 0.36) 0%,
-    rgba(245, 245, 245, 0.58) 55%,
-    var(--bg-primary) 100%
-  );
-}
-
-.events__hero-content {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
-
-.events__hero-title {
-  font-size: clamp(2.4rem, 6vw, 4rem);
-  font-weight: 800;
-  margin: 0;
-}
-
-.events__hero-title span {
-  color: var(--nbcfc-primary-text);
-}
-
-.events__hero-subtitle {
-  color: var(--text-secondary);
-  max-width: 620px;
-  margin: 14px auto 22px;
-}
-
-.events__hero-meta {
-  display: flex;
-  gap: 10px;
-  justify-content: center;
-  flex-wrap: wrap;
-}
+  object-position: center 28%;}
 
 .events__hero-meta-chip {
   display: inline-flex;
@@ -912,11 +832,6 @@
     grid-template-columns: 1fr;
     gap: 20px;
   }
-
-  .events__hero {
-    min-height: 540px;
-    padding: 104px 0 84px;
-  }
 }
 
 @media (max-width: 560px) {
@@ -929,18 +844,12 @@
   }
 
   .events__container,
-  .events__hero-content,
   .events__cta-content {
     padding: 0 18px;
   }
 
   .events__upcoming {
     padding-top: 48px;
-  }
-
-  .events__hero {
-    min-height: 400px;
-    padding: 92px 0 76px;
   }
 
   .events__communion-content {

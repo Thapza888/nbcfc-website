@@ -1,0 +1,413 @@
+   ▲ Next.js 15.5.7
+   - Environments: .env.production.local, .env.local, .env
+
+   Creating an optimized production build ...
+Browserslist: browsers data (caniuse-lite) is 11 months old. Please run:
+  npx update-browserslist-db@latest
+  Why you should do it regularly: https://github.com/browserslist/update-db#readme
+Found 6 warnings while optimizing generated CSS:
+
+Issue #1:
+[2m│   xml: lang;[22m
+[2m│ }[22m
+[2m│[22m // Programmer by Thapza // NBCFC Advanced Styles with Sass/SCSS // Variables $nbcfc-primary: #458787;
+[2m┆[22m [33m[2m^--[22m Invalid empty selector[39m
+[2m┆[22m
+[2m│ $nbcfc-secondary: #5d9c7e;[22m
+[2m│ $nbcfc-gray: #6b7280;[22m
+
+Issue #2:
+[2m│   align-items: center;[22m
+[2m│ }[22m
+[2m│[22m @mixin glass-morphism {
+[2m┆[22m       [33m[2m^--[22m Unknown at rule: @mixin[39m
+[2m┆[22m
+[2m│   background: rgba(255, 255, 255, 0.95);[22m
+[2m│   backdrop-filter: blur(20px);[22m
+
+Issue #3:
+[2m│   border: 1px solid rgba(255, 255, 255, 0.2);[22m
+[2m│ }[22m
+[2m│[22m @mixin gradient-bg {
+[2m┆[22m       [33m[2m^--[22m Unknown at rule: @mixin[39m
+[2m┆[22m
+[2m│   background: linear-gradient(135deg, $nbcfc-primary 0%, $nbcfc-secondary 100%);[22m
+[2m│ }[22m
+
+Issue #4:
+[2m│   background: linear-gradient(135deg, $nbcfc-primary 0%, $nbcfc-secondary 100%);[22m
+[2m│ }[22m
+[2m│[22m @mixin hover-lift {
+[2m┆[22m       [33m[2m^--[22m Unknown at rule: @mixin[39m
+[2m┆[22m
+[2m│   transition: transform 0.3s ease, box-shadow 0.3s ease;[22m
+[2m│   &:hover {[22m
+
+Issue #5:
+[2m│   }[22m
+[2m│ }[22m
+[2m│[22m // Component Styles .nbcfc-card {
+[2m┆[22m [33m[2m^--[22m Invalid empty selector[39m
+[2m┆[22m
+[2m│   padding: 2rem;[22m
+[2m│   margin: 1rem 0;[22m
+
+Issue #6:
+[2m│   background: linear-gradient(135deg, var(--bg-primary) 0%, lighten($nbcfc-primary, 10%) 100%);[22m
+[2m│ }[22m
+[2m│[22m // Responsive Typography .nbcfc-heading {
+[2m┆[22m [33m[2m^--[22m Invalid empty selector[39m
+[2m┆[22m
+[2m│   font-family: 'Montserrat', sans-serif;[22m
+[2m│   font-weight: 700;[22m
+
+ ✓ Compiled successfully in 4.6s
+   Linting and checking validity of types ...
+
+./src/app/api/youtube/test/route.ts
+6:27  Warning: '_request' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/app/contact/ContactPage.tsx
+2:27  Warning: 'useEffect' is defined but never used.  @typescript-eslint/no-unused-vars
+98:25  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./src/app/kids/KidsPage.tsx
+45:29  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+296:37  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+314:37  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+348:29  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+411:25  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./src/app/lib/structured-data.ts
+132:27  Warning: '_context' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/Common/Card/Card.jsx
+8:20  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./src/components/Common/Header/Header.jsx
+5:3  Warning: 'Menu' is defined but never used.  @typescript-eslint/no-unused-vars
+7:52  Warning: 'Moon' is defined but never used.  @typescript-eslint/no-unused-vars
+7:58  Warning: 'Sun' is defined but never used.  @typescript-eslint/no-unused-vars
+15:10  Warning: 'isBeyondSurveyOpen' is defined but never used.  @typescript-eslint/no-unused-vars
+359:15  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+364:15  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+712:17  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+717:17  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./src/components/Common/LegoComponents/LegoComponents.jsx
+82:1  Warning: Assign object to a variable before exporting as module default  import/no-anonymous-default-export
+
+./src/components/Kids/KidsScriptureSplit.jsx
+26:11  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./src/components/LiveStreamPlayer/LiveStreamPlayer.jsx
+14:7  Warning: 'THUMBNAIL_SRC' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+./src/components/NewBelievers/NewBelievers.jsx
+215:21  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+297:21  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./src/components/Pastors/PastorCard.jsx
+20:9  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./src/components/WeekOfPrayerSection/WeekOfPrayerSection.jsx
+19:7  Warning: 'cardReveal' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+29:10  Warning: 'zoomLinks' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+109:11  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./src/components/WorshipModern/WorshipModern.jsx
+26:5  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+150:15  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+203:9  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+332:11  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+392:13  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+477:17  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+527:72  Warning: React Hook useMemo has a missing dependency: 'prepareCatalog'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+607:14  Warning: 'e' is defined but never used.  @typescript-eslint/no-unused-vars
+640:6  Warning: React Hook useEffect has a missing dependency: 'hydrateAlbumDetails'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./src/components/WorshipShowcase/WorshipShowcase.jsx
+51:15  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./src/components/YouTube/YouTubePlayer.tsx
+104:9  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./src/data/events.js
+15:7  Warning: 'FALLBACK_IMAGE' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+./src/lib/analytics.js
+23:16  Warning: '_' is defined but never used.  @typescript-eslint/no-unused-vars
+27:12  Warning: '_' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/lib/cms.js
+10:12  Warning: '_' is defined but never used.  @typescript-eslint/no-unused-vars
+22:12  Warning: '_' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/lib/utm.js
+22:80  Warning: '_' is defined but never used.  @typescript-eslint/no-unused-vars
+28:14  Warning: '_' is defined but never used.  @typescript-eslint/no-unused-vars
+30:12  Warning: '_' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/pages/About/About.jsx
+5:10  Warning: 'staggerContainer' is defined but never used.  @typescript-eslint/no-unused-vars
+281:15  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./src/pages/Baptism/Baptism.jsx
+77:6  Warning: React Hook useEffect has a missing dependency: 'closeModal'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+185:19  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+201:19  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+217:19  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./src/pages/Easter/Easter.jsx
+64:33  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+83:33  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./src/pages/Events/EventDetail.jsx
+45:13  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./src/pages/Giving/Giving.jsx
+144:14  Warning: '_' is defined but never used.  @typescript-eslint/no-unused-vars
+343:17  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+363:17  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+379:30  Warning: '_' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/pages/Groups/Groups.jsx
+89:7  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./src/pages/HeartbeatConferencePromo/HeartbeatConferencePromo.jsx
+5:8  Warning: 'Link' is defined but never used.  @typescript-eslint/no-unused-vars
+18:3  Warning: 'HEARTBEAT_REGISTRATION_URL' is defined but never used.  @typescript-eslint/no-unused-vars
+50:10  Warning: 'isModalOpen' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+57:10  Warning: 'modalStatus' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+58:10  Warning: 'modalSubmitting' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+109:9  Warning: 'openModal' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+114:9  Warning: 'closeModal' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+118:9  Warning: 'handleModalChange' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+125:9  Warning: 'handleModalSubmit' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+./src/pages/Home/Home.jsx
+30:17  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./src/pages/Kids/Kids.jsx
+48:15  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+381:19  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+410:19  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+454:15  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+514:13  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./src/pages/NewBuilding/NewBuilding.jsx
+11:18  Warning: 'staggerContainer' is defined but never used.  @typescript-eslint/no-unused-vars
+153:21  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./src/pages/NextSteps/NextSteps.jsx
+158:6  Warning: React Hook useEffect has a missing dependency: 'sectionIds'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+209:9  Warning: 'showWaitNotification' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+282:9  Warning: 'safeActiveStepIndex' is assigned a value but never used.  @typescript-eslint/no-unused-vars
+
+./src/pages/Pastors/Pastors.tsx
+112:23  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+183:23  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./src/pages/Resources/Resources.jsx
+81:11  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+186:11  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+489:17  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+532:17  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+730:17  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./src/pages/Resources/SeriesLanding.jsx
+67:15  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./src/pages/SBI/SBI.jsx
+29:14  Warning: 'err' is defined but never used.  @typescript-eslint/no-unused-vars
+306:11  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./src/pages/Sermons/SermonDetail.jsx
+41:6  Warning: React Hook useEffect has a missing dependency: 'sermon'. Either include it or remove the dependency array.  react-hooks/exhaustive-deps
+
+./src/pages/StatementOfFaith/StatementOfFaith.jsx
+84:35  Warning: 'i' is defined but never used.  @typescript-eslint/no-unused-vars
+
+./src/pages/Visit/Visit.jsx
+444:21  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+./src/pages/nbcfc-cares/NbcfcCares.jsx
+130:29  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+161:41  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+212:41  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+
+info  - Need to disable some ESLint rules? Learn more here: https://nextjs.org/docs/app/api-reference/config/eslint#disabling-rules
+   Collecting page data ...
+   Generating static pages (0/119) ...
+   Generating static pages (29/119) 
+   Generating static pages (59/119) 
+   Generating static pages (89/119) 
+ ✓ Generating static pages (119/119)
+   Finalizing page optimization ...
+   Collecting build traces ...
+
+Route (app)                                                Size  First Load JS  Revalidate  Expire
+┌ ○ /                                                   10.9 kB         159 kB
+├ ○ /_not-found                                           172 B         103 kB
+├ ○ /about                                              5.13 kB         144 kB
+├ ○ /about/pastors                                      5.32 kB         145 kB
+├ ○ /about/story                                        3.66 kB         152 kB
+├ ƒ /admin                                                215 B         103 kB
+├ ƒ /admin/login                                        1.51 kB         104 kB
+├ ƒ /admin/pledge                                       4.08 kB         107 kB
+├ ƒ /api/admin/auth/password                              215 B         103 kB
+├ ƒ /api/admin/auth/signout                               215 B         103 kB
+├ ƒ /api/admin/campaign                                   215 B         103 kB
+├ ƒ /api/admin/pledge                                     215 B         103 kB
+├ ƒ /api/admin/pledge/[id]                                215 B         103 kB
+├ ƒ /api/admin/pledge/wipe-tests                          215 B         103 kB
+├ ƒ /api/beyond-survey-preview                            215 B         103 kB
+├ ƒ /api/contact-email                                    215 B         103 kB
+├ ƒ /api/events                                           215 B         103 kB
+├ ƒ /api/experience-survey                                215 B         103 kB
+├ ƒ /api/itunes                                           215 B         103 kB
+├ ƒ /api/kids-church-survey                               215 B         103 kB
+├ ƒ /api/ministries                                       215 B         103 kB
+├ ƒ /api/payfast/notify                                   215 B         103 kB
+├ ƒ /api/pledge                                           215 B         103 kB
+├ ƒ /api/pledge/public                                    215 B         103 kB
+├ ƒ /api/prayer-registration                              215 B         103 kB
+├ ƒ /api/sbi-interest                                     215 B         103 kB
+├ ƒ /api/sbi-interest/reminders                           215 B         103 kB
+├ ƒ /api/send-email                                       215 B         103 kB
+├ ƒ /api/sermons                                          215 B         103 kB
+├ ƒ /api/survey                                           215 B         103 kB
+├ ƒ /api/survey-email                                     215 B         103 kB
+├ ƒ /api/website-feedback                                 215 B         103 kB
+├ ƒ /api/youtube                                          215 B         103 kB
+├ ƒ /api/youtube/test                                     215 B         103 kB
+├ ○ /baptism                                            5.13 kB         108 kB
+├ ○ /contact                                            5.83 kB         145 kB
+├ ○ /disclaimer                                         1.59 kB         141 kB
+├ ○ /easter                                             3.39 kB         106 kB
+├ ○ /events                                             7.46 kB         163 kB
+├ ƒ /events/[id]                                        1.24 kB         116 kB
+├ ○ /giving                                             6.63 kB         146 kB
+├ ○ /giving/cancel                                        170 B         106 kB
+├ ○ /giving/return                                        170 B         106 kB
+├ ○ /groups                                               143 B         158 kB
+├ ○ /growth-track                                       6.87 kB         155 kB
+├ ○ /heartbeat-conference-promo                         3.61 kB         151 kB
+├ ○ /kids                                               6.71 kB         146 kB
+├ ○ /kids-church-survey                                 4.21 kB         107 kB
+├ ○ /locations                                           3.1 kB         109 kB
+├ ○ /manifest.webmanifest                                 215 B         103 kB
+├ ○ /nbcfc-cares                                        2.78 kB         106 kB
+├ ○ /new-believers                                      5.22 kB         111 kB
+├ ƒ /new-building-project                               4.13 kB         152 kB
+├ ○ /next-steps                                           215 B         103 kB
+├ ƒ /pledge                                               215 B         103 kB
+├ ○ /privacy-policy                                     1.67 kB         141 kB
+├ ○ /products                                             175 B         103 kB
+├ ○ /promo                                                788 B         107 kB
+├ ○ /resources                                          10.6 kB         159 kB          5m      1y
+├ ○ /resources/series/the-key-to-a-victorious-life       1.4 kB         144 kB
+├ ○ /robots.txt                                           215 B         103 kB
+├ ○ /sermons                                            2.37 kB         154 kB
+├ ● /sermons/[id]                                       2.66 kB         154 kB
+├   ├ /sermons/nf6W6D6OoAM
+├   ├ /sermons/oWvKDQCVJ60
+├   ├ /sermons/-1b8EzWawao
+├   └ [+18 more paths]
+├ ○ /serving                                              175 B         103 kB
+├ ○ /sitemap.xml                                          215 B         103 kB
+├ ○ /small-groups                                         143 B         158 kB
+├ ○ /statement-of-faith                                  2.3 kB         145 kB
+├ ○ /store                                                175 B         103 kB
+├ ○ /streaming                                          1.49 kB         104 kB
+├ ○ /supernatural-bible-institute                       11.3 kB         156 kB
+├ ○ /survey                                               946 B         104 kB
+├ ○ /visit                                              11.1 kB         150 kB
+├ ○ /week-of-prayer                                     6.15 kB         145 kB
+├ ○ /worship                                            9.48 kB         117 kB
+└ ○ /youth                                              8.23 kB         120 kB
++ First Load JS shared by all                            103 kB
+  ├ chunks/1255-642c76f13c20a3ec.js                     45.5 kB
+  ├ chunks/4bd1b696-100b9d70ed4e49c1.js                 54.2 kB
+  └ other shared chunks (total)                         2.95 kB
+
+Route (pages)                                              Size  First Load JS
+┌ ○ /About/About                                        5.13 kB         126 kB
+├   └ css/dc615f51d7cf220c.css                          5.03 kB
+├ ○ /Baptism/Baptism                                    5.14 kB        89.5 kB
+├   └ css/78cf7f06414437ed.css                          2.36 kB
+├ ○ /Contact/Contact                                    2.87 kB        87.2 kB
+├   └ css/f35d90fba69bb723.css                            933 B
+├ ○ /Easter/Easter                                      3.37 kB        87.7 kB
+├   └ css/ff8e995b195b5eb5.css                          2.97 kB
+├ ○ /Events/EventDetail                                 3.32 kB        98.1 kB
+├ ○ /Events/Events                                      7.47 kB         143 kB
+├ ○ /Giving/Giving                                      6.64 kB         128 kB
+├   └ css/41d17a515aee5871.css                          5.55 kB
+├ ○ /Groups/Groups                                      9.84 kB         137 kB
+├   └ css/f88adbd2c3bebe6d.css                          8.37 kB
+├ ○ /HeartbeatConferencePromo/HeartbeatConferencePromo  3.65 kB         131 kB
+├   └ css/4b699847439b595f.css                          4.25 kB
+├ ○ /HeartbeatConferencePromo/HeartbeatPromoVideo         524 B        84.9 kB
+├ ○ /Home/Home                                          11.3 kB         139 kB
+├   └ css/e94864eeef822568.css                          12.2 kB
+├ ○ /Kids/Kids                                          6.78 kB         128 kB
+├   └ css/4c9848e119f6c3d1.css                          6.21 kB
+├ ○ /KidsChurchSurvey/Protected                         1.97 kB        86.3 kB
+├ ○ /Locations/Locations                                3.12 kB        89.8 kB
+├   └ css/7f4ed7345471e8bf.css                          1.69 kB
+├ ○ /nbcfc-cares/NbcfcCares                             2.78 kB        87.2 kB
+├   └ css/4707b8f3224c3980.css                          2.57 kB
+├ ○ /NewBuilding/NewBuilding                            4.64 kB         132 kB
+├   └ css/907e11e3b3f34480.css                          1.34 kB
+├ ○ /NextSteps/NextSteps                                6.89 kB         134 kB
+├   └ css/df1b8ee0c4ae219d.css                          15.3 kB
+├ ○ /NotFound/NotFound                                    489 B        87.2 kB
+├   └ css/867edab959d8a74f.css                            538 B
+├ ○ /OurStory/OurStory                                  3.67 kB         131 kB
+├   └ css/9a01e02509bd7513.css                          2.31 kB
+├ ○ /Pastors/Pastors                                     5.1 kB         126 kB
+├   └ css/74d5f488bd69bec9.css                          1.83 kB
+├ ○ /Products/Products                                    362 B        84.7 kB
+├   └ css/d566da523486db1f.css                            454 B
+├ ○ /PromoConference/PromoConference                      806 B        87.5 kB
+├   └ css/ca927869b61549b5.css                           7.5 kB
+├ ○ /Resources/Resources                                10.6 kB         138 kB
+├   └ css/fe9a279175c84697.css                          8.42 kB
+├ ○ /Resources/SeriesLanding                            1.42 kB         125 kB
+├   └ css/d2a3c4833c592108.css                          1.65 kB
+├ ○ /SBI/SBI                                            11.3 kB         136 kB
+├   └ css/0cad1749060e918b.css                          8.17 kB
+├ ○ /SeriesDiscussionsSurvey/Protected                  1.99 kB        86.4 kB
+├ ○ /Sermons/SermonCard                                   933 B         131 kB
+├ ○ /Sermons/SermonDetail                               4.21 kB         135 kB
+├ ○ /Sermons/Sermons                                    3.16 kB         133 kB
+├ ○ /Serving/Serving                                      374 B        84.7 kB
+├   └ css/f5bbfdcebe847802.css                            508 B
+├ ○ /StatementOfFaith/StatementOfFaith                  2.31 kB         126 kB
+├   └ css/94b32cdf0bbd974b.css                            970 B
+├ ○ /Store/Store                                          363 B        84.7 kB
+├   └ css/f54e9cb44e1dbbc9.css                            507 B
+├ ○ /Streaming/Streaming                                 1.5 kB        85.9 kB
+├   └ css/22686e1d6ef7f917.css                          1.35 kB
+├ ○ /Visit/ExperienceSurveyModal                          210 B         125 kB
+├   └ css/2afdd1f1e31158a1.css                          1.56 kB
+├ ○ /Visit/Visit                                        7.42 kB         133 kB
+├   └ css/40eb441702a92f67.css                          5.76 kB
+├ ○ /WeekOfPrayerPage/WeekOfPrayerPage                  6.16 kB         127 kB
+├   └ css/2ee3b6d3584c857c.css                          3.42 kB
+├ ○ /Worship/Worship                                    9.38 kB        97.7 kB
+├   └ css/1e10728982b277d9.css                          6.71 kB
+└ ○ /Youth/Youth                                        8.12 kB        98.8 kB
+    └ css/6911894e4f28f83e.css                          5.09 kB
++ First Load JS shared by all                           84.4 kB
+  ├ chunks/framework-b9fd9bcc3ecde907.js                44.8 kB
+  ├ chunks/main-e2b22743fb2a71b4.js                     36.6 kB
+  └ other shared chunks (total)                         2.91 kB
+
+ƒ Middleware                                            34.6 kB
+
+○  (Static)   prerendered as static content
+●  (SSG)      prerendered as static HTML (uses generateStaticParams)
+ƒ  (Dynamic)  server-rendered on demand
+

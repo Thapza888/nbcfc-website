@@ -23,100 +23,16 @@
   padding-bottom: var(--baptism-page-bottom);
 }
 
-.baptism__hero {
-  position: relative;
-  width: 100%;
-  /* Safari needs an explicit width here. With `aspect-ratio` + `height: auto`
-     and no width, WebKit sizes the hero FROM the aspect ratio instead of
-     stretching it, which renders the hero (and its photo) at roughly half
-     the page width. Chrome and Firefox stretch correctly without this. */
-  height: 55vh;
-  min-height: 420px;
-  max-height: 720px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
-  color: var(--nbcfc-on-media);
-  overflow: hidden;
-}
+/* Fills the hero box. Framing (object-position) is per-photo and stays here. */
+.baptism__hero-img {display: block; object-position: center center; opacity: 0.4; transition: transform 0.8s ease, opacity 0.8s ease; transform: scale(1.04);}
 
-.baptism__hero-title {
-  color: rgba(255, 255, 255, 0.95);
-}
+/* Height, aspect-ratio and max-height now come from .page-hero. The old
+   breakpoint set replaced the shell with Cloudinary <picture> crop ratios,
+   which is exactly the drift this consolidation removes. */
 
-.baptism__hero-subtitle {
-  color: rgba(255, 255, 255, 0.9);
-}
+.baptism--loaded .baptism__hero-img {opacity: 0.4; transform: scale(1);}
 
-.baptism__hero-bg {
-  position: absolute;
-  inset: 0;
-  overflow: hidden;
-}
-
-.baptism__hero-bg picture {
-  display: block;
-  width: 100%;
-  height: 100%;
-}
-
-.baptism__hero-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center center;
-  opacity: 0.9;
-  transition: transform 0.8s ease, opacity 0.8s ease;
-  transform: scale(1.04);
-}
-
-/* Hero height matches Cloudinary <picture> crop ratios per breakpoint */
-@media (min-width: 768px) {
-  .baptism__hero {
-    height: auto;
-    min-height: clamp(460px, 52vw, 580px);
-    max-height: 660px;
-    aspect-ratio: 5 / 4;
-  }
-}
-
-@media (min-width: 1024px) {
-  .baptism__hero {
-    min-height: clamp(500px, 48vw, 620px);
-    max-height: 720px;
-    aspect-ratio: 4 / 3;
-  }
-}
-
-@media (min-width: 1280px) {
-  .baptism__hero {
-    min-height: clamp(520px, 42vw, 640px);
-    max-height: 740px;
-  }
-}
-
-.baptism--loaded .baptism__hero-img {
-  opacity: 0.9;
-  transform: scale(1);
-}
-
-.baptism__hero-content {
-  position: relative;
-  z-index: 2;
-  width: 100%;
-  max-width: 780px;
-  padding: clamp(1.25rem, 4vw, 2.25rem);
-  box-sizing: border-box;
-  opacity: 0;
-  transform: translateY(50px);
-  transition: opacity 0.8s ease, transform 0.8s ease;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-}
+.baptism__hero-content {opacity: 0; transform: translateY(50px); transition: opacity 0.8s ease, transform 0.8s ease;}
 
 .baptism--loaded .baptism__hero-content {
   opacity: 1;
@@ -136,41 +52,6 @@
 .baptism--loaded .baptism__section {
   opacity: 1;
   transform: translateY(0);
-}
-
-.baptism__hero-overlay {
-  position: absolute;
-  inset: 0;
-  /* One flat brand-derived tint instead of a gradient — the hero copy stays
-     readable and no gradient is used anywhere on the page. */
-  background: rgba(26, 58, 58, 0.68);
-  z-index: 1;
-}
-
-.baptism__hero-title {
-  font-size: clamp(2.25rem, 7vw, 3.5rem);
-  font-weight: 800;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-  margin: 0.5rem 0 1rem;
-  text-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
-}
-
-.baptism__hero-subtitle {
-  font-size: clamp(1rem, 2.5vw, 1.2rem);
-  line-height: 1.7;
-  max-width: 680px;
-  margin: 0 auto;
-  opacity: 0.92;
-}
-
-.baptism__hero-actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: center;
-  gap: 0.75rem;
-  margin-top: clamp(1.25rem, 3vw, 1.75rem);
 }
 
 .baptism__hero-btn {
@@ -694,13 +575,6 @@
     --baptism-page-bottom: clamp(2.5rem, 6vw, 3.5rem);
   }
 
-  .baptism__hero {
-    height: auto;
-    min-height: clamp(360px, 68vw, 480px);
-    max-height: 85vh;
-    aspect-ratio: 3 / 4;
-  }
-
   .baptism__service-day {
     font-size: 3rem;
   }
@@ -716,10 +590,6 @@
 @media (max-width: 480px) {
   .baptism {
     --baptism-section-gap: clamp(1.75rem, 4vw, 2.5rem);
-  }
-
-  .baptism__hero {
-    min-height: clamp(320px, 75vw, 440px);
   }
 
   .baptism__card-body {
@@ -748,10 +618,7 @@
     transition: none;
   }
 
-  .baptism--loaded .baptism__hero-img {
-    opacity: 0.9;
-    transform: scale(1);
-  }
+  .baptism--loaded .baptism__hero-img {opacity: 0.4; transform: scale(1);}
 
   .baptism--loaded .baptism__hero-content,
   .baptism--loaded .baptism__section {
