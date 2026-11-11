@@ -26,16 +26,15 @@ const nextConfig = {
   },
   // Fix workspace root warning - use absolute path
   outputFileTracingRoot: path.join(__dirname),
-  // Disable ESLint during build for faster deployment
+  // ESLint and TypeScript now gate the build. Both were `true` while the
+  // codebase carried 79 lint errors and 12 type errors; both are at zero, so
+  // the escape hatches come off and a regression fails the build instead of
+  // shipping quietly. ESLint warnings do not fail the build, only errors do.
   eslint: {
-    // Warning: This allows production builds to successfully complete even if
-    // your project has ESLint errors.
-    ignoreDuringBuilds: true,
+    ignoreDuringBuilds: false,
   },
   typescript: {
-    // Warning: Dangerously allow production builds to successfully complete even if
-    // your project has type errors. This is not recommended.
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
   async headers() {
     return [
