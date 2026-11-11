@@ -98,7 +98,7 @@
      `MuiButton-contained` CTAs, and their cards and media too). Circular icon
      buttons keep 50% — that is their system, not an exception to it.
      `--radius-pill` is deliberately NOT used by any control; it survives only
-     for genuinely circular decorative marks. Do not repoint it at a button. */
+     for containers, badges and progress tracks. Do not repoint it at a button. */
   --radius-input: 4px;
   --radius-card: 16px;
   --radius-modal: 16px;

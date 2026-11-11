@@ -573,7 +573,11 @@
 .visit__expect-card {
   background: var(--card-bg);
   border: 1px solid var(--border-color);
-  border-radius: 14px;
+  /* Cards AND the survey entry button share this base. Both roles land on 16px
+     (`--radius-card` and `--radius-control` are the same value), so the base
+     carries the card token and the `--action` variant re-states the control
+     token for intent — see §5. */
+  border-radius: var(--radius-card);
   padding: 1.5rem 1.25rem;
   transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
 }
@@ -613,6 +617,9 @@
   flex-direction: column;
   position: relative;
   overflow: hidden;
+  /* A control, not a card: the survey entry is a <button>. Same 16px, stated in
+     the control role so the intent is explicit rather than inherited. */
+  border-radius: var(--radius-control);
   border-color: transparent;
   background:
     linear-gradient(115deg, rgba(11, 21, 36, 0.9) 0%, rgba(11, 21, 36, 0.55) 55%, rgba(58, 111, 111, 0.35) 100%),
