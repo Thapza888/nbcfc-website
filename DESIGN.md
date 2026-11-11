@@ -1689,14 +1689,14 @@ recomputed from a network response.
 
 | Layer | Rule |
 |---|---|
-| Curated base | Rendered on first paint in file order. Never filtered out, never re-dated, never dropped. |
-| Feed append | A feed item is **prepended only** when its id is absent from the base **and** its publish date is strictly newer than the newest curated date. All other feed items are discarded. |
-| Feed replace | Forbidden. `setVideos(feed)` is removed; no code path replaces the catalogue. |
-| Duration | Feed items carry none. They render with no badge — never `0:00`, never a guess. |
-| Feed item routing | Appended feed items are unvetted (no verified speaker; a feed date already observed 24 days wrong). Their cards are marked `external` and open YouTube in a new tab. They receive no `/sermons/[id]` page and no sitemap entry. |
-| Structured data | `VideoObject.uploadDate` comes from the newest **curated** entry as `${date}T10:00:00+02:00`. The feed's `publishedAt` is never used for a date. |
-| Sitemap | One entry **per curated id** only (`/sermons/${id}`), newest-first. Feed-only ids are not listed. |
-| Hero stat | Number node `48+` becomes `${merged.length}`; label node `Sermons` is unchanged, so the cell reads e.g. `21` + `Sermons`. Second stat untouched. |
+| Curated base | Rendered on first paint in file order. Never filtered out, never re-dated, never dropped. It is the **only** source for this route. |
+| YouTube feed | **Removed.** The route fetches nothing. The channel feed mixed Shorts, clips, midweek teaching and podcast uploads in with the Sunday services, and carried no verified speaker, no duration and unreliable publish dates, so unvetted titles rendered as sermons. `mergeFeed` and `FeedVideo` are deleted, so no code path can re-append feed items. |
+| Weekday | **Not filtered.** Catalogue dates are *publish* dates, so a Sunday service uploaded the next day is dated Monday. Filtering by weekday would delete real sermons. |
+| Duration | Rendered only when the catalogue carries one. Never `0:00`, never a guess. |
+| Outbound links | Cards link to the in-site `/sermons/[id]` page. `Sermon.external` remains on the type as a documented shape, but nothing sets it. |
+| Structured data | `VideoObject.uploadDate` comes from the newest curated entry as `${date}T10:00:00+02:00`. |
+| Sitemap | One entry per curated id (`/sermons/${id}`), newest-first. |
+| Hero stat | Number node is `${SUNDAY_SERMONS.length}`; label node `Sermons` is unchanged, so the cell reads `21` + `Sermons`. Second stat untouched. |
 | Counts in copy | No count is hardcoded. Result count renders `${n} sermons` / `${n} of ${total} sermons`; the load-more label renders `Load ${Math.min(PAGE_SIZE, remaining)} more`. There is no "never exceeds N renders" claim. |
 
 `PAGE_SIZE = 12`. Any filter change resets `visible` to `PAGE_SIZE`.
@@ -1749,13 +1749,15 @@ two or more distinct years; otherwise it is absent from the DOM, not disabled.
   catalogue ids). The 4:3 letterbox bars are cropped by the existing
   `object-fit: cover`. `maxresdefault` stays on the detail page.
 - Duration badge, date and title type are unchanged except the date colour.
-- External feed cards: same shell, `<a target="_blank" rel="noopener noreferrer">`,
-  16px `YouTube` glyph rendered `aria-hidden`, and a visually hidden
-  `" (opens on YouTube)"` inside the accessible name.
+- Every card is a curated Sunday message and routes in-site to `/sermons/[id]`.
+  There is no external-card variant in use — the feed that produced them was
+  removed (§12.1). `Sermon.external` and the `target="_blank"` branch survive on
+  the type for shape, but nothing sets them.
 
-**Section heading copy.** H2 changes from "Latest Sermons" to "Sermon Archive",
-subtitle to "Every message we have published, in one place."
-**Draft copy — flagged for owner approval.**
+**Section heading copy.** H2 is "Sermon Archive"; the subtitle is "Every Sunday
+message we have preached, in one place." It previously read "Every message we
+have published", which stopped being accurate the moment the feed was dropped —
+the archive is now service messages only.
 
 ### 12.3 Component state rows
 
@@ -1789,7 +1791,7 @@ raw hex appears in a component.
 | | focus-visible | 2px `--nbcfc-primary-text` ring, 3px offset | ring on the link, not the wrapper | — | keyboard Tab ×N |
 | | active | unchanged | `translateY(-2px)`, 120ms ease | — | pointer |
 | | visited | unchanged | card colours are tokens, not link colours | — | computed |
-| Card (external) | all states | as curated | `target="_blank"`; `rel="noopener noreferrer"` | visually hidden " (opens on YouTube)" | axe; attribute read |
+| Card (external) | **unused** | — | branch retained for shape only; no catalogue entry sets `external` | — | `grep -c 'external: true' src/data/sermons.js` → 0 |
 | Breadcrumb link | default | text `--text-secondary` | 14px; `nav[aria-label="Breadcrumb"]` → `ol > li` | `aria-current="page"` on the last item | axe `landmark`; heading/landmark order |
 | | hover | underline | — | — | — |
 | | focus-visible | 2px `--nbcfc-primary-text` ring, 3px offset | — | — | keyboard |
@@ -1919,11 +1921,12 @@ archive is `/sermons`, the detail route is `/sermons/nf6W6D6OoAM`.
 
 | Check | Value | Method |
 |---|---|---|
-| Catalogue rendered / in data | 21 curated + 1 feed item = **22 cards**; **21** when the RSS request fails | DOM count `.sermons__grid a`; both states observed on the same build |
-| Feed append cannot replace | `XL6zCKX9LF4` ("Revival Night\| NBCFC", 2026-11-09) prepended as external, `target="_blank"`, `rel="noopener noreferrer"`; no curated id replaced | `/api/youtube` response (15 videos) + DOM attribute read |
-| Filters, load more, empty state | "faith" → 1 of 22, 1 card, Load more removed; clear → 22 sermons, 12 cards, 0 filters; Load 10 more → 22 cards, button gone; zero-result → "No sermons match those filters." + 2 clear buttons | click/input events on the built route |
+| Catalogue rendered / in data | **21 cards**, identical to `src/data/sermons.js`. The count no longer varies with network state, because the route fetches nothing | DOM count `.sermons__grid a` on the built route |
+| No feed items render | `XL6zCKX9LF4` ("Revival Night\| NBCFC") and the Short "Money is a magnifier! #NBCFC #Money #Sermon" are **absent** — the strings do not appear in the built HTML | `grep -c` against the prerendered route |
+| No feed request | `/api/youtube` is not called from `/sermons`; zero YouTube requests originate from the route | network log on the built route |
+| Filters, load more, empty state | "faith" → 1 of 21, 1 card, Load more removed; clear → 21 sermons, 12 cards, 0 filters; Load 9 more → 21 cards, button gone; zero-result → "No sermons match those filters." + 2 clear buttons | click/input events on the built route |
 | Unknown id | HTTP **404**, existing app 404 document | `GET /sermons/does-not-exist` |
-| JSON-LD `uploadDate` | `2026-11-08T10:00:00+02:00` (curated date, not the feed's 22:57 UTC) | `.next/server/app/sermons/nf6W6D6OoAM.html` |
+| JSON-LD `uploadDate` | `2026-11-08T10:00:00+02:00` (newest catalogue date) | `.next/server/app/sermons/nf6W6D6OoAM.html` |
 | Detail `<title>` / `og:title` | `Sunday Celebration • NBCFC` / `Sunday Celebration` | prerendered HTML |
 | Card date contrast, both modes | **7.06:1** dark (`#6fb0b0` on `#1a1a1a`), **5.46:1** light (`#3a6f6f` on `#fafafa`) | computed style + WCAG formula |
 | Detail text contrast, both modes | title 18.73:1 / 15.96:1; meta 6.20:1 / 5.76:1; breadcrumb 9.43:1 / 7.31:1; buttons 7.59:1 / 5.23:1 | same |

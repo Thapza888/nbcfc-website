@@ -11,7 +11,6 @@ import { fadeInUp, staggerContainer } from '../../components/Animations/Animatio
 import { Calendar, ExternalLink, Youtube } from 'lucide-react';
 import {
   getCuratedSermons,
-  mergeFeed,
   speakersOf,
   yearsOf,
   filterSermons,
@@ -27,46 +26,29 @@ const heroContentTransition = {
   transition: { duration: 0.9, delay: 0.2, ease: 'easeOut' },
 };
 
-const STATIC_SERMONS = getCuratedSermons();
+/**
+ * The Sunday-sermon catalogue, and the only source for this route.
+ *
+ * A live YouTube feed used to be merged in on mount (DESIGN.md §12.1, the old
+ * "Feed append" row). It has been removed. The channel feed carries the whole
+ * channel — Shorts, clips, midweek teaching and podcast uploads — and it
+ * arrives with no verified speaker, no duration, and a publish date already
+ * observed weeks wrong. Nothing in it separates a Sunday service message from
+ * a forty-second vertical clip, so a title like
+ * "Money is a magnifier! #NBCFC #Money #Sermon" rendered in the archive next to
+ * real sermons.
+ *
+ * `src/data/sermons.js` is the church's Sunday-service list — its own header
+ * says "add new Sunday streams at the top". Its dates are *publish* dates read
+ * from each watch page, which is why several fall on a Monday: a service held
+ * on Sunday and uploaded the next day. Filtering this list by weekday would
+ * delete real sermons, so it is deliberately not filtered.
+ */
+const SUNDAY_SERMONS = getCuratedSermons();
 
 /* ─── main component ─── */
 function Sermons() {
-  const [videos, setVideos] = useState(STATIC_SERMONS);
   const reduceMotion = useReducedMotion();
-
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      try {
-        let sourceVideos = [];
-
-        // Prefer RSS for stable published dates and channel ordering.
-        const rssRes = await fetch('/api/youtube?action=latest&source=rss&maxResults=24', { cache: 'no-store' });
-        const rssData = await rssRes.json();
-        if (Array.isArray(rssData?.videos) && rssData.videos.length) {
-          sourceVideos = rssData.videos;
-        }
-
-        if (sourceVideos.length === 0) {
-          const latestRes = await fetch('/api/youtube?action=latest&maxResults=24', { cache: 'no-store' });
-          const latestData = await latestRes.json();
-          if (Array.isArray(latestData?.videos) && latestData.videos.length) {
-            sourceVideos = latestData.videos;
-          }
-        }
-
-        if (cancelled || sourceVideos.length === 0) return;
-
-        // Prepend-only. The curated catalogue is never replaced, re-dated or
-        // dropped; feed items carry no duration and no verified speaker, so
-        // they stay external and keep their own date (DESIGN.md §12.1).
-        setVideos((current) => mergeFeed(current, sourceVideos));
-      } catch (_) {
-        // The curated list stays on screen. There is no empty state to fall into.
-      }
-    })();
-    return () => { cancelled = true; };
-  }, []);
 
   return (
     <div className="sermons">
@@ -108,7 +90,7 @@ function Sermons() {
 
           <div className="sermons__hero-stats" aria-label="Sermon statistics">
             <div className="sermons__hero-stat">
-              <span className="sermons__hero-stat-number">{videos.length}</span>
+              <span className="sermons__hero-stat-number">{SUNDAY_SERMONS.length}</span>
               <span className="sermons__hero-stat-label">Sermons</span>
             </div>
             <div className="sermons__hero-stat">
@@ -134,10 +116,10 @@ function Sermons() {
         <div className="sermons__container">
           <div className="sermons__section-head">
             <h2 id="latest-sermons-title" className="sermons__section-title">Sermon Archive</h2>
-            <p className="sermons__section-subtitle">Every message we have published, in one place.</p>
+            <p className="sermons__section-subtitle">Every Sunday message we have preached, in one place.</p>
           </div>
 
-          <SermonArchive videos={videos} reduceMotion={Boolean(reduceMotion)} />
+          <SermonArchive videos={SUNDAY_SERMONS} reduceMotion={Boolean(reduceMotion)} />
         </div>
       </motion.section>
 
