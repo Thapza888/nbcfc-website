@@ -31,7 +31,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
   background: var(--nbcfc-primary-tint, rgba(69, 135, 135, 0.15));
   border: 1px solid var(--nbcfc-primary-border, rgba(69, 135, 135, 0.4));
   padding: 0.4rem 0.9rem;
@@ -106,7 +106,7 @@
 }
 
 .wop-zoom__card-meta-sep {
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
   font-weight: 700;
 }
 
@@ -138,7 +138,7 @@
 }
 
 .wop-zoom__btn--secondary {
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
   background: transparent;
   border: 2px solid var(--nbcfc-primary-border, rgba(69, 135, 135, 0.4));
 }
@@ -182,7 +182,7 @@
 
 .wop-zoom__link-line a,
 .wop-zoom__chat-line a {
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;

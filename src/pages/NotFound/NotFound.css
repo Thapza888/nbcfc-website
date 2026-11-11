@@ -24,7 +24,7 @@
   font-size: clamp(32px, 5vw, 56px);
   line-height: 1.15;
   font-weight: 700;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   margin-bottom: 12px;
 }
 

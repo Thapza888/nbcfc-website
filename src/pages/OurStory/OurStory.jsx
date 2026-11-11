@@ -213,7 +213,7 @@ function OurStoryNarrative() {
       <div className="our-story__narrative-body">
         <p>
           New Beginnings Christian Family Church was founded in 2004 with a vision to create a place where
-          people could experience God's love, healing, and a fresh start. What began as a small group in a
+          people could experience God’s love, healing, and a fresh start. What began as a small group in a
           pre-school quickly grew into a vibrant community, driven by faith and a passion to share the Gospel.
         </p>
         <p>

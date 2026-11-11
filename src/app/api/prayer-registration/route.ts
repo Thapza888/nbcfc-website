@@ -6,7 +6,9 @@ const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
 const RATE_LIMIT_MAX = 10;
 const rateMap = new Map<string, { first: number; count: number }>();
 
-const registrationDelegate = (prisma as unknown as { prayerRegistration: any }).prayerRegistration;
+// The model exists in prisma/schema.prisma and in the generated client, so the
+// `as unknown as { ...: any }` escape hatch was no longer doing anything.
+const registrationDelegate = prisma.prayerRegistration;
 
 type PrayerPayload = {
     firstName?: unknown;

@@ -48,7 +48,7 @@
   font-size: clamp(1.4rem, 3vw, 2.2rem);
   font-weight: 800;
   letter-spacing: -0.01em;
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
   margin: 0;
 }
 
@@ -138,7 +138,9 @@
   display: flex;
   align-items: center;
   padding: 0.6rem 1.3rem;
-  background: #458787;
+  /* #458787 under white is 4.14:1 — under AA for this 12.5px label.
+     --nbcfc-primary-dim is the same hue at 5.70:1. */
+  background: var(--nbcfc-primary-dim);
   color: #ffffff;
   font-family: 'Montserrat', sans-serif;
   font-size: 0.78rem;
@@ -183,7 +185,7 @@
 .res-prayer__card-address svg {
   flex-shrink: 0;
   margin-top: 0.15rem;
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
 }
 
 .res-prayer__card-cta {
@@ -208,7 +210,7 @@
 }
 
 .res-prayer__card-cta:hover {
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
 }
 
 .res-prayer__card-cta:hover svg {
@@ -239,7 +241,7 @@
 }
 
 .light .res-prayer__card-pill-day {
-  background: #458787;
+  background: var(--nbcfc-primary-dim);
   color: #ffffff;
 }
 

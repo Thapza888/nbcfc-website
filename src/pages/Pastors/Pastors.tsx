@@ -143,7 +143,7 @@ function Pastors() {
                           <Compass size={18} />
                         </div>
                         <div className="pastor-feature-item__text-box">
-                          <h4>Visionary Direction</h4>
+                          <h3>Visionary Direction</h3>
                           <p>Guiding our faith community with prophetic depth, integrity, and grace.</p>
                         </div>
                       </div>
@@ -153,7 +153,7 @@ function Pastors() {
                           <Heart size={18} />
                         </div>
                         <div className="pastor-feature-item__text-box">
-                          <h4>Discipleship &amp; Care</h4>
+                          <h3>Discipleship &amp; Care</h3>
                           <p>Committed to training and equipping believers to live victoriously every day.</p>
                         </div>
                       </div>
@@ -204,7 +204,7 @@ function Pastors() {
                       With over 26 years of dedicated full-time ministry, Dr Nicky and Ps Lillian carry a profound mantle for teaching, healing, and global revival.
                     </p>
                     <p className="pastor-premium-bio">
-                      As the Founders of NBCFC, they have established a legacy marked by structural excellence, deep spiritual encounters, and the move of the Holy Spirit. Ps Lillian leads 'Heartbeat Woman', championing women's empowerment with profound spiritual insight and deep pastoral grace.
+                      As the Founders of NBCFC, they have established a legacy marked by structural excellence, deep spiritual encounters, and the move of the Holy Spirit. Ps Lillian leads ’Heartbeat Woman’, championing women’s empowerment with profound spiritual insight and deep pastoral grace.
                     </p>
 
                     {/* SMI TV Platform Integration */}

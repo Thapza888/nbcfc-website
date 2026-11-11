@@ -47,7 +47,7 @@
   font-family: 'Montserrat', sans-serif;
   font-size: clamp(1.2rem, 2.5vw, 1.4rem);
   font-weight: 600;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   margin: 0 0 0.75rem;
 }
 
@@ -124,7 +124,7 @@
 }
 
 .statement-of-faith__cta-btn--primary {
-  background: var(--nbcfc-primary);
+  background: var(--nbcfc-primary-dim);
   color: #fff;
 }
 
@@ -141,7 +141,7 @@
 
 .statement-of-faith__cta-btn--secondary:hover {
   border-color: var(--nbcfc-primary);
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
 }
 
 /* Responsive – Elevation-style breakpoints (768, 480, 375) */

@@ -40,16 +40,22 @@ export default function LiveStreamPlayer({ title = 'NBCFC Live Stream' }) {
           type="button"
           className="live-player__facade"
           onClick={start}
-          aria-label="Play live stream — join us on Sunday"
         >
           <span className="live-player__facade-bg" aria-hidden="true" />
           <span className="live-player__facade-shade" aria-hidden="true" />
-          <span className="live-player__facade-content" aria-hidden="true">
-            <span className="live-player__play">
+          <span className="live-player__facade-content">
+            <span className="live-player__play" aria-hidden="true">
               <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M8 5v14l11-7z" />
               </svg>
             </span>
+            {/*
+              The visible wording is the accessible name, with the action word
+              prepended for screen readers. The old aria-label replaced the name
+              outright, so WCAG 2.5.3 (Label in Name) failed: the visible text
+              "Join Us on SundayLive at 10:30…" was not contained in it.
+            */}
+            <span className="visually-hidden">Play live stream —</span>
             <span className="live-player__heading">Join Us on Sunday</span>
             <span className="live-player__sub">Live at 10:30 AM &amp; 5:00 PM (CAT)</span>
           </span>

@@ -246,7 +246,7 @@ export default function KidsPage() {
                     <motion.div initial="hidden" whileInView="visible" viewport={{ once: true, margin: '-100px' }} variants={fadeIn} className="kids-section-header">
                         <h2 className="kids-section-title kids-section-title--dark">Safe, Secure & Fun</h2>
                         <p className="kids-section-subtitle kids-section-subtitle--dark">
-                            Your child's safety is our top priority. Our team works hard to create a secure environment where kids can experience God and have fun.
+                            Your child’s safety is our top priority. Our team works hard to create a secure environment where kids can experience God and have fun.
                         </p>
                     </motion.div>
 
@@ -335,7 +335,7 @@ export default function KidsPage() {
                             <span className="kids-dedication-badge">A Special Milestone</span>
                             <h2 className="kids-dedication-title">Child Dedication</h2>
                             <p className="kids-dedication-desc">
-                                Child Dedication is a meaningful moment where parents publicly commit to raising their child in God's ways. Our pastors pray over your family, asking for God's guidance and blessing over your little one's life.
+                                Child Dedication is a meaningful moment where parents publicly commit to raising their child in God’s ways. Our pastors pray over your family, asking for God’s guidance and blessing over your little one’s life.
                             </p>
                             <LegoButton
                                 size="lg"

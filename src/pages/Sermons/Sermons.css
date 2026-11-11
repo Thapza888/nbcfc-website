@@ -41,7 +41,7 @@
   --hero-text: #ffffff;
   --hero-text-secondary: rgba(255, 255, 255, 0.72);
   --hero-text-meta: rgba(255, 255, 255, 0.55);
-  --hero-scroll-text: rgba(255, 255, 255, 0.4);
+  --hero-scroll-text: rgba(255, 255, 255, 0.55);
   --hero-accent: #6fb0b0;
   --hero-scroll-bar: rgba(111, 176, 176, 0.6);
   --hero-scrim-soft: rgba(0, 0, 0, 0.2);
@@ -609,7 +609,9 @@
   position: relative;
   overflow: hidden;
   padding: 6rem 0;
-  background: linear-gradient(135deg, var(--nbcfc-primary, #6bbea2) 0%, var(--nbcfc-secondary, #458787) 100%);
+  /* The raw gradient put #458787 and #5d9c7e under the white label, description
+     and outline button — 4.14:1 and 3.22:1, both under AA. */
+  background: var(--grad-brand-fill);
 }
 
 .sermons__cta::before {

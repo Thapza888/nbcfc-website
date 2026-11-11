@@ -34,7 +34,7 @@ function InterestSignupForm() {
   }
 
   if (submitted) {
-    return <div className="sbi__interest-success">Thank you! We'll remind you when applications open.</div>;
+    return <div className="sbi__interest-success">Thank you! We’ll remind you when applications open.</div>;
   }
 
   return (

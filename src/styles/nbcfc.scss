@@ -153,7 +153,7 @@ $nbcfc-dark: #121212;
   font-weight: 800;
   text-align: center;
   margin: 0 0 1rem;
-  color: var(--nbcfc-primary)
+  color: var(--nbcfc-primary-text)
 }
 
 .kids__section-intro {
@@ -325,14 +325,14 @@ $nbcfc-dark: #121212;
 
 .kids__hero-btn--primary {
   background: #ffffff;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   border: 2px solid #ffffff
 }
 
 .kids__hero-btn--primary:hover {
   background: #f0f0f0;
   border-color: #f0f0f0;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   transform: translateY(-2px)
 }
 
@@ -398,7 +398,7 @@ $nbcfc-dark: #121212;
   padding: 4px 10px;
   border-radius: 999px;
   background: rgba(107, 190, 162, .15);
-  color: var(--nbcfc-primary)
+  color: var(--nbcfc-primary-text)
 }
 
 .kids__age-title {
@@ -428,7 +428,7 @@ $nbcfc-dark: #121212;
   padding: 6px 12px;
   border-radius: 999px;
   background: rgba(69, 135, 135, .15);
-  color: var(--nbcfc-primary)
+  color: var(--nbcfc-primary-text)
 }
 
 .kids__steps {
@@ -512,7 +512,7 @@ $nbcfc-dark: #121212;
   align-items: center;
   justify-content: center;
   font-size: .8rem;
-  color: var(--nbcfc-primary)
+  color: var(--nbcfc-primary-text)
 }
 
 .kids__safety-text {
@@ -567,7 +567,7 @@ $nbcfc-dark: #121212;
   font-size: 1.1rem;
   font-weight: 800;
   margin: 0 0 .9rem;
-  color: var(--nbcfc-primary)
+  color: var(--nbcfc-primary-text)
 }
 
 .kids__nursing-text {
@@ -633,7 +633,7 @@ $nbcfc-dark: #121212;
   font-size: 1rem;
   font-weight: 700;
   margin: 0 0 .85rem;
-  color: var(--nbcfc-primary)
+  color: var(--nbcfc-primary-text)
 }
 
 .kids__dedication-text {
@@ -678,7 +678,7 @@ $nbcfc-dark: #121212;
   font-size: 1.2rem;
   font-weight: 800;
   margin: 0 0 .75rem;
-  color: var(--nbcfc-primary)
+  color: var(--nbcfc-primary-text)
 }
 
 .kids__modal-text {
@@ -772,7 +772,7 @@ $nbcfc-dark: #121212;
   font-family: Poppins, sans-serif;
   font-size: .9rem;
   font-weight: 600;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   text-decoration: none;
   margin-top: .5rem
 }
@@ -1249,7 +1249,7 @@ $nbcfc-dark: #121212;
   font-size: clamp(1.7rem, 4vw, 2.5rem);
   font-weight: 800;
   margin: 0 0 1rem;
-  color: var(--nbcfc-primary)
+  color: var(--nbcfc-primary-text)
 }
 
 .contact__section-intro {
@@ -1305,7 +1305,7 @@ $nbcfc-dark: #121212;
   font-size: 1.25rem;
   font-weight: 800;
   margin: 0;
-  color: var(--nbcfc-primary)
+  color: var(--nbcfc-primary-text)
 }
 
 .contact__card-text {
@@ -1369,7 +1369,7 @@ $nbcfc-dark: #121212;
 .contact__whatsapp-label {
   font-family: Montserrat, sans-serif;
   font-weight: 800;
-  color: var(--nbcfc-primary)
+  color: var(--nbcfc-primary-text)
 }
 
 .contact__whatsapp-number {
@@ -1419,7 +1419,7 @@ $nbcfc-dark: #121212;
 .contact__details-label {
   font-family: Montserrat, sans-serif;
   font-weight: 700;
-  color: var(--nbcfc-primary)
+  color: var(--nbcfc-primary-text)
 }
 
 .contact__details-link {
@@ -1497,7 +1497,7 @@ $nbcfc-dark: #121212;
 .contact__form-label {
   font-family: Montserrat, sans-serif;
   font-weight: 700;
-  color: var(--nbcfc-primary)
+  color: var(--nbcfc-primary-text)
 }
 
 .contact__form-input,
@@ -1620,7 +1620,7 @@ html.light .contact__glass-card,
   height: 48px;
   border-radius: 12px;
   background: rgba(69, 135, 135, 0.15);
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   flex-shrink: 0;
   transition: transform 0.3s ease;
 }
@@ -1719,7 +1719,7 @@ html.light .contact__glass-card,
   text-transform: uppercase;
   text-decoration: none;
   color: #fff;
-  background: linear-gradient(135deg, var(--nbcfc-primary) 0%, var(--nbcfc-secondary, #5d9c7e) 100%);
+  background: var(--grad-brand-fill);
   box-shadow: 0 12px 28px rgba(69, 135, 135, 0.35);
   transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
   box-sizing: border-box;
@@ -1790,7 +1790,7 @@ html.light .contact__glass-card,
   top: -12px;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
 }
 
 .contact__checkbox-group {
@@ -1821,7 +1821,10 @@ html.light .contact__glass-card,
   padding: 1rem 2rem;
   min-height: 54px;
   border-radius: 999px;
-  background: var(--nbcfc-primary);
+  /* --nbcfc-primary (#458787) under white is 4.14:1 — under AA. The dim token is
+     the documented accessible counterpart (5.70:1) and is used wherever primary
+     carries text or sits under it. */
+  background: var(--nbcfc-primary-dim);
   color: #fff;
   font-family: Inter, Montserrat, sans-serif;
   font-weight: 700;
@@ -1870,7 +1873,7 @@ html.light .contact__glass-card,
 }
 
 .contact__success-icon {
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   margin-bottom: 1rem;
 }
 

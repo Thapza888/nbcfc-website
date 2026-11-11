@@ -43,7 +43,7 @@
   border-radius: 999px;
   border: 1px solid rgba(69, 135, 134, 0.15);
   background: rgba(69, 135, 134, 0.08);
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
   font-family: 'Montserrat', system-ui, sans-serif;
   font-size: 0.6875rem;
   font-weight: 700;
@@ -296,7 +296,7 @@
   border-radius: 999px;
   background: rgba(69, 135, 134, 0.08);
   border: 1px solid rgba(69, 135, 134, 0.15);
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
   font-family: 'Montserrat', system-ui, sans-serif;
   font-size: 0.6875rem;
   font-weight: 700;
@@ -355,7 +355,7 @@
 .social-icon {
   width: 20px;
   height: 20px;
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
   transition: transform 0.3s ease;
 }
 
@@ -365,7 +365,7 @@
     border-color: rgba(69, 135, 134, 0.4);
     background: #ffffff;
     box-shadow: 0 12px 24px rgba(69, 135, 134, 0.12);
-    color: var(--nbcfc-primary, #458787);
+    color: var(--nbcfc-primary-text, #3a6f6f);
   }
 
   .social-btn:hover .social-icon {
@@ -428,7 +428,7 @@
 .get-involved__secondary-link {
   border: 1px solid rgba(69, 135, 134, 0.3);
   background: transparent;
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
 }
 
 /* Light theme: #458787 only reaches ~4.1:1 on a light surface — below AA at
@@ -478,7 +478,7 @@ html.dark .get-involved__cta-eyebrow,
 .dark .get-involved__cta-eyebrow {
   background: rgba(69, 135, 134, 0.1);
   border-color: rgba(69, 135, 134, 0.2);
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
 }
 
 html.dark .get-involved__title,
@@ -549,7 +549,7 @@ html.dark .social-btn:hover,
 .dark .social-btn:hover {
   background: rgba(69, 135, 134, 0.15);
   border-color: rgba(69, 135, 134, 0.4);
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
 }
 
 html.dark .get-involved__secondary-link,
@@ -564,7 +564,7 @@ html.dark .get-involved__secondary-link:hover,
 .dark .get-involved__secondary-link:hover {
   background: rgba(69, 135, 134, 0.2);
   border-color: var(--nbcfc-primary);
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
 }
 
 html.dark .get-involved__stay-connected,

@@ -43,7 +43,7 @@ export default function PrivacyPolicyPage() {
                     </p>
                 </section>
                 <section className="mb-8">
-                    <h2 className="text-xl font-semibold mb-2">Children's Privacy</h2>
+                    <h2 className="text-xl font-semibold mb-2">Children’s Privacy</h2>
                     <p className="nbcfc-text">
                         We do not knowingly collect personal information from children under 13. If you believe a child has provided us with personal information, please contact us so we can remove it.
                     </p>

@@ -3,6 +3,7 @@
 
 import { NextRequest, NextResponse } from 'next/server';
 import { fetchYouTubeVideosFromRSS } from '../../../lib/youtube-rss';
+import type { YouTubeVideo } from '../../../lib/youtube';
 
 export const dynamic = 'force-dynamic';
 export const revalidate = 0;
@@ -30,7 +31,9 @@ export async function GET(request: NextRequest) {
     const source = (searchParams.get('source') || '').trim().toLowerCase();
     const videoId = searchParams.get('videoId') || '';
 
-    let videos: any[] = [];
+    // Both sources return this exact shape: the YouTube service and
+    // fetchYouTubeVideosFromRSS agree field for field.
+    let videos: YouTubeVideo[] = [];
 
     if (action === 'live') {
       if (hasApiKey()) {
@@ -107,10 +110,14 @@ export async function GET(request: NextRequest) {
       },
       { headers: noStoreHeaders },
     );
-  } catch (error: any) {
-    console.error('❌ YouTube error:', error?.message || error);
+  } catch (error) {
+    const message =
+      error instanceof Error && error.message
+        ? error.message
+        : 'Failed to fetch YouTube data';
+    console.error('❌ YouTube error:', message);
     return NextResponse.json(
-      { success: false, error: error?.message || 'Failed to fetch YouTube data', videos: [] },
+      { success: false, error: message, videos: [] },
       { status: 500, headers: noStoreHeaders },
     );
   }

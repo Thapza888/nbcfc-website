@@ -33,7 +33,7 @@ const WorshipShowcase = () => {
             <span className="title-sub">Albums &amp; Music</span>
           </h2>
           <p className="worship-subtitle">
-            Discover our collection of worship albums and experience God's presence through music
+            Discover our collection of worship albums and experience God’s presence through music
           </p>
         </motion.div>
 

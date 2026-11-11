@@ -38,7 +38,8 @@ export async function POST(req: Request) {
     }
 
     // Basic server-side validation: ensure at least one answer field exists
-    const hasAnswer = ['duration', 'attended', 'enjoyed'].some((k) => (body as any)[k]);
+    const answers = body as Record<string, unknown>;
+    const hasAnswer = ['duration', 'attended', 'enjoyed'].some((k) => answers[k]);
     if (!hasAnswer) {
       return NextResponse.json({ success: false, error: 'No survey answers provided' }, { status: 400 });
     }

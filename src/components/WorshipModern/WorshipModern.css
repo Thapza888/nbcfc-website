@@ -6,8 +6,13 @@
   --worship-border: rgba(255, 255, 255, 0.1);
   --worship-text-primary: #ffffff;
   --worship-text-secondary: rgba(255, 255, 255, 0.7);
-  /* Use site-wide accent color to match brand */
-  --worship-accent: var(--accent-color, #458787);
+  /* Use site-wide accent color to match brand.
+     .worship-modern paints #0b0f19 in BOTH themes, so the accent has to hold a
+     dark-surface value in both themes too — hence --on-dark-accent rather than
+     --nbcfc-primary-text, which flips to the dark #3a6f6f under .light and would
+     land on #0b0f19 at 3.33:1. #6fb0b0 measures 7.69:1 on this page, both as
+     text and as a fill under --worship-dark-bg. */
+  --worship-accent: var(--on-dark-accent, #6fb0b0);
   --worship-accent-hover: color-mix(in srgb, var(--worship-accent) 80%, #ffffff 20%);
 }
 

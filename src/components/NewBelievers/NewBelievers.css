@@ -306,7 +306,7 @@
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
 }
 
 .newbelievers__section-title {
@@ -496,7 +496,7 @@
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
 }
 
 .newbelievers__fresh-start-title {
@@ -529,7 +529,7 @@
   margin-bottom: 1rem;
   border-radius: 12px;
   background: var(--nbcfc-primary-tint);
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   flex-shrink: 0;
 }
 
@@ -624,7 +624,9 @@
 }
 
 .newbelievers__cta--primary {
-  background: var(--nbcfc-primary);
+  /* #458787 under --nbcfc-on-primary is 4.14:1. The dim token is the documented
+     fill/text counterpart at 5.70:1, same hue. */
+  background: var(--nbcfc-primary-dim);
   color: var(--nbcfc-on-primary);
   border: none;
 }
@@ -659,7 +661,7 @@
 
 .newbelievers__cta--outline {
   background: transparent;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   border: 2px solid var(--nbcfc-primary-border);
 }
 
@@ -786,7 +788,7 @@
   width: 40px;
   height: 40px;
   margin: 0 auto 0.75rem;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
 }
 
 /* Step cards */
@@ -836,7 +838,7 @@
   height: 46px;
   border-radius: 12px;
   background: var(--nbcfc-primary-tint);
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   margin-bottom: 0.85rem;
   flex-shrink: 0;
 }
@@ -865,7 +867,7 @@
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   text-decoration: none;
   min-height: 44px;
   display: inline-flex;
@@ -886,7 +888,7 @@
   height: 38px;
   margin: 0 auto 0.85rem;
   display: block;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
 }
 
 @media (max-width: 767px) {

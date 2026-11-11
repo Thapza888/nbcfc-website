@@ -45,7 +45,7 @@
   border-radius: 999px;
   border: 1px solid rgba(69, 135, 134, 0.15);
   background: rgba(69, 135, 134, 0.08);
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
   font-family: 'Montserrat', system-ui, sans-serif;
   font-size: 0.6875rem;
   font-weight: 700;
@@ -107,7 +107,7 @@
   background: var(--card-bg, #ffffff);
   border-color: rgba(69, 135, 134, 0.3);
   box-shadow: 0 16px 32px rgba(15, 23, 42, 0.1), 0 0 0 1px rgba(69, 135, 134, 0.1);
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
 }
 
 .ministries-nav__btn:focus-visible {
@@ -331,7 +331,7 @@ html.dark .ministries-eyebrow,
 .dark .ministries-eyebrow {
   background: rgba(69, 135, 134, 0.1);
   border-color: rgba(69, 135, 134, 0.2);
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
 }
 
 html.dark .ministries-title,
@@ -358,7 +358,7 @@ html.dark .ministries-nav__btn:focus-visible,
 .dark .ministries-nav__btn:focus-visible {
   background: rgba(69, 135, 134, 0.15);
   border-color: rgba(69, 135, 134, 0.3);
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
 }
 
 html.dark .ministry-card,

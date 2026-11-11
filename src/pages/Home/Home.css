@@ -467,7 +467,7 @@ html.dark .home-series-row .overflowing-love .series-card__image-wrapper,
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
   margin-bottom: 0.9rem;
 }
 
@@ -491,7 +491,7 @@ html.dark .home-series-row .overflowing-love .series-card__image-wrapper,
 }
 
 .home-leadership__highlight {
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
   font-weight: 700;
 }
 
@@ -552,7 +552,7 @@ html.dark .home-series-row .overflowing-love .series-card__image-wrapper,
   height: 32px;
   border-radius: 999px;
   background: rgba(69, 135, 135, 0.14);
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
   transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease;
 }
 
@@ -606,7 +606,7 @@ html.dark .home-series-row .overflowing-love .series-card__image-wrapper,
 }
 
 .home-leadership__handle:hover .home-leadership__handle-at {
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
 }
 
 .home-leadership__handle:focus-visible {

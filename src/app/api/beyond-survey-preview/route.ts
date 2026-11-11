@@ -16,8 +16,9 @@ function createCookieResponse(body: Record<string, unknown>, status = 200) {
   return response;
 }
 
-function hasValidPreviewCookie() {
-  const cookieStore = cookies();
+// `cookies()` is async from Next 15 on; awaiting it is required, not optional.
+async function hasValidPreviewCookie() {
+  const cookieStore = await cookies();
   const cookie = cookieStore.get(COOKIE_NAME);
   return cookie?.value === COOKIE_VALUE;
 }
@@ -41,7 +42,7 @@ export async function POST(req: Request) {
 }
 
 export async function GET() {
-  if (!hasValidPreviewCookie()) {
+  if (!(await hasValidPreviewCookie())) {
     return NextResponse.json({ success: false, error: 'Not authorized.' }, { status: 401 });
   }
 

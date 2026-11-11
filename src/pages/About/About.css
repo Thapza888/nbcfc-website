@@ -53,7 +53,7 @@
   font-family: 'Montserrat', sans-serif;
   font-size: clamp(1.6rem, 4vw, 2.6rem);
   font-weight: 800;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   text-align: center;
   margin: 0 0 0.85rem;
   line-height: 1.2;
@@ -104,7 +104,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: var(--nbcfc-primary);
+    color: var(--nbcfc-primary-text);
     margin: 0 0 12px 20px;
   }
 
@@ -158,7 +158,7 @@
   }
 
   .about-timeline-nav__link--active {
-    color: var(--nbcfc-primary);
+    color: var(--nbcfc-primary-text);
     font-weight: 700;
   }
 
@@ -167,7 +167,7 @@
     transform: scale(1.4);
   }
 
-  .about-timeline-nav__link:hover { color: var(--nbcfc-primary); }
+  .about-timeline-nav__link:hover { color: var(--nbcfc-primary-text); }
   .about-timeline-nav__link:hover .about-timeline-nav__dot { background: var(--nbcfc-primary); }
 
   .about-timeline-nav__link:focus-visible {
@@ -303,7 +303,7 @@
 }
 
 .about__title-accent {
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   display: block;
 }
 
@@ -431,7 +431,7 @@
 .about__vision-cite {
   font-style: normal;
   font-weight: 600;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   white-space: nowrap;
 }
 
@@ -489,7 +489,7 @@ html.dark .about__vision-figure,
   font-family: 'Montserrat', sans-serif;
   font-size: 1.05rem;
   font-weight: 700;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   margin: 0 0 0.6rem;
 }
 
@@ -565,7 +565,7 @@ html.dark .about__vision-figure,
   font-family: 'Montserrat', sans-serif;
   font-size: 1.02rem;
   font-weight: 700;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   margin: 0 0 0.3rem;
   overflow-wrap: break-word;
   word-break: break-word;
@@ -606,7 +606,7 @@ html.dark .about__vision-figure,
   font-family: 'Montserrat', sans-serif;
   font-size: 0.72rem;
   font-weight: 700;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   margin: 0 0 0.85rem;
   text-transform: uppercase;
   letter-spacing: 0.09em;
@@ -633,7 +633,7 @@ html.dark .about__vision-figure,
 .about__service-time strong {
   font-family: 'Montserrat', sans-serif;
   font-size: 1.05rem;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   display: block;
 }
 
@@ -658,7 +658,7 @@ html.dark .about__vision-figure,
 }
 
 .about__contact { margin-top: 0; }
-.about__contact strong { color: var(--nbcfc-primary); font-weight: 600; }
+.about__contact strong { color: var(--nbcfc-primary-text); font-weight: 600; }
 
 .about__whatsapp-btn {
   display: inline-flex;
@@ -669,7 +669,7 @@ html.dark .about__vision-figure,
   border: 1px solid var(--nbcfc-primary);
   font-size: 0.82rem;
   font-weight: 600;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   text-decoration: none;
   gap: 0.35rem;
   transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
@@ -695,7 +695,7 @@ html.dark .about__vision-figure,
   font-family: 'Poppins', sans-serif;
   font-size: 0.875rem;
   font-weight: 600;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   text-decoration: none;
   padding: 10px 20px;
   border: 1.5px solid rgba(69, 135, 135, 0.4);
@@ -761,7 +761,7 @@ html.dark .about__vision-figure,
   font-family: 'Montserrat', sans-serif;
   font-size: clamp(1.6rem, 3vw, 2.2rem);
   font-weight: 800;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   margin: 0 0 0.3rem;
   line-height: 1;
   letter-spacing: -0.03em;
@@ -884,7 +884,7 @@ html.dark .about__vision-figure,
 .about__cta {
   text-align: center;
   padding: 4.5rem 3rem;
-  background: linear-gradient(135deg, var(--nbcfc-primary) 0%, var(--nbcfc-secondary) 100%);
+  background: var(--grad-brand-fill);
   border-radius: 24px;
   color: #fff;
   box-shadow: 0 20px 56px rgba(69, 135, 135, 0.32);
@@ -1279,7 +1279,7 @@ html.dark .about__vision-figure,
 
 .home-series-showcase__title {
   margin: 0;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   font-family: 'Montserrat', system-ui, sans-serif;
   font-size: clamp(2rem, 5vw, 3.25rem);
   font-weight: 800;

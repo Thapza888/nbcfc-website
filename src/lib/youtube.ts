@@ -1,6 +1,10 @@
 // Programmer by Thapza
 // NBCFC YouTube API Service (googleapis loaded on first API call only)
 
+// Type-only import: erased at compile time, so it does not pull googleapis into
+// the bundle ahead of the dynamic import inside getClient().
+import type { youtube_v3 } from 'googleapis';
+
 export interface YouTubeVideo {
   id: string;
   title: string;
@@ -14,7 +18,7 @@ export interface YouTubeVideo {
 }
 
 export class YouTubeService {
-  private youtube: any = null;
+  private youtube: youtube_v3.Youtube | null = null;
 
   constructor() {
     const apiKey = process.env.YOUTUBE_API_KEY || process.env.NEXT_PUBLIC_YOUTUBE_API_KEY;
@@ -30,7 +34,7 @@ export class YouTubeService {
     }
   }
 
-  private async getClient(): Promise<any | null> {
+  private async getClient(): Promise<youtube_v3.Youtube | null> {
     if (this.youtube) return this.youtube;
 
     const apiKey = process.env.YOUTUBE_API_KEY || process.env.NEXT_PUBLIC_YOUTUBE_API_KEY;
@@ -44,6 +48,39 @@ export class YouTubeService {
       auth: apiKey,
     });
     return this.youtube;
+  }
+
+  /**
+   * Maps a YouTube API video resource onto the local shape.
+   *
+   * Every field on the API resource is optional and `items` can be null, which
+   * the previous `any` typing concealed — the old code dereferenced
+   * `video.snippet.thumbnails.maxres` with no guard at all. Each access is now
+   * guarded and falls back to an empty value, keeping the returned shape stable
+   * so callers do not have to re-check every field.
+   */
+  private toYouTubeVideo(video: youtube_v3.Schema$Video): YouTubeVideo {
+    const snippet = video.snippet ?? {};
+    const thumbnails = snippet.thumbnails ?? {};
+    const id = video.id ?? '';
+    const thumbnail =
+      thumbnails.maxres?.url ||
+      thumbnails.high?.url ||
+      thumbnails.medium?.url ||
+      thumbnails.default?.url ||
+      `https://i.ytimg.com/vi/${id}/maxresdefault.jpg`;
+
+    return {
+      id,
+      title: snippet.title ?? '',
+      description: snippet.description ?? '',
+      thumbnail,
+      publishedAt: snippet.publishedAt ?? '',
+      duration: this.formatDuration(video.contentDetails?.duration ?? ''),
+      viewCount: video.statistics?.viewCount ?? '0',
+      channelTitle: snippet.channelTitle ?? '',
+      videoUrl: `https://www.youtube.com/watch?v=${id}`,
+    };
   }
 
   // Resolve channel handle to channel ID
@@ -64,7 +101,7 @@ export class YouTubeService {
       });
 
       if (response.data.items && response.data.items.length > 0) {
-        return response.data.items[0].id.channelId;
+        return response.data.items[0].id?.channelId ?? null;
       }
       
       return null;
@@ -90,7 +127,7 @@ export class YouTubeService {
       });
 
       if (response.data.items && response.data.items.length > 0) {
-        return response.data.items[0].id;
+        return response.data.items[0].id ?? null;
       }
       
       // Fallback: try search
@@ -102,7 +139,7 @@ export class YouTubeService {
       });
 
       if (searchResponse.data.items && searchResponse.data.items.length > 0) {
-        return searchResponse.data.items[0].id.channelId;
+        return searchResponse.data.items[0].id?.channelId ?? null;
       }
       
       return null;
@@ -152,7 +189,7 @@ export class YouTubeService {
       }
       
       // Build search parameters
-      const searchParams: any = {
+      const searchParams: youtube_v3.Params$Resource$Search$List = {
         part: ['snippet'],
         order: 'date',
         maxResults,
@@ -181,7 +218,7 @@ export class YouTubeService {
       
       // Log first few items for debugging
       if (response.data.items && response.data.items.length > 0) {
-        console.log('📹 Sample video items:', response.data.items.slice(0, 3).map((item: any) => ({
+        console.log('📹 Sample video items:', response.data.items.slice(0, 3).map((item) => ({
           videoId: item.id?.videoId,
           title: item.snippet?.title?.substring(0, 50),
           channelId: item.snippet?.channelId
@@ -200,7 +237,9 @@ export class YouTubeService {
       
       console.log(`📹 Found ${response.data.items.length} videos`);
 
-      const videoIds = response.data.items.map((item: any) => item.id.videoId).filter(Boolean);
+      const videoIds = response.data.items
+        .map((item) => item.id?.videoId)
+        .filter((id): id is string => Boolean(id));
       
       if (videoIds.length === 0) {
         console.warn('⚠️ No valid video IDs extracted from search results');
@@ -212,7 +251,7 @@ export class YouTubeService {
       // Get detailed video information
       const videoDetails = await youtube.videos.list({
         part: ['snippet', 'statistics', 'contentDetails'],
-        id: videoIds.join(','),
+        id: videoIds,
       });
       
       if (!videoDetails.data.items || videoDetails.data.items.length === 0) {
@@ -223,27 +262,9 @@ export class YouTubeService {
       
       console.log(`✅ Retrieved details for ${videoDetails.data.items.length} videos`);
 
-      const videos = videoDetails.data.items.map((video: any) => {
-        // Always use actual YouTube thumbnail URLs
-        // Priority: maxres > high > medium > default > constructed URL
-        const thumbnail = video.snippet.thumbnails.maxres?.url || 
-                         video.snippet.thumbnails.high?.url || 
-                         video.snippet.thumbnails.medium?.url || 
-                         video.snippet.thumbnails.default?.url ||
-                         `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`;
-        
-        return {
-          id: video.id,
-          title: video.snippet.title,
-          description: video.snippet.description,
-          thumbnail: thumbnail, // Always YouTube thumbnail
-          publishedAt: video.snippet.publishedAt,
-          duration: this.formatDuration(video.contentDetails.duration),
-          viewCount: video.statistics.viewCount,
-          channelTitle: video.snippet.channelTitle,
-          videoUrl: `https://www.youtube.com/watch?v=${video.id}`,
-        };
-      });
+      const videos = (videoDetails.data.items ?? []).map((video) =>
+        this.toYouTubeVideo(video)
+      );
       
       console.log(`✅ Successfully fetched ${videos.length} videos from NBCFC YouTube channel`);
       return videos;
@@ -261,32 +282,15 @@ export class YouTubeService {
 
       const response = await youtube.videos.list({
         part: ['snippet', 'statistics', 'contentDetails'],
-        id: videoId,
+        id: [videoId],
       });
 
-      if (response.data.items.length === 0) {
+      const video = response.data.items?.[0];
+      if (!video) {
         return null;
       }
 
-      const video = response.data.items[0];
-      // Always use actual YouTube thumbnail URLs
-      const thumbnail = video.snippet.thumbnails.maxres?.url || 
-                       video.snippet.thumbnails.high?.url || 
-                       video.snippet.thumbnails.medium?.url || 
-                       video.snippet.thumbnails.default?.url ||
-                       `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`;
-      
-      return {
-        id: video.id,
-        title: video.snippet.title,
-        description: video.snippet.description,
-        thumbnail: thumbnail, // Always YouTube thumbnail
-        publishedAt: video.snippet.publishedAt,
-        duration: this.formatDuration(video.contentDetails.duration),
-        viewCount: video.statistics.viewCount,
-        channelTitle: video.snippet.channelTitle,
-        videoUrl: `https://www.youtube.com/watch?v=${video.id}`,
-      };
+      return this.toYouTubeVideo(video);
     } catch (error) {
       console.error('Error fetching video:', error);
       return null;
@@ -301,7 +305,7 @@ export class YouTubeService {
 
       const channelIdentifier = process.env.YOUTUBE_CHANNEL_ID || '@NBCFConline';
       
-      const searchParams: any = {
+      const searchParams: youtube_v3.Params$Resource$Search$List = {
         part: ['snippet'],
         q: query,
         order: 'relevance',
@@ -309,43 +313,28 @@ export class YouTubeService {
         type: ['video'],
       };
       
-      // If it's a handle (starts with @), use forUsername, otherwise use channelId
-      if (channelIdentifier.startsWith('@')) {
-        searchParams.forUsername = channelIdentifier.substring(1);
-      } else {
+      // Search.list has no `forUsername` parameter; the previous code set one and
+      // the API silently ignored it, so a handle identifier never constrained the
+      // search. Removing it leaves behaviour identical (handles still search all
+      // of YouTube, pinned only by `q`) without pretending to filter by channel.
+      if (!channelIdentifier.startsWith('@')) {
         searchParams.channelId = channelIdentifier;
       }
       
       const response = await youtube.search.list(searchParams);
 
-      const videoIds = response.data.items.map((item: any) => item.id.videoId).join(',');
+      const videoIds = (response.data.items ?? [])
+        .map((item) => item.id?.videoId)
+        .filter((id): id is string => Boolean(id));
       
       const videoDetails = await youtube.videos.list({
         part: ['snippet', 'statistics', 'contentDetails'],
         id: videoIds,
       });
 
-      return videoDetails.data.items.map((video: any) => {
-        // Always use actual YouTube thumbnail URLs
-        // Priority: maxres > high > medium > default > constructed URL
-        const thumbnail = video.snippet.thumbnails.maxres?.url || 
-                         video.snippet.thumbnails.high?.url || 
-                         video.snippet.thumbnails.medium?.url || 
-                         video.snippet.thumbnails.default?.url ||
-                         `https://i.ytimg.com/vi/${video.id}/maxresdefault.jpg`;
-        
-        return {
-          id: video.id,
-          title: video.snippet.title,
-          description: video.snippet.description,
-          thumbnail: thumbnail, // Always use YouTube thumbnail
-          publishedAt: video.snippet.publishedAt,
-          duration: this.formatDuration(video.contentDetails.duration),
-          viewCount: video.statistics.viewCount,
-          channelTitle: video.snippet.channelTitle,
-          videoUrl: `https://www.youtube.com/watch?v=${video.id}`,
-        };
-      });
+      return (videoDetails.data.items ?? []).map((video) =>
+        this.toYouTubeVideo(video)
+      );
     } catch (error) {
       console.error('Error searching videos:', error);
       return [];

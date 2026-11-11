@@ -78,7 +78,7 @@ const Contact = () => {
         <div className="contact-hero__overlay"></div>
         <div className="contact-hero__content">
           <h1 className="contact-hero__title">Contact Us</h1>
-          <p className="contact-hero__subtitle">We'd love to hear from you</p>
+          <p className="contact-hero__subtitle">We’d love to hear from you</p>
         </div>
       </section>
 
@@ -96,7 +96,7 @@ const Contact = () => {
               <Mail size={40} />
               <h3>Email</h3>
               <p>info@nbcfc.org</p>
-              <span className="info-label">We'll respond within 24 hours</span>
+              <span className="info-label">We’ll respond within 24 hours</span>
             </div>
             <div className="info-card">
               <MapPin size={40} />
@@ -121,7 +121,7 @@ const Contact = () => {
             <div className="form-header">
               <MessageSquare size={40} />
               <h2>Send Us a Message</h2>
-              <p>Fill out the form below and we'll get back to you as soon as possible.</p>
+              <p>Fill out the form below and we’ll get back to you as soon as possible.</p>
             </div>
             <form id="contact-form" className="contact-form" onSubmit={handleSubmit}>
               <div className="form-row">

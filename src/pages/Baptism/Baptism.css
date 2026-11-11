@@ -251,8 +251,9 @@
   font-size: 0.9rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--nbcfc-secondary);
-  opacity: 0.85;
+  /* Was var(--nbcfc-secondary) at opacity 0.85 — the alpha dropped the composed
+     colour to 3.9:1. The text role carries full alpha at 4.9:1+ in both themes. */
+  color: var(--nbcfc-secondary-text);
   margin: 0 0 clamp(0.65rem, 1.5vw, 0.85rem);
 }
 
@@ -296,7 +297,7 @@
 .baptism__verse-icon {
   width: 48px;
   height: 48px;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
 }
 
 .baptism__verse-text {
@@ -423,7 +424,7 @@
 }
 
 .baptism__btn--secondary {
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
   background: transparent;
   border-color: color-mix(in srgb, var(--nbcfc-primary) 45%, transparent);
 }
@@ -562,7 +563,8 @@
   padding: 1rem 1.25rem;
   border-radius: 999px;
   border: none;
-  background: var(--nbcfc-primary);
+  /* #458787 under white is 4.14:1 — under AA for this 16px label. */
+  background: var(--nbcfc-primary-dim);
   color: white;
   font-weight: 700;
   cursor: pointer;
@@ -664,7 +666,7 @@
 .baptism__service-detail-svg {
   width: 22px;
   height: 22px;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
 }
 
 .baptism__service-detail-content {

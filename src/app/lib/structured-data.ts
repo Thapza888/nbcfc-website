@@ -92,11 +92,17 @@ export function eventDateToStartIso(date: string, time?: string): string {
 
 type EventRecord = (typeof allEvents)[number];
 
+/**
+ * `allEvents` is typed `any` because `dedupeById` lives in an untyped JS module,
+ * so the filter callback needs an explicit shape or it trips noImplicitAny.
+ */
+type EventLike = { hidden?: boolean; date?: string } | null | undefined;
+
 export function getUpcomingEvents(): EventRecord[] {
   const now = new Date();
   const startOfToday = new Date(now.getFullYear(), now.getMonth(), now.getDate());
 
-  return allEvents.filter((ev) => {
+  return allEvents.filter((ev: EventLike) => {
     if (ev?.hidden) return false;
     if (!ev?.date) return false;
     const eventDate = new Date(ev.date);

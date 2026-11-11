@@ -22,13 +22,15 @@
   margin-bottom: 1.5rem;
   font-family: 'Montserrat', sans-serif;
   font-weight: 700;
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
   line-height: 1.2;
 }
 
 .serving__content {
   font-size: clamp(1rem, 2.5vw, 1.2rem);
-  color: #666;
+  /* Was #666 — 3.03:1 on the dark section. --text-secondary is the site's
+     body-text token and clears AA on both themes. */
+  color: var(--text-secondary);
   line-height: 1.6;
   max-width: 800px;
   margin: 0 auto;

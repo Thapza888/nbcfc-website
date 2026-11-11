@@ -1,17 +1,19 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type FormEvent } from "react";
 
 export default function SurveyPage() {
-  const [form, setForm] = useState<any>({});
+  // Every control on this form writes a string: radio groups pass their label,
+  // the textarea passes `e.target.value`.
+  const [form, setForm] = useState<Record<string, string>>({});
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
 
-  const handleChange = (name: string, value: any) => {
+  const handleChange = (name: string, value: string) => {
     setForm({ ...form, [name]: value });
   };
 
-  const handleSubmit = async (e: any) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
 

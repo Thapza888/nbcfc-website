@@ -151,7 +151,8 @@
   height: 64px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.94);
-  color: #458787;
+  /* Fixed light disc in both themes — takes the non-themed token. */
+  color: var(--on-light-accent);
   font-size: 1.25rem;
   padding-left: 4px;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
@@ -180,7 +181,10 @@
 .series-landing__label {
   padding: 0.28rem 0.7rem;
   border-radius: 999px;
-  background: linear-gradient(135deg, #458787 0%, #5d9c7e 100%);
+  /* Both stops darkened: white on #458787 is 4.14:1 and on #5d9c7e 3.22:1, and
+     this label is 9.9px text, so it needs 4.5:1. #3a6f6f is 5.70:1 and the
+     darkened green 4.76:1, same hue. */
+  background: linear-gradient(135deg, var(--nbcfc-primary-dim) 0%, color-mix(in srgb, var(--nbcfc-secondary) 80%, #000) 100%);
   color: #ffffff;
   font-family: 'Montserrat', sans-serif;
   font-size: 0.62rem;
@@ -208,7 +212,7 @@
   margin: 0 0 1.5rem;
   font-size: 0.85rem;
   font-weight: 600;
-  color: #458787;
+  color: var(--nbcfc-primary-text);
 }
 
 .series-landing__actions {
@@ -238,7 +242,9 @@
 }
 
 .series-landing__btn--primary {
-  background: linear-gradient(135deg, #458787 0%, #5d9c7e 100%);
+  /* Same 4.14:1 / 3.22:1 fill problem as the label; stops darkened to 5.70:1
+     and 4.76:1 under white. */
+  background: linear-gradient(135deg, var(--nbcfc-primary-dim) 0%, color-mix(in srgb, var(--nbcfc-secondary) 80%, #000) 100%);
   color: #ffffff;
 }
 
@@ -249,7 +255,9 @@
 
 .series-landing__btn--outline {
   border: 1px solid rgba(69, 135, 134, 0.4);
-  color: #458787;
+  /* Light theme paints this button on #ffffff, so it needs the non-themed
+     token. Dark theme overrides both below. */
+  color: var(--on-light-accent);
   background: #ffffff;
 }
 
@@ -272,7 +280,9 @@
   font-weight: 700;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: #458787;
+  /* The series page background is a #0b1524 gradient with no light variant, so
+     this needs the always-dark token rather than the theme-aware one. */
+  color: var(--on-dark-accent);
   text-decoration: none;
   transition: color 0.2s ease, gap 0.2s ease;
 }
@@ -283,7 +293,8 @@
 }
 
 .series-landing__back-link:hover {
-  color: #2f6b6a;
+  /* Was #2f6b6a — 2.85:1 on the page gradient. Lightened, same hue. */
+  color: color-mix(in srgb, var(--on-dark-accent) 70%, #ffffff);
   gap: 0.7rem;
 }
 

@@ -342,7 +342,7 @@ function Groups() {
               Small <span>Groups</span>
             </h1>
             <p className="groups__hero-subtitle-premium">
-              Life isn't meant to be lived alone. Join a small group, make real friends, and grow in your faith at NBCFC.
+              Life isn’t meant to be lived alone. Join a small group, make real friends, and grow in your faith at NBCFC.
             </p>
             <div className="groups__hero-actions-premium">
               <Link href="#find-your-group" className="groups__btn-premium groups__btn-premium--solid">
@@ -682,7 +682,7 @@ function Groups() {
                     Quarter {REGISTRATION_STATUS.quarterOpening} registration is open
                   </p>
                   <p className="groups__church-center-open-text">
-                    Browse available groups and sign up on Church Center. Spots fill on a first-come basis, so don't wait.
+                    Browse available groups and sign up on Church Center. Spots fill on a first-come basis, so don’t wait.
                   </p>
                 </div>
                 <a
@@ -695,7 +695,7 @@ function Groups() {
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
                 </a>
                 <p className="groups__church-center-note">
-                  You'll be taken to Church Center.
+                  You’ll be taken to Church Center.
                 </p>
               </div>
             ) : (
@@ -760,7 +760,7 @@ function Groups() {
               <div className="groups__portal-vision">
                 <h2 className="groups__section-title" style={{ textAlign: 'left' }}>Leadership Portal</h2>
                 <p className="groups__section-intro" style={{ textAlign: 'left', marginLeft: 0 }}>
-                  Get equipped to lead with confidence. You'll pick up our values, the tools we use, and what makes a group healthy.
+                  Get equipped to lead with confidence. You’ll pick up our values, the tools we use, and what makes a group healthy.
                 </p>
                 <div className="groups__portal-cta-box">
                   <h3>Ready to Lead?</h3>
@@ -828,7 +828,7 @@ function Groups() {
             <div className="groups__stories-grid">
               {STORIES_OF_LIFE_CHANGE.map((story) => (
                 <article key={story.attribution} className="groups__stories-card">
-                  <p className="groups__stories-quote">"{story.quote}"</p>
+                  <p className="groups__stories-quote">&ldquo;{story.quote}&rdquo;</p>
                   <p className="groups__stories-attribution">— {story.attribution}.</p>
                 </article>
               ))}

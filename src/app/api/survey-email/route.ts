@@ -157,7 +157,7 @@ export async function POST(req: Request) {
 
         if (surveyType !== 'heartbeat-waiting-list') {
             if (!isBeyondSurveyOpen()) {
-                const cookieStore = cookies();
+                const cookieStore = await cookies();
                 const previewCookie = cookieStore.get('beyond-survey-preview')?.value;
                 if (previewCookie !== '1') {
                     return NextResponse.json(

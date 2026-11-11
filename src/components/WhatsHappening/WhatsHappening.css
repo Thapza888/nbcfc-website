@@ -29,7 +29,7 @@
   font-weight: 700;
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
   margin-bottom: 1.1rem;
 }
 
@@ -47,7 +47,7 @@
 }
 
 .whats-happening__accent {
-  color: var(--nbcfc-primary, #458787);
+  color: var(--nbcfc-primary-text, #3a6f6f);
 }
 
 /* ── Supporting line ──────────────── */

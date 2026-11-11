@@ -75,7 +75,7 @@
   font-family: 'Montserrat', sans-serif;
   font-size: 1.2rem;
   font-weight: 700;
-  color: #458787;
+  color: var(--nbcfc-primary-text);
   margin: 0 0 10px 0;
 }
 
@@ -1111,7 +1111,7 @@ html {
 }
 
 .timeline-item.completed .timeline-number {
-  color: #5d9c7e;
+  color: var(--nbcfc-secondary-text);
 }
 
 .timeline-item.active .timeline-number {
@@ -1293,7 +1293,7 @@ html {
 }
 
 .timeline-item.completed .step-number-text {
-  color: #5d9c7e;
+  color: var(--nbcfc-secondary-text);
 }
 
 .timeline-item.active .timeline-step-number {
@@ -1420,7 +1420,7 @@ html {
 
 .btn-completed {
   background: rgba(93, 156, 126, 0.2);
-  color: #5d9c7e;
+  color: var(--nbcfc-secondary-text);
   border: 1px solid rgba(93, 156, 126, 0.35);
 }
 
@@ -1651,7 +1651,7 @@ html {
 
 /* ─── Check icon in circle ───────────────────────────────── */
 .timeline-check-icon {
-  color: #5d9c7e;
+  color: var(--nbcfc-secondary-text);
 }
 
 .timeline-item.active .timeline-check-icon {
@@ -1919,7 +1919,7 @@ html {
   background: rgba(69, 135, 135, 0.15);
   border: 1px solid rgba(69, 135, 135, 0.3);
   border-radius: var(--gt-radius-sm);
-  color: #458787;
+  color: var(--nbcfc-primary-text);
   transition: background 0.2s ease, color 0.2s ease;
 }
 
@@ -2174,7 +2174,7 @@ html {
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  color: #458787;
+  color: var(--nbcfc-primary-text);
   filter: drop-shadow(0 2px 8px rgba(69, 135, 135, 0.5));
   animation: pinBounce 2.5s ease-in-out infinite;
 }
@@ -2202,7 +2202,7 @@ html {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: #458787;
+  color: var(--nbcfc-primary-text);
   background: rgba(69, 135, 135, 0.15);
   border: 1px solid rgba(69, 135, 135, 0.3);
   padding: 3px 10px;
@@ -2223,7 +2223,9 @@ html {
 .location-card__detail {
   font-family: 'Poppins', sans-serif;
   font-size: 0.875rem;
-  color: rgba(255, 255, 255, 0.45);
+  /* Was rgba(255,255,255,0.45) — 4.20:1 on the #282828 card. --text-tertiary
+     is the token for dimmer body text and measures 4.83:1 on the same surface. */
+  color: var(--text-tertiary);
   margin: 0 0 var(--gt-space-md);
 }
 
@@ -2251,7 +2253,7 @@ html {
 }
 
 .location-chip svg {
-  color: #458787;
+  color: var(--nbcfc-primary-text);
   flex-shrink: 0;
 }
 
@@ -2432,13 +2434,13 @@ html {
 .why-card[data-index="0"] .why-card__icon {
   background: rgba(69, 135, 135, 0.14);
   border-color: rgba(69, 135, 135, 0.28);
-  color: #458787;
+  color: var(--nbcfc-primary-text);
 }
 
 .why-card[data-index="1"] .why-card__icon {
   background: rgba(93, 156, 126, 0.14);
   border-color: rgba(93, 156, 126, 0.28);
-  color: #5d9c7e;
+  color: var(--nbcfc-secondary-text);
 }
 
 .why-card[data-index="2"] .why-card__icon {
@@ -2573,14 +2575,17 @@ html {
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.06em;
-  color: rgba(255, 255, 255, 0.25);
+  /* Was rgba(255,255,255,0.25) — 2.27:1. The "Q1" index is 11px text the visitor
+     reads to scan the list, so it is held to 4.5:1 rather than waved off as
+     decorative. --text-tertiary measures 5.18:1 on this card. */
+  color: var(--text-tertiary);
   min-width: 1.75rem;
   flex-shrink: 0;
   transition: color 0.2s ease;
 }
 
 .faq-item--open .faq-item__num {
-  color: #458787;
+  color: var(--nbcfc-primary-text);
 }
 
 .faq-item__question {
@@ -2603,7 +2608,7 @@ html {
 
 .faq-item--open .faq-item__chevron {
   transform: rotate(180deg);
-  color: #458787;
+  color: var(--nbcfc-primary-text);
 }
 
 .faq-item__body {
@@ -2725,7 +2730,8 @@ html {
   font-size: 0.6875rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: rgba(255, 255, 255, 0.35);
+  /* Was rgba(255,255,255,0.35) — 3.12:1 on rgba(255,255,255,0.04) over #1f1f1f. */
+  color: var(--text-tertiary);
   line-height: 1;
 }
 
@@ -2776,7 +2782,7 @@ html {
   background: linear-gradient(135deg, rgba(69, 135, 135, 0.2), rgba(93, 156, 126, 0.15));
   border: 1px solid rgba(69, 135, 135, 0.35);
   border-radius: var(--gt-radius-md);
-  color: #458787;
+  color: var(--nbcfc-primary-text);
   flex-shrink: 0;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -2851,7 +2857,7 @@ html {
 }
 
 .step-detail-feature svg {
-  color: #5d9c7e;
+  color: var(--nbcfc-secondary-text);
   flex-shrink: 0;
 }
 
@@ -2898,7 +2904,8 @@ html {
   font-family: 'Montserrat', sans-serif;
   font-size: 0.875rem;
   font-weight: 600;
-  color: rgba(255, 255, 255, 0.4);
+  /* Was rgba(255,255,255,0.4) — 3.77:1 on #1f1f1f. */
+  color: var(--text-tertiary);
 }
 
 /* ===========================================
@@ -3095,14 +3102,14 @@ html {
   background: rgba(69, 135, 135, 0.12);
   border: 1px solid rgba(69, 135, 135, 0.2);
   border-radius: var(--gt-radius-sm);
-  color: #458787;
+  color: var(--nbcfc-primary-text);
   flex-shrink: 0;
   transition: background 0.2s ease, color 0.2s ease;
 }
 
 .quick-link:hover .quick-link__icon {
   background: rgba(69, 135, 135, 0.22);
-  color: #5d9c7e;
+  color: var(--nbcfc-secondary-text);
 }
 
 .quick-link__body {
@@ -3124,7 +3131,8 @@ html {
 .quick-link__desc {
   font-family: 'Poppins', sans-serif;
   font-size: 0.8125rem;
-  color: rgba(255, 255, 255, 0.45);
+  /* Was rgba(255,255,255,0.45) — 4.20:1 on the card. */
+  color: var(--text-tertiary);
   line-height: 1.3;
 }
 
@@ -3136,7 +3144,7 @@ html {
 
 .quick-link:hover .quick-link__arrow {
   transform: translateX(3px);
-  color: #458787;
+  color: var(--nbcfc-primary-text);
 }
 
 @media (min-width: 768px) {
@@ -3201,7 +3209,7 @@ html {
   border-radius: 12px;
   padding: 15px;
   margin-bottom: 30px;
-  color: #458787;
+  color: var(--nbcfc-primary-text);
   font-weight: 600;
   text-align: center;
 }
@@ -4018,7 +4026,7 @@ html {
 .testimonials-featured__role {
   font-family: 'Poppins', sans-serif;
   font-size: 0.8125rem;
-  color: #458787;
+  color: var(--nbcfc-primary-text);
   font-weight: 500;
   margin: 0;
   text-align: left;
@@ -4100,13 +4108,13 @@ html {
 .quick-links-grid> :nth-child(1) .quick-link__icon {
   background: rgba(69, 135, 135, 0.12);
   border-color: rgba(69, 135, 135, 0.2);
-  color: #458787;
+  color: var(--nbcfc-primary-text);
 }
 
 .quick-links-grid> :nth-child(2) .quick-link__icon {
   background: rgba(93, 156, 126, 0.12);
   border-color: rgba(93, 156, 126, 0.2);
-  color: #5d9c7e;
+  color: var(--nbcfc-secondary-text);
 }
 
 .quick-links-grid> :nth-child(3) .quick-link__icon {
@@ -4118,13 +4126,13 @@ html {
 .quick-links-grid> :nth-child(4) .quick-link__icon {
   background: rgba(69, 135, 135, 0.12);
   border-color: rgba(69, 135, 135, 0.2);
-  color: #458787;
+  color: var(--nbcfc-primary-text);
 }
 
 .quick-links-grid> :nth-child(5) .quick-link__icon {
   background: rgba(93, 156, 126, 0.12);
   border-color: rgba(93, 156, 126, 0.2);
-  color: #5d9c7e;
+  color: var(--nbcfc-secondary-text);
 }
 
 .quick-links-grid> :nth-child(6) .quick-link__icon {
@@ -4136,12 +4144,12 @@ html {
 /* Hover icon colors per nth-child */
 .quick-links-grid> :nth-child(1) .quick-link:hover .quick-link__icon {
   background: rgba(69, 135, 135, 0.22);
-  color: #5d9c7e;
+  color: var(--nbcfc-secondary-text);
 }
 
 .quick-links-grid> :nth-child(2) .quick-link:hover .quick-link__icon {
   background: rgba(93, 156, 126, 0.22);
-  color: #458787;
+  color: var(--nbcfc-primary-text);
 }
 
 .quick-links-grid> :nth-child(3) .quick-link:hover .quick-link__icon {
@@ -4151,12 +4159,12 @@ html {
 
 .quick-links-grid> :nth-child(4) .quick-link:hover .quick-link__icon {
   background: rgba(69, 135, 135, 0.22);
-  color: #5d9c7e;
+  color: var(--nbcfc-secondary-text);
 }
 
 .quick-links-grid> :nth-child(5) .quick-link:hover .quick-link__icon {
   background: rgba(93, 156, 126, 0.22);
-  color: #458787;
+  color: var(--nbcfc-primary-text);
 }
 
 .quick-links-grid> :nth-child(6) .quick-link:hover .quick-link__icon {
@@ -4191,11 +4199,11 @@ html {
 
 /* Quick link arrow color per nth on hover */
 .quick-links-grid> :nth-child(1) .quick-link:hover .quick-link__arrow {
-  color: #458787;
+  color: var(--nbcfc-primary-text);
 }
 
 .quick-links-grid> :nth-child(2) .quick-link:hover .quick-link__arrow {
-  color: #5d9c7e;
+  color: var(--nbcfc-secondary-text);
 }
 
 .quick-links-grid> :nth-child(3) .quick-link:hover .quick-link__arrow {
@@ -4203,11 +4211,11 @@ html {
 }
 
 .quick-links-grid> :nth-child(4) .quick-link:hover .quick-link__arrow {
-  color: #458787;
+  color: var(--nbcfc-primary-text);
 }
 
 .quick-links-grid> :nth-child(5) .quick-link:hover .quick-link__arrow {
-  color: #5d9c7e;
+  color: var(--nbcfc-secondary-text);
 }
 
 .quick-links-grid> :nth-child(6) .quick-link:hover .quick-link__arrow {
@@ -4302,7 +4310,7 @@ html {
 }
 
 .light .location-info-card__map-link {
-  color: #458787;
+  color: var(--nbcfc-primary-text);
   border-color: rgba(69, 135, 135, 0.45);
 }
 
@@ -4473,7 +4481,7 @@ html {
 }
 
 .light .testimonials-featured__role {
-  color: #458787;
+  color: var(--nbcfc-primary-text);
 }
 
 .light .testimonial-card {
@@ -4674,7 +4682,7 @@ html {
 
 .light .month-value,
 .light .week-value {
-  color: #458787;
+  color: var(--nbcfc-primary-text);
 }
 
 /* Timeline cards - preserve bg image, use overlay for readability */
@@ -4729,7 +4737,7 @@ html {
 }
 
 .light .schedule-info {
-  color: #458787;
+  color: var(--nbcfc-primary-text);
   background: rgba(69, 135, 135, 0.08);
   border-color: rgba(69, 135, 135, 0.2);
 }
@@ -5150,7 +5158,7 @@ html {
 }
 
 .light .faq-footer__link:hover {
-  color: #458787;
+  color: var(--nbcfc-primary-text);
 }
 
 /* Stars in testimonials */
@@ -5680,11 +5688,15 @@ html {
 .timeline-item .timeline-step-label {
   font-size: 0.75rem !important;
   font-weight: 700 !important;
-  color: #ffffff !important;
+  /* The badge is a FILL, and the three step accents (#5aa092, #7bb89a, #e0b84c)
+     are all light — white on them measured 3.05:1, 2.29:1 and 1.89:1. Darkening
+     the accents would flatten the three-step colour identity the design uses, so
+     the label flips to dark instead: 4.74:1, 6.10:1 and 7.38:1 against the
+     darkest stop of each gradient. */
+  color: #050d0b !important;
   text-align: center;
   padding: 0 0.25rem !important;
   line-height: 1.2 !important;
-  text-shadow: 0 1px 4px rgba(0,0,0,0.3);
 }
 
 /* ─── Card header layout ──────────────────────────────────── */
@@ -5727,7 +5739,8 @@ html {
 /* ─── Register button ─────────────────────────────────────── */
 .timeline-item .timeline-btn {
   background: linear-gradient(135deg, var(--step-accent), var(--step-accent2)) !important;
-  color: #ffffff !important;
+  /* Same reasoning as .timeline-step-label — the step gradients are light. */
+  color: #050d0b !important;
   border: none !important;
   border-radius: 999px !important;
   padding: 0.675rem 1.75rem !important;

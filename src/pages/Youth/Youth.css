@@ -78,7 +78,7 @@ html.dark .youth-418 {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   margin-bottom: 1rem;
 }
 
@@ -122,7 +122,9 @@ html.dark .youth-418 {
   justify-content: center;
   gap: 0.5rem;
   padding: 0.75rem 2rem;
-  background: var(--nbcfc-primary);
+  /* #458787 under white is 4.14:1. --nbcfc-primary-dim is the same hue at
+     5.70:1 — used for every primary fill that carries text on this page. */
+  background: var(--nbcfc-primary-dim);
   color: #fff !important;
   font-size: 0.75rem;
   font-weight: 700;
@@ -134,7 +136,8 @@ html.dark .youth-418 {
 }
 
 .youth-418__btn:hover {
-  background: var(--nbcfc-secondary);
+  /* --nbcfc-secondary (#5d9c7e) under white is 3.22:1; darkened 20% it is 4.76:1. */
+  background: color-mix(in srgb, var(--nbcfc-secondary) 80%, #000);
 }
 
 .youth-418__btn--ghost {
@@ -145,7 +148,7 @@ html.dark .youth-418 {
 
 .youth-418__btn--ghost:hover {
   border-color: var(--nbcfc-primary);
-  color: var(--nbcfc-primary) !important;
+  color: var(--nbcfc-primary-text) !important;
 }
 
 .youth-418__btn--copy {
@@ -157,8 +160,8 @@ html.dark .youth-418 {
 }
 
 .youth-418__btn--copy:hover {
-  background: var(--nbcfc-primary);
-  border-color: var(--nbcfc-primary);
+  background: var(--nbcfc-primary-dim);
+  border-color: var(--nbcfc-primary-dim);
   color: #fff !important;
 }
 
@@ -167,7 +170,7 @@ html.dark .youth-418 {
   display: inline-flex;
   align-items: center;
   min-height: 24px;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.06em;
@@ -346,7 +349,7 @@ html:not(.dark) .youth-418__hero-meta-item svg {
 .youth-418__hero-meta-item svg {
   width: 1rem;
   height: 1rem;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   flex-shrink: 0;
 }
 
@@ -448,7 +451,7 @@ html:not(.dark) .youth-418__hero-meta-item svg {
   width: 7rem;
   height: 7rem;
   border-radius: 50%;
-  background: var(--nbcfc-primary);
+  background: var(--nbcfc-primary-dim);
   color: #fff;
   display: none;
   align-items: center;
@@ -569,7 +572,7 @@ html:not(.dark) .youth-418__hero-meta-item svg {
 }
 
 .youth-418__highlight {
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   font-weight: 700;
 }
 
@@ -644,7 +647,7 @@ html.dark .youth-418__card-brutal:hover {
 }
 
 .youth-418__card-brutal:hover .youth-418__card-num {
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
 }
 
 .youth-418__card-brutal h3 {
@@ -777,7 +780,7 @@ html.dark .youth-418__card-brutal:hover {
   display: inline-block;
   padding: 0.25rem 0.75rem;
   margin-bottom: 1rem;
-  background: var(--nbcfc-primary);
+  background: var(--nbcfc-primary-dim);
   color: #fff;
   font-size: 0.65rem;
   font-weight: 700;
@@ -812,7 +815,7 @@ html.dark .youth-418__card-brutal:hover {
 }
 
 .youth-418__bento-growth:hover {
-  background: var(--nbcfc-primary);
+  background: var(--nbcfc-primary-dim);
 }
 
 .youth-418__bento-growth:hover h3,
@@ -881,7 +884,7 @@ html.dark .youth-418__bento-growth:hover svg {
 }
 
 .youth-418__bank-ref strong {
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
 }
 
 .youth-418__bank-row {
@@ -898,10 +901,20 @@ html.dark .youth-418__bento-growth:hover svg {
 
 .youth-418__bank-row--flex {
   display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.5rem;
+}
+
+/* The account-number row keeps the number and its Copy button on one line,
+   with <dd> itself doing the spacing now that it is the flex item. */
+.youth-418__bank-account {
+  display: flex;
   flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
-  align-items: flex-end;
   gap: 1rem;
+  margin: 0;
 }
 
 .youth-418__bank-label {
@@ -949,7 +962,7 @@ html.dark .youth-418__bento-growth:hover svg {
 .youth-418__location-icon--outline {
   background: transparent;
   border: 2px solid var(--nbcfc-primary);
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
 }
 
 html.dark .youth-418__location-icon--outline {
@@ -1193,7 +1206,13 @@ html.dark .youth-418__connect p {
   margin-bottom: 0.75rem;
 }
 
-.youth-418__page-footer-mark span {
+/* Generated content, not a text node — see the note in Youth.jsx. */
+.youth-418__page-footer-mark::before {
+  content: "418";
+}
+
+.youth-418__page-footer-mark::after {
+  content: "YTH";
   color: color-mix(in srgb, var(--nbcfc-primary) 80%, transparent);
 }
 
@@ -1264,7 +1283,7 @@ html.dark .youth-418__toast {
 }
 
 .youth-418__toast svg {
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   width: 1.15rem;
   height: 1.15rem;
   flex-shrink: 0;

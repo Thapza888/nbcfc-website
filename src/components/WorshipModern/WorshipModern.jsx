@@ -493,6 +493,13 @@ function CommandPalette({ entries, onSelectEntry, onClose }) {
   );
 }
 
+/**
+ * `catalog` defaulted to `[]`, which made TypeScript infer `never[]` and reject
+ * the real catalogue. `worshipCatalog.js` is untyped, so the entry shape is the
+ * loose record the engine itself consumes.
+ *
+ * @param {{ catalog?: Array<Record<string, any>> }} props
+ */
 export default function WorshipModern({ catalog: sourceCatalog = [] }) {
   const createSingleTrack = (item) => ({
     id: `single-${item.id}`,

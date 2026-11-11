@@ -5,7 +5,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 export async function GET(_request: NextRequest) {
   const { youtubeService } = await import('../../../../lib/youtube');
-  const diagnostics: any = {
+  const diagnostics: { timestamp: string; checks: Record<string, unknown> } = {
     timestamp: new Date().toISOString(),
     checks: {}
   };
@@ -40,12 +40,14 @@ export async function GET(_request: NextRequest) {
         hasThumbnail: !!v.thumbnail
       }))
     };
-  } catch (error: any) {
+  } catch (error) {
+    // Google API errors carry code/errors alongside message; a plain Error does not.
+    const apiError = error as { message?: string; code?: unknown; errors?: unknown };
     diagnostics.checks.videoFetch = {
       success: false,
-      error: error.message,
-      code: error.code,
-      details: error.errors
+      error: apiError.message,
+      code: apiError.code,
+      details: apiError.errors
     };
   }
 

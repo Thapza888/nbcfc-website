@@ -310,10 +310,12 @@ const Baptism = () => {
               Ready to take your next step in water baptism but have a question? Feel free to reach out. We would love to hear from you.
             </p>
             <div className="baptism__cta-wrap">
+              {/* Visible text is "Contact Us"; WCAG 2.5.3 requires the accessible
+                  name to contain it, so the label leads with the visible words. */}
               <button
                 type="button"
                 className="baptism__btn baptism__btn--secondary"
-                aria-label="Open contact form modal"
+                aria-label="Contact Us — opens the contact form"
                 onClick={openModal}
               >
                 Contact Us

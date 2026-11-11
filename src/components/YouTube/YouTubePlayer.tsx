@@ -58,19 +58,21 @@ export default function YouTubePlayer({
 }
 
 // YouTube Video Card Component
+interface YouTubeVideoSummary {
+  id: string;
+  title: string;
+  description: string;
+  thumbnail: string;
+  publishedAt: string;
+  duration: string;
+  viewCount: string;
+  channelTitle: string;
+  videoUrl: string;
+}
+
 interface YouTubeVideoCardProps {
-  video: {
-    id: string;
-    title: string;
-    description: string;
-    thumbnail: string;
-    publishedAt: string;
-    duration: string;
-    viewCount: string;
-    channelTitle: string;
-    videoUrl: string;
-  };
-  onClick?: (video: any) => void;
+  video: YouTubeVideoSummary;
+  onClick?: (video: YouTubeVideoSummary) => void;
   className?: string;
 }
 

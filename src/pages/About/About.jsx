@@ -64,28 +64,28 @@ const VISION_PILLARS = [
     label: 'Encounter God',
     subtitle: 'Weekend Services',
     desc: 'Join us on Sundays for worship, teaching, and an atmosphere where people can meet God and take their next step in faith.',
-    color: 'var(--nbcfc-primary, #458787)',
+    color: 'var(--nbcfc-primary-text, #6fb0b0)',
   },
   {
     id: 'freedom',
     label: 'Live in Freedom',
     subtitle: 'Small Groups',
     desc: 'Real life change happens in meaningful relationships. Find community, healing, and discipleship—because life is better together.',
-    color: 'var(--nbcfc-secondary, #5d9c7e)',
+    color: 'var(--nbcfc-secondary-text, #7fbf9d)',
   },
   {
     id: 'purpose',
     label: 'Discover Purpose',
     subtitle: 'Growth Track',
     desc: 'Discover your God-given gifts, grow in your calling, and find your place to serve in the church and community.',
-    color: 'var(--nbcfc-primary, #458787)',
+    color: 'var(--nbcfc-primary-text, #6fb0b0)',
   },
   {
     id: 'difference',
     label: 'Make a Difference',
     subtitle: 'The Dream Team',
     desc: 'Use your gifts to serve others, create welcoming spaces, and help people experience the love of Christ through practical care.',
-    color: 'var(--nbcfc-secondary, #5d9c7e)',
+    color: 'var(--nbcfc-secondary-text, #7fbf9d)',
   },
 ];
 
@@ -347,7 +347,7 @@ export default function About() {
           >
             <h2 className="about__section-title">Visit Us</h2>
             <p className="about__section-intro">
-              We'd love to welcome you in person. Join us any Sunday — no dress code, no pressure.
+              We’d love to welcome you in person. Join us any Sunday — no dress code, no pressure.
             </p>
 
             <div className="about__visit-grid">

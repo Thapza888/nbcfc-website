@@ -6,7 +6,8 @@ const RATE_LIMIT_WINDOW_MS = 15 * 60 * 1000; // 15 minutes
 const RATE_LIMIT_MAX = 10;
 const rateMap = new Map<string, { first: number; count: number }>();
 
-const sbiInterestDelegate = (prisma as unknown as { sbiInterest: any }).sbiInterest;
+// Typed from the generated client — the model is in prisma/schema.prisma.
+const sbiInterestDelegate = prisma.sbiInterest;
 
 type SbiInterestPayload = {
     name?: unknown;

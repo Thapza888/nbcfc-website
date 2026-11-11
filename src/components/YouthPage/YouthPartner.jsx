@@ -58,19 +58,25 @@ export default function YouthPartner({ onCopyAccount }) {
                 <dd className="youth-418__bank-value">{BANKING.bank}</dd>
               </div>
               <div className="youth-418__bank-row youth-418__bank-row--flex">
-                <div>
-                  <dt className="youth-418__bank-label">Account Number</dt>
-                  <dd className="youth-418__bank-value youth-418__bank-value--lg">{BANKING.accountNumber}</dd>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleCopy}
-                  className="youth-418__btn youth-418__btn--copy"
-                  aria-live="polite"
-                >
-                  {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
-                  {copied ? 'Copied' : 'Copy'}
-                </button>
+                <dt className="youth-418__bank-label">Account Number</dt>
+                {/*
+                  The Copy button lives inside the <dd>: a <div> child of <dl>
+                  may contain only dt/dd (plus script-supporting elements), so a
+                  button sitting alongside them broke the definition list. <dd>
+                  takes flow content, so this is valid and keeps the layout.
+                */}
+                <dd className="youth-418__bank-value youth-418__bank-value--lg youth-418__bank-account">
+                  <span>{BANKING.accountNumber}</span>
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    className="youth-418__btn youth-418__btn--copy"
+                    aria-live="polite"
+                  >
+                    {copied ? <Check aria-hidden="true" /> : <Copy aria-hidden="true" />}
+                    {copied ? 'Copied' : 'Copy'}
+                  </button>
+                </dd>
               </div>
               <div className="youth-418__bank-row">
                 <dt className="youth-418__bank-label">Branch Code</dt>

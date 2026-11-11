@@ -41,7 +41,7 @@
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--nbcfc-primary);
+    color: var(--nbcfc-primary-text);
     margin: 0 0 14px 20px;
   }
   .visit-timeline-nav__line {
@@ -88,12 +88,12 @@
     margin-left: -22px;
     transition: background 0.2s ease, transform 0.2s ease;
   }
-  .visit-timeline-nav__link--active { color: var(--nbcfc-primary); font-weight: 700; }
+  .visit-timeline-nav__link--active { color: var(--nbcfc-primary-text); font-weight: 700; }
   .visit-timeline-nav__link--active .visit-timeline-nav__dot {
     background: var(--nbcfc-primary);
     transform: scale(1.4);
   }
-  .visit-timeline-nav__link:hover { color: var(--nbcfc-primary); }
+  .visit-timeline-nav__link:hover { color: var(--nbcfc-primary-text); }
   .visit-timeline-nav__link:hover .visit-timeline-nav__dot { background: var(--nbcfc-primary); }
   .visit-timeline-nav__link:focus-visible {
     outline: 2px solid var(--nbcfc-primary);
@@ -291,29 +291,32 @@
 .visit__cta:focus-visible { outline: 2px solid var(--nbcfc-primary); outline-offset: 3px; }
 .visit__cta--primary {
   background: var(--nbcfc-on-primary);
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   border-color: var(--nbcfc-on-primary);
 }
 .visit__cta--primary:hover {
   background: color-mix(in srgb, var(--nbcfc-on-primary) 92%, var(--nbcfc-primary-tint));
   border-color: color-mix(in srgb, var(--nbcfc-on-primary) 92%, var(--nbcfc-primary-tint));
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   transform: translateY(-2px);
 }
 .visit__cta--secondary {
-  background: var(--nbcfc-primary);
+  /* #458787 under white text measures 4.14:1; the dim token measures 5.70:1. */
+  background: var(--nbcfc-primary-dim);
   color: var(--nbcfc-on-primary);
-  border-color: var(--nbcfc-primary);
+  border-color: var(--nbcfc-primary-dim);
 }
 .visit__cta--secondary:hover {
-  background: var(--nbcfc-secondary);
-  border-color: var(--nbcfc-secondary);
+  /* --nbcfc-secondary (#5d9c7e) under white is 3.22:1. Darkened 20% it keeps the
+     hue and measures 4.76:1. */
+  background: color-mix(in srgb, var(--nbcfc-secondary) 80%, #000);
+  border-color: color-mix(in srgb, var(--nbcfc-secondary) 80%, #000);
   color: var(--nbcfc-on-primary);
   transform: translateY(-2px);
 }
 .visit__cta--outline {
   background: transparent;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   border-color: var(--nbcfc-primary);
 }
 .visit__cta--outline:hover { background: var(--nbcfc-primary-tint); transform: translateY(-2px); }
@@ -344,7 +347,7 @@
   font-family: 'Montserrat', sans-serif;
   font-size: clamp(1.5rem, 3.5vw, 2rem);
   font-weight: 700;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   margin: 0 0 0.85rem;
   line-height: 1.2;
   letter-spacing: 0.01em;
@@ -427,13 +430,32 @@
 
 .visit__journey-step--active {
   border-color: rgba(69, 135, 135, 0.85);
+  /* The green stop was rgba(93,156,126,0.95) — white on it measured 3.46:1 and
+     the step label (itself green) measured 1.07:1. Darkened to the same hue at
+     8.30:1 under white; the label flips below. */
   background: linear-gradient(
       120deg,
-      rgba(69, 135, 135, 0.18),
-      rgba(93, 156, 126, 0.95)
+      rgba(69, 135, 135, 0.35),
+      rgba(47, 92, 69, 0.95)
     );
   transform: translateY(-3px);
   box-shadow: 0 10px 32px rgba(69, 135, 135, 0.55);
+}
+
+/* The active step paints a dark gradient in BOTH themes, so every text role
+   inside it has to be theme-independent. --text-primary and --text-secondary
+   flip to near-black under .light and would land on that gradient at about
+   1.9:1, so these are fixed light values. */
+.visit__journey-step--active .visit__journey-step-label {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.visit__journey-step--active .visit__journey-step-title {
+  color: #ffffff;
+}
+
+.visit__journey-step--active .visit__journey-step-body {
+  color: rgba(255, 255, 255, 0.85);
 }
 
 .visit__journey-step--active::before {
@@ -472,7 +494,7 @@
   font-size: 0.78rem;
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  color: var(--nbcfc-secondary);
+  color: var(--nbcfc-secondary-text);
 }
 
 .visit__journey-step-number {
@@ -715,7 +737,7 @@
   font-family: 'Montserrat', sans-serif;
   font-size: 0.78rem;
   font-weight: 700;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   letter-spacing: 0.03em;
 }
 
@@ -785,7 +807,7 @@
   font-family: 'Montserrat', sans-serif;
   font-size: 1rem;
   font-weight: 700;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   margin: 0 0 0.6rem;
 }
 .visit__kids-card p {
@@ -838,19 +860,20 @@
 .visit__platform-btn:hover { transform: translateY(-2px); }
 .visit__platform-btn:focus-visible { outline: 2px solid var(--nbcfc-primary); outline-offset: 3px; }
 .visit__platform-btn--youtube {
-  background: var(--nbcfc-primary);
+  /* Same 4.14:1 defect: primary fill under on-primary text. */
+  background: var(--nbcfc-primary-dim);
   color: var(--nbcfc-on-primary);
-  border-color: var(--nbcfc-primary);
+  border-color: var(--nbcfc-primary-dim);
   box-shadow: 0 18px 36px -30px var(--nbcfc-primary-border);
 }
 .visit__platform-btn--youtube:hover {
-  background: var(--nbcfc-secondary);
-  border-color: var(--nbcfc-secondary);
+  background: color-mix(in srgb, var(--nbcfc-secondary) 80%, #000);
+  border-color: color-mix(in srgb, var(--nbcfc-secondary) 80%, #000);
   box-shadow: 0 18px 36px -28px var(--nbcfc-primary-border);
 }
 .visit__platform-btn--facebook {
   background: transparent;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   border-color: var(--nbcfc-primary-border);
   box-shadow: none;
 }
@@ -860,7 +883,7 @@
 }
 .visit__platform-btn--stream {
   background: transparent;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   border-color: var(--nbcfc-primary-border);
 }
 .visit__platform-btn--stream:hover {
@@ -885,7 +908,7 @@
   font-family: 'Montserrat', sans-serif;
   font-size: 1rem;
   font-weight: 700;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   margin-bottom: 0.25rem;
 }
 .visit__time-block span {
@@ -930,12 +953,12 @@
   color: var(--text-primary);
   transition: color 0.2s ease;
 }
-.visit__faq-question:hover { color: var(--nbcfc-primary); }
+.visit__faq-question:hover { color: var(--nbcfc-primary-text); }
 .visit__faq-question:focus-visible { outline: 2px solid var(--nbcfc-primary); outline-offset: -2px; }
 .visit__faq-icon {
   font-size: 1.4rem;
   font-weight: 400;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   flex-shrink: 0;
   line-height: 1;
   width: 24px;
@@ -981,12 +1004,12 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.06em;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   flex-shrink: 0;
   width: 80px;
 }
 .visit__contact-link { display: inline-flex; align-items: center; min-height: 24px; color: var(--text-primary); text-decoration: none; font-weight: 500; transition: color 0.2s ease; }
-.visit__contact-link:hover { color: var(--nbcfc-primary); text-decoration: underline; }
+.visit__contact-link:hover { color: var(--nbcfc-primary-text); text-decoration: underline; }
 .visit__contact-link:focus-visible { outline: 2px solid var(--nbcfc-primary); outline-offset: 2px; border-radius: 2px; }
 
 .visit__contact-value {
@@ -1001,7 +1024,8 @@
   justify-content: center;
   padding: 9px 18px;
   border-radius: 999px;
-  background: var(--nbcfc-primary);
+  /* #458787 under white is 4.14:1 — under AA at this 14.4px label. */
+  background: var(--nbcfc-primary-dim);
   color: var(--nbcfc-on-primary);
   font-family: 'Poppins', sans-serif;
   font-size: 0.9rem;
@@ -1014,7 +1038,8 @@
 }
 
 .visit__contact-whatsapp-btn:hover {
-  background: var(--nbcfc-secondary);
+  /* Was var(--nbcfc-secondary) — #5d9c7e under white is 3.22:1. */
+  background: color-mix(in srgb, var(--nbcfc-secondary) 78%, #000);
   transform: translateY(-1px);
   box-shadow: 0 18px 36px -28px var(--nbcfc-primary-border);
 }
@@ -1046,8 +1071,8 @@
   font-size: 0.9rem;
   transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
-.visit__quick-link:hover { color: var(--nbcfc-primary); border-color: var(--nbcfc-primary); transform: translateY(-2px); box-shadow: 0 4px 14px rgba(69,135,135,0.12); }
-.visit__quick-link:hover { color: var(--nbcfc-primary); border-color: var(--nbcfc-primary); transform: translateY(-2px); box-shadow: 0 18px 36px -30px var(--nbcfc-primary-border); }
+.visit__quick-link:hover { color: var(--nbcfc-primary-text); border-color: var(--nbcfc-primary); transform: translateY(-2px); box-shadow: 0 4px 14px rgba(69,135,135,0.12); }
+.visit__quick-link:hover { color: var(--nbcfc-primary-text); border-color: var(--nbcfc-primary); transform: translateY(-2px); box-shadow: 0 18px 36px -30px var(--nbcfc-primary-border); }
 .visit__quick-link:focus-visible { outline: 2px solid var(--nbcfc-primary); outline-offset: 2px; }
 
 /* ── Responsive ───────────────────────────────────────────────── */

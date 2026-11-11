@@ -55,3 +55,13 @@ docs/verification/coh-marquee/*.jpeg
 
 # browser-agent capture output (screenshots, per-group artefacts)
 .opencode/browser/
+
+# regenerable contrast plates. The plates are binary and cost ~7MB; the measured
+# node files next to them (docs/verification/contrast/*-nodes-*.json) are the
+# artefact worth keeping, and scripts/pixel-contrast.mjs re-samples any plate.
+docs/verification/contrast/*-plate-*.png
+*.bmp
+
+# machine-generated Lighthouse JSON (6MB, one file per route). Regenerate with
+# scripts/lh-a11y-batch.sh; only the summary belongs in the commit message.
+docs/verification/lh/

@@ -539,7 +539,7 @@
   align-items: center;
   gap: 0.35rem;
   font-weight: 700;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   text-decoration: none;
   border-bottom: 2px solid rgba(69, 135, 135, 0.3);
   padding-bottom: 0.1rem;
@@ -588,7 +588,7 @@
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
 }
 
 .groups__registration-banner-title {
@@ -659,7 +659,7 @@
 }
 
 .groups__registration-status-pill--upcoming {
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   background: rgba(69, 135, 135, 0.12);
   border: 1px solid rgba(69, 135, 135, 0.18);
 }
@@ -696,7 +696,7 @@
   font-family: 'Montserrat', sans-serif;
   font-size: 1.1rem;
   font-weight: 800;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   letter-spacing: -0.01em;
   line-height: 1;
   white-space: nowrap;
@@ -743,7 +743,9 @@
   align-items: center;
   gap: 0.4rem;
   color: #fff;
-  background: linear-gradient(135deg, #458787, #3a7272);
+  /* Stops darkened: #458787 under white is 4.14:1 and #3a7272 4.6:1, both too
+     tight for this 11px caps label. Matches the banner CTA's existing pair. */
+  background: linear-gradient(135deg, #3a6f6f, #2f5c5c);
   border: none;
   box-shadow: 0 3px 10px rgba(69, 135, 135, 0.3);
   position: relative;
@@ -880,7 +882,7 @@
 .groups__intro-card-label--open {
   background: linear-gradient(135deg, rgba(69, 135, 135, 0.12), rgba(69, 135, 135, 0.08));
   border-color: rgba(69, 135, 135, 0.3);
-  color: #458787;
+  color: var(--nbcfc-primary-text);
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -898,7 +900,7 @@
 
 /* Inline link used inside the intro card text */
 .groups__intro-card-inline-link {
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   font-weight: 700;
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -974,7 +976,8 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: #fff;
-  background: linear-gradient(135deg, #458787, #3a7272);
+  /* Same darkening as .groups__registration-status-pill--open — 11px caps. */
+  background: linear-gradient(135deg, #3a6f6f, #2f5c5c);
   box-shadow: 0 4px 14px rgba(69, 135, 135, 0.4);
   position: relative;
 }
@@ -999,7 +1002,7 @@
   font-family: 'Montserrat', sans-serif;
   font-size: 1.25rem;
   font-weight: 800;
-  color: #458787;
+  color: var(--nbcfc-primary-text);
   line-height: 1.25;
   letter-spacing: -0.01em;
 }
@@ -1051,7 +1054,7 @@
   font-family: 'Montserrat', sans-serif;
   font-size: clamp(1.1rem, 3.5vw, 1.5rem);
   font-weight: 800;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   line-height: 1;
   font-variant-numeric: tabular-nums;
 }
@@ -1092,7 +1095,7 @@
 
 .groups__church-center-btn--secondary {
   background: transparent;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   border: 2px solid rgba(69, 135, 135, 0.35);
   box-shadow: none;
   padding: 1rem 2.25rem;
@@ -1103,7 +1106,7 @@
 @media (hover: hover) {
   .groups__church-center-btn--secondary:hover {
     background: rgba(69, 135, 135, 0.08);
-    color: var(--nbcfc-primary);
+    color: var(--nbcfc-primary-text);
     box-shadow: none;
     transform: translateY(-2px);
   }
@@ -1294,7 +1297,7 @@
   height: 64px;
   border-radius: 50%;
   background: rgba(69, 135, 135, 0.1);
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1431,7 +1434,7 @@
 }
 
 .groups__search-input:focus + .groups__search-icon {
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
 }
 
 .groups__modern-grid {
@@ -1540,7 +1543,7 @@
   border-radius: 12px;
   border: 1px solid var(--nbcfc-primary);
   background: transparent;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   font-family: 'Poppins', sans-serif;
   font-weight: 600;
   font-size: 0.95rem;
@@ -1844,7 +1847,7 @@
   height: 40px;
   border-radius: 10px;
   background: rgba(69, 135, 135, 0.1);
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1869,7 +1872,7 @@
 
 .groups__portal-tab-chevron.rotated {
   transform: rotate(90deg);
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
 }
 
 .groups__portal-tab-content {
@@ -2049,7 +2052,7 @@
 
 .groups__faq-chevron {
   transition: transform 0.3s ease;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
 }
 
 .groups__faq-chevron.rotated {
@@ -2178,7 +2181,7 @@
 .groups__input-group textarea:not(:placeholder-shown) ~ label {
   top: 0.35rem;
   font-size: 0.75rem;
-  color: var(--nbcfc-primary);
+  color: var(--nbcfc-primary-text);
 }
 
 .groups__modal-submit {

@@ -118,9 +118,9 @@ export default function NbcfcCares() {
                 <div className="nbcfc-cares__hero-inner">
                     <div className="nbcfc-cares__hero-copy">
                         <span className="nbcfc-cares__hero-eyebrow">NBCFC Cares</span>
-                        <h1 className="nbcfc-cares__hero-title">We're here to help.</h1>
+                        <h1 className="nbcfc-cares__hero-title">We’re here to help.</h1>
                         <p className="nbcfc-cares__hero-subtitle">
-                            Life can be challenging — we want you to know you don't have to walk through it alone. Choose a form below to connect with our team.
+                            Life can be challenging — we want you to know you don’t have to walk through it alone. Choose a form below to connect with our team.
                         </p>
                         <a href="#care-support" className="nbcfc-cares__hero-cta">
                             Find Support
@@ -201,7 +201,7 @@ export default function NbcfcCares() {
                             Keep your information up to date
                         </h2>
                         <p className="nbcfc-cares__section-intro">
-                            Make sure we have the best way to stay in touch — whether it's for updates, invitations, or caring support.
+                            Make sure we have the best way to stay in touch — whether it’s for updates, invitations, or caring support.
                         </p>
                     </div>
 
@@ -293,7 +293,7 @@ export default function NbcfcCares() {
                     <div className="nbcfc-cares__cta-content">
                         <h3 className="nbcfc-cares__cta-title">You are not alone</h3>
                         <p className="nbcfc-cares__cta-text">
-                            Whatever you're going through, we're here for you. Reach out anytime.
+                            Whatever you’re going through, we’re here for you. Reach out anytime.
                         </p>
                     </div>
                 </div>

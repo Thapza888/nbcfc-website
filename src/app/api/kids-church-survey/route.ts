@@ -163,7 +163,7 @@ export async function POST(req: Request) {
       .map(([k, v]) => `${FIELD_LABELS[k] || k}: ${Array.isArray(v) ? (v as string[]).join(', ') : v}`)
       .join('\n');
 
-    let emailResult;
+    let emailResult: Awaited<ReturnType<typeof sendEmail>> | undefined;
     try {
       emailResult = await sendEmail({ to: recipient, subject, html, text });
 
@@ -187,7 +187,9 @@ export async function POST(req: Request) {
     return NextResponse.json({
       success: true,
       id: surveyId,
-      emailPreview: (emailResult as any)?.previewUrl ?? null,
+      // `previewUrl` only exists on the SMTP branch, so narrow before reading it.
+      emailPreview:
+        emailResult && 'previewUrl' in emailResult ? emailResult.previewUrl ?? null : null,
     });
   } catch (err) {
     console.error('kids-church-survey route error:', err);

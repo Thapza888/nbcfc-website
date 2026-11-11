@@ -20,6 +20,15 @@ const YouTubePlayer = dynamic(() => import('../../components/YouTube/YouTubePlay
   ),
 });
 
+/**
+ * `related` defaulted to `[]`, which made TypeScript infer `never[]` for the
+ * prop and reject the real `Sermon[]` the page passes. Typed from the catalogue.
+ *
+ * @param {{
+ *   sermon: import('../../lib/sermon-catalogue').Sermon,
+ *   related?: import('../../lib/sermon-catalogue').Sermon[],
+ * }} props
+ */
 function SermonDetail({ sermon, related = [] }) {
   const headingRef = useRef(null);
   const reduceMotion = useReducedMotion();

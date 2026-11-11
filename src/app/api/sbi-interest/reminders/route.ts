@@ -6,7 +6,8 @@ const DEFAULT_OPEN_DATE = '2026-10-04T00:00:00+02:00';
 const DEFAULT_APPLICATION_URL = 'https://www.nbcfc.co.za/sbi-form';
 const DEFAULT_BATCH_SIZE = 100;
 
-const sbiInterestDelegate = (prisma as unknown as { sbiInterest: any }).sbiInterest;
+// Typed from the generated client — the model is in prisma/schema.prisma.
+const sbiInterestDelegate = prisma.sbiInterest;
 
 function getReminderSecret() {
     return process.env.SBI_REMINDER_SECRET || process.env.CRON_SECRET || '';

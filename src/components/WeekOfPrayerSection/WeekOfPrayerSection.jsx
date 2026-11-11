@@ -209,7 +209,7 @@ export default function WeekOfPrayerSection() {
             {/* Saturday Morning — Men's Prayer & Breakfast */}
             <article className="res-prayer__card">
               <div className="res-prayer__card-body">
-                <h3 className="res-prayer__card-title">Men's Prayer &amp; Breakfast</h3>
+                <h3 className="res-prayer__card-title">Men’s Prayer &amp; Breakfast</h3>
                 <div className="res-prayer__card-pill">
                   <span className="res-prayer__card-pill-day">Saturday Morning</span>
                   <span className="res-prayer__card-pill-time">08:00 AM</span>
@@ -282,13 +282,13 @@ export default function WeekOfPrayerSection() {
                   <span className="prayer-modal__success-icon" aria-hidden="true">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><path d="M22 4 12 14.01l-3-3" /></svg>
                   </span>
-                  <h3 id="prayer-modal-title" className="prayer-modal__success-title">You're registered!</h3>
+                  <h3 id="prayer-modal-title" className="prayer-modal__success-title">You’re registered!</h3>
                   <p className="prayer-modal__success-text">
                     Thank you for registering for Morning Prayer. Your Zoom details have been
                     emailed to <strong>{prayerForm.email}</strong> — please check your inbox.
                   </p>
                   <p className="prayer-modal__zoom-pending">
-                    If you don't see the email, check your spam or junk folder.
+                    If you don’t see the email, check your spam or junk folder.
                   </p>
 
                   <button

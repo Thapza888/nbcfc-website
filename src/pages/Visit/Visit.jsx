@@ -360,7 +360,7 @@ function Visit() {
             <span className="visit__section-eyebrow">First Time?</span>
             <h2 className="visit__section-title">What to Expect</h2>
             <p className="visit__section-intro">
-              We know visiting a new church can feel nerve-wracking. Here's everything you need to know before you walk through our doors.
+              We know visiting a new church can feel nerve-wracking. Here’s everything you need to know before you walk through our doors.
             </p>
             <div className="visit__expect-grid">
               {WHAT_TO_EXPECT.map((item, i) => (
@@ -454,8 +454,8 @@ function Visit() {
           >
             <h2 className="visit__section-title">Joining Us In-Person</h2>
             <p className="visit__section-intro">
-              We'd love to welcome you at our campus in Boksburg. Whether it's your first time or you've been
-              coming for years — there's a place for you here.
+              We’d love to welcome you at our campus in Boksburg. Whether it’s your first time or you’ve been
+              coming for years — there’s a place for you here.
             </p>
 
             <div className="visit__location-grid">
@@ -490,7 +490,7 @@ function Visit() {
             <div className="visit__testimonials">
               {testimonials.map((t) => (
                 <div key={`${t.name}-${t.text?.slice(0, 24)}`} className="visit__testimonial">
-                  <p className="visit__testimonial-text">"{t.text}"</p>
+                  <p className="visit__testimonial-text">&ldquo;{t.text}&rdquo;</p>
                   <span className="visit__testimonial-name">— {t.name}</span>
                 </div>
               ))}
@@ -508,7 +508,7 @@ function Visit() {
           >
             <h2 className="visit__section-title">Watch Online</h2>
             <p className="visit__section-intro">
-              Can't make it in person? Join our Sunday Celebration services live at 10:30 AM and 5:00 PM — or
+              Can’t make it in person? Join our Sunday Celebration services live at 10:30 AM and 5:00 PM — or
               watch recordings anytime on YouTube and Facebook.
             </p>
 
@@ -602,7 +602,7 @@ function Visit() {
           >
             <h2 className="visit__section-title">Common Questions</h2>
             <p className="visit__section-intro">
-              Everything you've wondered but haven't asked yet.
+              Everything you’ve wondered but haven’t asked yet.
             </p>
             <div className="visit__faq-list" role="list">
               {FAQS.map((faq, i) => (
@@ -652,7 +652,7 @@ function Visit() {
           >
             <h2 className="visit__section-title">Get in Touch</h2>
             <p className="visit__section-intro">
-              Have a question before you visit? We're happy to help.
+              Have a question before you visit? We’re happy to help.
             </p>
             <div className="visit__contact-block">
               <div className="visit__contact-row">

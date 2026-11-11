@@ -39,10 +39,44 @@
      counterpart (7.06:1 on a card). */
   --nbcfc-primary-text: #6fb0b0;
 
+  /* Green that carries *text*. --nbcfc-secondary (#5d9c7e) is the same hue as
+     --nbcfc-success and measures 4.34:1 on a dark card and 2.84:1 on the light
+     tints it is used against — under AA either way. Aliased to the existing
+     success text role rather than inventing a second green, so there is one
+     value to verify (#7fbf9d dark / #2f5c45 light). */
+  --nbcfc-secondary-text: var(--nbcfc-success-text);
+
   /* Barometer fill for the manually-updated "Received" rail. Needs a variant
      per theme: #5d9c7e on the light rail track (#dcdcdc) is only 2.35:1, under
      the 3:1 floor for a state indicator. */
   --nbcfc-secondary-dim: #5d9c7e;
+
+  /* Text roles for elements that bring their OWN light surface in both themes
+     (the /resources card headers, whose background is a fixed #e8f3f3/#eaf3ed
+     tint). --nbcfc-primary-text / --nbcfc-success-text flip to light values in
+     dark mode and would sit on those cards at ~2.4:1, so these are deliberately
+     NOT themed. Measured: 5.03:1 and 6.77:1 against the card tints. */
+  --on-light-accent: #3a6f6f;
+  --on-light-green: #2f5c45;
+
+  /* The inverse: pages whose own background is dark in BOTH themes (the series
+     landing page paints a #0b1524 gradient with no light variant). The themed
+     token would resolve to the dark #3a6f6f in light mode and sit on that
+     gradient at 2.85:1; this holds the dark-surface value. */
+  --on-dark-accent: #6fb0b0;
+
+  /* The brand gradient when it is a FILL UNDER WHITE TEXT. The raw stops measure
+     4.14:1 (--nbcfc-primary) and 3.22:1 (--nbcfc-secondary) under white — both
+     under AA for the 11–16px labels these buttons carry. Both stops darkened,
+     same hue: 5.40:1 and 4.95:1 in the global palette. Derived from the live
+     tokens with color-mix rather than hard-coded hex, so a page that redefines
+     --nbcfc-primary locally (easter uses #0d9488) gets a proportionally
+     darkened fill instead of a broken one — measured 4.94:1 and 7.83:1 there. */
+  --grad-brand-fill: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--nbcfc-primary) 85%, #000) 0%,
+    color-mix(in srgb, var(--nbcfc-secondary) 78%, #000) 100%
+  );
 
   /* Control boundary strong enough to satisfy WCAG 1.4.11 (3:1). The global
      --input-border measures 1.59:1 here, so the Pledge and admin forms use

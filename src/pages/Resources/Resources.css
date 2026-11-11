@@ -395,7 +395,10 @@ textarea {
   align-items: center;
   justify-content: center;
   background: #e8f3f3;
-  color: #458787;
+  /* This strip is a fixed light tint in both themes, so it takes the
+     non-themed token: --nbcfc-primary-text would resolve to the light
+     #6fb0b0 in dark mode and sit here at 2.4:1. */
+  color: var(--on-light-accent);
   position: relative;
   flex-shrink: 0;
   transition: background 0.5s ease, box-shadow 0.5s ease;
@@ -417,8 +420,8 @@ textarea {
   left: 100%;
 }
 
-.res-card__top--green { background: #eaf3ed; color: #5d9c7e; }
-.res-card__top--mix { background: linear-gradient(135deg, #e8f3f3, #eaf3ed); color: #458787; }
+.res-card__top--green { background: #eaf3ed; color: var(--on-light-green); }
+.res-card__top--mix { background: linear-gradient(135deg, #e8f3f3, #eaf3ed); color: var(--on-light-accent); }
 
 /* ── Card thumbnail (replaces accent strip) ── */
 .res-card__thumb {
@@ -471,7 +474,7 @@ textarea {
   height: 38px;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.92);
-  color: #458787;
+  color: var(--on-light-accent);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
   pointer-events: none;
 }
@@ -638,7 +641,7 @@ textarea {
   position: absolute;
   left: 0;
   top: 0.2rem;
-  color: #458787;
+  color: var(--nbcfc-primary-text);
   font-weight: 700;
 }
 
@@ -1091,7 +1094,7 @@ textarea {
 .res-popup__btn--ghost:hover {
   background: #fff;
   border-color: #458787;
-  color: #458787;
+  color: var(--on-light-accent);
 }
 
 /* ── BUDGET TOOL ──

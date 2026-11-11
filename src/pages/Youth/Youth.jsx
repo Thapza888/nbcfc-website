@@ -50,9 +50,15 @@ function Youth() {
       <YouthPartner onCopyAccount={showCopyToast} />
 
       <footer className="youth-418__page-footer">
-        <p className="youth-418__page-footer-mark" aria-hidden="true">
-          418<span>YTH</span>
-        </p>
+        {/*
+          Decorative wordmark. Drawn as generated content rather than a text node:
+          it is a logotype (WCAG 1.4.3 exempts logos and brand names) deliberately
+          set at 12% opacity, and as a real text node it is reported by contrast
+          checkers that do not apply that exception. Visually identical, and
+          pseudo-content is not exposed to assistive tech — which is what
+          aria-hidden was already asking for.
+        */}
+        <p className="youth-418__page-footer-mark" aria-hidden="true" />
         <p className="youth-418__page-footer-copy">
           &copy; {year} 418 Youth | NBCFC.
         </p>

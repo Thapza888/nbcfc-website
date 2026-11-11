@@ -64,8 +64,9 @@
   letter-spacing: 0.15em;
   text-transform: uppercase;
   font-weight: 600;
-  opacity: 0.9;
-  color: var(--nbcfc-primary-tint, #8dcbc8);
+  /* Was var(--nbcfc-primary-tint) — a 15%-alpha *background* tint used as a text
+     colour, which rendered at 1.15:1 and was effectively invisible. */
+  color: var(--nbcfc-primary-text);
 }
 
 .building__hero-title {

@@ -24,7 +24,7 @@ export default function Easter() {
                         </p>
 
                         <p className="easter-hero__text">
-                            We'd love to welcome you, your family, and your friends this Easter weekend.
+                            We’d love to welcome you, your family, and your friends this Easter weekend.
                         </p>
 
                         <div className="easter-hero__actions">
@@ -175,7 +175,7 @@ export default function Easter() {
                                         <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
                                     </svg>
                                 </span>
-                                A fun, safe, Jesus-centred environment so your children can enjoy Easter at their level while you're in the main service.
+                                A fun, safe, Jesus-centred environment so your children can enjoy Easter at their level while you’re in the main service.
                             </li>
                             <li>
                                 <span className="easter-list__icon">
@@ -184,7 +184,7 @@ export default function Easter() {
                                         <polyline points="9 22 9 12 15 12 15 22"/>
                                     </svg>
                                 </span>
-                                Parents' room is available for little ones and parents who need a quieter space.
+                                Parents’ room is available for little ones and parents who need a quieter space.
                             </li>
                         </ul>
                     </div>
@@ -196,21 +196,21 @@ export default function Easter() {
                 <div className="easter-faq__inner">
 <div className="easter-section-header">
                         <h2 className="easter-section-title">FAQs</h2>
-                        <p className="easter-section-subtitle">Here's what people ask us most about Easter at NBCFC.</p>
+                        <p className="easter-section-subtitle">Here’s what people ask us most about Easter at NBCFC.</p>
                     </div>
 
                     <div className="easter-faq__grid">
                         <div className="easter-faq-item">
                             <h3>Will there be an evening service?</h3>
                             <p>
-                                For Easter Sunday we're focusing on our morning celebrations only. There will <strong>not</strong> be an evening service on Easter Sunday. You're welcome to join us at <strong>8:30 AM or 10:30 AM</strong>.
+                                For Easter Sunday we’re focusing on our morning celebrations only. There will <strong>not</strong> be an evening service on Easter Sunday. You’re welcome to join us at <strong>8:30 AM or 10:30 AM</strong>.
                             </p>
                         </div>
 
                         <div className="easter-faq-item">
                             <h3>Is there a dress code?</h3>
                             <p>
-                                Come as you are. Some people dress up a bit for Easter, others come in jeans and sneakers. We care far more about <strong>you being here</strong> than what you're wearing.
+                                Come as you are. Some people dress up a bit for Easter, others come in jeans and sneakers. We care far more about <strong>you being here</strong> than what you’re wearing.
                             </p>
                         </div>
 
@@ -231,14 +231,14 @@ export default function Easter() {
                         <div className="easter-faq-item">
                             <h3>Can anyone come?</h3>
                             <p>
-                                Absolutely. Whether you're part of the NBCFC family, visiting from out of town, or exploring church for the first time — <strong>you're welcome</strong>. Come alone, with friends, or bring your whole family.
+                                Absolutely. Whether you’re part of the NBCFC family, visiting from out of town, or exploring church for the first time — <strong>you’re welcome</strong>. Come alone, with friends, or bring your whole family.
                             </p>
                         </div>
 
                         <div className="easter-faq-item">
                             <h3>Can I be baptised over Easter?</h3>
                             <p>
-                                We'll be baptizing people on Resurrection Sunday. If you'd like to be baptised, you can sign up by clicking this{' '}
+                                We’ll be baptizing people on Resurrection Sunday. If you’d like to be baptised, you can sign up by clicking this{' '}
                                 <a className="easter-btn easter-btn--ghost" href="/baptism">
                                     Baptism
                                 </a>.
@@ -252,7 +252,7 @@ export default function Easter() {
             <section className="easter-cta">
                 <div className="easter-cta__inner">
                     <h2 className="easter-section-title">Bring someone with you this Easter</h2>
-                    <p className="easter-section-subtitle">A simple invitation can change a life. Pray, invite, and we'll do the rest.</p>
+                    <p className="easter-section-subtitle">A simple invitation can change a life. Pray, invite, and we’ll do the rest.</p>
 
                     <div className="easter-cta__actions">
                         <a href="#easter-events" className="easter-btn easter-btn--cta">

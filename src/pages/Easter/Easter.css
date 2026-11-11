@@ -84,7 +84,8 @@
     display: inline-flex;
     align-items: center;
     gap: 10px;
-    background: linear-gradient(135deg, var(--nbcfc-primary) 0%, var(--nbcfc-secondary) 100%);
+    /* White text on the raw brand gradient measures 3.74:1 at this 13px size. */
+    background: var(--grad-brand-fill);
     color: white;
     padding: 10px 20px;
     border-radius: 50px;
@@ -252,7 +253,7 @@
 }
 
 .easter-btn--primary {
-    background: linear-gradient(135deg, var(--nbcfc-primary) 0%, var(--nbcfc-secondary) 100%);
+    background: var(--grad-brand-fill);
     color: white;
     box-shadow: 0 6px 25px rgba(13, 148, 136, 0.35);
     border: none;
@@ -261,7 +262,11 @@
 .easter-btn--primary:hover {
     transform: translateY(-3px);
     box-shadow: 0 12px 35px rgba(13, 148, 136, 0.45);
-    background: linear-gradient(135deg, var(--nbcfc-primary-light) 0%, var(--nbcfc-primary) 100%);
+    /* Was --nbcfc-primary-light (#14b8a6) → #nbcfc-primary: white on that
+       measured ~2.4:1 at the light end, well under AA. Darkening on hover keeps
+       the state perceivable and the label readable. */
+    background: var(--grad-brand-fill);
+    filter: brightness(0.9);
 }
 
 .easter-btn--cta {
@@ -283,7 +288,7 @@
 
 .easter-btn--ghost {
     border: 2px solid var(--nbcfc-primary);
-    color: var(--nbcfc-primary);
+    color: var(--nbcfc-primary-text);
     background: transparent;
     padding: 0.5rem 1.2rem;
     font-size: 0.9rem;
@@ -444,7 +449,7 @@
 }
 
 .light .easter-event-card__times {
-    color: var(--nbcfc-primary);
+    color: var(--nbcfc-primary-text);
 }
 
 .easter-event-card__desc {
@@ -557,13 +562,16 @@
 }
 
 .easter-upcoming-card__tag--youth {
-    background: linear-gradient(135deg, var(--nbcfc-primary) 0%, var(--nbcfc-secondary) 100%);
+    /* 12.8px white caps on the raw gradient measured 3.74:1. */
+    background: var(--grad-brand-fill);
     color: white;
 }
 
 .easter-upcoming-card__tag--growth {
     background: linear-gradient(135deg, #84cc16 0%, #65a30d 100%);
-    color: var(--bg-primary);
+    /* The lime fill is light in BOTH themes, so the text has to be a fixed dark.
+       `var(--bg-primary)` read as white under .light and produced 1.9:1. */
+    color: #1a2e05;
 }
 
 .easter-upcoming-card__title {
@@ -590,7 +598,7 @@
 
 .light .easter-upcoming-card__date,
 .light .easter-upcoming-card__time {
-    color: var(--nbcfc-primary);
+    color: var(--nbcfc-primary-text);
 }
 
 .easter-upcoming-card__age {
@@ -765,7 +773,15 @@
    ===================== */
 .easter-cta {
     padding: var(--section-gap) 1.5rem;
-    background: linear-gradient(135deg, var(--nbcfc-primary) 0%, var(--nbcfc-secondary) 50%, var(--nbcfc-primary-dark) 100%);
+    /* The two brand stops darkened the same way as --grad-brand-fill (inlined
+       here because this rule has a third stop); --nbcfc-primary-dark already
+       measures 5.44:1 under white. White text sits on this section. */
+    background: linear-gradient(
+        135deg,
+        color-mix(in srgb, var(--nbcfc-primary) 85%, #000) 0%,
+        color-mix(in srgb, var(--nbcfc-secondary) 78%, #000) 50%,
+        var(--nbcfc-primary-dark) 100%
+    );
     position: relative;
     overflow: hidden;
 }
