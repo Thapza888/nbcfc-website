@@ -56,15 +56,15 @@
 */
 .newbelievers__hero-img {
   object-position: center 25%;
-  /* Family band is 0.35–0.40 (About 0.35, Giving/Visit/Events 0.40). This
-     photo sat at 0.9. */
-  opacity: 0.4;
+  /* Family photo band is 0.50–0.55 (About 0.50, Our Story 0.52, the rest
+     0.55). This photo sat at 0.9. */
+  opacity: 0.55;
   transform: scale(1.04);
   transition: transform 0.8s ease, opacity 0.8s ease;
 }
 
 .newbelievers--loaded .newbelievers__hero-img {
-  opacity: 0.4;
+  opacity: 0.55;
   transform: scale(1);
 }
 
@@ -789,8 +789,11 @@
     transition: none;
   }
 
+  /* Matches the loaded value above. This block originally hard-coded 0.9,
+     from when the hero sat at 0.9 — under prefers-reduced-motion the hero was
+     2.25x brighter than for everyone else. */
   .newbelievers--loaded .newbelievers__hero-img {
-    opacity: 0.9;
+    opacity: 0.55;
     transform: scale(1);
   }
 

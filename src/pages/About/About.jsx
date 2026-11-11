@@ -172,7 +172,7 @@ export default function About() {
             className="about__hero-image"
             aria-hidden="true"
             initial={{ scale: 1.08, opacity: 0 }}
-            animate={{ scale: 1, opacity: 0.35 }}
+            animate={{ scale: 1, opacity: 0.5 }}
             transition={{ duration: 1.3, ease: 'easeOut' }}
           />
           <div className="about__hero-overlay" />

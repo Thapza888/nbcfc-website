@@ -256,7 +256,7 @@ function EventsHero() {
           priority
           sizes="100vw"
           initial={{ scale: 1.1, opacity: 0 }}
-          animate={{ scale: 1, opacity: 0.4 }}
+          animate={{ scale: 1, opacity: 0.55 }}
           transition={{ duration: 1.2, ease: 'easeOut' }}
         />
         <div className="events__hero-overlay page-hero__overlay" />

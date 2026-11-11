@@ -220,11 +220,12 @@
 .about__hero-overlay {
   position: absolute;
   inset: 0;
+  /* Reads the shared scrim tokens, so tone has one owner (page-hero.css). */
   background: linear-gradient(
     to bottom,
-    rgba(0, 0, 0, 0.2) 0%,
-    rgba(0, 0, 0, 0.5) 50%,
-    rgba(0, 0, 0, 0.88) 100%
+    var(--hero-scrim-soft) 0%,
+    var(--hero-scrim-mid) 50%,
+    var(--hero-scrim-strong) 100%
   );
   z-index: 2;
 }

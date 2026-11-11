@@ -2319,7 +2319,7 @@ declared here so one role has one value across all eleven routes.
 | `--hero-text-secondary` | `rgba(255,255,255,0.88)` | subtitle |
 | `--hero-text-meta` | `rgba(255,255,255,0.55)` | stat label (`/sermons`) |
 | `--hero-accent` | `#6fb0b0` | H1 accent line, stat number |
-| `--hero-scrim-soft` / `-mid` / `-strong` | `rgba(0,0,0,0.2 / 0.5 / 0.88)` | the three-stop scrim |
+| `--hero-scrim-soft` / `-mid` / `-strong` | `rgba(0,0,0,0.08 / 0.30 / 0.68)` | the three-stop scrim — lightened on client direction, §13.11 |
 | `--hero-scroll-text` / `-bar` | `rgba(255,255,255,0.55)` / `rgba(111,176,176,0.6)` | scroll hint (`/sermons`, decorative, `aria-hidden`) |
 | `--hero-glow` / `-glow-soft` | `rgba(69,135,135,0.18 / 0.14)` | decorative glows (`/sermons`) |
 | `--hero-rule` / `-cell-rule` / `-glass` | `rgba(255,255,255,0.12 / 0.1 / 0.05)` | stats-strip border, divider, fill (`/sermons`) |
@@ -2399,11 +2399,11 @@ Measured result — converted routes now match the reference at every step:
 
 ### 13.5 Photo treatment
 
-`opacity: 0.40`, `object-fit: cover`. The canonical set measured **0.35** (About), **0.38** (OurStory), **0.40** (Giving, Visit, Events). 0.40 is the family value.
+`object-fit: cover`, and the family band for `opacity` is **0.50–0.55**: About **0.50**, Our Story **0.52**, the other nine **0.55**. This is the post-§13.11 band; the pre-revision band was 0.35–0.40 (About 0.35, OurStory 0.38, the rest 0.40). The band and the scrim move together — see §13.11 for why neither is safe to change alone.
 
 `object-position` is deliberately **not** set in the shared layer — framing is per-photo art direction and legitimately varies centre 10% (Visit) → centre 25% (About) → centre 30% (Giving, OurStory, Resources).
 
-**Where the opacity lives matters.** A hero with both a poster and a video must put the opacity on a shared layer, never on each medium: set per-medium, the video falls to 0.40 as well and can no longer cover the poster, so both frames show through as a visible double exposure. `/resources` is the worked example — it was caught in exactly that state during verification and restructured to a single `.res-hero__layer` carrying the 0.40.
+**Where the opacity lives matters.** A hero with both a poster and a video must put the opacity on a shared layer, never on each medium: set per-medium, the video falls to 0.40 as well and can no longer cover the poster, so both frames show through as a visible double exposure. `/resources` is the worked example — it was caught in exactly that state during verification and restructured to a single `.res-hero__layer` carrying the family opacity (now 0.55).
 
 ### 13.6 Theme invariance — the black backing
 
@@ -2522,6 +2522,12 @@ All eleven routes, both ends of the range:
 
 Worst body-text pair across the set is **13.96:1** against a 4.5:1 floor — more
 than three times the requirement. Nothing sampled failed.
+
+> **This table describes the pre-revision tone.** The scrim was lightened and the
+> photo opacity raised on client direction; §13.11 is the current measurement,
+> and its floor is 5.35:1. The table above is retained as the record of the pass
+> that shipped the consolidated shell, and its figures are not the current
+> surface.
 
 **The accent, both themes.** Three heroes carry an accent line — `/about`
 ("Christian Family Church"), `/sermons` ("*Every Week*") and `/events` ("at
@@ -3305,4 +3311,144 @@ mode-invariant (8.15 @1280, 8.01 @375, round-3 re-derivation, unchanged since no
 moved); the JS gap is 54.6–59.5 KB; the a11y sentence matches its run timestamps. The
 church budgets remain breached and are stated with their numbers — per G3 a reported
 finding, not a documentation defect. **G1 is signed.**
+
+### 13.11 Tone revision — heroes lightened
+
+**Direction.** *"all heroes you have done the dark colour on images is too dark make
+it a bit lighter."* The photographic surface was reading as near-black rather than
+as a photograph. Two levers own that tone, and neither is safe to move alone: the
+**scrim** and the per-photo **opacity**.
+
+**What changed.**
+
+| Layer | Before | After | Owner |
+|---|---|---|---|
+| scrim `soft / mid / strong` | `0.20 / 0.50 / 0.88` | `0.08 / 0.30 / 0.68` | `--hero-scrim-*` in `page-hero.css` |
+| photo `opacity` | `0.35–0.40` | `0.50–0.55` | per-photo (11 places) |
+
+Giving's second stop — the `120deg` brand tint — is retained unchanged; it is
+decorative colour, not tone.
+
+**The arithmetic, so it is not a mood.** The photo sits over `--hero-backing`
+(`#000`), so the light that survives to the reader is
+`photoOpacity × (1 − scrim)`:
+
+| | Before | After | Ratio |
+|---|---|---|---|
+| scrim bottom (behind the text block) | 0.40 × 0.12 = **4.8%** | 0.55 × 0.32 = **17.6%** | **3.7×** |
+| scrim top (the open part of the frame) | 0.40 × 0.80 = **32.0%** | 0.55 × 0.92 = **50.6%** | **1.6×** |
+
+The frame opens up 1.6× and the text zone lifts 3.7×. The asymmetry is the point:
+the previous stack crushed the region the type sits on hardest, which is why the
+heroes read as black slabs rather than as photographs with type over them.
+
+**One owner for the scrim.** `0.2 / 0.5 / 0.88` was written literally in five
+places — `page-hero.css` plus the four canonical overlays (`.about__hero-overlay`,
+`.our-story__hero-overlay`, `.visit__hero-overlay`, and Giving's stacked gradient).
+All five now read `var(--hero-scrim-soft|mid|strong)`, so scrim strength has exactly
+one declaration site. Giving keeps its second gradient layer (the brand tint); only
+its tone layer was tokenised. This is the same defect class §13.10 round 1 failed on
+(check 2, palette with no single owner) closed for a second value.
+
+**A defect found while inventorying, and fixed.** `NewBelievers.css`'s
+`@media (prefers-reduced-motion: reduce)` block hard-coded the loaded hero at
+`opacity: 0.9` — a value left over from when that photo sat at 0.9, never updated
+when the hero moved to the family band. Under `reduce`, the photo rendered **2.25×
+brighter** than for every other reader. It now carries the family value. Verified
+live on the shipped build: `.newbelievers--loaded .newbelievers__hero-img` resolves
+to `0.55` both with `prefers-reduced-motion: reduce` and with `no-preference`.
+
+**A method correction, reported rather than quietly fixed.** The first pass of this
+revision sampled node rectangles collected at *element* level. Four plates read
+exactly **1:1** — `about__hero-cta` and `our-story__hero-buttons`, both widths. That
+was an artifact of the node, not a contrast failure: both are flex **containers**
+that render no glyphs at all, they inherit `--hero-text` (`#fff`), and each holds a
+**white-filled** primary button. Sampling the container's box with white ink
+measured the white button fill against itself. Re-collected with text-node
+`Range.getClientRects()` — the exact glyph box, so the label is measured against the
+fill it actually sits on — and the same plates measure **5.70:1**. All 24 plates were
+then re-measured on the glyph method, so the set is one method end to end and
+comparable row to row.
+
+**Results — 24 plates, 138 text nodes, zero failures.** Worst ratio per plate, on
+painted pixels, text-shadow forced off:
+
+| Route | 1280 | 375 | Binding node |
+|---|---|---|---|
+| `/about` | 5.70 | 5.70 | `about__hero-btn--primary` (4.5) |
+| `/about/story` | 5.70 | 5.70 | `our-story__hero-btn--primary` (4.5) |
+| `/baptism` | 5.70 | 5.70 | `baptism__hero-btn--primary` (4.5) |
+| `/giving` | 5.70 | 5.70 | `giving__hero-btn--primary` (4.5) |
+| `/visit` | 5.70 | 5.70 | `visit__cta--secondary` (4.5) |
+| `/new-building-project` | 5.70 | 5.70 | `building__btn--primary` (4.5) |
+| `/sermons` | 5.76 | **5.35** | `page-hero__accent` (3.0) |
+| `/events` | 8.42 | 8.35 | `page-hero__accent` (3.0) |
+| `/contact` | 12.62 | 12.73 | `page-hero__title` (3.0) |
+| `/resources` | 13.50 | 14.22 | `page-hero__subtitle` (4.5) |
+| `/new-believers` | 15.18 | 13.44 | `page-hero__subtitle` (4.5) |
+
+The figures in brackets are each node's own threshold. **The global floor is
+5.35:1**; the binding constraint in the family is the button pairs at **5.70:1
+against a 4.5:1 floor — 1.27× headroom**, and those are solid-fill pairs that no
+scrim change can move. Every other node is a photograph-backed reading.
+
+**Theme invariance, now proven on pixels rather than on computed colour.** The
+theme-invariant claim in §13.6 previously rested on every hero text node resolving
+to an identical `color` in both modes; identical *computed* colour does not prove
+identical *painted* surface. Plates were therefore captured in both themes on the
+same build and differenced:
+
+- `/about` — the hero band **y100–799 is 0.00% differing pixels**. Only the header
+  strip (y0–99) and the strip below the hero (y800–899) differ; those are chrome and
+  differ identically on every route.
+- `/events` — identical except **x648–1204 at y700–799**, which is exactly the
+  `events__hero-meta-chip` box: the one node whose colour is deliberately not
+  theme-invariant (dark ink in light mode). §13.6's single stated exception is
+  confirmed to the pixel.
+- `/resources` — differs across the frame, but this is the autoplay `<video>`, not
+  the theme: its y150–650 mean is **61.0 dark vs 61.1 light**, out of 255. Two
+  captures of a playing video are two different frames. Mean equality to a tenth of
+  a unit is the evidence that the theme is not moving it.
+- `prefers-reduced-motion` was *not* what caused any of the above; the default
+  capture state is `no-preference`.
+
+**The `/new-believers` hero line.** On direction, a sub-heading was added under the
+H1: *"You prayed the salvation prayer. Let us help you take the next steps in your
+walk with Jesus."* — drafted, not supplied, and **flagged for approval**. Every
+clause is the page's own copy rather than a new claim: *"if you prayed the salvation
+prayer"* is the form section's wording, and the offer to help is the intro card's
+("we would love to connect with you, pray for you, and help you grow").
+
+It is emitted as an **`<h2>`**, per the direction's wording ("create the H2 wording
+under H1"), styled with the family `page-hero__subtitle` class. The other ten heroes
+use a `<p>` in that slot. This single divergence is deliberate and recorded here;
+offered to the client to align either way, and it is a one-line change in
+`NewBelievers.jsx` if the family form is preferred.
+
+**Re-verified on this build.** `tsc --noEmit` 0 errors; `next build` exit 0;
+accessibility sweep re-run over the eleven unified routes — **11/11 score 100 with
+zero failing audits**. The reduced-motion value was read live, not inferred. Nothing
+in this revision touches a route held back by direction (§13.7), and the home hero's
+eyebrow — the one hero pill deliberately retained — is unchanged.
+
+**Captures.** Committed, in `docs/verification/heroes/`: `tone-about-1280.png` and
+`tone-about-375.png` — the revision's rendered state, which pairs against the
+already-committed pre-revision `lcp-about-1280.png` / `lcp-about-375.png` to make the
+before/after readable; `tone-new-believers-1280.png` / `tone-new-believers-375.png` —
+the new H2 in place at both widths; and `tone-sermons-1280.png` /
+`tone-sermons-375.png` — the family's tightest contrast floor. The remaining sixteen
+`tone-*` frames are scratch and gitignored with the rest of the intermediates.
+
+**Method, for re-running.** Node rectangles for the contrast table are collected as
+text-node bounds — `Range.selectNodeContents(textNode).getClientRects()` unioned —
+and each node's `color`/`fontSize`/`fontWeight` read off its parent element; this is
+the step that fixes the container-vs-glyph error described above and must not be
+replaced by `getBoundingClientRect()` on the element. Plates are captured with every
+glyph and text-shadow forced transparent
+(`color: transparent; -webkit-text-fill-color: transparent; text-shadow: none`,
+applied to `*` and both pseudo-elements), then measured with the committed
+`scripts/pixel-contrast.mjs`, which needs `need: 100` in the node JSON to print every
+ratio rather than only the violations. Theme is set by writing `nbcfc-theme` to
+`localStorage` and applying the `light`/`dark` class to `<html>` before navigating,
+matching `src/lib/theme-init.ts`.
 

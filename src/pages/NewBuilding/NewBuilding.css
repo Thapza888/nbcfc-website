@@ -15,7 +15,7 @@
    backing; it is now the shared token. The photo is opaque and covers, so this
    is not a visible change — it removes the one hero-region hex that read as a
    second backing value. */
-.building__hero-bg {background-color: var(--hero-backing); background-size: cover; background-position: center; background-repeat: no-repeat; opacity: 0.4;}
+.building__hero-bg {background-color: var(--hero-backing); background-size: cover; background-position: center; background-repeat: no-repeat; opacity: 0.55;}
 
 /* .building__hero-cta layout now comes from .page-hero__cta. */
 

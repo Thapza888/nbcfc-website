@@ -24,13 +24,13 @@
 }
 
 /* Fills the hero box. Framing (object-position) is per-photo and stays here. */
-.baptism__hero-img {display: block; object-position: center center; opacity: 0.4; transition: transform 0.8s ease, opacity 0.8s ease; transform: scale(1.04);}
+.baptism__hero-img {display: block; object-position: center center; opacity: 0.55; transition: transform 0.8s ease, opacity 0.8s ease; transform: scale(1.04);}
 
 /* Height, aspect-ratio and max-height now come from .page-hero. The old
    breakpoint set replaced the shell with Cloudinary <picture> crop ratios,
    which is exactly the drift this consolidation removes. */
 
-.baptism--loaded .baptism__hero-img {opacity: 0.4; transform: scale(1);}
+.baptism--loaded .baptism__hero-img {opacity: 0.55; transform: scale(1);}
 
 .baptism__hero-content {opacity: 0; transform: translateY(50px); transition: opacity 0.8s ease, transform 0.8s ease;}
 
@@ -618,7 +618,7 @@
     transition: none;
   }
 
-  .baptism--loaded .baptism__hero-img {opacity: 0.4; transform: scale(1);}
+  .baptism--loaded .baptism__hero-img {opacity: 0.55; transform: scale(1);}
 
   .baptism--loaded .baptism__hero-content,
   .baptism--loaded .baptism__section {

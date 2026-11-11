@@ -158,7 +158,7 @@ function Giving() {
               alt=""
               className="giving__hero-img"
               initial={{ scale: 1.08, opacity: 0 }}
-              animate={{ scale: 1, opacity: 0.4 }}
+              animate={{ scale: 1, opacity: 0.55 }}
               transition={{ duration: 1.3, ease: 'easeOut' }}
             />
           </div>

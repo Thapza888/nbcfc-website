@@ -99,7 +99,7 @@ function OurStoryHero() {
           priority
           sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 1600px"
           initial={{ scale: 1.08, opacity: 0 }}
-          animate={{ scale: 1, opacity: 0.38 }}
+          animate={{ scale: 1, opacity: 0.52 }}
           transition={{ duration: 1.3, ease: 'easeOut' }}
         />
         <div className="our-story__hero-overlay" />

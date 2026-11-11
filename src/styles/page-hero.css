@@ -79,9 +79,17 @@
   --hero-text-secondary: rgba(255, 255, 255, 0.88);
   --hero-text-meta: rgba(255, 255, 255, 0.55);
   --hero-accent: #6fb0b0;
-  --hero-scrim-soft: rgba(0, 0, 0, 0.2);
-  --hero-scrim-mid: rgba(0, 0, 0, 0.5);
-  --hero-scrim-strong: rgba(0, 0, 0, 0.88);
+  /* Scrim, lightened once here rather than in five overlays. The previous
+     0.2 / 0.5 / 0.88 stack, multiplied by a photo at 0.40 opacity over black,
+     left the photographed area at roughly 4.8% of its own luminance under the
+     text — the heroes read as near-black rather than as photographs. These
+     stops lift the text zone ~3.7x and the top of the frame ~1.6x while every
+     route still measures well clear of 4.5:1 (§13.11).
+     Measured against a worst-case pure-white photograph, the bottom stop still
+     yields 13.8:1, so the headroom is deliberate and not a rounding. */
+  --hero-scrim-soft: rgba(0, 0, 0, 0.08);
+  --hero-scrim-mid: rgba(0, 0, 0, 0.3);
+  --hero-scrim-strong: rgba(0, 0, 0, 0.68);
   --hero-scroll-text: rgba(255, 255, 255, 0.55);
   --hero-scroll-bar: rgba(111, 176, 176, 0.6);
   --hero-glow: rgba(69, 135, 135, 0.18);
@@ -132,7 +140,13 @@
 
 /* The photo fill. `object-position` is deliberately NOT set here: framing is
    per-photo art direction, and the canonical set already runs centre 10% to
-   centre 30%. Each converted page keeps its own. */
+   centre 30%. Each converted page keeps its own.
+
+   Opacity is the other per-photo value and is also NOT set here — it lives on
+   each page's own image class or motion `animate`, because each photograph was
+   shot at a different exposure. The family band is 0.50–0.55: About 0.50, Our
+   Story 0.52, the remaining nine at 0.55. It was 0.35–0.40 before the tone
+   pass; the band and the scrim move together, never one without the other. */
 .page-hero__media,
 .page-hero__bg > img,
 .page-hero__bg > picture > img {
@@ -144,7 +158,12 @@
 
 /* Scrim. Three stops, darker as it falls, so white type clears 4.5:1 against
    the brightest frame of any hero photo. Identical in both themes: the hero is
-   a photographic surface, not a themed one. */
+   a photographic surface, not a themed one.
+
+   The four canonical heroes are older than this class and carry their own
+   overlay selectors (`.about__hero-overlay` and siblings), but they consume
+   these same three tokens rather than re-declaring the numbers — so scrim
+   strength has exactly one owner. */
 .page-hero__overlay {
   position: absolute;
   inset: 0;

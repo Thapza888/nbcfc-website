@@ -383,9 +383,9 @@
   background:
     linear-gradient(
       to bottom,
-      rgba(0, 0, 0, 0.15) 0%,
-      rgba(0, 0, 0, 0.45) 45%,
-      rgba(18, 18, 18, 0.92) 100%
+      var(--hero-scrim-soft) 0%,
+      var(--hero-scrim-mid) 45%,
+      var(--hero-scrim-strong) 100%
     ),
     linear-gradient(
       120deg,

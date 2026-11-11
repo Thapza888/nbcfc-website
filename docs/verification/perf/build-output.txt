@@ -61,7 +61,7 @@ Issue #6:
 [2m│   font-family: 'Montserrat', sans-serif;[22m
 [2m│   font-weight: 700;[22m
 
- ✓ Compiled successfully in 4.6s
+ ✓ Compiled successfully in 4.4s
    Linting and checking validity of types ...
 
 ./src/app/api/youtube/test/route.ts
@@ -104,8 +104,8 @@ Issue #6:
 14:7  Warning: 'THUMBNAIL_SRC' is assigned a value but never used.  @typescript-eslint/no-unused-vars
 
 ./src/components/NewBelievers/NewBelievers.jsx
-215:21  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
-297:21  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+223:21  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
+305:21  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
 
 ./src/components/Pastors/PastorCard.jsx
 20:9  Warning: Using `<img>` could result in slower LCP and higher bandwidth. Consider using `<Image />` from `next/image` or a custom image loader to automatically optimize images. This may incur additional usage or cost from your provider. See: https://nextjs.org/docs/messages/no-img-element  @next/next/no-img-element
@@ -285,7 +285,7 @@ Route (app)                                                Size  First Load JS  
 ├ ○ /contact                                            5.83 kB         145 kB
 ├ ○ /disclaimer                                         1.59 kB         141 kB
 ├ ○ /easter                                             3.39 kB         106 kB
-├ ○ /events                                             7.46 kB         163 kB
+├ ○ /events                                             7.47 kB         163 kB
 ├ ƒ /events/[id]                                        1.24 kB         116 kB
 ├ ○ /giving                                             6.63 kB         146 kB
 ├ ○ /giving/cancel                                        170 B         106 kB
@@ -298,7 +298,7 @@ Route (app)                                                Size  First Load JS  
 ├ ○ /locations                                           3.1 kB         109 kB
 ├ ○ /manifest.webmanifest                                 215 B         103 kB
 ├ ○ /nbcfc-cares                                        2.78 kB         106 kB
-├ ○ /new-believers                                      5.22 kB         111 kB
+├ ○ /new-believers                                      5.26 kB         111 kB
 ├ ƒ /new-building-project                               4.13 kB         152 kB
 ├ ○ /next-steps                                           215 B         103 kB
 ├ ƒ /pledge                                               215 B         103 kB
@@ -333,17 +333,17 @@ Route (app)                                                Size  First Load JS  
 
 Route (pages)                                              Size  First Load JS
 ┌ ○ /About/About                                        5.13 kB         126 kB
-├   └ css/dc615f51d7cf220c.css                          5.03 kB
+├   └ css/b8e18f545a495931.css                          5.04 kB
 ├ ○ /Baptism/Baptism                                    5.14 kB        89.5 kB
-├   └ css/78cf7f06414437ed.css                          2.36 kB
+├   └ css/b08885efa4767e2e.css                          2.36 kB
 ├ ○ /Contact/Contact                                    2.87 kB        87.2 kB
 ├   └ css/f35d90fba69bb723.css                            933 B
 ├ ○ /Easter/Easter                                      3.37 kB        87.7 kB
 ├   └ css/ff8e995b195b5eb5.css                          2.97 kB
 ├ ○ /Events/EventDetail                                 3.32 kB        98.1 kB
 ├ ○ /Events/Events                                      7.47 kB         143 kB
-├ ○ /Giving/Giving                                      6.64 kB         128 kB
-├   └ css/41d17a515aee5871.css                          5.55 kB
+├ ○ /Giving/Giving                                      6.65 kB         128 kB
+├   └ css/e559055707a91b30.css                          5.55 kB
 ├ ○ /Groups/Groups                                      9.84 kB         137 kB
 ├   └ css/f88adbd2c3bebe6d.css                          8.37 kB
 ├ ○ /HeartbeatConferencePromo/HeartbeatConferencePromo  3.65 kB         131 kB
@@ -359,13 +359,13 @@ Route (pages)                                              Size  First Load JS
 ├ ○ /nbcfc-cares/NbcfcCares                             2.78 kB        87.2 kB
 ├   └ css/4707b8f3224c3980.css                          2.57 kB
 ├ ○ /NewBuilding/NewBuilding                            4.64 kB         132 kB
-├   └ css/907e11e3b3f34480.css                          1.34 kB
+├   └ css/c7afc4caeb423354.css                          1.34 kB
 ├ ○ /NextSteps/NextSteps                                6.89 kB         134 kB
 ├   └ css/df1b8ee0c4ae219d.css                          15.3 kB
 ├ ○ /NotFound/NotFound                                    489 B        87.2 kB
 ├   └ css/867edab959d8a74f.css                            538 B
 ├ ○ /OurStory/OurStory                                  3.67 kB         131 kB
-├   └ css/9a01e02509bd7513.css                          2.31 kB
+├   └ css/ab570f161c71ae8c.css                          2.32 kB
 ├ ○ /Pastors/Pastors                                     5.1 kB         126 kB
 ├   └ css/74d5f488bd69bec9.css                          1.83 kB
 ├ ○ /Products/Products                                    362 B        84.7 kB
@@ -373,7 +373,7 @@ Route (pages)                                              Size  First Load JS
 ├ ○ /PromoConference/PromoConference                      806 B        87.5 kB
 ├   └ css/ca927869b61549b5.css                           7.5 kB
 ├ ○ /Resources/Resources                                10.6 kB         138 kB
-├   └ css/fe9a279175c84697.css                          8.42 kB
+├   └ css/6c9357a3938d1e56.css                          8.42 kB
 ├ ○ /Resources/SeriesLanding                            1.42 kB         125 kB
 ├   └ css/d2a3c4833c592108.css                          1.65 kB
 ├ ○ /SBI/SBI                                            11.3 kB         136 kB
@@ -382,7 +382,7 @@ Route (pages)                                              Size  First Load JS
 ├ ○ /Sermons/SermonCard                                   933 B         131 kB
 ├ ○ /Sermons/SermonDetail                               4.21 kB         135 kB
 ├ ○ /Sermons/Sermons                                    3.16 kB         133 kB
-├ ○ /Serving/Serving                                      374 B        84.7 kB
+├ ○ /Serving/Serving                                      374 B        84.8 kB
 ├   └ css/f5bbfdcebe847802.css                            508 B
 ├ ○ /StatementOfFaith/StatementOfFaith                  2.31 kB         126 kB
 ├   └ css/94b32cdf0bbd974b.css                            970 B
@@ -393,10 +393,10 @@ Route (pages)                                              Size  First Load JS
 ├ ○ /Visit/ExperienceSurveyModal                          210 B         125 kB
 ├   └ css/2afdd1f1e31158a1.css                          1.56 kB
 ├ ○ /Visit/Visit                                        7.42 kB         133 kB
-├   └ css/40eb441702a92f67.css                          5.76 kB
+├   └ css/86d3d0bf47a7448b.css                          5.78 kB
 ├ ○ /WeekOfPrayerPage/WeekOfPrayerPage                  6.16 kB         127 kB
 ├   └ css/2ee3b6d3584c857c.css                          3.42 kB
-├ ○ /Worship/Worship                                    9.38 kB        97.7 kB
+├ ○ /Worship/Worship                                    9.38 kB        97.8 kB
 ├   └ css/1e10728982b277d9.css                          6.71 kB
 └ ○ /Youth/Youth                                        8.12 kB        98.8 kB
     └ css/6911894e4f28f83e.css                          5.09 kB

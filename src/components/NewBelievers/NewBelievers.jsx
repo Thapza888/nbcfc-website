@@ -129,6 +129,14 @@ export default function NewBelievers() {
             <h1 id="newbelievers-hero-title" className="newbelievers__hero-title page-hero__title">
               New Believers
             </h1>
+            {/* Draft hero line, flagged for approval. Every clause is the
+                page's own copy rather than a new claim: "if you prayed the
+                salvation prayer" is the form section's wording, and the offer
+                to help is the intro card's ("we would love to connect with
+                you, pray for you, and help you grow"). */}
+            <h2 className="newbelievers__hero-subtitle page-hero__subtitle">
+              You prayed the salvation prayer. Let us help you take the next steps in your walk with Jesus.
+            </h2>
           </div>
         </div>
       </section>
