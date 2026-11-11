@@ -58,17 +58,6 @@
   align-items: center;
 }
 
-.building__hero-eyebrow {
-  display: inline-block;
-  font-size: 0.875rem;
-  letter-spacing: 0.15em;
-  text-transform: uppercase;
-  font-weight: 600;
-  /* Was var(--nbcfc-primary-tint) — a 15%-alpha *background* tint used as a text
-     colour, which rendered at 1.15:1 and was effectively invisible. */
-  color: var(--nbcfc-primary-text);
-}
-
 .building__hero-title {
   font-family: var(--font-heading, 'Oswald', sans-serif);
   font-size: clamp(2.5rem, 6vw, 4.5rem);

@@ -172,7 +172,6 @@ export default function About() {
           transition={{ duration: 0.9, delay: 0.2, ease: 'easeOut' }}
         >
           <div className="about__hero-text">
-            <span className="about__hero-eyebrow">Who We Are</span>
             <h1 className="about__title">
               New Beginnings<br />
               <span className="about__title-accent">Christian Family Church</span>

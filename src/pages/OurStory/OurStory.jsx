@@ -112,7 +112,6 @@ function OurStoryHero() {
         transition={{ duration: 0.9, delay: 0.2, ease: 'easeOut' }}
       >
         <div className="our-story__hero-text">
-          <span className="our-story__hero-eyebrow">Founded 2004 · Boksburg, South Africa</span>
           <h1 className="our-story__hero-title">
             Our Story
           </h1>

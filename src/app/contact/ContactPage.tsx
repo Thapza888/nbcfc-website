@@ -100,7 +100,6 @@ export default function ContactPage() {
                     <div className="contact__hero-overlay" aria-hidden="true" />
                     <motion.div className="contact__hero-content" initial={{ opacity: 0, y: 60 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7, ease: 'easeOut' }}>
                         <div className="contact__hero-copy">
-                            <span className="contact__hero-eyebrow">Get in Touch</span>
                             <h1 className="contact__hero-title">Contact Us</h1>
                             <p className="contact__hero-subtitle">
                                 We&apos;d love to hear from you. Whether you have a question, need prayer, or want to get involved — we&apos;re here to help.

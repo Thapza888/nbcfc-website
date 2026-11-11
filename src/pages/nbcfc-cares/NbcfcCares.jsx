@@ -117,7 +117,6 @@ export default function NbcfcCares() {
             <section className="nbcfc-cares__hero" aria-label="NBCFC Cares">
                 <div className="nbcfc-cares__hero-inner">
                     <div className="nbcfc-cares__hero-copy">
-                        <span className="nbcfc-cares__hero-eyebrow">NBCFC Cares</span>
                         <h1 className="nbcfc-cares__hero-title">We’re here to help.</h1>
                         <p className="nbcfc-cares__hero-subtitle">
                             Life can be challenging — we want you to know you don’t have to walk through it alone. Choose a form below to connect with our team.

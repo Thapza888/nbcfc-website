@@ -27,9 +27,6 @@ export default function KidsPage() {
                 <div className="kids-hero-container">
                     <div className="kids-hero-grid">
                         <div className="kids-hero-text">
-                            <div className="kids-hero-badge">
-                                <span>Welcome to Lego World</span>
-                            </div>
                             <h1 className="kids-hero-title">
                                 NBCFC Kids
                             </h1>

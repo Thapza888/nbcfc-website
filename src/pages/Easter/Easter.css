@@ -80,28 +80,6 @@
     position: relative;
 }
 
-.easter-hero__badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    /* White text on the raw brand gradient measures 3.74:1 at this 13px size. */
-    background: var(--grad-brand-fill);
-    color: white;
-    padding: 10px 20px;
-    border-radius: 50px;
-    font-weight: 600;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 1.5px;
-    margin-bottom: 1.5rem;
-    box-shadow: 0 4px 20px rgba(13, 148, 136, 0.3);
-}
-
-.easter-hero__badge svg {
-    width: 16px;
-    height: 16px;
-}
-
 .easter-hero__title {
     font-family: Montserrat, sans-serif;
     font-size: clamp(2.5rem, 6vw, 4.5rem);

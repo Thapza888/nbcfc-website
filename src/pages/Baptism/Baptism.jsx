@@ -128,7 +128,6 @@ const Baptism = () => {
           </div>
           <div className="baptism__hero-overlay" aria-hidden="true" />
           <div className="baptism__hero-content">
-            <span className="baptism__hero-eyebrow">Next Step</span>
             <h1 className="baptism__hero-title">Water Baptism</h1>
             <p className="baptism__hero-subtitle">
               Take your next step of faith with us. Water baptism is a public declaration that you follow Jesus and trust Him for salvation.

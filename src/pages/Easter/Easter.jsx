@@ -10,12 +10,6 @@ export default function Easter() {
             <section className="easter-hero" aria-label="Easter at NBCFC">
                 <div className="easter-hero__container">
                     <div className="easter-hero__content">
-                        <div className="easter-hero__badge">
-                            <svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M12 3v18M5.5 8.5l13 7M5.5 15.5l13-7"/>
-                            </svg>
-                            Easter 2026 at NBCFC
-                        </div>
 
                         <h1 className="easter-hero__title">Easter at NBCFC</h1>
 

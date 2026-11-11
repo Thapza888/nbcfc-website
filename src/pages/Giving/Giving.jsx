@@ -160,7 +160,6 @@ function Giving() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.9, delay: 0.2, ease: 'easeOut' }}
           >
-            <span className="giving__hero-eyebrow">Support the Mission</span>
             <h1 className="giving__hero-title">Give</h1>
             <p className="giving__hero-subtitle">
               Your generosity helps us reach people, support ministries, and make a difference in our community and beyond.

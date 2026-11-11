@@ -254,22 +254,6 @@ $nbcfc-dark: #121212;
   min-width: 0
 }
 
-.kids__hero-eyebrow {
-  display: inline-block;
-  font-family: Poppins, sans-serif;
-  font-size: .78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: .16em;
-  padding: 5px 16px;
-  border-radius: 999px;
-  border: 1px solid rgba(93, 156, 126, .4);
-  background: rgba(93, 156, 126, .1);
-  color: var(--nbcfc-secondary);
-  backdrop-filter: blur(6px);
-  margin-bottom: 1.1rem
-}
-
 .kids__hero-title {
   font-family: Montserrat, sans-serif;
   font-size: clamp(2.1rem, 5vw, 3.6rem);
@@ -1159,23 +1143,6 @@ $nbcfc-dark: #121212;
     text-align: center;
     margin: 0 auto;
   }
-}
-
-.contact__hero-eyebrow {
-  display: inline-block;
-  font-family: Poppins, sans-serif;
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.16em;
-  padding: 0.35rem 1rem;
-  border-radius: 999px;
-  border: 1px solid rgba(93, 156, 126, 0.4);
-  background: rgba(93, 156, 126, 0.12);
-  color: var(--nbcfc-secondary);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  margin: 0 0 1rem;
 }
 
 .contact__hero-title {

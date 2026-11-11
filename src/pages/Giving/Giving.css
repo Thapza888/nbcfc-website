@@ -401,23 +401,6 @@
 @media (max-width: 767px) {
   .giving__hero-content { text-align: center; }
 }
-.giving__hero-eyebrow {
-  display: inline-block;
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
-  color: var(--nbcfc-light);
-  margin-bottom: 1rem;
-  padding: 0.4rem 1rem;
-  border: 1px solid color-mix(in srgb, var(--nbcfc-light) 55%, transparent);
-  border-radius: var(--giving-radius-pill);
-  background: color-mix(in srgb, var(--nbcfc-primary) 22%, transparent);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-}
 .giving__hero-title {
   font-family: 'Montserrat', sans-serif;
   font-size: clamp(2.25rem, 5vw, 4rem);

@@ -97,21 +97,6 @@
   }
 }
 
-.our-story__hero-eyebrow {
-  display: inline-block;
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--nbcfc-secondary);
-  margin-bottom: 1.1rem;
-  padding: 5px 16px;
-  border: 1px solid rgba(93, 156, 126, 0.45);
-  border-radius: 100px;
-  background: rgba(93, 156, 126, 0.1);
-}
-
 .our-story__hero-title {
   font-family: 'Montserrat', sans-serif;
   font-size: clamp(2.8rem, 6vw, 4.5rem);

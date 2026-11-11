@@ -275,22 +275,6 @@
   }
 }
 
-.about__hero-eyebrow {
-  display: inline-block;
-  font-family: 'Poppins', sans-serif;
-  font-size: 0.78rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--nbcfc-secondary);
-  margin-bottom: 1.1rem;
-  padding: 5px 16px;
-  border: 1px solid rgba(93, 156, 126, 0.4);
-  border-radius: 100px;
-  background: rgba(93, 156, 126, 0.1);
-  backdrop-filter: blur(6px);
-}
-
 .about__title {
   font-family: 'Montserrat', sans-serif;
   font-size: clamp(1.85rem, 6vw, 5rem);
@@ -1141,7 +1125,6 @@ html.dark .about__vision-figure,
     padding: 4rem 0 2.5rem;
   }
   .about__hero-content  { padding: 0 1rem; }
-  .about__hero-eyebrow  { font-size: 0.7rem; padding: 4px 12px; margin-bottom: 0.85rem; }
   .about__title         { font-size: clamp(1.5rem, 9vw, 2.2rem); }
   .about__subtitle      { font-size: 0.875rem; margin-bottom: 1.75rem; }
 

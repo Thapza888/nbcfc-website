@@ -53,9 +53,6 @@ function Pastors() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 1, ease: [0.16, 1, 0.3, 1] }}
           >
-            <div className="pastor-hero__badge">
-              <span>NBCFC Leadership</span>
-            </div>
             <h1 className="pastor-hero__title">
               Our <span className="pastor-hero__title-accent">Pastors</span>
             </h1>

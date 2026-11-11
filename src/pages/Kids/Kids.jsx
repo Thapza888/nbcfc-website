@@ -29,9 +29,6 @@ const Kids = () => {
           <div className="kids-hero-grid">
             {/* Text Content */}
             <div className="kids-hero-text">
-              <div className="kids-hero-badge">
-                <span>Welcome to Lego World</span>
-              </div>
               <h1 className="kids-hero-title">
                 NBCFC Kids
               </h1>
