@@ -1813,7 +1813,10 @@ textarea {
   gap: 0.5rem;
   margin-top: 0.4rem;
   padding: 0.55rem 1.1rem;
-  border-radius: 999px;
+  /* A labelled link with a fill and a border — a control, so 16px. It mounts
+     only after a click (`activeEvangelizeVideo`), so no at-rest route sweep can
+     see it; it was found by scanning the rules rather than the DOM (§13.12). */
+  border-radius: var(--radius-control);
   background: rgba(255,255,255,0.08);
   color: #fff;
   text-decoration: none;

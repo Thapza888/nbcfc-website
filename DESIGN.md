@@ -333,26 +333,48 @@ too. One declaration, one number to remember.
 
 **Radius ladder.**
 
-Revised in §13.12. One value per role, and no role has two.
+The ladder is the contract. Revised in §13.12. Where the repo still diverges from
+it, the divergence is listed at the end of this section rather than hidden.
 
 | Token | Value | Use |
 |---|---|---|
-| `--radius-input` | `4px` | Text inputs |
-| `--radius-control` | `16px` | **Every control** — buttons, CTAs, tabs, chips, tags, chips-as-links, cards-as-links |
+| `--radius-input` | `4px` | Text inputs, textareas, selects — **the only token an input may use** |
+| `--radius-control` | `16px` | **Every control** — buttons, CTAs, tabs, chips, tags, labelled links, clickable media |
 | `--radius-rail` | `16px` | Barometer rails |
-| `--radius-card` | `16px` | Cards |
-| `--radius-modal` | `16px` | Modal dialogs |
-| `--radius-pill` | `999px` | Containers and badges only — **no control uses it** |
+| `--radius-card` | `16px` | Cards and panels |
+| `--radius-modal` | `16px` | Modal and sheet panels |
+| `--radius-pill` | `999px` | Containers, badges, eyebrows, labels, decorative marks — **no control uses it** |
 
-**Control radius rule** — testable, and asserted in the live audit:
+**Control radius rule** — testable, and asserted against the DOM rather than read
+off the declarations.
 
-1. A control is **`16px`** unless rule 2 applies.
-2. A control that is **square (|w−h| ≤ 1), carries no alphanumeric label, and is ≤72px** is a circular icon button and takes **`50%`** — declared as `50%`, never as `999px`. A declared `50%` on a box that is not square renders an ellipse; that is not a circle and is a defect, not an exemption.
-3. Non-controls are out of scope and keep their own values: `.header__logo` (brand mark), `.header__nav-link` / `.header__mega-item` (navigation links), and containers/badges (`PledgeConsole .rail`, `AdminPanel .filterGroup`, `.badgeGreen`, `.badgeRed`, `.timeline-step-icon`, `.sermons__hero-scroll-bar`).
+A **control** is an interactive element that *paints a corner*: a `<button>`, an
+`<a>`/`<Link>`, `[role="button"]`, `input[type="submit"|"button"]`, or a `label`
+acting as a control — and one that has a visible fill or border. An element with
+neither has no painted corner, so no radius is required of it and it is out of
+scope; setting one would change nothing.
+
+1. A control is **`16px`**.
+2. A control takes **`50%`** instead when all three of these hold: it is
+   **square** (|width − height| ≤ 1px), it has **no visible alphanumeric text**
+   (glyphs — arrows, `×`, `‹`, `›`, stars, hamburger bars — are not text), and its
+   **longer axis is ≤ 72px**. That is a circular icon button, and it is declared
+   `50%`, never `999px`.
+3. Out of scope, judged on their own terms: **text inputs, textareas and selects**
+   take `--radius-input`; **brand marks** (`.header__logo`, `.drawer__brand`);
+   **navigation links with no fill or border** (`.header__nav-link`,
+   `.header__nav-trigger`, `.header__mega-item`); and **containers, badges,
+   eyebrows, labels, rails, progress tracks, scrollbar thumbs and child icon
+   holders**, which keep `--radius-pill` or a value of their own.
+
+The test is the element and its painted box, **never the class name**. Several
+`__cta` rules are `<div>` containers with 4rem of padding, and several `-card`
+rules are not cards. A declared `50%` on a box that is not square renders an
+**ellipse** — that is not a circle, and it is a defect, not an exemption.
 
 **Where 16px comes from.** Measured live on elevationchurch.org, not eyeballed: 19 of 19 `MuiButton-contained` CTAs compute to `16px` (40px tall, 24px padding, 16px/700 label); their cards are `16px`; their media is `16px`. The only other values on that page are `4px` inside the third-party Osano cookie banner and `50%` on circular `MuiIconButton` / `MuiFab`. One value for controls, one for circular icons — that is the whole scale.
 
-**Prior state, for the record.** Controls carried **thirteen** distinct radii (`999px` ×77, `8px` ×61, `10px` ×38, `50%` ×27, `20px` ×21, `0px` ×20, `12px` ×18, `16px` ×16, `24px` ×13, `18px` ×9, `14px` ×6, `100px` ×5, `9999px` ×1) — eleven rectangular values where the reference has one. `--radius-pill` existed but only six rules used it; the other 77 hard-coded `999px`.
+**Prior state, for the record.** Counted over the rules that paint a control, at 375px, the sweeps found **thirteen** distinct radii — `999px` ×77, `8px` ×61, `10px` ×38, `50%` ×27, `20px` ×21, `0px` ×20, `12px` ×18, `16px` ×16, `24px` ×13, `18px` ×9, `14px` ×6, `100px` ×5, `9999px` ×1 — eleven rectangular values where the reference has one. That `999px ×77` is a **pre-sweep control-rule count**; every one of those rules now resolves to `--radius-control`. It is not the same population as the `999px` declarations that survive: `--radius-pill` is consumed by **five** rules today (`.rail`, `.filterGroup`, `.badgeGreen`, `.badgeRed`, `.sermons__hero-scroll-bar`), and **49 literal `999px` declarations remain in the stylesheets, none of them on a control** — every one is an eyebrow, badge, label, pill, icon holder, decorative mark, scrollbar thumb, or the one `.groups__search-input` text field. Two populations, two numbers; conflating them is how an earlier draft stated a figure that could not be reproduced.
 
 **Whitespace philosophy.** Pledged/Received bars live in a row of equal-weight panels; the eye reads top-down — heading, copy, barometer pair, then pledge CTA. The pledge CTA is a `position: fixed` bar rendered only `≤480px`, so it stays a thumb's reach on a phone; above 480 the in-flow button is the only one rendered.
 
@@ -2762,7 +2784,7 @@ already exist elsewhere in this document, not by redesigning anything.
 | 7 | Body measure stated in `ch` | PASS | §3: 60ch / 66ch. §13.4's hero subtitle measure is stated in rem (40rem) and measured 640px in §13.9 and live |
 | 8 | Every §4 component has a state row set | PASS | §4's four components each carry `state → tokens → behaviour → ARIA → test`. §13 introduces no component — a class shell over the pages' own CTAs (§13.8) — so no new row set is due |
 | 9 | Spacing derives from one stated base unit | PASS | §5: 4px |
-| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / rail 16 / card 16 / modal 16 / pill 999 (containers only). Control rule asserted live: 886 control instances across 36 routes × {375,1280}; 2 flags, both the documented `.sbi__video-facade` parent-clip false positive. §13.12 |
+| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / rail 16 / card 16 / modal 16 / pill 999 (containers only). Control rule asserted live over the **886 controls resident at first paint across 36 routes × {375,1280}**: 2 flags, both the documented `.sbi__video-facade` parent-clip false positive. Controls that mount only after a click are **outside that sample** — the drawer, the search palette, the prayer modal and `.res-player__yt` — and are covered by a static scan of every painted rule, not by the live sweep. §13.12 |
 | 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
 | 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4, all authored. §13.4's two text-shadows are authored strings |
 | 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items |
@@ -2914,7 +2936,7 @@ parsed directly; image and font bytes fetched from the origin.
 | 7 | Body measure stated in `ch` | PASS | §3: 60ch / 66ch. §13.4's hero measure is in rem (40rem) and resolves live to `max-width: 640px` on `.page-hero__subtitle` |
 | 8 | Every §4 component has a state row set | PASS | §4's four declared components — Button, PledgeConsole, PledgeForm, AdminPanel — each carry `state → tokens → behaviour → ARIA → test`. §13 introduces no component: a class shell over the pages' own CTAs (§13.8). Scoped to §4's own set, as in round 1 |
 | 9 | Spacing derives from one stated base unit | PASS | §5: 4px; 9 steps, 4px → 96px |
-| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / rail 16 / card 16 / modal 16 / pill 999 (containers only). Control rule asserted live: 886 control instances across 36 routes × {375,1280}; 2 flags, both the documented `.sbi__video-facade` parent-clip false positive. §13.12 |
+| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / rail 16 / card 16 / modal 16 / pill 999 (containers only). Control rule asserted live over the **886 controls resident at first paint across 36 routes × {375,1280}**: 2 flags, both the documented `.sbi__video-facade` parent-clip false positive. Controls that mount only after a click are **outside that sample** — the drawer, the search palette, the prayer modal and `.res-player__yt` — and are covered by a static scan of every painted rule, not by the live sweep. §13.12 |
 | 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
 | 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4 all authored strings. §13.4's two text-shadows are authored strings, recorded in §13.4 and declared as a carve-out in the block's own comment |
 | 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items, every Don't naming its consequence |
@@ -3100,7 +3122,7 @@ stack; hero palette **15** `--hero-*` tokens, declared once
 | 7 | Body measure stated in `ch` | PASS | §3: 60ch / 66ch. §13.4's hero measure is 40rem, resolving live to `max-width: 640px` on `.page-hero__subtitle` |
 | 8 | Every §4 component has a state row set | PASS | §4's four declared components each carry all five fields; §13 introduces none |
 | 9 | Spacing derives from one stated base unit | PASS | §5: 4px; 9 steps, 4px → 96px |
-| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / rail 16 / card 16 / modal 16 / pill 999 (containers only). Control rule asserted live: 886 control instances across 36 routes × {375,1280}; 2 flags, both the documented `.sbi__video-facade` parent-clip false positive. §13.12 |
+| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / rail 16 / card 16 / modal 16 / pill 999 (containers only). Control rule asserted live over the **886 controls resident at first paint across 36 routes × {375,1280}**: 2 flags, both the documented `.sbi__video-facade` parent-clip false positive. Controls that mount only after a click are **outside that sample** — the drawer, the search palette, the prayer modal and `.res-player__yt` — and are covered by a static scan of every painted rule, not by the live sweep. §13.12 |
 | 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
 | 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4 all authored strings; §13.4's two `text-shadow`s are authored strings |
 | 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items |
@@ -3245,7 +3267,7 @@ the five hero roots (`:72–76`). State row sets: §4's four components each car
 | 7 | Body measure stated in `ch` | PASS | §3: 60ch / 66ch; §13.4's 40rem resolves live to `max-width: 640px` |
 | 8 | Every §4 component has a state row set | PASS | §4's four declared components each carry all five fields; §13 adds none |
 | 9 | Spacing derives from one stated base unit | PASS | §5: 4px; 9 steps, 4px → 96px |
-| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / rail 16 / card 16 / modal 16 / pill 999 (containers only). Control rule asserted live: 886 control instances across 36 routes × {375,1280}; 2 flags, both the documented `.sbi__video-facade` parent-clip false positive. §13.12 |
+| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / rail 16 / card 16 / modal 16 / pill 999 (containers only). Control rule asserted live over the **886 controls resident at first paint across 36 routes × {375,1280}**: 2 flags, both the documented `.sbi__video-facade` parent-clip false positive. Controls that mount only after a click are **outside that sample** — the drawer, the search palette, the prayer modal and `.res-player__yt` — and are covered by a static scan of every painted rule, not by the live sweep. §13.12 |
 | 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
 | 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4 all authored strings; §13.4's two `text-shadow`s authored |
 | 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items |
@@ -3649,6 +3671,48 @@ Four checks settle it — the on-disk built CSS has `var(--radius-control)` for 
 of those selectors; the same URL navigated directly is clean; cache-busted is clean; a
 hard reload is clean. A redirect that drops your cache-buster will silently show you an
 old build.
+
+**14. The G1 review found a real miss, and the check was void in one place.** The design-system
+owner returned **BLOCK** on this artifact, on three grounds, and all three were corrected rather
+than argued.
+
+The substantive one: **`.res-player__yt` was still `999px`.** It is a labelled `<a>` with a fill,
+a border and `padding: 0.55rem 1.1rem` — unambiguously a control — and it is the *Watch on
+YouTube* link that mounts only after `.res-player__facade` is clicked on `/resources`. The 886-instance
+sweep is a census of controls **resident at first paint**, so an element that does not exist until a
+click is invisible to it, and my static pass had missed it because its class name contains no token
+from my `btn|button|cta|trigger|tab|pill|chip` filter list. Both the element and the filter were the
+bug. `.res-player__yt` is now `var(--radius-control)`. Re-ran the static scans two other ways — every
+rule whose name reads like a control and that paints a fill or border (`2px` `::after` underlines,
+4 `__cta` `<div>` containers, `.quick-link__icon`, `.groups__church-center-open` already on-token),
+and every rule that carries `cursor: pointer` with a fill and an off-token radius (**0**) — plus
+every painted `text-decoration: none` rule, which returns **3**, all card containers
+(`.events__card`, `.kids-contact-card`, `.promo-conference__guide-card`). `.res-player__yt` was the
+last one.
+
+The second ground was that **§5 read two ways against the CSS** — rule 2 said "carries no
+alphanumeric label", which is a claim about *text content* on an element whose own box never
+contains text, and rule 3 left inputs in the ambiguous middle between "control" and "non-control"
+depending on which sentence you read first. Rewritten against a defined predicate: a control is an
+interactive element that **paints a corner** (fill or border present, else out of scope entirely),
+rule 2 is stated as three conjunctions over **geometry — square `|w−h| ≤ 1`, no visible alphanumeric
+text, longer axis ≤ 72px**, and inputs/textarea/select are named explicitly as out of scope on rule
+3 rather than left to inference. The rule now also says outright that the test is **the element and
+its painted box, never the class name**, because that is precisely how `.res-player__yt` survived.
+
+The third ground was that validator **row 10 was aspirational**: it asserted the live number as
+though it covered the whole surface, when it covers the at-rest surface only. Row 10 now states the
+sample boundary and names the click-mounted exceptions and the static complement that covers them
+(the same edit is applied to all four copies of the row).
+
+Two numbers in the earlier text were also wrong and are now corrected: `--radius-pill` was said to
+have "six" consumers when it has **five** (`.rail`, `.filterGroup`, `.badgeGreen`, `.badgeRed`,
+`.sermons__hero-scroll-bar`), and the sentence after the prior-state table read the 77
+pre-sweep *control-rule* count as though it were a count of hard-coded declarations. They are two
+different populations. The measured figures are **77 control rules** declaring `999px` before the
+sweep (all now on the token) and **49 literal `999px` declarations** surviving after it, none of them
+on a control. The prior-state list was a rule-match count from a parser with a known bug; it should
+never have been stated as a declaration count.
 
 **Method, for re-running.** Selectors that *are* controls are matched by exact
 selector text, never by line number — every hand-edit in this revision was preceded by
