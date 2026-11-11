@@ -8,7 +8,6 @@ import BackToTop from '../components/Common/BackToTop/BackToTop';
 import WebsiteFeedbackFab from '../components/Common/WebsiteFeedback/WebsiteFeedbackFab';
 import SeasonalScope from '../components/SeasonalScope/SeasonalScope';
 import SmoothScroll from '../components/SmoothScroll';
-import { CHRISTMAS_HERO, HERO_VIDEO_SRC } from '../components/Hero/heroVariant';
 
 import { ThemeProvider } from '../contexts/ThemeContext';
 import { themeInitScript } from '../lib/theme-init';
@@ -18,6 +17,13 @@ import '../styles/variables.css';
 import '../styles/global.css';
 
 export const metadata: Metadata = {
+  // Absolute base for the relative URLs Next emits (canonical, og:image, …).
+  metadataBase: new URL('https://www.nbcfc.co.za'),
+  // Self-referencing canonical on every route: Next resolves './' against
+  // metadataBase per page, so each route canonicalises to itself. Before this,
+  // canonical was emitted on the sermon routes only — 36 public routes had none
+  // while two hosts (www and non-www) were both advertised.
+  alternates: { canonical: './' },
   title: 'NBCFC - New Beginnings Christian Family Church',
   description: 'NBCFC – sermons, streaming, locations, giving, groups, events, and more. A life-giving church in the East Rand helping people encounter God, live in freedom, discover their purpose and make a difference.',
   keywords: 'church, christian, fellowship, sermons, events, giving, Boksburg, South Africa',
@@ -29,16 +35,13 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={rootFontClassName} suppressHydrationWarning>
+    <html lang="en-ZA" className={rootFontClassName} suppressHydrationWarning>
       <head>
-        {!CHRISTMAS_HERO && (
-          <link
-            rel="preload"
-            as="video"
-            href={HERO_VIDEO_SRC}
-            type="video/mp4"
-          />
-        )}
+        {/* The hero video plays on the homepage only. Preloading it here put an
+            11.6 MB fetch on EVERY route — /contact, /sermons, /giving, all of
+            them — competing with the page the visitor actually asked for. The
+            <video> element already declares preload="metadata", so the hero
+            still streams when it plays. */}
         <link
           rel="preload"
           href="/fonts/Legothick.ttf"

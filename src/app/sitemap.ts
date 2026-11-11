@@ -11,7 +11,6 @@ const ROUTES = [
   '/about/story',
   '/visit',
   '/new-believers',
-  '/next-steps',
   '/baptism',
   '/growth-track',
   '/small-groups',

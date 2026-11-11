@@ -17,13 +17,10 @@ const CONTACT_HERO_SRC_SET = [640, 960, 1280, 1920].map((w) => `${contactHeroUrl
 const PRAYER_FORM_URL = 'https://nbcfc.churchcenter.com/people/forms/146048';
 
 export default function ContactPage() {
-    const [mounted, setMounted] = useState(false);
     const [isPrayer, setIsPrayer] = useState(false);
     const [form, setForm] = useState({ name: '', email: '', message: '', anonymous: false });
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [submitted, setSubmitted] = useState(false);
-
-    useEffect(() => setMounted(true), []);
 
     const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value, type } = e.target as HTMLInputElement;
@@ -92,8 +89,6 @@ export default function ContactPage() {
         setSubmitted(false);
         setForm({ name: '', email: '', message: '', anonymous: false });
     };
-
-    if (!mounted) return null;
 
     return (
         <div className="contact contact--modern">

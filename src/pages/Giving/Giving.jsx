@@ -141,7 +141,7 @@ function Giving() {
 
   return (
     <div className="giving">
-      <main className="giving__main" id="main-content" aria-label="Give – support the mission">
+      <div className="giving__main" id="main-content">
         <section className="giving__hero" aria-label="Give">
           <div className="giving__hero-bg" aria-hidden="true">
             <motion.img
@@ -595,7 +595,7 @@ function Giving() {
             </div>
           </motion.section>
         </div>
-      </main>
+      </div>
     </div>
   );
 }

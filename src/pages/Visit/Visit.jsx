@@ -176,7 +176,7 @@ function Visit() {
   const [activeId, setActiveId] = useState(SECTION_IDS[0]);
   const [pastHero, setPastHero] = useState(false);
   const [openFaq, setOpenFaq]   = useState(null);
-  const [testimonials, setTestimonials] = useState(TESTIMONIALS_FALLBACK);
+  const testimonials = TESTIMONIALS_FALLBACK;
   const [activeJourneyStep, setActiveJourneyStep] = useState(FIRST_TIME_JOURNEY[0].id);
   const [showExperienceModal, setShowExperienceModal] = useState(false);
   // Note: the survey modal owns its own scroll-lock + Esc handling.
@@ -215,13 +215,6 @@ function Visit() {
       document.getElementById('first-time')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }, 500);
     return () => clearTimeout(t);
-  }, []);
-
-  useEffect(() => {
-    fetch('/api/google-reviews', { cache: 'no-cache' })
-      .then((res) => res.ok ? res.json() : null)
-      .then((data) => Array.isArray(data) && data.length > 0 && setTestimonials(data))
-      .catch(() => {});
   }, []);
 
   useEffect(() => {

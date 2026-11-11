@@ -237,7 +237,7 @@
   align-items: center;
   gap: 8px;
   background: var(--nbcfc-secondary-tint);
-  color: var(--nbcfc-secondary);
+  color: var(--nbcfc-success-text);
   border: 1px solid var(--nbcfc-secondary-border);
   font-size: 12px;
   font-weight: 600;
