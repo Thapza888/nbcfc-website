@@ -268,7 +268,7 @@
   justify-content: center;
   min-height: 48px;
   padding: 12px 28px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   font-size: 0.95rem;
   font-weight: 600;
   text-transform: uppercase;
@@ -841,7 +841,7 @@
   gap: 0.6rem;
   min-height: 48px;
   padding: 11px 22px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   font-family: 'Poppins', sans-serif;
   font-weight: 600;
   font-size: 0.9rem;
@@ -1015,7 +1015,7 @@
   align-items: center;
   justify-content: center;
   padding: 9px 18px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   /* #458787 under white is 4.14:1 — under AA at this 14.4px label. */
   background: var(--nbcfc-primary-dim);
   color: var(--nbcfc-on-primary);
@@ -1056,7 +1056,7 @@
   color: var(--text-primary);
   background: var(--card-bg);
   border: 1px solid var(--border-color);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   text-decoration: none;
   font-family: 'Poppins', sans-serif;
   font-weight: 500;
@@ -1129,6 +1129,6 @@
   color: #ffffff;
   background: #3a6f6f;
   padding: 4px 12px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   opacity: 1;
 }

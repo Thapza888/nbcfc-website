@@ -478,7 +478,7 @@
   padding: 0.85rem 1.5rem;
   min-height: 48px;
   max-width: 100%;
-  border-radius: 999px !important;
+  border-radius: var(--radius-control);
   font-family: 'Montserrat', sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
@@ -563,6 +563,7 @@
 /* Click-to-play poster — nothing is fetched from YouTube until this is pressed,
    which is what keeps the section quick to load in Safari. */
 .newbelievers__video-facade {
+  border-radius: var(--radius-control);
   position: absolute;
   inset: 0;
   display: block;

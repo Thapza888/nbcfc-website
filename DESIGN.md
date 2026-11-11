@@ -333,13 +333,26 @@ too. One declaration, one number to remember.
 
 **Radius ladder.**
 
+Revised in §13.12. One value per role, and no role has two.
+
 | Token | Value | Use |
 |---|---|---|
-| `--radius-input` | `4px` | Inputs, buttons-as-link |
-| `--radius-pill` | `999px` | Primary buttons |
+| `--radius-input` | `4px` | Text inputs |
+| `--radius-control` | `16px` | **Every control** — buttons, CTAs, tabs, chips, tags, chips-as-links, cards-as-links |
 | `--radius-rail` | `16px` | Barometer rails |
 | `--radius-card` | `16px` | Cards |
 | `--radius-modal` | `16px` | Modal dialogs |
+| `--radius-pill` | `999px` | Containers and badges only — **no control uses it** |
+
+**Control radius rule** — testable, and asserted in the live audit:
+
+1. A control is **`16px`** unless rule 2 applies.
+2. A control that is **square (|w−h| ≤ 1), carries no alphanumeric label, and is ≤72px** is a circular icon button and takes **`50%`** — declared as `50%`, never as `999px`. A declared `50%` on a box that is not square renders an ellipse; that is not a circle and is a defect, not an exemption.
+3. Non-controls are out of scope and keep their own values: `.header__logo` (brand mark), `.header__nav-link` / `.header__mega-item` (navigation links), and containers/badges (`PledgeConsole .rail`, `AdminPanel .filterGroup`, `.badgeGreen`, `.badgeRed`, `.timeline-step-icon`, `.sermons__hero-scroll-bar`).
+
+**Where 16px comes from.** Measured live on elevationchurch.org, not eyeballed: 19 of 19 `MuiButton-contained` CTAs compute to `16px` (40px tall, 24px padding, 16px/700 label); their cards are `16px`; their media is `16px`. The only other values on that page are `4px` inside the third-party Osano cookie banner and `50%` on circular `MuiIconButton` / `MuiFab`. One value for controls, one for circular icons — that is the whole scale.
+
+**Prior state, for the record.** Controls carried **thirteen** distinct radii (`999px` ×77, `8px` ×61, `10px` ×38, `50%` ×27, `20px` ×21, `0px` ×20, `12px` ×18, `16px` ×16, `24px` ×13, `18px` ×9, `14px` ×6, `100px` ×5, `9999px` ×1) — eleven rectangular values where the reference has one. `--radius-pill` existed but only six rules used it; the other 77 hard-coded `999px`.
 
 **Whitespace philosophy.** Pledged/Received bars live in a row of equal-weight panels; the eye reads top-down — heading, copy, barometer pair, then pledge CTA. The pledge CTA is a `position: fixed` bar rendered only `≤480px`, so it stays a thumb's reach on a phone; above 480 the in-flow button is the only one rendered.
 
@@ -2749,7 +2762,7 @@ already exist elsewhere in this document, not by redesigning anything.
 | 7 | Body measure stated in `ch` | PASS | §3: 60ch / 66ch. §13.4's hero subtitle measure is stated in rem (40rem) and measured 640px in §13.9 and live |
 | 8 | Every §4 component has a state row set | PASS | §4's four components each carry `state → tokens → behaviour → ARIA → test`. §13 introduces no component — a class shell over the pages' own CTAs (§13.8) — so no new row set is due |
 | 9 | Spacing derives from one stated base unit | PASS | §5: 4px |
-| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / pill 999 / rail 16 / card 16 / modal 16 |
+| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / rail 16 / card 16 / modal 16 / pill 999 (containers only). Control rule asserted live: 886 control instances across 36 routes × {375,1280}; 2 flags, both the documented `.sbi__video-facade` parent-clip false positive. §13.12 |
 | 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
 | 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4, all authored. §13.4's two text-shadows are authored strings |
 | 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items |
@@ -2901,7 +2914,7 @@ parsed directly; image and font bytes fetched from the origin.
 | 7 | Body measure stated in `ch` | PASS | §3: 60ch / 66ch. §13.4's hero measure is in rem (40rem) and resolves live to `max-width: 640px` on `.page-hero__subtitle` |
 | 8 | Every §4 component has a state row set | PASS | §4's four declared components — Button, PledgeConsole, PledgeForm, AdminPanel — each carry `state → tokens → behaviour → ARIA → test`. §13 introduces no component: a class shell over the pages' own CTAs (§13.8). Scoped to §4's own set, as in round 1 |
 | 9 | Spacing derives from one stated base unit | PASS | §5: 4px; 9 steps, 4px → 96px |
-| 10 | Radius ladder defined | PASS | §5: input 4 / pill 999 / rail 16 / card 16 / modal 16 |
+| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / rail 16 / card 16 / modal 16 / pill 999 (containers only). Control rule asserted live: 886 control instances across 36 routes × {375,1280}; 2 flags, both the documented `.sbi__video-facade` parent-clip false positive. §13.12 |
 | 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
 | 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4 all authored strings. §13.4's two text-shadows are authored strings, recorded in §13.4 and declared as a carve-out in the block's own comment |
 | 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items, every Don't naming its consequence |
@@ -3087,7 +3100,7 @@ stack; hero palette **15** `--hero-*` tokens, declared once
 | 7 | Body measure stated in `ch` | PASS | §3: 60ch / 66ch. §13.4's hero measure is 40rem, resolving live to `max-width: 640px` on `.page-hero__subtitle` |
 | 8 | Every §4 component has a state row set | PASS | §4's four declared components each carry all five fields; §13 introduces none |
 | 9 | Spacing derives from one stated base unit | PASS | §5: 4px; 9 steps, 4px → 96px |
-| 10 | Radius ladder defined | PASS | §5: input 4 / pill 999 / rail 16 / card 16 / modal 16 |
+| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / rail 16 / card 16 / modal 16 / pill 999 (containers only). Control rule asserted live: 886 control instances across 36 routes × {375,1280}; 2 flags, both the documented `.sbi__video-facade` parent-clip false positive. §13.12 |
 | 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
 | 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4 all authored strings; §13.4's two `text-shadow`s are authored strings |
 | 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items |
@@ -3232,7 +3245,7 @@ the five hero roots (`:72–76`). State row sets: §4's four components each car
 | 7 | Body measure stated in `ch` | PASS | §3: 60ch / 66ch; §13.4's 40rem resolves live to `max-width: 640px` |
 | 8 | Every §4 component has a state row set | PASS | §4's four declared components each carry all five fields; §13 adds none |
 | 9 | Spacing derives from one stated base unit | PASS | §5: 4px; 9 steps, 4px → 96px |
-| 10 | Radius ladder defined | PASS | §5: input 4 / pill 999 / rail 16 / card 16 / modal 16 |
+| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / rail 16 / card 16 / modal 16 / pill 999 (containers only). Control rule asserted live: 886 control instances across 36 routes × {375,1280}; 2 flags, both the documented `.sbi__video-facade` parent-clip false positive. §13.12 |
 | 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
 | 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4 all authored strings; §13.4's two `text-shadow`s authored |
 | 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items |
@@ -3451,4 +3464,201 @@ applied to `*` and both pseudo-elements), then measured with the committed
 ratio rather than only the violations. Theme is set by writing `nbcfc-theme` to
 `localStorage` and applying the `light`/`dark` class to `<html>` before navigating,
 matching `src/lib/theme-init.ts`.
+
+### 13.12 Control radius unified at 16px, and the fixed side tab
+
+**The direction was two problems, not one.** "Every button the same radius, matching
+Elevation" and "buttons are not responsive on a small screen, look at this image."
+The first was real. The second was misattributed: the button in the image was
+correct, and something else was covering it. Both are fixed, differently.
+
+**1. The reference, measured rather than eyeballed.** elevationchurch.org was loaded
+and every button-ish element inspected. `MuiButton-contained` — 19 of 19 — computes
+to **`16px`**, 40px tall, 24px padding, 16px/700 label. Cards: `16px`. Media: `16px`.
+The only other values anywhere on the page are `4px` inside the third-party Osano
+consent banner and `50%` on circular `MuiIconButton` / `MuiFab`. They have no pill
+shape at all. One value for controls, one for circular icons.
+
+**2. What we had.** Thirteen distinct radii on real controls, across 20–26 routes at
+375px:
+
+| | | | |
+|---|---|---|---|
+| `999px` ×77 | `8px` ×61 | `10px` ×38 | `50%` ×27 |
+| `20px` ×21 | `0px` ×20 | `12px` ×18 | `16px` ×16 |
+| `24px` ×13 | `18px` ×9 | `14px` ×6 | `100px` ×5 |
+| `9999px` ×1 | | | |
+
+Eleven rectangular values where the reference has one. `--radius-pill` existed but
+only six rules consumed it; the other 77 hard-coded `999px`.
+
+**3. The revision.** `--radius-control: 16px` added to `variables.css`, and every
+control rule repointed to it so one value has one owner — rather than 100 local
+re-declarations left dead beside a token. `--radius-pill` survives for containers and
+badges only and is now used by no control. The testable rule is stated in §5.
+
+**4. Two bugs in my own sweep, both silent.** Recording them because both produced a
+plausible-looking partial result:
+
+- The selector matcher used a `(?![\w-])` lookahead, which refuses to match a class
+  inside its own BEM modifier — `.about__hero-btn` never matched inside
+  `.about__hero-btn--primary`. 96 controls were silently skipped by a regex that
+  looked correct.
+- `999px`, `9999px` and `100px` were in the "already a circle, skip" list. On a box
+  wider than it is tall, `999px` **is a pill** — the exact shape the pass exists to
+  remove. Treating those as circles is why the first run changed only 30 rules.
+
+Neither was visible from the sweep's own report. Both were found by asking the DOM
+which rule actually supplied each non-compliant radius (`el.matches(rule.selectorText)`
+over every declaration with a `border-radius`), which is the only reliable way to find
+a cascade override.
+
+**5. Three classes of straggler the token sweep could not see**, each fixed by hand:
+
+- **Controls with no radius declared at all** — a `border-radius` rewrite cannot fix a
+  missing declaration. `.faq-item__trigger`, `.events__card-image-wrap`,
+  `.events__news-thumbnail`, `.latest-sermon-card__media`, `.newbelievers__video-facade`,
+  `.giving__confession-trigger`, `.youth-418__btn`, `.youth-418__social-btn`,
+  `.youth-418__gallery-btn` had none, so they rendered square.
+- **Media-query overrides.** `.social-btn` is `var(--radius-control)` at its base rule
+  and was `14px` again inside a media query. `.quick-link` likewise at ≤480px, twice.
+  A base-rule rewrite does not reach these.
+- **A grouped selector.** `.why-card, .testimonial-card, .quick-link { border-radius:
+  var(--gt-radius-sm) }` — one rule, three selectors, one of which is a control. The
+  control was split out into its own rule rather than dragging two cards with it.
+
+**6. A declared `50%` that was not a circle.** `.events__calendar-dropdown-btn` is a
+40×40 circular icon at ≥768px, but ≤767px it becomes `width: 100%` with a text label.
+`50%` on 177×40 renders an **ellipse**. The lenient reading of "declared `50%` is
+exempt" would have kept it. It is now `16px` in the stretched variant, circle only
+where it is actually square. This is why §5 rule 2 tests geometry, not the declaration.
+
+**7. The small-screen break in the screenshot — what it actually was.** The home hero
+CTA measures **320×42 inside a 360px viewport**, 20px side margins, single line,
+no clipping. Across 20 routes at 375px: **zero text clipping, zero undersized
+targets** — no control below 24×24, so WCAG 2.2 target size passes; the only elements
+past the viewport are `.ministry-card` and `.step-detail-tab`, both horizontal scroll
+rails working as designed; `docScrollWidth` 360 < 375, so nothing overflows. The
+buttons were never the responsive defect.
+
+`.website-feedback-fab` was. `position: fixed; right: 0; top: 50%` put a 40×96 overlay
+in the vertical middle of **every** page. Measured at 375px it covered the home hero
+CTA's right cap — 20×36px, **5% of the button**, which is why the pill read as cut off
+— and **9%** of the `/about/pastors` "Founders" switcher.
+
+**8. Moving it was not sufficient — this is the part worth remembering.** Moved to the
+bottom-right and stacked above `.back-to-top`, it still covered controls, because at
+375px the *taller* heroes put their CTAs at y=646..742 in an 812px viewport — precisely
+the tab's new band: `/about` 8%, `/about/story` 8–9%, `/visit` 9%, `/giving` 5% and
+12%, `/new-building-project` 8%. A fixed overlay in a 360px viewport collides with
+something wherever it sits; the placement only decides *what*.
+
+So the tab **reveals on scroll** (`REVEAL_AT = 380` in `WebsiteFeedbackFab.jsx`), the
+same device `.back-to-top` already used at 280. At rest it is `visibility: hidden` +
+`opacity: 0` + `pointer-events: none`, which also keeps it out of the tab order — a
+control nobody can see must not be focusable, and that is verified below.
+
+**9. Verification, measured on this build.**
+
+- **Radius contract asserted, not enumerated.** *square (|w−h| ≤ 1) + no alphanumeric
+  label + ≤72px ⇒ `50%`; everything else ⇒ `16px`*. **886 control instances across 36
+  routes × {375, 1280}: 2 flagged, both false positives** (155 circle, 731 at 16px).
+  Every app route is in the 36. Re-run in the OpenCode built-in browser at its
+  1000×700 viewport over 14 routes: 217 controls, **0 violations**.
+- **The two flags are one element, and it is not a defect.** `.sbi__video-facade` is a
+  full-bleed click target (`position: absolute; inset: 0`) inside `.sbi__video-frame`,
+  which is 16px with `overflow: hidden`. The rounding the visitor sees belongs to the
+  frame and clips this element, so a radius on it would be invisible. A check that reads
+  only the element's own computed value cannot see the parent's clip. Named here rather
+  than fixed, and explained in the rule itself.
+- **Occlusion at rest: 0 controls covered, on all 26 routes at 375px.** Under scroll
+  the tab is still a fixed overlay and the honest number is not zero: at 1400px of
+  scroll it touches `latest-sermon-card__media` on `/` (2%), `visit__expect-card--action`
+  (6%), `giving__card-btn` (7%) and `giving__banking-copy` (34%). Nothing at rest, and
+  no hero CTA at any scroll offset the hero is on screen for.
+- **Keyboard and hit-testing.** Hidden: not focusable, and `elementFromPoint` at the
+  tab's own centre resolves to `about__hero-cta` — the CTA underneath is clickable.
+  Revealed: focusable, top of the hit test. The two fixed controls do not overlap — tab
+  `646..742`, back-to-top `754..794`, gap 12px.
+- **Accessibility: 1.00 on all six routes tested** in the built-in browser
+  (`/`, `/events`, `/youth`, `/giving`, `/worship`, `/groups`), best-practices 1.00.
+  `/events` carries one pre-existing SEO failure, `link-text` — the calendar buttons
+  with no `aria-label` already on the unfixed register, not introduced here.
+- **Console errors: 0** across 10 routes, scrolled through. `tsc --noEmit` 0 errors.
+  `next lint` 0 errors (96 warnings, all pre-existing). `next build` exit 0.
+
+**10. Deliberate exemptions, all of them.** Not controls, so untouched:
+`.header__logo` and `.drawer__brand` (brand marks — `.drawer__brand`'s 12px exists only
+to clip the shimmer sweep to a rounded frame); `.header__nav-link`, `.header__nav-trigger`,
+`.header__mega-item` (navigation links, not buttons); `PledgeConsole .rail`,
+`AdminPanel .filterGroup`, `.badgeGreen`, `.badgeRed`, `.timeline-step-icon` (a `<div>`
+badge), `.sermons__hero-scroll-bar` — containers and badges, which keep `--radius-pill`.
+`.website-feedback-fab__star` is a 44×44 glyph button and therefore takes `50%` like
+every other square icon button; the rule has no carve-outs.
+
+Twelve interactive selectors also declare **no radius at all**, and that is correct:
+`.modal__close-button`, `.worship-lyrics-close`, `.sbi__lightbox-close`,
+`.heartbeat-conference__modal-close`, `.res-prayer__card-cta`, `.events__card-cta`,
+`.groups__portal-tab-trigger`, `.groups__faq-trigger`, `.kids-faq-trigger`,
+`.header__nav-trigger`, `AdminPanel .linkBtn` and `Groups .groups__portal-tab-trigger`
+are transparent with no border — a radius cannot paint on them, so the contract skips
+them and setting one would be noise.
+
+**11. Flagged for the client, not decided.** `.website-feedback-fab` is a *Resources*
+shortcut duplicating the header nav, and on a 360px-wide viewport it is a permanent
+2.5% overlay that still brushes content under scroll (see 9). Keeping it visible on
+phones cost 5–12% of five hero CTAs; hiding it below 768px would remove the last of it.
+Scroll-reveal is what was done. And `.website-feedback-fab__input` / `__textarea`
+declare `8px` against `--radius-input: 4px` — a real divergence from §5, left alone
+because the direction was controls, and offered as a one-line fix.
+
+**12. `/survey` is an orphan whose styling never existed.** It is not in the 886 and it
+is not in the sitemap; nothing links to it. Every class on it is a Tailwind utility and
+`/survey` renders **no utility rules at all**, so it is raw UA chrome end to end:
+the submit button computes to **58×21, `border-radius: 0px`, `background: rgb(239, 239,
+239)`, `padding: 1px 6px`, Arial** — a default browser button. 58×21 also fails WCAG
+2.2 target size (2.5.8) at 24×24, and its textarea is a raw UA textarea.
+
+**Root cause, and why it was not fixed here.** `tailwindcss@^4` and
+`@tailwindcss/postcss@^4` are installed, but `src/styles/global.css` opens with the
+**v3** directives `@tailwind base; @tailwind components; @tailwind utilities;`. Under
+the v4 plugin those are inert: grepping the built CSS for `.rounded-xl`, `.bg-amber-600`,
+`.px-6` or `.flex` returns **nothing**. No utility class anywhere on the site has ever
+emitted a rule. The cost is concentrated on three pages that lean on utilities —
+`/survey` (totally), `/privacy-policy` (11 utility tokens) and `/disclaimer` (9) — the
+latter two survive because they also carry real `.nbcfc-card` / `.nbcfc-heading` /
+`.nbcfc-text` classes.
+
+The fix is one line — v4 wants `@import "tailwindcss";`, or `@import
+"tailwindcss/theme.css" layer(theme)` plus `@import "tailwindcss/utilities.css"
+layer(utilities)` to bring back utilities *without* preflight. It is **not** in this
+branch, deliberately: turning it on either enables a global preflight across a
+hand-styled site or restores utilities on three pages at once, and either needs its own
+375/1280 verification pass. It is also not a pure win — `rounded-xl` is 12px, off this
+scale. `/survey` should probably be redirected or deleted rather than restyled, since
+the styled `SeriesDiscussionsSurvey` component already exists.
+
+**13. One measurement artefact worth knowing about.** Chasing the last violations, a
+navigation to `/pledge` (a 307 to the campaign page) reported nine old radii — the
+header at `8px`, `.building__btn` at `999px`, the fab tab at `10px`. That looked like an
+entirely unswept CSS surface. It was not. The 307 drops the query string, so the landing
+document was fetched at a URL the browser had cached from a **previous build**, and it
+loaded that build's stylesheets: `/pledge` resolved `b4862ff…`, `88dd2ea…`, `cdd947f…`
+while the same URL navigated directly resolved `024de0c…`, `592171f4…`, `effb2fd8…`.
+Four checks settle it — the on-disk built CSS has `var(--radius-control)` for every one
+of those selectors; the same URL navigated directly is clean; cache-busted is clean; a
+hard reload is clean. A redirect that drops your cache-buster will silently show you an
+old build.
+
+**Method, for re-running.** Selectors that *are* controls are matched by exact
+selector text, never by line number — every hand-edit in this revision was preceded by
+a line-number-targeted attempt that landed in the wrong block after an earlier insert
+shifted the file. To find a cascade override, enumerate `border-radius` declarations
+from `document.styleSheets` and call `el.matches(rule.selectorText)` per element; a
+computed value tells you nothing about which rule produced it. When a probe returns
+`[]` or all-zero counts, assume the probe threw or was mis-parsed before concluding the
+CSS is clean — several here did. Returning `JSON.stringify(...)` from the page and then
+`JSON.parse`-ing the fenced block yields a *string*, not an object, and every field reads
+`undefined` into a default of 0, which looks exactly like a pass.
+
 

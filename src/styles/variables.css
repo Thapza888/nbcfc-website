@@ -93,11 +93,17 @@
   --font-display: var(--font-montserrat), 'Montserrat', system-ui, sans-serif;
   --font-body: var(--font-poppins), 'Poppins', system-ui, sans-serif;
 
-  /* Radius scale — DESIGN.md §1: 4px inputs, 16px rails and cards, no bubbles. */
+  /* Radius scale — DESIGN.md §5. One value per role, and no role has two.
+     Controls are 16px: Elevation's measured button radius (19/19 of their
+     `MuiButton-contained` CTAs, and their cards and media too). Circular icon
+     buttons keep 50% — that is their system, not an exception to it.
+     `--radius-pill` is deliberately NOT used by any control; it survives only
+     for genuinely circular decorative marks. Do not repoint it at a button. */
   --radius-input: 4px;
   --radius-rail: 16px;
   --radius-card: 16px;
   --radius-modal: 16px;
+  --radius-control: 16px;
   --radius-pill: 999px;
 
   /* Height reserved by the campaign sticky bar on phones. It lives here rather

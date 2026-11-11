@@ -1,9 +1,29 @@
-/* Sticky side tab + feedback panel — site-wide */
+/*
+  Sticky side tab + feedback panel — site-wide.
+
+  It used to be pinned to `top: 50%` of the viewport, which put a 40x96 fixed
+  overlay in the vertical middle of every page. Measured at 375px it covered
+  20x36px of the home hero's primary CTA (5% of the button, its right cap) and
+  9% of the `/about/pastors` "Founders" switcher.
+
+  Moving it down was not sufficient on its own — measured again, a fixed block
+  in the bottom-right band still sits on the hero CTAs of the taller heroes
+  (/about, /about/story, /visit, /giving, /new-building-project) at rest,
+  because those CTAs land at y=646..742 in a 812px viewport, which is exactly
+  where the tab now lives. So the tab reveals on scroll, the same device
+  `.back-to-top` uses, and the visible band no longer overlaps anything at rest.
+  See REVEAL_AT in WebsiteFeedbackFab.jsx.
+
+  The stack is arithmetic on purpose, and it mirrors BackToTop.css exactly:
+  base   = 24px bottom + 44px control + 12px gap
+  <=640  = 18px bottom + 40px control + 12px gap
+  <=480 with the campaign bar lifts by the same shared token, so the two
+  controls can never drift apart. Change one, change the other.
+*/
 .website-feedback-fab {
   position: fixed;
-  right: 0;
-  top: 50%;
-  transform: translateY(-50%);
+  right: 20px;
+  bottom: calc(24px + 44px + 12px);
   z-index: 180;
   display: flex;
   align-items: stretch;
@@ -11,7 +31,13 @@
 }
 
 .website-feedback-fab__tab {
-  pointer-events: auto;
+  /* Hidden until scrolled. `visibility: hidden` (not just opacity) is what keeps
+     it out of the tab order and out of the accessibility tree while it is not
+     on screen — a control nobody can see must not be focusable. */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  pointer-events: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -19,7 +45,7 @@
   min-height: 120px;
   padding: 0.75rem 0.5rem;
   border: none;
-  border-radius: 10px 0 0 10px;
+  border-radius: var(--radius-control);
   /* White on --nbcfc-primary is 4.14:1 at this 0.7rem size — below AA. The
      dim fill clears it at 5.70:1. */
   background: var(--nbcfc-primary-dim, #3a6f6f);
@@ -32,15 +58,28 @@
   writing-mode: vertical-rl;
   text-orientation: mixed;
   cursor: pointer;
-  box-shadow: -4px 0 24px rgba(0, 0, 0, 0.28);
+  /* The tab now floats in the corner instead of hanging off the right edge, so
+     the light comes from above: the old `-4px 0 24px` right-edge throw would
+     read as a bar bolted to the viewport side. Matches `.back-to-top`. */
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.30);
   transition:
+    opacity 180ms ease-out,
+    visibility 180ms ease-out,
+    transform 180ms ease-out,
     background-color 180ms ease,
     box-shadow 180ms ease;
 }
 
+.website-feedback-fab--visible .website-feedback-fab__tab {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
 .website-feedback-fab__tab:hover {
   background: color-mix(in srgb, var(--nbcfc-primary-dim, #3a6f6f) 84%, #000);
-  box-shadow: -6px 0 28px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
 }
 
 .website-feedback-fab__tab:focus-visible {
@@ -127,7 +166,7 @@
   width: 44px;
   height: 44px;
   border: none;
-  border-radius: 8px;
+  border-radius: 50%;
   background: transparent;
   color: var(--text-primary);
   font-size: 1.5rem;
@@ -171,7 +210,7 @@
   width: 44px;
   height: 44px;
   border: 2px solid var(--border-color);
-  border-radius: 10px;
+  border-radius: 50%;
   background: var(--input-bg);
   color: var(--text-tertiary);
   font-size: 1.35rem;
@@ -236,7 +275,7 @@
   min-height: 48px;
   padding: 0.75rem 1.25rem;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: var(--nbcfc-primary-dim, #3a6f6f);
   color: var(--nbcfc-on-primary);
   font-family: 'Montserrat', sans-serif;
@@ -282,14 +321,14 @@
   color: #f87171;
 }
 
-/* Mobile + tablet: keep tab vertically centered on the right edge */
+/*
+  Responsive: the tab keeps its bottom-right corner at every width and only
+  scales down. The old rules re-pinned it to `top: 50%` below 1024px, which is
+  what put it over the hero CTA on a phone — that override is deleted, not
+  tuned. Each step mirrors the matching `.back-to-top` breakpoint:
+  base = 24 + 44 + 12; <=640 = 18 + 40 + 12.
+*/
 @media (max-width: 1023px) {
-  .website-feedback-fab {
-    top: 50%;
-    bottom: auto;
-    transform: translateY(-50%);
-  }
-
   .website-feedback-fab__tab {
     font-size: 0.65rem;
     min-height: 104px;
@@ -298,6 +337,11 @@
 }
 
 @media (max-width: 640px) {
+  .website-feedback-fab {
+    right: 16px;
+    bottom: calc(18px + 40px + 12px);
+  }
+
   .website-feedback-fab__tab {
     font-size: 0.62rem;
     min-height: 96px;
@@ -306,6 +350,18 @@
 
   .website-feedback-fab__panel {
     width: 100%;
+  }
+}
+
+/*
+  The campaign sticky bar owns the bottom band on a phone, so this tab lifts by
+  the same shared token `.back-to-top` uses — plus the height of the control it
+  is stacked on, so the two can never collide. One token, one arithmetic, and
+  the two consumers cannot drift.
+*/
+@media (max-width: 480px) {
+  main:has(#pledge) ~ .website-feedback-fab {
+    bottom: calc(var(--pledge-sticky-h, 4.3125rem) + env(safe-area-inset-bottom) + 60px);
   }
 }
 

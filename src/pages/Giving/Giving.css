@@ -100,7 +100,7 @@
     padding: 5px 10px;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 100px;
+    border-radius: var(--radius-control);
     font-size: 0.75rem;
     font-weight: 500;
     color: rgba(255, 255, 255, 0.75);
@@ -182,7 +182,7 @@
     padding: 6px 12px;
     background: rgba(255, 255, 255, 0.06);
     border: 1px solid rgba(255, 255, 255, 0.1);
-    border-radius: 100px;
+    border-radius: var(--radius-control);
     font-size: 0.8rem;
     font-weight: 500;
     color: rgba(255, 255, 255, 0.7);
@@ -286,7 +286,7 @@
     border: none;
     cursor: pointer;
     text-align: left;
-    border-radius: 8px;
+    border-radius: var(--radius-control);
     -webkit-tap-highlight-color: transparent;
     transition: background 0.18s ease;
     color: inherit;
@@ -446,7 +446,7 @@
   justify-content: center;
   min-height: 48px;
   padding: 0.85rem 1.6rem;
-  border-radius: var(--giving-radius-pill);
+  border-radius: var(--radius-control);
   font-weight: 600;
   font-size: 0.95rem;
   letter-spacing: 0.02em;
@@ -738,7 +738,7 @@
   padding: 10px 22px;
   background: var(--giving-cta-gradient);
   color: #fff;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   font-weight: 700;
   box-shadow: 0 6px 20px rgba(69,135,135,0.3);
   transition: transform 0.22s, box-shadow 0.22s;
@@ -818,7 +818,7 @@
   font-size: 0.95rem;
   color: #fff;
   background: var(--giving-cta-gradient);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   text-decoration: none;
   box-shadow: 0 6px 20px rgba(69,135,135,0.3);
   transition: transform 0.22s, box-shadow 0.22s;
@@ -887,7 +887,7 @@
   letter-spacing: 0.05em;
   color: #fff;
   background: var(--giving-cta-gradient);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   text-decoration: none;
   box-shadow: 0 6px 20px rgba(69,135,135,0.35);
   transition: transform 0.22s, box-shadow 0.22s;
@@ -928,7 +928,7 @@
   padding: 1.75rem;
   background: var(--card-bg);
   border: 1px solid var(--border-color);
-  border-radius: var(--giving-radius-md);
+  border-radius: var(--radius-control);
   text-decoration: none;
   color: inherit;
   transition: border-color 0.25s, box-shadow 0.25s, transform 0.22s;
@@ -1032,7 +1032,7 @@
   font-size: 0.95rem;
   color: #fff;
   background: var(--giving-cta-gradient);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   text-decoration: none;
   box-shadow: 0 6px 24px rgba(69,135,135,0.35);
   transition: transform 0.22s, box-shadow 0.22s;
@@ -1067,6 +1067,7 @@
   box-shadow: 0 8px 28px rgba(69,135,135,0.1);
 }
 .giving__confession-trigger {
+  border-radius: var(--radius-control);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1213,7 +1214,7 @@
   justify-content: center;
   background: rgba(69, 135, 135, 0.1);
   border: 1px solid var(--border-color);
-  border-radius: 10px;
+  border-radius: 50%;
   cursor: pointer;
   color: var(--nbcfc-primary-text);
   transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
@@ -1309,7 +1310,7 @@
   font-size: 0.95rem;
   color: #fff;
   background: var(--giving-cta-gradient);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   text-decoration: none;
   box-shadow: 0 6px 24px rgba(69,135,135,0.32);
   transition: transform 0.22s, box-shadow 0.22s;
@@ -1341,7 +1342,7 @@
   color: var(--text-primary);
   background: var(--card-bg);
   border: 1.5px solid var(--border-color);
-  border-radius: 100px;
+  border-radius: var(--radius-control);
   text-decoration: none;
   font-weight: 600;
   font-size: 0.88rem;

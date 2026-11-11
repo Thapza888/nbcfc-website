@@ -297,7 +297,7 @@ $nbcfc-dark: #121212;
   justify-content: center;
   min-height: 48px;
   padding: 12px 28px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   font-family: Poppins, sans-serif;
   font-size: .95rem;
   font-weight: 600;
@@ -380,7 +380,7 @@ $nbcfc-dark: #121212;
   text-transform: uppercase;
   letter-spacing: .09em;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: rgba(107, 190, 162, .15);
   color: var(--nbcfc-primary-text)
 }
@@ -731,7 +731,7 @@ $nbcfc-dark: #121212;
   text-transform: uppercase;
   letter-spacing: .12em;
   padding: 3px 9px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: rgba(255, 255, 255, .06);
   color: var(--text-tertiary)
 }
@@ -785,7 +785,7 @@ $nbcfc-dark: #121212;
   justify-content: space-between;
   align-items: center;
   background: var(--card-bg);
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--card-border);
   padding: .95rem 1.2rem;
   cursor: pointer;
@@ -872,7 +872,7 @@ $nbcfc-dark: #121212;
   font-family: Poppins, sans-serif;
   font-size: .95rem;
   font-weight: 600;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   padding: 12px 28px;
   min-height: 48px;
   text-decoration: none;
@@ -1212,7 +1212,7 @@ $nbcfc-dark: #121212;
   display: inline-flex;
   align-items: center;
   padding: 0.85rem 1.35rem;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   font-family: Montserrat, sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
@@ -1414,7 +1414,7 @@ $nbcfc-dark: #121212;
   align-self: flex-start;
   min-height: 48px;
   padding: 0.9rem 1.75rem;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: var(--nbcfc-primary);
   color: var(--nbcfc-on-primary, #fff);
   font-family: Montserrat, sans-serif;
@@ -1542,7 +1542,7 @@ html.light .contact__glass-card,
 .contact__form-toggle {
   display: flex;
   background: var(--bg-secondary);
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   padding: 6px;
   margin-bottom: 2rem;
   border: 1px solid var(--border-color);
@@ -1551,7 +1551,7 @@ html.light .contact__glass-card,
 .contact__toggle-btn {
   flex: 1;
   padding: 0.85rem 1rem;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   border: none;
   background: transparent;
   color: var(--text-secondary);
@@ -1600,7 +1600,7 @@ html.light .contact__glass-card,
   min-height: 52px;
   padding: 0.9rem 1.5rem;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   font-family: Poppins, Inter, sans-serif;
   font-size: clamp(0.95rem, 2.5vw, 1.05rem);
   font-weight: 700;
@@ -1709,7 +1709,7 @@ html.light .contact__glass-card,
   gap: 0.75rem;
   padding: 1rem 2rem;
   min-height: 54px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   /* --nbcfc-primary (#458787) under white is 4.14:1 — under AA. The dim token is
      the documented accessible counterpart (5.70:1) and is used wherever primary
      carries text or sits under it. */
@@ -1784,7 +1784,7 @@ html.light .contact__glass-card,
 
 .contact__reset-btn {
   padding: 0.85rem 1.75rem;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: transparent;
   color: var(--text-primary);
   border: 2px solid var(--border-color);
@@ -1836,7 +1836,7 @@ html.dark .contact__modern-map-iframe,
   padding: 1rem 1.75rem;
   background: #fff;
   color: #1e293b;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   font-family: Inter, Poppins, sans-serif;
   font-weight: 700;
   font-size: 0.95rem;
@@ -1870,7 +1870,7 @@ html.dark .contact__modern-map-iframe,
 .contact__quick-link {
   display: block;
   padding: 1.3rem 1.4rem;
-  border-radius: 18px;
+  border-radius: var(--radius-control);
   background: var(--card-bg);
   border: 1px solid var(--card-border);
   text-decoration: none;

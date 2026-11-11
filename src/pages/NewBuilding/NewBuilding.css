@@ -24,7 +24,7 @@
   align-items: center;
   justify-content: center;
   padding: 1rem 2.25rem;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   font-weight: 600;
   font-size: 1rem;
   text-decoration: none;

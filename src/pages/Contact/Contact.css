@@ -185,7 +185,7 @@
   background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
   color: white;
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;

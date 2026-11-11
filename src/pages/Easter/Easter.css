@@ -221,7 +221,7 @@
     align-items: center;
     justify-content: center;
     padding: 1rem 2rem;
-    border-radius: 50px;
+    border-radius: var(--radius-control);
     text-decoration: none;
     font-weight: 600;
     font-family: Poppins, sans-serif;
@@ -530,7 +530,7 @@
 .easter-upcoming-card__tag {
     display: inline-block;
     padding: 6px 14px;
-    border-radius: 30px;
+    border-radius: var(--radius-control);
     font-weight: 600;
     font-size: 0.8rem;
     text-transform: uppercase;

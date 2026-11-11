@@ -525,7 +525,7 @@
   display: inline-block;
   margin-top: auto;
   padding: 6px 12px;
-  border-radius: 50px;
+  border-radius: var(--radius-control);
   background-color: rgba(255,255,255,0.25);
   border: 1px solid rgba(26,26,26,0.2);
   font-size: 12px;
@@ -1141,7 +1141,7 @@
   padding: clamp(1rem, 3vw, 1.25rem) clamp(1.25rem, 4vw, 1.5rem);
   background-color: var(--lego-white);
   border: var(--lego-border);
-  border-radius: 20px;
+  border-radius: var(--radius-control);
   box-shadow: var(--lego-shadow-lg);
   text-decoration: none;
   color: inherit;
@@ -1170,7 +1170,7 @@
   background-color: var(--lego-blue);
   color: var(--lego-white);
   border: var(--lego-border);
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   box-shadow: var(--lego-shadow);
 }
 

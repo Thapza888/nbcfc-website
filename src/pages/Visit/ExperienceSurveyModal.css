@@ -224,7 +224,7 @@
 .xp-survey__primary,
 .xp-survey__ghost {
   min-height: 48px;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   font-family: 'Montserrat', sans-serif;
   font-size: 0.95rem;
   font-weight: 700;

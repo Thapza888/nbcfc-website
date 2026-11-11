@@ -342,7 +342,7 @@ html.dark .home-series-row .overflowing-love .series-card__image-wrapper,
   align-items: center;
   gap: 0.75rem;
   padding: 1.1rem 2.25rem;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: var(--heartbeat-pink, #f8b4db);
   color: var(--heartbeat-blue-deep, #314866);
   font-family: var(--font-montserrat), 'Montserrat', sans-serif;
@@ -536,7 +536,7 @@ html.dark .home-series-row .overflowing-love .series-card__image-wrapper,
   min-width: 0;
   max-width: 100%;
   padding: 0.55rem 1rem 0.55rem 0.6rem;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--border-color, rgba(15, 23, 42, 0.12));
   background: var(--card-bg, #fafafa);
   text-decoration: none;
@@ -550,7 +550,7 @@ html.dark .home-series-row .overflowing-love .series-card__image-wrapper,
   justify-content: center;
   width: 32px;
   height: 32px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: rgba(69, 135, 135, 0.14);
   color: var(--nbcfc-primary-text, #3a6f6f);
   transition: background 0.22s ease, color 0.22s ease, transform 0.22s ease;

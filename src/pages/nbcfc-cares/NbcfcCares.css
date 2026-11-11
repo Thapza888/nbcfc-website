@@ -78,7 +78,7 @@
     align-items: center;
     gap: 0.6rem;
     padding: 0.9rem 1.8rem;
-    border-radius: 999px;
+    border-radius: var(--radius-control);
     background: var(--cares-brand-fill, #3a6f6f);
     color: #ffffff;
     font-family: 'Montserrat', sans-serif;
@@ -263,7 +263,7 @@
     align-items: center;
     gap: 0.6rem;
     padding: 0.8rem 1.4rem;
-    border-radius: 999px;
+    border-radius: var(--radius-control);
     background: var(--cares-brand-fill, #3a6f6f);
     color: #ffffff;
     font-family: 'Montserrat', sans-serif;
@@ -358,7 +358,7 @@
     align-items: center;
     gap: 0.5rem;
     padding: 0.7rem 1.3rem;
-    border-radius: 999px;
+    border-radius: var(--radius-control);
     background: var(--cares-brand-fill, #3a6f6f);
     color: #ffffff;
     font-family: 'Montserrat', sans-serif;
@@ -618,7 +618,7 @@ html.dark .nbcfc-cares__section--bento,
     gap: 0.6rem;
     min-height: 44px;
     padding: 0.95rem 1.75rem;
-    border-radius: var(--radius-pill, 999px);
+    border-radius: var(--radius-control);
     background: var(--nbcfc-primary-dim, #3a6f6f);
     color: var(--nbcfc-on-primary, #ffffff);
     font-family: var(--font-display, 'Montserrat', sans-serif);

@@ -682,7 +682,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.65rem 1.25rem;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.15);
   font-family: var(--font-montserrat), 'Montserrat', sans-serif;
@@ -779,7 +779,7 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 20px;
+  border-radius: var(--radius-control);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   overflow: hidden;
 }
@@ -1747,7 +1747,7 @@
   font-size: 0.9375rem;
   font-weight: 700;
   text-decoration: none;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   transition:
     transform 0.2s ease,
     box-shadow 0.2s ease,

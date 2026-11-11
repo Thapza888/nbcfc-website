@@ -41,7 +41,7 @@
   color: #ffffff;
   text-decoration: none;
   padding: 12px 24px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   font-weight: 600;
   transition: background-color 0.2s ease, transform 0.2s ease;
 }

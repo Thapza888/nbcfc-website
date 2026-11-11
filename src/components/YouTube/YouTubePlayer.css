@@ -63,7 +63,7 @@
   text-decoration: none;
   background: rgba(255, 255, 255, 0.2);
   padding: 8px 16px;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   transition: background-color 0.3s ease;
 }
 
@@ -74,7 +74,7 @@
 /* YouTube Video Card Styles */
 .youtube-video-card {
   background: white;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   overflow: hidden;
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -189,7 +189,7 @@
   }
   
   .youtube-video-card {
-    border-radius: 10px;
+    border-radius: var(--radius-control);
   }
   
   .youtube-video-card__content {
@@ -253,7 +253,7 @@
   }
   
   .youtube-video-card {
-    border-radius: 8px;
+    border-radius: var(--radius-control);
   }
   
   .youtube-video-card__content {

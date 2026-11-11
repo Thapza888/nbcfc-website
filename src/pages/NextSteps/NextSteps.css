@@ -255,7 +255,7 @@
     border: none;
     cursor: pointer;
     text-align: left;
-    border-radius: 8px;
+    border-radius: var(--radius-control);
     -webkit-tap-highlight-color: transparent;
     transition: background 0.18s ease;
   }
@@ -712,7 +712,7 @@ html {
   background: linear-gradient(135deg, #458787, #5d9c7e);
   color: #ffffff;
   border: none;
-  border-radius: var(--gt-radius-sm);
+  border-radius: var(--radius-control);
   font-size: 0.9375rem;
   font-weight: 600;
   cursor: pointer;
@@ -753,7 +753,7 @@ html {
   background: rgba(255, 255, 255, 0.05);
   color: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.2);
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   font-size: 1rem;
   font-weight: 500;
   cursor: pointer;
@@ -1391,7 +1391,7 @@ html {
   font-weight: 600;
   min-height: var(--gt-touch);
   padding: var(--gt-space-sm) var(--gt-space-lg);
-  border-radius: var(--gt-radius-sm);
+  border-radius: var(--radius-control);
   cursor: pointer;
   transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
   text-transform: uppercase;
@@ -1981,7 +1981,7 @@ html {
   font-weight: 700;
   font-size: clamp(0.9375rem, 2vw, 1rem);
   text-decoration: none;
-  border-radius: var(--gt-radius-sm);
+  border-radius: var(--radius-control);
   letter-spacing: 0.03em;
   position: relative;
   overflow: hidden;
@@ -2225,7 +2225,7 @@ html {
   color: rgba(255, 255, 255, 0.8);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   padding: 5px 12px;
   max-width: 100%;
   overflow-wrap: break-word;
@@ -2310,7 +2310,7 @@ html {
   padding: var(--gt-space-sm) var(--gt-space-md);
   background: rgba(224, 184, 76, 0.15);
   border: 1px solid rgba(224, 184, 76, 0.4);
-  border-radius: var(--gt-radius-sm);
+  border-radius: var(--radius-control);
   color: #e0b84c;
   font-family: 'Poppins', sans-serif;
   font-size: 0.9375rem;
@@ -2334,7 +2334,7 @@ html {
   padding: var(--gt-space-sm) var(--gt-space-md);
   background: transparent;
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--gt-radius-sm);
+  border-radius: var(--radius-control);
   color: rgba(255, 255, 255, 0.65);
   font-family: 'Poppins', sans-serif;
   font-size: 0.9375rem;
@@ -2530,6 +2530,7 @@ html {
 }
 
 .faq-item__trigger {
+  border-radius: var(--radius-control);
   width: 100%;
   display: flex;
   align-items: center;
@@ -2688,7 +2689,7 @@ html {
   padding: var(--gt-space-sm) var(--gt-space-md);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: var(--gt-radius-md);
+  border-radius: var(--radius-control);
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
   -webkit-tap-highlight-color: transparent;
@@ -2858,7 +2859,7 @@ html {
   min-height: var(--gt-touch);
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: var(--gt-radius-sm);
+  border-radius: var(--radius-control);
   color: rgba(255, 255, 255, 0.7);
   font-family: 'Poppins', sans-serif;
   font-size: 0.9375rem;
@@ -3054,7 +3055,7 @@ html {
   padding: var(--gt-space-md);
   background: rgba(255, 255, 255, 0.04);
   border: 1px solid rgba(255, 255, 255, 0.09);
-  border-radius: var(--gt-radius-md);
+  border-radius: var(--radius-control);
   text-decoration: none;
   color: #ffffff;
   transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
@@ -3541,7 +3542,7 @@ html {
   .quick-link {
     padding: 18px 16px;
     gap: 12px;
-    border-radius: 12px;
+    border-radius: var(--radius-control);
   }
 
   .link-icon {
@@ -5365,9 +5366,14 @@ html {
   }
 
   .why-card,
-  .testimonial-card,
-  .quick-link {
+  .testimonial-card {
     border-radius: var(--gt-radius-sm);
+  }
+
+  /* Split out of the card rule above. `.quick-link` is a control, and controls
+     are 16px — the shared 12px card radius must not reach it. */
+  .quick-link {
+    border-radius: var(--radius-control);
   }
 }
 
@@ -5717,7 +5723,7 @@ html {
   /* Same reasoning as .timeline-step-label — the step gradients are light. */
   color: #050d0b !important;
   border: none !important;
-  border-radius: 999px !important;
+  border-radius: var(--radius-control) !important;
   padding: 0.675rem 1.75rem !important;
   font-size: clamp(0.8rem, 2vw, 0.9rem) !important;
   font-weight: 700 !important;

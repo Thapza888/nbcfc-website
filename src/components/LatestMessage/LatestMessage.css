@@ -60,6 +60,7 @@
 }
 
 .latest-sermon-card__media {
+  border-radius: var(--radius-control);
   position: relative;
   display: block;
   min-width: 0;
@@ -221,7 +222,7 @@
   text-align: center;
   white-space: nowrap;
   padding: 0.9rem 1.5rem;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   text-decoration: none;
   font-family: 'Montserrat', system-ui, sans-serif;
   font-size: 0.8125rem;

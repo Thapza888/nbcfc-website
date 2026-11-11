@@ -250,7 +250,7 @@
 /* Card */
 .sermons__card {
   background: var(--card-bg, #1e1e1e);
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   overflow: hidden;
   border: 1px solid var(--card-border, #333);
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
@@ -407,7 +407,7 @@
   background: transparent;
   border: 1.5px solid var(--nbcfc-primary-text, #6fb0b0);
   color: var(--nbcfc-primary-text, #6fb0b0);
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   font-family: 'Poppins', sans-serif;
   font-weight: 600;
   font-size: 0.9rem;
@@ -568,7 +568,7 @@
   align-items: center;
   gap: 0.5rem;
   padding: 0.95rem 2rem;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   font-family: 'Poppins', sans-serif;
   font-weight: 600;
   font-size: 0.95rem;
@@ -751,7 +751,7 @@
   padding: 0 16px;
   background: transparent;
   border: 0;
-  border-radius: var(--radius-input, 4px);
+  border-radius: var(--radius-control);
   color: var(--text-secondary, rgba(255,255,255,0.55));
   font-family: 'Poppins', sans-serif;
   font-size: 0.9rem;
@@ -821,7 +821,7 @@ a.sermons__card {
   padding: 0 24px;
   background: transparent;
   border: 1.5px solid var(--nbcfc-primary-text, #6fb0b0);
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   color: var(--nbcfc-primary-text, #6fb0b0);
   font-family: 'Poppins', sans-serif;
   font-size: 0.9rem;
@@ -983,7 +983,7 @@ a.sermons__card {
   min-height: 44px;
   padding: 0 24px;
   border: 1.5px solid var(--nbcfc-primary-text, #6fb0b0);
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   color: var(--nbcfc-primary-text, #6fb0b0);
   font-family: 'Poppins', sans-serif;
   font-size: 0.9rem;

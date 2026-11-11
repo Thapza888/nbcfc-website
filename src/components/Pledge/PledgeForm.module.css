@@ -156,7 +156,7 @@
   font-weight: 700;
   font-size: 1.0625rem;
   height: 56px;
-  border-radius: var(--radius-pill);
+  border-radius: var(--radius-control);
   background: var(--nbcfc-primary-dim);
   color: var(--nbcfc-on-primary);
   border: none;

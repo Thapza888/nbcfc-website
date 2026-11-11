@@ -78,7 +78,7 @@ body.drawer-open { overflow: hidden; }
   padding: 8px;
   background: rgba(255,255,255,0.06);
   border: 1px solid rgba(255,255,255,0.12);
-  border-radius: 8px;
+  border-radius: 50%;
   cursor: pointer;
   transition: background 0.2s ease, border-color 0.2s ease;
   min-width: 40px;
@@ -101,7 +101,7 @@ body.drawer-open { overflow: hidden; }
   width: 20px;
   height: 2px;
   background: #fff;
-  border-radius: 2px;
+  border-radius: var(--radius-control);
   transition: background 0.2s ease;
 }
 
@@ -495,7 +495,7 @@ body.drawer-open { overflow: hidden; }
   padding: 0.5rem 0.85rem;
   background: rgba(255,255,255,0.06);
   border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   color: rgba(255,255,255,0.65);
   font-family: 'Poppins', sans-serif;
   font-size: 0.82rem;
@@ -581,7 +581,7 @@ body.drawer-open { overflow: hidden; }
      surface that carries white label text. */
   background: var(--nbcfc-primary-dim, #3a6f6f);
   color: #fff;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   font-family: 'Poppins', sans-serif;
   font-size: 0.85rem;
   font-weight: 600;
@@ -620,7 +620,7 @@ body.drawer-open { overflow: hidden; }
   background: transparent;
   color: #8bb8b8;
   border: 1px solid rgba(139, 184, 184, 0.45);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   font-family: 'Poppins', sans-serif;
   font-size: 0.85rem;
   font-weight: 600;
@@ -751,7 +751,7 @@ html.light .header__visit-btn:hover,
 .search-palette__clear {
   background: rgba(255,255,255,0.08);
   border: none;
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   padding: 4px;
   cursor: pointer;
   display: flex;
@@ -770,7 +770,7 @@ html.light .header__visit-btn:hover,
   gap: 6px;
   background: rgba(255,255,255,0.07);
   border: 1px solid rgba(255,255,255,0.1);
-  border-radius: 6px;
+  border-radius: var(--radius-control);
   padding: 4px 10px;
   font-family: 'Poppins', sans-serif;
   font-size: 0.8rem;
@@ -861,7 +861,7 @@ html.light .header__visit-btn:hover,
   font-size: 0.75rem;
   font-weight: 500;
   padding: 0.35rem 0.85rem;
-  border-radius: 30px;
+  border-radius: var(--radius-control);
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.03);
   color: rgba(255, 255, 255, 0.5);
@@ -914,7 +914,7 @@ html.light .header__visit-btn:hover,
   font-size: 0.78rem;
   font-weight: 500;
   padding: 0.35rem 0.75rem;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   border: 1px solid rgba(107, 190, 162, 0.15);
   background: rgba(107, 190, 162, 0.05);
   color: var(--nbcfc-primary, #6bbea2);
@@ -1027,7 +1027,10 @@ html.light .header__visit-btn:hover,
   align-items: center;
   gap: 0.85rem;
   padding: 0.75rem 0.85rem;
-  border-radius: 12px;
+  /* A filled row that behaves as a link. Both rules that could apply land on the
+     same number: as a control it is --radius-control, as a row it is --radius-card,
+     and both are 16px. The previous 12px belonged to neither (§13.12). */
+  border-radius: var(--radius-control);
   text-decoration: none;
   transition: all 0.15s ease;
   animation: resultIn 0.2s ease both;
@@ -1309,6 +1312,9 @@ html.light .header__visit-btn:hover,
 .drawer__brand {
   position: relative;
   overflow: hidden;
+  /* Brand mark, not a control — same exemption as `.header__logo` (DESIGN.md §5
+     rule 3). This radius exists only so the shimmer sweep is clipped to a rounded
+     frame; the 12px is the frame, and there is no control geometry here. */
   border-radius: 12px;
 }
 
@@ -1489,7 +1495,7 @@ html.light .header__visit-btn:hover,
   align-items: center;
   justify-content: space-between;
   padding: 0.85rem 1rem;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   font-family: 'Poppins', sans-serif;
   font-size: 0.95rem;
   font-weight: 600;
@@ -1539,7 +1545,7 @@ html.light .header__visit-btn:hover,
   justify-content: space-between;
   width: 100%;
   padding: 0.85rem 1rem;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   background: transparent;
   border: none;
   font-family: 'Poppins', sans-serif;
@@ -1611,7 +1617,7 @@ html.light .header__visit-btn:hover,
   min-height: 44px;
   padding: 0.55rem 0.85rem;
   border: 1px solid rgba(69, 135, 135, 0.3);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   background: rgba(69, 135, 135, 0.1);
   color: var(--nbcfc-primary-text, #3a6f6f);
   font-family: 'Poppins', sans-serif;
@@ -1660,7 +1666,7 @@ html.light .header__visit-btn:hover,
   align-items: center;
   gap: 0.6rem;
   padding: 0.65rem 0.8rem;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   font-family: 'Poppins', sans-serif;
   font-size: 0.88rem;
   font-weight: 500;
@@ -1701,7 +1707,7 @@ html.light .header__visit-btn:hover,
   background: transparent;
   color: #8bb8b8;
   border: 1px solid rgba(139, 184, 184, 0.45);
-  border-radius: 50px;
+  border-radius: var(--radius-control);
   font-family: 'Poppins', sans-serif;
   font-size: 0.95rem;
   font-weight: 700;
@@ -1740,7 +1746,7 @@ html.light .header__visit-btn:hover,
   margin: 1.25rem 0 0.5rem;
   background: var(--nbcfc-primary, #458787);
   color: #fff;
-  border-radius: 50px; /* Modern Pill Shape */
+  border-radius: var(--radius-control);
   font-family: 'Poppins', sans-serif;
   font-size: 0.95rem;
   font-weight: 700;
@@ -1781,7 +1787,7 @@ html.light .header__visit-btn:hover,
   padding: 0.5rem 0.9rem;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 30px;
+  border-radius: var(--radius-control);
   font-family: 'Poppins', sans-serif;
   font-size: 0.8rem;
   font-weight: 500;

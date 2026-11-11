@@ -336,7 +336,7 @@
   align-items: center;
   justify-content: center;
   padding: 12px 28px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   font-size: 0.93rem;
   font-weight: 600;
   text-decoration: none;
@@ -662,7 +662,7 @@ html.dark .about__vision-figure,
   align-items: center;
   justify-content: center;
   padding: 6px 14px;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   border: 1px solid var(--nbcfc-primary);
   font-size: 0.82rem;
   font-weight: 600;
@@ -696,7 +696,7 @@ html.dark .about__vision-figure,
   text-decoration: none;
   padding: 10px 20px;
   border: 1.5px solid rgba(69, 135, 135, 0.4);
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   transition: all 0.22s ease;
   margin-top: 0.25rem;
 }
@@ -924,7 +924,7 @@ html.dark .about__vision-figure,
   align-items: center;
   justify-content: center;
   padding: 14px 32px;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   text-decoration: none;
   font-weight: 600;
   font-size: 0.96rem;

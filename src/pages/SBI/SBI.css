@@ -517,7 +517,7 @@ h1.sbi__hero-title .sbi__hero-accent {
   font-family: 'Poppins', sans-serif;
   font-weight: 600;
   font-size: 1rem;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   text-decoration: none;
   text-transform: uppercase;
   letter-spacing: 0.06em;
@@ -604,7 +604,7 @@ h1.sbi__hero-title .sbi__hero-accent {
   font-family: 'Montserrat', sans-serif;
   font-weight: 600;
   font-size: 0.95rem;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   text-decoration: none;
   transition: all 0.3s ease;
 }
@@ -944,7 +944,7 @@ h1.sbi__hero-title .sbi__hero-accent {
   text-align: center;
   padding: 2.5rem;
   background: linear-gradient(135deg, rgba(201, 162, 39, 0.15), rgba(30, 58, 95, 0.15));
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   border: 2px solid var(--sbi-accent);
   margin-top: 3rem;
   margin-inline: auto;
@@ -1009,14 +1009,14 @@ h1.sbi__hero-title .sbi__hero-accent {
   gap: 4px;
   padding: 4px;
   margin: 0 auto 2rem;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   border: 1px solid rgba(201, 162, 39, 0.4);
   background: rgba(255, 255, 255, 0.04);
 }
 
 .sbi__year-toggle-btn {
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   padding: 0.8rem 2.2rem;
   min-height: 48px;
   font-family: 'Montserrat', sans-serif;
@@ -2084,7 +2084,7 @@ h1.sbi__hero-title .sbi__hero-accent {
   padding: 2.5rem;
   background: linear-gradient(135deg, rgba(201, 162, 39, 0.12), rgba(30, 58, 95, 0.12));
   border: 2px solid rgba(201, 162, 39, 0.4);
-  border-radius: 20px;
+  border-radius: var(--radius-control);
 }
 
 .sbi__contact-cta p {
@@ -2767,7 +2767,9 @@ h1.sbi__hero-title .sbi__hero-accent {
   display: block;
   width: 100%;
   aspect-ratio: 16 / 8;
-  border-radius: 20px;
+  /* A clickable media card: it carries a border, a fill and a zoom cursor, so
+     both rules that could apply — control or card — land on 16px. */
+  border-radius: var(--radius-control);
   overflow: hidden;
   border: 1px solid rgba(201, 162, 39, 0.45);
   background: rgba(255, 255, 255, 0.04);
@@ -2792,7 +2794,7 @@ h1.sbi__hero-title .sbi__hero-accent {
   display: block;
   width: 100%;
   aspect-ratio: 4 / 3;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   overflow: hidden;
   border: 1px solid rgba(201, 162, 39, 0.25);
   background: rgba(255, 255, 255, 0.04);
@@ -3051,6 +3053,12 @@ h1.sbi__hero-title .sbi__hero-accent {
   border: 0;
   background: var(--sbi-dark);
   cursor: pointer;
+  /* No radius, deliberately. This is a full-bleed click target inside
+     `.sbi__video-frame`, which is 16px with `overflow: hidden` — the corner
+     rounding the visitor sees belongs to the frame and clips this element. A
+     radius here would be invisible; a contract check that reads only the
+     element's own computed value reports it as a defect, and that is a false
+     positive. */
 }
 
 .sbi__video-poster {

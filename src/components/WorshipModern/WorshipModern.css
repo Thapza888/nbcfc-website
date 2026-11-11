@@ -148,7 +148,7 @@
   display: block;
   width: min(100%, 220px);
   margin: 0 auto;
-  border-radius: 14px;
+  border-radius: var(--radius-control);
   overflow: hidden;
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
@@ -270,7 +270,7 @@
   justify-content: center;
   min-height: 44px;
   padding: 0.75rem 1.35rem;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   font-size: 0.875rem;
   font-weight: 700;
   text-decoration: none;
@@ -373,7 +373,7 @@
   background: transparent;
   color: var(--worship-text-secondary);
   border: 1px solid var(--worship-border);
-  border-radius: 24px;
+  border-radius: var(--radius-control);
   font-size: 0.875rem;
   font-weight: 600;
   letter-spacing: 0.05em;
@@ -571,7 +571,7 @@
 .worship-album-details-play,
 .worship-album-link {
   padding: 0.9rem 1.35rem;
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   font-weight: 700;
   cursor: pointer;
   text-decoration: none;
@@ -648,7 +648,7 @@
   align-items: center;
   gap: 1rem;
   padding: 1rem 1.4rem;
-  border-radius: 18px;
+  border-radius: var(--radius-control);
   border: 1px solid rgba(255, 255, 255, 0.08);
   background: rgba(255, 255, 255, 0.02);
   color: var(--worship-text-primary);
@@ -885,7 +885,7 @@
   background: rgba(56, 189, 248, 0.1);
   color: var(--worship-accent);
   border: 1px solid var(--worship-accent);
-  border-radius: 999px;
+  border-radius: var(--radius-control);
   text-decoration: none;
   white-space: nowrap;
   transition: all 0.3s ease;
@@ -1002,7 +1002,7 @@
 
 .worship-stream-link {
   padding: 0.75rem 1rem;
-  border-radius: 8px;
+  border-radius: var(--radius-control);
   text-decoration: none;
   font-weight: 600;
   text-align: center;

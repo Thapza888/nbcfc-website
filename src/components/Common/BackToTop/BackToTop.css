@@ -8,7 +8,10 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  border-radius: 999px;
+  /* A circle, declared as one. It was 999px, which renders identically on a
+     44x44 box but reads as a pill — the shape a user sees here is a round icon
+     button, which is 50% in the reference system (Elevation's icon buttons). */
+  border-radius: 50%;
   border: 2px solid #ffffff;
   /* The arrow is a text glyph at 18.4px/800 — just under the large-text
      threshold, so it needs 4.5:1. Primary gives 4.14:1, dim gives 5.70:1. */

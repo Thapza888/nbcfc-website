@@ -260,7 +260,7 @@
     align-items: center;
     gap: 0.65rem;
     padding: 0.72rem 0.85rem;
-    border-radius: 12px;
+    border-radius: var(--radius-control);
     border: 1px solid var(--beyond-border);
     background: rgba(255, 255, 255, 0.03);
     color: var(--beyond-text);
@@ -336,7 +336,7 @@
     justify-content: center;
     min-width: 2.65rem;
     height: 2.65rem;
-    border-radius: 10px;
+    border-radius: var(--radius-control);
     border: 1px solid var(--beyond-border);
     background: rgba(255, 255, 255, 0.03);
     cursor: pointer;
@@ -436,7 +436,7 @@
 }
 
 .series-survey-submit button {
-    border-radius: 999px;
+    border-radius: var(--radius-control);
     padding: 0.85rem 2rem;
     font-family: var(--font-montserrat), 'Montserrat', sans-serif;
     font-weight: 700;

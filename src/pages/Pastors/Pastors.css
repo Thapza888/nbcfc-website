@@ -81,7 +81,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 0.6rem;
   padding: 0.45rem;
-  border-radius: 16px;
+  border-radius: var(--radius-control);
   background: var(--bg-secondary);
   border: 1px solid var(--pastor-border);
 }
@@ -93,7 +93,7 @@
   background: transparent;
   color: var(--text-secondary);
   font-weight: 700;
-  border-radius: 12px;
+  border-radius: var(--radius-control);
   min-height: 48px;
   display: inline-flex;
   align-items: center;
@@ -313,7 +313,7 @@
   text-decoration: none;
   background: var(--nbcfc-secondary);
   font-weight: 700;
-  border-radius: 10px;
+  border-radius: var(--radius-control);
   padding: 0.5rem 0.75rem;
 }
 
