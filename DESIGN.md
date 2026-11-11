@@ -15,7 +15,7 @@ pledge feature are declared in §5 and §6.
 | Adjective | Evidence |
 |---|---|
 | **Grounded** | Inter for headings over `clamp(1.25rem, 2.6vw, 1.875rem)` — never larger than 30px on body; weight 700 only for primary actions. Hero/H1 may go to 56px but the second-tier heading never escapes 30px. The barometers are horizontal rails (no diagonal/thermometer theatrics) — a construction-fund tool, not a startup pitch deck. |
-| **Quiet warmth** | Brand teal `#458787` (`--nbcfc-primary`), not neon. Backgrounds are `#121212` (dark default) and `#f5f5f5` (light) — never `#ffffff`. Section padding 96px / 56px (desktop / mobile). Radius 4px on inputs and 16px on barometer rails; no 24px bubbles. |
+| **Quiet warmth** | Brand teal `#458787` (`--nbcfc-primary`), not neon. Backgrounds are `#121212` (dark default) and `#f5f5f5` (light) — never `#ffffff`. Section padding 96px / 56px (desktop / mobile). Radius 4px on text inputs and 16px on controls and cards; no 24px bubbles. |
 | **Honest** | Barometer percentages are calculated from real sums, never fabricated. The rail maps 0 → goal and the fill is clamped to the end of it; an overshoot is stated in words — "112% — over target" in the warning token — never drawn as a bar escaping its own track. Numbers are written in plain Rand, not engineered. No celebratory language ("You're amazing!") above R0. |
 
 **Density.** `balanced`. Vertical rhythm 56px section padding mobile / 96px desktop, 24px inside a card, 16px inside a group, 8px between an icon and its label.
@@ -334,16 +334,22 @@ too. One declaration, one number to remember.
 **Radius ladder.**
 
 The ladder is the contract. Revised in §13.12. Where the repo still diverges from
-it, the divergence is listed at the end of this section rather than hidden.
+it, the divergence is listed **immediately below the control rule**, and in full
+in §13.12 — not left to be discovered.
 
 | Token | Value | Use |
 |---|---|---|
 | `--radius-input` | `4px` | Text inputs, textareas, selects — **the only token an input may use** |
 | `--radius-control` | `16px` | **Every control** — buttons, CTAs, tabs, chips, tags, labelled links, clickable media |
-| `--radius-rail` | `16px` | Barometer rails |
 | `--radius-card` | `16px` | Cards and panels |
 | `--radius-modal` | `16px` | Modal and sheet panels |
-| `--radius-pill` | `999px` | Containers, badges, eyebrows, labels, decorative marks — **no control uses it** |
+| `--radius-pill` | `999px` | Containers, badges, eyebrows, labels, **progress tracks**, decorative marks — **no control uses it** |
+
+There is deliberately **no `--radius-rail` token**. The barometer rail is a progress track,
+not a control and not a card: `PledgeConsole.module.css` sets `.rail` to `--radius-pill`
+with its fills at `border-radius: inherit`, and that is the role it belongs to. An earlier
+draft carried a `--radius-rail: 16px` token that had **zero consumers** — a dead name that
+invited an agent to repoint the rail and change the product. It is removed.
 
 **Control radius rule** — testable, and asserted against the DOM rather than read
 off the declarations.
@@ -371,6 +377,25 @@ The test is the element and its painted box, **never the class name**. Several
 `__cta` rules are `<div>` containers with 4rem of padding, and several `-card`
 rules are not cards. A declared `50%` on a box that is not square renders an
 **ellipse** — that is not a circle, and it is a defect, not an exemption.
+
+**Divergences against this ladder, as measured.** The ladder is the contract; these
+are the places the repo does not yet meet it. They are stated here, where the ladder
+is, rather than only in the audit record — a reader of §5 should not have to find
+§13.12 to learn that inputs are inconsistent.
+
+- **Inputs — six values where the ladder says one.** Text inputs, textareas and
+  selects declare `4px` (7 rules — the Pledge feature, via `--radius-input`), `8px`
+  (4, including `.website-feedback-fab__input` / `__textarea`), `10px` (2), `12px`
+  (4), `14px` (2) and `0.75rem` (1). `.groups__search-input` is a `999px` search
+  field. **Not fixed in this revision** — the direction was buttons and controls,
+  and normalising six input radii is a separate unit with its own verification.
+- **Cards — four values where the ladder says one.** `.get-involved__cta` is
+  `32px`, `.about__cta` and `.nbcfc-cares__cta` are `24px`, `.our-story__cta` is
+  `20px`, `.res-prayer__card` is `32px`/`26px`. All are `<div>` content panels, not
+  controls.
+
+Neither is an exemption and neither is hidden: both are on the flagged register in
+§13.12, with the counts and the method used to obtain them.
 
 **Where 16px comes from.** Measured live on elevationchurch.org, not eyeballed: 19 of 19 `MuiButton-contained` CTAs compute to `16px` (40px tall, 24px padding, 16px/700 label); their cards are `16px`; their media is `16px`. The only other values on that page are `4px` inside the third-party Osano cookie banner and `50%` on circular `MuiIconButton` / `MuiFab`. One value for controls, one for circular icons — that is the whole scale.
 
@@ -513,9 +538,11 @@ Light mode shadows reduce alpha by half.
 --font-display: var(--font-montserrat)
 --font-body:    var(--font-poppins)
 base spacing:   4px
-radius rail:    16px
-radius pill:    999px
+radius input:   4px
+radius control: 16px
+radius card:    16px
 radius modal:   16px
+radius pill:    999px   (containers, badges and progress tracks — no control)
 
 barometer fill: clamp(0, sum/goal, 1)
 barometer anim: 900ms cubic-bezier(0.16, 1, 0.3, 1)
@@ -2784,7 +2811,7 @@ already exist elsewhere in this document, not by redesigning anything.
 | 7 | Body measure stated in `ch` | PASS | §3: 60ch / 66ch. §13.4's hero subtitle measure is stated in rem (40rem) and measured 640px in §13.9 and live |
 | 8 | Every §4 component has a state row set | PASS | §4's four components each carry `state → tokens → behaviour → ARIA → test`. §13 introduces no component — a class shell over the pages' own CTAs (§13.8) — so no new row set is due |
 | 9 | Spacing derives from one stated base unit | PASS | §5: 4px |
-| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / rail 16 / card 16 / modal 16 / pill 999 (containers only). Control rule asserted live over the **886 controls resident at first paint across 36 routes × {375,1280}**: 2 flags, both the documented `.sbi__video-facade` parent-clip false positive. Controls that mount only after a click are **outside that sample** — the drawer, the search palette, the prayer modal and `.res-player__yt` — and are covered by a static scan of every painted rule, not by the live sweep. §13.12 |
+| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / card 16 / modal 16 / pill 999 (containers and progress tracks only — no `--radius-rail`, which was a zero-consumer token and is removed). Control rule asserted live over the **886 controls resident at first paint across 36 routes × {375,1280}**: 2 flags, both the documented `.sbi__video-facade` parent-clip false positive. Controls that mount only after a click are **outside that sample** — the drawer, the search palette, the prayer modal and `.res-player__yt` — and are covered by a static scan of every painted rule, not by the live sweep. §5 carries the input and card divergences at the ladder itself. §13.12 |
 | 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
 | 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4, all authored. §13.4's two text-shadows are authored strings |
 | 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items |
@@ -2936,7 +2963,7 @@ parsed directly; image and font bytes fetched from the origin.
 | 7 | Body measure stated in `ch` | PASS | §3: 60ch / 66ch. §13.4's hero measure is in rem (40rem) and resolves live to `max-width: 640px` on `.page-hero__subtitle` |
 | 8 | Every §4 component has a state row set | PASS | §4's four declared components — Button, PledgeConsole, PledgeForm, AdminPanel — each carry `state → tokens → behaviour → ARIA → test`. §13 introduces no component: a class shell over the pages' own CTAs (§13.8). Scoped to §4's own set, as in round 1 |
 | 9 | Spacing derives from one stated base unit | PASS | §5: 4px; 9 steps, 4px → 96px |
-| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / rail 16 / card 16 / modal 16 / pill 999 (containers only). Control rule asserted live over the **886 controls resident at first paint across 36 routes × {375,1280}**: 2 flags, both the documented `.sbi__video-facade` parent-clip false positive. Controls that mount only after a click are **outside that sample** — the drawer, the search palette, the prayer modal and `.res-player__yt` — and are covered by a static scan of every painted rule, not by the live sweep. §13.12 |
+| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / card 16 / modal 16 / pill 999 (containers and progress tracks only — no `--radius-rail`, which was a zero-consumer token and is removed). Control rule asserted live over the **886 controls resident at first paint across 36 routes × {375,1280}**: 2 flags, both the documented `.sbi__video-facade` parent-clip false positive. Controls that mount only after a click are **outside that sample** — the drawer, the search palette, the prayer modal and `.res-player__yt` — and are covered by a static scan of every painted rule, not by the live sweep. §5 carries the input and card divergences at the ladder itself. §13.12 |
 | 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
 | 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4 all authored strings. §13.4's two text-shadows are authored strings, recorded in §13.4 and declared as a carve-out in the block's own comment |
 | 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items, every Don't naming its consequence |
@@ -3122,7 +3149,7 @@ stack; hero palette **15** `--hero-*` tokens, declared once
 | 7 | Body measure stated in `ch` | PASS | §3: 60ch / 66ch. §13.4's hero measure is 40rem, resolving live to `max-width: 640px` on `.page-hero__subtitle` |
 | 8 | Every §4 component has a state row set | PASS | §4's four declared components each carry all five fields; §13 introduces none |
 | 9 | Spacing derives from one stated base unit | PASS | §5: 4px; 9 steps, 4px → 96px |
-| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / rail 16 / card 16 / modal 16 / pill 999 (containers only). Control rule asserted live over the **886 controls resident at first paint across 36 routes × {375,1280}**: 2 flags, both the documented `.sbi__video-facade` parent-clip false positive. Controls that mount only after a click are **outside that sample** — the drawer, the search palette, the prayer modal and `.res-player__yt` — and are covered by a static scan of every painted rule, not by the live sweep. §13.12 |
+| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / card 16 / modal 16 / pill 999 (containers and progress tracks only — no `--radius-rail`, which was a zero-consumer token and is removed). Control rule asserted live over the **886 controls resident at first paint across 36 routes × {375,1280}**: 2 flags, both the documented `.sbi__video-facade` parent-clip false positive. Controls that mount only after a click are **outside that sample** — the drawer, the search palette, the prayer modal and `.res-player__yt` — and are covered by a static scan of every painted rule, not by the live sweep. §5 carries the input and card divergences at the ladder itself. §13.12 |
 | 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
 | 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4 all authored strings; §13.4's two `text-shadow`s are authored strings |
 | 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items |
@@ -3267,7 +3294,7 @@ the five hero roots (`:72–76`). State row sets: §4's four components each car
 | 7 | Body measure stated in `ch` | PASS | §3: 60ch / 66ch; §13.4's 40rem resolves live to `max-width: 640px` |
 | 8 | Every §4 component has a state row set | PASS | §4's four declared components each carry all five fields; §13 adds none |
 | 9 | Spacing derives from one stated base unit | PASS | §5: 4px; 9 steps, 4px → 96px |
-| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / rail 16 / card 16 / modal 16 / pill 999 (containers only). Control rule asserted live over the **886 controls resident at first paint across 36 routes × {375,1280}**: 2 flags, both the documented `.sbi__video-facade` parent-clip false positive. Controls that mount only after a click are **outside that sample** — the drawer, the search palette, the prayer modal and `.res-player__yt` — and are covered by a static scan of every painted rule, not by the live sweep. §13.12 |
+| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / card 16 / modal 16 / pill 999 (containers and progress tracks only — no `--radius-rail`, which was a zero-consumer token and is removed). Control rule asserted live over the **886 controls resident at first paint across 36 routes × {375,1280}**: 2 flags, both the documented `.sbi__video-facade` parent-clip false positive. Controls that mount only after a click are **outside that sample** — the drawer, the search palette, the prayer modal and `.res-player__yt` — and are covered by a static scan of every painted rule, not by the live sweep. §5 carries the input and card divergences at the ladder itself. §13.12 |
 | 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
 | 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4 all authored strings; §13.4's two `text-shadow`s authored |
 | 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items |
@@ -3511,13 +3538,15 @@ shape at all. One value for controls, one for circular icons.
 | `24px` ×13 | `18px` ×9 | `14px` ×6 | `100px` ×5 |
 | `9999px` ×1 | | | |
 
-Eleven rectangular values where the reference has one. `--radius-pill` existed but
-only six rules consumed it; the other 77 hard-coded `999px`.
+Eleven rectangular values where the reference has one. (The `--radius-pill` consumer
+count and the hard-coded `999px` count that followed this list in an earlier draft were
+wrong and are corrected in item 14.)
 
 **3. The revision.** `--radius-control: 16px` added to `variables.css`, and every
 control rule repointed to it so one value has one owner — rather than 100 local
-re-declarations left dead beside a token. `--radius-pill` survives for containers and
-badges only and is now used by no control. The testable rule is stated in §5.
+re-declarations left dead beside a token. `--radius-pill` survives for containers,
+badges and progress tracks only and is now used by no control. The testable rule is
+stated in §5.
 
 **4. Two bugs in my own sweep, both silent.** Recording them because both produced a
 plausible-looking partial result:
@@ -3713,6 +3742,34 @@ different populations. The measured figures are **77 control rules** declaring `
 sweep (all now on the token) and **49 literal `999px` declarations** surviving after it, none of them
 on a control. The prior-state list was a rule-match count from a parser with a known bug; it should
 never have been stated as a declaration count.
+
+**15. The second G1 round found two more, both in §5 itself.** Re-review returned **BLOCK**
+again, on neither of the six items it had asked for — those were all verified closed. It blocked
+on two things the first round had not looked at, and both were real.
+
+**(a) A ladder row naming a component that does not have that value.** §5 listed
+`--radius-rail | 16px | Barometer rails`. The barometer rail is `--radius-pill`
+(`PledgeConsole.module.css` `.rail`, fills at `border-radius: inherit`), and three other
+statements inside the same section said so. One role, two values, in the section that owns the
+ladder. Worse, `--radius-rail` had **zero consumers** — a token whose *name* was the trap: an
+agent following the ladder would repoint `.rail` and change the product. Resolved by deletion.
+The token is gone, the row is gone, and §5 now says explicitly that there is no `--radius-rail`
+and why, so the absence is a decision rather than an omission. §1's narrative line and the
+compact token dump both said "16px on barometer rails" and are corrected to "on controls and
+cards".
+
+**(b) §5 promised a divergence list it did not contain.** The section opened with "where the
+repo still diverges from it, the divergence is listed at the end of this section rather than
+hidden" — and the end of the section held whitespace philosophy, the z-ladder and a header-stack
+note. The input and card divergences existed only in item 11, in §13.12. A reader of §5 learned
+that inputs take `4px` and would not learn that `.website-feedback-fab__input` renders `8px` and
+`.groups__search-input` renders `999px`. The register is now **in §5, below the control rule**,
+with both divergences and their counts, and the opening sentence points at where it actually is.
+
+Both grounds were consequences of the same habit: asserting a section is complete because its
+positive claims are true, without asking what it says about the places it does not meet. The
+ladder is now 5 rows for 5 roles and the only components named in it are ones whose values were
+read from the CSS.
 
 **Method, for re-running.** Selectors that *are* controls are matched by exact
 selector text, never by line number — every hand-edit in this revision was preceded by

@@ -100,7 +100,6 @@
      `--radius-pill` is deliberately NOT used by any control; it survives only
      for genuinely circular decorative marks. Do not repoint it at a button. */
   --radius-input: 4px;
-  --radius-rail: 16px;
   --radius-card: 16px;
   --radius-modal: 16px;
   --radius-control: 16px;
