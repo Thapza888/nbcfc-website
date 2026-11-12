@@ -74,7 +74,7 @@
    the only one adjacent to the page, and the page behind this control is either
    near-black (`--bg-primary` dark, #121212, L 0.006), near-white (#f5f5f5,
    L 0.913) or one of those bands. To clear the red band a colour needs
-   L <= 0.084 or L >= 0.706; to clear the yellow band it needs L <= 0.160; to
+   L <= 0.034 or L >= 0.706; to clear the yellow band it needs L <= 0.160; to
    clear the dark page it needs L >= 0.118. Those three sets do not intersect:
 
        white (#ffffff, L 1.0)    dark page 18.734  red 4.168  blue 3.480  yellow 1.664

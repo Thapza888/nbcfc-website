@@ -54,17 +54,22 @@ Tokens live in `src/styles/variables.css`. Both modes fully authored — dark is
 palette this document describes had two live teals and named one. The 15: seven declarations set
 `color` on it directly, one defines a text token from it (`--events-brand-text`), four build alpha
 tints and borders from it with `color-mix`, and three use it as a gradient stop. Its role is narrow
-and **mode-bound** — it carries text on dark surfaces only. Three of the four consuming files scope
-it to dark (`html.dark .…` / `.dark .…` in `NewBelievers.css` and `Groups.css`) or swap it in light
-(`Events.css:38–39` → `--nbcfc-primary-dim`), which is the correct pattern.
+and **mode-bound** — it carries text on dark surfaces only. Three of the **five** consuming files
+scope it to dark (`html.dark .…` / `.dark .…` in `NewBelievers.css` and `Groups.css`) or swap it in
+light (`Events.css:38–39` → `--nbcfc-primary-dim`), which is the correct pattern; the fifth is
+`Hero.css`, whose two uses are gradient hairlines rather than text and are already counted in the
+gradient bucket above.
 
 Two consumers do **not**, and they are a finding rather than a decision:
 `Giving.css:593` (`.giving__impact-report-link:hover`) and `Giving.css:729`
 (`.giving__card-btn:hover`) set `--nbcfc-light` unscoped, on top of a base state of
-`--nbcfc-primary-text`. In light mode that swaps a passing colour for **2.00:1 on `#f5f5f5`** — the
-text gets *less* readable on hover. Reported, not fixed: it is a fifth surface, outside the four the
-G3 pass was given, and an a11y colour decision authored by the principal and verified by nobody is
-a self-assessment, which is not a review. The fix is small and mode-scoped; it needs `web-a11y` on
+`--nbcfc-primary-text` (`#3a6f6f`, 5.23:1 on the page). In light mode that swaps a passing colour
+for a failing one, and the figure depends on the surface: **1.997:1** on `--bg-primary` `#f5f5f5`
+for the report link, **2.086:1** on `--card-bg` `#fafafa` for the card button, which sits inside
+`.giving__card` and is therefore on the card, not the page. Either way the text gets *less* readable
+on hover than at rest. Reported, not fixed: it is a fifth surface, outside the four the G3 pass was
+given, and an a11y colour decision authored by the principal and verified by nobody is a
+self-assessment, which is not a review. The fix is small and mode-scoped; it needs `web-a11y` on
 the next pass.
 
 A **third teal is in the tree and stays a literal, deliberately.** `rgba(107, 190, 162, α)` —
@@ -3934,8 +3939,9 @@ Ten selector entries also declare **no radius at all**, and each is correct — 
 different reasons**, and collapsing them was the mistake an earlier draft made. All ten are
 transparent with no border:
 
-- **Two are parent-clipped** — `.groups__faq-trigger` and `.groups__portal-tab-trigger` (listed
-  once here and once as `Groups .groups__portal-tab-trigger`, the same element twice). Each is a
+- **Three of the ten listings — two distinct elements — are parent-clipped** —
+  `.groups__faq-trigger` and `.groups__portal-tab-trigger` (listed here and again as
+  `Groups .groups__portal-tab-trigger`, so the pair occupies three listings). Each is a
   `width: 100%` `<button>` whose only paint is a hover fill, flush inside a rounded clipping
   parent (`.groups__faq-item` 12px, `.groups__portal-tab` `--radius-control`, both
   `overflow: hidden`), measured this round as inset exactly 1px on all sides. Flagged, not fixed —
@@ -3968,9 +3974,18 @@ transparent with no border:
   `.sbi__lightbox-close` also matches the broad `.sbi a:focus-visible` / `.sbi button:focus-visible`
   / `.sbi summary:focus-visible` ring rule (`SBI.css:97–99`), which also declares no radius — so ring
   and box agree there too.
-- **`.header__nav-trigger`** shares its element with `.header__nav-link` and therefore *does* take
-  the control radius through that selector; the `.header__nav-trigger` rule itself is only the 2px
-  `::after` underline bar, a pseudo-element and out of scope.
+- **`.header__nav-trigger`** — one listing, and the element is shared: `Header.jsx:391` puts both
+  `.header__nav-link` and `.header__nav-trigger` on a single `<button>`, and the control radius
+  arrives through `.header__nav-link`'s base rule (`border-radius: var(--radius-control)`,
+  `Header.css:234`). The `.header__nav-trigger` rule declares no radius, which is what puts it in
+  this list. **An earlier version of this bullet described that rule wrongly** — it said the rule
+  "is only the 2px `::after` underline bar, a pseudo-element and out of scope". The rule is not a
+  pseudo-element: it declares `border: none; background: transparent; cursor: pointer; font:
+  inherit; text-align: left`, and the same selector carries a `:hover` fill (`:300`) and a
+  `:focus-visible` outline (`:327`). It is the **`::after` bar** that is the pseudo-element, and
+  the only `border-radius` anywhere under this selector is that bar's 2px. The classification is
+  unchanged — no radius on the element from this class, one from its other class — but the reason
+  had to be the real one.
 
 **Correction — two entries left this list, and the count with them.** `.kids-faq-trigger` and
 `.heartbeat-conference__modal-close` were on the list above until this round's orphan-rule audit
@@ -5211,8 +5226,17 @@ The fix cannot be a different authored colour, and that is provable rather than 
 outermost band of a ring is the only one adjacent to the page, so it alone carries the contrast
 requirement — and this control's page is either near-black (`--bg-primary` dark, `#121212`,
 L 0.006), near-white (`#f5f5f5`, L 0.913), or one of those bands. To clear the red band a colour
-needs L ≤ 0.084 or L ≥ 0.706; to clear the yellow band it needs L ≤ 0.160; to clear the dark page it
+needs L ≤ 0.034 or L ≥ 0.706; to clear the yellow band it needs L ≤ 0.160; to clear the dark page it
 needs L ≥ 0.118. **The three sets do not intersect**, so no single outermost colour works:
+
+*(A wrong number was written here first, in the very commit that set out to correct wrong numbers,
+so it is recorded rather than quietly replaced. This paragraph read `L ≤ 0.084` for the red band.
+0.084 is the quotient `(L(#E63946) + 0.05) / 3` **before** the `− 0.05` that solves for the ring's
+own luminance; the bound is 0.033971. The distinction is not academic — a ring at L 0.084 measures
+**1.880:1** against `#E63946`, so the stated bound admitted colours that fail the band it was
+supposed to clear. The other three bounds re-derive exactly (0.705743, 0.160370, 0.118146), and the
+conclusion is unchanged: the corrected pair is L ≤ 0.034 **and** L ≥ 0.118, which is empty just as
+L ≤ 0.084 and L ≥ 0.118 was. Both `web-design-system` and `web-a11y` caught this independently.)*
 
 | candidate | vs dark page | vs red band | vs blue band | vs yellow band |
 |---|---|---|---|---|
@@ -5328,6 +5352,118 @@ in §2, removed after confirming it had no `var()` consumer anywhere.
 
 **The residual bytes are not a performance finding.** 940 B of a 45 KB sheet. Named so it is not
 mistaken for one; the cost here is unapplied style, not weight.
+
+**30. The second verification round on this branch: G1 passes 15/15, G3 blocks once and the block was
+correct, and a number I had written in the ring arithmetic was wrong.**
+
+Both specialists were re-run on `fdfe325` against the tree, not the prose.
+
+**a. `web-design-system` — PASS, 15/15.** The round-10 blocker is genuinely closed and was verified by
+selector rather than by reading: all nine distinct selectors in item 10 exist in the stylesheets,
+**none** declares a `border-radius` on the element in any rule, and the two entries that left the list
+survive only as comments at exactly the cited lines (`Kids.css:1352`,
+`HeartbeatConferencePromo.css:821`). The only radius hits under those names are a *descendant*
+(`.events__card-cta--calendar .events__calendar-dropdown-btn`) and a *pseudo-element*
+(`.header__nav-trigger::after`) — neither a control's box. Independently re-derived and matched: the
+`variables.css:15` declaration and 15 uses of `--nbcfc-light` (7 colour + 1 token + 4 `color-mix` + 3
+gradient stops); the 22 `rgba(107, 190, 162, α)` declarations (19 / 2 / 1); the 25 old
+`var(--nbcfc-primary, #6bbea2)` declarations by file; the three width ladders; the loader's
+`85 → q_auto:good` / `92 → q_auto:best` mapping; `/kids` at 5 preloads; and item 29 end to end
+including production's `b3c9007d8d522938.css` at 45,443 B with its 6 `$` occurrences.
+
+**b. `web-a11y` — BLOCK, on one item, and it was right. `/kids` was still animating under
+`prefers-reduced-motion`, in a component the previous pass never opened.**
+`KidsFloatingPromo.jsx` renders on this route (`KidsPage.tsx:523`) and its container is a
+self-starting entrance — `opacity 0→1`, a 16px travel, a `0.96→1` scale, 450ms, 400ms delay — with no
+gate at all. Nothing covered for it: `MotionConfigContext`'s default is `reducedMotion: "never"` and
+**no `MotionConfig` exists anywhere in `src/`**. The component was not even unaware of the media
+query — it already checked it imperatively for its pose rotation — it simply never applied it to the
+entrance. Travel and scale are the two properties the media query exists to suppress, so the claim in
+item 28b ("`/kids` animated with no `prefers-reduced-motion` gate at all" → fixed) was **not yet
+true when it was written**, and a row that does not hold cannot be signed.
+
+Fixed with the house pattern: `useReducedMotion()`, gating `initial` / `animate` / `transition` on the
+container. The hook was chosen over a second `matchMedia` and the reason is worth recording, because
+it is the difference between a gate and a flash — `useReducedMotion()` calls
+`initPrefersReducedMotion()` *before* its own `useState` reads the value, so it resolves synchronously
+on the first client render and there is no frame of animated state to correct afterwards. Under
+`reduce`, the mounted state is the resting state. The pose rotation's existing matchMedia check is
+left alone: it works, and it is reactive where the hook is not (its own source carries a
+`TODO` about that).
+
+The pass confirmed the gate is now complete on this route: 19/19 `whileInView` call sites share the
+per-render `fadeIn`, the hero `scale` is gated, both `repeat: Infinity` floats are gated,
+`KidsScriptureSplit`'s two reveals are gated, and `KidsAmbientLego`'s five CSS drifts are covered by
+`@media (prefers-reduced-motion: reduce)` with `animation: none !important`.
+
+**c. A wrong number I had written, caught twice.** Both specialists returned the same finding
+independently: item 28a stated the red band's requirement as `L ≤ 0.084`, and the correct bound is
+**0.033971**. 0.084 is `(L(#E63946) + 0.05) / 3` — the quotient *before* the `− 0.05` that solves for
+the ring's own luminance. The direction matters: a ring at L 0.084 measures **1.880:1** against
+`#E63946`, so the stated bound admitted colours that fail the band it was meant to clear. Corrected in
+both the §28a paragraph and the `BackToTop.css` comment, with the derivation recorded rather than the
+figure silently swapped. The other three bounds re-derive exactly and the conclusion is unchanged —
+`L ≤ 0.034 ∧ L ≥ 0.118` is empty just as `L ≤ 0.084 ∧ L ≥ 0.118` was. This is the class the document
+itself rules a fix rather than an annotation: *an unreachable value that is wrong is still wrong*.
+
+**d. Three more count and description corrections, all of them mine.** §2 said "the four consuming
+files" for `--nbcfc-light`; there are **five** (`NewBelievers` 4, `Hero` 2, `Giving` 7, `Groups` 1,
+`Events` 1), and `Hero.css`'s two uses are gradient hairlines, which the same paragraph counts in
+their own bucket. §2 quoted **2.00:1 on `#f5f5f5`** for both unscoped `.giving__*` hover states; the
+card button sits inside `.giving__card { background: var(--card-bg) }`, which `.light` sets to
+`#fafafa`, so its figure is **2.086:1** — the same wrong-surface class item 28c corrected. Item 10's
+four bucket labels summed to nine while the head of the list read ten, because bucket (a) counted
+*elements* where the head counts *listings*; the bullet now says so ("three of the ten listings — two
+distinct elements"), and ten listings across nine elements reconciles. And item 10's
+`.header__nav-trigger` entry gave the wrong reason for a correct classification: the
+`.header__nav-trigger` rule is **not** "only the 2px `::after` underline bar" — it declares `border:
+none; background: transparent; cursor: pointer; font: inherit; text-align: left`, and the selector
+carries a `:hover` fill (`:300`) and a `:focus-visible` outline (`:327`). The pseudo-element is the
+`::after` bar, inside a rule that draws nothing else. The classification stands
+(`Header.jsx:391` puts both classes on one `<button>`; the radius arrives via `.header__nav-link:234`).
+
+**e. Reported and not fixed.** Five more, none blocking. (1) **§4 against the contract** — `§4`
+declares four components (Button, PledgeConsole, PledgeForm, AdminPanel) while
+`references/design-contract.md` asks for a 22-item minimum set; absent from the whole document are
+link, select, radio, switch, card, alert, tooltip, tabs, pagination, nav, breadcrumb, avatar, skeleton,
+empty state and the destructive button variant. Check 8 as worded passes because it scopes to §4's own
+set; the section-level requirement does not. Pre-existing. (2) **Item 25's `3px` (51 uses) / `2px` (46
+uses)** name no unit; by the nearest available unit the tree reads 58 and 53, and both stated figures
+sit exactly 7 below the focus-visible counts, so a narrower population exists that the record does not
+define. (3) **Check 1's log counts are frozen** — `grep -c 'N/A'` returns 10, and the dated rows
+record 1 and 3; every live `N/A` carries its reason, so the check holds and the logs are simply
+snapshots. (4) **A latent trap for the ring fix**: `Home.css:1662` is
+`.seasonal-scope.seasonal-scope ~ .back-to-top:focus-visible { outline: 2px solid var(--seasonal-focus) }`
+— specificity (0,4,0), which on `/` would override `outline: 2px auto` and restore exactly the
+single-authored-outer-ring defect §28a removed. Inert today only because `SEASONAL_HOME = false`
+(`heroVariant.ts:27`) means the class is never emitted. Named so that flipping that flag is not a
+silent regression; not changed, because the seasonal surface cannot be rendered this session.
+(5) `WeekOfPrayerSection.css:285` inverts `.res-prayer__card` to `column-reverse` at ≤680px, changing
+visual order against DOM order (SC 2.4.3) — byte-identical at `HEAD^`, the media panel holds no
+focusable content, and the practical impact is nil. (6) **A systemic no-JS visibility risk, pre-existing
+and now larger.** Every one of these motion gates has an `initial` state that is invisible, and the
+server cannot evaluate a media query — `useReducedMotion()` returns `null` there — so the HTML ships
+`style="opacity:0; transform: …"` and the element depends on hydration to become visible. Measured on
+the built routes: **4** such elements on `/` and **29** on `/kids` (the 19 reveals, the hero, both
+floats, and the promo). Item 28b's fix removed the *motion* under `reduce` — that part is verified —
+but a reduce-preference visitor still sees those elements pop in at hydration rather than arrive
+static, and with JavaScript unavailable they never appear. The pattern is house-wide and predates this
+branch (`WhatsHappening.jsx`, `PledgeSection.tsx`, `Sermons.jsx` all use it), so the fix is a
+site-wide decision — `initial={false}` plus CSS-driven entrances, or a `MotionConfig` — not a
+per-component edit, and it would change the motion language the whole site speaks. Named rather than
+patched.
+
+**f. The one measurement to take when the browser returns.** The whole two-channel fix rests on
+`outline-style: auto` painting a page-adaptive ring. That is the pre-item-25 platform behaviour and
+Chromium's auto ring is background-aware, so the reasoning is sound — but the *rendered* contrast of
+that ring on `#E63946`, `#3A86FF` and `#FFBE0B`, and whether every engine honours an author-declared
+`outline-style: auto`, cannot be established from source. That single measurement is the first thing
+the next pass with a browser should take.
+
+**g. Unrun, and named rather than rounded up.** axe (critical + serious), Lighthouse accessibility,
+the keyboard-only walkthrough, zoom 200/400% and reflow at 320px, the screen reader (VoiceOver +
+Safari — the required pairing, not VoiceOver in Chromium), screenshots at 375 and 1280, and
+LCP/INP/CLS: all `VERIFICATION: UNAVAILABLE`.
 
 
 

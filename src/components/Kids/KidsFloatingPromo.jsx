@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useEffect, useMemo, useState } from 'react';
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import './KidsFloatingPromo.css';
 
 /** Transparent cutout + size cap for the corner character */
@@ -26,6 +26,23 @@ const ROTATE_MS = 4800;
 const CROSSFADE_S = 0.85;
 
 export default function KidsFloatingPromo({ images = KIDS_FLOATING_PROMO_IMAGES }) {
+  /*
+    `prefers-reduced-motion`, and this component needs it in two places:
+
+      • The entrance — `opacity 0→1`, a 16px travel and a 0.96→1 scale over
+        450ms. Travel and scale are exactly what the media query exists to
+        suppress, so under `reduce` the mounted state IS the resting state.
+      • The pose rotation below, which already checked the media query
+        imperatively before this change.
+
+    The hook rather than a second `matchMedia`, because it is the house pattern
+    (`WhatsHappening.jsx`, `PledgeSection.tsx`, `KidsPage.tsx`). It resolves
+    synchronously on the first client render — `initPrefersReducedMotion()` runs
+    before its own `useState` reads the value — so there is no flash of animated
+    state to correct afterwards.
+  */
+  const reduceMotion = useReducedMotion();
+
   const uniq = useMemo(() => {
     const seen = new Set();
     const out = [];
@@ -59,9 +76,9 @@ export default function KidsFloatingPromo({ images = KIDS_FLOATING_PROMO_IMAGES 
   return (
     <motion.div
       className="kids-floating-promo"
-      initial={{ opacity: 0, y: 16, scale: 0.96 }}
-      animate={{ opacity: 1, y: 0, scale: 1 }}
-      transition={{ duration: 0.45, ease: 'easeOut', delay: 0.4 }}
+      initial={reduceMotion ? false : { opacity: 0, y: 16, scale: 0.96 }}
+      animate={reduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }}
+      transition={reduceMotion ? undefined : { duration: 0.45, ease: 'easeOut', delay: 0.4 }}
       role="img"
       aria-label="NBCFC Kids — friendly Lego-style character"
     >
