@@ -4,17 +4,46 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Image from 'next/image';
 import { Play, Pause, ChevronRight, ChevronLeft, X, Search, Music2 } from 'lucide-react';
 import {
+  APPLE_COVER_WIDTHS,
+  APPLE_THUMB_WIDTHS,
   artworkFromItunes,
+  artworkSrcSet,
   isWorshipReleaseLive,
   WORSHIP_FEATURED_RELEASE,
 } from '../../data/worshipCatalog';
+import { cldImage, cldSrcSet } from '../../lib/hero-image';
 import './WorshipModern.css';
 
 /** Version-only URL — Cloudinary loader applies c_limit + width from `sizes` (no crop/zoom). */
 const WORSHIP_HERO_IMAGE =
   'https://res.cloudinary.com/dzqygyvhx/image/upload/v1752497206/1E6A0106_fwvdsz.webp';
-const WORSHIP_HERO_SIZES =
-  '(max-width: 767px) 100vw, (max-width: 1279px) 100vw, (max-width: 1536px) 1920px, 2560px';
+
+/*
+  Cover-art delivery.
+
+  Every artwork <img> on this route receives one of two URL families and they
+  need different treatment, so the choice is made in one place:
+
+    • Apple Music artwork — `mzstatic` URLs that carry a `WxHbb.jpg` segment.
+      `artworkSrcSet` rewrites that segment per width.
+    • Cloudinary artwork — the featured release's own cover, and the same cover
+      again once it joins the catalog grid. `cldSrcSet` adds the transform.
+
+  The two helpers are mutually exclusive by construction: each returns
+  `undefined` for the other's URL family, so `coverSet` always resolves to
+  exactly one of them. Anything unrecognised falls through to a bare `src` with
+  no srcSet — the same behaviour as before, never a broken candidate list.
+*/
+const coverSet = (url, widths) => artworkSrcSet(url, widths) ?? cldSrcSet(url, widths);
+/** `src` fallback. Cloudinary gets a transform; Apple artwork passes through. */
+const coverSrc = (url, width) => cldImage(url, width);
+
+/* Grid cells: `minmax(180px, 1fr)` below 768 (two columns at 375), then
+   `minmax(220px, 1fr)` up to the 1400px container (six columns). */
+const COVER_WIDTHS = APPLE_COVER_WIDTHS;
+/* 48px mini-player and 40px command-palette boxes. */
+const THUMB_WIDTHS = APPLE_THUMB_WIDTHS;
+const COVER_SIZES = '(max-width: 768px) 46vw, 240px';
 
 function WorshipFeaturedRelease({ release }) {
   if (!release) return null;
@@ -24,11 +53,21 @@ function WorshipFeaturedRelease({ release }) {
   const tagline = isUpcoming ? release.tagline : release.taglineLive || release.tagline;
   const artwork = (
     <img
-      src={release.coverUrl}
+      src={coverSrc(release.coverUrl, 440)}
+      srcSet={coverSet(release.coverUrl, COVER_WIDTHS)}
+      /* The box is `width: min(100%, 220px)`, so 220 is the real rendered width
+         on every viewport wider than ~260px. Previously this carried no `srcSet`
+         and no `sizes`, so the browser found a bare 960px-wide Cloudinary URL
+         with `dpr_auto` and downloaded **107 KB** for a 220px square. */
+      sizes="220px"
       alt={`${release.title} album artwork`}
       className="worship-featured-release__img"
       width={320}
       height={320}
+      /* Stays eager on purpose. `.worship-modern-hero` is `clamp(300px, 50vh,
+         600px)` tall, so on a desktop viewport this artwork begins inside the
+         first screen and can be the LCP element. The problem was never that it
+         was eager — it was that it was 107 KB with nothing to choose from. */
       loading="eager"
       decoding="async"
     />
@@ -148,7 +187,9 @@ function WorshipFilterGrid({ tracks, selectedItemId, onItemSelect }) {
           >
             <div className="worship-album-cover-wrap">
               <img
-                src={item.coverUrl}
+                src={coverSrc(item.coverUrl, 600)}
+                srcSet={coverSet(item.coverUrl, COVER_WIDTHS)}
+                sizes={COVER_SIZES}
                 alt={`${item.title} cover art`}
                 className="worship-album-cover"
                 loading="lazy"
@@ -200,7 +241,17 @@ function WorshipAlbumDetails({
   return (
     <section className="worship-album-details" aria-labelledby="worship-now-playing-heading">
       <div className="worship-album-details-head">
-        <img src={item.coverUrl} alt={`${item.title} cover art`} className="worship-album-details-cover" />
+        <img
+          src={coverSrc(item.coverUrl, 400)}
+          srcSet={coverSet(item.coverUrl, COVER_WIDTHS)}
+          /* `.worship-album-details-head` is `200px 1fr`, and collapses to a
+             single column at 900px — so on a phone this cover is full width. */
+          sizes="(max-width: 900px) 100vw, 200px"
+          alt={`${item.title} cover art`}
+          className="worship-album-details-cover"
+          loading="lazy"
+          decoding="async"
+        />
         <div className="worship-album-details-copy">
           <span className="worship-album-details-label">{item.category}</span>
           <h2 id="worship-now-playing-heading" className="worship-album-details-title">
@@ -329,7 +380,15 @@ function FloatingPlayer({ activeTrack, isPlaying, onPlayPause, onPrev, onNext, h
       </div>
       <div className="worship-player-controls">
         <div className="worship-player-track-info">
-          <img src={activeTrack.coverUrl} alt="" className="worship-player-cover-mini" />
+          <img
+            src={coverSrc(activeTrack.coverUrl, 160)}
+            srcSet={coverSet(activeTrack.coverUrl, THUMB_WIDTHS)}
+            sizes="48px"
+            alt=""
+            className="worship-player-cover-mini"
+            loading="lazy"
+            decoding="async"
+          />
           <div className="worship-player-text">
             <span className="worship-player-title">{activeTrack.title}</span>
             <span className="worship-player-meta">
@@ -389,7 +448,16 @@ function LyricsPanel({ track, onClose }) {
         </div>
         <div className="worship-lyrics-content">
           <div className="worship-lyrics-cover-wrap">
-            <img src={track.coverUrl} alt="" className="worship-lyrics-cover" />
+            <img
+              src={coverSrc(track.coverUrl, 440)}
+              srcSet={coverSet(track.coverUrl, COVER_WIDTHS)}
+              /* `.worship-lyrics-panel` is `min(500px, 90vw)`. */
+              sizes="(max-width: 556px) 90vw, 450px"
+              alt=""
+              className="worship-lyrics-cover"
+              loading="lazy"
+              decoding="async"
+            />
           </div>
           <div className="worship-lyrics-meta">
             <span className="worship-lyrics-category">{track.category || track.album}</span>
@@ -474,7 +542,15 @@ function CommandPalette({ entries, onSelectEntry, onClose }) {
                   setSearch('');
                 }}
               >
-                <img src={entry.coverUrl} alt="" className="worship-cmd-result-cover" />
+                <img
+                  src={coverSrc(entry.coverUrl, 160)}
+                  srcSet={coverSet(entry.coverUrl, THUMB_WIDTHS)}
+                  sizes="40px"
+                  alt=""
+                  className="worship-cmd-result-cover"
+                  loading="lazy"
+                  decoding="async"
+                />
                 <div className="worship-cmd-result-info">
                   <span className="worship-cmd-result-title">{entry.title}</span>
                   <span className="worship-cmd-result-category">{entry.subtitle}</span>
@@ -770,8 +846,19 @@ export default function WorshipModern({ catalog: sourceCatalog = [] }) {
             alt="NBCFC Worship — congregation worshipping together"
             fill
             priority
-            sizes={WORSHIP_HERO_SIZES}
-            quality={92}
+            /* `100vw` because this is a `fill` image inside `.worship-modern-hero-bg`,
+               which is `inset: 0` on a `width: 100%` section — it is exactly the
+               viewport wide. The previous string asked for 1920px on a 1280-1536
+               viewport and 2560px above that, which over-fetched by design:
+               measured on this asset, the 1920 step is 551 KB and 2560 is
+               1.07 MB. */
+            sizes="100vw"
+            /* 85 is not a taste downgrade — it selects `q_auto:good` in the
+               Cloudinary loader, which is the same quality every other hero on
+               the site already ships (`cldImage`'s default). At 1920 it is
+               238 KB against `q_auto:best`'s 551 KB, on an image that sits
+               under a dark overlay. */
+            quality={85}
             className="worship-modern-hero-img"
           />
           <div className="worship-modern-hero-overlay" />

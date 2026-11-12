@@ -7,11 +7,48 @@ import { LegoButton, LegoCard, StudDivider } from '../../components/Common/LegoC
 import KidsScriptureSplit from '../../components/Kids/KidsScriptureSplit';
 import KidsFloatingPromo from '../../components/Kids/KidsFloatingPromo';
 import KidsAmbientLego from '../../components/Kids/KidsAmbientLego';
+import { cldHeroSrc, cldSrcSet, cldImage } from '../../lib/hero-image';
 import '../../pages/Kids/Kids.css';
 
 const KIDS_WHATSAPP_URL = 'https://wa.me/27824888582?text=Hi';
+
+/*
+  Cloudinary sources for this route, kept as raw delivery URLs so the house
+  helpers in `src/lib/hero-image.js` apply the transform.
+
+  Why this matters here more than anywhere else on the site: the hero was a
+  raw delivery URL, so the browser fetched the **upload at 911 KB** (2048x1365)
+  to paint a box that is at most 500 CSS px wide (`.kids-hero-image-wrapper`).
+  /kids measured the worst LCP of any route — 9.47s — and a single 911 KB JPEG
+  on a throttled connection is most of that.
+
+  The helpers emit `f_auto` + `q_auto:good`. That pair is deliberate and was
+  measured, not assumed: on this asset `q_auto:best` returns the *source* format,
+  so it stays JPEG at 233 KB (w_960) and 352 KB (w_1280), while `q_auto:good`
+  returns 130 KB and 182 KB — WebP at the larger step. Same picture, roughly half
+  the bytes, because of one token.
+*/
+const KIDS_HERO_IMAGE =
+    'https://res.cloudinary.com/dzqygyvhx/image/upload/v1779190854/IMG_9982_i7vf5l.jpg';
+const KIDS_FAMILY_ROOM_IMAGE =
+    'https://res.cloudinary.com/drto6ifro/image/upload/v1729326990/optimized_image_20_pyxg7t.webp';
+const KIDS_NURSERY_ROOM_IMAGE =
+    'https://res.cloudinary.com/dzqygyvhx/image/upload/v1774264598/Picture-for-thaza_cdx1ed.jpg';
+/* Strip the hand-written `f_auto,q_auto:best,c_limit,w_1200` segment: the
+   helpers decline to rewrite a URL that already carries a transform, so leaving
+   it would yield a srcSet of five identical URLs under five different width
+   descriptors — a lie the browser would act on. */
+const KIDS_DEDICATION_IMAGE =
+    'https://res.cloudinary.com/dzqygyvhx/image/upload/v1779266299/1E6A8157_n8rfn1.jpg';
+
+/* Card imagery never needs the full-bleed hero ladder. */
+const CARD_WIDTHS = [400, 640, 800];
+/* Same treatment as everything else on this route: the hand-written transform
+   segment comes off, because the helpers decline to rewrite a URL that already
+   carries one. Left in place, this image would have stayed on `q_auto:best`
+   (source format) and outside the srcSet contract while its siblings moved. */
 const KIDS_CONTACT_IMAGE =
-  'https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:best,w_1200,c_limit/v1779195066/1E6A7952_g23upd.jpg';
+  'https://res.cloudinary.com/dzqygyvhx/image/upload/v1779195066/1E6A7952_g23upd.jpg';
 
 const fadeIn = {
     hidden: { opacity: 0, y: 20 },
@@ -42,10 +79,28 @@ export default function KidsPage() {
                             transition={{ duration: 0.6, ease: 'easeOut', delay: 0.1 }}
                         >
                             <div className="kids-hero-image-shadow"></div>
+                            {/* The one image on this route that is above the fold, so the one
+                                that stays eager and carries `fetchPriority="high"`. The other
+                                images in this file are `loading="lazy"` — and that distinction is
+                                load-bearing, not stylistic: measured on this page, an eager
+                                <img> gets a `<link rel=preload as=image>` in the head and a lazy
+                                one does not. Six content images were competing with the LCP
+                                element; two remain, and both are the floating-promo cutouts that
+                                live in KidsFloatingPromo.
+
+                                `sizes` is not `100vw`: `.kids-hero-image-wrapper` caps the box at
+                                500px. The ladder is 480/768/1024/1440/1920, so a 375px phone at
+                                2x needs 750 and takes the **768** candidate (94 KB) where it
+                                previously took the 911 KB upload, and a 500px desktop box at 1x
+                                takes **480** (47 KB). */}
                             <img
-                                src="https://res.cloudinary.com/dzqygyvhx/image/upload/v1779190854/IMG_9982_i7vf5l.jpg"
+                                src={cldHeroSrc(KIDS_HERO_IMAGE)}
+                                srcSet={cldSrcSet(KIDS_HERO_IMAGE)}
+                                sizes="(max-width: 540px) 100vw, 500px"
                                 alt="NBCFC Kids — a joyful, faith-filled environment for children"
                                 className="kids-hero-image"
+                                fetchPriority="high"
+                                decoding="async"
                             />
                             <motion.div
                                 animate={{ y: [0, -10, 0] }}
@@ -293,7 +348,15 @@ export default function KidsPage() {
                                 <h3 className="kids-program-title">Family Room</h3>
                                 <p className="kids-program-subtitle">(Ages 0–2)</p>
                                 <div className="kids-program-image-wrapper">
-                                    <img src="https://res.cloudinary.com/drto6ifro/image/upload/v1729326990/optimized_image_20_pyxg7t.webp" alt="Family Room" className="kids-program-image" />
+                                    <img
+                                        src={cldImage(KIDS_FAMILY_ROOM_IMAGE, 800)}
+                                        srcSet={cldSrcSet(KIDS_FAMILY_ROOM_IMAGE, CARD_WIDTHS)}
+                                        sizes="(max-width: 640px) 100vw, 400px"
+                                        alt="Family Room"
+                                        className="kids-program-image"
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
                                 </div>
                                 <p className="kids-program-desc">The Family Room for children ages 0–2 is a welcoming space designed to accommodate the needs of our youngest attendees and their parents.</p>
                                 <div className="kids-program-note">
@@ -311,7 +374,15 @@ export default function KidsPage() {
                                 <h3 className="kids-program-title kids-program-title--white">Nursery Room</h3>
                                 <p className="kids-program-subtitle kids-program-subtitle--yellow">For Breastfeeding Mothers</p>
                                 <div className="kids-program-image-wrapper">
-                                    <img src="https://res.cloudinary.com/dzqygyvhx/image/upload/v1774264598/Picture-for-thaza_cdx1ed.jpg" alt="Nursery Room" className="kids-program-image" />
+                                    <img
+                                        src={cldImage(KIDS_NURSERY_ROOM_IMAGE, 800)}
+                                        srcSet={cldSrcSet(KIDS_NURSERY_ROOM_IMAGE, CARD_WIDTHS)}
+                                        sizes="(max-width: 640px) 100vw, 400px"
+                                        alt="Nursery Room"
+                                        className="kids-program-image"
+                                        loading="lazy"
+                                        decoding="async"
+                                    />
                                 </div>
                                 <p className="kids-program-desc kids-program-desc--white">Our nursery room is a dedicated space for mothers who are still breastfeeding, offering a comfortable and private environment for feeding.</p>
                             </LegoCard>
@@ -346,9 +417,13 @@ export default function KidsPage() {
                         </div>
                         <div className="kids-dedication-image-wrapper">
                             <img
-                                src="https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:best,c_limit,w_1200/v1779266299/1E6A8157_n8rfn1.jpg"
+                                src={cldImage(KIDS_DEDICATION_IMAGE, 1080)}
+                                srcSet={cldSrcSet(KIDS_DEDICATION_IMAGE, [540, 768, 1080])}
+                                sizes="(max-width: 540px) 100vw, 540px"
                                 alt="Family celebrating child dedication at NBCFC"
                                 className="kids-dedication-image"
+                                loading="lazy"
+                                decoding="async"
                             />
                         </div>
                     </motion.div>
@@ -409,7 +484,11 @@ export default function KidsPage() {
                         transition={{ delay: 0.1 }}
                     >
                         <img
-                            src={KIDS_CONTACT_IMAGE}
+                            src={cldImage(KIDS_CONTACT_IMAGE, 1200)}
+                            srcSet={cldSrcSet(KIDS_CONTACT_IMAGE, [540, 800, 1200])}
+                            /* `.kids-contact-split` is one column below 768 and two above,
+                               inside a 1200px container. */
+                            sizes="(max-width: 767px) 100vw, 600px"
                             alt="NBCFC Kids outdoor playground with slides and play structures"
                             className="kids-contact-split__image"
                             loading="lazy"

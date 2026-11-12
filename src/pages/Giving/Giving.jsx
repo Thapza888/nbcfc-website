@@ -346,6 +346,8 @@ function Giving() {
                   className="giving__payment-logo-inline"
                   width="120"
                   height="40"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <a
                   href={SNAPSCAN_URL}
@@ -366,6 +368,8 @@ function Giving() {
                   className="giving__payment-logo-inline giving__payment-logo-payfast"
                   width="130"
                   height="40"
+                  loading="lazy"
+                  decoding="async"
                 />
                 <form
                   name="PayFastPayNowForm"

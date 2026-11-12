@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import { cldImage, cldSrcSet } from '../../lib/hero-image';
 import './KidsScriptureSplit.css';
 
 const fadeIn = {
@@ -9,6 +10,10 @@ const fadeIn = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
 };
 
+/* Raw delivery URL until now, so scrolling to this panel fetched the **309 KB**
+   upload to paint a box that is at most 600 CSS px wide. Measured against the
+   same asset, w_768 is 63 KB — the panel is `object-fit: contain` inside a
+   1200px-max grid, so the bytes bought nothing anyone can see. */
 const KIDS_IMAGE =
   'https://res.cloudinary.com/drto6ifro/image/upload/v1786537294/762937620_1582391193520518_8372197982117121348_n_vmlec1.jpg';
 
@@ -24,7 +29,10 @@ export default function KidsScriptureSplit() {
           variants={fadeIn}
         >
           <img
-            src={KIDS_IMAGE}
+            src={cldImage(KIDS_IMAGE, 900)}
+            srcSet={cldSrcSet(KIDS_IMAGE, [600, 900, 1200])}
+            /* One column below 768; half of a 1200px-max grid above it. */
+            sizes="(max-width: 767px) 100vw, 600px"
             alt="Children playing on spring riders at the NBCFC Kids outdoor play area"
             className="kids-scripture-split__panel-image"
             loading="lazy"

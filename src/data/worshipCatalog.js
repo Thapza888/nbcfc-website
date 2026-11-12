@@ -8,6 +8,39 @@ function artwork600(url100) {
   return url100.replace('100x100bb', '600x600bb');
 }
 
+/*
+  Responsive ladder for Apple Music artwork.
+
+  The catalog stores one artwork URL per release and the pages render it into
+  boxes far smaller than the asset. Measured on one cover, each derivative is a
+  real download with its own size:
+
+      96x96bb    3.5 KB        320x320bb   36.5 KB
+      160x160bb  8.3 KB        480x480bb   86.9 KB
+      220x220bb 16.7 KB        600x600bb  128.1 KB
+
+  Before this, every cover fetched 600x600bb — 128 KB for a grid cell that is
+  ~180 CSS px on a phone and ~222 on a wide screen, and the same 128 KB again
+  for the 48px mini-player thumbnail and the 40px command-palette row.
+
+  `sizes` drives the choice; the ladder exists so the browser has something to
+  choose *between*. 320 sits between 220 and 480 on purpose: a ~222 px cell at
+  1x lands on 320 (36.5 KB) instead of skipping straight to 480 (86.9 KB).
+
+  Declines anything that is not Apple artwork — the featured release is served
+  from Cloudinary — and returns `undefined` so React omits the attribute rather
+  than emitting an empty one the browser would treat as a real candidate.
+*/
+export const APPLE_COVER_WIDTHS = [220, 320, 480, 600];
+export const APPLE_THUMB_WIDTHS = [96, 160];
+
+export function artworkSrcSet(url, widths = APPLE_COVER_WIDTHS) {
+  if (typeof url !== 'string' || !url.includes('mzstatic')) return undefined;
+  return widths
+    .map((w) => `${url.replace(/\/\d+x\d+bb\.jpg$/, `/${w}x${w}bb.jpg`)} ${w}w`)
+    .join(', ');
+}
+
 function spotifySearch(title) {
   return `https://open.spotify.com/search/${encodeURIComponent(`${title} NBCFC Worship`)}`;
 }
@@ -38,7 +71,7 @@ export const WORSHIP_FEATURED_RELEASE = {
   taglineLive:
     'The album is out now — stream every track on Spotify and Apple Music.',
   coverUrl:
-    'https://res.cloudinary.com/dzqygyvhx/image/upload/f_auto,q_auto:best,c_limit,w_960,dpr_auto/v1780401981/ROOTS_ALBUM_DESIGN_zvfago.jpg',
+    'https://res.cloudinary.com/dzqygyvhx/image/upload/v1780401981/ROOTS_ALBUM_DESIGN_zvfago.jpg',
   spotify: spotifySearch('Roots NBCFC Worship'),
   apple: 'https://music.apple.com/za/album/roots-live/6772036549',
   lyrics:

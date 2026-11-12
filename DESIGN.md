@@ -4912,5 +4912,88 @@ was not run. What *was* run: `next build` exit 0, `tsc --noEmit` 0 errors, `next
 stylesheets brace-balanced, and every header verified against the running production server on the
 wire.
 
+**26. Responsive image delivery on the two heaviest routes.**
+
+*Trigger.* The LCP measurements taken in the previous session, on the church device profile:
+`/kids` 9.47 s, `/growth-track` 5.57 s, `/worship` 4.57 s, `/week-of-prayer` 4.39 s — against the
+church budget of 2.5 s. This item attacks the two largest inputs to that number that are provable
+without a browser: the bytes each image pulls, and how many of them compete with the LCP element.
+
+*The mechanism, established before anything was changed.* Next.js emits a
+`<link rel="preload" as="image">` for every **eager** `<img>` and none for a `loading="lazy"` one.
+Read straight out of the prerendered HTML: `/kids` carried **8** image preloads (2 header logos plus
+6 content images), `/worship` 4, `/giving` 3. Every eager image is therefore a request the browser
+starts in parallel with the LCP image, on the same throttled connection.
+
+*What was actually being downloaded.* Measured with a browser `Accept` header
+(`image/avif,image/webp,*/*`), not assumed:
+
+| route | asset | rendered box | before | after |
+|---|---|---|---|---|
+| `/kids` | hero `IMG_9982` | `max-width: 500px` | **932,880 B** (2048×1365 upload) | 47,087 B @480 · 93,966 B @768 |
+| `/kids` | Family Room | 4:3 card | 417,690 B | 17,034 B |
+| `/kids` | Nursery Room | 4:3 card | 125,285 B | 9,522 B |
+| `/kids` | dedication photo | 540 px | 278,938 B | 133,530 B @1080 |
+| `/kids` | scripture panel | 600 px | 308,963 B | 63,444 B @768 |
+| `/worship` | featured cover | `min(100%, 220px)` | 107,492 B | 17,400 B @440 |
+| `/worship` | hero | `100vw` | 551,094 @1920 · 1,094,770 @2560 | 238,224 · 512,688 |
+| `/worship` | grid cover ×9 | ≥220 px cell | 128,128 B (600×600bb) | 16,721 @220 · 36,495 @320 |
+
+*Two root causes, both a single token.*
+
+1. **`q_auto:best` returns the source format.** On the `/kids` hero it holds JPEG where
+   `q_auto:good` returns WebP — 233 KB vs 130 KB at w_960 and 352 KB vs 182 KB at w_1280, same
+   picture. The house helper `src/lib/hero-image.js` already emits `f_auto,q_auto:good`; the routes
+   in trouble were exactly the ones that bypassed it.
+2. **`sizes` that over-ask.** `/worship`'s hero declared `(max-width: 1536px) 1920px, 2560px` for a
+   full-bleed image, with `quality={92}` — which the custom Cloudinary loader maps to `q_auto:best`.
+   At a 1440 px viewport that is a 551 KB request; at 2560, 1.07 MB. It is now `sizes="100vw"` and
+   `quality={85}`, which maps to `q_auto:good` — the same quality `/giving`'s hero has always shipped.
+
+*How it was fixed — one mechanism, not seven.* The existing house helper
+(`cldHeroSrc`/`cldSrcSet`/`cldImage`) that the correct routes already used, plus a new
+`artworkSrcSet` in `src/data/worshipCatalog.js` for Apple Music artwork, whose `WxHbb.jpg` URL
+segment is rewritten per width: `APPLE_COVER_WIDTHS = [220, 320, 480, 600]` and
+`APPLE_THUMB_WIDTHS = [96, 160]`. Every derivative was requested and confirmed **HTTP 200** before
+being referenced, so no candidate in any srcset can 404. Where an image may be either Apple or
+Cloudinary — the catalog grid, once the featured release goes live and joins it — one resolver,
+`coverSet(url, widths)`, picks whichever helper accepts the URL, because each returns `undefined`
+for the other's family.
+
+*One number worth naming, because it was read rather than assumed.* `sizes="220px"` on the featured
+cover is correct only because `.worship-featured-release__art` is `min(100%, 220px)` — and at ≥720 px
+`width: 100%` inside a `minmax(160px, 220px)` grid column, which still resolves to 220 px. Confirmed
+in the rule set, not inferred from the class name.
+
+*Verified on the wire.* `/kids` **8 → 5** image preloads, with the hero carrying `imageSrcSet` +
+`sizes` and the three content images now `loading="lazy"`; `/worship` all 9 covers carry a srcset and
+are lazy; `/giving`'s two decorative payment marks are lazy. `next build` exit 0, `tsc --noEmit` 0
+errors, `next lint` **0 errors and 54 `no-img-element` warnings — identical to HEAD**, established by
+linting a scratch worktree at `6b00a92` rather than by trusting the count; 71/71 stylesheets
+brace-balanced; class-set invariant unchanged at 3222; 0 runtime errors in the server log.
+
+*Deliberately not changed, and why.*
+
+- **The two `KidsFloatingPromo` cutouts stay `eager` and srcset-less.** Measured and decided, not
+  overlooked: `.kids-floating-promo` is `position: fixed`, at most 220 px wide, and both poses are
+  preloaded on purpose so the 4.8-second crossfade does not flash. The element is smaller than the
+  hero, so it is not the LCP candidate and its eagerness does not displace one.
+- **The 141 KB dead-CSS prune** (item 24) remains open.
+- **85 raw Cloudinary delivery URLs remain** across a further 24 files — `src/data/events.js` alone
+  holds 24, then `SBI`, `Visit`, `Groups`, `OurStory`, `Pastors`, `Easter` and the legacy
+  `src/pages/*` set. Each fetches the uploaded size. Named as the next unit: fixing them means
+  choosing a rendered box width per image, and this session measured only the two routes above.
+- **The LCP *number* is not claimed.** The verification browser did not connect, so no before/after
+  LCP measurement was possible. The preload counts and the byte figures above are measured; the
+  resulting LCP figure is not. Screenshot and screen-reader rows remain `VERIFICATION: UNAVAILABLE`.
+
+*The next lever, measured.* Every route preloads **10 woff2 faces totalling 143.8 KB** — all of
+Montserrat 300–900, Poppins 300–900, Inter 400–700 and Bebas 400, declared in `src/app/lib/fonts.ts`.
+Parsing family↔weight pairs out of the rule bodies shows four declared weights are never requested
+alongside their family: Montserrat 300 and 400, Poppins 900, Inter 500. Removing them from the
+declaration removes their files and their preloads. Not done here — it changes type rendering on
+every route and deserves its own measurement pass, since a weight that is only ever *inherited*
+(no explicit `font-weight` rule) would still be needed.
+
 
 
