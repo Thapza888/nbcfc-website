@@ -56,9 +56,11 @@ palette this document describes had two live teals and named one. The 15: seven 
 tints and borders from it with `color-mix`, and three use it as a gradient stop. Its role is narrow
 and **mode-bound** — it carries text on dark surfaces only. Three of the **five** consuming files
 scope it to dark (`html.dark .…` / `.dark .…` in `NewBelievers.css` and `Groups.css`) or swap it in
-light (`Events.css:38–39` → `--nbcfc-primary-dim`), which is the correct pattern; the fifth is
-`Hero.css`, whose two uses are gradient hairlines rather than text and are already counted in the
-gradient bucket above.
+light (`Events.css:38–39` → `--nbcfc-primary-dim`), which is the correct pattern; the remaining two
+are `Hero.css`, whose two uses are gradient hairlines rather than text and are already counted in the
+gradient bucket above, and `Giving.css`, which is the next paragraph. (An earlier draft called
+`Hero.css` "the fifth of five" — an ordinal that cannot be right when the two unscoped consumers are
+both in `Giving.css`, i.e. still to be described.)
 
 Two consumers do **not**, and they are a finding rather than a decision:
 `Giving.css:593` (`.giving__impact-report-link:hover`) and `Giving.css:729`
@@ -5387,9 +5389,12 @@ container. The hook was chosen over a second `matchMedia` and the reason is wort
 it is the difference between a gate and a flash — `useReducedMotion()` calls
 `initPrefersReducedMotion()` *before* its own `useState` reads the value, so it resolves synchronously
 on the first client render and there is no frame of animated state to correct afterwards. Under
-`reduce`, the mounted state is the resting state. The pose rotation's existing matchMedia check is
-left alone: it works, and it is reactive where the hook is not (its own source carries a
-`TODO` about that).
+`reduce`, the mounted state is the resting state. The pose rotation's existing `matchMedia` check is left alone because it works and this change is
+scoped to the blocker. **An earlier version of this sentence said it "is reactive where the hook is
+not", and that is backwards** — `web-a11y` caught it. The effect reads `mq.matches` **once** and
+registers no `change` listener, so it is not reactive either; and the `TODO` I cited lives in the
+*hook's* source and says the hook does not automatically update. Neither responds to a mid-session
+change, so the honest reason is "leave working code alone", not a reactivity claim.
 
 The pass confirmed the gate is now complete on this route: 19/19 `whileInView` call sites share the
 per-render `fadeIn`, the hero `scale` is gated, both `repeat: Infinity` floats are gated,
@@ -5440,18 +5445,41 @@ single-authored-outer-ring defect §28a removed. Inert today only because `SEASO
 silent regression; not changed, because the seasonal surface cannot be rendered this session.
 (5) `WeekOfPrayerSection.css:285` inverts `.res-prayer__card` to `column-reverse` at ≤680px, changing
 visual order against DOM order (SC 2.4.3) — byte-identical at `HEAD^`, the media panel holds no
-focusable content, and the practical impact is nil. (6) **A systemic no-JS visibility risk, pre-existing
-and now larger.** Every one of these motion gates has an `initial` state that is invisible, and the
-server cannot evaluate a media query — `useReducedMotion()` returns `null` there — so the HTML ships
+focusable content, and the practical impact is nil. (6) **A systemic no-JS visibility risk, pre-existing and now larger.** Most of these motion gates
+declare an `initial` state that is invisible, and the server cannot evaluate a media query —
+`useReducedMotion()` returns `null` there, which the library's own source says outright
+(`reduced-motion/state.mjs`: *"Returns `null` server-side"*) — so the HTML ships
 `style="opacity:0; transform: …"` and the element depends on hydration to become visible. Measured on
-the built routes: **4** such elements on `/` and **29** on `/kids` (the 19 reveals, the hero, both
-floats, and the promo). Item 28b's fix removed the *motion* under `reduce` — that part is verified —
-but a reduce-preference visitor still sees those elements pop in at hydration rather than arrive
-static, and with JavaScript unavailable they never appear. The pattern is house-wide and predates this
-branch (`WhatsHappening.jsx`, `PledgeSection.tsx`, `Sermons.jsx` all use it), so the fix is a
-site-wide decision — `initial={false}` plus CSS-driven entrances, or a `MotionConfig` — not a
-per-component edit, and it would change the motion language the whole site speaks. Named rather than
-patched.
+the built routes rather than counted by hand: **4** such elements on `/` and **29** on `/kids`.
+
+*The breakdown was wrong when first written, and it is the stated reason for not fixing this
+differently, so it is corrected rather than quietly narrowed.* The 29 are: **24 from `KidsPage`** — 4
+`.kids-section-header`, 10 classless motion wrappers, 1 `.kids-times-card`, 6 `.kids-safety-item`
+(the safety section is **one** call site rendered six times by `.map()`, not six call sites), 1
+`.kids-dedication-inner`, 2 `.kids-contact-split__panel` — plus **2** `KidsScriptureSplit` panels, the
+hero, the promo container and one promo pose. The first draft read *"the 19 reveals, the hero, both
+floats, and the promo"*, which sums to 23 and is wrong twice over: **the two floats declare no
+`initial` at all** and ship with no `style` attribute, so "every one of these motion gates" was false;
+and one of the 29 is a false positive for the phenomenon — the inactive promo pose ships
+`opacity:0; z-index:1` by design, as half of its crossfade, and does not change at hydration.
+
+Item 28b's fix removed the *motion* under `reduce` — that part is verified — but a reduce-preference
+visitor still sees these elements appear at hydration rather than arrive static, and with JavaScript
+unavailable they never appear. The pattern is house-wide and predates this branch
+(`WhatsHappening.jsx`, `PledgeSection.tsx`, `Sermons.jsx` all use it), so the fix is a site-wide
+decision — `initial={false}` plus CSS-driven entrances, or a `MotionConfig` — not a per-component
+edit, and it would change the motion language the whole site speaks. Named rather than patched.
+(7) **The pose crossfade's `transition` is ungated**, inert only because `active` cannot change under
+`reduce` — a future state change that bypasses the interval would fire an 0.85s crossfade. (8)
+**`Header.css`'s finite entrance animations** (`overlayIn`, `paletteIn`, `resultIn`, `drawerIn`,
+`drawerBrandIn`, `linkSlideIn`) have no reduce guard; the two blocks at `:2109`/`:2122` cover only the
+drawer brand and the logo shimmer. They are interaction-triggered rather than unconditional, but
+doctrine 23 is unmet for them. (9) **`.contact__spinner` gets `animation: none !important` under
+`reduce`**, which suppresses a loading indicator rather than replacing it with a static one — on a
+route `/kids` loads but does not render. (10) **`/week-of-prayer`'s three `autoPlay muted loop`
+decorative videos have no pause mechanism**, which arguably leaves SC 2.2.2 (Pause, Stop, Hide —
+Level A) unmet; `tabIndex={-1}` and `aria-hidden` address focus, not motion. Findings 7–10 are all
+outside the changed set and none of them is a claim about this unit.
 
 **f. The one measurement to take when the browser returns.** The whole two-channel fix rests on
 `outline-style: auto` painting a page-adaptive ring. That is the pre-item-25 platform behaviour and
