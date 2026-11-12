@@ -1639,21 +1639,11 @@ html {
   color: #ffffff;
 }
 
-.status-today {
-  animation: statusPulse 1.8s ease-in-out infinite;
-}
-
-@keyframes statusPulse {
-
-  0%,
-  100% {
-    box-shadow: 0 0 0 0 rgba(90, 160, 146, 0.4);
-  }
-
-  50% {
-    box-shadow: 0 0 0 5px rgba(90, 160, 146, 0);
-  }
-}
+/* `.status-today` and its `statusPulse` keyframes were removed: the class
+   matches no element — it has zero JSX references across the repo (verified by
+   grep over every non-CSS file type), so the rule and its infinite animation
+   shipped as dead bytes. Deleted rather than guarded: a guard on dead CSS is
+   coverage that does not exist. */
 
 /* ─── Register button: flex with icon ───────────────────── */
 .timeline-btn {
@@ -2150,27 +2140,8 @@ html {
   display: block;
 }
 
-.location-card__pin {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  color: var(--nbcfc-primary-text);
-  filter: drop-shadow(0 2px 8px rgba(69, 135, 135, 0.5));
-  animation: pinBounce 2.5s ease-in-out infinite;
-}
-
-@keyframes pinBounce {
-
-  0%,
-  100% {
-    transform: translate(-50%, -50%);
-  }
-
-  50% {
-    transform: translate(-50%, calc(-50% - 5px));
-  }
-}
+/* `.location-card__pin` and its `pinBounce` keyframes were removed: zero JSX
+   references anywhere in the repo. Same reason as `.status-today` above. */
 
 .location-card__body {
   padding: var(--gt-space-md) var(--gt-space-lg) var(--gt-space-lg);
@@ -5918,15 +5889,15 @@ html {
     .hero-scroll-hint         reachable   reduce=none, no-pref=scrollPulse 2s
     …__dot::after (active)    >=1440px    reduce=none, no-pref=navDotPulse 2s
                                           (its rule lives in @media (min-width:1440px))
-    .status-today             ORPHAN      matches no element — 0 JSX references
-    .location-card__pin       ORPHAN      matches no element — 0 JSX references
 
-  Each reachable one is decoration and simply stops moving; the end state of
-  every one is its visible state, so nothing is hidden and no layout changes.
-  The last two are dead rules emitted into the built CSS. They are left in the
-  guard on purpose, so a later revision that renders them is covered rather than
-  silently unguarded — but they are not coverage, and they are reported as the
-  orphan rules they are, not counted as animations this fix protects.
+  Each is decoration and simply stops moving; the end state of every one is its
+  visible state, so nothing is hidden and no layout changes.
+
+  `.status-today` and `.location-card__pin` were listed here in an earlier
+  revision as orphans left guarded "so a later revision that renders them is
+  covered". That is the exact pattern this document forbids — a guard on dead CSS
+  is coverage that does not exist — so both rules and their keyframes are now
+  deleted, and the guard names only selectors that can run.
 
   One-shot entrance animations (heroContentSlideUp, heroFadeUp, heroBgReveal,
   accentBarFadeIn) are deliberately NOT disabled — they run once, well under five
@@ -5939,8 +5910,6 @@ html {
   }
 
   .hero-scroll-hint,
-  .status-today,
-  .location-card__pin,
   .growth-track-timeline-nav__link--active .growth-track-timeline-nav__dot::after {
     animation: none !important;
   }

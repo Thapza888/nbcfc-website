@@ -1349,18 +1349,8 @@
   box-shadow: var(--lego-shadow-lg);
 }
 
-.kids-faq-trigger {
-  width: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 20px 24px;
-  background: none;
-  border: none;
-  cursor: pointer;
-  text-align: left;
-}
-
+/* `.kids-faq-trigger` was removed: zero JSX references across the repo — the whole
+   `.kids-faq-*` block below is referenced by nothing. Deleted, not guarded. */
 .kids-faq-question {
   font-size: 16px;
   font-weight: 700;

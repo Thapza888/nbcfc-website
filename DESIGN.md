@@ -636,7 +636,9 @@ Light mode shadows reduce alpha by half.
 7. **Don't** ship a wiped pledges count anywhere public (e.g., "× pledges from × families"). Consequence: a sparse barometer in week one reads as failed-the-launched-not-the-project.
 8. **Don't** add a third display face without a named job for it. The repo already loads Bebas_Neue and Inter unused. One exception was on record: `Playfair Display` 600, loaded for the homepage service-times strip because the hero's poster face (`WelcomeChristmas`) cannot be served (§10.1). **That exception is closed.** The poster is retired, the strip is back in Montserrat, and the face was deleted from `fonts.ts` rather than left in the root class with no rule pointing at it. There are no open exceptions.
 9. **Don't** set seasonal text in `--nbcfc-primary-dim` on the hero wall — it measures **3.68:1** against `--seasonal-wall-1`, below the 4.5:1 AA floor. The retired ramp's base stop `#D3BDA6` was worse (oxblood 4.22:1, teal 3.15:1). Per §10.4 no text sits on the wall at all; the plate carries it.
-10. **Don't** ship a self-starting, infinite animation without a `@media (prefers-reduced-motion: reduce)` counter-rule on the same selector — WCAG 2.2 SC 2.2.2. It is checkable rather than a judgement: every `animation: … infinite` declaration in `src/` must be matched by its selector inside a reduced-motion block; one-shot entrance animations are out of scope because they do not loop. All 51 such declarations across 19 stylesheets carry one, and a selector that is provably unreachable is **deleted, not guarded** — a guard on dead CSS is coverage that does not exist. Consequence: looping motion a user cannot stop, which is the thing 2.2.2 forbids.
+10. **Don't** ship a self-starting, infinite animation without a `@media (prefers-reduced-motion: reduce)` counter-rule on the same selector — WCAG 2.2 SC 2.2.2. It is checkable rather than a judgement: every `animation: … infinite` declaration in a **shipping** stylesheet must be matched by its selector inside a reduced-motion block; one-shot entrance animations are out of scope because they do not loop. **43 such declarations across 18 stylesheets** ship, and every one carries a counter-rule — verified by parsing the rule set, not by grep. A selector that is provably unreachable is **deleted, not guarded**: a guard on dead CSS is coverage that does not exist. Consequence: looping motion a user cannot stop, which is the thing 2.2.2 forbids.
+
+    **The carve-out, measured rather than assumed.** A further **5** infinite declarations sit in `WorshipShowcase.css`, a stylesheet that **does not ship** — none of its 47 unique classes appears in any CSS file `next build` emits, because nothing imports the module. Those 5 cannot animate and are outside 2.2.2 entirely. They are left in place rather than deleted because removing a whole component is a content decision, not a hygiene sweep; see §13.12 item 24, which records all **six** unimported stylesheets found the same way (`Card`, `Connect`, `Dropdown`, `Modal`, `Experience`, `WorshipShowcase`) and the **141 KB** of rule text whose classes no markup can match.
 
 ---
 
@@ -4735,5 +4737,61 @@ census. The 59 selectors were re-derived statically from the rule set and their 
 tokens hold the same value, so **no rendered control can differ** — but that is reasoning, not a
 measurement, and it is recorded as reasoning. If a later round re-runs the census, it is re-running it
 to confirm a prediction, not to discover an unknown.
+
+**24. The orphan rules were deleted, and measuring them exposed a much larger legacy layer.**
+
+Item 23 moved the radius register. This entry removes the rules that register kept counting, and — in
+the act of checking them — found that the orphan problem is an order of magnitude bigger than the
+handful of selectors any earlier round had named.
+
+**What changed in the tree.** Five rules whose selectors match **no element** were deleted rather
+than guarded, together with the three keyframes only they used:
+
+| deleted | file | evidence |
+|---|---|---|
+| `.status-today` + `statusPulse` | `NextSteps.css` | 0 JSX/TSX references, repo-wide |
+| `.location-card__pin` + `pinBounce` | `NextSteps.css` | 0 references |
+| `.worship-modern-hero-icon` + `worship-pulse` | `WorshipModern.css` | 0 references |
+| `.kids-faq-trigger` | `Kids.css` | 0 references — the whole `.kids-faq-*` block is unreferenced |
+| `.heartbeat-conference__modal-close` | `HeartbeatConferencePromo.css` | modal is live, but renders no close button |
+
+Two of these (`.status-today`, `.location-card__pin`) had been **deliberately left guarded** in an
+earlier round, with the reasoning written into the file: *"left in the guard on purpose, so a later
+revision that renders them is covered rather than silently unguarded — but they are not
+coverage."* That is the pattern rule §7 #10 forbids. Forward-defence is not a substitute for a live
+repair when the repair is free, and it is what let the count read as though the file were fully
+covered. They are deleted now, and the guard names only selectors that can run. Net: that file's
+infinite-animation count falls **6 → 4**, and the repo's **51 → 48**.
+
+**What the measurement then found, which is the part that matters.** Checking those five rules meant
+answering "does any element carry this class?" mechanically across all 71 stylesheets. The answer:
+
+- **141.2 KB of rule text — 16.3% of all CSS in `src/` — sits in rules whose every class selector has
+  zero references** in any non-CSS file. The largest single offenders are `PromoConference.css`
+  (189 of 230 rules, 35 KB), the global `nbcfc.scss` (138 of 194 rules, **21 KB — this file ships on
+  every route**), `NextSteps.css` (111 of 604), `Worship.css` (79 of 91 — a stale stylesheet still
+  imported by `Worship.jsx`) and `HeartbeatConferencePromo.css` (41 of 114).
+- **Six stylesheets ship nothing at all**, because no module imports them. Measured against the build
+  rather than by reading imports: for each stylesheet, take the classes *unique* to it and ask whether
+  any appears in any CSS file `next build` emits. Zero of them do, for `Card.css`, `Connect.css`,
+  `Experience.css`, `Dropdown.css`, `Modal.css` and `WorshipShowcase.css`.
+
+**Why the test is safe rather than plausible.** A class name can only reach the DOM as a literal in
+the source, a template literal, a `classList` call, or inline HTML. All four were enumerated before
+any rule was deleted: `classList` is used exactly four times (`dark`, `light`, `drawer-open`,
+`scrolled-to` — all string literals, all found); `dangerouslySetInnerHTML` carries JSON-LD and one
+inline `<style>` block, never a class; CSS-modules reach elements through `styles.<name>`, which the
+search sees. Nine template-literal class constructions exist (`lego-btn--${size}` and eight like it)
+and every class they can produce was pre-marked live. **The test is deliberately conservative: it
+treats a class as live if the name appears anywhere, including the QC `*.md` checklists, so the 141
+KB is a floor and not an estimate.**
+
+**What was *not* done, and why it is a separate unit.** The 141 KB is not deleted here. It is a
+mechanical change but a large one, and this session could not open a browser — so a diff that size
+cannot carry the screenshot row G3 requires, and shipping it on reasoning alone is the failure mode
+this section exists to prevent. It belongs on its own branch, with a rendered before/after DOM class
+census as its evidence, and it is recorded here so the next round starts from the measurement instead
+of rediscovering it. What *was* done is the five-rule subset that needs no rendered check, because
+each deleted selector provably matches nothing.
 
 

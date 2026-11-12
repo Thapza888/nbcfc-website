@@ -85,11 +85,9 @@
   color: #ffffff;
 }
 
-.worship-modern-hero-icon {
-  color: var(--worship-accent);
-  animation: worship-pulse 2s ease-in-out infinite;
-}
-
+/* `.worship-modern-hero-icon` was removed: zero JSX references across the repo,
+   so it matched no element and shipped a dead rule plus a dead infinite
+   animation. Deleted, not guarded. */
 .worship-modern-hero-title {
   font-size: clamp(2rem, 6vw, 3.5rem);
   font-weight: 800;
@@ -107,11 +105,7 @@
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
 }
 
-@keyframes worship-pulse {
-  0%, 100% { transform: scale(1); opacity: 1; }
-  50% { transform: scale(1.1); opacity: 0.8; }
-}
-
+/* `worship-pulse` keyframes removed with the orphan rule above; nothing else used it. */
 /* Featured new release — compact strip between hero and catalog */
 .worship-featured-release {
   margin: 0 0 clamp(2.5rem, 5vw, 3.5rem);
@@ -1343,21 +1337,19 @@
 }
 
 /*
-  Both `animation: … infinite` declarations in this file now have a counter-rule,
-  so the file is uniformly guarded — the invariant this sweep is trying to hold.
+  The one remaining `animation: … infinite` declaration in this file has a
+  counter-rule, so the file is uniformly guarded.
 
-  Be precise about what that buys, though: neither selector can animate today.
-  `.worship-modern-hero-icon` matches **no element in the tree** — it is an orphan
-  rule, emitted into the built CSS with zero JSX references (verified across every
-  file type). `.worship-catalog-skeleton` is referenced, but only from the
-  `if (!tracks.length)` loading branch of WorshipFilterGrid, and `tracks` is
-  non-empty on first paint (9 album cards render immediately), so that branch
-  does not fire. So this is forward-defence, not a live repair, and it is recorded
-  as such rather than counted as two animations protected. The orphan rule is
-  reported alongside the others of its kind.
+  Be precise about what that buys: `.worship-catalog-skeleton` is referenced, but
+  only from the `if (!tracks.length)` loading branch of WorshipFilterGrid, and
+  `tracks` is non-empty on first paint (9 album cards render immediately), so the
+  branch does not fire and the animation does not run in practice. This is
+  forward-defence, recorded as such rather than counted as an animation protected.
+
+  The file's other infinite animation was `.worship-modern-hero-icon`, an orphan
+  rule with zero JSX references; it has been **deleted**, not guarded.
 */
 @media (prefers-reduced-motion: reduce) {
-  .worship-modern-hero-icon,
   .worship-catalog-skeleton {
     animation: none !important;
   }
