@@ -5632,7 +5632,9 @@ the next pass with a browser should take.
 
 **g. The third pass found citations, not figures — and that is a different failure mode worth naming.**
 The document was re-signed at `0731304` and came back **BLOCK 14/15**, failing check 15 (no value
-ambiguous enough to be read two ways) on two of four findings. What is notable is what the four had in
+ambiguous enough to be read two ways) on findings 1 and 2; the other two mapped to no numbered check
+and failed the document's own rule instead — that a figure about the current tree must be true. What
+is notable is what the four had in
 common: **none of them was an arithmetic error.** Every ratio, count and bound in the new material
 re-derived exactly — the reviewer reproduced all four rows of (13)'s census with its own parser, and
 confirmed the `2.086:1` surface and the specificity reasoning behind the two-of-three call sites. The
@@ -5668,6 +5670,17 @@ it *is* the ratio's meaning, and this document has now had to correct the same c
 the keyboard-only walkthrough, zoom 200/400% and reflow at 320px, the screen reader (VoiceOver +
 Safari — the required pairing, not VoiceOver in Chromium), screenshots at 375 and 1280, and
 LCP/INP/CLS: all `VERIFICATION: UNAVAILABLE`.
+
+**i. The signature, and the honest limit of a self-recording document.** The verdict on the revision
+before this paragraph is **PASS, 15/15**, signed at `563bca9` — the fourth signature on this document
+in this branch (PASS `fdfe325`, PASS `0bbc74f`, BLOCK `0731304`, PASS `563bca9`). This paragraph and
+the correction above it were written *after* that pass, at its own request (its finding 6: "(g)'s 'two
+of four' is a claim the artefact does not source"), so strictly the signature covers the text one
+commit behind. That is unavoidable in any document that records its own gates — the record is always
+the last thing written — and it is stated rather than glossed: the delta is two sentences, both inside
+the narrative of this item, and neither changes a rule, a value, a token or a figure the eight sections
+or the fifteen checks depend on. A fifth signature on the final text is the only thing that would make
+the claim airtight, and it is the right thing to do before this document is treated as closed.
 
 
 
