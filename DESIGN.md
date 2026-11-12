@@ -4594,6 +4594,20 @@ fixed only elsewhere.* So rule 6 is amended with its third clause below, and one
 recorded: **a fix that names its locations by description ("both places") cannot be checked, only
 believed.** Name the locations, or the count of them, or both.
 
+**Round 10's verdict was PASS — and it caught one overclaim outside this document.** Every finding
+above verified against the tree, and the reviewer re-derived the whole register independently. It also
+named the closest surviving instance of the axis so it would not be buried: item 22's own list at
+`**the 88/99 rings**` states the figure with no unit. That is a figure-*label* inside an enumeration
+rather than a unit-free count assertion, and no sentence contradicts it, so it does not meet the
+BLOCK bar — left as written, recorded here. The overclaim was in the *commit message* for this round:
+"Every numeric offset in this record is now anchored on text, not on a line count that rots." That is
+false as a blanket. It is true of the two pointers this round converted, which is exactly what the
+paragraph above claims and no more; four other phrases in items 21–22 do cite offsets or counts that
+are *true* but are not text anchors ("two thousand lines below it", "twelve lines below the bullet", "25 lines
+earlier", "two paragraphs above"). A commit message cannot be edited once pushed, and a blanket claim
+that does not survive contact with its own file is the defect this record exists to catch — so it is
+corrected here, in the artifact that persists, with the scope stated precisely.
+
 **Method, for re-running.** Selectors that *are* controls are matched by exact
 selector text, never by line number — every hand-edit in this revision was preceded by
 a line-number-targeted attempt that landed in the wrong block after an earlier insert
