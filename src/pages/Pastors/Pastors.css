@@ -345,7 +345,9 @@
 .pastor-social-row a {
   width: 34px;
   height: 34px;
-  border-radius: 9px;
+  /* Square, icon-only (lucide glyphs, `aria-label` carries the name) and ≤72px —
+     a circular icon button by §5 rule 2, so `50%`, not a radius of its own. */
+  border-radius: 50%;
   display: grid;
   place-items: center;
   color: var(--nbcfc-on-primary);

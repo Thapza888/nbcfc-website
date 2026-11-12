@@ -367,16 +367,37 @@ scope; setting one would change nothing.
    **longer axis is ≤ 72px**. That is a circular icon button, and it is declared
    `50%`, never `999px`.
 3. Out of scope, judged on their own terms: **text inputs, textareas and selects**
-   take `--radius-input`; **brand marks** (`.header__logo`, `.drawer__brand`);
-   **navigation links with no fill or border** (`.header__nav-link`,
-   `.header__nav-trigger`, `.header__mega-item`); and **containers, badges,
-   eyebrows, labels, rails, progress tracks, scrollbar thumbs and child icon
-   holders**, which keep `--radius-pill` or a value of their own.
+   take `--radius-input`; **brand marks** (`.header__logo`, `.drawer__brand`); and
+   **containers, badges, eyebrows, labels, rails, progress tracks, scrollbar thumbs
+   and child icon holders**, which keep `--radius-pill` or a value of their own.
 
 The test is the element and its painted box, **never the class name**. Several
 `__cta` rules are `<div>` containers with 4rem of padding, and several `-card`
 rules are not cards. A declared `50%` on a box that is not square renders an
 **ellipse** — that is not a circle, and it is a defect, not an exemption.
+
+**"Paints a corner" is measured across every state, not just at rest.** A control
+that has no fill until you hover it still has a corner, and that corner still has a
+radius. `.header__nav-link` (8px), `.header__mega-item` (10px) and
+`.events__calendar-dropdown-menu a` (8px) each carried a shape the ladder does not
+have and each was invisible to an at-rest reading — the nav and mega items paint only
+on `:hover`, the menuitem only inside an opened menu. All three are controls and are
+now on the token. This is also why an earlier draft's "navigation links with no fill
+or border" exemption was wrong: those links **do** paint a corner, on hover.
+
+**Two things that look like violations and are not.** They are different, and
+conflating them was an error in an earlier draft of this section.
+
+- `.sbi__video-facade` **paints a corner** (its own `background: var(--sbi-dark)`), so
+  it is a control by this rule — and its radius cannot be seen, because it is
+  `position: absolute; inset: 0` inside `.sbi__video-frame`, which is `overflow: hidden`
+  at 16px. The rounding the visitor sees belongs to the frame. It is a **measured
+  exception**, reported as a flag and explained, not silently excluded.
+- `.series-landing__media` **paints no corner of its own** — no background, no border;
+  the artwork is a child `<img>`. The corner the visitor sees is
+  `.series-landing__card`'s (24px, `overflow: hidden`), verified by measuring that the
+  element's top corners are coincident with the card's. It is therefore **out of scope
+  by the predicate**, not an exception to it.
 
 **Divergences against this ladder, as measured.** The ladder is the contract; these
 are the places the repo does not yet meet it. They are stated here, at the ladder,
@@ -2821,7 +2842,7 @@ already exist elsewhere in this document, not by redesigning anything.
 | 7 | Body measure stated in `ch` | PASS | §3: 60ch / 66ch. §13.4's hero subtitle measure is stated in rem (40rem) and measured 640px in §13.9 and live |
 | 8 | Every §4 component has a state row set | PASS | §4's four components each carry `state → tokens → behaviour → ARIA → test`. §13 introduces no component — a class shell over the pages' own CTAs (§13.8) — so no new row set is due |
 | 9 | Spacing derives from one stated base unit | PASS | §5: 4px |
-| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / card 16 / modal 16 / pill 999 (containers and progress tracks only — no `--radius-rail`, a zero-consumer token, removed). Control rule asserted live over **944 controls across 40 routes × {375,1280}**, force-revealing first so `whileInView` elements are not missed: **6 flags** — two parent-clipped false positives (`.sbi__video-facade`, `.series-landing__media`) at each width, plus the `/survey` orphan at each width. The census cannot see **inline `style` attributes** or elements that have not yet been revealed; both gaps are named in §13.12 item 16, and click-mounted controls (drawer, search palette, prayer modal, `.res-player__yt`) are covered by a static rule scan instead. §5 carries the input and card divergences at the ladder itself. §13.12 |
+| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / card 16 / modal 16 / pill 999 (containers and progress tracks only — no `--radius-rail`, a zero-consumer token, removed). Control rule asserted live over **943 controls across 40 routes × {375,1280}**, force-revealing `whileInView` content and traversing tabs and popovers: **4 flags** — `.sbi__video-facade`, a control whose corner is clipped by its parent and so cannot paint (measured, explained, not silently excluded) at each width, plus the `/survey` orphan at each width. Coverage is bounded by construction: the census sees only controls **mounted and painted when it measures**, so inline `style` attributes and anything that mounts on a click (drawer, search palette, prayer modal, `.res-player__yt`, the events calendar menu) are outside it and are covered by the rule-level scans in §13.12 item 16 instead. §5 carries the input and card divergences at the ladder itself. §13.12 |
 | 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
 | 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4, all authored. §13.4's two text-shadows are authored strings |
 | 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items |
@@ -2973,7 +2994,7 @@ parsed directly; image and font bytes fetched from the origin.
 | 7 | Body measure stated in `ch` | PASS | §3: 60ch / 66ch. §13.4's hero measure is in rem (40rem) and resolves live to `max-width: 640px` on `.page-hero__subtitle` |
 | 8 | Every §4 component has a state row set | PASS | §4's four declared components — Button, PledgeConsole, PledgeForm, AdminPanel — each carry `state → tokens → behaviour → ARIA → test`. §13 introduces no component: a class shell over the pages' own CTAs (§13.8). Scoped to §4's own set, as in round 1 |
 | 9 | Spacing derives from one stated base unit | PASS | §5: 4px; 9 steps, 4px → 96px |
-| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / card 16 / modal 16 / pill 999 (containers and progress tracks only — no `--radius-rail`, a zero-consumer token, removed). Control rule asserted live over **944 controls across 40 routes × {375,1280}**, force-revealing first so `whileInView` elements are not missed: **6 flags** — two parent-clipped false positives (`.sbi__video-facade`, `.series-landing__media`) at each width, plus the `/survey` orphan at each width. The census cannot see **inline `style` attributes** or elements that have not yet been revealed; both gaps are named in §13.12 item 16, and click-mounted controls (drawer, search palette, prayer modal, `.res-player__yt`) are covered by a static rule scan instead. §5 carries the input and card divergences at the ladder itself. §13.12 |
+| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / card 16 / modal 16 / pill 999 (containers and progress tracks only — no `--radius-rail`, a zero-consumer token, removed). Control rule asserted live over **943 controls across 40 routes × {375,1280}**, force-revealing `whileInView` content and traversing tabs and popovers: **4 flags** — `.sbi__video-facade`, a control whose corner is clipped by its parent and so cannot paint (measured, explained, not silently excluded) at each width, plus the `/survey` orphan at each width. Coverage is bounded by construction: the census sees only controls **mounted and painted when it measures**, so inline `style` attributes and anything that mounts on a click (drawer, search palette, prayer modal, `.res-player__yt`, the events calendar menu) are outside it and are covered by the rule-level scans in §13.12 item 16 instead. §5 carries the input and card divergences at the ladder itself. §13.12 |
 | 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
 | 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4 all authored strings. §13.4's two text-shadows are authored strings, recorded in §13.4 and declared as a carve-out in the block's own comment |
 | 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items, every Don't naming its consequence |
@@ -3159,7 +3180,7 @@ stack; hero palette **15** `--hero-*` tokens, declared once
 | 7 | Body measure stated in `ch` | PASS | §3: 60ch / 66ch. §13.4's hero measure is 40rem, resolving live to `max-width: 640px` on `.page-hero__subtitle` |
 | 8 | Every §4 component has a state row set | PASS | §4's four declared components each carry all five fields; §13 introduces none |
 | 9 | Spacing derives from one stated base unit | PASS | §5: 4px; 9 steps, 4px → 96px |
-| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / card 16 / modal 16 / pill 999 (containers and progress tracks only — no `--radius-rail`, a zero-consumer token, removed). Control rule asserted live over **944 controls across 40 routes × {375,1280}**, force-revealing first so `whileInView` elements are not missed: **6 flags** — two parent-clipped false positives (`.sbi__video-facade`, `.series-landing__media`) at each width, plus the `/survey` orphan at each width. The census cannot see **inline `style` attributes** or elements that have not yet been revealed; both gaps are named in §13.12 item 16, and click-mounted controls (drawer, search palette, prayer modal, `.res-player__yt`) are covered by a static rule scan instead. §5 carries the input and card divergences at the ladder itself. §13.12 |
+| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / card 16 / modal 16 / pill 999 (containers and progress tracks only — no `--radius-rail`, a zero-consumer token, removed). Control rule asserted live over **943 controls across 40 routes × {375,1280}**, force-revealing `whileInView` content and traversing tabs and popovers: **4 flags** — `.sbi__video-facade`, a control whose corner is clipped by its parent and so cannot paint (measured, explained, not silently excluded) at each width, plus the `/survey` orphan at each width. Coverage is bounded by construction: the census sees only controls **mounted and painted when it measures**, so inline `style` attributes and anything that mounts on a click (drawer, search palette, prayer modal, `.res-player__yt`, the events calendar menu) are outside it and are covered by the rule-level scans in §13.12 item 16 instead. §5 carries the input and card divergences at the ladder itself. §13.12 |
 | 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
 | 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4 all authored strings; §13.4's two `text-shadow`s are authored strings |
 | 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items |
@@ -3304,7 +3325,7 @@ the five hero roots (`:72–76`). State row sets: §4's four components each car
 | 7 | Body measure stated in `ch` | PASS | §3: 60ch / 66ch; §13.4's 40rem resolves live to `max-width: 640px` |
 | 8 | Every §4 component has a state row set | PASS | §4's four declared components each carry all five fields; §13 adds none |
 | 9 | Spacing derives from one stated base unit | PASS | §5: 4px; 9 steps, 4px → 96px |
-| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / card 16 / modal 16 / pill 999 (containers and progress tracks only — no `--radius-rail`, a zero-consumer token, removed). Control rule asserted live over **944 controls across 40 routes × {375,1280}**, force-revealing first so `whileInView` elements are not missed: **6 flags** — two parent-clipped false positives (`.sbi__video-facade`, `.series-landing__media`) at each width, plus the `/survey` orphan at each width. The census cannot see **inline `style` attributes** or elements that have not yet been revealed; both gaps are named in §13.12 item 16, and click-mounted controls (drawer, search palette, prayer modal, `.res-player__yt`) are covered by a static rule scan instead. §5 carries the input and card divergences at the ladder itself. §13.12 |
+| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / card 16 / modal 16 / pill 999 (containers and progress tracks only — no `--radius-rail`, a zero-consumer token, removed). Control rule asserted live over **943 controls across 40 routes × {375,1280}**, force-revealing `whileInView` content and traversing tabs and popovers: **4 flags** — `.sbi__video-facade`, a control whose corner is clipped by its parent and so cannot paint (measured, explained, not silently excluded) at each width, plus the `/survey` orphan at each width. Coverage is bounded by construction: the census sees only controls **mounted and painted when it measures**, so inline `style` attributes and anything that mounts on a click (drawer, search palette, prayer modal, `.res-player__yt`, the events calendar menu) are outside it and are covered by the rule-level scans in §13.12 item 16 instead. §5 carries the input and card divergences at the ladder itself. §13.12 |
 | 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
 | 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4 all authored strings; §13.4's two `text-shadow`s authored |
 | 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items |
@@ -3554,7 +3575,7 @@ wrong and are corrected in item 14.)
 
 **3. The revision.** `--radius-control: 16px` added to `variables.css`, and every
 control rule repointed to it so one value has one owner — rather than hundreds of local
-re-declarations left dead beside a token (the CSS now carries **212** `var(--radius-control)`
+re-declarations left dead beside a token (the CSS now carries **217** `var(--radius-control)`
 declarations). `--radius-pill` survives for containers, badges and progress tracks only
 and is now used by no control. The testable rule is stated in §5.
 
@@ -3628,13 +3649,14 @@ control nobody can see must not be focusable, and that is verified below.
   built-in browser at its 1000×700 viewport over 14 routes: 217 controls, **0 violations**.
   That 36-route list was **not** every route, and the census could not see inline
   styling or pre-reveal motion elements — item 16 corrects both.
-- **The two flags were both parent-clipped, and neither is a defect.** `.sbi__video-facade`
+- **The one flag was a control whose corner cannot paint, and it is not a defect.** `.sbi__video-facade`
   is a full-bleed click target (`position: absolute; inset: 0`) inside `.sbi__video-frame`,
   which is 16px with `overflow: hidden`. The rounding the visitor sees belongs to the
   frame and clips this element, so a radius on it would be invisible. A check that reads
-  only the element's own computed value cannot see the parent's clip. This class has a
-  second member, `.series-landing__media` (measured in item 16). Named here rather than
-  fixed, and explained in the rule itself.
+  only the element's own computed value cannot see the parent's clip. Named here rather
+  than fixed, and explained in the rule itself. An earlier draft named
+  `.series-landing__media` as a second member of this class; it is not one — it paints no
+  corner of its own, so it is out of scope by the predicate, not an exception to it (item 16).
 - **Occlusion at rest: 0 controls covered, on all 26 routes at 375px.** Under scroll
   the tab is still a fixed overlay and the honest number is not zero: at 1400px of
   scroll it touches `latest-sermon-card__media` on `/` (2%), `visit__expect-card--action`
@@ -3676,8 +3698,10 @@ Scroll-reveal is what was done. And `.website-feedback-fab__input` / `__textarea
 declare `8px` against `--radius-input: 4px` — a real divergence from §5, left alone
 because the direction was controls, and offered as a one-line fix.
 
-**12. `/survey` is an orphan whose styling never existed.** It is not in the 886 and it
-is not in the sitemap; nothing links to it. Every class on it is a Tailwind utility and
+**12. `/survey` is an orphan whose styling never existed.** It is not in the sitemap and
+nothing links to it. It was also outside the earlier 36-route list, so it contributed
+nothing to those numbers; the corrected census measures it, and its submit button is one
+of the four flags. Every class on it is a Tailwind utility and
 `/survey` renders **no utility rules at all**, so it is raw UA chrome end to end:
 the submit button computes to **58×21, `border-radius: 0px`, `background: rgb(239, 239,
 239)`, `padding: 1px 6px`, Arial** — a default browser button. 58×21 also fails WCAG
@@ -3720,8 +3744,9 @@ than argued.
 
 The substantive one: **`.res-player__yt` was still `999px`.** It is a labelled `<a>` with a fill,
 a border and `padding: 0.55rem 1.1rem` — unambiguously a control — and it is the *Watch on
-YouTube* link that mounts only after `.res-player__facade` is clicked on `/resources`. The 886-instance
-sweep is a census of controls **resident at first paint**, so an element that does not exist until a
+YouTube* link that mounts only after `.res-player__facade` is clicked on `/resources`. The
+sweep as it then stood (**886 instances, at-rest, 36 routes**) is a census of controls
+**resident at first paint**, so an element that does not exist until a
 click is invisible to it, and my static pass had missed it because its class name contains no token
 from my `btn|button|cta|trigger|tab|pill|chip` filter list. Both the element and the filter were the
 bug. `.res-player__yt` is now `var(--radius-control)`. Re-ran the static scans two other ways — every
@@ -3811,23 +3836,31 @@ of them. The census now **force-reveals first** — scroll the whole document, l
 fire (`once: true` keeps them), scroll back — and skips only `display: none` /
 `visibility: hidden`. Mid-reveal elements are counted and reported rather than dropped.
 
-**What the corrected census says.** **40 routes × {375, 1280} = 944 control instances,
-6 flags**: two parent-clipped false positives at each width, and the `/survey` orphan at each
-width. Every route in `src/app` is in the 40 except `/admin` and `/admin/pledge` (auth-gated)
-and the two `[id]` routes (no fixture id) — all three excluded explicitly, not by omission.
-The route list also gained four routes the earlier run never visited:
+**What the corrected census said, and how it changed again in the next round.** At the end of
+this round it stood at **40 routes × {375, 1280} = 944 control instances, 6 flags** — two
+"parent-clipped false positives" at each width and the `/survey` orphan at each width. Round 4
+(item 17) then removed one of those flag classes by tightening the predicate, added five
+controls this round had not reached, and found that one batch of this census had been run at a
+single width while the total was quoted as two. **The final figures are in item 17: 943
+instances, 4 flags.** Every route in `src/app` is in the 40 except `/admin` and `/admin/pledge`
+(auth-gated) and the two `[id]` routes (no fixture id) — excluded explicitly, not by omission.
+The route list also gained four routes the very first run never visited:
 `/giving/cancel`, `/giving/return`, `/resources/series/the-key-to-a-victorious-life` and
-`/admin/login`. **The earlier "ever app route is in the 36" claim was false** — it was 36 of
-44, with `/survey` conceded as excluded in the next item.
+`/admin/login`. **The earlier "every app route is in the 36" claim was false** — it was 36 of
+44.
 
-**The second parent-clipped false positive.** `/resources/series/the-key-to-a-victorious-life`
-has `.series-landing__media`, a labelled `<a>` at `border-radius: 0`, which the census flags.
-It is flush inside `.series-landing__card` (24px, `overflow: hidden`) and measured live its
-corners **coincide with the card's** — at 375px both top corners, at 1280px the top-left —
-so the visible rounding is the card's and clips this element. Its interior edges are square by
-design in a flush card layout; giving it a radius would round edges the design means to be
-straight. Documented, not "fixed". This is the same structural class as `.sbi__video-facade`,
-established in item 9.
+**One of those six flags was a misclassification, and it is worth the correction.**
+`/resources/series/the-key-to-a-victorious-life` has `.series-landing__media`, a labelled `<a>`
+which this round called a second member of the parent-clipped class alongside
+`.sbi__video-facade`. It is not. `.series-landing__media` has **no background and no border of
+its own** — the artwork is a child `<img>` — so it paints no corner and is **out of scope by the
+predicate**, not an exception to the rule. What they share is only that a rounded ancestor clips
+them; what separates them is that the facade *does* paint a corner and therefore *is* a control
+whose radius is invisible. Collapsing the two was the error. The geometric measurement stands
+either way — flush inside `.series-landing__card` (24px, `overflow: hidden`), its corners
+coincide with the card's, both top corners at 375px and the top-left at 1280px. Its interior
+edges are square by design in a flush card layout; giving it a radius would round edges the
+design means to be straight.
 
 **Two counts corrected in §5.** The input register said `8px` ×4; the measurable truth depends
 on the unit — **3 rules / 6 field selectors**. And the card register listed four values as
@@ -3841,6 +3874,71 @@ was five controls the sweep could not see *at all* — inline-styled and pre-rev
 register that was a sample wearing a census's clothes. Each round the code was mostly right and
 the *statement about it* was wrong. That is the failure this section exists to catch.
 
+**17. The fourth G1 round found the shape of the gap rather than one more instance.** Re-review
+blocked a fourth time, and this round was different: its finding was not a single element but the
+*mechanism* that had hidden every previous one. Four rounds, four different ways an element can
+be invisible to a scan that keys on class names at rest:
+
+| Round | The miss | Why the method could not reach it |
+|---|---|---|
+| 1 | `.res-player__yt` | Its class name contains no token from the control-word filter |
+| 2 | the `--radius-rail` ladder row | A *statement* about the code, in the section that owns the contract |
+| 3 | the four inline-styled giving `<Link>`s, `.visit__expect-card--action` | Inline `style` attributes; pre-reveal `whileInView` opacity 0 |
+| 4 | `.pastor-social-row a`, `.header__nav-link`, `.header__mega-item`, `.events__calendar-dropdown-menu a` | Styled by an **ancestor-owned descendant selector**, mounted after a click, and painting **only on hover** |
+
+**The element.** `.pastor-social-row a` is a bare `<a>` with no class of its own — the selector is
+`.pastor-social-row a` — 34×34, icon-only (lucide glyphs, the name carried by `aria-label`), with a
+gradient fill and `border-radius: 9px`. By rule 2 it is a circular icon button and takes `50%`.
+It is now `50%`. It sits behind the founders tab on `/about/pastors`, which is why the at-rest
+route sweep saw one circle there and not six.
+
+**The predicate was wrong, and this is the substantive correction.** §5 said a control *paints a
+corner*. Measured only at rest, that sentence is false for three elements that paint a corner
+**on hover**: `.header__nav-link` (`8px`, `:hover { background: rgba(255,255,255,0.06) }`),
+`.header__mega-item` (`10px`, `role="menuitem"`) and `.events__calendar-dropdown-menu a` (`8px`,
+`role="menuitem"`, and it only exists while the calendar menu is open). §5 now says the test is
+measured **across every state**, and the earlier "navigation links with no fill or border"
+exemption is gone — it was not a judgement call, it was wrong. All three are on the token; the
+menu panel itself went `12px` → `--radius-card`.
+
+**The third census blind spot: gradient-only fills.** The probe tested
+`backgroundColor !== 'rgba(0, 0, 0, 0)'` and nothing else. An element filled by
+`background: var(--grad-brand-fill)` — as `.pastor-social-row a` is — computes to
+`rgba(0,0,0,0)` and was read as *no fill*, so the probe skipped it before it could measure a
+radius. Three of the four defects in this round were gradient-filled. The probe now also tests
+`background-image !== 'none'`.
+
+**The complement, re-keyed — and this is what should have been done from round 1.** Instead of
+scanning class names for control-ish words, two rule-level scans were run:
+every rule whose selector **ends in a bare element selector** (`a`, `button`, `label`, `summary`)
+that also paints, and every selector that **gains a fill on `:hover`**. The first returns **5
+rules**, 3 already correct. The second returns **11 hover-filled selectors whose base radius is
+off-token** — of which **2 are real controls** (the header pair above) and the other 9 are
+`<div>`s, cards, a glass panel, and two `::-webkit-scrollbar-thumb` pseudo-elements. Keying on the
+*element type in the JSX* and on the *states of a rule* reaches all four of this round's defects;
+keying on class names at rest reaches none of them. That is the shape of the gap, and it is why
+four rounds happened.
+
+**A number fell for a reason that was not a fix.** The flag count dropped from 6 to 4 between
+rounds, and only two of those four flags were ever real. `.series-landing__media` stopped being
+flagged because the predicate tightened, not because anything about the element changed. A count
+that improves because the definition moved is a result about the definition. Both facts are stated
+here rather than only the better-looking number.
+
+**An error in my own final census, caught before it was published.** The census was run in
+batches; **batch A was executed at 375px only**, and then summed into a total described as being
+over `{375, 1280}`. Re-running the missing half returned **214** where the single-width run had
+returned 95. The published total is **943 instances across 40 routes × {375, 1280}: 214 + 504 +
+225, with 4 flags** — `.sbi__video-facade` and the `/survey` button, each at each width. Every
+batch, every route, both widths, force-revealed, tabs and popovers traversed, zero probe
+failures. The wrong total was 824; it would have understated the sample by 12% while looking
+like a clean number.
+
+**Verified counts at this revision.** `var(--radius-control)` appears **217** times in the
+stylesheets. `var(--radius-pill)` has exactly **5** consumers, checked by rule rather than by
+grep: `PledgeConsole .rail`, `AdminPanel .filterGroup`, `.badgeGreen`, `.badgeRed`,
+`.sermons__hero-scroll-bar` — none of them a control.
+
 **Method, for re-running.** Selectors that *are* controls are matched by exact
 selector text, never by line number — every hand-edit in this revision was preceded by
 a line-number-targeted attempt that landed in the wrong block after an earlier insert
@@ -3851,5 +3949,22 @@ computed value tells you nothing about which rule produced it. When a probe retu
 CSS is clean — several here did. Returning `JSON.stringify(...)` from the page and then
 `JSON.parse`-ing the fenced block yields a *string*, not an object, and every field reads
 `undefined` into a default of 0, which looks exactly like a pass.
+
+**The three things that must be true of any future run of this check**, each of which was
+learned by getting it wrong here:
+
+1. **Key on the element, not the class.** Walk the JSX for `<a>`, `<button>`, `<Link>`,
+   `[role="button"]`, `[role="menuitem"]` and `label` **regardless of `className`**, resolve
+   each to every rule that matches it including **descendant and `:hover` selectors**, and
+   test the resolved radius. A class-name scan misses `__btn--primary` (BEM lookahead),
+   `.pastor-social-row a` (no class at all) and anything styled only through an ancestor.
+2. **Measure across states and across mounts.** At rest is one state. Force every
+   `whileInView` to fire, click every tab and popover, read inline `style` attributes, and
+   test the hover paint. An element that has no fill until you hover it still has a corner.
+3. **State the sample, and check the arithmetic of the sample.** Name the routes, both
+   widths, what was force-revealed and what was clicked, and what is *outside* the sample by
+   construction. Then verify the total is the sum of runs that were actually performed —
+   batch A here was run at one width and summed into a two-width total, which is how a
+   credible-looking census understated itself by 12%.
 
 

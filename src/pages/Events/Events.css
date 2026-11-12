@@ -1207,7 +1207,7 @@
   left: 0;
   background: var(--card-bg);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: var(--radius-card);
   padding: 6px;
   margin: 0;
   list-style: none;
@@ -1232,7 +1232,11 @@
   font-weight: 500;
   color: var(--text-secondary);
   text-decoration: none;
-  border-radius: 8px;
+  /* A control: `role="menuitem"` with a hover fill and 10px/16px padding. It paints
+     its corner on hover, not at rest, which is why no at-rest predicate saw it —
+     see §13.12. The 8px it carried clipped the hover tint to a shape the ladder
+     does not have. */
+  border-radius: var(--radius-control);
   transition: background 0.2s ease, color 0.2s ease;
 }
 
