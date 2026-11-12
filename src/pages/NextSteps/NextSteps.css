@@ -457,21 +457,22 @@
 
 @keyframes heroShimmer {
   0% {
-    left: -60%;
+    transform: translateX(0);
     opacity: 0;
   }
 
   10% {
+    transform: translateX(75%);
     opacity: 1;
   }
 
   60% {
-    left: 120%;
+    transform: translateX(450%);
     opacity: 0.5;
   }
 
   100% {
-    left: 120%;
+    transform: translateX(450%);
     opacity: 0;
   }
 }
@@ -5895,10 +5896,24 @@ html {
 }
 
 @keyframes heroShimmerPremium {
-  0%, 22% { left: -60%; opacity: 0; }
-  26%     { left: -60%; opacity: 1; }
-  64%     { left: 130%; opacity: 0.35; }
-  100%    { left: 130%; opacity: 0; }
+  0%, 22% { transform: translateX(0);    opacity: 0; }
+  26%     { transform: translateX(0);    opacity: 1; }
+  64%     { transform: translateX(475%); opacity: 0.35; }
+  100%    { transform: translateX(475%); opacity: 0; }
+}
+
+/*
+  The streak above is decorative. It used to animate `left`, which is a LAYOUT
+  property: on /growth-track that one 40%-wide pseudo-element (506x810 at 1280)
+  produced 113 layout-shift entries and a CLS of 0.3717 on its own, measured
+  while the page sat idle. `transform` moves the same pixels on the compositor
+  and changes no layout box, so the streak looks identical and the shift is gone.
+  Under reduced motion it does not run at all.
+*/
+@media (prefers-reduced-motion: reduce) {
+  .next-steps-hero::after {
+    animation: none !important;
+  }
 }
 
 /* ─── Photo background: natural exposure with subtle grade ── */

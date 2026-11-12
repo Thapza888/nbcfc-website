@@ -965,6 +965,28 @@
   color: var(--worship-accent);
 }
 
+/*
+  This button authors no edge of its own (transparent, borderless), so it was
+  relying on the user-agent focus ring, which is invisible on this panel. It
+  needs its own, and the colour has to work in BOTH themes, because the panel
+  background is themed: --worship-dark-bg resolves to #0b0f19 on the default
+  theme but to --bg-primary (#f5f5f5) under .light — verified by reading the
+  resolved value in each theme, not by reading the rule.
+
+  Measured against the panel:
+    #458787 (--nbcfc-primary)  dark 4.62:1   light 3.80:1   -> both clear 3:1
+    #ffffff                    dark 19.15:1  light 1.09:1   -> vanishes in light
+
+  So the ring is the brand teal rather than white: it clears the 3:1 that
+  WCAG 2.2 SC 2.4.11 asks of a focus indicator in both themes, where white
+  fails one. A square ring on a square box needs no radius — §5's square-ring
+  case, and this rule declares none on purpose.
+*/
+.worship-lyrics-close:focus-visible {
+  outline: 3px solid var(--nbcfc-primary, #458787);
+  outline-offset: 2px;
+}
+
 .worship-lyrics-content {
   flex: 1;
   padding: 1.5rem;

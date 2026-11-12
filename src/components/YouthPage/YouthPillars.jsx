@@ -20,7 +20,7 @@ export default function YouthPillars() {
               className="youth-418__card-brutal reveal-up"
               style={{ transitionDelay: `${(index + 1) * 100}ms` }}
             >
-              <div className="youth-418__card-num">{pillar.num}</div>
+              <div className="youth-418__card-num" aria-hidden="true">{pillar.num}</div>
               <div>
                 <h3>
                   {pillar.title}

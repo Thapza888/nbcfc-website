@@ -201,6 +201,15 @@
   font-size: 1rem;
   font-weight: 800;
   letter-spacing: 0.02em;
+  /*
+    WCAG 2.2 SC 2.5.8 / §3 rule 4: a standalone control needs >= 24x24 CSS px.
+    With `padding: 0` at 1rem this rendered 97x19 — measured, on
+    /week-of-prayer, and flagged by no automated audit (Lighthouse scored the
+    route 1.00). It is a sibling of the card's paragraphs, not a link inside a
+    sentence, so the inline exception does not cover it. min-height rather than
+    padding so the text stays vertically centred on the 24px box.
+  */
+  min-height: 24px;
   text-decoration: none;
   transition: color 0.25s ease;
 }

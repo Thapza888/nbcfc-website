@@ -186,6 +186,15 @@
   font-weight: 600;
   text-decoration: underline;
   text-underline-offset: 3px;
+  /*
+    WCAG 2.2 SC 2.5.8 / §3 rule 4: targets are >= 24x24 CSS px. These two
+    anchors render a long URL at 0.9rem, so their border box was 20px tall —
+    measured 437x20 and 361x20 at 1280. Vertical padding on an INLINE element
+    is the one fix that grows the hit box without moving anything: an inline
+    element's block-axis padding does not contribute to the line box, so
+    nothing below these lines shifts by a pixel. 20 + 3 + 3 = 26px.
+  */
+  padding-block: 3px;
 }
 
 .wop-zoom__id {

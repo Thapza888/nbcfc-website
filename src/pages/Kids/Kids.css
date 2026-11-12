@@ -942,7 +942,12 @@
   flex-direction: column;
   align-items: center;
   gap: 4px;
-  background-color: var(--lego-blue);
+  /* #2a6fdf, not --lego-blue (#3a86ff): the small `…-service` label inside this
+     pill is 0.65em (11.7px at 375, 14.3px at 768+) and needs 4.5:1, which
+     #3a86ff cannot give any white-ish text. #2a6fdf is already in the Kids
+     palette (it is the second stop of the .kids-hero gradient) and takes white
+     to 4.73:1. Measured, not eyeballed. */
+  background-color: #2a6fdf;
   color: var(--lego-white);
   padding: 14px 24px;
   border-radius: 12px;
@@ -958,7 +963,8 @@
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  opacity: 0.9;
+  /* opacity: 0.9 removed — it lightened the text toward the fill and cost the
+     contrast this rule is only just passing (white on #2a6fdf is 4.73:1). */
 }
 
 .kids-times-item-open {
@@ -978,7 +984,9 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 2px;
-  color: rgba(0,0,0,0.5);
+  /* 0.5 composited to #787878 on the #f0f0f0 fill = 3.87:1, which fails 4.5:1
+     for 12px bold. 0.62 composites to #5b5b5b = 5.94:1. */
+  color: rgba(0,0,0,0.62);
   background-color: #f0f0f0;
   padding: 8px 16px;
   border-radius: 50px;

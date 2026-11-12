@@ -94,7 +94,6 @@ const MinistryCard = memo(function MinistryCard({ ministry, index }) {
       href={ministry.href || "#"}
       className={`ministry-card ministry-card--${ministry.id} ministry-card--with-image`}
       aria-label={`${ministry.title} — ${ministry.description}`}
-      role="listitem"
     >
       <div className="ministry-content">
         {ministry.imageUrl && (
@@ -246,7 +245,6 @@ function Ministries() {
 
         <div
           className="ministries-grid"
-          role="list"
           ref={scrollRef}
           onPointerEnter={handlePointerEnter}
           onPointerLeave={handlePointerLeave}
