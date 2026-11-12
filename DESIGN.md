@@ -371,8 +371,8 @@ and it is out of scope.
   whose *only* painted edge is its `:focus-visible` ring **is a control this predicate governs**:
   the requirement stated below — the radius lives on **the box**, never on the focus rule — applies
   to it. Being governed is not the same as being non-compliant. An element that declares no radius
-  in *any* state satisfies the requirement vacuously, and that is the square-ring case twelve lines
-  down: ring and box agree by construction because neither is rounded. What *is* a defect is a
+  in *any* state satisfies the requirement vacuously, and that is the square-ring case decided
+  below in this section: ring and box agree by construction because neither is rounded. What *is* a defect is a
   **ring whose radius disagrees with the box it rings**. (An earlier draft read "*still declares a
   radius a visitor sees*", which claimed the opposite and contradicted that clause. §13.12 item 20.)
 - **a `box-shadow` spread ring** — `0 0 0 3px …`, the other way this site draws a focus
@@ -398,11 +398,27 @@ nothing", which is simply **false**.
 
 **The square-ring case, and why it is not an exemption.** An element whose only paint is a ring
 that declares **no radius of its own** is a different case, and it is consistent: a square ring on
-a square box has nothing to reconcile. `.events__card-cta` and `AdminPanel .linkBtn` are exactly
-that — `<a>`/`<button>` at `background: none; border: none` whose `:focus-visible` rule declares a
-`2px` outline and no radius, so ring and box already agree. They are **out of scope by absence**,
-the same way a `<div>` is out of scope by kind: no rule touching either declares a radius in *any*
-state, so the ladder has nothing to govern there. The defect this predicate exists to catch is a
+a square box has nothing to reconcile. `.events__card-cta`, `AdminPanel .linkBtn` and
+`.worship-lyrics-close` are exactly
+that — `<a>`/`<button>` at `background: none; border: none` whose `:focus-visible` rule declares an
+outline and no radius, so ring and box already agree.
+
+They are **not out of scope.** They paint an edge — the ring — so they are controls by the bullet
+above, and the ladder governs them. What is true of them is that they **satisfy** the requirement:
+it reads *the radius is on the box, or it is on the focus rule and should not be*, and neither half
+is violated when no radius is declared anywhere. An earlier version of this paragraph said they were
+*"out of scope by absence … the ladder has nothing to govern there"* while the outline bullet eight
+paragraphs above said they were governed — which is the round-6 error (*exemption by absence*)
+re-appearing inside the section that fixed it. The same class cannot be governed in one clause and
+ungoverned in another.
+
+The distinction is **satisfied versus exempt**, and it is not cosmetic: a future edit that adds a
+radius to one of these focus rules is a **defect this contract must catch**, which is only possible
+if the element is in scope in the first place. A different class — an element that paints *nothing*
+in any state, no fill, no border, no ring — is out of scope by kind, the way a `<div>` is, because
+the predicate never reaches it; §13.12 item 10 keeps that class separate from these three.
+
+The defect this predicate exists to catch is a
 ring whose radius **disagrees** with the box it rings, and the test for it is mechanical — the
 radius is on the box, or it is on the focus rule and should not be. Twelve such selectors are
 enumerated and each classified in §13.12 item 10.
@@ -492,13 +508,21 @@ across the tree; both are quantified below so the gap is known rather than assum
   earlier "**112 card, panel and sheet rules**" is **withdrawn**: its own breakdown summed to
   **119–123**, so nobody — including me — could re-derive it. The reason is that "is this a
   card?" is a judgement, and two runs made it differently. It is replaced by a definition any
-  reader can re-run: **every `border-radius` declaration in `src/` that is not one of the five
-  ladder tokens, is not `50%`, and is not `inherit`.** That yields **475**. Its ten largest values
+  reader can re-run: **every `border-radius` declaration inside a rule body in `src/` that is not one
+  of the five ladder tokens, is not `50%`, and is not `inherit`.** That yields **475**. The phrase
+  *inside a rule body* is load-bearing and was missing from the first version of this sentence:
+  without it the same words enumerate **476**, because `nbcfc.scss:21` declares
+  `border-radius: 24px` inside `@mixin glass-morphism`, a mixin body no rule owns. It does ship —
+  the `@include` at `:40` emits that value onto `.nbcfc-card` — and this register counts
+  declarations in rule bodies, so it is outside the unit. Its ten largest values
   are `20px` ×60, a literal `16px` ×59 (right value, wrong owner — the reason a token exists),
   `12px` ×52, `999px` ×49, `24px` ×37, `14px` ×33, `10px` ×20, `8px` ×17, `18px` ×15 and
-  `32px` ×10; then shorthands and per-corner forms (`0 4px 4px 0` ×6, `0 0 12px 12px` ×3,
-  `0 0 2px 2px` ×2, `1.5rem 1.5rem 0 0` ×2, and a tail of single-clause values); then **nine
-  step-local variables** — `--gt-radius-sm` ×8, `--gt-radius-lg` ×6, `--gt-radius-md` ×5,
+  `2px` ×11. **The tenth-largest is `2px`, not the literal `32px` ×10 that follows it** — an
+  earlier version of this very sentence named `32px` as tenth while the table at the end of §13.12
+  item 19 ordered `2px` above it, so the prose and the table disagreed and the table was right.
+  Then the literal `32px` ×10; then shorthands and per-corner forms (`0 4px 4px 0` ×6,
+  `0 0 12px 12px` ×3, `0 0 2px 2px` ×2, `1.5rem 1.5rem 0 0` ×2, and a tail of single-clause
+  values); then **nine step-local variables** — `--gt-radius-sm` ×8, `--gt-radius-lg` ×6, `--gt-radius-md` ×5,
   `--gt-radius-xl` ×1, `--events-radius` ×4, `--giving-radius-lg` ×4, `--giving-radius-md` ×4,
   `--lego-radius` ×2, `--giving-radius-pill` ×1. An earlier draft named **six** step-local
   variables and omitted `--giving-radius-lg`, `--giving-radius-pill` and `--gt-radius-xl`; that
@@ -3788,7 +3812,8 @@ control nobody can see must not be focusable, and that is verified below.
 - **Console errors: 0** across 10 routes, scrolled through. `tsc --noEmit` 0 errors.
   `next lint` 0 errors (96 warnings, all pre-existing). `next build` exit 0.
 
-**10. Deliberate exemptions, all of them.** Not controls, so untouched:
+**10. Deliberate exemptions, and separately the ring-only population.** The first list is untouched
+because it is not in the predicate at all — not controls:
 `.header__logo` and `.drawer__brand` (brand marks — `.drawer__brand`'s 12px exists only
 to clip the shimmer sweep to a rounded frame); `PledgeConsole .rail`,
 `AdminPanel .filterGroup`, `.badgeGreen`, `.badgeRed`, `.timeline-step-icon` (a `<div>`
@@ -3817,10 +3842,21 @@ transparent with no border:
 - **Three are the square-ring case** — `.events__card-cta`, `AdminPanel .linkBtn` and
   `.worship-lyrics-close`. Each is transparent with no border, and each has a `:focus-visible` rule
   that declares an outline and **no radius**, so the ring is square on a square box: internally
-  consistent, **out of scope by absence**. §5 decides this case explicitly. `.worship-lyrics-close`
-  was in the group below until G3 found the user-agent ring it had been relying on sits at ~1.05:1
-  on the dark lyrics panel; the ring added for that (3px `--nbcfc-primary`, `WorshipModern.css`)
-  declares no radius, so it lands here rather than needing a ladder value. Two of the three
+  consistent, and **in scope but satisfied by construction** — not *exempt*. §5 decides this case
+  explicitly, and the wording is the decision: because these elements are governed, a radius later
+  added to one of these focus rules is a defect this contract catches. An earlier draft of this
+  bullet said *out of scope by absence*, which contradicted §5's outline bullet and is corrected.
+  `.worship-lyrics-close`
+  was in the group below until this round gave it an authored ring. **The reason is consistency, not
+  conformance, and an earlier draft of this bullet overstated it:** it said the user-agent ring "sits
+  at ~1.05:1 on the dark lyrics panel", which is wrong. Chrome's default ring here computes to
+  `rgb(0, 95, 204)`, which measures **3.20:1** against the dark panel (`#0b0f19`) and **5.49:1**
+  against the light one (`#f5f5f5`) — so it passed SC 1.4.11 in both themes. The 1.05:1 figure is the
+  number for a *white* ring on the *light* panel, my own finding from the same round, misattributed to
+  the UA ring. What the authored ring buys is that the indicator is **deterministic and
+  brand-owned** rather than a platform accent colour that differs between browsers and OSes, at 3px
+  instead of Chrome's default: **4.62:1** dark and **3.80:1** light. It declares no radius, so it
+  lands here rather than needing a ladder value. Two of the three
   (`.events__card-cta`, `AdminPanel .linkBtn`) set `outline` only in the focus state; the third is
   the same shape.
 - **Five author no edge at all in any state** — `.modal__close-button`, `.sbi__lightbox-close`,
@@ -4162,8 +4198,11 @@ rule. All four pair the radius with `outline: none`, so they draw no ring at all
 box, so an outline (when one is drawn) follows it, and all four sit in the input register at §5. A
 scan for **any** `:focus`/`:focus-visible` rule declaring a radius now returns **zero**. The
 population this axis can reach is closed. (*144 and 127, not 143 and 126: one outline-only focus rule
-was added after this round closed — `.worship-lyrics-close:focus-visible`, whose user-agent ring
-measured ~1.05:1 on the dark lyrics panel. It declares no radius and is the square-ring case, so it
+was added after this round closed — `.worship-lyrics-close:focus-visible`, at 3px `--nbcfc-primary`
+(4.62:1 dark / 3.80:1 light). It replaced reliance on the browser default, which measured 3.20:1
+dark and 5.49:1 light and therefore also passed — this was a consistency change, not a repair, and
+the bullet in item 10 that claimed the default was "~1.05:1" is corrected there. It declares no
+radius and is the square-ring case, so it
 adds a rule and changes no bucket below. The count is restated rather than left at the older figure.)
 
 *Pre-fix, for the record:* those two figures read **5** and **one** when this round opened — the
@@ -4299,7 +4338,10 @@ the rule it replaces. The remedy, as always, is to decide the case in the rule:
   summed to **119–123** and is **withdrawn** — "is this a card?" is a judgement, and two runs made it
   differently, which is exactly why it could not be reproduced. It is replaced by a definition whose
   test reads the declaration: every `border-radius` declaration that is not a ladder token, is not
-  `50%`, and is not `inherit` — **475**. The whole population is **837** and partitions without
+  `50%`, and is not `inherit` — **475**, counting declarations **inside a rule body** — the phrase that makes the
+   definition reproduce, since without it the same words give **476** (`nbcfc.scss:21` declares a
+   24px radius inside `@mixin glass-morphism`, whose `@include` at `:40` does emit that value onto
+   `.nbcfc-card`; a mixin body is outside this unit, and §5 says so). The whole population is **837** and partitions without
   remainder into **four** buckets: **248** ladder tokens + **106** circles + **8** `inherit` + **475**
   residual. The previous revision's bucket "*16 on an input selector with an off-ladder value*" is
   **deleted**: it double-counted the 13 input declarations that are already members of the 475, and
@@ -4401,6 +4443,11 @@ square-ring clause says such an element declares **no** radius and is out of sco
 were written this round. Reworded: such an element **is a control the ladder governs**, and the
 requirement is about *where the radius lives* — on the box — not about a ring carrying one.
 
+**This fix was itself only half-applied, and round 8 caught it.** The bullet was reworded and the
+clause below it was not, so the document spent a round asserting both that these elements *are*
+governed and that they are *out of scope*. Item 21 records it: the same axis, one section apart
+from the sentence that fixed it.
+
 **Finding 3 — a cross-reference to a table that did not exist.** §5 pointed at "§13.12 item 19" for
 "the full value table"; item 19 had no table. The table is now at the end of item 19, and §5 says so.
 
@@ -4439,6 +4486,70 @@ bucket's test must read the artifact (the declaration, not a guess about the ele
 number must name its unit. §5 now does both, and the four-bucket partition is asserted against the
 declarations themselves, so a reader can re-derive 837 without my notes.
 
+**21. The eighth G1 round blocked on the prose again — and twice on this document's own contradiction.**
+Round 7 fixed the exclusion boundary. Round 8 found that three statements *about* the fixed numbers did
+not survive contact with them. Notably, none of the three was a code claim; all three were sentences,
+and two of them were contradicted **within this same file** by text that was already correct. Eight
+rounds, eight axes:
+
+| Round | The axis |
+|---|---|
+| 1–7 | as item 19 and item 20 record |
+| 8 | **the prose describing a count, a scope and a unit** — where the correct answer was already in the document |
+
+**Finding 1 — a false ranking, refuted by this document's own table.** §5's register said the 475's
+ten largest values ended "`18px` ×15 and `32px` ×10". `32px` occurs **10** times; `2px` occurs **11**
+and is therefore the tenth-largest, with `32px` eleventh. The register table at the end of item 19
+already ordered `2px` above `32px`, so §5's prose and §5's own table disagreed and **the table was
+right**. Corrected to `2px` ×11, with `32px` ×10 moved into the following clause. The lesson is the one
+this record keeps relearning in a new costume: when a sentence and a count disagree, the sentence is
+the thing that is wrong, and here the count was sitting two thousand lines below it.
+
+**Finding 2 — the round-6 axis, one section from the sentence that fixed it.** §5's `outline` bullet
+was reworded in round 7 to say an element whose only paint is its ring **is a control this predicate
+governs**, satisfying the requirement vacuously. The square-ring clause twenty-five lines below still
+said those same elements were **out of scope by absence**, "the same way a `<div>` is out of scope by
+kind … the ladder has nothing to govern there". Both sentences were in the document at HEAD. That is
+`exemption by absence` — round 6's exact axis — reproduced inside the section written to close it.
+Resolved in one direction only: they are **in scope and satisfied by construction**, never exempt. A
+future edit that adds a radius to one of those focus rules is a defect this contract must catch, and it
+can only catch it if the element was in scope to begin with. The genuinely out-of-scope class — an
+element that paints nothing in any state, no fill, no border, no ring — is kept separate, and item 10's
+heading now distinguishes them instead of calling both "not controls".
+
+**Finding 3 — the one bucket whose definition the round rewrote was the one whose unit was left
+unstated.** The register was redefined as "**every `border-radius` declaration in `src/` that is not one
+of the five ladder tokens, is not `50%`, and is not `inherit`** … That yields **475**." Read literally
+that enumerates **476**: `nbcfc.scss:21` declares `border-radius: 24px` inside `@mixin glass-morphism`,
+whose `@include` at `:40` emits the value onto `.nbcfc-card`. It is a real shipped radius, and it is not
+inside a rule body, so the partition's definition (which says "counted over parsed rule bodies") excludes
+it and this one did not. *Inside a rule body* is now in both places, with the reason stated. This is
+round 7's fifth rule — *name the unit of every count* — failing on the very definition that rule was
+written for.
+
+**Finding 4 (minor) — a stale pointer.** The rewritten bullet said the square-ring clause was "twelve
+lines down"; it begins at line 399, twenty-five lines below. An earlier draft of this section repeated
+the same class of error.
+
+**A mistake of my own, found while answering the G3 reviewer — and it is Finding 1's error in a
+measurement.** The `.worship-lyrics-close` ring was justified in three places (this file twice, and a
+comment in `WorshipModern.css`) with the claim that the browser's default focus ring "sits at ~1.05:1 on
+the dark lyrics panel" and was therefore invisible. It is not. Chrome's default ring computes to
+`rgb(0, 95, 204)` — **3.20:1** against the dark panel and **5.49:1** against the light one, so it passed
+SC 1.4.11 in both themes. **1.05:1 was my own light-mode finding** — a white ring on the `#f5f5f5` light
+panel is **1.09:1** — misattributed to the dark UA ring. The authored ring is therefore recorded as a
+**consistency** change, not a repair: it makes the indicator deterministic and brand-owned rather than a
+platform accent colour, at 3px instead of the default, measuring **4.62:1** dark and **3.80:1** light.
+The distinction matters because a severity claim rests on it, and the correct figure was one grep away.
+
+**What eight rounds says.** Rounds 1–6 fixed *where* the check looked; round 7 fixed *how the result was
+counted*; round 8 fixed *what the document says about its own results* — and each of round 8's four
+findings had the correct answer already written somewhere in this file. That is the pattern to name:
+the failure mode is not ignorance, it is **a document that has stopped agreeing with itself**. The
+mechanical defence is the one item 19's fifth rule states, applied to prose as well as to buckets: a
+claim must be re-derivable from a stated unit, and where two statements of the same fact disagree, one
+of them is wrong and it is not safe to assume which.
+
 **Method, for re-running.** Selectors that *are* controls are matched by exact
 selector text, never by line number — every hand-edit in this revision was preceded by
 a line-number-targeted attempt that landed in the wrong block after an earlier insert
@@ -4450,7 +4561,7 @@ CSS is clean — several here did. Returning `JSON.stringify(...)` from the page
 `JSON.parse`-ing the fenced block yields a *string*, not an object, and every field reads
 `undefined` into a default of 0, which looks exactly like a pass.
 
-**The five things that must be true of any future run of this check**, each of which was
+**The six things that must be true of any future run of this check**, each of which was
 learned by getting it wrong here:
 
 1. **Key on the element, not the class.** Walk the JSX for `<a>`, `<button>`, `<Link>`,
@@ -4487,5 +4598,15 @@ learned by getting it wrong here:
    bucket; "the value is not a ladder token, not `50%`, and not `inherit`" can, because it reads
    what is written. Seven rounds turned on this twice — once when a *rule* was replaced by an
    observation, and once when a *bucket* was.
+6. **Re-read every sentence that states a number, against the number — and when two statements
+   of the same fact disagree, treat that as a defect, not a drafting choice.** This is round 8's
+   lesson, and it is rule 5's own rule applied to prose. Its four findings all had the correct
+   answer already written somewhere in this document: the ten-largest list contradicted the table
+   at the end of item 19 (`2px` ×11 vs `32px` ×10); the `outline` bullet said *governed* while the
+   square-ring clause said *out of scope*; the register's definition omitted the phrase that made
+   its own unit reproduce; and the ring claim misattributed a ratio from another theme. A document
+   this size does not fail by being wrong once — it fails by **stopping agreeing with itself**, and
+   every one of those four was two greps away. So: after any edit to a count, a scope or a ratio,
+   grep the rest of the document for the same fact and reconcile it in the same pass.
 
 
