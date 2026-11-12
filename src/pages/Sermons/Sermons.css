@@ -188,7 +188,7 @@
   font-weight: 700;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--nbcfc-primary, #6bbea2);
+  color: var(--nbcfc-primary, #458787);
   margin-bottom: 0.75rem;
 }
 
@@ -311,7 +311,7 @@
 .sermons__card-play-btn {
   width: 52px;
   height: 52px;
-  background: var(--nbcfc-primary, #6bbea2);
+  background: var(--nbcfc-primary, #458787);
   border-radius: 50%;
   display: flex;
   align-items: center;

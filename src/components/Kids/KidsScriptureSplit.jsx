@@ -1,14 +1,9 @@
 'use client';
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useMemo } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { cldImage, cldSrcSet } from '../../lib/hero-image';
 import './KidsScriptureSplit.css';
-
-const fadeIn = {
-  hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } },
-};
 
 /* Raw delivery URL until now, so scrolling to this panel fetched the **309 KB**
    upload to paint a box that is at most 600 CSS px wide. Measured against the
@@ -18,6 +13,17 @@ const KIDS_IMAGE =
   'https://res.cloudinary.com/drto6ifro/image/upload/v1786537294/762937620_1582391193520518_8372197982117121348_n_vmlec1.jpg';
 
 export default function KidsScriptureSplit() {
+  /* Same gate as the parent route: when motion is reduced the hidden state is
+     the visible state, so the reveal has nothing to animate. */
+  const reduceMotion = useReducedMotion();
+  const fadeIn = useMemo(
+    () =>
+      reduceMotion
+        ? { hidden: { opacity: 1, y: 0 }, visible: { opacity: 1, y: 0, transition: { duration: 0 } } }
+        : { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' } } },
+    [reduceMotion],
+  );
+
   return (
     <section className="kids-scripture-split" aria-labelledby="kids-scripture-quote">
       <div className="kids-scripture-split__grid">

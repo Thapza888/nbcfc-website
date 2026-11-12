@@ -58,19 +58,45 @@
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.32);
 }
 
-/* Authored ring rather than the UA default. The control is a fixed, circular
-   44px button over arbitrary page content, so the browser's default ring is the
-   one indicator on the site whose colour is not ours to choose.
+/* Two channels, and the outer one is deliberately not ours to choose.
 
-   Measured, and the offset is the point: a ring drawn against this button's own
-   fill would read 1.38:1 — `--nbcfc-primary-dim` behind `--nbcfc-primary`. At
-   `outline-offset: 3px` the ring sits outside the 2px white border, on the page
-   surface instead, where `#458787` measures 4.14:1 on white, 3.80:1 on the light
-   page, 3.97:1 on a light card, 4.20:1 on a dark card and 4.52:1 on the dark
-   page. All clear the 3:1 SC 1.4.11 floor for a non-text indicator. */
+   Until item 25 this control had no authored ring and the browser's adaptive
+   `outline: auto` did the job. Authoring `#458787` as the whole indicator was a
+   regression, and the G3 pass measured it as one, on the three full-bleed bands
+   `/kids` puts under this control's fixed bottom-right corner:
+
+       #458787 on .kids-hero-section   (#E63946)   1.006:1
+       #458787 on .kids-age-section    (#3A86FF)   1.190:1
+       #458787 on .kids-safety-section (#FFBE0B)   2.490:1
+
+   All three are far under SC 1.4.11's 3:1. The failure is arithmetic, not taste,
+   and a single authored outermost colour cannot fix it — the outermost band is
+   the only one adjacent to the page, and the page behind this control is either
+   near-black (`--bg-primary` dark, #121212, L 0.006), near-white (#f5f5f5,
+   L 0.913) or one of those bands. To clear the red band a colour needs
+   L <= 0.084 or L >= 0.706; to clear the yellow band it needs L <= 0.160; to
+   clear the dark page it needs L >= 0.118. Those three sets do not intersect:
+
+       white (#ffffff, L 1.0)    dark page 18.734  red 4.168  blue 3.480  yellow 1.664
+       near-black (#0d0d0d)      dark page  1.037  red 4.663  blue 5.584  yellow 11.682
+
+   White clears everything but the yellow band; near-black clears everything but
+   the dark page. No third colour does better — a mid-luminance ring is invisible
+   against BOTH the red and the blue bands.
+
+   So the outer channel is the browser's adaptive ring, which is what this
+   control had before item 25 and which is the only thing that can adapt to a
+   background the stylesheet cannot know. The brand colour stays as the inner
+   channel, where its neighbour is known: it sits outside the 2px white border
+   and measures 4.143:1 against it, not against the button's own
+   `--nbcfc-primary-dim` fill (1.376:1 — which is why an offset is still
+   required and the ring is not drawn flush). */
 .back-to-top:focus-visible {
-  outline: 2px solid var(--nbcfc-primary, #6bbea2);
+  outline: 2px auto;
   outline-offset: 3px;
+  box-shadow:
+    0 0 0 3px var(--nbcfc-primary, #458787),
+    0 14px 30px rgba(0, 0, 0, 0.35);
 }
 
 @media (max-width: 640px) {

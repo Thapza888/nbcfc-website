@@ -1,7 +1,7 @@
 'use client';
 
-import React from 'react';
-import { motion } from 'framer-motion';
+import React, { useMemo } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { Baby, HeartPulse, Heart, Church, MessageCircle, Star, Clock } from 'lucide-react';
 import { LegoButton, LegoCard, StudDivider } from '../../components/Common/LegoComponents/LegoComponents';
 import KidsScriptureSplit from '../../components/Kids/KidsScriptureSplit';
@@ -50,12 +50,30 @@ const CARD_WIDTHS = [400, 640, 800];
 const KIDS_CONTACT_IMAGE =
   'https://res.cloudinary.com/dzqygyvhx/image/upload/v1779195066/1E6A7952_g23upd.jpg';
 
-const fadeIn = {
-    hidden: { opacity: 0, y: 20 },
-    visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' as const } }
-};
+/*
+    `prefers-reduced-motion` on this route. Two kinds of animation, and each is
+    gated explicitly rather than left to a config default:
 
+      • 19 `whileInView` reveals sharing one variants object. It is built per
+        render from `useReducedMotion()` instead of being a module constant, so
+        when motion is reduced the hidden state *is* the visible state — no
+        transform, no fade, nothing moves.
+      • The hero image's `scale` and the two decorative float blocks, which are
+        `repeat: Infinity` — an indefinite loop with no end state, which is
+        exactly what the media query exists to stop.
+
+    House pattern, not invented here: `WhatsHappening.jsx` and
+    `PledgeSection.tsx` both gate on `useReducedMotion()` the same way.
+*/
 export default function KidsPage() {
+    const reduceMotion = useReducedMotion();
+    const fadeIn = useMemo(
+        () => reduceMotion
+            ? { hidden: { opacity: 1, y: 0 }, visible: { opacity: 1, y: 0, transition: { duration: 0 } } }
+            : { hidden: { opacity: 0, y: 20 }, visible: { opacity: 1, y: 0, transition: { duration: 0.5, ease: 'easeOut' as const } } },
+        [reduceMotion],
+    );
+
     return (
         <div className="kids-page">
             {/* Hero Section */}
@@ -74,9 +92,9 @@ export default function KidsPage() {
 
                         <motion.div
                             className="kids-hero-image-wrapper"
-                            initial={{ opacity: 0, scale: 0.92 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.6, ease: 'easeOut', delay: 0.1 }}
+                            initial={reduceMotion ? false : { opacity: 0, scale: 0.92 }}
+                            animate={reduceMotion ? undefined : { opacity: 1, scale: 1 }}
+                            transition={reduceMotion ? undefined : { duration: 0.6, ease: 'easeOut', delay: 0.1 }}
                         >
                             <div className="kids-hero-image-shadow"></div>
                             {/* The one image on this route that is above the fold, so the one
@@ -102,14 +120,19 @@ export default function KidsPage() {
                                 fetchPriority="high"
                                 decoding="async"
                             />
+                            {/* The two decorative float blocks. `repeat: Infinity`
+                                is the specific thing this gate exists for — it has
+                                no end state a visitor can reach — so it is gated on
+                                `reduceMotion` directly rather than left to be caught
+                                by a wrapper. */}
                             <motion.div
-                                animate={{ y: [0, -10, 0] }}
-                                transition={{ repeat: Infinity, duration: 3, ease: 'easeInOut' }}
+                                animate={reduceMotion ? undefined : { y: [0, -10, 0] }}
+                                transition={reduceMotion ? undefined : { repeat: Infinity, duration: 3, ease: 'easeInOut' }}
                                 className="kids-hero-float-block kids-hero-float-yellow"
                             ></motion.div>
                             <motion.div
-                                animate={{ y: [0, 10, 0] }}
-                                transition={{ repeat: Infinity, duration: 4, ease: 'easeInOut', delay: 1 }}
+                                animate={reduceMotion ? undefined : { y: [0, 10, 0] }}
+                                transition={reduceMotion ? undefined : { repeat: Infinity, duration: 4, ease: 'easeInOut', delay: 1 }}
                                 className="kids-hero-float-block kids-hero-float-green"
                             ></motion.div>
                         </motion.div>

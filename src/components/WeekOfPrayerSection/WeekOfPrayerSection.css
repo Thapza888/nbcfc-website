@@ -218,12 +218,16 @@
   transition: color 0.25s ease;
 }
 
-/* Authored ring rather than the UA default, matching the house pattern. The card
-   is `--card-bg` (`#fafafa` light, `#1a1a1a` dark), and `#458787` measures
-   3.97:1 on the former and 4.20:1 on the latter — both clear the 3:1 SC 1.4.11
-   floor for a non-text indicator. */
+/* Authored ring rather than the UA default, matching the house pattern.
+   Surface checked, not assumed: `.res-prayer__card` is hard-coded
+   `background: #ffffff` in *both* themes — the base rule and the `.light`
+   override declare the same value — so this indicator is not sitting on
+   `--card-bg`. `#458787` measures **4.143:1** on `#ffffff`, clearing the 3:1
+   SC 1.4.11 floor for a non-text indicator. An earlier version of this comment
+   quoted `--card-bg`'s `#fafafa` / `#1a1a1a` and their 3.97:1 / 4.20:1, which
+   named a surface this card does not have. */
 .res-prayer__card-cta:focus-visible {
-  outline: 2px solid var(--nbcfc-primary, #6bbea2);
+  outline: 2px solid var(--nbcfc-primary, #458787);
   outline-offset: 3px;
 }
 

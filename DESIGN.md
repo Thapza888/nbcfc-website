@@ -41,10 +41,51 @@ Tokens live in `src/styles/variables.css`. Both modes fully authored — dark is
 | `--nbcfc-primary-dim` | `#3a6f6f` | `hsl(180 31% 33%)` | Primary carrying text, button backgrounds with white text | 5.70:1 vs white — passes WCAG AA for normal text |
 | `--nbcfc-on-primary` | `#ffffff` | — | Text on `--nbcfc-primary-dim` | 5.70:1, AA |
 | `--nbcfc-secondary` | `#5d9c7e` | `hsl(146 25% 46%)` | Success state, `Received` barometer fill, confirmations | 3.22:1 vs white — large text only |
+| `--nbcfc-light` | `#8bb8b8` | `hsl(180 24% 63%)` | Teal that carries text on **dark** surfaces (eyebrows, inline links, step icons) and the light stop on hero rails | 8.61:1 on `#121212`, 7.99:1 on a dark card — AAA. **2.00:1 on `#f5f5f5`** — dark-only, never text on light |
 | `--nbcfc-primary-tint` | `rgba(69,135,135,0.15)` | — | Hover surface on primary backgrounds | n/a |
 | `--nbcfc-primary-border` | `rgba(69,135,135,0.4)` | — | Form input borders in focus state | n/a |
 
 **Forbidden:** raw hex in JSX (`text-[#458787]` is a gate failure). Default Tailwind palette (`#3B82F6`, `#6B7280`, `#EF4444`) appearing as brand is a failure. The forbidden `#ba877c` per brand guidelines.
+
+**Two tokens this section did not name until now, and one colour that stays a literal.**
+
+`--nbcfc-light` (`#8bb8b8`) was declared in the same `:root` block as `--nbcfc-primary` and
+`--nbcfc-secondary` (`variables.css:15`) and used in 15 places, without ever appearing here — so the
+palette this document describes had two live teals and named one. The 15: seven declarations set
+`color` on it directly, one defines a text token from it (`--events-brand-text`), four build alpha
+tints and borders from it with `color-mix`, and three use it as a gradient stop. Its role is narrow
+and **mode-bound** — it carries text on dark surfaces only. Three of the four consuming files scope
+it to dark (`html.dark .…` / `.dark .…` in `NewBelievers.css` and `Groups.css`) or swap it in light
+(`Events.css:38–39` → `--nbcfc-primary-dim`), which is the correct pattern.
+
+Two consumers do **not**, and they are a finding rather than a decision:
+`Giving.css:593` (`.giving__impact-report-link:hover`) and `Giving.css:729`
+(`.giving__card-btn:hover`) set `--nbcfc-light` unscoped, on top of a base state of
+`--nbcfc-primary-text`. In light mode that swaps a passing colour for **2.00:1 on `#f5f5f5`** — the
+text gets *less* readable on hover. Reported, not fixed: it is a fifth surface, outside the four the
+G3 pass was given, and an a11y colour decision authored by the principal and verified by nobody is
+a self-assessment, which is not a review. The fix is small and mode-scoped; it needs `web-a11y` on
+the next pass.
+
+A **third teal is in the tree and stays a literal, deliberately.** `rgba(107, 190, 162, α)` —
+`#6bbea2`, which is neither `--nbcfc-primary` nor `--nbcfc-light` — appears in **22** declarations
+(`Header.css` 19, `nbcfc.scss` 2, `Sermons.css` 1) as separators, hover fills and hairline borders.
+It is un-tokenised because unifying it would change a visible accent across the header and every
+hover surface that uses it, and a visual change of that size needs the rendered before/after the
+gate requires — the screenshot row, which is `VERIFICATION: UNAVAILABLE` this session.
+**Counted here so the next pass starts from 22, not from zero.**
+
+`--nbcfc-gray` (`#6b7280`) has been **removed** from `:root`. It had zero consumers anywhere in the
+tree — no `var(--nbcfc-gray)`, no JS, no script — and its value is the default-Tailwind grey this
+section already forbids, so it was a dead declaration carrying a forbidden value. It measures 3.88:1
+on `#121212` and 4.43:1 on `#f5f5f5`: below AA on both. Nothing read it, so removing it cannot move
+a rendered pixel. This is the same class of change as §13.12 item 24's orphan-rule deletions: a
+declaration whose selector — or here, whose variable — provably reaches nothing.
+
+**One caveat on `--nbcfc-gray` that is not this section's to fix.** The same hex is still live as
+the SCSS variable `$nbcfc-gray` (`nbcfc.scss:7`, consumed at line 119), and that file **does not
+compile** — see §13.12 item 29. The declaration it feeds ships invalid and is dropped, which is why
+removing the CSS token changes nothing.
 
 ### Neutrals (9-step, both modes via variables)
 
@@ -398,8 +439,8 @@ nothing", which is simply **false**.
 
 **The square-ring case, and why it is not an exemption.** An element whose only paint is a ring
 that declares **no radius of its own** is a different case, and it is consistent: a square ring on
-a square box has nothing to reconcile. `.events__card-cta`, `AdminPanel .linkBtn` and
-`.worship-lyrics-close` are exactly
+a square box has nothing to reconcile. `.events__card-cta`, `AdminPanel .linkBtn`,
+`.worship-lyrics-close` and `.res-prayer__card-cta` are exactly
 that — `<a>`/`<button>` at `background: none; border: none` whose `:focus-visible` rule declares an
 outline and no radius, so ring and box already agree.
 
@@ -416,11 +457,12 @@ The distinction is **satisfied versus exempt**, and it is not cosmetic: a future
 radius to one of these focus rules is a **defect this contract must catch**, which is only possible
 if the element is in scope in the first place. A different class — an element that paints *nothing*
 in any state, no fill, no border, no ring — is out of scope by kind, the way a `<div>` is, because
-the predicate never reaches it; §13.12 item 10 keeps that class separate from these three.
+the predicate never reaches it; §13.12 item 10 keeps that class separate from these four.
 
 The defect this predicate exists to catch is a
 ring whose radius **disagrees** with the box it rings, and the test for it is mechanical — the
-radius is on the box, or it is on the focus rule and should not be. Twelve such selectors are
+radius is on the box, or it is on the focus rule and should not be. Ten such selector entries —
+nine distinct selectors, because `.groups__portal-tab-trigger` is listed under two names — are
 enumerated and each classified in §13.12 item 10.
 
 The test is the element and its painted box, **never the class name** — and the same
@@ -439,6 +481,16 @@ class names missed it.
    take `--radius-input`; **brand marks** (`.header__logo`, `.drawer__brand`); and
    **containers, badges, eyebrows, labels, rails, progress tracks, scrollbar thumbs
    and child icon holders**, which keep `--radius-pill` or a value of their own.
+
+   "Out of scope" in this step means out of the **shape assignment**: the ladder has no step for a
+   brand mark, because its radius exists only to clip the shimmer sweep to a rounded frame
+   (`.header__logo` 8px, `.drawer__brand` 12px) and is not control geometry. It does **not** mean
+   out of the predicate. Both marks are `<a>`s that paint a `:focus-visible` ring, so the outline
+   bullet above governs that ring like any other — and both satisfy it, because neither focus rule
+   declares a radius, so ring and box agree by construction. The two clauses read as contradictory
+   until this sentence existed: an element cannot be governed as a ring painter *and* out of scope
+   without saying which scope. §13.12 item 10's first list is split along exactly this line, and for
+   the same reason.
 
 Several `__cta` rules are `<div>` containers with 4rem of padding, and several `-card`
 rules are not cards. A declared `50%` on a box that is not square renders an
@@ -683,6 +735,36 @@ Light mode shadows reduce alpha by half.
 - Pledge section hero image gets `sizes="(max-width: 768px) 100vw, 1200px"` and srcset `640/960/1200`.
 - Section image is cropped centered; no art-direction changes per breakpoint.
 - The pledge section has a fallback if the hero image is missing: a 24px-tall `--nbcfc-primary` rail pointing at the section heading, no actual image rendered.
+- **`sizes` policy — the box, read from the rule set, never `100vw` by default.** `sizes` states the
+  CSS box the image is painted into, and that number has to come from the stylesheet, not from the
+  class name or from habit. A `fill` image inside an `inset: 0` full-bleed wrapper is `100vw`; a cover
+  inside `min(100%, 220px)` is `220px`; a panel that is one column below 768 and half of a
+  1200px-max grid above it is `(max-width: 767px) 100vw, 600px`. Getting this wrong is not a
+  rounding error — it is the difference between 47 KB and 933 KB on the `/kids` hero.
+- **Width ladders in use.** One ladder per box family, and no candidate is referenced until it has
+  been requested and returned **HTTP 200**:
+  - `src/lib/hero-image.js` → `HERO_WIDTHS = [480, 768, 1024, 1440, 1920]`, emitted by
+    `cldHeroSrc`/`cldSrcSet`/`cldImage` for full-bleed and large-panel Cloudinary imagery.
+  - `src/data/worshipCatalog.js` → `APPLE_COVER_WIDTHS = [220, 320, 480, 600]` for Apple Music
+    artwork in grid cells, and `APPLE_THUMB_WIDTHS = [96, 160]` for the 48px mini-player and 40px
+    command-palette thumbnails. 320 sits between 220 and 480 deliberately: a ~222px cell at 1× lands
+    on 320 (36.5 KB) instead of skipping to 480 (86.9 KB).
+  - Per-route card ladders where the box is known and smaller than the hero: `/kids` cards
+    `[400, 640, 800]`, `/kids` contact split `[540, 800, 1200]`, `/kids` scripture panel
+    `[600, 900, 1200]`. These are not general-purpose values; they are the boxes those three
+    components actually draw, and a fourth caller should state its own.
+- **Format and quality, one token deep.** The helpers emit `f_auto,q_auto:good`. This is a measured
+  choice, not a default: on the `/kids` hero, `q_auto:best` returns the *source* format and stays
+  JPEG at 233 KB (w_960) / 352 KB (w_1280), while `q_auto:good` returns 130 KB / 182 KB — WebP at the
+  larger step, same picture. The custom loader in `cloudinary-loader.js` maps `quality={85}` to
+  `q_auto:good`; `quality={92}` maps to `q_auto:best`. Use 85 unless a specific asset has been
+  measured and needs more.
+- **Eager versus lazy is a preload decision, not a style.** Next emits
+  `<link rel="preload" as="image">` for every **eager** `<img>` and none for a `loading="lazy"` one,
+  so every eager image is a request racing the LCP element on the same connection. An image above the
+  fold that can be the LCP element stays eager — and only that image, plus `fetchPriority="high"` on
+  it; everything below the fold is `loading="lazy"`. Measured on `/kids`: 8 image preloads before,
+  5 after, with the hero unchanged at eager + `fetchPriority="high"`.
 - **Christmas hero (`/`, seasonal).** Art-directed, not resized. `≥1024`: the 4:5 cut (`desk-*`, 860/1080/1620, ratio 0.8) in the centred poster, with `sizes="min(624px, calc(70.4vh - 84.8px - 1.6 * clamp(20px, 3.2vh, 40px)))"` — the slot is `0.8 × var(--tier-poster-h)` written out, so the browser selects for the box the layout actually draws (372px at 1024×700, 503px at 1024×900, 620px at 1920×1080). `<1024`: the 1080:1650 cut with a synthesised ground below it (`mob-*`, 750/1080/1620, ratio 0.6545), `sizes="100vw"`. Three formats per breakpoint (AVIF, WebP, JPEG), selected by `<source type>` in that order. The `<img>` carries explicit `width`/`height` (the mobile 1080:1650 pair) **and** each branch declares its own `aspect-ratio` in CSS — 1080:1350 at ≥1024, 1080:1400 below — so the reserved box never depends on the loaded file's intrinsic size. The sub-1024 box is shorter than the file on purpose and crops with `object-fit: cover; object-position: center top`: the mobile artwork's bottom fifth is empty cream, and rendering the full frame read as a ~250px gap above the CTA band at 1012 and below. See §10.
 
 **Overflow policy.**
@@ -3816,16 +3898,31 @@ control nobody can see must not be focusable, and that is verified below.
 - **Console errors: 0** across 10 routes, scrolled through. `tsc --noEmit` 0 errors.
   `next lint` 0 errors (96 warnings, all pre-existing). `next build` exit 0.
 
-**10. Deliberate exemptions, and separately the ring-only population.** The first list is untouched
-because it is not in the predicate at all — not controls:
-`.header__logo` and `.drawer__brand` (brand marks — `.drawer__brand`'s 12px exists only
-to clip the shimmer sweep to a rounded frame); `PledgeConsole .rail`,
+**10. Deliberate exemptions, and separately the ring-only population.** The first list is untouched,
+but it holds two kinds and collapsing them was the round-10 error: one kind is **out of the
+predicate**, the other is **inside the predicate and exempt from the shape steps only**.
+
+**(a) Not controls — out of the predicate entirely.** `PledgeConsole .rail`,
 `AdminPanel .filterGroup`, `.badgeGreen`, `.badgeRed`, `.timeline-step-icon` (a `<div>`
 badge), `.sermons__hero-scroll-bar` — containers and badges, which keep `--radius-pill`
 (`.timeline-step-icon` reaches that value through a literal `999px !important` rather
 than the token; value right, owner wrong, and it is a `<div>` either way).
 `.website-feedback-fab__star` is a 44×44 glyph button and therefore takes `50%` like
-every other square icon button; the rule has no carve-outs.
+every other square icon button; the rule has no carve-outs. It is named here to close the
+question, not as an exemption.
+
+**(b) Controls whose box shape is the brand mark's — `.header__logo` (8px) and `.drawer__brand`
+(12px).** Both are `<a>`s. Both declare `border-radius` and, in their `:focus-visible` rule, an
+`outline` — `.drawer__brand` shares one rule with the drawer's other four controls
+(`Header.css:2100–2107`), `.header__logo` has its own (`Header.css:132–135`). §5's outline bullet
+therefore puts them **inside** the predicate, and an earlier draft of this item listing them under
+"not controls" was a contradiction, not a shorthand: an element cannot be exempt as a non-control
+*and* governed as a ring painter. The resolution is the one §5 rule 3 now states in full — the ladder
+does not assign them a shape step, because the radius exists only to clip the shimmer sweep to a
+rounded frame; and the ring clause **is** satisfied, because neither focus rule declares a radius.
+The 8 against the 12 is not a divergence needing a single value: each is the clip frame for its own
+sweep, and neither is a ladder step. If one frame value is wanted across both marks that is a
+content decision, not a gate item — it changes a shimmer clip, not control geometry.
 
 **Correction:** an earlier draft of this list also carried `.header__nav-link`,
 `.header__nav-trigger` and `.header__mega-item` as "navigation links, not buttons", and
@@ -3833,8 +3930,8 @@ that was **wrong** — they are `<a>`s that paint a fill on `:hover`, so they ar
 and they are on the token (§13.12 item 17). The heading of this item reads "deliberate
 exemptions"; that entry was not one.
 
-Twelve selector entries also declare **no radius at all**, and each is correct — but for **four
-different reasons**, and collapsing them was the mistake an earlier draft made. All twelve are
+Ten selector entries also declare **no radius at all**, and each is correct — but for **four
+different reasons**, and collapsing them was the mistake an earlier draft made. All ten are
 transparent with no border:
 
 - **Two are parent-clipped** — `.groups__faq-trigger` and `.groups__portal-tab-trigger` (listed
@@ -3843,29 +3940,31 @@ transparent with no border:
   parent (`.groups__faq-item` 12px, `.groups__portal-tab` `--radius-control`, both
   `overflow: hidden`), measured this round as inset exactly 1px on all sides. Flagged, not fixed —
   a token on either would be clipped away. Full measurement in §5.
-- **Three are the square-ring case** — `.events__card-cta`, `AdminPanel .linkBtn` and
-  `.worship-lyrics-close`. Each is transparent with no border, and each has a `:focus-visible` rule
-  that declares an outline and **no radius**, so the ring is square on a square box: internally
-  consistent, and **in scope but satisfied by construction** — not *exempt*. §5 decides this case
-  explicitly, and the wording is the decision: because these elements are governed, a radius later
-  added to one of these focus rules is a defect this contract catches. An earlier draft of this
-  bullet said *out of scope by absence*, which contradicted §5's outline bullet and is corrected.
-  `.worship-lyrics-close`
-  was in the group below until this round gave it an authored ring. **The reason is consistency, not
-  conformance, and an earlier draft of this bullet overstated it:** it said the user-agent ring "sits
-  at ~1.05:1 on the dark lyrics panel", which is wrong. Chrome's default ring here computes to
-  `rgb(0, 95, 204)`, which measures **3.20:1** against the dark panel (`#0b0f19`) and **5.49:1**
-  against the light one (`#f5f5f5`) — so it passed SC 1.4.11 in both themes. The 1.05:1 figure is the
-  number for a *white* ring on the *light* panel, my own finding from the same round, misattributed to
-  the UA ring. What the authored ring buys is that the indicator is **deterministic and
-  brand-owned** rather than a platform accent colour that differs between browsers and OSes, at 3px
-  instead of Chrome's default: **4.62:1** dark and **3.80:1** light. It declares no radius, so it
-  lands here rather than needing a ladder value. Two of the three
-  (`.events__card-cta`, `AdminPanel .linkBtn`) set `outline` only in the focus state; the third is
-  the same shape.
-- **Five author no edge at all in any state** — `.modal__close-button`, `.sbi__lightbox-close`,
-  `.heartbeat-conference__modal-close`, `.res-prayer__card-cta`, `.kids-faq-trigger`. Each is
-  `background: none; border: none` with no hover fill and no focus rule of its own.
+- **Four are the square-ring case** — `.events__card-cta`, `AdminPanel .linkBtn`,
+  `.worship-lyrics-close` and `.res-prayer__card-cta`. Each is transparent with no border, and each
+  has a `:focus-visible` rule that declares an outline and **no radius**, so the ring is square on a
+  square box: internally consistent, and **in scope but satisfied by construction** — not *exempt*.
+  §5 decides this case explicitly, and the wording is the decision: because these elements are
+  governed, a radius later added to one of these focus rules is a defect this contract catches. An
+  earlier draft of this bullet said *out of scope by absence*, which contradicted §5's outline bullet
+  and is corrected.
+  `.worship-lyrics-close` and `.res-prayer__card-cta` were each in the group below in an earlier
+  round and each was given an authored ring — `.worship-lyrics-close` for **consistency, not
+  conformance**, and `.res-prayer__card-cta` because a standalone control also has to clear
+  SC 2.5.8's 24×24 floor and its box was doing that on `min-height` alone with no authored
+  indicator. **An earlier draft of this bullet overstated the `.worship-lyrics-close` reason:** it said
+  the user-agent ring "sits at ~1.05:1 on the dark lyrics panel", which is wrong. Chrome's default
+  ring there computes to `rgb(0, 95, 204)`, which measures **3.20:1** against the dark panel
+  (`#0b0f19`) and **5.49:1** against the light one (`#f5f5f5`) — so it passed SC 1.4.11 in both
+  themes. The 1.05:1 figure is the number for a *white* ring on the *light* panel, my own finding
+  from the same round, misattributed to the UA ring. What the authored ring buys is that the
+  indicator is **deterministic and brand-owned** rather than a platform accent colour that differs
+  between browsers and OSes, at 3px instead of Chrome's default: **4.62:1** dark and **3.80:1**
+  light. Neither of the two declares a radius, so both land here rather than needing a ladder value.
+  Three of the four (`.events__card-cta`, `AdminPanel .linkBtn`, `.res-prayer__card-cta`) set
+  `outline` only in the focus state; `.worship-lyrics-close` is the same shape.
+- **Two author no edge at all in any state** — `.modal__close-button` and `.sbi__lightbox-close`.
+  Each is `background: none; border: none` with no hover fill and no focus rule of its own.
   `.sbi__lightbox-close` also matches the broad `.sbi a:focus-visible` / `.sbi button:focus-visible`
   / `.sbi summary:focus-visible` ring rule (`SBI.css:97–99`), which also declares no radius — so ring
   and box agree there too.
@@ -3873,12 +3972,22 @@ transparent with no border:
   the control radius through that selector; the `.header__nav-trigger` rule itself is only the 2px
   `::after` underline bar, a pseudo-element and out of scope.
 
+**Correction — two entries left this list, and the count with them.** `.kids-faq-trigger` and
+`.heartbeat-conference__modal-close` were on the list above until this round's orphan-rule audit
+(item 24) established that neither selector exists any more: both rules were deleted, and only a
+comment naming them remains in the stylesheet (`Kids.css:1352`, `HeartbeatConferencePromo.css:821`).
+A selector that declares nothing cannot appear in an enumeration of selectors that declare nothing
+*but* a missing radius. The list is ten entries across nine distinct selectors, not twelve, and §5's
+cross-reference to it reads ten to match. This is the defect class the round-10 G1 pass caught: the
+deletions and the enumeration were made in different passes, and the enumeration was not re-read
+against the tree — the same rule this item's own note 6 states for the register.
+
 **The correct reason is not "a radius cannot paint on them"** — that reasoning is what hid the
 focus-ring cases in item 18. The defect this contract exists to catch is a **ring whose radius
 disagrees with the box it rings**: the radius is on the box, or it is on a focus rule and should
-not be. Five rules did the latter and all five are fixed in item 18. These twelve do not.
+not be. Five rules did the latter and all five are fixed in item 18. These ten do not.
 
-**Where the ring-only population actually lives, and a correction to my own scan.** The twelve
+**Where the ring-only population actually lives, and a correction to my own scan.** The ten
 above are what a class-keyed scan finds. A ring can also arrive from a **broad element selector** —
 `.sbi a:focus-visible`, `.sbi button:focus-visible`, `.sbi summary:focus-visible`, `.footer__link:focus-visible`
 — reaching elements no class-keyed scan would enumerate, and each of those is the same square-ring
@@ -4808,9 +4917,9 @@ both `/week-of-prayer` Zoom anchors were already authored. Three genuinely had n
 
 | control | file | ring added |
 |---|---|---|
-| `.header__logo` (the home `<Link>`) | `Header.css` | `2px solid var(--nbcfc-primary, #6bbea2)`, offset `2px` |
-| `.back-to-top` | `BackToTop.css` | same colour, offset `3px` |
-| `.res-prayer__card-cta` | `WeekOfPrayerSection.css` | same colour, offset `3px` |
+| `.header__logo` (the home `<Link>`) | `Header.css` | `2px solid var(--nbcfc-primary, #458787)`, offset `2px` |
+| `.back-to-top` | `BackToTop.css` | `#458787` at offset `3px` — **re-authored in item 28**, because a single authored colour could not clear SC 1.4.11 over `/kids`' full-bleed bands |
+| `.res-prayer__card-cta` | `WeekOfPrayerSection.css` | `2px solid var(--nbcfc-primary, #458787)`, offset `3px` |
 
 The declarations are copied from the control's own siblings, not chosen. `.header__logo` was the one
 header control without a ring while `nav-link`, `nav-trigger`, `search`, `give`, `visit` and
@@ -4834,18 +4943,31 @@ surface under it is what varies:
 Every one clears the **3:1** floor of SC 1.4.11. Two caveats were found by checking rather than
 reasoning:
 
-- **The fallback in `var(--nbcfc-primary, #6bbea2)` never renders and is not accessible if it ever
-  did.** It measures **2.21:1** on white — under the floor. It is inert only because
-  `--nbcfc-primary` is defined at `:root` and always resolves. The ten existing rings that carry the
-  same fallback have the same property, so this is a latent hazard in the house pattern, not
-  something introduced here; it is recorded rather than silently copied.
+- **The fallback was `#6bbea2`, and the G1 pass ruled it a fix rather than a recorded hazard — so it
+  is fixed.** The declaration this round copied from the house pattern was
+  `var(--nbcfc-primary, #6bbea2)`; `#6bbea2` measures **2.21:1** on white, under the floor. It is
+  inert only because `--nbcfc-primary` is defined at `:root` (`variables.css:6`) and therefore always
+  resolves — but an unreachable value that is wrong is still wrong, and "unreachable today" is not a
+  property the next edit inherits. All **25** declarations in the tree that carried it — 21 in
+  `Header.css`, 2 in `Sermons.css`, and one each in `WeekOfPrayerSection.css` and `BackToTop.css` —
+  now carry the token's real value, `var(--nbcfc-primary, #458787)`. Re-derived:
+  `#458787` on white is **4.143:1**, above the 3:1 floor, so the fallback and the token can no longer
+  disagree. The hex is gone as a **`var()` fallback**: `grep -r '#6bbea2' src` returns nothing.
+  It is **not** gone from the tree, and an earlier draft of this bullet implied it was. The colour
+  survives in **22** declarations as the alpha tint `rgba(107, 190, 162, α)` — 19 in `Header.css`,
+  2 in `nbcfc.scss`, 1 in `Sermons.css` — so the grep is literally true and misleading at once:
+  it searches one spelling of a colour the tree still paints. Those 22 are separators, hover fills
+  and hairline borders, and they are **not** `--nbcfc-primary` (`rgb(69, 135, 135)`) at reduced
+  alpha — they are a second, lighter, un-tokenised teal. Recorded, not tokenised, and §2 now carries
+  the count with the reason.
 - **Three scopes re-point the variable, and each was checked separately.** `/` re-points it to
   `--seasonal-oxblood` (`#8a3a3a`, **4.93:1** on the seasonal wall) on `.header--seasonal` and
   `.drawer--seasonal`; `/easter` re-points it to `#0d9488` (**5.33:1** on its `#050816` page,
   **3.74:1** on white). `.header__logo` is inside `.header--seasonal` on `/`, so it inherits oxblood
   and passes. `.back-to-top` is a **sibling of `SeasonalScope`, not a child** — verified in
   `layout.tsx`, where `<BackToTop />` sits after `</SeasonalScope>` — so it never inherits the
-  seasonal value and keeps the `#458787` numbers in the table above. `.res-prayer__card-cta` renders
+  seasonal value and keeps the `#458787` numbers in the table above (that is its brand channel; its
+  outer channel is the browser's adaptive ring, item 28). `.res-prayer__card-cta` renders
   only on `/week-of-prayer`, which re-points nothing.
 
 `.res-prayer__card-cta` also moved **24px → 28px** on `min-height`. It is a standalone control, so SC
@@ -4935,7 +5057,7 @@ starts in parallel with the LCP image, on the same throttled connection.
 | `/kids` | Nursery Room | 4:3 card | 125,285 B | 9,522 B |
 | `/kids` | dedication photo | 540 px | 278,938 B | 133,530 B @1080 |
 | `/kids` | scripture panel | 600 px | 308,963 B | 63,444 B @768 |
-| `/worship` | featured cover | `min(100%, 220px)` | 107,492 B | 17,400 B @440 |
+| `/worship` | featured cover | `min(100%, 220px)` | 107,492 B | 8,782 B @220 (1×) · 19,364 B @480 (2×) |
 | `/worship` | hero | `100vw` | 551,094 @1920 · 1,094,770 @2560 | 238,224 · 512,688 |
 | `/worship` | grid cover ×9 | ≥220 px cell | 128,128 B (600×600bb) | 16,721 @220 · 36,495 @320 |
 
@@ -4964,6 +5086,13 @@ for the other's family.
 cover is correct only because `.worship-featured-release__art` is `min(100%, 220px)` — and at ≥720 px
 `width: 100%` inside a `minmax(160px, 220px)` grid column, which still resolves to 220 px. Confirmed
 in the rule set, not inferred from the class name.
+
+*And one figure that was quoted wrongly here.* The cover's `src` carries `w_440` (17,400 B), and an
+earlier version of the table above presented that as the delivered size. It is not a ladder step:
+`APPLE_COVER_WIDTHS` is `[220, 320, 480, 600]`, so 440 exists only as the non-`srcset` fallback — the
+value a browser that ignores `srcset` would fetch. Every browser that honours it selects **220** at
+1× (8,782 B) or **480** at 2× (19,364 B). The delivered figures are the ones in the table; 440 is a
+floor, not a result.
 
 *Verified on the wire.* `/kids` **8 → 5** image preloads, with the hero carrying `imageSrcSet` +
 `sizes` and the three content images now `loading="lazy"`; `/worship` all 9 covers carry a srcset and
@@ -5060,6 +5189,145 @@ scrubbing layer on this route and why dropping `item_name` mattered more than it
 logs (the code path and the deployed revision are proven from the repository; nobody POSTed a canary
 to production); whether PayFast follows a 307 on an ITN POST; whether production returns a stack
 trace on `TRACE`.
+
+**28. The G3 pass: one ring re-authored on arithmetic, `/kids` gated on motion, and two wrong
+figures corrected.**
+
+`references/a11y-22.md` run as a gate by `web-a11y` against the four changed surfaces. It returned
+**BLOCK** on one item, and the block was correct.
+
+**a. `.back-to-top`'s authored ring was a regression, and it is arithmetic rather than taste.**
+Item 25 gave this control an authored `#458787` ring where it had previously had none — meaning the
+browser's adaptive `outline: auto` had been doing the work. Measured on the three full-bleed bands
+`/kids` puts under this control's fixed bottom-right corner:
+
+| band | colour | `#458787` ring | floor |
+|---|---|---|---|
+| `.kids-hero-section` | `#E63946` | **1.006:1** | 3:1 (SC 1.4.11) |
+| `.kids-age-section` | `#3A86FF` | **1.190:1** | 3:1 |
+| `.kids-safety-section` | `#FFBE0B` | **2.490:1** | 3:1 |
+
+The fix cannot be a different authored colour, and that is provable rather than a judgement. The
+outermost band of a ring is the only one adjacent to the page, so it alone carries the contrast
+requirement — and this control's page is either near-black (`--bg-primary` dark, `#121212`,
+L 0.006), near-white (`#f5f5f5`, L 0.913), or one of those bands. To clear the red band a colour
+needs L ≤ 0.084 or L ≥ 0.706; to clear the yellow band it needs L ≤ 0.160; to clear the dark page it
+needs L ≥ 0.118. **The three sets do not intersect**, so no single outermost colour works:
+
+| candidate | vs dark page | vs red band | vs blue band | vs yellow band |
+|---|---|---|---|---|
+| `#ffffff` (L 1.0) | 18.734 ✓ | 4.168 ✓ | 3.480 ✓ | **1.664 ✗** |
+| `#0d0d0d` (L 0.004) | **1.037 ✗** | 4.663 ✓ | 5.584 ✓ | 11.682 ✓ |
+
+The rule is therefore **two channels**: the outer one is the browser's adaptive `outline: auto` —
+the state this control had before item 25, and the only thing that can adapt to a background a
+stylesheet cannot know — and the brand colour stays as the inner channel, where its neighbour *is*
+known. It sits outside the control's 2px white border and measures **4.143:1** against it; drawn
+flush it would measure **1.376:1** against the button's own `--nbcfc-primary-dim` fill, which is why
+`outline-offset` remains and the ring is not drawn against its own fill. Item 25's brand-ownership
+intent survives as the inner channel; its claim that one authored colour could be the whole
+indicator does not, and the measurement above is why.
+
+**b. `/kids` animated with no `prefers-reduced-motion` gate at all.** Nineteen `whileInView`
+reveals sharing one module-level variants object, a hero `scale` animation, and two decorative float
+blocks on `repeat: Infinity` — an indefinite loop with no end state, which is precisely what the
+media query exists to stop. Nothing in `src/` referenced `useReducedMotion()` or `MotionConfig` on
+this route.
+
+Fixed with the **house pattern, not a new one**: `WhatsHappening.jsx` and `PledgeSection.tsx` both
+gate on `useReducedMotion()`, so `/kids` does too. The shared variants object is now built per
+render from `useReducedMotion()` — same identifier, so all nineteen call sites are untouched and the
+reduced branch makes the hidden state *be* the visible state rather than animating to it. The hero
+`scale` and both infinite floats are gated explicitly. `KidsScriptureSplit.jsx` renders on this
+route with two reveals of its own and is gated the same way.
+
+**c. Two figures corrected in place, both of them wrong surfaces or wrong widths.**
+
+- The `.res-prayer__card-cta` ring comment quoted the card as `--card-bg` — `#fafafa` light,
+  `#1a1a1a` dark — and 3.97:1 / 4.20:1 from that. The shipped rule is `background: #ffffff` in
+  **both** themes (the base rule and the `.light` override declare the same value), so the real
+  figure is **4.143:1**. The comment now says so; the ring declaration is unchanged apart from its
+  fallback (below).
+- The `#6bbea2` fallback: item 25 recorded it as a latent hazard. The G1 pass ruled it a fix, and it
+  is one — all **25** declarations now carry `var(--nbcfc-primary, #458787)`, the token's real value,
+  so fallback and token cannot disagree. Corrected in item 25's narrative above, not only here.
+
+**d. The rows that were not run, named rather than rounded up.** The verification browser is
+disconnected, so screenshots at 375 and 1280, the keyboard-only walkthrough, axe, Lighthouse, zoom
+and reflow, and the LCP/INP/CLS numbers are all `VERIFICATION: UNAVAILABLE`. What the pass *did*
+establish by reading the rule set and the built CSS: all seven ring colours re-derive exactly and
+clear 3:1; `.res-prayer__card-cta` renders **97×28** (SC 2.5.8 met, with the ring clear of the clip
+edge); item 26's `loading="lazy"` changed nothing a11y-relevant and no `alt` was added or removed;
+the `/kids` hero stayed eager with `fetchPriority="high"` and the `/worship` hero and featured cover
+stayed eager.
+
+**e. Reported and not fixed — findings a human owns.** The pass returned five more, none of them a
+block: `.search-palette__input` and `.worship-cmd-input` declare `outline: none` and rely on a
+border change alone; nine `/worship` grid controls carry `${title} cover art` as the accessible name
+on an image inside a button, which pollutes the name; form placeholders measure 2.181–2.674:1,
+which is permitted for placeholder text but poor; a `role="tablist"` container has no `tabpanel`;
+and the two cross-cutting items already named — the 141 KB dead-CSS prune (item 24) and the 85 raw
+Cloudinary URLs in 24 files (item 26). Each is real, each is outside the four gates this unit was
+scoped to close, and none of them is a claim of conformance.
+
+**29. A shipped stylesheet that does not compile: `nbcfc.scss` is being served as raw SCSS, and
+`/disclaimer` and `/privacy-policy` are drawing their card, heading and body rules from it.**
+
+Found while resolving §2's unnamed tokens — the attempt to trace `#6b7280` ended at
+`.nbcfc-text{color:$nbcfc-gray}` in the **built** stylesheet, which is not valid CSS. That is not a
+documentation defect, and it is not this unit's work: `global.css` was last touched at `141096b` and
+`nbcfc.scss` at `b457760`, and `master` carries the same import. It is live in production today.
+
+**The mechanism, observed rather than inferred.** `src/styles/global.css:9` imports the file —
+`@import './nbcfc.scss';` — and the *importing* file is `.css`. `sass` is installed
+(`^1.93.2`, `node_modules/sass` present), but nothing hands this file to it: the import resolves
+through the CSS loader chain, so SCSS passes straight to the minifier. Two behaviours follow, and
+both were read off the output rather than reasoned about:
+
+- an **unknown at-rule inside a rule body removes the whole rule** — `@include` appears **0** times
+  in the built CSS, and every rule whose body opened with one is absent too;
+- an **invalid value drops only that declaration** — the surrounding declarations survive.
+
+**What ships.** The sheet is ~45 KB in both environments and carries a **940-byte** segment of raw
+SCSS: three `@mixin` definitions (`glass-morphism`, `gradient-bg`, `hover-lift`) and **9** raw
+constructs (`$nbcfc-primary` ×4, `$nbcfc-secondary` ×1, `$nbcfc-gray` ×1, plus the three mixin
+heads). The built filename is a content hash that changes on every build, so it is identified by
+its two stable properties instead — it is the sheet that carries `.nbcfc-text`, and it is the one
+`/_next/static/css/<hash>.css` reference on `/disclaimer` that contains a `$`. Per selector,
+measured against it:
+
+| selector | source | shipped | rendered on |
+|---|---|---|---|
+| `.nbcfc-card` | `@include glass-morphism; @include hover-lift; padding: 2rem; margin: 1rem 0;` | **absent — no rule at all** | `/disclaimer`, `/privacy-policy` |
+| `.nbcfc-heading` | family, `font-weight: 700`, `color: $nbcfc-primary`, three `@include` media blocks | **absent — no rule at all** | `/disclaimer`, `/privacy-policy` |
+| `.nbcfc-text` | `color: $nbcfc-gray; font-family: Poppins; font-weight: 400; line-height: 1.6` | colour **dropped** as invalid; the rest ships | `/disclaimer`, `/privacy-policy` |
+| `.nbcfc-button` | `@include gradient-bg; @include flex-center; …`; `:hover { box-shadow: rgba($nbcfc-primary,.3) }` | gradient and flex-centring **gone**; hover shadow **dropped**, `transform` survives | none — not in any built page |
+| `.nbcfc-hero` | `@include flex-center; background: … darken($nbcfc-primary,20%) …` | flex and both backgrounds **dropped** | none — 0 consumers |
+
+**Confirmed in production, not only locally.** `https://www.nbcfc.co.za/_next/static/css/b3c9007d8d522938.css`
+is **45,443 B** and carries **6** occurrences of `$nbcfc-gray` / `$nbcfc-primary` /
+`$nbcfc-secondary`. The defect is on the deployed `master`, on the two routes that carry the site's
+legal copy.
+
+**Why the heading is not visibly broken, which is the part worth writing down.** On `/disclaimer`
+the `<h1 class="nbcfc-heading …">` still gets Montserrat at 700 — from a *different* sheet's
+element rule, `h1,h2,h3,h4,h5,h6 { font-family: var(--font-montserrat), "Montserrat", sans-serif;
+font-weight: 700 }`. So the family and the weight survive by coincidence of an element selector, and
+what is actually lost is the brand-teal colour and all three responsive size steps. This is exactly
+why "the page looks fine" is not evidence: the rule is gone and something else is covering for it.
+`.nbcfc-card` has no such cover — it ships **nothing**: no padding, no margin, no glass background,
+no radius, on two content routes.
+
+**Not fixed here, and the reason is the rule this document already applies.** Any fix activates the
+four mixins and five dropped declarations at once, across at least two live routes — a rendered
+before/after change, which is the screenshot row G3 requires and which this session cannot run
+(browser disconnected, §13.12 item 28d). The same reasoning that held item 24's 141 KB prune holds
+this: shipping it on reasoning alone is the failure mode this section exists to prevent. What *was*
+done is the one adjacent change with provably zero rendering effect — the dead `--nbcfc-gray` token
+in §2, removed after confirming it had no `var()` consumer anywhere.
+
+**The residual bytes are not a performance finding.** 940 B of a 45 KB sheet. Named so it is not
+mistaken for one; the cost here is unapplied style, not weight.
 
 
 

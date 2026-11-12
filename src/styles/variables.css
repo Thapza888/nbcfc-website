@@ -11,7 +11,13 @@
      either way. Use it wherever primary carries text, or sits under it. */
   --nbcfc-primary-dim: #3a6f6f;
   --nbcfc-secondary: #5d9c7e;
-  --nbcfc-gray: #6b7280;
+  /* `--nbcfc-gray: #6b7280` was here and is removed. Zero consumers in the tree —
+     no `var(--nbcfc-gray)` in any stylesheet, no JS, no script — and `#6B7280` is
+     the default-Tailwind grey DESIGN.md §2 lists as forbidden, so it was a dead
+     declaration carrying a forbidden value. Measured 3.88:1 on `#121212` and
+     4.43:1 on `#f5f5f5`, below AA on both. Nothing read it. (The SCSS variable
+     `$nbcfc-gray` in nbcfc.scss is a separate, still-live thing — that file does
+     not compile and its declaration is dropped; DESIGN.md §13.12 item 29.) */
   --nbcfc-light: #8bb8b8;
 
   /* Warning — "pledged over goal" copy. DESIGN.md §2 State semantics. */
