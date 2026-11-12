@@ -4995,5 +4995,71 @@ declaration removes their files and their preloads. Not done here — it changes
 every route and deserves its own measurement pass, since a weight that is only ever *inherited*
 (no explicit `font-weight` rule) would still be needed.
 
+**27. The G4 verdict on the money route: BLOCK — and the block is a deploy, not a defect.**
+
+`references/security-pass.md` run end to end against `/api/payfast/notify` by `web-security`, whose
+verdict owns this gate. **It returned BLOCK.** The reason is worth stating precisely, because it is
+not a code defect in the tree:
+
+**[High — the block] The revision serving production still logs the full raw ITN body.** The fix has
+been in the tree since `6b00a92`, but it is on `fix/open-items` and production is running `master` at
+`b7b790e`. Confirmed by reading `master` directly:
+`git show master:src/app/api/payfast/notify/route.ts` → line 15 is
+`console.log('[PayFast Notify]', new Date().toISOString(), body);` — the whole body, on every POST.
+The body is the payer's first name, last name, email address and cell number. Corroborated on the
+wire: `POST https://nbcfc.co.za/api/payfast/notify` → `307` with
+`cache-control: public, max-age=0, must-revalidate`, against the corrected route's `405` +
+`Allow: POST` + `no-store`. **Until this is deployed, every live donor's PII is written to Vercel
+logs.** Deployment is Thapza's (G5); authorization was requested.
+
+*Fixed from the same pass — all Low except the barrier, all in code this session authored:*
+
+- **[Low] The 16 KB cap was measured in UTF-16 code units, after the whole body was buffered.** A
+  body of 32,000 bytes of 4-byte UTF-8 has a `String.length` of 16,000 and *passed* the old check —
+  it was accepted and logged. The comment claimed "real bytes", which was false: the same defect
+  class as a wrong number, in prose. The body is now read through `readCappedText`, which counts
+  **`value.byteLength` while streaming and cancels the reader the moment the cap is passed**, so the
+  cap is on bytes and an oversized POST is never fully buffered. Re-measured: a true
+  `Transfer-Encoding: chunked` request of 32,000 bytes of 4-byte UTF-8 is
+  `rejected: body exceeded 16384 bytes`, while a legitimate ~80-byte chunked body still returns 200
+  and is logged.
+- **[Low] `JSON.stringify` does not escape U+0085, U+2028 or U+2029**, so a field value could split a
+  log line. Escaped explicitly. Re-measured with `m_payment_id=A<U+2028>B<TAB>C<NUL>`:
+  `{"m_payment_id":"A\\u2028B\tC\u0000"}`.
+- **[Low] `item_name` was the one allowlisted field whose value the payer controls**, so
+  `item_name=someone@example.com` was a route for a payer's own PII into our log. Dropped from
+  `LOGGABLE_FIELDS`; nothing consumed it. The allowlist is now four PayFast identifiers and the
+  amount — nothing a payer chooses.
+- **[Medium] §6 is enforced by a flag now, not by a paragraph.** `NOTIFY_ACTIONS_ENABLED` is `false`
+  and typed `boolean` so the branch stays reachable to `tsc` and ESLint. The route's single seam,
+  `applyNotification()`, **throws** — so enabling the flag without first implementing the signature
+  check, the timestamp window and the replay store produces a loud failure instead of a route that
+  half-works and looks like it verifies things. A comment cannot stop the next commit; this can.
+- **[Medium] `notify_url` pointed at the apex, which 307-redirects to `www`.** Payment notifications
+  depended on PayFast choosing to follow a redirect on a POST, and `Giving.jsx` and the project's own
+  `docs/yoco-giving-integration.md:78` named *different* hosts. The form now sends
+  `https://www.nbcfc.co.za/api/payfast/notify`, matching the dashboard. `return_url` and
+  `cancel_url` deliberately stay on the apex: they are browser GET navigations made by the payer, and
+  a redirect costs them one hop — unlike the ITN, which no human is watching.
+
+*Verified after the fixes, against the running production build:* all seven PII strings
+(`name_first`, `name_last`, `email_address`, `cell_number`, and the actual name, email and cell
+posted) appear **0 times** in the log; `item_name` 0 times; the only line written carries the four
+identifiers prefixed `unverified`; `GET`/`HEAD`/`PUT`/`DELETE` → `405` with `Allow: POST` and
+`Cache-Control: no-store`; `OPTIONS` → `204` with no `Access-Control-Allow-Origin`; `next build` exit
+0, `tsc --noEmit` 0 errors, `next lint` 0 errors.
+
+*Named and not fixed.* No rate limit on an unauthenticated POST (finding 7, Low — an edge/WAF
+concern, not a route concern, and the log line is bounded at 4 fields × 64 chars). `TRACE` returns
+`500` with a stack trace in `next dev`, because `new NextRequest` rejects the method before the
+handler runs; not addressable inside an App Router route. §13's third bullet (Sentry `beforeSend`) is
+N/A — there is no Sentry dependency, which is exactly why the allowlist in this file is the only
+scrubbing layer on this route and why dropping `item_name` mattered more than its severity suggests.
+
+*Still UNVERIFIED, and named as such:* whether real payer PII is currently **retained** in Vercel
+logs (the code path and the deployed revision are proven from the repository; nobody POSTed a canary
+to production); whether PayFast follows a 307 on an ITN POST; whether production returns a stack
+trace on `TRACE`.
+
 
 

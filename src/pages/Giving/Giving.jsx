@@ -19,7 +19,22 @@ const SNAPSCAN_LOGO = 'https://pos.snapscan.io/images/qr/titlebar_logo.png';
 const PAYFAST_RECEIVER = '10092253';
 const PAYFAST_RETURN_URL = 'https://nbcfc.co.za/giving/return';
 const PAYFAST_CANCEL_URL = 'https://nbcfc.co.za/giving/cancel';
-const PAYFAST_NOTIFY_URL = 'https://nbcfc.co.za/api/payfast/notify';
+/*
+  `www`, not the apex, and the difference is not cosmetic.
+
+  The apex 307-redirects to `www` (verified: `POST https://nbcfc.co.za/api/payfast/notify`
+  returns `307` with `location: https://www.nbcfc.co.za/...`). A 307 preserves
+  method and body, so the ITN *should* survive — but it means payment
+  notifications depend on PayFast choosing to follow a redirect on a POST, and if
+  it does not, notifications are lost silently. `docs/yoco-giving-integration.md:78`
+  already names the `www` host as the dashboard's Notify URL, so form and
+  dashboard disagreed; they now agree.
+
+  `return_url` and `cancel_url` stay on the apex on purpose. They are browser GET
+  navigations made by the payer's own browser, and a redirect costs them one hop
+  and nothing else — unlike the ITN, which no human is watching.
+*/
+const PAYFAST_NOTIFY_URL = 'https://www.nbcfc.co.za/api/payfast/notify';
 
 const HERO_IMAGE =
   'https://res.cloudinary.com/dzqygyvhx/image/upload/v1780559205/1E6A7406_vll1dv.jpg';
