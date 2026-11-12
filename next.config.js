@@ -26,6 +26,10 @@ const nextConfig = {
   },
   // Fix workspace root warning - use absolute path
   outputFileTracingRoot: path.join(__dirname),
+  // Stop advertising the framework. `X-Powered-By: Next.js` was on every
+  // response; it names the stack to anyone fingerprinting the site and buys
+  // nothing. Verified present before the change and absent after, on the wire.
+  poweredByHeader: false,
   // ESLint and TypeScript now gate the build. Both were `true` while the
   // codebase carried 79 lint errors and 12 type errors; both are at zero, so
   // the escape hatches come off and a regression fails the build instead of

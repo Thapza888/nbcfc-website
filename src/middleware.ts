@@ -138,6 +138,24 @@ export async function middleware(request: NextRequest) {
     'camera=(), microphone=(), geolocation=()',
   );
 
+  // COOP, and deliberately NOT COEP.
+  //
+  // COOP severs the `window.opener` reference a cross-origin page would
+  // otherwise hold on us, which is the primitive behind reverse tabnabbing and
+  // a class of cross-site leak. Decision checked against the app rather than
+  // assumed: nothing here opens a cross-origin popup (`window.open` appears
+  // nowhere in `src/`), and giving is a same-tab form POST to
+  // payment.payfast.io, which a top-level navigation is unaffected by. So
+  // `same-origin` costs the site nothing.
+  //
+  // COEP is the other half of cross-origin isolation and is NOT set, on
+  // purpose. `require-corp` would block every subresource that does not send
+  // `Cross-Origin-Resource-Policy`, which is most of what this site renders —
+  // Cloudinary images through the custom loader, YouTube thumbnails and embeds,
+  // iTunes preview audio, the Streamworks iframe — and none of those origins can
+  // be made to opt in. Isolation is not worth a broken page.
+  response.headers.set('Cross-Origin-Opener-Policy', 'same-origin');
+
   return response;
 }
 

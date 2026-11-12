@@ -15,10 +15,9 @@
   See REVEAL_AT in WebsiteFeedbackFab.jsx.
 
   The stack is arithmetic on purpose, and it mirrors BackToTop.css exactly:
-  base   = 24px bottom + 44px control + 12px gap
-  <=640  = 18px bottom + 40px control + 12px gap
-  <=480 with the campaign bar lifts by the same shared token, so the two
-  controls can never drift apart. Change one, change the other.
+  base = 24px bottom + 44px control + 12px gap. Below 768 the tab is hidden
+  outright, so that base stack is the only one that applies — see the
+  responsive block at the end of this file.
 */
 .website-feedback-fab {
   position: fixed;
@@ -322,11 +321,25 @@
 }
 
 /*
-  Responsive: the tab keeps its bottom-right corner at every width and only
-  scales down. The old rules re-pinned it to `top: 50%` below 1024px, which is
-  what put it over the hero CTA on a phone — that override is deleted, not
-  tuned. Each step mirrors the matching `.back-to-top` breakpoint:
-  base = 24 + 44 + 12; <=640 = 18 + 40 + 12.
+  Responsive. The tab keeps its bottom-right corner from 768 up and scales once
+  at 1023. Below 768 it is hidden outright. Two reasons, neither of them taste:
+
+    • It is a fixed vertical overlay on the narrowest viewport in the system.
+      The horizontal room it needs is room the content needs, and this is the
+      only control on the site whose label runs perpendicular to the text.
+    • At the sizes below that point it had been tuned down to a 0.62rem
+      vertical label — the smallest, least legible control we ship.
+
+  What it offers is a shortcut to "Resources", which is a primary nav item in
+  every phone layout, so no destination is lost. `display: none` rather than
+  `opacity: 0` is deliberate: it keeps the link out of the tab order and out of
+  the accessibility tree, so nothing invisible can still be focused or announced.
+
+  The previous <=640 and <=480 blocks repositioned and scaled the tab below this
+  point, and lifted it above the campaign sticky bar on `/new-building-project`.
+  Both are unreachable once the tab is hidden below 768, so they are deleted
+  rather than left as cascade-dead CSS. The shared `--pledge-sticky-h` token
+  those rules used is still consumed by `.back-to-top`, so it stays defined.
 */
 @media (max-width: 1023px) {
   .website-feedback-fab__tab {
@@ -336,32 +349,9 @@
   }
 }
 
-@media (max-width: 640px) {
+@media (max-width: 767px) {
   .website-feedback-fab {
-    right: 16px;
-    bottom: calc(18px + 40px + 12px);
-  }
-
-  .website-feedback-fab__tab {
-    font-size: 0.62rem;
-    min-height: 96px;
-    min-width: 40px;
-  }
-
-  .website-feedback-fab__panel {
-    width: 100%;
-  }
-}
-
-/*
-  The campaign sticky bar owns the bottom band on a phone, so this tab lifts by
-  the same shared token `.back-to-top` uses — plus the height of the control it
-  is stacked on, so the two can never collide. One token, one arithmetic, and
-  the two consumers cannot drift.
-*/
-@media (max-width: 480px) {
-  main:has(#pledge) ~ .website-feedback-fab {
-    bottom: calc(var(--pledge-sticky-h, 4.3125rem) + env(safe-area-inset-bottom) + 60px);
+    display: none;
   }
 }
 

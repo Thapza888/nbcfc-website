@@ -4794,4 +4794,123 @@ census as its evidence, and it is recorded here so the next round starts from th
 of rediscovering it. What *was* done is the five-rule subset that needs no rendered check, because
 each deleted selector provably matches nothing.
 
+**25. Three missing focus rings, a mobile overlay removed, and the security pass on the money route.**
+
+Three separate open items, grouped because they were closed in one pass and each is small enough that
+a separate section would be longer than the change.
+
+**a. Focus indicators — three controls had none, and the fourth already did.**
+
+The audit list had five candidates. Checking each against the rule set rather than trusting the list:
+**two were false positives.** `.wop-zoom__btn:focus-visible` already existed in
+`WeekOfPrayerPage.css` (`outline: 3px solid var(--nbcfc-primary, #458787); outline-offset: 3px`), so
+both `/week-of-prayer` Zoom anchors were already authored. Three genuinely had nothing:
+
+| control | file | ring added |
+|---|---|---|
+| `.header__logo` (the home `<Link>`) | `Header.css` | `2px solid var(--nbcfc-primary, #6bbea2)`, offset `2px` |
+| `.back-to-top` | `BackToTop.css` | same colour, offset `3px` |
+| `.res-prayer__card-cta` | `WeekOfPrayerSection.css` | same colour, offset `3px` |
+
+The declarations are copied from the control's own siblings, not chosen. `.header__logo` was the one
+header control without a ring while `nav-link`, `nav-trigger`, `search`, `give`, `visit` and
+`hamburger` all had one — same colour, same `2px` offset, so the header still reads as one system. The
+offset is `3px` where the house convention is `3px` (51 uses) and `2px` where the sibling set uses
+`2px` (46 uses).
+
+**The ring colour, measured rather than assumed, because the first draft of this paragraph got it
+wrong.** `--nbcfc-primary` resolves to **`#458787`**, and it is **not** re-pointed by dark mode — dark
+mode changes `--bg-primary` and `--card-bg`, not the brand teal. So the ring is one colour and the
+surface under it is what varies:
+
+| surface | `#458787` ring |
+|---|---|
+| white | 4.14:1 |
+| light page `#f5f5f5` | 3.80:1 |
+| light card `#fafafa` | 3.97:1 |
+| dark card `#1a1a1a` | 4.20:1 |
+| dark page `#121212` | 4.52:1 |
+
+Every one clears the **3:1** floor of SC 1.4.11. Two caveats were found by checking rather than
+reasoning:
+
+- **The fallback in `var(--nbcfc-primary, #6bbea2)` never renders and is not accessible if it ever
+  did.** It measures **2.21:1** on white — under the floor. It is inert only because
+  `--nbcfc-primary` is defined at `:root` and always resolves. The ten existing rings that carry the
+  same fallback have the same property, so this is a latent hazard in the house pattern, not
+  something introduced here; it is recorded rather than silently copied.
+- **Three scopes re-point the variable, and each was checked separately.** `/` re-points it to
+  `--seasonal-oxblood` (`#8a3a3a`, **4.93:1** on the seasonal wall) on `.header--seasonal` and
+  `.drawer--seasonal`; `/easter` re-points it to `#0d9488` (**5.33:1** on its `#050816` page,
+  **3.74:1** on white). `.header__logo` is inside `.header--seasonal` on `/`, so it inherits oxblood
+  and passes. `.back-to-top` is a **sibling of `SeasonalScope`, not a child** — verified in
+  `layout.tsx`, where `<BackToTop />` sits after `</SeasonalScope>` — so it never inherits the
+  seasonal value and keeps the `#458787` numbers in the table above. `.res-prayer__card-cta` renders
+  only on `/week-of-prayer`, which re-points nothing.
+
+`.res-prayer__card-cta` also moved **24px → 28px** on `min-height`. It is a standalone control, so SC
+2.5.8 requires ≥ 24×24; it rendered 97×19 with `padding: 0` and **no automated audit flagged it** —
+Lighthouse scored `/week-of-prayer` 1.00. 24 is the floor exactly, which leaves nothing for a larger
+user font and nothing for the ring to sit in.
+
+**b. The fixed side tab is gone below 768px.**
+
+`.website-feedback-fab` is a vertical `writing-mode: vertical-rl` "Resources" link pinned to the
+bottom-right of every page (`layout.tsx`). Its feedback panel and form are dead CSS — 28 of its 35
+rules have zero markup — so what ships is the link.
+
+It is now `display: none` under `@media (max-width: 767px)`. `display: none` and not `opacity: 0`:
+the link leaves the tab order and the accessibility tree, so nothing invisible stays focusable or
+announced. No destination is lost — "Resources" is a primary nav item in every phone layout.
+
+The `<=640px` and `<=480px` blocks that repositioned it, shrank its label to `0.62rem`, and lifted it
+above the campaign sticky bar are **deleted, not left standing**, because hiding the element below 768
+makes every one of them unreachable. Verified in the built CSS: `<=640`/`<=480` blocks touching the
+FAB count **0**; `@media (max-width:767px){.website-feedback-fab{display:none}` is present. The shared
+`--pledge-sticky-h` token those rules used is still consumed by `.back-to-top`, so it stays defined —
+checked in the built CSS rather than assumed.
+
+**c. The security pass — three findings on the money route, two fixed, one named as open.**
+
+`references/security-pass.md` run against `/api/payfast/notify`, the one route that touches money.
+
+- **[Medium] Payer PII was written to the server log.** The handler `console.log`ged the **entire raw
+  ITN body** — the payer's first and last name, email, cell number and amount — on every POST. §13
+  forbids PII in logs, full stop. It now logs an **allowlist of five PayFast identifiers** (`m_payment_id`,
+  `pf_payment_id`, `payment_status`, `amount_gross`, `item_name`), each truncated to 64 chars, and
+  nothing else. The list is an allowlist rather than a denylist on purpose: a field added to the ITN
+  later cannot start leaking because nobody revisited this file. **Verified by POSTing a body
+  containing a real name, email and cell number and grepping the server log: 0 occurrences of every
+  one of the seven PII strings.** The only line written was the identifiers, prefixed `unverified`.
+- **[Low] Body size unbounded.** Now capped at 16 KB (a real ITN is ~1 KB), checked against the
+  declared `content-length` *and* against the bytes actually read, so the header cannot be used to
+  skip the check. Responses carry `Cache-Control: no-store`; non-POST methods return `405` with
+  `Allow: POST`.
+- **[Low] `X-Powered-By: Next.js` on every response.** Framework disclosure for no benefit. Cleared
+  with `poweredByHeader: false`; verified absent on `/`, `/giving`, `/worship`, `/kids` and `/admin`.
+- **[Low, defence in depth] No `Cross-Origin-Opener-Policy`.** Added `same-origin`. Decided against
+  the app, not in the abstract: `window.open` appears nowhere in `src/`, and giving is a same-tab form
+  POST to `payment.payfast.io`, which a top-level navigation is unaffected by. **COEP is deliberately
+  *not* set** — `require-corp` would block every subresource whose origin cannot opt in, which here is
+  Cloudinary images, YouTube thumbnails and embeds, iTunes preview audio and the Streamworks iframe.
+  Isolation is not worth a broken page.
+
+**The open finding, stated as open.** §6 requires webhook verification — signature checked against the
+raw body *before* parsing, a timestamp window, and a store of processed `pf_payment_id`s to reject
+replays. **None of the three is implemented, and this revision did not invent one.** The scheme cannot
+be written correctly from what this repository knows: it needs PayFast's ITN signing algorithm and the
+merchant passphrase, and neither is in the tree. A signature check with the wrong field order or the
+wrong encoding would either fail closed on real notifications or pass forged ones — and it would *look
+like a control* while doing it. So the route stays **inert**: it acknowledges and records identifiers,
+and takes no action. That property is now written into the file as a rule, with the instruction that
+this route must not be given a side effect — no email, no write, no fulfilment — until §6 is
+satisfied. It is handed to `web-security` for the G4 verdict rather than self-certified here.
+
+**Not done, and why.** The screenshot rows and the screen-reader rows remain `VERIFICATION: UNAVAILABLE`
+— the verification browser did not come up this session. Nothing above claims a rendered check that
+was not run. What *was* run: `next build` exit 0, `tsc --noEmit` 0 errors, `next lint` 0 errors, 71/71
+stylesheets brace-balanced, and every header verified against the running production server on the
+wire.
+
+
 

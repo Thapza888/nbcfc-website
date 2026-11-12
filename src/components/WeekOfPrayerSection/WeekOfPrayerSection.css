@@ -207,11 +207,24 @@
     /week-of-prayer, and flagged by no automated audit (Lighthouse scored the
     route 1.00). It is a sibling of the card's paragraphs, not a link inside a
     sentence, so the inline exception does not cover it. min-height rather than
-    padding so the text stays vertically centred on the 24px box.
+    padding so the text stays vertically centred on the box.
+
+    Raised 24 -> 28. 24 is the floor exactly, so it leaves no margin for a
+    larger user font and none for the ring to sit in; 28 clears the floor
+    instead of resting on it, and still centres the 1rem text.
   */
-  min-height: 24px;
+  min-height: 28px;
   text-decoration: none;
   transition: color 0.25s ease;
+}
+
+/* Authored ring rather than the UA default, matching the house pattern. The card
+   is `--card-bg` (`#fafafa` light, `#1a1a1a` dark), and `#458787` measures
+   3.97:1 on the former and 4.20:1 on the latter — both clear the 3:1 SC 1.4.11
+   floor for a non-text indicator. */
+.res-prayer__card-cta:focus-visible {
+  outline: 2px solid var(--nbcfc-primary, #6bbea2);
+  outline-offset: 3px;
 }
 
 .res-prayer__card-cta svg {

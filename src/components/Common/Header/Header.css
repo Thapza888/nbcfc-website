@@ -126,6 +126,14 @@ body.drawer-open { overflow: hidden; }
   flex-shrink: 0;
 }
 
+/* The logo is a link and was the one header control with no authored ring —
+   every sibling (nav-link, nav-trigger, search, give, visit, hamburger) already
+   has one. Same declaration as theirs, so the header reads as one system. */
+.header__logo:focus-visible {
+  outline: 2px solid var(--nbcfc-primary, #6bbea2);
+  outline-offset: 2px;
+}
+
 .header__logo-img {
   width: 46px;
   height: 46px;

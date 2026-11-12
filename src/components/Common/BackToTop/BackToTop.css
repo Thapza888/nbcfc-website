@@ -58,6 +58,21 @@
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.32);
 }
 
+/* Authored ring rather than the UA default. The control is a fixed, circular
+   44px button over arbitrary page content, so the browser's default ring is the
+   one indicator on the site whose colour is not ours to choose.
+
+   Measured, and the offset is the point: a ring drawn against this button's own
+   fill would read 1.38:1 — `--nbcfc-primary-dim` behind `--nbcfc-primary`. At
+   `outline-offset: 3px` the ring sits outside the 2px white border, on the page
+   surface instead, where `#458787` measures 4.14:1 on white, 3.80:1 on the light
+   page, 3.97:1 on a light card, 4.20:1 on a dark card and 4.52:1 on the dark
+   page. All clear the 3:1 SC 1.4.11 floor for a non-text indicator. */
+.back-to-top:focus-visible {
+  outline: 2px solid var(--nbcfc-primary, #6bbea2);
+  outline-offset: 3px;
+}
+
 @media (max-width: 640px) {
   .back-to-top {
     right: 16px;
