@@ -51,28 +51,48 @@ Tokens live in `src/styles/variables.css`. Both modes fully authored — dark is
 
 `--nbcfc-light` (`#8bb8b8`) was declared in the same `:root` block as `--nbcfc-primary` and
 `--nbcfc-secondary` (`variables.css:15`) and used in 15 places, without ever appearing here — so the
-palette this document describes had two live teals and named one. The 15: seven declarations set
-`color` on it directly, one defines a text token from it (`--events-brand-text`), four build alpha
-tints and borders from it with `color-mix`, and three use it as a gradient stop. Its role is narrow
-and **mode-bound** — it carries text on dark surfaces only. Three of the **five** consuming files
-scope it to dark (`html.dark .…` / `.dark .…` in `NewBelievers.css` and `Groups.css`) or swap it in
-light (`Events.css:38–39` → `--nbcfc-primary-dim`), which is the correct pattern; the remaining two
-are `Hero.css`, whose two uses are gradient hairlines rather than text and are already counted in the
-gradient bucket above, and `Giving.css`, which is the next paragraph. (An earlier draft called
-`Hero.css` "the fifth of five" — an ordinal that cannot be right when the two unscoped consumers are
-both in `Giving.css`, i.e. still to be described.)
+palette this document describes had two live teals and named one. The 15 decompose as: **seven**
+declarations set `color` on it directly, **one** defines a text token from it (`--events-brand-text`),
+**three** build alpha tints with `color-mix`, **one** sets `border-color` to it directly, and **three**
+use it as a gradient stop. 7 + 1 + 3 + 1 + 3 = 15. *(An earlier draft said "four build alpha tints and
+borders with `color-mix`" and so counted a plain `border-color` as a `color-mix` use; the total was
+right and the bucket was over by one.)* Its role is narrow and **mode-bound** — it carries text on
+dark surfaces only. Three of the **five** consuming files scope it to dark (`html.dark .…` /
+`.dark .…` in `NewBelievers.css` and `Groups.css`) or swap it in light (`Events.css:38–39` →
+`--nbcfc-primary-dim`), which is the correct pattern; the remaining two are `Hero.css`, whose two uses
+are gradient hairlines rather than text and are already counted in the gradient bucket above, and
+`Giving.css`, which follows.
 
-Two consumers do **not**, and they are a finding rather than a decision:
-`Giving.css:593` (`.giving__impact-report-link:hover`) and `Giving.css:729`
-(`.giving__card-btn:hover`) set `--nbcfc-light` unscoped, on top of a base state of
-`--nbcfc-primary-text` (`#3a6f6f`, 5.23:1 on the page). In light mode that swaps a passing colour
-for a failing one, and the figure depends on the surface: **1.997:1** on `--bg-primary` `#f5f5f5`
-for the report link, **2.086:1** on `--card-bg` `#fafafa` for the card button, which sits inside
-`.giving__card` and is therefore on the card, not the page. Either way the text gets *less* readable
-on hover than at rest. Reported, not fixed: it is a fifth surface, outside the four the G3 pass was
-given, and an a11y colour decision authored by the principal and verified by nobody is a
-self-assessment, which is not a review. The fix is small and mode-scoped; it needs `web-a11y` on
-the next pass.
+**Two of the 15 reach no paint, and one of them is an orphan rule.** `Giving.css:593`
+(`.giving__impact-report-link:hover`) has **zero consumers**: the class appears twice in the entire
+tree, both inside `Giving.css` (`:587`, `:593`), and the markup died in `da402f8` (*"…remove impact
+section"*), which deleted `IMPACT_AREAS` and its section from `Giving.jsx` and left the rules behind.
+`grep -c IMPACT_AREAS src/pages/Giving/Giving.jsx` is 0. §7's Don't 10 states the rule this breaks —
+*a selector that is provably unreachable is deleted, not guarded* — and it is logged here rather than
+fixed, because deleting a rule is item 24's class of change and this unit is not that. **An earlier
+draft of this paragraph made a worse error than leaving it alone: it cited that selector as a live
+consumer and put it on the page background at 1.997:1.** A link inside the removed section could only
+ever have sat on `.giving__section--impact`, which is `background: var(--card-bg)` (`Giving.css:561`)
+— `#fafafa` in light mode — where the figure is **2.086:1**, not 1.997:1. So the sentence inverted its
+own contrast. `web-design-system` caught it on the second G1 pass, after missing it on the first.
+
+The second is `--events-brand-text` (`Events.css:32`, re-pointed at `:39`), which **nothing reads** —
+`grep -rn 'var(--events-brand-text' src` returns nothing, and the token is not referenced from JS
+either. Two declarations, one variable, no paint.
+
+**One live consumer remains, and it is the finding.** `Giving.css:729` (`.giving__card-btn:hover`)
+sets `--nbcfc-light` unscoped on top of a base state of `--nbcfc-primary-text` (`#3a6f6f`, 5.23:1 at
+rest). Three call sites (`Giving.jsx:250, 261, 270`) — but only **two** of them reach it: the first
+also carries `giving__card-btn--primary`, and `.giving__card-btn--primary:hover` (`:747`) re-declares
+`color: #fff` at equal specificity later in the file, so the primary button's hover is white on its
+own gradient fill. The two bare links (`:261`, `:270`) are direct children of `.giving__card`,
+`background: var(--card-bg)` — `#fafafa` in light mode — so their hover measures **2.086:1**: the text
+gets *less* readable on hover than at rest. *(An earlier version of this paragraph counted all three
+call sites as reaching 2.086:1. Same shape of error as the 1.997:1 above — a surface asserted rather
+than traced through the cascade — and caught by following which rule actually wins, not by reading
+the selector.)* Reported, not fixed: it is a fifth surface, outside the four the G3 pass was given,
+and an a11y colour decision authored by the principal and verified by nobody is a self-assessment,
+which is not a review. The fix is small and mode-scoped; it needs `web-a11y` on the next pass.
 
 A **third teal is in the tree and stays a literal, deliberately.** `rgba(107, 190, 162, α)` —
 `#6bbea2`, which is neither `--nbcfc-primary` nor `--nbcfc-light` — appears in **22** declarations
@@ -425,12 +445,16 @@ and it is out of scope.
   radius a visitor sees*", which claimed the opposite and contradicted that clause. §13.12 item 20.)
 - **a `box-shadow` spread ring** — `0 0 0 3px …`, the other way this site draws a focus
   ring. It is shaped by `border-radius` exactly as an outline is, and it was missing from
-  the first version of this predicate: the stylesheets carry **88** rule-blocks declaring a
-  `0 0 0 <n>px` ring — the unit is named because counted per comma-selector the same source reads
-  **99** — **7** of them pairing it with `outline: none` and **8** declaring an `outline` as well.
-  `.ministry-card:focus-visible` is the canonical one. Two ways of drawing the same edge — both are in the predicate, or a
-  rule scan over "the focus ring" is a scan over an undefined set. (It yields no live defect
-  today; the hole was in this sentence, not in the CSS.)
+  the first version of this predicate: the stylesheets carry **87** rule-blocks declaring a
+  `0 0 0 <n>` ring — **97** counted per comma-selector — **7** of them pairing it with
+  `outline: none` and **2** declaring a real `outline` in the same rule. The unit, the population
+  and the full derivation are in §13.12 item 18. `.ministry-card:focus-visible` is the canonical
+  one. Two ways of drawing the same edge — both are in the predicate, or a rule scan over "the
+  focus ring" is a scan over an undefined set. (It yields no live defect today; the hole was in
+  this sentence, not in the CSS.) *(An earlier version of this bullet read 88 / 99 / 7 / **8**;
+  the 8 was the count of ring rules declaring an `outline` property of any value, 7 of them
+  `none`, not the count of two-channel rules, which was 1 at that revision and is 2 now. Item
+  30(e)(13) records it.)*
 
 **The ring case, decided.** `border-radius` is a property of the **box**, and a ring — outline
 or shadow — is drawn around that box and inherits its rounding. So the ladder's requirement is
@@ -4341,13 +4365,36 @@ both numbers. A figure that improves because a defect was removed says so, or it
 count that looks complete.
 
 **The complement for the kind this round added.** The predicate had to admit the `box-shadow` spread
-ring alongside the outline, so it was measured the same way: **88** rule-blocks declare a
-`0 0 0 <n>px` ring — **99** counted per comma-selector — **7** pairing it with `outline: none`,
-**8** declaring both an outline and a ring. (Round 9 caught this sentence still unit-free while
-item 20 claimed the unit had been named "in both places"; item 22 records it.) The 7 sit on
-inputs and cards that already carry a radius — `.ministry-card:focus-visible` paints no corner of its
-own and takes `.ministry-card`'s, which is exactly why its ring follows the box. This kind produced
-**no live defect**: the hole was in §5's sentence, not in the CSS. Said plainly rather than implied,
+ring alongside the outline, so it was measured the same way: **87** rule-blocks in
+`src/**/*.{css,scss}` declare a `box-shadow` containing `0 0 0 <n>` — **97** counted per
+comma-selector — **7** pairing it with `outline: none`, and **2** declaring a real `outline` in the
+same rule. Add the **2** inline `<style>`-template rules in
+`src/app/kids-church-survey/page.jsx` (three comma-selectors) and the whole tree reads **89 / 100 /
+7 / 2**. Definition, so the numbers can be reproduced rather than believed: comments stripped,
+at-rules (`@media`, `@supports`, `@layer`, `@container`) recursed into, one count per rule body
+that declares the ring. (Round 9 caught this sentence still unit-free while item 20 claimed the unit
+had been named "in both places"; item 22 records it.)
+
+The **2** are `.back-to-top:focus-visible` and `.groups__btn-premium:focus-visible`, both two-channel
+rings added in this unit. A third selector, `.ministries-nav__btn:focus-visible`, is two-channel at
+*selector* level — its ring is in a `:hover, :focus-visible` block and its outline in a separate
+`:focus-visible` block — so a same-rule count gives 2 where a same-selector count gives 3. Both are
+stated because "how many rules draw two channels" and "how many controls have two channels" are
+different questions and the earlier sentence answered neither.
+
+*(This paragraph previously read **88** / **99** / **7** / **8**. The 88 and 99 were right for a
+different population than the one the sentence claimed to measure: they are the 86 / 96 CSS figures
+at `39f72e1` plus the two inline JSX rules. The **8** was not a count of two-channel rules at all —
+it was the number of ring rules declaring an `outline` property *of any value*, i.e. the 7 `none`
+plus 1 real one. The number of genuinely two-channel rules at that revision was **1**. The figure is
+restated here at the current revision with its unit and its population, and the misreading is named
+rather than silently repaired, because "N declare both" and "N declare an outline, 7 of them
+`none`" look identical in a summary and mean opposite things.)*
+
+The 7 sit on inputs and cards that already carry a radius — `.ministry-card:focus-visible` paints no
+corner of its own and takes `.ministry-card`'s, which is exactly why its ring follows the box. This
+kind produced **no live defect**: the hole was in §5's sentence, not in the CSS. Said plainly rather
+than implied,
 because a predicate that admits a kind is only as good as the scan run over it.
 
 **Counts pinned at this revision.** `var(--radius-control)` appears **223** times in the stylesheets;
@@ -4438,9 +4485,11 @@ costume: a *rule* is replaced by an *observation about the code*, and the observ
 the rule it replaces. The remedy, as always, is to decide the case in the rule:
 
 - **§5 now admits four paint kinds**, and the fourth is the `box-shadow` spread ring (`0 0 0 3px …`) —
-  the way this site draws most of its focus rings. **88** rule-blocks each declare one (**99**
-  counted per comma-selector, so the unit is named), **7** pair it with `outline: none`, **8** declare
-  an `outline` as well. It produced **no live defect**: the hole was the sentence.
+  the way this site draws most of its focus rings. **87** rule-blocks in the stylesheets each declare
+  one (**97** counted per comma-selector, so the unit is named), **7** pair it with `outline: none`,
+  and **2** declare a real `outline` as well. *(The figure here read 88 / 99 / 7 / **8** until item
+  30; see 30(e)(13) — the 8 counted rules declaring an `outline` of any value, not two-channel
+  rules.)* It produced **no live defect**: the hole was the sentence.
   `.ministry-card:focus-visible` is the canonical example.
 - **The square-ring case is decided, not exempted.** A ring that declares **no radius of its own**
   agrees with its box by construction, and a square ring on a square box has nothing to reconcile.
@@ -4596,7 +4645,15 @@ counts the wrong thing.
 
 **Finding 5 — a figure whose unit was unstated.** "*88 rules* declare a `0 0 0 <n>px` ring". It is
 **88 rule-blocks**, **99** if counted per comma-selector; the **7** pairing it with `outline: none`
-and the **8** declaring an outline as well reproduce under both of my parsers. This paragraph
+and the **8** declaring an outline as well reproduce under both of my parsers. *(Not reproduced since.
+Item 30's third pass re-measured the tree at `39f72e1` — the revision this paragraph describes — and
+got **86 / 96 / 7 / 1** for `src/**/*.{css,scss}`, or **88 / 99 / 7 / 1** once the two inline
+`<style>`-template rules in `kids-church-survey/page.jsx` are counted: so the block and selector
+figures were CSS+JSX all along, which the sentence does not say. The **8** does not reproduce under
+any parser, and the two sentences above already half-admit it — the next line records that the
+reviewer marked **7/8 NOT VERIFIED**. 8 is the number of ring rules declaring an `outline` property
+of *any* value (7 `none` + 1 real); the two-channel count was 1. §5 and item 19 now carry the
+definitional figures, and 30(e)(13) records the correction.)* This paragraph
 originally claimed the unit was "now named in both places". **That was false, and round 9 caught
 it.** The figure occurred in three places, and the fix renamed it in two: §5 and item 19 were
 corrected while item 18's copy — the very sentence quoted above — was left unit-free, so the
@@ -5360,15 +5417,23 @@ correct, and a number I had written in the ring arithmetic was wrong.**
 
 Both specialists were re-run on `fdfe325` against the tree, not the prose.
 
-**a. `web-design-system` — PASS, 15/15.** The round-10 blocker is genuinely closed and was verified by
+**a. `web-design-system` — PASS, 15/15.** The verdict was first returned on `fdfe325`; because the
+artefact changed afterwards, it was re-taken against `0bbc74f` and **that second signature supersedes
+the first** — a PASS is a statement about a specific document at a specific revision, and this
+document did not hold still. The re-run returned PASS with findings, and they are applied here: a
+false statement I had introduced while writing the previous commit (e)(11), a `color-mix` bucket
+count (d), the frozen `N/A` count (e)(3), the `.contact__spinner` entry (e)(9), the dead
+`--events-brand-text` (e)(12), and the ring census (e)(13). The round-10 blocker is genuinely closed
+and was verified by
 selector rather than by reading: all nine distinct selectors in item 10 exist in the stylesheets,
 **none** declares a `border-radius` on the element in any rule, and the two entries that left the list
 survive only as comments at exactly the cited lines (`Kids.css:1352`,
 `HeartbeatConferencePromo.css:821`). The only radius hits under those names are a *descendant*
 (`.events__card-cta--calendar .events__calendar-dropdown-btn`) and a *pseudo-element*
 (`.header__nav-trigger::after`) — neither a control's box. Independently re-derived and matched: the
-`variables.css:15` declaration and 15 uses of `--nbcfc-light` (7 colour + 1 token + 4 `color-mix` + 3
-gradient stops); the 22 `rgba(107, 190, 162, α)` declarations (19 / 2 / 1); the 25 old
+`variables.css:15` declaration and 15 uses of `--nbcfc-light` (7 colour + 1 token + 3 `color-mix` + 1
+`border-color` + 3 gradient stops — the first figure returned here was `4 color-mix`, which folded a
+plain border into that bucket; corrected in §2 and below in (d)); the 22 `rgba(107, 190, 162, α)` declarations (19 / 2 / 1); the 25 old
 `var(--nbcfc-primary, #6bbea2)` declarations by file; the three width ladders; the loader's
 `85 → q_auto:good` / `92 → q_auto:best` mapping; `/kids` at 5 preloads; and item 29 end to end
 including production's `b3c9007d8d522938.css` at 45,443 B with its 6 `$` occurrences.
@@ -5414,9 +5479,10 @@ itself rules a fix rather than an annotation: *an unreachable value that is wron
 **d. Three more count and description corrections, all of them mine.** §2 said "the four consuming
 files" for `--nbcfc-light`; there are **five** (`NewBelievers` 4, `Hero` 2, `Giving` 7, `Groups` 1,
 `Events` 1), and `Hero.css`'s two uses are gradient hairlines, which the same paragraph counts in
-their own bucket. §2 quoted **2.00:1 on `#f5f5f5`** for both unscoped `.giving__*` hover states; the
-card button sits inside `.giving__card { background: var(--card-bg) }`, which `.light` sets to
-`#fafafa`, so its figure is **2.086:1** — the same wrong-surface class item 28c corrected. Item 10's
+their own bucket. §2's `color-mix` bucket counted four where there are three, folding a plain
+`border-color` into it. And §2 quoted **2.00:1 on `#f5f5f5`** for *both* unscoped `.giving__*` hover
+states — which was wrong twice over, and the second error is the larger one: nothing puts either of
+them on the page background, and one of the two **does not exist**. Written up in (e)(11). Item 10's
 four bucket labels summed to nine while the head of the list read ten, because bucket (a) counted
 *elements* where the head counts *listings*; the bullet now says so ("three of the ten listings — two
 distinct elements"), and ten listings across nine elements reconciles. And item 10's
@@ -5427,7 +5493,7 @@ carries a `:hover` fill (`:300`) and a `:focus-visible` outline (`:327`). The ps
 `::after` bar, inside a rule that draws nothing else. The classification stands
 (`Header.jsx:391` puts both classes on one `<button>`; the radius arrives via `.header__nav-link:234`).
 
-**e. Reported and not fixed.** Five more, none blocking. (1) **§4 against the contract** — `§4`
+**e. Reported and not fixed.** Eight, none blocking. (1) **§4 against the contract** — `§4`
 declares four components (Button, PledgeConsole, PledgeForm, AdminPanel) while
 `references/design-contract.md` asks for a 22-item minimum set; absent from the whole document are
 link, select, radio, switch, card, alert, tooltip, tabs, pagination, nav, breadcrumb, avatar, skeleton,
@@ -5435,9 +5501,13 @@ empty state and the destructive button variant. Check 8 as worded passes because
 set; the section-level requirement does not. Pre-existing. (2) **Item 25's `3px` (51 uses) / `2px` (46
 uses)** name no unit; by the nearest available unit the tree reads 58 and 53, and both stated figures
 sit exactly 7 below the focus-visible counts, so a narrower population exists that the record does not
-define. (3) **Check 1's log counts are frozen** — `grep -c 'N/A'` returns 10, and the dated rows
-record 1 and 3; every live `N/A` carries its reason, so the check holds and the logs are simply
-snapshots. (4) **A latent trap for the ring fix**: `Home.css:1662` is
+define. (3) **Check 1's log counts are frozen, and any sentence that quotes one moves it** —
+`grep -c 'N/A'` returns **10** at `fdfe325`, **12** at `0bbc74f`, and **13** at this commit; the
+increments are not findings, they are the sentences that quote the number, this one included. The
+check therefore cannot be verified by a count at all, only by its rule: every live `N/A` carries a
+stated reason, and the dated rows are snapshots of the count at the moment each round closed (1 and
+3 in the round-1 and round-7 logs). A metric that changes when you describe it is not a metric; the
+check itself still holds. (4) **A latent trap for the ring fix**: `Home.css:1662` is
 `.seasonal-scope.seasonal-scope ~ .back-to-top:focus-visible { outline: 2px solid var(--seasonal-focus) }`
 — specificity (0,4,0), which on `/` would override `outline: 2px auto` and restore exactly the
 single-authored-outer-ring defect §28a removed. Inert today only because `SEASONAL_HOME = false`
@@ -5475,11 +5545,78 @@ edit, and it would change the motion language the whole site speaks. Named rathe
 `drawerBrandIn`, `linkSlideIn`) have no reduce guard; the two blocks at `:2109`/`:2122` cover only the
 drawer brand and the logo shimmer. They are interaction-triggered rather than unconditional, but
 doctrine 23 is unmet for them. (9) **`.contact__spinner` gets `animation: none !important` under
-`reduce`**, which suppresses a loading indicator rather than replacing it with a static one — on a
-route `/kids` loads but does not render. (10) **`/week-of-prayer`'s three `autoPlay muted loop`
+`reduce`** (`nbcfc.scss:1944–1948`). Read on its own that looks like suppressing a loading indicator
+rather than replacing it — **but the file refutes it three lines above, which is what an earlier draft
+of this finding missed.** `nbcfc.scss:1941–1943` records that the button *"also renders the word
+'Sending…' next to it (ContactPage.tsx:230), so the state is still conveyed when the rotation stops"*,
+and that checks out: the spinner's only consumer is `src/app/contact/ContactPage.tsx:227` inside the
+`isSubmitting` branch, and `<button disabled={isSubmitting}>` carries the literal text `Sending…` at
+`:230`. So the state survives the rotation stopping, and this is not a defect. *(The first version of
+this entry also said "on a route `/kids` loads but does not render" — unparseable, and the route is
+irrelevant: `/kids` and `/` render zero spinners; `/contact` is the only route that renders one.)*
+(10) **`/week-of-prayer`'s three `autoPlay muted loop`
 decorative videos have no pause mechanism**, which arguably leaves SC 2.2.2 (Pause, Stop, Hide —
 Level A) unmet; `tabIndex={-1}` and `aria-hidden` address focus, not motion. Findings 7–10 are all
 outside the changed set and none of them is a claim about this unit.
+
+(11) **A dead rule was cited as a live consumer, and given a surface it could not sit on.** §2's new
+paragraph named `.giving__impact-report-link:hover` as one of two unscoped `--nbcfc-light` consumers
+and measured it at **1.997:1 on `--bg-primary` `#f5f5f5`**. The class has **zero** consumers: it
+appears twice in the whole tree, both inside `Giving.css` (`:587`, `:593`), and the markup died in
+`da402f8` (*"children survey brand font heading, giving page gradient sweep + remove impact
+section"*), which deleted `IMPACT_AREAS` and its section from `Giving.jsx` and left the rules behind
+— `grep -c IMPACT_AREAS src/pages/Giving/Giving.jsx` is 0. So the paragraph invented a finding about
+paint that does not exist, and got its surface wrong while doing it: anything inside that section
+could only have sat on `.giving__section--impact`, which is `background: var(--card-bg)`
+(`Giving.css:561`) — `#fafafa` in light mode, **2.086:1**, not 1.997:1. Two errors in one sentence,
+and the second is the one that matters, because it is the wrong-surface class item 28c had just
+corrected: a figure is only as good as the surface it is measured against, and a rule that paints
+nothing has no surface at all. §2 now records the pair as what they are — one **orphan rule** (item
+24's class: a selector that is provably unreachable is deleted, not guarded) and **one live finding**
+(`.giving__card-btn:hover`, three call sites at `Giving.jsx:250, 261, 270`, of which the first also
+carries `--primary` and overrides the hover colour to `#fff` at `:747`, so **two** of the three
+actually reach `--nbcfc-light`; each is a direct child of `.giving__card`, so the card background is
+the right surface and **2.086:1** the right figure for those two). The
+pass caught this on its second read, after passing the same paragraph on the first — which is the
+argument for re-running a gate on a book that has changed, not for trusting the earlier signature.
+
+(12) **`--events-brand-text` is declared twice and read by nothing.** `Events.css:32` sets it to
+`var(--nbcfc-light)` and `:39` re-points it at `var(--nbcfc-primary-dim)` for light mode; `grep -rn
+'var(--events-brand-text' src` returns **0**. Two declarations, one variable, no paint — and the
+comments above them explain, correctly, why a *readable* counterpart to `#458787` is needed. It is a
+dead declaration of the same kind as `--nbcfc-gray` (§2) and the five orphan rules (item 24), and it
+is recorded rather than deleted for the same reason: this unit is not the orphan sweep, and a
+variable with no consumer is a content decision about a token somebody may have been about to use.
+
+(13) **§5's ring census did not reproduce, and the third figure was a misreading rather than a
+stale count.** The rule said: **88** rule-blocks declare a `0 0 0 <n>px` ring, **99** per
+comma-selector, **7** pairing it with `outline: none`, **8** declaring an `outline` as well. Measured
+three ways:
+
+| population | blocks | comma-selectors | `outline: none` | real `outline` |
+|---|---|---|---|---|
+| `src/**/*.{css,scss}` at `HEAD` | **87** | **97** | **7** | **2** |
+| plus the 2 inline `<style>` rules in `kids-church-survey/page.jsx` | **89** | **100** | **7** | **2** |
+| same CSS scan at `39f72e1`, the revision the sentence describes | 86 | 96 | 7 | 1 |
+| that revision plus its 2 inline JSX rules | **88** | **99** | **7** | **1** |
+
+So 88 / 99 were right for a population the sentence did not name — CSS **plus** two rules living in
+a `.jsx` template literal, which is why "the stylesheets carry" could not be made to yield them. And
+**8 does not reproduce under any parser**: it is the number of ring rules declaring an `outline`
+property *of any value* (7 `none` + 1 real), not the number of two-channel rules, which was **1** at
+`39f72e1` and is **2** now — the two this unit added (`.back-to-top:focus-visible`,
+`.groups__btn-premium:focus-visible`). A third selector, `.ministries-nav__btn:focus-visible`, is
+two-channel across two rules rather than within one, so a same-rule count reads 2 where a
+same-selector count reads 3.
+
+This is a hard one to write down charitably, so it is not: the sentence says "**N** declare both an
+outline and a ring", and N was computed as "7 declare `outline: none`, so 8 declare an outline". The
+two readings are opposites and the arithmetic that produced 8 is exactly the arithmetic that
+disproves the claim. The document had already fenced this figure — item 20 records the reviewer
+marking 7/8 NOT VERIFIED — and still restated it verbatim in two later sections, which is how a
+number survives a correction: not by being defended, but by being copied. Corrected in three live
+places (§5's bullet, item 18's paragraph, item 19's bullet) and bracketed in item 20 without
+rewriting its words, with the unit and the population now stated where the figures are.
 
 **f. The one measurement to take when the browser returns.** The whole two-channel fix rests on
 `outline-style: auto` painting a page-adaptive ring. That is the pre-item-25 platform behaviour and
