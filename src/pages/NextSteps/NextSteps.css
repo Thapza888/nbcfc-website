@@ -5908,10 +5908,40 @@ html {
   produced 113 layout-shift entries and a CLS of 0.3717 on its own, measured
   while the page sat idle. `transform` moves the same pixels on the compositor
   and changes no layout box, so the streak looks identical and the shift is gone.
-  Under reduced motion it does not run at all.
+
+  The guard below covers EVERY `animation: … infinite` declaration in this file,
+  which is the invariant worth holding: no self-starting animation here is left
+  unguarded. What that coverage is worth is not uniform, though, and the honest
+  accounting matters more than the count:
+
+    .next-steps-hero::after   reachable   reduce=none, no-pref=heroShimmerPremium 10s
+    .hero-scroll-hint         reachable   reduce=none, no-pref=scrollPulse 2s
+    …__dot::after (active)    >=1440px    reduce=none, no-pref=navDotPulse 2s
+                                          (its rule lives in @media (min-width:1440px))
+    .status-today             ORPHAN      matches no element — 0 JSX references
+    .location-card__pin       ORPHAN      matches no element — 0 JSX references
+
+  Each reachable one is decoration and simply stops moving; the end state of
+  every one is its visible state, so nothing is hidden and no layout changes.
+  The last two are dead rules emitted into the built CSS. They are left in the
+  guard on purpose, so a later revision that renders them is covered rather than
+  silently unguarded — but they are not coverage, and they are reported as the
+  orphan rules they are, not counted as animations this fix protects.
+
+  One-shot entrance animations (heroContentSlideUp, heroFadeUp, heroBgReveal,
+  accentBarFadeIn) are deliberately NOT disabled — they run once, well under five
+  seconds, and disabling them would strand elements that rely on a `both` fill at
+  their pre-animation values.
 */
 @media (prefers-reduced-motion: reduce) {
   .next-steps-hero::after {
+    animation: none !important;
+  }
+
+  .hero-scroll-hint,
+  .status-today,
+  .location-card__pin,
+  .growth-track-timeline-nav__link--active .growth-track-timeline-nav__dot::after {
     animation: none !important;
   }
 }
