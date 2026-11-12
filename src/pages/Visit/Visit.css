@@ -74,6 +74,10 @@
     color: var(--text-tertiary);
     background: none;
     border: none;
+    /* A <button> with no fill: the only edge it paints is its focus ring, and §5
+       counts an outline as a painted corner. Radius on the box so the outline is
+       round at the ladder's value — see §5 and §13.12 item 18. */
+    border-radius: var(--radius-control);
     cursor: pointer;
     text-align: left;
     transition: color 0.2s ease;
@@ -98,7 +102,6 @@
   .visit-timeline-nav__link:focus-visible {
     outline: 2px solid var(--nbcfc-primary);
     outline-offset: 2px;
-    border-radius: 4px;
   }
   .light .visit-timeline-nav__line { background: rgba(0, 0, 0, 0.12); }
   .light .visit-timeline-nav__link { color: rgba(26, 26, 26, 0.65); }
@@ -1007,9 +1010,11 @@
   flex-shrink: 0;
   width: 80px;
 }
-.visit__contact-link { display: inline-flex; align-items: center; min-height: 24px; color: var(--text-primary); text-decoration: none; font-weight: 500; transition: color 0.2s ease; }
+.visit__contact-link { display: inline-flex; align-items: center; min-height: 24px; border-radius: var(--radius-control); color: var(--text-primary); text-decoration: none; font-weight: 500; transition: color 0.2s ease; }
 .visit__contact-link:hover { color: var(--nbcfc-primary-text); text-decoration: underline; }
-.visit__contact-link:focus-visible { outline: 2px solid var(--nbcfc-primary); outline-offset: 2px; border-radius: 2px; }
+/* The radius lives on the box above so the outline follows it; §5 counts an outline
+   as a painted corner, so this element is a control and takes the ladder value. */
+.visit__contact-link:focus-visible { outline: 2px solid var(--nbcfc-primary); outline-offset: 2px; }
 
 .visit__contact-value {
   display: flex;

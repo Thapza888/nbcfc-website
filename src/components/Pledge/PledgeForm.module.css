@@ -132,6 +132,11 @@
 .note a {
   color: var(--nbcfc-primary-text);
   text-decoration: underline;
+  /* A control: the only edge it paints is its focus ring, so the radius lives on the
+     box and the ring follows it (§5 counts an outline as a painted corner — the
+     `border-radius: 2px` that used to sit on the focus rule made the ring disagree
+     with the box it rings; see §13.12 item 18). */
+  border-radius: var(--radius-control);
 }
 
 /* Inline links: same ring as every other control (it fell back to `1px auto`
@@ -141,7 +146,6 @@
 .giveLink:focus-visible {
   outline: 2px solid var(--nbcfc-primary);
   outline-offset: 3px;
-  border-radius: 2px;
 }
 
 .actions {
@@ -224,6 +228,8 @@
 .giveLink {
   color: var(--nbcfc-primary-text);
   text-decoration: underline;
+  /* Same reason as `.note a` above — the ring follows the box. */
+  border-radius: var(--radius-control);
 }
 
 @media (min-width: 600px) {

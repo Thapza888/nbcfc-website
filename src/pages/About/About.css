@@ -141,6 +141,11 @@
     color: var(--text-secondary);
     background: none;
     border: none;
+    /* A <button> with no fill: it paints nothing at rest, so the only edge it ever
+       paints is its focus ring. §5 counts an outline as a painted corner, so this is
+       a control. The radius is declared on the box so the outline (which follows
+       border-radius) is round at the ladder's value — see §5 and §13.12 item 18. */
+    border-radius: var(--radius-control);
     cursor: pointer;
     text-align: left;
     transition: color 0.2s ease;
@@ -173,7 +178,6 @@
   .about-timeline-nav__link:focus-visible {
     outline: 2px solid var(--nbcfc-primary);
     outline-offset: 2px;
-    border-radius: 4px;
   }
 }
 

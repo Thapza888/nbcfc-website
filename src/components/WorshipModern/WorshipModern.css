@@ -417,6 +417,11 @@
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   background: transparent;
   border: none;
+  /* A <button> with no fill of its own — the visible frame is the child
+     `.worship-album-cover-wrap`. The only edge the button itself paints is its focus
+     ring, and §5 counts an outline as a painted corner, so the radius is declared
+     here and the outline follows it. See §5 and §13.12 item 18. */
+  border-radius: var(--radius-control);
   padding: 0;
   text-align: left;
   color: inherit;
@@ -440,7 +445,6 @@
 .worship-album-card:focus-visible {
   outline: 2px solid var(--worship-accent);
   outline-offset: 4px;
-  border-radius: 14px;
 }
 
 .worship-album-cover-wrap {
