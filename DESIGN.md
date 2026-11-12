@@ -367,14 +367,20 @@ and it is out of scope.
   unfilled and skips it before it ever measures a radius — that error hid three
   defects in §13.12 item 17);
 - **a border** — any non-zero `border-width`;
-- **an `outline`** — because `border-radius` shapes the outline as well as the box, so an
-  element whose *only* painted edge is its `:focus-visible` ring still declares a radius
-  a visitor sees;
+- **an `outline`** — because `border-radius` shapes the outline as well as the box, an element
+  whose *only* painted edge is its `:focus-visible` ring **is a control this predicate governs**:
+  the requirement stated below — the radius lives on **the box**, never on the focus rule — applies
+  to it. Being governed is not the same as being non-compliant. An element that declares no radius
+  in *any* state satisfies the requirement vacuously, and that is the square-ring case twelve lines
+  down: ring and box agree by construction because neither is rounded. What *is* a defect is a
+  **ring whose radius disagrees with the box it rings**. (An earlier draft read "*still declares a
+  radius a visitor sees*", which claimed the opposite and contradicted that clause. §13.12 item 20.)
 - **a `box-shadow` spread ring** — `0 0 0 3px …`, the other way this site draws a focus
   ring. It is shaped by `border-radius` exactly as an outline is, and it was missing from
-  the first version of this predicate: the stylesheets carry **88** rules declaring a
-  `0 0 0 <n>px` ring, **7** of them pairing it with `outline: none`. `.ministry-card:focus-visible`
-  is the canonical one. Two ways of drawing the same edge — both are in the predicate, or a
+  the first version of this predicate: the stylesheets carry **88** rule-blocks declaring a
+  `0 0 0 <n>px` ring — the unit is named because counted per comma-selector the same source reads
+  **99** — **7** of them pairing it with `outline: none` and **8** declaring an `outline` as well.
+  `.ministry-card:focus-visible` is the canonical one. Two ways of drawing the same edge — both are in the predicate, or a
   rule scan over "the focus ring" is a scan over an undefined set. (It yields no live defect
   today; the hole was in this sentence, not in the CSS.)
 
@@ -444,16 +450,17 @@ conflating them was an error in an earlier draft of this section.
   `.series-landing__card`'s (24px, `overflow: hidden`), verified by measuring that the
   element's top corners are coincident with the card's. It is therefore **out of scope
   by the predicate**, not an exception to it.
-- `.groups__faq-trigger` and `.groups__portal-tab-trigger` are the **third and fourth
-  members of the parent-clipped class**. Each is a `width: 100%` `<button>` at
-  `background: none; border: none` whose only paint is a hover fill, and each is flush
-  inside a rounded clipping parent — `.groups__faq-item` (**12px**, `overflow: hidden`)
-  and `.groups__portal-tab` (`--radius-control`, `overflow: hidden`). Measured at 1280px,
-  each child is inset exactly **1px** from its parent on all four sides (the parent's 1px
-  border), so its corners coincide with the parent's curve and the rounding a visitor sees
-  belongs to the parent. A radius on either child would be clipped away — the token would
-  change nothing visible, which is the test that separates a flag from a fix. Flagged, not
-  "fixed", and both are named in §13.12 item 10.
+- `.groups__faq-trigger` is the **third member of the parent-clipped class**: a `width: 100%`
+  `<button>` at `background: none; border: none` whose only paint is a hover fill, flush inside
+  `.groups__faq-item` (**12px**, `overflow: hidden`). Measured at 1280px it is inset exactly
+  **1px** from its parent on all four sides (the parent's 1px border), so its corners coincide
+  with the parent's curve and the rounding a visitor sees belongs to the parent. A radius on the
+  child would be clipped away — the token would change nothing visible, which is the test that
+  separates a flag from a fix. Flagged, not "fixed"; named in §13.12 item 10.
+- `.groups__portal-tab-trigger` is the **fourth member of the same class**, under the same test
+  and the same measurement: a `width: 100%` `<button>` whose only paint is a hover fill, flush
+  inside `.groups__portal-tab` (`--radius-control`, `overflow: hidden`), inset exactly **1px** on
+  all four sides at 1280px. Flagged, not "fixed"; named in §13.12 item 10.
 
 **Divergences against this ladder, as measured.** The ladder is the contract; these
 are the places the repo does not yet meet it. They are stated here, at the ladder,
@@ -462,50 +469,73 @@ to learn that inputs and cards are inconsistent. **This revision normalised cont
 only.** Inputs and cards carry the same token by *intent* and do not yet by *fact*
 across the tree; both are quantified below so the gap is known rather than assumed.
 
-- **Inputs — by rule: 7 on the token, 13 against it.** Of the rules that declare a radius
-  on a text input, textarea, select or search field, **7 use `--radius-input`** and are on
-  the contract (`AdminPanel`'s `.field`, `.search` and `.dangerRow` inputs, `LoginForm
-  .input`, `PledgeForm .input`, and `Sermons`' `.sermons__search-input` / `.sermons__select`,
-  which write `var(--radius-input, 4px)` — the same token and value with a fallback), and
-  **13 declare something else**: `12px` ×4 (`.prayer-modal__field input`,
+- **Inputs — 7 declarations on the token, 13 against it, by one re-runnable test.** The test is
+  syntactic and stated so it can be re-run rather than argued: *the selector names a field
+  element* — it matches `/(input|textarea|select)/i`. On that one test, **7 declarations write
+  `var(--radius-input)`** (`AdminPanel`'s `.field`, `.search` and `.dangerRow` inputs,
+  `LoginForm .input`, `PledgeForm .input`, and `Sermons`' `.sermons__search-input` /
+  `.sermons__select`, which write `var(--radius-input, 4px)` — the same token, the same value,
+  with a fallback), and **13 declare something else**: `12px` ×4 (`.prayer-modal__field input`,
   `.groups__input-group input`/`textarea`, `.heartbeat-conference__modal-row input`,
   `.series-survey-qblock textarea`), `8px` ×3 (`.website-feedback-fab__input`/`__textarea`,
   `.form-group input`/`select`/`textarea`, `.sbi__interest-input`), `14px` ×2
   (`.baptism__form-group input`/`textarea`, `.contact__form-input`/`-textarea`), `10px` ×2
-  (`.giving__payment-amount-input`, `.xp-survey__textarea`), `999px` ×1
-  (`.groups__search-input`) and `0.75rem` ×1 (`.series-survey-password-form input`).
-  **Not normalised here**; it is a bounded unit of its own.
-- **Everything else — 461 declarations, and this register is now reproducible.** The earlier
-  "**112 card, panel and sheet rules**" is **withdrawn**: its own breakdown summed to
+  (`.giving__payment-amount-input`, `.xp-survey__textarea`), `999px` ×1 (`.groups__search-input`)
+  and `0.75rem` ×1 (`.series-survey-password-form input`). **These 13 are members of the 475
+  below, not a bucket of their own** — the partition counts declarations, and a declaration is in
+  exactly one bucket. The test is deliberately blunt, and blunt is the point: it reads the
+  selector string, and the *same* token is also consumed by two rules that are not fields at all
+  (`LoginForm .notice`, `PledgeForm .errorBox`) — which is the clearest evidence that "is this a
+  text field?" is a judgement and could not be a bucket. **Not normalised here**; it is a bounded
+  unit of its own.
+- **Everything else — 475 declarations, and this register is reproducible by declaration.** The
+  earlier "**112 card, panel and sheet rules**" is **withdrawn**: its own breakdown summed to
   **119–123**, so nobody — including me — could re-derive it. The reason is that "is this a
   card?" is a judgement, and two runs made it differently. It is replaced by a definition any
-  reader can re-run by declaration rather than by eye: **every `border-radius` declaration
-  across `src/` that is not one of the five ladder tokens, is not `50%`, and is not on a text
-  input / textarea / select.** That yields **461**. Its ten largest values are a `20px` ×60,
-  a literal `16px` ×59 (right value, wrong owner — the reason a token exists),
-  `12px` ×48, `999px` ×48, `24px` ×37, `14px` ×31, `10px` ×18, `18px` ×15, `8px` ×14 and
+  reader can re-run: **every `border-radius` declaration in `src/` that is not one of the five
+  ladder tokens, is not `50%`, and is not `inherit`.** That yields **475**. Its ten largest values
+  are `20px` ×60, a literal `16px` ×59 (right value, wrong owner — the reason a token exists),
+  `12px` ×52, `999px` ×49, `24px` ×37, `14px` ×33, `10px` ×20, `8px` ×17, `18px` ×15 and
   `32px` ×10; then shorthands and per-corner forms (`0 4px 4px 0` ×6, `0 0 12px 12px` ×3,
-  `0 0 2px 2px` ×2, `1.5rem 1.5rem 0 0` ×2, and a tail of single-clause values); then
-  **nine step-local variables** — `--gt-radius-sm` ×8, `--gt-radius-lg` ×6,
-  `--gt-radius-md` ×5, `--gt-radius-xl` ×1, `--events-radius` ×4, `--giving-radius-lg` ×4,
-  `--giving-radius-md` ×4, `--lego-radius` ×2, `--giving-radius-pill` ×1. An earlier draft
-  named **six** step-local variables and omitted `--giving-radius-lg`, `--giving-radius-pill`
-  and `--gt-radius-xl`; that list was a sample presented as a census, and it is corrected
-  here. `.series-landing__card` (24px) and `.res-prayer__card` (32px) are ordinary members
-  of the 461, not special cases; `.visit__expect-card` was 14px and is now on the card token,
-  so it has left the register. The full value table is in §13.12 item 19.
+  `0 0 2px 2px` ×2, `1.5rem 1.5rem 0 0` ×2, and a tail of single-clause values); then **nine
+  step-local variables** — `--gt-radius-sm` ×8, `--gt-radius-lg` ×6, `--gt-radius-md` ×5,
+  `--gt-radius-xl` ×1, `--events-radius` ×4, `--giving-radius-lg` ×4, `--giving-radius-md` ×4,
+  `--lego-radius` ×2, `--giving-radius-pill` ×1. An earlier draft named **six** step-local
+  variables and omitted `--giving-radius-lg`, `--giving-radius-pill` and `--gt-radius-xl`; that
+  list was a sample presented as a census, and it is corrected here. `.series-landing__card`
+  (24px) and `.res-prayer__card` (32px) are ordinary members of the 475, not special cases;
+  `.visit__expect-card` was 14px and is now on the card token, so it has left the register. Every
+  value in it is tabulated in §13.12 item 19.
   **Not normalised here** — the direction was controls.
 
 **The whole population, so the parts sum.** Every `border-radius` declaration in `src/` —
-**837** — falls in exactly one of five buckets: **246** on a ladder token (223
-`--radius-control`, 9 `--radius-card`, 7 `--radius-input`, 5 `--radius-pill`, 2
-`--radius-modal`), **106** at `50%` (circles, correct by rule 2), **16** on an input selector
-with an off-ladder value, **461** in the register above, and **8** `inherit` (the barometer
-rail fills, which take the parent's rounding on purpose). 246 + 106 + 16 + 461 + 8 = 837.
-The parts sum because they are the same set counted two ways, not because two lists were made
-to agree. (The input bullet above is counted in *rules* and the partition in *declarations*;
-both units are named where they are used, because in this register the unit is the difference
-between a number and a coincidence.)
+**837**, counted over parsed rule bodies — falls in exactly one of **four** buckets, and the
+bucket test reads the declaration itself, nothing else:
+
+| Bucket | Count | The test |
+|---|---|---|
+| a ladder token | **248** | the value is `var(--radius-control)`, `-card`, `-modal`, `-pill` or `-input`, or the fallback spelling `var(--radius-input, 4px)` — 223 / 9 / 2 / 5 / 9 respectively |
+| `50%` | **106** | the circles, correct by rule 2 |
+| `inherit` | **8** | the barometer rail fills, which take the parent's rounding on purpose |
+| everything else | **475** | the register above |
+
+248 + 106 + 8 + 475 = **837**. There is **no input bucket**. The 13 off-ladder input
+declarations named in the register are *members of the 475*, so nothing is double-counted and no
+bucket boundary rests on a judgement. That was the fault of the previous revision, and it is
+worth stating plainly rather than quietly repairing: that draft offered "**16** on an input
+selector with an off-ladder value" as a bucket of its own *and* counted those same declarations
+inside the register, so its parts could not sum — and the boundary that produced its 16 was a
+judgement ("is this a text field?") wearing the word *mechanical*. A partition is mechanical only
+if the test reads the declaration.
+
+**The unit, and why a reader's total can differ from this one by one or two.** The number above is
+a count of **declarations in parsed rule bodies**. A raw text scan of the same tree finds **839**
+occurrences of `border-radius:` — two more — because one sits inside a comment
+(`PledgeForm.module.css:137`, the comment documenting the fix in item 18) and one is in
+`nbcfc.scss` at a point where a CSS parser cannot bind it to a rule body. Counting per
+comma-selector instead of per declaration raises the figure again. Each is arithmetically right
+for its unit, which is why every figure in this register names its unit. The previous revision
+named no unit for its total and stated a bucket that could not exist; this one names both.
 
 Neither divergence is an exemption and neither is hidden; the counts above are the counts. The
 method that produced them, and the audit trail, are in §13.12.
@@ -3784,15 +3814,21 @@ transparent with no border:
   parent (`.groups__faq-item` 12px, `.groups__portal-tab` `--radius-control`, both
   `overflow: hidden`), measured this round as inset exactly 1px on all sides. Flagged, not fixed —
   a token on either would be clipped away. Full measurement in §5.
-- **Two are the square-ring case** — `.events__card-cta` and `AdminPanel .linkBtn`. Their
-  `:focus-visible` rule declares a `2px` outline and **no radius**, so the ring is square on a
-  square box: internally consistent, **out of scope by absence**. §5 decides this case explicitly.
-- **Six author no edge at all in any state** — `.modal__close-button`, `.worship-lyrics-close`,
-  `.sbi__lightbox-close`, `.heartbeat-conference__modal-close`, `.res-prayer__card-cta`,
-  `.kids-faq-trigger`. Each is `background: none; border: none` with no hover fill and no focus
-  rule of its own. `.sbi__lightbox-close` also matches the broad `.sbi a:focus-visible` /
-  `.sbi button:focus-visible` / `.sbi summary:focus-visible` ring rule (`SBI.css:97–99`), which also
-  declares no radius — so ring and box agree there too.
+- **Three are the square-ring case** — `.events__card-cta`, `AdminPanel .linkBtn` and
+  `.worship-lyrics-close`. Each is transparent with no border, and each has a `:focus-visible` rule
+  that declares an outline and **no radius**, so the ring is square on a square box: internally
+  consistent, **out of scope by absence**. §5 decides this case explicitly. `.worship-lyrics-close`
+  was in the group below until G3 found the user-agent ring it had been relying on sits at ~1.05:1
+  on the dark lyrics panel; the ring added for that (3px `--nbcfc-primary`, `WorshipModern.css`)
+  declares no radius, so it lands here rather than needing a ladder value. Two of the three
+  (`.events__card-cta`, `AdminPanel .linkBtn`) set `outline` only in the focus state; the third is
+  the same shape.
+- **Five author no edge at all in any state** — `.modal__close-button`, `.sbi__lightbox-close`,
+  `.heartbeat-conference__modal-close`, `.res-prayer__card-cta`, `.kids-faq-trigger`. Each is
+  `background: none; border: none` with no hover fill and no focus rule of its own.
+  `.sbi__lightbox-close` also matches the broad `.sbi a:focus-visible` / `.sbi button:focus-visible`
+  / `.sbi summary:focus-visible` ring rule (`SBI.css:97–99`), which also declares no radius — so ring
+  and box agree there too.
 - **`.header__nav-trigger`** shares its element with `.header__nav-link` and therefore *does* take
   the control radius through that selector; the `.header__nav-trigger` rule itself is only the 2px
   `::after` underline bar, a pseudo-element and out of scope.
@@ -4001,8 +4037,8 @@ on the unit — **3 rules / 6 field selectors**. And the card register listed fo
 though it were the census: it is **112 card, panel and sheet rules**, of which **15 declare a
 literal `16px`** — the right value with the wrong owner, which is precisely what a token exists
 to prevent. Both corrected at the ladder, not here. (**The 112 was itself wrong**: its own
-breakdown summed to 119–123, and it is **withdrawn** as irreproducible in item 19, replaced by a
-mechanical definition that yields 461 declarations.)
+breakdown summed to 119–123, and it is **withdrawn** as irreproducible in item 19, replaced there
+by a definition whose test reads the declaration and yields **475**.)
 
 **The pattern across all three rounds.** Round 1 was a control the sweep could not see *by
 class name*. Round 2 was a ladder row naming a component that did not have that value. Round 3
@@ -4089,8 +4125,9 @@ This round widened *what counts as a painted corner*, and it started by falsifyi
 > it and it is out of scope; **setting one would change nothing**."*
 
 That sentence is false, and five rules prove it. `border-radius` shapes an **outline** as well as
-a box, so an element whose only painted edge is its `:focus-visible` ring still declares a radius
-a visitor can see:
+a box, so an element whose only painted edge is its `:focus-visible` ring **is a control the ladder
+governs** — the radius belongs on the box, and the ring follows it. Five rules drew it the other
+way, with the radius on the focus rule instead:
 
 | Rule | Was | Element |
 |---|---|---|
@@ -4117,14 +4154,17 @@ instances — a **ring that disagrees with the box it rings** is the thing that 
 now declare `var(--radius-control)` on the element and nothing on the focus rule.
 
 **The complement for this axis, run in both directions — and the figures here are post-fix.**
-Every rule that declares an `outline` **property**: **143** (126 of them a visible outline, 17 only
+Every rule that declares an `outline` **property**: **144** (127 of them a visible outline, 17 only
 `outline: none`). Of those, **4 also declare a border-radius** — and **none** of the four is a focus
 rule. All four pair the radius with `outline: none`, so they draw no ring at all: they are **inputs**
 — `.prayer-modal__field input` `12px`, `.baptism__form-group input`/`textarea` `14px`,
 `.sbi__interest-input` `8px`, `.contact__form-input`/`-textarea` `14px` — where the radius is on the
 box, so an outline (when one is drawn) follows it, and all four sit in the input register at §5. A
 scan for **any** `:focus`/`:focus-visible` rule declaring a radius now returns **zero**. The
-population this axis can reach is closed.
+population this axis can reach is closed. (*144 and 127, not 143 and 126: one outline-only focus rule
+was added after this round closed — `.worship-lyrics-close:focus-visible`, whose user-agent ring
+measured ~1.05:1 on the dark lyrics panel. It declares no radius and is the square-ring case, so it
+adds a rule and changes no bucket below. The count is restated rather than left at the older figure.)
 
 *Pre-fix, for the record:* those two figures read **5** and **one** when this round opened — the
 pledge pair was the fifth rule, and the only one of the five that was a focus rule. The fix moved
@@ -4227,9 +4267,10 @@ costume: a *rule* is replaced by an *observation about the code*, and the observ
 the rule it replaces. The remedy, as always, is to decide the case in the rule:
 
 - **§5 now admits four paint kinds**, and the fourth is the `box-shadow` spread ring (`0 0 0 3px …`) —
-  the way this site draws most of its focus rings. **88** rules declare one, **7** pair it with
-  `outline: none`, **8** declare both an outline and a ring. It produced **no live defect**: the hole
-  was the sentence. `.ministry-card:focus-visible` is the canonical example.
+  the way this site draws most of its focus rings. **88** rule-blocks each declare one (**99**
+  counted per comma-selector, so the unit is named), **7** pair it with `outline: none`, **8** declare
+  an `outline` as well. It produced **no live defect**: the hole was the sentence.
+  `.ministry-card:focus-visible` is the canonical example.
 - **The square-ring case is decided, not exempted.** A ring that declares **no radius of its own**
   agrees with its box by construction, and a square ring on a square box has nothing to reconcile.
   `.events__card-cta` and `AdminPanel .linkBtn` are that case: their `:focus-visible` rule sets a `2px`
@@ -4242,24 +4283,28 @@ the rule it replaces. The remedy, as always, is to decide the case in the rule:
   one was measured rather than argued: at 1280px each is inset exactly **1px** from its parent on all
   four sides — `.groups__faq-item` (**12px**, `overflow: hidden`) and `.groups__portal-tab`
   (`--radius-control`, `overflow: hidden`) — so its corners coincide with the parent's curve and a
-  token on the child would be clipped away. Flagged, and §5's non-violation list grew from two to four.
+  token on the child would be clipped away. Flagged, and §5's non-violation list is now **four bullets
+  naming four elements** (it was two).
 - **§5 said "Four such elements exist"** while item 18's table listed **five** rules. Five it is —
   four naming one element each and a fifth naming two (`.note a`, `.giveLink`), so *five rules
   describing six selectors*. The two not named in §5 were the pledge pair, found by my own scan and
   not the reviewer's.
 - **The complement in item 18 was pre-fix and is now restated.** Rules declaring an `outline`
-  property: **143** (126 visible, 17 `outline: none` only — a looser pattern that matched
-  non-property occurrences gave 145, and the unit is the reason). Of those, **4 declare a radius** and
-  **none** is a focus rule; the pre-fix figures were **5** and **one**. A scan for a focus-state radius
-  returns **zero**. `var(--radius-control)` is pinned at **223**.
+  property: **144** (127 visible, 17 `outline: none` only — a looser pattern that matched
+  non-property occurrences gave 145, and the unit is the reason; the newest of the 144 is the
+  focus ring added to `.worship-lyrics-close` after this round, which declares no radius). Of those,
+  **4 declare a radius** and **none** is a focus rule; the pre-fix figures were **5** and **one**. A
+  scan for a focus-state radius returns **zero**. `var(--radius-control)` is pinned at **223**.
 - **The card register is re-derived so its parts sum.** The old *"112 card, panel and sheet rules"*
   summed to **119–123** and is **withdrawn** — "is this a card?" is a judgement, and two runs made it
-  differently, which is exactly why it could not be reproduced. It is replaced by a mechanical
-  definition: every `border-radius` declaration that is not a ladder token, is not `50%`, and is not on
-  a text field — **461**. The whole population is **837**, and it partitions without remainder:
-  246 tokens + 106 circles + 16 off-ladder input declarations + 461 + 8 `inherit`. The earlier draft
-  named **six** step-local variables and omitted `--giving-radius-lg`, `--giving-radius-pill` and
-  `--gt-radius-xl`; it is **nine**.
+  differently, which is exactly why it could not be reproduced. It is replaced by a definition whose
+  test reads the declaration: every `border-radius` declaration that is not a ladder token, is not
+  `50%`, and is not `inherit` — **475**. The whole population is **837** and partitions without
+  remainder into **four** buckets: **248** ladder tokens + **106** circles + **8** `inherit` + **475**
+  residual. The previous revision's bucket "*16 on an input selector with an off-ladder value*" is
+  **deleted**: it double-counted the 13 input declarations that are already members of the 475, and
+  the boundary that produced it was a judgement. The earlier draft named **six** step-local variables
+  and omitted `--giving-radius-lg`, `--giving-radius-pill` and `--gt-radius-xl`; it is **nine**.
 - **Row 10 stopped claiming more than the census did.** It said the contract was "measured across every
   state". It was not: the DOM walk tests computed style, so an element with no fill and no border is
   **skipped before its radius is read** — a focus ring is invisible to it, and hover is a state it
@@ -4267,6 +4312,40 @@ the rule it replaces. The remedy, as always, is to decide the case in the rule:
   widths, force-revealed, every button clicked) and what is claimed by *other* means (the rule-level
   scans; the five focus rings proved by hand, element by element, and labelled a measurement rather
   than a census).
+
+**The register in full — every value in the 475, and its count.** Listed so the claim is checkable
+rather than summarised: the ten largest, the shorthands, and the tail.
+
+```
+ladder tokens   223  var(--radius-control)     9  var(--radius-card)
+                  7  var(--radius-input)       5  var(--radius-pill)
+                  2  var(--radius-modal)       2  var(--radius-input, 4px)     = 248
+50%              106
+inherit            8
+residual register (52 distinct values)                                          = 475
+   60  20px          59  16px          52  12px          49  999px
+   37  24px          33  14px          20  10px          17  8px
+   15  18px          11  2px           10  32px           8  4px
+    8  6px            8  var(--gt-radius-sm)
+    6  0 4px 4px 0    6  var(--gt-radius-lg)    5  var(--gt-radius-md)
+    4  0              4  100px          4  22px          4  99px
+    4  var(--events-radius)   4  var(--giving-radius-lg)   4  var(--giving-radius-md)
+    3  0 0 12px 12px  3  26px           3  50px
+    2  0 0 2px 2px    2  1.5rem 1.5rem 0 0   2  19px    2  1px    2  1rem
+    2  25px           2  28px           2  30px           2  var(--lego-radius)
+    1  0 0 12px 0     1  0 0 14px 14px  1  0 8px 8px 0    1  0.75rem
+    1  0.875rem       1  12px 0 0 0     1  1rem 1rem 0 0  1  21px
+    1  24px 24px 0 0  1  2rem 2rem 0 0  1  60px           1  clamp(14px, 4vw, 19px)
+    1  var(--giving-radius-pill)   1  var(--gt-radius-md) var(--gt-radius-md) 0 0
+    1  var(--gt-radius-xl)         1  var(--sbi-radius, 16px)
+```
+
+248 + 106 + 8 + 475 = **837**. Reproduce it by parsing `src/**/*.{css,scss}`, taking every
+`border-radius` declaration inside a rule body, and testing each value against those four buckets —
+the residual bucket being "none of the other three". A raw text scan returns **839** (one match
+inside a comment at `PledgeForm.module.css:137`, one in `nbcfc.scss` that a CSS parser cannot bind
+to a rule body); counting per comma-selector returns more again. The unit is declarable, so it is
+declared.
 
 **A mistake of my own, made while looking for this round's consequences — and it is the axis
 reproduced.** Hunting for other ring-only controls I scanned for `:focus` rules that declare an
@@ -4286,6 +4365,80 @@ verbatim count is not a census; a rule is not a predicate; "no declaration exist
 The fix each round has been the same: replace the observation with a rule, and make the rule cover
 the *kind*, not the instance.
 
+**20. The seventh G1 round blocked a third time — and on the same error, one level up.** Round 6's
+fix was itself a new instance of round 6's fault. The reviewer's words: *"resolution #5 was itself a
+new instance of the same error — 'is this a text field?' is a judgement dressed as 'mechanical'."*
+That is the whole finding. Rounds 1–6 were each a different axis in *where to look*; this one is an
+axis in *how a count is defined*, and it took the round-6 remedy (replace the observation with a
+rule) and applied it to a bucket boundary without noticing that the boundary was still an
+observation. Seven rounds, seven axes:
+
+| Round | The axis |
+|---|---|
+| 1 | a control invisible by **class name** |
+| 2 | a **ladder row** naming a component that did not hold that value |
+| 3 | controls unreachable by the **method**, and a four-item sample called a census |
+| 4 | an ancestor-owned selector, a **click mount**, a **hover-only** paint |
+| 5 | what counts as a **painted corner** (the outline) |
+| 6 | **exemption by absence** |
+| 7 | **the exclusion boundary** — how a bucket is defined, and what unit a number is in |
+
+**Finding 1 — the population did not reproduce, and the reason was a bucket that could not exist.**
+§5 offered "*16 on an input selector with an off-ladder value*" as a bucket of its own while also
+counting those declarations inside the register, so the parts could not sum; and the boundary that
+produced the 16 was a judgement ("is this a text field?") presented as mechanical. The reviewer
+measured 838 / 248 / 13 / 463; I measured 837 / 248 / 106 / 8 / 475. **Both are arithmetically right
+for their own unit**, which is the tell that the definition — not the arithmetic — was wrong. The
+partition is now **four buckets whose test reads the declaration**: **248** ladder tokens
+(223 `--radius-control`, 9 `--radius-card`, 7 `--radius-input`, 5 `--radius-pill`, 2 `--radius-modal`,
+2 `var(--radius-input, 4px)`) + **106** `50%` + **8** `inherit` + **475** residual = **837**. There is
+**no input bucket**; the 13 off-ladder input declarations are members of the 475 and are named as a
+list, not subtracted as a class. The full value list of the 475 is at the end of item 19.
+
+**Finding 2 — a claim that contradicted a claim twelve lines below it.** §5's `outline` bullet said
+an element whose only painted edge is its ring "*still declares a radius a visitor sees*", while the
+square-ring clause says such an element declares **no** radius and is out of scope by absence. Both
+were written this round. Reworded: such an element **is a control the ladder governs**, and the
+requirement is about *where the radius lives* — on the box — not about a ring carrying one.
+
+**Finding 3 — a cross-reference to a table that did not exist.** §5 pointed at "§13.12 item 19" for
+"the full value table"; item 19 had no table. The table is now at the end of item 19, and §5 says so.
+
+**Finding 4 — "grew from two to four" described three bullets.** The non-violation list had grown to
+four *elements* in three *bullets*. It is now genuinely **four bullets naming four elements** — the
+two groups triggers, which measure as two different parents (12px and `--radius-control`), are
+separate bullets — and item 19 says "four bullets naming four elements" rather than a number that
+counts the wrong thing.
+
+**Finding 5 — a figure whose unit was unstated.** "*88 rules* declare a `0 0 0 <n>px` ring". It is
+**88 rule-blocks**, **99** if counted per comma-selector; the **7** pairing it with `outline: none`
+and the **8** declaring an outline as well reproduce under both of my parsers and the unit is now
+named in both places. The reviewer marked the 7/8 NOT VERIFIED because their parser and mine joined
+shorthand `box-shadow` lists differently; naming the unit is the fix, and it is the same fix as
+Finding 1 — **a count without a unit is not a count.**
+
+**Finding 6 — the input figures themselves were right, and are now shown to be.** The reviewer read
+the input bullet as 7-vs-9; it is **7 on the token and 13 against it**, and both numbers reproduce
+under **one syntactic test** — *the selector matches `/(input|textarea|select)/i`* — which is
+re-runnable and reads the source, not a judgement. The decisive detail is that the *same* token is
+consumed by two rules that are not fields at all (`LoginForm .notice`, `PledgeForm .errorBox`):
+that is the proof that "is this a text field?" could never have been a bucket, and it is now stated
+in §5 as the reason the bucket was deleted rather than repaired.
+
+**Finding 7 — the last one or two declarations, named.** The reviewer's total was 838 against my 837.
+Chased to the byte: a raw text scan of the tree finds **839** occurrences of `border-radius:` — one
+sits inside a comment (`PledgeForm.module.css:137`, the comment documenting item 18's fix) and one is
+in `nbcfc.scss` at a point a CSS parser cannot bind to a rule body. So 837, 838 and 839 are each
+right for a stated unit, and every figure in this record now names its unit. Nothing was rounded
+away; the discrepancy was real and it was a unit, not a defect.
+
+**What seven rounds says, and what closes the pattern.** Six rounds fixed *where the check looks*.
+The seventh fixed *how the result is counted*, and the hook was that the previous fix had formalised
+the look while leaving the count informal. The pattern is closed only if both halves are formal: a
+bucket's test must read the artifact (the declaration, not a guess about the element), and every
+number must name its unit. §5 now does both, and the four-bucket partition is asserted against the
+declarations themselves, so a reader can re-derive 837 without my notes.
+
 **Method, for re-running.** Selectors that *are* controls are matched by exact
 selector text, never by line number — every hand-edit in this revision was preceded by
 a line-number-targeted attempt that landed in the wrong block after an earlier insert
@@ -4297,7 +4450,7 @@ CSS is clean — several here did. Returning `JSON.stringify(...)` from the page
 `JSON.parse`-ing the fenced block yields a *string*, not an object, and every field reads
 `undefined` into a default of 0, which looks exactly like a pass.
 
-**The four things that must be true of any future run of this check**, each of which was
+**The five things that must be true of any future run of this check**, each of which was
 learned by getting it wrong here:
 
 1. **Key on the element, not the class.** Walk the JSX for `<a>`, `<button>`, `<Link>`,
@@ -4312,8 +4465,9 @@ learned by getting it wrong here:
    force every `whileInView` to fire, click every button, read inline `style` attributes
    (which the DOM walk *does* see — computed style includes them). And a painted corner is a
    fill, **or** a border, **or** an `outline`, **or** a `box-shadow` spread ring — `border-radius`
-   shapes an outline and a ring alike, so a control whose only painted edge is its focus ring
-   still declares a radius a visitor sees (§13.12 items 18 and 19).
+   shapes an outline and a ring alike, so a control whose only painted edge is its focus ring is a
+   control the ladder governs, and the radius is declared on **the box** so the ring follows it
+   (§13.12 items 18, 19 and 20).
 3. **State the sample, and check the arithmetic of the sample.** Name the routes, both
    widths, what was force-revealed and what was clicked, and what is *outside* the sample by
    construction. Then verify the total is the sum of runs that were actually performed —
@@ -4325,5 +4479,13 @@ learned by getting it wrong here:
    state, and every rule that declares a radius in a `:focus` state. Element scan: the DOM
    walk above. The two must be run over the same route list or the hole between them is
    invisible.
+5. **Name the unit of every count, and make the bucket test read the artifact.** A figure
+   without a unit is not a count: 837 parses as *declarations in rule bodies*, 839 as *raw text
+   matches* (two sit in comments and SCSS the parser cannot bind), and more as *comma-selectors* —
+   all right, none comparable. And a partition is mechanical only when the test reads the
+   declaration itself. "Is this a text field?" is a judgement about an element and cannot be a
+   bucket; "the value is not a ladder token, not `50%`, and not `inherit`" can, because it reads
+   what is written. Seven rounds turned on this twice — once when a *rule* was replaced by an
+   observation, and once when a *bucket* was.
 
 
