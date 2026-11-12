@@ -140,9 +140,18 @@
   background: rgba(58, 134, 255, 0.42);
 }
 
+/* The base classes below already match every brick/stud (the markup always
+   pairs e.g. `kids-ambient-lego__brick kids-ambient-lego__brick--w1`) and the
+   `!important` beats the modifier rules' animation. The modifiers are listed
+   explicitly so the coverage is visible without reading the JSX. */
 @media (prefers-reduced-motion: reduce) {
   .kids-ambient-lego__brick,
-  .kids-ambient-lego__stud {
+  .kids-ambient-lego__brick--w1,
+  .kids-ambient-lego__brick--w2,
+  .kids-ambient-lego__stud,
+  .kids-ambient-lego__stud--s1,
+  .kids-ambient-lego__stud--s2,
+  .kids-ambient-lego__stud--s3 {
     animation: none !important;
   }
 }

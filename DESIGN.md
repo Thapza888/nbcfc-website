@@ -497,54 +497,55 @@ across the tree; both are quantified below so the gap is known rather than assum
   `.form-group input`/`select`/`textarea`, `.sbi__interest-input`), `14px` ×2
   (`.baptism__form-group input`/`textarea`, `.contact__form-input`/`-textarea`), `10px` ×2
   (`.giving__payment-amount-input`, `.xp-survey__textarea`), `999px` ×1 (`.groups__search-input`)
-  and `0.75rem` ×1 (`.series-survey-password-form input`). **These 13 are members of the 475
+  and `0.75rem` ×1 (`.series-survey-password-form input`). **These 13 are members of the 416
   below, not a bucket of their own** — the partition counts declarations, and a declaration is in
   exactly one bucket. The test is deliberately blunt, and blunt is the point: it reads the
   selector string, and the *same* token is also consumed by two rules that are not fields at all
   (`LoginForm .notice`, `PledgeForm .errorBox`) — which is the clearest evidence that "is this a
   text field?" is a judgement and could not be a bucket. **Not normalised here**; it is a bounded
   unit of its own.
-- **Everything else — 475 declarations, and this register is reproducible by declaration.** The
+- **Everything else — 416 declarations, and this register is reproducible by declaration.** The
   earlier "**112 card, panel and sheet rules**" is **withdrawn**: its own breakdown summed to
   **119–123**, so nobody — including me — could re-derive it. The reason is that "is this a
   card?" is a judgement, and two runs made it differently. It is replaced by a definition any
   reader can re-run: **every `border-radius` declaration inside a rule body in `src/` that is not one
-  of the five ladder tokens, is not `50%`, and is not `inherit`.** That yields **475**. The phrase
+  of the five ladder tokens, is not `50%`, and is not `inherit`.** That yields **416**. The phrase
   *inside a rule body* is load-bearing and was missing from the first version of this sentence:
-  without it the same words enumerate **476**, because `nbcfc.scss:21` declares
+  without it the same words enumerate **417**, because `nbcfc.scss:21` declares
   `border-radius: 24px` inside `@mixin glass-morphism`, a mixin body no rule owns. It does ship —
   the `@include` at `:40` emits that value onto `.nbcfc-card` — and this register counts
   declarations in rule bodies, so it is outside the unit. Its ten largest values
-  are `20px` ×60, a literal `16px` ×59 (right value, wrong owner — the reason a token exists),
-  `12px` ×52, `999px` ×49, `24px` ×37, `14px` ×33, `10px` ×20, `8px` ×17, `18px` ×15 and
-  `2px` ×11. **The tenth-largest is `2px`, not the literal `32px` ×10 that follows it** — an
-  earlier version of this very sentence named `32px` as tenth while the table at the end of §13.12
-  item 19 ordered `2px` above it, so the prose and the table disagreed and the table was right.
-  Then the literal `32px` ×10; then shorthands and per-corner forms (`0 4px 4px 0` ×6,
+  are `20px` ×60, `12px` ×52, `999px` ×49, `24px` ×37, `14px` ×33, `10px` ×20, `8px` ×17,
+  `18px` ×15, `2px` ×11 and the literal `32px` ×10. A literal `16px` ×59 was this register's
+  second-largest member until §13.12 item 23 moved all 59 onto the ladder tokens: the same value,
+  now the right owner, so it has left the register. **With the 59 gone the tenth-largest is `32px`
+  ×10 and `2px` ×11 is ninth** — the pair swapped when `16px` left, and the table at the end of
+  §13.12 item 19 is what defines the order.
+  Then shorthands and per-corner forms (`0 4px 4px 0` ×6,
   `0 0 12px 12px` ×3, `0 0 2px 2px` ×2, `1.5rem 1.5rem 0 0` ×2, and a tail of single-clause
   values); then **nine step-local variables** — `--gt-radius-sm` ×8, `--gt-radius-lg` ×6, `--gt-radius-md` ×5,
   `--gt-radius-xl` ×1, `--events-radius` ×4, `--giving-radius-lg` ×4, `--giving-radius-md` ×4,
   `--lego-radius` ×2, `--giving-radius-pill` ×1. An earlier draft named **six** step-local
   variables and omitted `--giving-radius-lg`, `--giving-radius-pill` and `--gt-radius-xl`; that
   list was a sample presented as a census, and it is corrected here. `.series-landing__card`
-  (24px) and `.res-prayer__card` (32px) are ordinary members of the 475, not special cases;
+  (24px) and `.res-prayer__card` (32px) are ordinary members of the 416, not special cases;
   `.visit__expect-card` was 14px and is now on the card token, so it has left the register. Every
   value in it is tabulated in §13.12 item 19.
   **Not normalised here** — the direction was controls.
 
 **The whole population, so the parts sum.** Every `border-radius` declaration in `src/` —
-**837**, counted over parsed rule bodies — falls in exactly one of **four** buckets, and the
+**836**, counted over parsed rule bodies — falls in exactly one of **four** buckets, and the
 bucket test reads the declaration itself, nothing else:
 
 | Bucket | Count | The test |
 |---|---|---|
-| a ladder token | **248** | the value is `var(--radius-control)`, `-card`, `-modal`, `-pill` or `-input`, or the fallback spelling `var(--radius-input, 4px)` — 223 / 9 / 2 / 5 / 9 respectively |
-| `50%` | **106** | the circles, correct by rule 2 |
+| a ladder token | **307** | the value is `var(--radius-control)`, `-card`, `-modal`, `-pill` or `-input`, or the fallback spelling `var(--radius-input, 4px)` — 223 / 67 / 3 / 5 / 9 respectively |
+| `50%` | **105** | the circles, correct by rule 2 |
 | `inherit` | **8** | the barometer rail fills, which take the parent's rounding on purpose |
-| everything else | **475** | the register above |
+| everything else | **416** | the register above |
 
-248 + 106 + 8 + 475 = **837**. There is **no input bucket**. The 13 off-ladder input
-declarations named in the register are *members of the 475*, so nothing is double-counted and no
+307 + 105 + 8 + 416 = **836**. There is **no input bucket**. The 13 off-ladder input
+declarations named in the register are *members of the 416*, so nothing is double-counted and no
 bucket boundary rests on a judgement. That was the fault of the previous revision, and it is
 worth stating plainly rather than quietly repairing: that draft offered "**16** on an input
 selector with an off-ladder value" as a bucket of its own *and* counted those same declarations
@@ -553,7 +554,7 @@ judgement ("is this a text field?") wearing the word *mechanical*. A partition i
 if the test reads the declaration.
 
 **The unit, and why a reader's total can differ from this one by one or two.** The number above is
-a count of **declarations in parsed rule bodies**. A raw text scan of the same tree finds **839**
+a count of **declarations in parsed rule bodies**. A raw text scan of the same tree finds **838**
 occurrences of `border-radius:` — two more — because one sits inside a comment
 (`PledgeForm.module.css:137`, the comment documenting the fix in item 18) and one is in
 `nbcfc.scss` at a point where a CSS parser cannot bind it to a rule body. Counting per
@@ -635,6 +636,7 @@ Light mode shadows reduce alpha by half.
 7. **Don't** ship a wiped pledges count anywhere public (e.g., "× pledges from × families"). Consequence: a sparse barometer in week one reads as failed-the-launched-not-the-project.
 8. **Don't** add a third display face without a named job for it. The repo already loads Bebas_Neue and Inter unused. One exception was on record: `Playfair Display` 600, loaded for the homepage service-times strip because the hero's poster face (`WelcomeChristmas`) cannot be served (§10.1). **That exception is closed.** The poster is retired, the strip is back in Montserrat, and the face was deleted from `fonts.ts` rather than left in the root class with no rule pointing at it. There are no open exceptions.
 9. **Don't** set seasonal text in `--nbcfc-primary-dim` on the hero wall — it measures **3.68:1** against `--seasonal-wall-1`, below the 4.5:1 AA floor. The retired ramp's base stop `#D3BDA6` was worse (oxblood 4.22:1, teal 3.15:1). Per §10.4 no text sits on the wall at all; the plate carries it.
+10. **Don't** ship a self-starting, infinite animation without a `@media (prefers-reduced-motion: reduce)` counter-rule on the same selector — WCAG 2.2 SC 2.2.2. It is checkable rather than a judgement: every `animation: … infinite` declaration in `src/` must be matched by its selector inside a reduced-motion block; one-shot entrance animations are out of scope because they do not loop. All 51 such declarations across 19 stylesheets carry one, and a selector that is provably unreachable is **deleted, not guarded** — a guard on dead CSS is coverage that does not exist. Consequence: looping motion a user cannot stop, which is the thing 2.2.2 forbids.
 
 ---
 
@@ -4074,7 +4076,7 @@ though it were the census: it is **112 card, panel and sheet rules**, of which *
 literal `16px`** — the right value with the wrong owner, which is precisely what a token exists
 to prevent. Both corrected at the ladder, not here. (**The 112 was itself wrong**: its own
 breakdown summed to 119–123, and it is **withdrawn** as irreproducible in item 19, replaced there
-by a definition whose test reads the declaration and yields **475**.)
+by a definition whose test reads the declaration and yields **416**.)
 
 **The pattern across all three rounds.** Round 1 was a control the sweep could not see *by
 class name*. Round 2 was a ladder row naming a component that did not have that value. Round 3
@@ -4221,9 +4223,9 @@ own and takes `.ministry-card`'s, which is exactly why its ring follows the box.
 because a predicate that admits a kind is only as good as the scan run over it.
 
 **Counts pinned at this revision.** `var(--radius-control)` appears **223** times in the stylesheets;
-`var(--radius-card)` **9**; `var(--radius-input)` **7** written exactly, plus **2** written
+`var(--radius-card)` **67**; `var(--radius-input)` **7** written exactly, plus **2** written
 `var(--radius-input, 4px)` — same token, same value, a fallback — so **9** declarations in total;
-`var(--radius-pill)` **5**; `var(--radius-modal)` **2**. `var(--radius-pill)` has exactly **5**
+`var(--radius-pill)` **5**; `var(--radius-modal)` **3**. `var(--radius-pill)` has exactly **5**
 consumers, checked by rule rather than by grep: `PledgeConsole .rail`, `AdminPanel .filterGroup`,
 `.badgeGreen`, `.badgeRed`, `.sermons__hero-scroll-bar` — none of them a control.
 
@@ -4340,13 +4342,13 @@ the rule it replaces. The remedy, as always, is to decide the case in the rule:
   summed to **119–123** and is **withdrawn** — "is this a card?" is a judgement, and two runs made it
   differently, which is exactly why it could not be reproduced. It is replaced by a definition whose
   test reads the declaration: every `border-radius` declaration that is not a ladder token, is not
-  `50%`, and is not `inherit` — **475**, counting declarations **inside a rule body** — the phrase that makes the
-   definition reproduce, since without it the same words give **476** (`nbcfc.scss:21` declares a
+  `50%`, and is not `inherit` — **416**, counting declarations **inside a rule body** — the phrase that makes the
+   definition reproduce, since without it the same words give **417** (`nbcfc.scss:21` declares a
    24px radius inside `@mixin glass-morphism`, whose `@include` at `:40` does emit that value onto
-   `.nbcfc-card`; a mixin body is outside this unit, and §5 says so). The whole population is **837** and partitions without
-  remainder into **four** buckets: **248** ladder tokens + **106** circles + **8** `inherit` + **475**
+   `.nbcfc-card`; a mixin body is outside this unit, and §5 says so). The whole population is **836** and partitions without
+  remainder into **four** buckets: **307** ladder tokens + **105** circles + **8** `inherit` + **416**
   residual. The previous revision's bucket "*16 on an input selector with an off-ladder value*" is
-  **deleted**: it double-counted the 13 input declarations that are already members of the 475, and
+  **deleted**: it double-counted the 13 input declarations that are already members of the 416, and
   the boundary that produced it was a judgement. The earlier draft named **six** step-local variables
   and omitted `--giving-radius-lg`, `--giving-radius-pill` and `--gt-radius-xl`; it is **nine**.
 - **Row 10 stopped claiming more than the census did.** It said the contract was "measured across every
@@ -4357,19 +4359,19 @@ the rule it replaces. The remedy, as always, is to decide the case in the rule:
   scans; the five focus rings proved by hand, element by element, and labelled a measurement rather
   than a census).
 
-**The register in full — every value in the 475, and its count.** Listed so the claim is checkable
+**The register in full — every value in the 416, and its count.** Listed so the claim is checkable
 rather than summarised: the ten largest, the shorthands, and the tail.
 
 ```
-ladder tokens   223  var(--radius-control)     9  var(--radius-card)
+ladder tokens   223  var(--radius-control)    67  var(--radius-card)
                   7  var(--radius-input)       5  var(--radius-pill)
-                  2  var(--radius-modal)       2  var(--radius-input, 4px)     = 248
-50%              106
+                  3  var(--radius-modal)       2  var(--radius-input, 4px)     = 307
+50%              105
 inherit            8
-residual register (52 distinct values)                                          = 475
-   60  20px          59  16px          52  12px          49  999px
-   37  24px          33  14px          20  10px          17  8px
-   15  18px          11  2px           10  32px           8  4px
+residual register (51 distinct values)                                          = 416
+   60  20px          52  12px          49  999px          37  24px
+   33  14px          20  10px          17  8px           15  18px
+   11  2px           10  32px           8  4px
     8  6px            8  var(--gt-radius-sm)
     6  0 4px 4px 0    6  var(--gt-radius-lg)    5  var(--gt-radius-md)
     4  0              4  100px          4  22px          4  99px
@@ -4384,9 +4386,9 @@ residual register (52 distinct values)                                          
     1  var(--gt-radius-xl)         1  var(--sbi-radius, 16px)
 ```
 
-248 + 106 + 8 + 475 = **837**. Reproduce it by parsing `src/**/*.{css,scss}`, taking every
+307 + 105 + 8 + 416 = **836**. Reproduce it by parsing `src/**/*.{css,scss}`, taking every
 `border-radius` declaration inside a rule body, and testing each value against those four buckets —
-the residual bucket being "none of the other three". A raw text scan returns **839** (one match
+the residual bucket being "none of the other three". A raw text scan returns **838** (one match
 inside a comment at `PledgeForm.module.css:137`, one in `nbcfc.scss` that a CSS parser cannot bind
 to a rule body); counting per comma-selector returns more again. The unit is declarable, so it is
 declared.
@@ -4437,11 +4439,11 @@ first version of this sentence printed four of its five parts (248 + 13 + 463 = 
 thereby committed the same "parts that do not sum" defect it was describing. The missing member is
 **114** = 106 `50%` + 8 `inherit`, the bucket the reviewer folded into a single class. Which is the
 tell that the definition — not the arithmetic — was wrong. The
-partition is now **four buckets whose test reads the declaration**: **248** ladder tokens
-(223 `--radius-control`, 9 `--radius-card`, 7 `--radius-input`, 5 `--radius-pill`, 2 `--radius-modal`,
-2 `var(--radius-input, 4px)`) + **106** `50%` + **8** `inherit` + **475** residual = **837**. There is
-**no input bucket**; the 13 off-ladder input declarations are members of the 475 and are named as a
-list, not subtracted as a class. The full value list of the 475 is at the end of item 19.
+partition is now **four buckets whose test reads the declaration**: **307** ladder tokens
+(223 `--radius-control`, 67 `--radius-card`, 7 `--radius-input`, 5 `--radius-pill`, 3 `--radius-modal`,
+2 `var(--radius-input, 4px)`) + **105** `50%` + **8** `inherit` + **416** residual = **836**. There is
+**no input bucket**; the 13 off-ladder input declarations are members of the 416 and are named as a
+list, not subtracted as a class. The full value list of the 416 is at the end of item 19.
 
 **Finding 2 — a claim that contradicted a claim in its own section.** §5's `outline` bullet said
 an element whose only painted edge is its ring "*still declares a radius a visitor sees*", while the
@@ -4649,7 +4651,7 @@ learned by getting it wrong here:
    walk above. The two must be run over the same route list or the hole between them is
    invisible.
 5. **Name the unit of every count, and make the bucket test read the artifact.** A figure
-   without a unit is not a count: 837 parses as *declarations in rule bodies*, 839 as *raw text
+   without a unit is not a count: 836 parses as *declarations in rule bodies*, 838 as *raw text
    matches* (two sit in comments and SCSS the parser cannot bind), and more as *comma-selectors* —
    all right, none comparable. And a partition is mechanical only when the test reads the
    declaration itself. "Is this a text field?" is a judgement about an element and cannot be a
@@ -4670,9 +4672,68 @@ learned by getting it wrong here:
    not for the fact.* Round 8's finding-5 fix said the unit was "named in both places" — an
    unfalsifiable description — while the figure stood in three, and the untouched one was the
    sentence the fix itself quoted. So never claim a fix as a count of places unless the places are
-   named, and search the literal figure (`88`, `837`) rather than the fact you believe is fixed: the
+   named, and search the literal figure (`88`, `836`) rather than the fact you believe is fixed: the
    three survivors of round 9's fixes were all found by grepping the number, not the reasoning. A
    second corollary, learned the same round: **quote a figure's parts, not just its total.** A
    quoted breakdown of `838 / 248 / 13 / 463` looks like corroboration and sums to 724.
+
+**23. The tenth round moved the 59 literals onto the ladder, and the register was re-derived.**
+
+This is the first entry in this section that changes the **tree** rather than the prose about it.
+It was authorised on one sentence — *"16px on buttons, cards and media; `50%` only on circular
+icons"* — and closes the half of that scope every earlier sweep left open: the register still
+carried **a literal `16px` ×59** — the right value with the wrong owner — because they sat on rules
+the *control* sweep never classified.
+
+**What changed, and why no pixel moved.**
+
+- **All 59 literal `16px` declarations moved onto ladder tokens**: **58** onto `var(--radius-card)`,
+  **1** (`.kids__modal`) onto `var(--radius-modal)`. Both tokens compute to the same `16px`
+  (`variables.css`), so **no rendered corner changes** — the value is identical and only its owner
+  changes. Each was classed by the §5 **control definition**, not by its name: none of the 59
+  selectors is itself an `<a>`/`<button>`/`[role="button"]`, so none may take `--radius-control`; all
+  are surfaces. The two `series-card__image-wrapper` rules were checked against their JSX rather than
+  assumed: in `Connect.jsx` the wrapper is a `<div>` inside `.series-card__link` (the *link* paints the
+  edge), and in `OverflowingLove.jsx` it is a bare `<div>`. Both are surfaces, both take `-card`.
+- **The `50%` bucket fell by one for an unrelated reason** — the orphan `.sermons__spinner` rule was
+  deleted in the companion reduced-motion commit (it rendered nothing and carried a `border-radius:
+  50%`). That is the whole of the `50%` delta, and it is named here so it is not mistaken for a
+  classification decision.
+
+**The re-derived register** (declarations in parsed rule bodies, §5's method; the `@mixin
+glass-morphism` radius at `nbcfc.scss:21` stays outside the unit):
+
+| bucket | was | is |
+|---|---|---|
+| ladder token | 248 (223 / 9 / 2 / 5 / 9) | **307** (223 / **67** / **3** / 5 / 9) |
+| `50%` | 106 | **105** |
+| `inherit` | 8 | **8** |
+| everything else | 475 | **416** |
+| **total** | **837** | **836** |
+
+307 + 105 + 8 + 416 = **836**. A raw text scan falls to **838**. The residual's distinct-value count
+falls **52 → 51**, and its ten largest become `20px` ×60, `12px` ×52, `999px` ×49, `24px` ×37,
+`14px` ×33, `10px` ×20, `8px` ×17, `18px` ×15, `2px` ×11 and `32px` ×10: **the tenth-largest swapped
+from `2px` to `32px`** when `16px` left, and §5's prose now says so rather than leaving the old pair.
+
+**Figures in items 17–20 that were true in their own round and are now superseded.** Item 19's
+register table, its `= 475` and its `= 837`; item 19's re-derivation bullet (`475`, `476`, `837`,
+`248`, `106`); item 20's present-tense restatement; item 17's *yields `475`*; and the pinned
+`var(--radius-card)` **9** and `var(--radius-modal)` **2**. Each is corrected **in place**. The
+value a reader re-derives today is **836 = 307 + 105 + 8 + 416**, and that is the only register figure
+in this file that describes the tree as it stands.
+
+**What is deliberately *not* rewritten.** The round-8 and round-9 **narratives** — the reviewer's
+`838 / 248 / 114 / 13 / 463`, my `837 = 248 + 106 + 8 + 475`, Finding 7's `837, 838 and 839`, and
+Finding 1's quotation of the old sentence — are left exactly as written. They record what a specific
+round measured at the time; rewriting them would falsify the history this section exists to keep, and
+the whole axis this record defends is *a claim agreeing with its artifact* — which a dated quotation
+of a past artifact does.
+
+**One thing this revision did not do, stated as the argument it is.** It did not re-run the browser
+census. The 59 selectors were re-derived statically from the rule set and their markup, and the two
+tokens hold the same value, so **no rendered control can differ** — but that is reasoning, not a
+measurement, and it is recorded as reasoning. If a later round re-runs the census, it is re-running it
+to confirm a prediction, not to discover an unknown.
 
 

@@ -1865,7 +1865,7 @@ textarea {
 
   .res-cards { padding: 2.5rem 0.75rem 1.5rem; }
   .res-cards__grid { gap: 1.25rem; }
-  .res-card { border-radius: 16px; }
+  .res-card { border-radius: var(--radius-card); }
   .res-card__top { height: 72px; }
   .res-card__ico { width: 28px; height: 28px; }
   .res-card__body { padding: 1.25rem 1.25rem 1.5rem; }
@@ -1882,4 +1882,27 @@ textarea {
   .res-player__info { padding: 1rem 1.25rem 1.25rem; gap: 0.4rem; }
   .res-player__title { font-size: 1rem; }
   .res-player__desc { font-size: 0.85rem; }
+}
+
+/* =====================================
+   REDUCED MOTION
+   Seven infinite animations live in this file beyond `.res-hero__img` (guarded
+   further up). All are decorative and none carries text:
+     .res-cards::before / ::after   drifting colour blobs behind the cards
+     .res-card__dot::before / ::after   pulsing card dot
+     .res-card__link svg            arrow bounce (already paused until hover)
+     .res-popup__top-ico            floating popup icon
+     .res-vcard__play::before       expanding ring on the play button
+   Every `animation: … infinite` declaration in this file is covered here.
+   ===================================== */
+@media (prefers-reduced-motion: reduce) {
+  .res-cards::before,
+  .res-cards::after,
+  .res-card__dot::before,
+  .res-card__dot::after,
+  .res-card__link svg,
+  .res-popup__top-ico,
+  .res-vcard__play::before {
+    animation: none !important;
+  }
 }

@@ -55,7 +55,7 @@
   height: 100%;
   aspect-ratio: 4 / 5;
   min-height: 340px;
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   background: #0a0a0a;
   border: 1px solid rgba(148, 163, 184, 0.45);

@@ -133,7 +133,7 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   padding: 16px 24px;
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   border: 1px solid rgba(255, 255, 255, 0.2);
   margin-bottom: 32px;
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
@@ -758,7 +758,7 @@
   height: 64px;
   background-color: var(--lego-white);
   border: var(--lego-border);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -805,7 +805,7 @@
 .kids-program-image-wrapper {
   width: 100%;
   aspect-ratio: 4/3;
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   border: var(--lego-border);
   box-shadow: var(--lego-shadow);
@@ -1338,7 +1338,7 @@
 .kids-faq-item {
   background-color: var(--lego-white);
   border: var(--lego-border);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   box-shadow: var(--lego-shadow);
   overflow: hidden;
   transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);

@@ -355,7 +355,7 @@ body.drawer-open { overflow: hidden; }
   transform: translateX(-50%) translateY(-6px);
   background: rgba(18,18,18,0.97);
   border: 1px solid rgba(107,190,162,0.15);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   padding: 0.6rem;
   min-width: 300px;
   box-shadow: 0 20px 60px rgba(0,0,0,0.5), 0 0 0 1px rgba(255,255,255,0.04);
@@ -2104,6 +2104,19 @@ html.light .header__visit-btn:hover,
   .drawer__brand-ring,
   .drawer__brand-logo {
     animation: none;
+  }
+}
+
+/* The logo "shimmer" sweeps are this file's other infinite animations
+   (`.header__logo--shimmer` is added while the mobile menu is open; the drawer
+   brand logo permanently carries `--shimmer`). A decorative shine — stopping it
+   loses nothing. */
+@media (prefers-reduced-motion: reduce) {
+  .header__logo--shimmer .header__logo-img,
+  .header__logo--shimmer::after,
+  .drawer__brand-logo--shimmer,
+  .drawer__brand-logo--shimmer::after {
+    animation: none !important;
   }
 }
 

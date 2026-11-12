@@ -1488,3 +1488,18 @@
 .light .giving__section--verse {
   background: color-mix(in srgb, var(--nbcfc-primary) 5%, var(--card-bg));
 }
+
+/* =====================================
+   REDUCED MOTION
+   One infinite animation runs in this file: an expanding ring on the active
+   step of the giving timeline nav (`givingNavDotPulse 2s`). The active state is
+   ALSO carried by a colour/fill change on `.giving-timeline-nav__dot` itself, so
+   stopping the pulse leaves the current step unmistakable; the ring's border
+   stays as a static halo. It is the only `animation: … infinite` declaration in
+   this file.
+   ===================================== */
+@media (prefers-reduced-motion: reduce) {
+  .giving-timeline-nav__link--active .giving-timeline-nav__dot::after {
+    animation: none !important;
+  }
+}

@@ -1203,16 +1203,9 @@
     0 0 0 1px rgba(255, 255, 255, 0.02) inset;
 }
 
-.promo-conference__business-ribbon {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 5px;
-  background: linear-gradient(90deg, var(--promo-teal), var(--promo-yellow), var(--promo-teal));
-  background-size: 200% 100%;
-  animation: shimmer-gradient 4s linear infinite;
-}
+/* `.promo-conference__business-ribbon` was removed with the reduced-motion
+   sweep: no file in the repo applies the class, so its infinite
+   `shimmer-gradient` animation shipped as dead bytes. */
 
 .promo-conference__business-inner {
   padding: clamp(2.5rem, 6vw, 3.5rem) clamp(1.75rem, 5vw, 3.5rem);
@@ -1809,21 +1802,9 @@
   -webkit-backdrop-filter: blur(20px);
 }
 
-.promo-conference__youth-ribbon {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 5px;
-  background: linear-gradient(90deg, var(--promo-yellow), var(--promo-teal), var(--promo-yellow));
-  background-size: 200% 100%;
-  animation: shimmer-gradient 4s linear infinite;
-}
-
-@keyframes shimmer-gradient {
-  0% { background-position: 100% 0; }
-  100% { background-position: -100% 0; }
-}
+/* `.promo-conference__youth-ribbon` and the `shimmer-gradient` keyframe were
+   removed with the reduced-motion sweep: the class is applied by no file in the
+   repo. Orphan infinite animation. */
 
 .promo-conference__youth-layout {
   display: grid;
@@ -2169,7 +2150,7 @@
   text-decoration: none;
   background: rgba(255, 255, 255, 0.02);
   border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   padding: 1.25rem;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
   position: relative;

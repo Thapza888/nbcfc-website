@@ -209,7 +209,7 @@
     position: relative;
     background: var(--beyond-card-elevated);
     border: 1px solid var(--beyond-border);
-    border-radius: 16px;
+    border-radius: var(--radius-card);
     padding: 1.15rem 1.2rem 1.2rem;
     box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
     overflow: hidden;
@@ -471,7 +471,7 @@
 .series-survey-thankyou {
     text-align: center;
     padding: clamp(2rem, 5vw, 3rem) 1.25rem;
-    border-radius: 16px;
+    border-radius: var(--radius-card);
     background: var(--beyond-card-elevated);
     border: 1px solid var(--beyond-border);
 }
@@ -529,7 +529,7 @@
     padding: clamp(2rem, 5vw, 3rem) 1.5rem;
     background: var(--beyond-card-elevated);
     border: 1px solid rgba(255, 230, 0, 0.22);
-    border-radius: 16px;
+    border-radius: var(--radius-card);
 }
 
 .series-survey-blocked-notification .notification-icon {

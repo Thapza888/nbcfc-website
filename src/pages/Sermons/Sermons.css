@@ -450,18 +450,9 @@
   gap: 1rem;
 }
 
-.sermons__spinner {
-  width: 42px;
-  height: 42px;
-  border: 3px solid rgba(107,190,162,0.2);
-  border-top-color: var(--nbcfc-primary, #6bbea2);
-  border-radius: 50%;
-  animation: spin 0.9s linear infinite;
-}
-
-@keyframes spin {
-  to { transform: rotate(360deg); }
-}
+/* `.sermons__spinner` and its `spin` keyframe were removed with the
+   reduced-motion sweep: no Sermons markup renders it. Orphan infinite
+   animation. (nbcfc.scss still defines `spin` for the contact form.) */
 
 .sermons__loading-text {
   font-family: 'Poppins', sans-serif;
@@ -477,7 +468,7 @@
   text-align: center;
   padding: 32px 16px;
   background: var(--bg-secondary, #1a1a1a);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   border: 1px dashed var(--border-color, rgba(255,255,255,0.1));
 }
 
@@ -950,7 +941,7 @@ a.sermons__card {
   align-items: center;
   justify-content: center;
   aspect-ratio: 16 / 9;
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   background: var(--bg-secondary, #1a1a1a);
   color: var(--text-secondary, rgba(255,255,255,0.55));
   font-family: 'Poppins', sans-serif;
@@ -959,7 +950,7 @@ a.sermons__card {
 
 .sermons__player .youtube-player__container,
 .sermons__player .youtube-player__iframe {
-  border-radius: 16px;
+  border-radius: var(--radius-card);
 }
 
 /* The shared player's overlay sits on top of YouTube's own control bar and

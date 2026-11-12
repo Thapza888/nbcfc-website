@@ -399,7 +399,7 @@
   grid-template-columns: minmax(0, 1.3fr) minmax(0, 2fr);
   gap: 1.5rem;
   padding: 1.25rem 1.25rem 1.25rem 3rem;
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   border: 1px solid var(--border-color);
   background: var(--card-bg);
   box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
@@ -697,7 +697,7 @@
 /* ── WestSide Coffee section ──────────────────────────────────── */
 .visit__westside-image {
   margin-top: 2rem;
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
   aspect-ratio: 16 / 9;

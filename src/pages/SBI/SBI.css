@@ -870,7 +870,7 @@ h1.sbi__hero-title .sbi__hero-accent {
 
 .sbi__gallery-slide-wrapper {
   position: relative;
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
   border: 2px solid rgba(201, 162, 39, 0.3);
@@ -1212,7 +1212,7 @@ h1.sbi__hero-title .sbi__hero-accent {
   padding: 2rem;
   background: linear-gradient(135deg, rgba(201, 162, 39, 0.15), rgba(30, 58, 95, 0.15));
   border: 2px solid var(--sbi-accent);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   align-items: center;
 }
 
@@ -1518,7 +1518,7 @@ h1.sbi__hero-title .sbi__hero-accent {
 .sbi__disclaimer-card {
   padding: 1.5rem 2rem;
   background: linear-gradient(135deg, rgba(201, 162, 39, 0.08), rgba(30, 58, 95, 0.08));
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   border: 2px solid rgba(201, 162, 39, 0.25);
   border-left: 4px solid var(--sbi-accent);
 }
@@ -1755,7 +1755,7 @@ h1.sbi__hero-title .sbi__hero-accent {
 .sbi__scholarship-info {
   padding: 1.5rem 2rem;
   background: linear-gradient(135deg, rgba(201, 162, 39, 0.08), rgba(30, 58, 95, 0.08));
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   border: 2px solid rgba(201, 162, 39, 0.25);
   border-left: 4px solid var(--sbi-accent);
 }
@@ -1969,7 +1969,7 @@ h1.sbi__hero-title .sbi__hero-accent {
 .sbi__sponsor-notice {
   padding: 1.5rem 2rem;
   background: linear-gradient(135deg, rgba(201, 162, 39, 0.08), rgba(30, 58, 95, 0.08));
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   border: 2px solid rgba(201, 162, 39, 0.25);
   border-left: 4px solid var(--sbi-accent);
 }
@@ -2840,7 +2840,7 @@ h1.sbi__hero-title .sbi__hero-accent {
     position: relative;
     flex: 0 0 78vw;
     aspect-ratio: 4 / 3;
-    border-radius: 16px;
+    border-radius: var(--radius-card);
     overflow: hidden;
     border: 1px solid rgba(201, 162, 39, 0.4);
     background: rgba(255, 255, 255, 0.04);
@@ -2990,7 +2990,7 @@ h1.sbi__hero-title .sbi__hero-accent {
 
   .sbi__life-lead {
     aspect-ratio: 16 / 10;
-    border-radius: 16px;
+    border-radius: var(--radius-card);
   }
 
   .sbi__gallery-grid {
@@ -3028,7 +3028,7 @@ h1.sbi__hero-title .sbi__hero-accent {
   max-width: 1000px;
   margin: 0 auto;
   aspect-ratio: 16 / 9;
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   border: 2px solid var(--sbi-accent);
   background: var(--sbi-dark);

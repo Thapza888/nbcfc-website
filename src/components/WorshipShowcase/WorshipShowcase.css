@@ -918,3 +918,25 @@
     padding: 48px 12px;
   }
 }
+
+/* =====================================
+   REDUCED MOTION
+   Five infinite animations run in this file. All five are decorative-only:
+   `.sound-wave-layer`, `.music-gradient-layer` and `.rhythm-pattern-layer` are
+   empty backdrop <div>s carrying only gradients; `.album-glow-effect` is an
+   empty blurred ring behind the artwork; `.sound-wave-1/-2/-3` are empty
+   bordered circles. None carries text or meaning, so freezing them removes no
+   information. Every `animation: … infinite` declaration in this file is
+   listed here — the file-uniform invariant holds.
+   ===================================== */
+@media (prefers-reduced-motion: reduce) {
+  .sound-wave-layer,
+  .music-gradient-layer,
+  .rhythm-pattern-layer,
+  .album-glow-effect,
+  .sound-wave-1,
+  .sound-wave-2,
+  .sound-wave-3 {
+    animation: none !important;
+  }
+}

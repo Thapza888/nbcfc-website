@@ -333,29 +333,10 @@
   font-size: 0.9rem;
 }
 
-.groups__hero-glass-card.float-glass-1,
-.groups__hero-glass-card.float-glass-2 {
-  padding: 1rem 1.25rem;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-  background: rgba(18, 25, 38, 0.85); /* Deep dark theme bg */
-  border: 1px solid rgba(255,255,255,0.1);
-}
-
-.groups__hero-glass-card.float-glass-1 {
-  top: 10%;
-  left: -5%;
-  z-index: 3;
-  animation: float1 6s ease-in-out infinite;
-}
-
-.groups__hero-glass-card.float-glass-2 {
-  bottom: 15%;
-  right: -10%;
-  z-index: 3;
-  animation: float2 8s ease-in-out infinite reverse;
-}
+/* `.groups__hero-glass-card.float-glass-1/-2` were removed with the
+   reduced-motion sweep: no file in the repo applies either modifier, so the
+   rules could never match and shipped only infinite (`float1`/`float2`) motion
+   as dead bytes. */
 
 .float-glass-icon {
   width: 40px;
@@ -384,15 +365,7 @@
   font-size: 0.8rem;
 }
 
-@keyframes float1 {
-  0%, 100% { transform: translateY(0px) rotate(-3deg); }
-  50% { transform: translateY(-15px) rotate(-1deg); }
-}
-
-@keyframes float2 {
-  0%, 100% { transform: translateY(0px) rotate(4deg); }
-  50% { transform: translateY(-15px) rotate(2deg); }
-}
+/* `float1` / `float2` keyframes removed with the orphaned `.float-glass-*` rules above. */
 
 @media (max-width: 960px) {
   .groups__hero {
@@ -623,7 +596,7 @@
 
 .groups__registration-status {
   padding: 1.15rem 1.25rem;
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   border: 1px solid var(--groups-line);
   background: rgba(247, 245, 241, 0.65);
   min-width: 0;
@@ -932,7 +905,7 @@
 .groups__church-center-closed {
   width: min(100%, 40rem);
   padding: 1.15rem 1.25rem;
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   border: 1px solid rgba(21, 37, 35, 0.1);
   background: rgba(247, 245, 241, 0.75);
   text-align: left;
@@ -942,7 +915,7 @@
 .groups__church-center-open {
   width: min(100%, 40rem);
   padding: 1.35rem 1.5rem;
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   border: 1.5px solid rgba(69, 135, 135, 0.4);
   background: linear-gradient(135deg, rgba(69, 135, 135, 0.08) 0%, rgba(69, 135, 135, 0.05) 100%);
   text-align: center;
@@ -1166,7 +1139,7 @@
 .groups__benefit-card {
   background: #ffffff;
   border: 1px solid var(--groups-line);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   padding: 1.75rem;
   box-shadow: 0 18px 40px rgba(15, 32, 31, 0.12);
   transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
@@ -1766,7 +1739,7 @@
 .groups__portal-cta-box {
   background: rgba(69, 135, 135, 0.05);
   border: 1px solid rgba(69, 135, 135, 0.2);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   padding: 2rem;
   margin-top: 2rem;
 }
@@ -2214,25 +2187,16 @@
   cursor: not-allowed;
 }
 
-.groups__spinner {
-  width: 20px;
-  height: 20px;
-  animation: rotate 2s linear infinite;
-}
+/* `.groups__spinner` and its `rotate` / `dash` keyframes were removed with the
+   reduced-motion sweep: no Groups markup renders it — the submit button
+   carries only the `.submitting` class. Orphan infinite animations. */
 
-.groups__spinner circle {
-  stroke: rgba(255, 255, 255, 0.5);
-  stroke-dasharray: 1, 200;
-  stroke-dashoffset: 0;
-  animation: dash 1.5s ease-in-out infinite;
-  stroke-linecap: round;
-}
-
-@keyframes rotate { 100% { transform: rotate(360deg); } }
-@keyframes dash {
-  0% { stroke-dasharray: 1, 200; stroke-dashoffset: 0; }
-  50% { stroke-dasharray: 89, 200; stroke-dashoffset: -35px; }
-  100% { stroke-dasharray: 89, 200; stroke-dashoffset: -124px; }
+@media (prefers-reduced-motion: reduce) {
+  .groups__registration-status-pill--open::before,
+  .groups__intro-card-label--open::before,
+  .groups__church-center-open-pill::before {
+    animation: none !important;
+  }
 }
 
 .groups__modal-success {

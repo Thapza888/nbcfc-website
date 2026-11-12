@@ -282,7 +282,7 @@ a.experience-card--robust:focus {
 .experience-card-icon {
   width: 64px;
   height: 64px;
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   background: linear-gradient(135deg, rgba(69, 135, 135, 0.3), rgba(93, 156, 126, 0.2));
   backdrop-filter: blur(10px);
   display: flex;

@@ -426,7 +426,7 @@ $nbcfc-dark: #121212;
 
 .kids__step {
   background: var(--card-bg);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   border: 1px solid var(--card-border);
   padding: 1.5rem 1.4rem;
   display: flex;
@@ -648,7 +648,7 @@ $nbcfc-dark: #121212;
 
 .kids__modal {
   background: var(--card-bg, #111);
-  border-radius: 16px;
+  border-radius: var(--radius-modal);
   padding: 2rem 2.25rem;
   max-width: 420px;
   width: calc(100% - 2.5rem);
@@ -1935,5 +1935,15 @@ html.dark .contact__form-wrap,
   .contact__form-submit:hover,
   .contact__quick-link:hover {
     transform: none;
+  }
+}
+
+/* The contact form's submit spinner is the only infinite animation in this file.
+   It is a functional loading indicator, but the button also renders the word
+   "Sending..." next to it (ContactPage.tsx:230), so the state is still conveyed
+   when the rotation stops. */
+@media (prefers-reduced-motion: reduce) {
+  .contact__spinner {
+    animation: none !important;
   }
 }

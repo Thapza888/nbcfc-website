@@ -152,4 +152,21 @@
   }
 }
 
+/* =====================================
+   REDUCED MOTION
+   Two infinite animations run in this file, sharing one keyframe
+   (`streaming-pulse 2s`): `.streaming__live-dot` and `.streaming__pulse`.
+   `.streaming__live-dot` sits inside `<span class="streaming__badge">`
+   immediately before the literal text "Live" (Streaming.jsx:13-16), so the
+   meaning is carried by that word, not by the motion. `.streaming__pulse` is a
+   bare decorative dot. Freezing both removes no information. These are the only
+   `animation: … infinite` declarations in this file.
+   ===================================== */
+@media (prefers-reduced-motion: reduce) {
+  .streaming__live-dot,
+  .streaming__pulse {
+    animation: none !important;
+  }
+}
+
 

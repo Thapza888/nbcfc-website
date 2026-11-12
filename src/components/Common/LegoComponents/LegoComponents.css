@@ -262,31 +262,10 @@
 /* =====================
    ANIMATIONS
    ===================== */
-@keyframes lego-bounce {
-  0%, 100% {
-    transform: translateY(0);
-  }
-  50% {
-    transform: translateY(-10px);
-  }
-}
-
-.lego-bounce {
-  animation: lego-bounce 3s ease-in-out infinite;
-}
-
-@keyframes lego-float {
-  0%, 100% {
-    transform: translateY(0) rotate(0deg);
-  }
-  50% {
-    transform: translateY(-8px) rotate(2deg);
-  }
-}
-
-.lego-float {
-  animation: lego-float 4s ease-in-out infinite;
-}
+/* None. `.lego-bounce` / `.lego-float` and their keyframes were removed with the
+   reduced-motion sweep: this module's JSX (LegoButton, LegoCard, StudDivider)
+   never emits those class names, and no other file referenced them, so they
+   could not animate and only shipped dead bytes to /kids. */
 
 /* =====================
    RESPONSIVE ADJUSTMENTS

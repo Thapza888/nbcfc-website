@@ -421,7 +421,7 @@
 .worship__album-placeholder{
   background:var(--card-bg,rgba(255,255,255,0.04));
   border:1px solid var(--border-color);
-  border-radius:16px;
+  border-radius: var(--radius-card);
   padding:2rem 1.5rem;
   min-height:160px;
   display:flex;
@@ -480,7 +480,7 @@
 .worship__more-card{flex:0 0 auto;width:160px;}
 
 .worship__more-cover-wrap{
-  border-radius:16px;
+  border-radius: var(--radius-card);
   overflow:hidden;
   box-shadow:0 10px 35px rgba(0,0,0,0.38);
   transition:transform 0.2s ease,box-shadow 0.25s ease;
@@ -608,4 +608,17 @@
   .worship__listen-actions{flex-direction:column;align-items:center;}
   .worship__cta-btn{width:100%;max-width:280px;}
   .worship__stats{gap:1.5rem 2rem;}
+}
+
+/* =====================================
+   REDUCED MOTION
+   One infinite animation runs in this file: a slow breathing glow behind the
+   hero (`.worship__hero-bg::after`, `worshipHeroGlow 8s`). It is a decorative
+   radial gradient with no text — freezing it removes no information. It is the
+   only `animation: … infinite` declaration in this file.
+   ===================================== */
+@media (prefers-reduced-motion: reduce){
+  .worship__hero-bg:after{
+    animation:none !important;
+  }
 }

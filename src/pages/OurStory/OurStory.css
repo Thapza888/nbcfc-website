@@ -350,7 +350,7 @@
   display: grid;
   grid-template-columns: 1fr;
   background: var(--bg-secondary);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   border: 1px solid var(--border-color);
   box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
@@ -540,7 +540,7 @@
 
   .our-story__timeline-wrap { padding-top: 3rem; }
 
-  .our-story__cta { padding: 3rem 1.5rem; border-radius: 16px; margin-top: 3rem; }
+  .our-story__cta { padding: 3rem 1.5rem; border-radius: var(--radius-card); margin-top: 3rem; }
   .our-story__cta-buttons { flex-direction: column; align-items: center; }
   .our-story__cta-btn     { width: 100%; max-width: 280px; }
 }

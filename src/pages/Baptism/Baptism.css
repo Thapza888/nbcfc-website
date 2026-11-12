@@ -475,7 +475,7 @@
   align-items: center;
   gap: 1rem;
   padding: 1.5rem;
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   /* Blue-white date block: month/year at 0.95rem needs 4.5:1 — primary is
      4.14:1, dim is 5.70:1. */
   background: var(--nbcfc-primary-dim);
@@ -527,7 +527,7 @@
   height: 40px;
   display: grid;
   place-items: center;
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   background: var(--nbcfc-primary-tint);
 }
 
