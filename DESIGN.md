@@ -407,8 +407,8 @@ They are **not out of scope.** They paint an edge — the ring — so they are c
 above, and the ladder governs them. What is true of them is that they **satisfy** the requirement:
 it reads *the radius is on the box, or it is on the focus rule and should not be*, and neither half
 is violated when no radius is declared anywhere. An earlier version of this paragraph said they were
-*"out of scope by absence … the ladder has nothing to govern there"* while the outline bullet eight
-paragraphs above said they were governed — which is the round-6 error (*exemption by absence*)
+*"out of scope by absence … the ladder has nothing to govern there"* while the outline bullet above
+said they were governed — which is the round-6 error (*exemption by absence*)
 re-appearing inside the section that fixed it. The same class cannot be governed in one clause and
 ungoverned in another.
 
@@ -3829,7 +3829,7 @@ that was **wrong** — they are `<a>`s that paint a fill on `:hover`, so they ar
 and they are on the token (§13.12 item 17). The heading of this item reads "deliberate
 exemptions"; that entry was not one.
 
-Twelve selector entries also declare **no radius at all**, and each is correct — but for **three
+Twelve selector entries also declare **no radius at all**, and each is correct — but for **four
 different reasons**, and collapsing them was the mistake an earlier draft made. All twelve are
 transparent with no border:
 
@@ -4211,8 +4211,10 @@ both numbers. A figure that improves because a defect was removed says so, or it
 count that looks complete.
 
 **The complement for the kind this round added.** The predicate had to admit the `box-shadow` spread
-ring alongside the outline, so it was measured the same way: **88** rules declare a `0 0 0 <n>px`
-ring, **7** pairing it with `outline: none`, **8** declaring both an outline and a ring. The 7 sit on
+ring alongside the outline, so it was measured the same way: **88** rule-blocks declare a
+`0 0 0 <n>px` ring — **99** counted per comma-selector — **7** pairing it with `outline: none`,
+**8** declaring both an outline and a ring. (Round 9 caught this sentence still unit-free while
+item 20 claimed the unit had been named "in both places"; item 22 records it.) The 7 sit on
 inputs and cards that already carry a radius — `.ministry-card:focus-visible` paints no corner of its
 own and takes `.ministry-card`'s, which is exactly why its ring follows the box. This kind produced
 **no live defect**: the hole was in §5's sentence, not in the CSS. Said plainly rather than implied,
@@ -4429,17 +4431,22 @@ observation. Seven rounds, seven axes:
 §5 offered "*16 on an input selector with an off-ladder value*" as a bucket of its own while also
 counting those declarations inside the register, so the parts could not sum; and the boundary that
 produced the 16 was a judgement ("is this a text field?") presented as mechanical. The reviewer
-measured 838 / 248 / 13 / 463; I measured 837 / 248 / 106 / 8 / 475. **Both are arithmetically right
-for their own unit**, which is the tell that the definition — not the arithmetic — was wrong. The
+measured 838 as 248 / 114 / 13 / 463; I measured 837 as 248 / 106 / 8 / 475. **Both are arithmetically
+right for their own unit** — and the reviewer's breakdown is quoted here completed, because the
+first version of this sentence printed four of its five parts (248 + 13 + 463 = 724, not 838) and
+thereby committed the same "parts that do not sum" defect it was describing. The missing member is
+**114** = 106 `50%` + 8 `inherit`, the bucket the reviewer folded into a single class. Which is the
+tell that the definition — not the arithmetic — was wrong. The
 partition is now **four buckets whose test reads the declaration**: **248** ladder tokens
 (223 `--radius-control`, 9 `--radius-card`, 7 `--radius-input`, 5 `--radius-pill`, 2 `--radius-modal`,
 2 `var(--radius-input, 4px)`) + **106** `50%` + **8** `inherit` + **475** residual = **837**. There is
 **no input bucket**; the 13 off-ladder input declarations are members of the 475 and are named as a
 list, not subtracted as a class. The full value list of the 475 is at the end of item 19.
 
-**Finding 2 — a claim that contradicted a claim twelve lines below it.** §5's `outline` bullet said
+**Finding 2 — a claim that contradicted a claim in its own section.** §5's `outline` bullet said
 an element whose only painted edge is its ring "*still declares a radius a visitor sees*", while the
-square-ring clause says such an element declares **no** radius and is out of scope by absence. Both
+square-ring clause **then said** such an element declares **no** radius and **was** out of scope by
+absence. Both
 were written this round. Reworded: such an element **is a control the ladder governs**, and the
 requirement is about *where the radius lives* — on the box — not about a ring carrying one.
 
@@ -4459,8 +4466,13 @@ counts the wrong thing.
 
 **Finding 5 — a figure whose unit was unstated.** "*88 rules* declare a `0 0 0 <n>px` ring". It is
 **88 rule-blocks**, **99** if counted per comma-selector; the **7** pairing it with `outline: none`
-and the **8** declaring an outline as well reproduce under both of my parsers and the unit is now
-named in both places. The reviewer marked the 7/8 NOT VERIFIED because their parser and mine joined
+and the **8** declaring an outline as well reproduce under both of my parsers. This paragraph
+originally claimed the unit was "now named in both places". **That was false, and round 9 caught
+it.** The figure occurred in three places, and the fix renamed it in two: §5 and item 19 were
+corrected while item 18's copy — the very sentence quoted above — was left unit-free, so the
+completeness claim described a two-thirds fix. Naming a unit in the places you happen to look is
+the same error as counting a population with a boundary you happen to have chosen; item 22 records
+it. The reviewer marked the 7/8 NOT VERIFIED because their parser and mine joined
 shorthand `box-shadow` lists differently; naming the unit is the fix, and it is the same fix as
 Finding 1 — **a count without a unit is not a count.**
 
@@ -4507,7 +4519,7 @@ the thing that is wrong, and here the count was sitting two thousand lines below
 
 **Finding 2 — the round-6 axis, one section from the sentence that fixed it.** §5's `outline` bullet
 was reworded in round 7 to say an element whose only paint is its ring **is a control this predicate
-governs**, satisfying the requirement vacuously. The square-ring clause twenty-five lines below still
+governs**, satisfying the requirement vacuously. The square-ring clause in the same section then still
 said those same elements were **out of scope by absence**, "the same way a `<div>` is out of scope by
 kind … the ladder has nothing to govern there". Both sentences were in the document at HEAD. That is
 `exemption by absence` — round 6's exact axis — reproduced inside the section written to close it.
@@ -4523,13 +4535,20 @@ of the five ladder tokens, is not `50%`, and is not `inherit`** … That yields 
 that enumerates **476**: `nbcfc.scss:21` declares `border-radius: 24px` inside `@mixin glass-morphism`,
 whose `@include` at `:40` emits the value onto `.nbcfc-card`. It is a real shipped radius, and it is not
 inside a rule body, so the partition's definition (which says "counted over parsed rule bodies") excludes
-it and this one did not. *Inside a rule body* is now in both places, with the reason stated. This is
+it and this one did not. *Inside a rule body* is now in **all three places the definition appears** — §5's
+sentence, item 19's definition, and item 19's re-run instruction — with the reason stated alongside.
+(Round 9 checked this claim instead of taking it on trust: an earlier version of this sentence read
+"in both places", which is the same unverifiable-numeral defect that blocked in Finding 5 of this
+item. Item 22 records it.) This is
 round 7's fifth rule — *name the unit of every count* — failing on the very definition that rule was
 written for.
 
 **Finding 4 (minor) — a stale pointer.** The rewritten bullet said the square-ring clause was "twelve
-lines down"; it begins at line 399, twenty-five lines below. An earlier draft of this section repeated
-the same class of error.
+lines down". The offset was unverifiable — the clause does not sit twelve lines below the bullet — and
+**round 9 caught the same defect reintroduced as "eight paragraphs above"** in the bullet itself, which
+is item 22's finding 2. Both are now anchored on text rather than on a count: the clause is described
+as *the paragraph headed "**The square-ring case, and why it is not an exemption**"*, which cannot rot
+when lines shift. An earlier draft of this section repeated the same class of error.
 
 **A mistake of my own, found while answering the G3 reviewer — and it is Finding 1's error in a
 measurement.** The `.worship-lyrics-close` ring was justified in three places (this file twice, and a
@@ -4549,6 +4568,31 @@ the failure mode is not ignorance, it is **a document that has stopped agreeing 
 mechanical defence is the one item 19's fifth rule states, applied to prose as well as to buckets: a
 claim must be re-derivable from a stated unit, and where two statements of the same fact disagree, one
 of them is wrong and it is not safe to assume which.
+
+**22. The ninth G1 round blocked on the same axis, and every finding was a self-contradiction.** The
+round-8 fixes were verified sound — all four reproduce, and the reviewer re-derived the full partition
+(837 = 248 + 106 + 8 + 475), the 52-value residual table (summing to 475), the ten largest values, the
+144/127 outline split, the 88/99 rings, the 7-vs-13 input register, and the five radius-carrying
+outline rules — none of them needed changing. What blocked was again **what the document says about
+itself**, and again three of the four findings were contradicted by another sentence in this file:
+
+| Finding | The sentence | What contradicts it |
+|---|---|---|
+| 1 | item 18: "**88** rules declare a `0 0 0 <n>px` ring" | item 20 calls that exact sentence the defect and then claims the unit is "named in **both** places" — it appeared in three, and this was the untouched one |
+| 2 | §5: "the outline bullet **eight paragraphs above**" | it is two paragraphs above; the number was newly written by the commit that *deleted* a wrong offset 25 lines earlier |
+| 3 | item 10: correct "for **three** different reasons" | it then gives **four** labelled reasons (parent-clipped, square-ring, paints-nothing, shares-its-element) |
+| 4 | item 20: "the square-ring clause **says** … is out of scope by absence" | §5 says "They are **not out of scope.**" — a historical statement written in the live tense |
+
+Plus a quotation that did not sum: item 20 printed the reviewer's breakdown as `838 / 248 / 13 / 463`,
+which is 724. The missing **114** is the bucket they folded together; completed in place, and the
+sentence now says out loud that its first version committed the very defect it describes.
+
+**What the axis has become.** Rounds 6 through 9 have all blocked on a variant of one failure: a
+claim and the thing it claims about, both in this file, not agreeing. Round 9 adds the sharpest case
+yet — *item 20 quoted the defective sentence, diagnosed it, and declared it fixed while leaving it
+fixed only elsewhere.* So rule 6 is amended with its third clause below, and one structural lesson is
+recorded: **a fix that names its locations by description ("both places") cannot be checked, only
+believed.** Name the locations, or the count of them, or both.
 
 **Method, for re-running.** Selectors that *are* controls are matched by exact
 selector text, never by line number — every hand-edit in this revision was preceded by
@@ -4608,5 +4652,13 @@ learned by getting it wrong here:
    this size does not fail by being wrong once — it fails by **stopping agreeing with itself**, and
    every one of those four was two greps away. So: after any edit to a count, a scope or a ratio,
    grep the rest of the document for the same fact and reconcile it in the same pass.
+   **Round 9 added the third clause, and it is the one that cost the most:** *grep for the sentence,
+   not for the fact.* Round 8's finding-5 fix said the unit was "named in both places" — an
+   unfalsifiable description — while the figure stood in three, and the untouched one was the
+   sentence the fix itself quoted. So never claim a fix as a count of places unless the places are
+   named, and search the literal figure (`88`, `837`) rather than the fact you believe is fixed: the
+   three survivors of round 9's fixes were all found by grepping the number, not the reasoning. A
+   second corollary, learned the same round: **quote a figure's parts, not just its total.** A
+   quoted breakdown of `838 / 248 / 13 / 463` looks like corroboration and sums to 724.
 
 
