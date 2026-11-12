@@ -360,20 +360,46 @@ or a `label` acting as a control — **and one that paints an edge in any way, i
 state**. An element with none of those paints nothing, so no radius is required of it
 and it is out of scope.
 
-**What counts as painting an edge.** Three kinds, and all three are in scope:
+**What counts as painting an edge.** Four kinds, and all four are in scope:
 
 - **a fill** — `background-color` **or** `background-image` (a gradient fill counts; a
   probe that reads `backgroundColor` alone reads a gradient-filled control as
   unfilled and skips it before it ever measures a radius — that error hid three
   defects in §13.12 item 17);
 - **a border** — any non-zero `border-width`;
-- **an outline** — because `border-radius` shapes the outline as well as the box, so an
-  element whose *only* painted edge is its `:focus-visible` ring still declares a
-  radius that a visitor sees. Four such elements exist on this site — the two desktop
-  timeline-nav `<button>`s, `.worship-album-card`, and `.visit__contact-link` — and an
-  earlier draft dismissed them with "an element with neither has no painted corner …
-  setting one would change nothing", which is simply **false**. A radius that rounds a
-  focus ring changes something visible (see §13.12 item 18).
+- **an `outline`** — because `border-radius` shapes the outline as well as the box, so an
+  element whose *only* painted edge is its `:focus-visible` ring still declares a radius
+  a visitor sees;
+- **a `box-shadow` spread ring** — `0 0 0 3px …`, the other way this site draws a focus
+  ring. It is shaped by `border-radius` exactly as an outline is, and it was missing from
+  the first version of this predicate: the stylesheets carry **88** rules declaring a
+  `0 0 0 <n>px` ring, **7** of them pairing it with `outline: none`. `.ministry-card:focus-visible`
+  is the canonical one. Two ways of drawing the same edge — both are in the predicate, or a
+  rule scan over "the focus ring" is a scan over an undefined set. (It yields no live defect
+  today; the hole was in this sentence, not in the CSS.)
+
+**The ring case, decided.** `border-radius` is a property of the **box**, and a ring — outline
+or shadow — is drawn around that box and inherits its rounding. So the ladder's requirement is
+stated once and holds for all four kinds: **declare the radius on the box, never on a
+`:focus-visible` rule.** Five rules on this site did otherwise — the two desktop timeline-nav
+`<button>`s (`4px`), `.worship-album-card` (`14px`), `.visit__contact-link` (`2px`) and the
+pledge pair `.note a, .giveLink` (`2px`, one rule naming two selectors) — each a transparent,
+borderless element carrying a radius *on the focus rule* while its box had none. That is **five
+rules describing six selectors**, all normalised onto the token with the radius deleted from the
+focus rule, so the ring follows the box (full record in §13.12 item 18). An earlier draft
+dismissed them with "an element with neither has no painted corner … setting one would change
+nothing", which is simply **false**.
+
+**The square-ring case, and why it is not an exemption.** An element whose only paint is a ring
+that declares **no radius of its own** is a different case, and it is consistent: a square ring on
+a square box has nothing to reconcile. `.events__card-cta` and `AdminPanel .linkBtn` are exactly
+that — `<a>`/`<button>` at `background: none; border: none` whose `:focus-visible` rule declares a
+`2px` outline and no radius, so ring and box already agree. They are **out of scope by absence**,
+the same way a `<div>` is out of scope by kind: no rule touching either declares a radius in *any*
+state, so the ladder has nothing to govern there. The defect this predicate exists to catch is a
+ring whose radius **disagrees** with the box it rings, and the test for it is mechanical — the
+radius is on the box, or it is on the focus rule and should not be. Twelve such selectors are
+enumerated and each classified in §13.12 item 10.
 
 The test is the element and its painted box, **never the class name** — and the same
 applies to *how* the element is addressed. `.pastor-social-row a` (§13.12 item 17) is a
@@ -405,7 +431,7 @@ on `:hover`, the menuitem only inside an opened menu. All three are controls and
 now on the token. This is also why an earlier draft's "navigation links with no fill
 or border" exemption was wrong: those links **do** paint a corner, on hover.
 
-**Two things that look like violations and are not.** They are different, and
+**Four things that look like violations and are not.** They are different, and
 conflating them was an error in an earlier draft of this section.
 
 - `.sbi__video-facade` **paints a corner** (its own `background: var(--sbi-dark)`), so
@@ -418,6 +444,16 @@ conflating them was an error in an earlier draft of this section.
   `.series-landing__card`'s (24px, `overflow: hidden`), verified by measuring that the
   element's top corners are coincident with the card's. It is therefore **out of scope
   by the predicate**, not an exception to it.
+- `.groups__faq-trigger` and `.groups__portal-tab-trigger` are the **third and fourth
+  members of the parent-clipped class**. Each is a `width: 100%` `<button>` at
+  `background: none; border: none` whose only paint is a hover fill, and each is flush
+  inside a rounded clipping parent — `.groups__faq-item` (**12px**, `overflow: hidden`)
+  and `.groups__portal-tab` (`--radius-control`, `overflow: hidden`). Measured at 1280px,
+  each child is inset exactly **1px** from its parent on all four sides (the parent's 1px
+  border), so its corners coincide with the parent's curve and the rounding a visitor sees
+  belongs to the parent. A radius on either child would be clipped away — the token would
+  change nothing visible, which is the test that separates a flag from a fix. Flagged, not
+  "fixed", and both are named in §13.12 item 10.
 
 **Divergences against this ladder, as measured.** The ladder is the contract; these
 are the places the repo does not yet meet it. They are stated here, at the ladder,
@@ -426,26 +462,52 @@ to learn that inputs and cards are inconsistent. **This revision normalised cont
 only.** Inputs and cards carry the same token by *intent* and do not yet by *fact*
 across the tree; both are quantified below so the gap is known rather than assumed.
 
-- **Inputs — six values where the ladder says one.** Counting *rules* that declare a
-  radius on a text input, textarea or select: `4px` ×7 (the Pledge feature, via
-  `--radius-input`), `8px` ×3 (`.website-feedback-fab__input` / `__textarea`,
-  `.form-group input` / `select` / `textarea`, `.sbi__interest-input` — 6 field
-  selectors across those 3 rules, so the unit matters), `10px` ×2, `12px` ×4,
-  `14px` ×2, `0.75rem` ×1. `.groups__search-input` is a `999px` search field.
+- **Inputs — by rule: 7 on the token, 13 against it.** Of the rules that declare a radius
+  on a text input, textarea, select or search field, **7 use `--radius-input`** and are on
+  the contract (`AdminPanel`'s `.field`, `.search` and `.dangerRow` inputs, `LoginForm
+  .input`, `PledgeForm .input`, and `Sermons`' `.sermons__search-input` / `.sermons__select`,
+  which write `var(--radius-input, 4px)` — the same token and value with a fallback), and
+  **13 declare something else**: `12px` ×4 (`.prayer-modal__field input`,
+  `.groups__input-group input`/`textarea`, `.heartbeat-conference__modal-row input`,
+  `.series-survey-qblock textarea`), `8px` ×3 (`.website-feedback-fab__input`/`__textarea`,
+  `.form-group input`/`select`/`textarea`, `.sbi__interest-input`), `14px` ×2
+  (`.baptism__form-group input`/`textarea`, `.contact__form-input`/`-textarea`), `10px` ×2
+  (`.giving__payment-amount-input`, `.xp-survey__textarea`), `999px` ×1
+  (`.groups__search-input`) and `0.75rem` ×1 (`.series-survey-password-form input`).
   **Not normalised here**; it is a bounded unit of its own.
-- **Cards — the largest un-normalised surface, and the register understated it.**
-  **112 card, panel and sheet rules declare a radius that is not `--radius-card`**:
-  `20px` ×27, `24px` ×18, a literal `16px` ×15 (right value, wrong owner — the reason
-  a token exists is exactly this), `50%` ×7, `18px` ×6, `12px` ×4, `14px` ×4, `32px` ×3,
-  `8px` ×2, `100px` ×1, `28px` ×1, `25px` ×1, `21px` ×1 and single-digit counts across
-  six step-local variables (`--gt-radius-l…/m…/s…`, `--giving-radius-md`,
-  `--events-radius`, `--lego-radius`). An earlier draft of this register listed four
-  of those 112; that list was a sample presented as a census, and it is corrected
-  here. `.series-landing__card` (24px), `.visit__expect-card` (was 14px, now the card
-  token) and `.res-prayer__card` (32px) are ordinary members of the 112, not special
-  cases. **Not normalised here** — the direction was controls.
+- **Everything else — 461 declarations, and this register is now reproducible.** The earlier
+  "**112 card, panel and sheet rules**" is **withdrawn**: its own breakdown summed to
+  **119–123**, so nobody — including me — could re-derive it. The reason is that "is this a
+  card?" is a judgement, and two runs made it differently. It is replaced by a definition any
+  reader can re-run by declaration rather than by eye: **every `border-radius` declaration
+  across `src/` that is not one of the five ladder tokens, is not `50%`, and is not on a text
+  input / textarea / select.** That yields **461**. Its ten largest values are a `20px` ×60,
+  a literal `16px` ×59 (right value, wrong owner — the reason a token exists),
+  `12px` ×48, `999px` ×48, `24px` ×37, `14px` ×31, `10px` ×18, `18px` ×15, `8px` ×14 and
+  `32px` ×10; then shorthands and per-corner forms (`0 4px 4px 0` ×6, `0 0 12px 12px` ×3,
+  `0 0 2px 2px` ×2, `1.5rem 1.5rem 0 0` ×2, and a tail of single-clause values); then
+  **nine step-local variables** — `--gt-radius-sm` ×8, `--gt-radius-lg` ×6,
+  `--gt-radius-md` ×5, `--gt-radius-xl` ×1, `--events-radius` ×4, `--giving-radius-lg` ×4,
+  `--giving-radius-md` ×4, `--lego-radius` ×2, `--giving-radius-pill` ×1. An earlier draft
+  named **six** step-local variables and omitted `--giving-radius-lg`, `--giving-radius-pill`
+  and `--gt-radius-xl`; that list was a sample presented as a census, and it is corrected
+  here. `.series-landing__card` (24px) and `.res-prayer__card` (32px) are ordinary members
+  of the 461, not special cases; `.visit__expect-card` was 14px and is now on the card token,
+  so it has left the register. The full value table is in §13.12 item 19.
+  **Not normalised here** — the direction was controls.
 
-Neither is an exemption and neither is hidden; the counts above are the counts. The
+**The whole population, so the parts sum.** Every `border-radius` declaration in `src/` —
+**837** — falls in exactly one of five buckets: **246** on a ladder token (223
+`--radius-control`, 9 `--radius-card`, 7 `--radius-input`, 5 `--radius-pill`, 2
+`--radius-modal`), **106** at `50%` (circles, correct by rule 2), **16** on an input selector
+with an off-ladder value, **461** in the register above, and **8** `inherit` (the barometer
+rail fills, which take the parent's rounding on purpose). 246 + 106 + 16 + 461 + 8 = 837.
+The parts sum because they are the same set counted two ways, not because two lists were made
+to agree. (The input bullet above is counted in *rules* and the partition in *declarations*;
+both units are named where they are used, because in this register the unit is the difference
+between a number and a coincidence.)
+
+Neither divergence is an exemption and neither is hidden; the counts above are the counts. The
 method that produced them, and the audit trail, are in §13.12.
 
 **Where 16px comes from.** Measured live on elevationchurch.org, not eyeballed: 19 of 19 `MuiButton-contained` CTAs compute to `16px` (40px tall, 24px padding, 16px/700 label); their cards are `16px`; their media is `16px`. The only other values on that page are `4px` inside the third-party Osano cookie banner and `50%` on circular `MuiIconButton` / `MuiFab`. One value for controls, one for circular icons — that is the whole scale.
@@ -2862,7 +2924,7 @@ already exist elsewhere in this document, not by redesigning anything.
 | 7 | Body measure stated in `ch` | PASS | §3: 60ch / 66ch. §13.4's hero subtitle measure is stated in rem (40rem) and measured 640px in §13.9 and live |
 | 8 | Every §4 component has a state row set | PASS | §4's four components each carry `state → tokens → behaviour → ARIA → test`. §13 introduces no component — a class shell over the pages' own CTAs (§13.8) — so no new row set is due |
 | 9 | Spacing derives from one stated base unit | PASS | §5: 4px |
-| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / card 16 / modal 16 / pill 999 (containers and progress tracks only — no `--radius-rail`, a zero-consumer token, removed). A control is the predicate in §5, which admits **three paint kinds** — fill (`background-color` *or* `background-image`), border, and an **outline in any state** — measured across every state. Asserted live over **1,792 controls across 40 routes × {375,1280}** (423 + 928 + 441), force-revealing every `whileInView` element and clicking **every `button`** for tabs, `aria-selected`, the pastor switcher, the events calendar popover and every `aria-expanded` control — which mounts the drawer and every accordion: **4 flags** — `.sbi__video-facade`, a control whose corner is clipped by its parent and so cannot paint (measured, explained, not silently excluded) at each width, plus the `/survey` orphan at each width. Coverage is bounded by construction: the census sees only what is **mounted when it measures**, so a control behind an interaction it does not perform — `.res-player__yt` on `/resources`, which needs the video facade clicked — is outside it and is covered by the rule-level scans in §13.12 item 17. Inline `style` attributes are **inside** the sample, because the probe reads computed style. §5 carries the input and card divergences at the ladder itself. §13.12 |
+| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / card 16 / modal 16 / pill 999 (containers and progress tracks only — no `--radius-rail`, a zero-consumer token, removed). A control is the predicate in §5, which admits **four paint kinds** — a fill (`background-color` *or* `background-image`), a border, an `outline`, and a `box-shadow` spread ring. **What the census actually measured:** the DOM walk ran twice per route — **at rest and after the mount pass** — at **both** 375 and 1280, force-revealing every `whileInView` element, and clicking every `button` carrying `role="tab"`, `aria-selected`, `aria-haspopup` or `aria-expanded` (which mounts the drawer and every accordion): **1,792 control instances across 40 routes × {375,1280}** (423 + 928 + 441), **4 flags**, 0 probe failures. **What it did not measure, and therefore what is claimed by other means:** the walk tests computed style, so an element with no fill and no border is *skipped* before its radius is read — a focus ring is invisible to it, and hover is one state it never enters. Those are covered by rule-level scans, not by the census: every selector ending in a bare `a`/`button`/`label`/`summary` that paints, every selector that gains a fill on `:hover`, and every rule declaring an `outline` or a `0 0 0 <n>px` ring (§13.12 items 17 and 18). The five focus-ring controls in item 18 were proved by **hand**, element by element, forcing their `visibility: hidden` ancestors visible and reading `border-radius` with the ring applied — a measurement, not a census, and labelled as one here rather than folded into the total. Inline `style` attributes are **inside** the sample, because the probe reads computed style. §5 carries the input and card divergences at the ladder itself. §13.12 |
 | 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
 | 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4, all authored. §13.4's two text-shadows are authored strings |
 | 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items |
@@ -3014,7 +3076,7 @@ parsed directly; image and font bytes fetched from the origin.
 | 7 | Body measure stated in `ch` | PASS | §3: 60ch / 66ch. §13.4's hero measure is in rem (40rem) and resolves live to `max-width: 640px` on `.page-hero__subtitle` |
 | 8 | Every §4 component has a state row set | PASS | §4's four declared components — Button, PledgeConsole, PledgeForm, AdminPanel — each carry `state → tokens → behaviour → ARIA → test`. §13 introduces no component: a class shell over the pages' own CTAs (§13.8). Scoped to §4's own set, as in round 1 |
 | 9 | Spacing derives from one stated base unit | PASS | §5: 4px; 9 steps, 4px → 96px |
-| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / card 16 / modal 16 / pill 999 (containers and progress tracks only — no `--radius-rail`, a zero-consumer token, removed). A control is the predicate in §5, which admits **three paint kinds** — fill (`background-color` *or* `background-image`), border, and an **outline in any state** — measured across every state. Asserted live over **1,792 controls across 40 routes × {375,1280}** (423 + 928 + 441), force-revealing every `whileInView` element and clicking **every `button`** for tabs, `aria-selected`, the pastor switcher, the events calendar popover and every `aria-expanded` control — which mounts the drawer and every accordion: **4 flags** — `.sbi__video-facade`, a control whose corner is clipped by its parent and so cannot paint (measured, explained, not silently excluded) at each width, plus the `/survey` orphan at each width. Coverage is bounded by construction: the census sees only what is **mounted when it measures**, so a control behind an interaction it does not perform — `.res-player__yt` on `/resources`, which needs the video facade clicked — is outside it and is covered by the rule-level scans in §13.12 item 17. Inline `style` attributes are **inside** the sample, because the probe reads computed style. §5 carries the input and card divergences at the ladder itself. §13.12 |
+| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / card 16 / modal 16 / pill 999 (containers and progress tracks only — no `--radius-rail`, a zero-consumer token, removed). A control is the predicate in §5, which admits **four paint kinds** — a fill (`background-color` *or* `background-image`), a border, an `outline`, and a `box-shadow` spread ring. **What the census actually measured:** the DOM walk ran twice per route — **at rest and after the mount pass** — at **both** 375 and 1280, force-revealing every `whileInView` element, and clicking every `button` carrying `role="tab"`, `aria-selected`, `aria-haspopup` or `aria-expanded` (which mounts the drawer and every accordion): **1,792 control instances across 40 routes × {375,1280}** (423 + 928 + 441), **4 flags**, 0 probe failures. **What it did not measure, and therefore what is claimed by other means:** the walk tests computed style, so an element with no fill and no border is *skipped* before its radius is read — a focus ring is invisible to it, and hover is one state it never enters. Those are covered by rule-level scans, not by the census: every selector ending in a bare `a`/`button`/`label`/`summary` that paints, every selector that gains a fill on `:hover`, and every rule declaring an `outline` or a `0 0 0 <n>px` ring (§13.12 items 17 and 18). The five focus-ring controls in item 18 were proved by **hand**, element by element, forcing their `visibility: hidden` ancestors visible and reading `border-radius` with the ring applied — a measurement, not a census, and labelled as one here rather than folded into the total. Inline `style` attributes are **inside** the sample, because the probe reads computed style. §5 carries the input and card divergences at the ladder itself. §13.12 |
 | 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
 | 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4 all authored strings. §13.4's two text-shadows are authored strings, recorded in §13.4 and declared as a carve-out in the block's own comment |
 | 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items, every Don't naming its consequence |
@@ -3200,7 +3262,7 @@ stack; hero palette **15** `--hero-*` tokens, declared once
 | 7 | Body measure stated in `ch` | PASS | §3: 60ch / 66ch. §13.4's hero measure is 40rem, resolving live to `max-width: 640px` on `.page-hero__subtitle` |
 | 8 | Every §4 component has a state row set | PASS | §4's four declared components each carry all five fields; §13 introduces none |
 | 9 | Spacing derives from one stated base unit | PASS | §5: 4px; 9 steps, 4px → 96px |
-| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / card 16 / modal 16 / pill 999 (containers and progress tracks only — no `--radius-rail`, a zero-consumer token, removed). A control is the predicate in §5, which admits **three paint kinds** — fill (`background-color` *or* `background-image`), border, and an **outline in any state** — measured across every state. Asserted live over **1,792 controls across 40 routes × {375,1280}** (423 + 928 + 441), force-revealing every `whileInView` element and clicking **every `button`** for tabs, `aria-selected`, the pastor switcher, the events calendar popover and every `aria-expanded` control — which mounts the drawer and every accordion: **4 flags** — `.sbi__video-facade`, a control whose corner is clipped by its parent and so cannot paint (measured, explained, not silently excluded) at each width, plus the `/survey` orphan at each width. Coverage is bounded by construction: the census sees only what is **mounted when it measures**, so a control behind an interaction it does not perform — `.res-player__yt` on `/resources`, which needs the video facade clicked — is outside it and is covered by the rule-level scans in §13.12 item 17. Inline `style` attributes are **inside** the sample, because the probe reads computed style. §5 carries the input and card divergences at the ladder itself. §13.12 |
+| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / card 16 / modal 16 / pill 999 (containers and progress tracks only — no `--radius-rail`, a zero-consumer token, removed). A control is the predicate in §5, which admits **four paint kinds** — a fill (`background-color` *or* `background-image`), a border, an `outline`, and a `box-shadow` spread ring. **What the census actually measured:** the DOM walk ran twice per route — **at rest and after the mount pass** — at **both** 375 and 1280, force-revealing every `whileInView` element, and clicking every `button` carrying `role="tab"`, `aria-selected`, `aria-haspopup` or `aria-expanded` (which mounts the drawer and every accordion): **1,792 control instances across 40 routes × {375,1280}** (423 + 928 + 441), **4 flags**, 0 probe failures. **What it did not measure, and therefore what is claimed by other means:** the walk tests computed style, so an element with no fill and no border is *skipped* before its radius is read — a focus ring is invisible to it, and hover is one state it never enters. Those are covered by rule-level scans, not by the census: every selector ending in a bare `a`/`button`/`label`/`summary` that paints, every selector that gains a fill on `:hover`, and every rule declaring an `outline` or a `0 0 0 <n>px` ring (§13.12 items 17 and 18). The five focus-ring controls in item 18 were proved by **hand**, element by element, forcing their `visibility: hidden` ancestors visible and reading `border-radius` with the ring applied — a measurement, not a census, and labelled as one here rather than folded into the total. Inline `style` attributes are **inside** the sample, because the probe reads computed style. §5 carries the input and card divergences at the ladder itself. §13.12 |
 | 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
 | 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4 all authored strings; §13.4's two `text-shadow`s are authored strings |
 | 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items |
@@ -3345,7 +3407,7 @@ the five hero roots (`:72–76`). State row sets: §4's four components each car
 | 7 | Body measure stated in `ch` | PASS | §3: 60ch / 66ch; §13.4's 40rem resolves live to `max-width: 640px` |
 | 8 | Every §4 component has a state row set | PASS | §4's four declared components each carry all five fields; §13 adds none |
 | 9 | Spacing derives from one stated base unit | PASS | §5: 4px; 9 steps, 4px → 96px |
-| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / card 16 / modal 16 / pill 999 (containers and progress tracks only — no `--radius-rail`, a zero-consumer token, removed). A control is the predicate in §5, which admits **three paint kinds** — fill (`background-color` *or* `background-image`), border, and an **outline in any state** — measured across every state. Asserted live over **1,792 controls across 40 routes × {375,1280}** (423 + 928 + 441), force-revealing every `whileInView` element and clicking **every `button`** for tabs, `aria-selected`, the pastor switcher, the events calendar popover and every `aria-expanded` control — which mounts the drawer and every accordion: **4 flags** — `.sbi__video-facade`, a control whose corner is clipped by its parent and so cannot paint (measured, explained, not silently excluded) at each width, plus the `/survey` orphan at each width. Coverage is bounded by construction: the census sees only what is **mounted when it measures**, so a control behind an interaction it does not perform — `.res-player__yt` on `/resources`, which needs the video facade clicked — is outside it and is covered by the rule-level scans in §13.12 item 17. Inline `style` attributes are **inside** the sample, because the probe reads computed style. §5 carries the input and card divergences at the ladder itself. §13.12 |
+| 10 | Radius ladder defined | PASS | §5 ladder: input 4 / control 16 / card 16 / modal 16 / pill 999 (containers and progress tracks only — no `--radius-rail`, a zero-consumer token, removed). A control is the predicate in §5, which admits **four paint kinds** — a fill (`background-color` *or* `background-image`), a border, an `outline`, and a `box-shadow` spread ring. **What the census actually measured:** the DOM walk ran twice per route — **at rest and after the mount pass** — at **both** 375 and 1280, force-revealing every `whileInView` element, and clicking every `button` carrying `role="tab"`, `aria-selected`, `aria-haspopup` or `aria-expanded` (which mounts the drawer and every accordion): **1,792 control instances across 40 routes × {375,1280}** (423 + 928 + 441), **4 flags**, 0 probe failures. **What it did not measure, and therefore what is claimed by other means:** the walk tests computed style, so an element with no fill and no border is *skipped* before its radius is read — a focus ring is invisible to it, and hover is one state it never enters. Those are covered by rule-level scans, not by the census: every selector ending in a bare `a`/`button`/`label`/`summary` that paints, every selector that gains a fill on `:hover`, and every rule declaring an `outline` or a `0 0 0 <n>px` ring (§13.12 items 17 and 18). The five focus-ring controls in item 18 were proved by **hand**, element by element, forcing their `visibility: hidden` ancestors visible and reading `border-radius` with the ring applied — a measurement, not a census, and labelled as one here rather than folded into the total. Inline `style` attributes are **inside** the sample, because the probe reads computed style. §5 carries the input and card divergences at the ladder itself. §13.12 |
 | 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
 | 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4 all authored strings; §13.4's two `text-shadow`s authored |
 | 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items |
@@ -3595,8 +3657,9 @@ wrong and are corrected in item 14.)
 
 **3. The revision.** `--radius-control: 16px` added to `variables.css`, and every
 control rule repointed to it so one value has one owner — rather than hundreds of local
-re-declarations left dead beside a token (the CSS now carries **217** `var(--radius-control)`
-declarations). `--radius-pill` survives for containers, badges and progress tracks only
+re-declarations left dead beside a token (the CSS carried **217** `var(--radius-control)`
+declarations at that revision, and carries **223** at HEAD — see item 18).
+`--radius-pill` survives for containers, badges and progress tracks only
 and is now used by no control. The testable rule is stated in §5.
 
 **4. Two bugs in my own sweep, both silent.** Recording them because both produced a
@@ -3666,7 +3729,9 @@ control nobody can see must not be focusable, and that is verified below.
   label + ≤72px ⇒ `50%`; everything else ⇒ `16px`*. Superseded figures below; the
   corrected census is in item 16. The original run: **886 control instances across 36
   routes × {375, 1280}: 2 flagged** (155 circle, 731 at 16px). Re-run in the OpenCode
-  built-in browser at its 1000×700 viewport over 14 routes: 217 controls, **0 violations**.
+  built-in browser at its 1000×700 viewport over 14 routes: **217 control instances**,
+  **0 violations** (a control count that happens to share its digits with the
+  `var(--radius-control)` declaration count — different populations, both real).
   That 36-route list was **not** every route, and the census could not see inline
   styling or pre-reveal motion elements — item 16 corrects both.
 - **The one flag was a control whose corner cannot paint, and it is not a defect.** `.sbi__video-facade`
@@ -3709,20 +3774,46 @@ that was **wrong** — they are `<a>`s that paint a fill on `:hover`, so they ar
 and they are on the token (§13.12 item 17). The heading of this item reads "deliberate
 exemptions"; that entry was not one.
 
-Twelve interactive selectors also declare **no radius at all**, and that is correct:
-`.modal__close-button`, `.worship-lyrics-close`, `.sbi__lightbox-close`,
-`.heartbeat-conference__modal-close`, `.res-prayer__card-cta`, `.events__card-cta`,
-`.groups__portal-tab-trigger`, `.groups__faq-trigger`, `.kids-faq-trigger`,
-`.header__nav-trigger`, `AdminPanel .linkBtn` and `Groups .groups__portal-tab-trigger`
-are transparent with no border. **The correct reason is not "a radius cannot paint on
-them"** — that reasoning is what hid the focus-ring cases in item 18. It is: no radius is
-declared on them in *any* state, so the ladder has nothing to govern, and a square box
-with a square ring is internally consistent. What would be a defect is a **ring** radius
-that disagreed with the box it rings; there is exactly one such rule on the site and it
-is fixed in item 18. (`.header__nav-trigger` shares its element with `.header__nav-link`
-and therefore *does* take the control radius through that selector; the `.header__nav-trigger`
-rule itself is only the 2px `::after` underline bar, which is a pseudo-element and out of
-scope.)
+Twelve selector entries also declare **no radius at all**, and each is correct — but for **three
+different reasons**, and collapsing them was the mistake an earlier draft made. All twelve are
+transparent with no border:
+
+- **Two are parent-clipped** — `.groups__faq-trigger` and `.groups__portal-tab-trigger` (listed
+  once here and once as `Groups .groups__portal-tab-trigger`, the same element twice). Each is a
+  `width: 100%` `<button>` whose only paint is a hover fill, flush inside a rounded clipping
+  parent (`.groups__faq-item` 12px, `.groups__portal-tab` `--radius-control`, both
+  `overflow: hidden`), measured this round as inset exactly 1px on all sides. Flagged, not fixed —
+  a token on either would be clipped away. Full measurement in §5.
+- **Two are the square-ring case** — `.events__card-cta` and `AdminPanel .linkBtn`. Their
+  `:focus-visible` rule declares a `2px` outline and **no radius**, so the ring is square on a
+  square box: internally consistent, **out of scope by absence**. §5 decides this case explicitly.
+- **Six author no edge at all in any state** — `.modal__close-button`, `.worship-lyrics-close`,
+  `.sbi__lightbox-close`, `.heartbeat-conference__modal-close`, `.res-prayer__card-cta`,
+  `.kids-faq-trigger`. Each is `background: none; border: none` with no hover fill and no focus
+  rule of its own. `.sbi__lightbox-close` also matches the broad `.sbi a:focus-visible` /
+  `.sbi button:focus-visible` / `.sbi summary:focus-visible` ring rule (`SBI.css:97–99`), which also
+  declares no radius — so ring and box agree there too.
+- **`.header__nav-trigger`** shares its element with `.header__nav-link` and therefore *does* take
+  the control radius through that selector; the `.header__nav-trigger` rule itself is only the 2px
+  `::after` underline bar, a pseudo-element and out of scope.
+
+**The correct reason is not "a radius cannot paint on them"** — that reasoning is what hid the
+focus-ring cases in item 18. The defect this contract exists to catch is a **ring whose radius
+disagrees with the box it rings**: the radius is on the box, or it is on a focus rule and should
+not be. Five rules did the latter and all five are fixed in item 18. These twelve do not.
+
+**Where the ring-only population actually lives, and a correction to my own scan.** The twelve
+above are what a class-keyed scan finds. A ring can also arrive from a **broad element selector** —
+`.sbi a:focus-visible`, `.sbi button:focus-visible`, `.sbi summary:focus-visible`, `.footer__link:focus-visible`
+— reaching elements no class-keyed scan would enumerate, and each of those is the same square-ring
+case, governed by the same clause. Chasing this, my scan for this round reported
+`.promo-conference__btn--primary`, `--outline` and `--ghost` as controls that paint a fill and
+declare no radius — which would have been a real ladder violation. **It was wrong, and the error is
+instructive:** those elements carry `.promo-conference__btn` as well, and *that* rule declares
+`var(--radius-control)`. The scan keyed on the modifier class while the element carried the base
+class — precisely the error item 17 names, reproduced in the act of looking for its consequences.
+The census, which keys on the element and reads computed style, had it right all along at 0
+violations.
 
 **11. Flagged for the client, not decided.** `.website-feedback-fab` is a *Resources*
 shortcut duplicating the header nav, and on a 360px-wide viewport it is a permanent
@@ -3800,6 +3891,9 @@ rule 2 is stated as three conjunctions over **geometry — square `|w−h| ≤ 1
 text, longer axis ≤ 72px**, and inputs/textarea/select are named explicitly as out of scope on rule
 3 rather than left to inference. The rule now also says outright that the test is **the element and
 its painted box, never the class name**, because that is precisely how `.res-player__yt` survived.
+(The "fill or border" clause in this sentence was itself too narrow and is **superseded in item 19**:
+the predicate now admits **four** paint kinds — a fill, a border, an `outline`, and a `box-shadow`
+spread ring.)
 
 The third ground was that validator **row 10 was aspirational**: it asserted the live number as
 though it covered the whole surface, when it covers the at-rest surface only. Row 10 now states the
@@ -3906,7 +4000,9 @@ design means to be straight.
 on the unit — **3 rules / 6 field selectors**. And the card register listed four values as
 though it were the census: it is **112 card, panel and sheet rules**, of which **15 declare a
 literal `16px`** — the right value with the wrong owner, which is precisely what a token exists
-to prevent. Both corrected at the ladder, not here.
+to prevent. Both corrected at the ladder, not here. (**The 112 was itself wrong**: its own
+breakdown summed to 119–123, and it is **withdrawn** as irreproducible in item 19, replaced by a
+mechanical definition that yields 461 declarations.)
 
 **The pattern across all three rounds.** Round 1 was a control the sweep could not see *by
 class name*. Round 2 was a ladder row naming a component that did not have that value. Round 3
@@ -3979,8 +4075,8 @@ failures. The wrong total was 824; it would have understated the sample by 12%. 
 widened the mount pass from three selectors to `button[aria-expanded]` as well, which nearly
 doubled the sample — the figure to use is item 18's 1,792.**
 
-**Verified counts at this revision.** `var(--radius-control)` appears **217** times in the
-stylesheets. `var(--radius-pill)` has exactly **5** consumers, checked by rule rather than by
+**Verified counts at that revision** (217 `var(--radius-control)` declarations; item 18 carries
+the current **223**). `var(--radius-pill)` has exactly **5** consumers, checked by rule rather than by
 grep: `PledgeConsole .rail`, `AdminPanel .filterGroup`, `.badgeGreen`, `.badgeRed`,
 `.sermons__hero-scroll-bar` — none of them a control.
 
@@ -4009,22 +4105,46 @@ a rule declaring a radius in a focus state returns exactly **one** rule on this 
 that one. Each of the five declared a radius on a *transparent, borderless* element. None is a
 `div` or a decorative mark: every one is interactive.
 
-**The rule now, and why it is stated the way it is.** §5 admits three paint kinds — a fill
+**The rule now, and why it is stated the way it is.** §5 admits four paint kinds — a fill
 (`background-color` **or** `background-image`; a probe that reads `backgroundColor` alone reads a
-gradient fill as unfilled), a border, and **an outline, because it is shaped by `border-radius`**.
-Having admitted the outline, the fix is not to give the ring its own value: it is to put the
-ladder value on the **box** and delete the `:focus-visible` radius override, because the outline
+gradient fill as unfilled), a border, **an outline**, and **a `box-shadow` spread ring**, the last
+added in item 19 because it is the other way this site draws a focus ring and `border-radius` shapes
+it too.
+Having admitted the ring, the fix is not to give it its own value: it is to put the
+ladder value on the **box** and delete the `:focus-visible` radius override, because the ring
 follows the box automatically. That removes the whole class of defect rather than the five
 instances — a **ring that disagrees with the box it rings** is the thing that was wrong. All five
 now declare `var(--radius-control)` on the element and nothing on the focus rule.
 
-**The complement for this axis, run in both directions.** Every rule that declares an outline:
-**145**. Of those, **5 also declare a radius** — and only **one** of the five is a focus rule
-(the pledge pair above). The other four are **inputs** — `.prayer-modal__field input` `12px`,
-`.baptism__form-group input`/`textarea` `14px`, `.sbi__interest-input` `8px`,
-`.contact__form-input`/`-textarea` `14px` — where the radius is on the box, so their outline
-follows it correctly; all four are already in the input divergence register at §5. So the
-population this axis can reach is closed: **one rule**, fixed.
+**The complement for this axis, run in both directions — and the figures here are post-fix.**
+Every rule that declares an `outline` **property**: **143** (126 of them a visible outline, 17 only
+`outline: none`). Of those, **4 also declare a border-radius** — and **none** of the four is a focus
+rule. All four pair the radius with `outline: none`, so they draw no ring at all: they are **inputs**
+— `.prayer-modal__field input` `12px`, `.baptism__form-group input`/`textarea` `14px`,
+`.sbi__interest-input` `8px`, `.contact__form-input`/`-textarea` `14px` — where the radius is on the
+box, so an outline (when one is drawn) follows it, and all four sit in the input register at §5. A
+scan for **any** `:focus`/`:focus-visible` rule declaring a radius now returns **zero**. The
+population this axis can reach is closed.
+
+*Pre-fix, for the record:* those two figures read **5** and **one** when this round opened — the
+pledge pair was the fifth rule, and the only one of the five that was a focus rule. The fix moved
+both numbers. A figure that improves because a defect was removed says so, or it becomes another
+count that looks complete.
+
+**The complement for the kind this round added.** The predicate had to admit the `box-shadow` spread
+ring alongside the outline, so it was measured the same way: **88** rules declare a `0 0 0 <n>px`
+ring, **7** pairing it with `outline: none`, **8** declaring both an outline and a ring. The 7 sit on
+inputs and cards that already carry a radius — `.ministry-card:focus-visible` paints no corner of its
+own and takes `.ministry-card`'s, which is exactly why its ring follows the box. This kind produced
+**no live defect**: the hole was in §5's sentence, not in the CSS. Said plainly rather than implied,
+because a predicate that admits a kind is only as good as the scan run over it.
+
+**Counts pinned at this revision.** `var(--radius-control)` appears **223** times in the stylesheets;
+`var(--radius-card)` **9**; `var(--radius-input)` **7** written exactly, plus **2** written
+`var(--radius-input, 4px)` — same token, same value, a fallback — so **9** declarations in total;
+`var(--radius-pill)` **5**; `var(--radius-modal)` **2**. `var(--radius-pill)` has exactly **5**
+consumers, checked by rule rather than by grep: `PledgeConsole .rail`, `AdminPanel .filterGroup`,
+`.badgeGreen`, `.badgeRed`, `.sermons__hero-scroll-bar` — none of them a control.
 
 **Four more statements this round found wrong, all now corrected.**
 
@@ -4085,6 +4205,87 @@ claims are true, without asking what it implicitly excludes. That is the failure
 document exists to catch, and the fix each time has been to make the *rule* explicit rather than
 to add the instance.
 
+**19. The sixth G1 round blocked on a statement again — and this time on the one sentence that
+had been doing the exempting.** All six items were in the document, not the code; the reviewer's
+own words were *"this round the code is right and three statements about it are not."* Six rounds,
+six axes:
+
+| Round | The axis |
+|---|---|
+| 1 | a control invisible by **class name** (`.res-player__yt`, no control word in the selector) |
+| 2 | a **ladder row** naming a component that did not hold that value (`--radius-rail`) |
+| 3 | controls unreachable by the **method** (inline style, pre-reveal, route list) + a four-item sample called a census |
+| 4 | an ancestor-owned selector, a **click mount**, a **hover-only** paint |
+| 5 | what counts as a **painted corner** (the outline) |
+| 6 | **exemption by absence** — scope fixed in one clause, then silently re-decided by *"no declaration exists"* in another |
+
+**The sentence that was doing it.** Item 10 read *"no radius is declared on them in any state, so the
+ladder has nothing to govern"* — and it was used to exempt **twelve** selectors at once, including
+two that turn out to be parent-clipped and two that turn out to be the square-ring case. That is the
+same move as the clause §5 deleted in item 18 (*"setting one would change nothing"*), wearing a new
+costume: a *rule* is replaced by an *observation about the code*, and the observation is quieter than
+the rule it replaces. The remedy, as always, is to decide the case in the rule:
+
+- **§5 now admits four paint kinds**, and the fourth is the `box-shadow` spread ring (`0 0 0 3px …`) —
+  the way this site draws most of its focus rings. **88** rules declare one, **7** pair it with
+  `outline: none`, **8** declare both an outline and a ring. It produced **no live defect**: the hole
+  was the sentence. `.ministry-card:focus-visible` is the canonical example.
+- **The square-ring case is decided, not exempted.** A ring that declares **no radius of its own**
+  agrees with its box by construction, and a square ring on a square box has nothing to reconcile.
+  `.events__card-cta` and `AdminPanel .linkBtn` are that case: their `:focus-visible` rule sets a `2px`
+  outline and no radius. The reviewer offered two remedies — decide the case in the rule, or put the
+  token on those two boxes and register the others. **I took the first**, because the defect the
+  contract exists to catch is a ring whose radius *disagrees* with the box it rings, and that test is
+  mechanical: the radius is on the box, or it is on the focus rule and should not be. Five rules did
+  the latter (item 18); these two do not.
+- **The two groups triggers are the third and fourth members of the parent-clipped class**, and this
+  one was measured rather than argued: at 1280px each is inset exactly **1px** from its parent on all
+  four sides — `.groups__faq-item` (**12px**, `overflow: hidden`) and `.groups__portal-tab`
+  (`--radius-control`, `overflow: hidden`) — so its corners coincide with the parent's curve and a
+  token on the child would be clipped away. Flagged, and §5's non-violation list grew from two to four.
+- **§5 said "Four such elements exist"** while item 18's table listed **five** rules. Five it is —
+  four naming one element each and a fifth naming two (`.note a`, `.giveLink`), so *five rules
+  describing six selectors*. The two not named in §5 were the pledge pair, found by my own scan and
+  not the reviewer's.
+- **The complement in item 18 was pre-fix and is now restated.** Rules declaring an `outline`
+  property: **143** (126 visible, 17 `outline: none` only — a looser pattern that matched
+  non-property occurrences gave 145, and the unit is the reason). Of those, **4 declare a radius** and
+  **none** is a focus rule; the pre-fix figures were **5** and **one**. A scan for a focus-state radius
+  returns **zero**. `var(--radius-control)` is pinned at **223**.
+- **The card register is re-derived so its parts sum.** The old *"112 card, panel and sheet rules"*
+  summed to **119–123** and is **withdrawn** — "is this a card?" is a judgement, and two runs made it
+  differently, which is exactly why it could not be reproduced. It is replaced by a mechanical
+  definition: every `border-radius` declaration that is not a ladder token, is not `50%`, and is not on
+  a text field — **461**. The whole population is **837**, and it partitions without remainder:
+  246 tokens + 106 circles + 16 off-ladder input declarations + 461 + 8 `inherit`. The earlier draft
+  named **six** step-local variables and omitted `--giving-radius-lg`, `--giving-radius-pill` and
+  `--gt-radius-xl`; it is **nine**.
+- **Row 10 stopped claiming more than the census did.** It said the contract was "measured across every
+  state". It was not: the DOM walk tests computed style, so an element with no fill and no border is
+  **skipped before its radius is read** — a focus ring is invisible to it, and hover is a state it
+  never enters. Row 10 now states what it measured (twice per route, at rest and post-mount, both
+  widths, force-revealed, every button clicked) and what is claimed by *other* means (the rule-level
+  scans; the five focus rings proved by hand, element by element, and labelled a measurement rather
+  than a census).
+
+**A mistake of my own, made while looking for this round's consequences — and it is the axis
+reproduced.** Hunting for other ring-only controls I scanned for `:focus` rules that declare an
+outline, then asked whether the selected element declares a radius anywhere. That reported
+`.promo-conference__btn--primary`, `--outline` and `--ghost` as controls that **paint a fill and
+declare no radius** — which would have been a real ladder violation, on a route the census visits.
+It was false. Those elements carry `.promo-conference__btn` as well, and *that* rule declares
+`var(--radius-control)`. My scan keyed on the modifier class; the element carries the base class.
+That is, verbatim, the error item 17 was written to record — reproduced by me while checking whether
+item 17 was right. The census, which keys on the element and reads computed style, had 0 violations
+there all along. It is in §5 as a worked example rather than a footnote, because the next person to
+run this scan will make it too.
+
+**What six rounds says.** The code was nearly right every time. The *statements about it* were wrong
+every time — and each round's statement was narrower than the surface it was read as covering. A
+verbatim count is not a census; a rule is not a predicate; "no declaration exists" is not a decision.
+The fix each round has been the same: replace the observation with a rule, and make the rule cover
+the *kind*, not the instance.
+
 **Method, for re-running.** Selectors that *are* controls are matched by exact
 selector text, never by line number — every hand-edit in this revision was preceded by
 a line-number-targeted attempt that landed in the wrong block after an earlier insert
@@ -4096,7 +4297,7 @@ CSS is clean — several here did. Returning `JSON.stringify(...)` from the page
 `JSON.parse`-ing the fenced block yields a *string*, not an object, and every field reads
 `undefined` into a default of 0, which looks exactly like a pass.
 
-**The three things that must be true of any future run of this check**, each of which was
+**The four things that must be true of any future run of this check**, each of which was
 learned by getting it wrong here:
 
 1. **Key on the element, not the class.** Walk the JSX for `<a>`, `<button>`, `<Link>`,
@@ -4104,12 +4305,15 @@ learned by getting it wrong here:
    each to every rule that matches it including **descendant and `:hover` selectors**, and
    test the resolved radius. A class-name scan misses `__btn--primary` (BEM lookahead),
    `.pastor-social-row a` (no class at all) and anything styled only through an ancestor.
+   And **a modifier is not an element**: `.promo-conference__btn--primary` declares no radius
+   because the element also carries `.promo-conference__btn`, which declares the token —
+   a scan keyed on the modifier reports a violation that does not exist (§13.12 item 19).
 2. **Measure across states, across mounts, and across paint kinds.** At rest is one state:
    force every `whileInView` to fire, click every button, read inline `style` attributes
    (which the DOM walk *does* see — computed style includes them). And a painted corner is a
-   fill, **or** a border, **or** an outline — `border-radius` shapes the outline too, so a
-   control whose only painted edge is its focus ring still declares a radius a visitor sees
-   (§13.12 item 18).
+   fill, **or** a border, **or** an `outline`, **or** a `box-shadow` spread ring — `border-radius`
+   shapes an outline and a ring alike, so a control whose only painted edge is its focus ring
+   still declares a radius a visitor sees (§13.12 items 18 and 19).
 3. **State the sample, and check the arithmetic of the sample.** Name the routes, both
    widths, what was force-revealed and what was clicked, and what is *outside* the sample by
    construction. Then verify the total is the sum of runs that were actually performed —
