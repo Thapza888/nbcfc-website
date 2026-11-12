@@ -50,7 +50,7 @@ Tokens live in `src/styles/variables.css`. Both modes fully authored — dark is
 **Two tokens this section did not name until now, and one colour that stays a literal.**
 
 `--nbcfc-light` (`#8bb8b8`) was declared in the same `:root` block as `--nbcfc-primary` and
-`--nbcfc-secondary` (`variables.css:15`) and used in 15 places, without ever appearing here — so the
+`--nbcfc-secondary` (`variables.css:21`) and used in 15 places, without ever appearing here — so the
 palette this document describes had two live teals and named one. The 15 decompose as: **seven**
 declarations set `color` on it directly, **one** defines a text token from it (`--events-brand-text`),
 **three** build alpha tints with `color-mix`, **one** sets `border-color` to it directly, and **three**
@@ -81,8 +81,9 @@ The second is `--events-brand-text` (`Events.css:32`, re-pointed at `:39`), whic
 either. Two declarations, one variable, no paint.
 
 **One live consumer remains, and it is the finding.** `Giving.css:729` (`.giving__card-btn:hover`)
-sets `--nbcfc-light` unscoped on top of a base state of `--nbcfc-primary-text` (`#3a6f6f`, 5.23:1 at
-rest). Three call sites (`Giving.jsx:250, 261, 270`) — but only **two** of them reach it: the first
+sets `--nbcfc-light` unscoped on top of a base state of `--nbcfc-primary-text` (`#3a6f6f`, 5.46:1 at
+rest **on the card** — 5.23:1 is the same colour on the page, which is not the surface these links
+sit on). Three call sites (`Giving.jsx:250, 261, 270`) — but only **two** of them reach it: the first
 also carries `giving__card-btn--primary`, and `.giving__card-btn--primary:hover` (`:747`) re-declares
 `color: #fff` at equal specificity later in the file, so the primary button's hover is white on its
 own gradient fill. The two bare links (`:261`, `:270`) are direct children of `.giving__card`,
@@ -4375,8 +4376,11 @@ at-rules (`@media`, `@supports`, `@layer`, `@container`) recursed into, one coun
 that declares the ring. (Round 9 caught this sentence still unit-free while item 20 claimed the unit
 had been named "in both places"; item 22 records it.)
 
-The **2** are `.back-to-top:focus-visible` and `.groups__btn-premium:focus-visible`, both two-channel
-rings added in this unit. A third selector, `.ministries-nav__btn:focus-visible`, is two-channel at
+The **2** are `.back-to-top:focus-visible`, added by this unit, and
+`.groups__btn-premium:focus-visible`, which dates from `7bc3734` (2026-10-28) and **is the single
+two-channel rule the census counted at `39f72e1`** — so it is pre-existing, not this unit's, and an
+earlier draft of this paragraph said "both added in this unit" and was wrong about half of its own
+subject. A third selector, `.ministries-nav__btn:focus-visible`, is two-channel at
 *selector* level — its ring is in a `:hover, :focus-visible` block and its outline in a separate
 `:focus-visible` block — so a same-rule count gives 2 where a same-selector count gives 3. Both are
 stated because "how many rules draw two channels" and "how many controls have two channels" are
@@ -5412,8 +5416,8 @@ in §2, removed after confirming it had no `var()` consumer anywhere.
 **The residual bytes are not a performance finding.** 940 B of a 45 KB sheet. Named so it is not
 mistaken for one; the cost here is unapplied style, not weight.
 
-**30. The second verification round on this branch: G1 passes 15/15, G3 blocks once and the block was
-correct, and a number I had written in the ring arithmetic was wrong.**
+**30. The verification rounds on this branch: G1 passed, then blocked on attribution; G3 blocked once
+and the block was correct; and a number I had written in the ring arithmetic was wrong.**
 
 Both specialists were re-run on `fdfe325` against the tree, not the prose.
 
@@ -5431,7 +5435,7 @@ survive only as comments at exactly the cited lines (`Kids.css:1352`,
 `HeartbeatConferencePromo.css:821`). The only radius hits under those names are a *descendant*
 (`.events__card-cta--calendar .events__calendar-dropdown-btn`) and a *pseudo-element*
 (`.header__nav-trigger::after`) — neither a control's box. Independently re-derived and matched: the
-`variables.css:15` declaration and 15 uses of `--nbcfc-light` (7 colour + 1 token + 3 `color-mix` + 1
+`variables.css:21` declaration and 15 uses of `--nbcfc-light` (7 colour + 1 token + 3 `color-mix` + 1
 `border-color` + 3 gradient stops — the first figure returned here was `4 color-mix`, which folded a
 plain border into that bucket; corrected in §2 and below in (d)); the 22 `rgba(107, 190, 162, α)` declarations (19 / 2 / 1); the 25 old
 `var(--nbcfc-primary, #6bbea2)` declarations by file; the three width ladders; the loader's
@@ -5545,9 +5549,9 @@ edit, and it would change the motion language the whole site speaks. Named rathe
 `drawerBrandIn`, `linkSlideIn`) have no reduce guard; the two blocks at `:2109`/`:2122` cover only the
 drawer brand and the logo shimmer. They are interaction-triggered rather than unconditional, but
 doctrine 23 is unmet for them. (9) **`.contact__spinner` gets `animation: none !important` under
-`reduce`** (`nbcfc.scss:1944–1948`). Read on its own that looks like suppressing a loading indicator
+`reduce`** (`nbcfc.scss:1945–1949`). Read on its own that looks like suppressing a loading indicator
 rather than replacing it — **but the file refutes it three lines above, which is what an earlier draft
-of this finding missed.** `nbcfc.scss:1941–1943` records that the button *"also renders the word
+of this finding missed.** `nbcfc.scss:1941–1944` records that the button *"also renders the word
 'Sending…' next to it (ContactPage.tsx:230), so the state is still conveyed when the rotation stops"*,
 and that checks out: the spinner's only consumer is `src/app/contact/ContactPage.tsx:227` inside the
 `isSubmitting` branch, and `<button disabled={isSubmitting}>` carries the literal text `Sending…` at
@@ -5604,8 +5608,9 @@ So 88 / 99 were right for a population the sentence did not name — CSS **plus*
 a `.jsx` template literal, which is why "the stylesheets carry" could not be made to yield them. And
 **8 does not reproduce under any parser**: it is the number of ring rules declaring an `outline`
 property *of any value* (7 `none` + 1 real), not the number of two-channel rules, which was **1** at
-`39f72e1` and is **2** now — the two this unit added (`.back-to-top:focus-visible`,
-`.groups__btn-premium:focus-visible`). A third selector, `.ministries-nav__btn:focus-visible`, is
+`39f72e1` and is **2** now — `.back-to-top:focus-visible`, which this unit added, and
+`.groups__btn-premium:focus-visible`, which is the same rule that was the 1 at `39f72e1` (`7bc3734`,
+2026-10-28). A third selector, `.ministries-nav__btn:focus-visible`, is
 two-channel across two rules rather than within one, so a same-rule count reads 2 where a
 same-selector count reads 3.
 
@@ -5625,7 +5630,41 @@ that ring on `#E63946`, `#3A86FF` and `#FFBE0B`, and whether every engine honour
 `outline-style: auto`, cannot be established from source. That single measurement is the first thing
 the next pass with a browser should take.
 
-**g. Unrun, and named rather than rounded up.** axe (critical + serious), Lighthouse accessibility,
+**g. The third pass found citations, not figures — and that is a different failure mode worth naming.**
+The document was re-signed at `0731304` and came back **BLOCK 14/15**, failing check 15 (no value
+ambiguous enough to be read two ways) on two of four findings. What is notable is what the four had in
+common: **none of them was an arithmetic error.** Every ratio, count and bound in the new material
+re-derived exactly — the reviewer reproduced all four rows of (13)'s census with its own parser, and
+confirmed the `2.086:1` surface and the specificity reasoning behind the two-of-three call sites. The
+errors were **attribution**: a figure carrying the wrong surface label, a rule dated to the wrong
+commit, a line number left behind by an insertion, a source range off by one.
+
+1. §2 said `--nbcfc-primary-text` measures 5.23:1 "at rest" for these controls. 5.23:1 is that colour
+   on the **page**; the controls sit on `.giving__card` (`--card-bg` `#fafafa`) where it is **5.46:1**.
+   Dropping the surface word while keeping the state word turned a labelled page figure into an
+   unlabelled claim about the card — false, in the paragraph whose whole job is killing wrong-surface
+   figures. Now "5.46:1 at rest **on the card**", with the page figure named as the one that is not
+   the surface here.
+2. "both two-channel rings added in this unit" — `.groups__btn-premium:focus-visible` is from
+   `7bc3734` (2026-10-28), byte-identical since, and is precisely the "1" that (13) counts at
+   `39f72e1`. Only `.back-to-top:focus-visible` is this unit's. A sentence that measured the right
+   number and misattributed half of it.
+3. `variables.css:15` for `--nbcfc-light` — stale since `fdfe325` inserted the six-line
+   `--nbcfc-gray`-removal comment at 14–20 and pushed the declaration to **`:21`**. The document cites
+   current lines elsewhere (`--nbcfc-primary` at `:6`), so this was stale rather than differently
+   numbered. Fixed in both places.
+4. `nbcfc.scss:1944–1948` / `1941–1943` — the reduce block is **1945–1949** and its comment
+   **1941–1944**; the pair was internally consistent and wrong together, which is how a two-line
+   citation error survives a read.
+
+The lesson is not "check the numbers", because the numbers were checked and held. It is that **a
+citation is a claim**, and a claim about *where* or *by whom* is as falsifiable as a claim about *how
+much* — and less likely to be re-derived, because it looks like scaffolding rather than content. The
+one that matters most is (1): the surface a ratio was measured against is not a detail of the ratio,
+it *is* the ratio's meaning, and this document has now had to correct the same class three times
+(28c, 30(e)(11), 30(g)(1)).
+
+**h. Unrun, and named rather than rounded up.** axe (critical + serious), Lighthouse accessibility,
 the keyboard-only walkthrough, zoom 200/400% and reflow at 320px, the screen reader (VoiceOver +
 Safari — the required pairing, not VoiceOver in Chromium), screenshots at 375 and 1280, and
 LCP/INP/CLS: all `VERIFICATION: UNAVAILABLE`.
