@@ -7,10 +7,11 @@ import './WebsiteFeedbackFab.css';
 /*
   Scroll offset at which the tab appears.
 
-  The tab is a fixed 40x96 block in the bottom-right corner. At 375px the
+  The tab is a fixed control pinned to the bottom-right corner — a vertical
+  44x120 label from 768 up, a horizontal pill below that. At 375px the
   viewport is only 360px of usable width, so wherever a fixed overlay sits it
   shares a band with something. Sitting mid-viewport it covered the home hero's
-  primary CTA; moved to the corner it instead sits on the hero CTAs of the
+  primary CTA; moved to the corner it instead sat on the hero CTAs of the
   taller heroes (/about, /about/story, /visit, /giving, /new-building-project),
   which land at y=646..742 in an 812px viewport at rest.
 

@@ -15,9 +15,9 @@
   See REVEAL_AT in WebsiteFeedbackFab.jsx.
 
   The stack is arithmetic on purpose, and it mirrors BackToTop.css exactly:
-  base = 24px bottom + 44px control + 12px gap. Below 768 the tab is hidden
-  outright, so that base stack is the only one that applies — see the
-  responsive block at the end of this file.
+  base = 24px bottom + 44px control + 12px gap; at <=767 = 18px bottom + 40px
+  control + 12px gap, which is the same stack `.back-to-top` occupies at that
+  width — see the responsive block at the end of this file.
 */
 .website-feedback-fab {
   position: fixed;
@@ -321,25 +321,39 @@
 }
 
 /*
-  Responsive. The tab keeps its bottom-right corner from 768 up and scales once
-  at 1023. Below 768 it is hidden outright. Two reasons, neither of them taste:
+  Responsive.
 
-    • It is a fixed vertical overlay on the narrowest viewport in the system.
-      The horizontal room it needs is room the content needs, and this is the
-      only control on the site whose label runs perpendicular to the text.
-    • At the sizes below that point it had been tuned down to a 0.62rem
-      vertical label — the smallest, least legible control we ship.
+  From 768 up the tab keeps its bottom-right corner and its vertical label, and
+  scales once at 1023. Below 768 it is a horizontal pill rather than nothing.
 
-  What it offers is a shortcut to "Resources", which is a primary nav item in
-  every phone layout, so no destination is lost. `display: none` rather than
-  `opacity: 0` is deliberate: it keeps the link out of the tab order and out of
-  the accessibility tree, so nothing invisible can still be focused or announced.
+  It used to be hidden outright below 768, on two stated grounds. One of them
+  did not survive being checked against the control beside it:
 
-  The previous <=640 and <=480 blocks repositioned and scaled the tab below this
-  point, and lifted it above the campaign sticky bar on `/new-building-project`.
-  Both are unreachable once the tab is hidden below 768, so they are deleted
-  rather than left as cascade-dead CSS. The shared `--pledge-sticky-h` token
-  those rules used is still consumed by `.back-to-top`, so it stays defined.
+    • Legibility — the label had been tuned down to a 0.62rem vertical run,
+      9.9px of uppercase rotated ninety degrees, the smallest and least legible
+      control on the site. That objection was real. It is answered by turning
+      the tab horizontal instead of removing it: the pill's label is 0.75rem,
+      which is larger than the tab carries at any other width, and the desktop
+      steps were left alone.
+
+    • Horizontal room — "the room it needs is room the content needs" does not
+      hold. The 40px band it occupied is the same 40px band `.back-to-top`
+      occupies on a phone (BackToTop.css, <=640), and that control is kept. The
+      width was never the objection; the rotation was.
+
+  Occlusion is not a ground either way. The tab reveals only past REVEAL_AT
+  (380px, see WebsiteFeedbackFab.jsx), by which point the taller heroes' CTAs
+  have already left the band, so at rest it is not on screen to overlap.
+
+  The pill is stacked on `.back-to-top`'s own arithmetic — 18px bottom + 40px
+  control + 12px gap = 70px — and lifts off the campaign sticky bar on
+  /new-building-project by the shared `--pledge-sticky-h` token, exactly as the
+  control beneath it does. One token, one arithmetic, so the two cannot drift.
+
+  `display: flex` is deliberately kept. The hidden state is still
+  `visibility: hidden` + `opacity: 0`, which is what keeps the link out of the
+  tab order and out of the accessibility tree until it is actually on screen —
+  an element that is `display: none` could not be revealed at all.
 */
 @media (max-width: 1023px) {
   .website-feedback-fab__tab {
@@ -351,7 +365,28 @@
 
 @media (max-width: 767px) {
   .website-feedback-fab {
-    display: none;
+    right: 16px;
+    bottom: calc(18px + 40px + 12px);
+  }
+
+  .website-feedback-fab__tab {
+    writing-mode: horizontal-tb;
+    text-orientation: mixed;
+    min-width: 0;
+    min-height: 44px;
+    padding: 0.65rem 0.95rem;
+    font-size: 0.75rem;
+  }
+}
+
+/*
+  The campaign sticky bar owns the bottom band on a phone. The pill lifts by
+  the same shared token `.back-to-top` uses, plus the height of the control it
+  is stacked on, so the two can never collide.
+*/
+@media (max-width: 480px) {
+  main:has(#pledge) ~ .website-feedback-fab {
+    bottom: calc(var(--pledge-sticky-h, 4.3125rem) + env(safe-area-inset-bottom) + 60px);
   }
 }
 
