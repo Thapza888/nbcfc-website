@@ -462,16 +462,17 @@ export default function Resources() {
 
           <div className="res-cards__grid">
 
-            {/* Discussion Guide — Wisdom That Leads to Wealth (Proverbs 21:20)
-                Series: Faith, Money, Legacy · Guide 12 · released 8 Nov 2026 */}
+            {/* Discussion Guide — Legacy Sunday · A House For The Next Generation
+                Standalone: not a Faith, Money, Legacy entry, so no guide number.
+                Vision 2027 · released 15 Nov 2026 */}
             {(activeFilter === 'All' || activeFilter === 'Sermon Notes') && (
             <ScheduledCard
-              releaseDate={new Date('2026-11-08T07:00:00+02:00')}
-              pdfPath="/Wisdom%20That%20Leads%20to%20Wealth%20-%20Discussion%20Guide.pdf"
-              title="Wisdom That Leads to Wealth"
-              description="Discussion guide, Proverbs 21:20. Five principles for your money — budget with a mission, break the debt cycle, choose your circle, save and invest, give generously."
+              releaseDate={new Date('2026-11-15T07:00:00+02:00')}
+              pdfPath="/Legacy%20Sunday%20-%20Discussion%20Guide.pdf"
+              title="Legacy Sunday"
+              description="Discussion guide, Acts 13:36. A house for the next generation — what we will leave behind, the three marks of a legacy mindset, and the 2027 vision for the East Rand Campus."
               downloadLabel="Download discussion guide"
-              thumbnail="/wisdom-that-leads-to-wealth-thumb.jpg"
+              thumbnail="/legacy-sunday-thumb.jpg"
               thumbPosition="center"
               onMouseMove={handleCardMouseMove}
               onMouseLeave={handleCardMouseLeave}

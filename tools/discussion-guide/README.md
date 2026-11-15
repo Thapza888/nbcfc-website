@@ -11,6 +11,7 @@ in one place and re-editing copy never breaks the layout.
 | `covenant-keys-out-of-debt.html` | Guide 02 — 10 Covenant Keys to Come Out of Debt. Same skeleton, adds `.epigraph` (sermon opening quote), `.strip` (testimony timeline), `.keys` (ten-key ledger), `.tac` (five tactics), `.decree`. |
 | `architecture-of-favor.html` | Guide 11 — The Architecture of Favor. Cover + three teaching pages + Talk/Prayer. |
 | `wisdom-that-leads-to-wealth.html` | Guide 12 — Wisdom That Leads to Wealth. Part I, then the sermon's five principles split 01 on page 2 and 02–04 on page 3, 05 + practical + Talk + Prayer on page 4. Adds no new components: `.epigraph`, `.block`, `.pull`, `.panel`, `.keys`, `.act`, `.q`, `.prayer`. |
+| `legacy-sunday.html` | **Standalone** — Legacy Sunday · A House For The Next Generation. Not a Faith, Money, Legacy entry: no cover number, and the pill names the occasion. Part I and the two generations on page 2, the three marks of a legacy mindset on page 3, the 2027 Vision then practical / Talk / Prayer on page 4. Adds no new components. |
 | `build.sh` | Renders the HTML to A4 PDF via headless Chrome. |
 | `series-card-image.html` | The resources-card image (1920x1080). |
 | `build-card.sh` | Renders that HTML to PNG, downsampled from a 2x render. |
@@ -60,8 +61,6 @@ bash build-card.sh              # -> dist/series-card-image.png (1920x1080)
 The build renders at 2x and downsamples, which is what keeps the type crisp. Publish to
 `public/biblical-framework-thumb.jpg` as a JPEG q92 with 4:4:4 chroma — flat brand fields
 band badly under default 4:2:0 subsampling.
-
-## Series labelling
 
 ## Format — 4 pages
 
@@ -142,6 +141,41 @@ explicitly. Two places carry it, and both must be updated for a new series:
 - **Running header** — `Faith, Money, Legacy Series` on the general teaching pages
   (`.rh__series`). Section-specific pages (Part One/Two/Three, Make It Practical,
   Talk About It) use their own contextual label instead.
+
+### Standalone guides — the `legacy-sunday.html` case
+
+A guide that is not a Faith, Money, Legacy instalment drops the number and renames the
+pill. Three deltas from the numbered skeleton:
+
+- **No cover number.** `.cover__num` is deleted from the file — it had no consumer.
+  Numbered guides still copy `biblical-framework-wealth.html`; this one is the model
+  for a standalone.
+- **Cover pill** — `Legacy Sunday | Vision 2027`. The occasion takes the position the
+  series name holds in a numbered guide, and `.rh__series` reads `Legacy Sunday` on all
+  three content pages.
+- **`.cover__title` is 33pt / `max-width: 170mm`**, not 35pt / 158mm. `THE NEXT
+  GENERATION` is the longest title line in the set and would wrap inside the 158mm cap
+  at 35pt. The 16mm cover gutters leave 178mm, so 170mm is the working ceiling.
+
+The card image needed no delta: `.title` at the sibling's 106px measures 1300px wide
+(x 310–1610) inside the 1390px safe band, and `.lock` measures 634px tall inside the
+1006px band. Check it before assuming — a longer title is the one thing that can push
+the lockup out of the crop.
+
+### Checking a page actually fits
+
+`.body` is `flex: 1 1 auto; min-height: 0` inside a fixed-height `.sheet`, so overflow
+does not push the footer down — it paints over the footer, and
+`.page { overflow: hidden }` clips whatever runs past the sheet. **A page can look
+correct in a screenshot while its footer is gone.** Do not eyeball it.
+
+Measure it. `body.scrollHeight` minus the `.body` box height is the overflow in CSS px,
+and 0 is the only safe answer. At 10.6pt / 1.68 a body line is ~23.75px tall against a
+956px `.body`, so line count is the unit of currency.
+
+Measured headroom, `legacy-sunday.html`: page 2 +31px, page 3 +17px, page 4 +20px.
+Page 3 is the ceiling in this guide — three teaching sections on one A4 leaves nothing
+spare, so a copy addition there needs a matching cut.
 
 ## Part labelling (guide 02 onward)
 
