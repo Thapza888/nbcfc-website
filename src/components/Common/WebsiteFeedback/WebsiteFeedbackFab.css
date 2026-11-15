@@ -14,10 +14,10 @@
   `.back-to-top` uses, and the visible band no longer overlaps anything at rest.
   See REVEAL_AT in WebsiteFeedbackFab.jsx.
 
-  The stack is arithmetic on purpose, and it mirrors BackToTop.css exactly:
-  base = 24px bottom + 44px control + 12px gap; at <=767 = 18px bottom + 40px
-  control + 12px gap, which is the same stack `.back-to-top` occupies at that
-  width — see the responsive block at the end of this file.
+  The stack is arithmetic on purpose, and it mirrors BackToTop.css exactly at
+  that file's own breakpoints: base = 24px bottom + 44px control + 12px gap,
+  and <=640 = 18px bottom + 40px control + 12px gap. See the responsive blocks
+  at the end of this file.
 */
 .website-feedback-fab {
   position: fixed;
@@ -81,9 +81,35 @@
   box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
 }
 
+/*
+  Two channels, and the outer one is deliberately not ours to choose. Same
+  construction as `.back-to-top` (BackToTop.css, item 25) and for the same
+  reason: no single authored colour answers every background this control sits
+  on.
+
+  A single white ring, which is what this rule carried, measured
+
+      white on --bg-primary light   (#f5f5f5)   1.09:1
+      white on a light card         (#fafafa)   1.04:1
+      white on the /kids yellow band(#FFBE0B)   1.66:1
+
+  against a 3:1 floor — invisible focus on the light theme, which is reachable
+  on a phone (ThemeSwitcher renders at every width; theme-init.ts restores a
+  stored preference), so the failure is arithmetic rather than taste.
+
+  The outer channel is the browser's adaptive `auto` ring, the only thing that
+  can answer a background the stylesheet cannot know. The inner channel is
+  opaque white at 3px, and unlike `.back-to-top` — which rings a brand colour
+  against its own 2px white border — this control has no border, so white is
+  measured against the pill's own fill: 5.70:1 on --nbcfc-primary-dim. The 3px
+  offset is what keeps those two neighbours, and it is required either way.
+*/
 .website-feedback-fab__tab:focus-visible {
-  outline: 3px solid var(--nbcfc-on-primary);
-  outline-offset: 2px;
+  outline: 2px auto;
+  outline-offset: 3px;
+  box-shadow:
+    0 0 0 3px var(--nbcfc-on-primary, #ffffff),
+    0 10px 24px rgba(0, 0, 0, 0.30);
 }
 
 .website-feedback-fab--link .website-feedback-fab__tab {
@@ -345,10 +371,13 @@
   (380px, see WebsiteFeedbackFab.jsx), by which point the taller heroes' CTAs
   have already left the band, so at rest it is not on screen to overlap.
 
-  The pill is stacked on `.back-to-top`'s own arithmetic — 18px bottom + 40px
-  control + 12px gap = 70px — and lifts off the campaign sticky bar on
+  The pill is stacked on `.back-to-top`'s own arithmetic, at `.back-to-top`'s
+  own breakpoints: 18px bottom + 40px control + 12px gap = 70px at <=640, and
+  the base 24 + 44 + 12 = 80px above that. The shape changes at 767 and the
+  stack changes at 640 — deliberately different numbers, because the sibling
+  changes size at 640, not 767. It lifts off the campaign sticky bar on
   /new-building-project by the shared `--pledge-sticky-h` token, exactly as the
-  control beneath it does. One token, one arithmetic, so the two cannot drift.
+  control beneath it does.
 
   `display: flex` is deliberately kept. The hidden state is still
   `visibility: hidden` + `opacity: 0`, which is what keeps the link out of the
@@ -364,11 +393,13 @@
 }
 
 @media (max-width: 767px) {
-  .website-feedback-fab {
-    right: 16px;
-    bottom: calc(18px + 40px + 12px);
-  }
-
+  /*
+    Shape only. The stack is `.back-to-top`'s, and `.back-to-top` does not
+    change size at this breakpoint — it changes at 640. Carrying the position
+    here instead produced a 2px gap at 641-767, where the sibling is still the
+    full 44px at bottom:24px while this block assumed its compact 40px at 18px,
+    and left the two controls unaligned (right:16px here, right:20px there).
+  */
   .website-feedback-fab__tab {
     writing-mode: horizontal-tb;
     text-orientation: mixed;
@@ -376,6 +407,15 @@
     min-height: 44px;
     padding: 0.65rem 0.95rem;
     font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 640px) {
+  /* Position: mirrors BackToTop.css at its own breakpoint, so the 12px gap and
+     the right edge hold at every width and neither control can drift. */
+  .website-feedback-fab {
+    right: 16px;
+    bottom: calc(18px + 40px + 12px);
   }
 }
 
