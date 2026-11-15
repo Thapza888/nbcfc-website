@@ -464,13 +464,13 @@ export default function Resources() {
 
             {/* Discussion Guide — Legacy Sunday · A House For The Next Generation
                 Standalone: not a Faith, Money, Legacy entry, so no guide number.
-                Vision 2027 · released 15 Nov 2026 */}
+                released 15 Nov 2026 */}
             {(activeFilter === 'All' || activeFilter === 'Sermon Notes') && (
             <ScheduledCard
               releaseDate={new Date('2026-11-15T07:00:00+02:00')}
               pdfPath="/Legacy%20Sunday%20-%20Discussion%20Guide.pdf"
               title="Legacy Sunday"
-              description="Discussion guide, Acts 13:36. A house for the next generation — what we will leave behind, the three marks of a legacy mindset, and the 2027 vision for the East Rand Campus."
+              description="Discussion guide, Acts 13:36. A house for the next generation — what we will leave behind, and the three marks of a legacy mindset: life is short, eternity is long, Jesus is the only way."
               downloadLabel="Download discussion guide"
               thumbnail="/legacy-sunday-thumb.jpg"
               thumbPosition="center"

@@ -11,7 +11,7 @@ in one place and re-editing copy never breaks the layout.
 | `covenant-keys-out-of-debt.html` | Guide 02 — 10 Covenant Keys to Come Out of Debt. Same skeleton, adds `.epigraph` (sermon opening quote), `.strip` (testimony timeline), `.keys` (ten-key ledger), `.tac` (five tactics), `.decree`. |
 | `architecture-of-favor.html` | Guide 11 — The Architecture of Favor. Cover + three teaching pages + Talk/Prayer. |
 | `wisdom-that-leads-to-wealth.html` | Guide 12 — Wisdom That Leads to Wealth. Part I, then the sermon's five principles split 01 on page 2 and 02–04 on page 3, 05 + practical + Talk + Prayer on page 4. Adds no new components: `.epigraph`, `.block`, `.pull`, `.panel`, `.keys`, `.act`, `.q`, `.prayer`. |
-| `legacy-sunday.html` | **Standalone** — Legacy Sunday · A House For The Next Generation. Not a Faith, Money, Legacy entry: no cover number, and the pill names the occasion. Part I and the two generations on page 2, the three marks of a legacy mindset on page 3, the 2027 Vision then practical / Talk / Prayer on page 4. Adds no new components. |
+| `legacy-sunday.html` | **Standalone** — Legacy Sunday · A House For The Next Generation. Not a Faith, Money, Legacy entry: no cover number, and the pill names the occasion. Part I and the two generations on page 2; marks 01–02 of the legacy mindset on page 3; mark 03 then practical / Talk / Prayer on page 4. Adds no new components. **Carries no 2027 material** — see Withheld content, below. |
 | `build.sh` | Renders the HTML to A4 PDF via headless Chrome. |
 | `series-card-image.html` | The resources-card image (1920x1080). |
 | `build-card.sh` | Renders that HTML to PNG, downsampled from a 2x render. |
@@ -150,9 +150,9 @@ pill. Three deltas from the numbered skeleton:
 - **No cover number.** `.cover__num` is deleted from the file — it had no consumer.
   Numbered guides still copy `biblical-framework-wealth.html`; this one is the model
   for a standalone.
-- **Cover pill** — `Legacy Sunday | Vision 2027`. The occasion takes the position the
-  series name holds in a numbered guide, and `.rh__series` reads `Legacy Sunday` on all
-  three content pages.
+- **Cover pill** — `Series | Legacy Sunday`. The occasion takes the position the series
+  name holds in a numbered guide, and `.rh__series` reads `Legacy Sunday` on all three
+  content pages.
 - **`.cover__title` is 33pt / `max-width: 170mm`**, not 35pt / 158mm. `THE NEXT
   GENERATION` is the longest title line in the set and would wrap inside the 158mm cap
   at 35pt. The 16mm cover gutters leave 178mm, so 170mm is the working ceiling.
@@ -161,6 +161,19 @@ The card image needed no delta: `.title` at the sibling's 106px measures 1300px 
 (x 310–1610) inside the 1390px safe band, and `.lock` measures 634px tall inside the
 1006px band. Check it before assuming — a longer title is the one thing that can push
 the lockup out of the crop.
+
+### Withheld content — the 2027 Vision
+
+`legacy-sunday.html` carries **no 2027 material**: no figures, no costs, no dates, and
+nothing that names the East Rand Campus. The campus launch is announced from the
+platform, and a guide that unlocks at 07:00 on a Sunday morning would put it in the
+congregation's hands before the service. The source sermon document contains all of it;
+it was removed on purpose, and the file header records why.
+
+The rule this generalises to: when a guide publishes ahead of the service it belongs to,
+read the source for anything being *announced* rather than *taught*. Numbers, dates and
+the names of unannounced things do not belong in print, however prominent they are in the
+sermon notes. Add the 2027 Vision back only once it has been announced from the platform.
 
 ### Checking a page actually fits
 
@@ -173,9 +186,8 @@ Measure it. `body.scrollHeight` minus the `.body` box height is the overflow in 
 and 0 is the only safe answer. At 10.6pt / 1.68 a body line is ~23.75px tall against a
 956px `.body`, so line count is the unit of currency.
 
-Measured headroom, `legacy-sunday.html`: page 2 +31px, page 3 +17px, page 4 +20px.
-Page 3 is the ceiling in this guide — three teaching sections on one A4 leaves nothing
-spare, so a copy addition there needs a matching cut.
+Measured headroom, `legacy-sunday.html`: page 2 +31px, page 3 +31px, page 4 +28px —
+even, with no page at the ceiling.
 
 ## Part labelling (guide 02 onward)
 
