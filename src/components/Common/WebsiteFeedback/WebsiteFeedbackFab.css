@@ -384,7 +384,14 @@
   tab order and out of the accessibility tree until it is actually on screen —
   an element that is `display: none` could not be revealed at all.
 */
-@media (max-width: 1023px) {
+/*
+  Tablet step. A bounded range rather than `max-width: 1023px`, so this block
+  and the <=767 pill block can never both apply. Overlapping them worked only
+  because the later block won on source order — the pill's own 44px min-height
+  beat this one's 104px with equal specificity, which is a trap for whoever
+  reorders these blocks next rather than a property of the rules.
+*/
+@media (min-width: 768px) and (max-width: 1023px) {
   .website-feedback-fab__tab {
     font-size: 0.65rem;
     min-height: 104px;
