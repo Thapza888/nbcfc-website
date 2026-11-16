@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NBCFC mobile drawer — concept 2</title>
+<style>
+@layer reset,base,layout,components,states;
+@layer reset{*,*::before,*::after{box-sizing:border-box}body,h1,h2,h3,p{margin:0}button,a{font:inherit}}
+@layer base{
+ :root{color-scheme:dark;--page:#090b0b;--drawer:#121414;--tile:#1b1f20;--tile-hover:#222829;--line:#2e3435;--ink:#f5f6f6;--muted:#aab3b3;--teal:#75b7b6;--teal-dark:#3a6f6f;--teal-border:#416e6e}
+ body{background:var(--page);color:var(--ink);font:500 14px/1.45 Inter,system-ui,-apple-system,sans-serif;padding:24px}
+ .small{font-size:11px;color:#889393;letter-spacing:.12em;text-transform:uppercase;font-weight:750}
+ .heading{font-size:30px;line-height:1.08;letter-spacing:-.04em;margin:7px 0 9px}
+ .lede{color:#a9b2b2;max-width:680px;margin-bottom:24px}
+ .icon{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+}
+@layer layout{
+ .wrap{max-width:980px;margin:auto;display:grid;grid-template-columns:390px minmax(300px,1fr);gap:36px;align-items:start}
+ .phone-label{display:flex;justify-content:space-between;color:#899292;font-size:11px;letter-spacing:.12em;margin:0 3px 10px;text-transform:uppercase}
+ .phone{width:100%;min-height:820px;border:1px solid #313738;border-radius:27px;overflow:hidden;background:#111414;box-shadow:0 24px 70px #0009}
+ .side{padding-top:54px}
+}
+@layer components{
+ .browserbar{height:42px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;background:#0c0e0f;border-bottom:1px solid #272c2d;color:#b7c0c0;font-size:11px}
+ .browserbar .dots{display:flex;gap:5px}.browserbar i{width:7px;height:7px;background:#4b5353;border-radius:50%}
+ .site-underlay{height:66px;background:linear-gradient(110deg,#101718,#1e2929 50%,#121516);display:flex;align-items:center;justify-content:space-between;padding:0 16px;color:#cbd2d2;font-weight:750}
+ .site-logo{display:flex;align-items:center;gap:9px}.flame{width:29px;height:34px;border:1px solid #3a6666;border-radius:50%;display:grid;place-items:center;color:#a9d5d3;font-size:17px}
+ .menu-trigger{padding:7px 11px;border:1px solid #3b6262;border-radius:11px;background:#163333;color:#aed4d3;font-size:12px;font-weight:800}
+ .drawer{min-height:712px;background:var(--drawer);padding:0 15px 22px}
+ .drawer-head{height:62px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line)}
+ .drawer-title{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#c5cccc}
+ .close{width:40px;height:40px;border:1px solid #363b3c;border-radius:12px;background:#202425;color:#f2f4f4;display:grid;place-items:center;cursor:pointer}
+ .section-label{display:flex;align-items:center;justify-content:space-between;margin:17px 1px 10px;color:#899393;font-size:10px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+ .section-label::after{content:"";height:1px;background:#343a3a;flex:1;margin-left:12px}
+ .tile-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .nav-tile{min-height:64px;display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--tile);border:1px solid #303637;border-radius:13px;color:var(--ink);text-align:left;cursor:pointer;transition:background-color .18s,border-color .18s,transform .18s}
+ .nav-tile:last-child:nth-child(odd){grid-column:1/-1}
+ .nav-tile:hover{background:var(--tile-hover);border-color:#506161}
+ .nav-tile:active{transform:scale(.985)}
+ .nav-tile[aria-expanded="true"]{background:#1b2929;border-color:#598989}
+ .tile-icon{width:38px;height:38px;border-radius:11px;background:#252a2b;color:#aab9b9;display:grid;place-items:center;flex:none;transition:background .18s,color .18s}
+ .nav-tile[aria-expanded="true"] .tile-icon{background:#315d5d;color:#fff}
+ .tile-icon .icon{width:19px;height:19px}
+ .tile-name{font-size:13px;font-weight:760;line-height:1.15;letter-spacing:-.01em}
+ .tile-chevron{width:15px;height:15px;color:#7f8b8b;margin-left:auto;flex:none;transition:transform .18s}
+ .nav-tile[aria-expanded="true"] .tile-chevron{transform:rotate(180deg);color:#a7d0ce}
+ .submenu{display:none;margin-top:10px;padding:12px;background:#181c1d;border:1px solid #303738;border-radius:15px}
+ .submenu.open{display:block}
+ .submenu-head{font-size:10px;color:#83b8b7;font-weight:800;letter-spacing:.13em;text-transform:uppercase;margin:0 0 7px 3px}
+ .sub-link{min-height:42px;display:flex;align-items:center;gap:12px;padding:0 5px;color:#d5dada;text-decoration:none;border-bottom:1px solid #292e2f;font-size:13px}
+ .sub-link:last-child{border-bottom:0}
+ .sub-link .icon{width:17px;height:17px;color:#8eafae}
+ .sub-link:hover,.sub-link.active{color:#fff}
+ .sub-link.active .icon{color:#9fd0cf}
+ .actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:16px}
+ .action{height:50px;border-radius:13px;display:flex;justify-content:center;align-items:center;gap:8px;text-decoration:none;font-size:12px;font-weight:850;white-space:nowrap}
+ .action .icon{width:17px;height:17px}
+ .visit{border:1px solid #4a7474;color:#acd2d1;background:transparent}
+ .give{background:#3a7777;color:#fff;box-shadow:0 7px 18px #23545444}
+ .utility{border-top:1px solid #2b3031;margin-top:16px;padding-top:14px;display:flex;flex-wrap:wrap;gap:7px}
+ .utility a{height:34px;padding:0 10px;border:1px solid #303536;border-radius:10px;display:flex;align-items:center;gap:7px;color:#b9c0c0;text-decoration:none;font-size:11px;font-weight:650;background:#191c1d}
+ .utility .icon{width:14px;height:14px;color:#95a4a4}
+ .contact{border-top:1px solid #2b3031;margin-top:16px;padding-top:13px}
+ .contact h3{font-size:10px;letter-spacing:.13em;text-transform:uppercase;color:#77b6b5;margin-bottom:7px}
+ .contact p{font-size:11px;color:#aeb6b6;margin:4px 0}
+ .note-card{padding:19px;border:1px solid #333a3b;border-radius:17px;background:linear-gradient(140deg,#171c1d,#111414)}
+ .note-card h2{font-size:18px;line-height:1.2;margin:7px 0 9px}
+ .note-card p{font-size:13px;color:#acb6b6;margin-bottom:14px}
+ .principles{list-style:none;padding:0;display:grid;gap:8px}
+ .principles li{display:flex;gap:9px;align-items:flex-start;color:#d4dada;font-size:12px}
+ .check{color:#88c0bf;font-weight:900}
+ .principles strong{color:#f4f6f6}
+ .smallprint{margin-top:14px;color:#849090;font-size:11px;line-height:1.45}
+}
+@layer states{
+ button:focus-visible,a:focus-visible{outline:2px solid #a5d5d3;outline-offset:3px}
+ @media(max-width:760px){body{padding:14px}.wrap{display:block}.side{padding-top:20px}.phone{max-width:390px;margin:auto}}
+ @media(max-width:420px){body{padding:8px}.phone{border-radius:20px}.drawer{padding-inline:12px}.nav-tile{gap:8px;padding-inline:8px}.tile-icon{width:35px;height:35px}.tile-name{font-size:12px}.action{font-size:11px}}
+ @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+ <section>
+  <div class="phone-label"><span>Mobile drawer · Concept 2</span><span>375 px</span></div>
+  <div class="phone">
+   <div class="browserbar"><span class="dots"><i></i><i></i><i></i></span><span>nbcfc.co.za</span><span>9:41</span></div>
+   <div class="site-underlay"><span class="site-logo"><span class="flame" aria-hidden="true">✦</span>NBCFC</span><button class="menu-trigger">MENU</button></div>
+   <aside class="drawer" aria-label="Mobile navigation preview">
+    <div class="drawer-head"><span class="drawer-title">Explore</span><button class="close" aria-label="Close menu"><svg class="icon"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div>
+    <div class="section-label">Find your way</div>
+    <nav class="tile-grid" aria-label="Main menu">
+     <button class="nav-tile" data-key="about" aria-expanded="false"><span class="tile-icon"><svg class="icon"><circle cx="12" cy="12" r="9"/><path d="M9.7 9a2.5 2.5 0 1 1 4.4 1.7c-1.2 1-2.1 1.3-2.1 3M12 17.2h.01"/></svg></span><span class="tile-name">About</span><svg class="tile-chevron icon"><path d="m7 10 5 5 5-5"/></svg></button>
+     <button class="nav-tile" data-key="nextgen" aria-expanded="false"><span class="tile-icon"><svg class="icon"><circle cx="9" cy="8" r="3"/><path d="M3 19c.4-3 2.4-5 6-5 3.5 0 5.5 2 6 5M16 5.5a3 3 0 0 1 0 5.7M18 14c1.8.7 2.8 2.3 3 5"/></svg></span><span class="tile-name">Next Gen</span><svg class="tile-chevron icon"><path d="m7 10 5 5 5-5"/></svg></button>
+     <button class="nav-tile" data-key="steps" aria-expanded="true"><span class="tile-icon"><svg class="icon"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="tile-name">Next Steps</span><svg class="tile-chevron icon"><path d="m7 10 5 5 5-5"/></svg></button>
+     <button class="nav-tile" data-key="watch" aria-expanded="false"><span class="tile-icon"><svg class="icon"><circle cx="12" cy="12" r="9"/><path d="m10 8 6 4-6 4z"/></svg></span><span class="tile-name">Watch &amp; Listen</span><svg class="tile-chevron icon"><path d="m7 10 5 5 5-5"/></svg></button>
+     <button class="nav-tile" data-key="ministries" aria-expanded="false"><span class="tile-icon"><svg class="icon"><path d="M20.8 8.8c0 5.1-8.8 11-8.8 11s-8.8-5.9-8.8-11a4.8 4.8 0 0 1 8.8-2.5 4.8 4.8 0 0 1 8.8 2.5Z"/></svg></span><span class="tile-name">Ministries</span><svg class="tile-chevron icon"><path d="m7 10 5 5 5-5"/></svg></button>
+    </nav>
+    <div class="submenu open" id="submenu">
+     <div class="submenu-head" id="submenu-title">Next Steps</div>
+     <div id="submenu-links">
+      <a class="sub-link active" href="#"><svg class="icon"><path d="M12 21s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12Z"/><circle cx="12" cy="9" r="2"/></svg>Plan Your Visit</a>
+      <a class="sub-link" href="#"><svg class="icon"><path d="M12 3a9 9 0 1 0 9 9M12 7v5l4 2"/></svg>New Believers</a>
+      <a class="sub-link" href="#"><svg class="icon"><path d="M4 17 18 3l3 3L7 20H4z"/></svg>Growth Track</a>
+      <a class="sub-link" href="#"><svg class="icon"><path d="M12 3v18M5 10a7 7 0 0 0 14 0"/></svg>Baptism</a>
+      <a class="sub-link" href="#"><svg class="icon"><circle cx="9" cy="8" r="3"/><path d="M3 19c.4-3 2.4-5 6-5 3.5 0 5.5 2 6 5"/></svg>Small Groups</a>
+     </div>
+    </div>
+    <div class="actions"><a class="action visit" href="#"><svg class="icon"><path d="M12 21s7-6.3 7-12a7 7 0 1 0-14 0c0 5.7 7 12 7 12Z"/><circle cx="12" cy="9" r="2"/></svg>Plan a Visit</a><a class="action give" href="#">Give Online</a></div>
+    <div class="utility"><a href="#"><svg class="icon"><path d="M21 11.5a8.5 8.5 0 0 1-9 8.5 9 9 0 0 1-4-.9L3 21l1.8-4.5A8.5 8.5 0 1 1 21 11.5Z"/></svg>Prayer Request</a><a href="#"><svg class="icon"><path d="M5 3h10l4 4v14H5zM15 3v5h5M8 12h8M8 16h6"/></svg>Privacy Policy</a><a href="#"><svg class="icon"><path d="M5 3h10l4 4v14H5zM15 3v5h5M8 12h8M8 16h6"/></svg>Kids Church Survey</a></div>
+    <div class="contact"><h3>Get in Touch</h3><p>⌖ &nbsp;5 Huckleberry Road, Freeway Park, Boksburg, 1459, South Africa</p><p style="color:#42bd85">◉ &nbsp;WHATSAPP &nbsp; +27 82 488 8582</p></div>
+   </aside>
+  </div>
+ </section>
+ <aside class="side">
+  <div class="small">New direction · mobile only</div>
+  <h1 class="heading">A menu that scans like a map.</h1>
+  <p class="lede">The old look was still a text list with icons added. This concept changes the shape: all five current sections become clear, tappable tiles. Choose a section to see its existing links underneath.</p>
+  <div class="note-card">
+   <div class="small">What changed</div>
+   <h2>Different layout. Same NBCFC navigation.</h2>
+   <p>Desktop navigation stays exactly as it is. Every mobile menu name, link, and action stays in the same group and order.</p>
+   <ul class="principles">
+    <li><span class="check">✓</span><span><strong>Five tiles visible together.</strong> Two columns make the menu easier to scan than five text rows.</span></li>
+    <li><span class="check">✓</span><span><strong>Words stay visible.</strong> Icons help people find a section; they never replace its name.</span></li>
+    <li><span class="check">✓</span><span><strong>One section opens at a time.</strong> Its links appear in one clear panel, below the tiles.</span></li>
+    <li><span class="check">✓</span><span><strong>Visit and Give remain easy to reach.</strong> Both stay side by side with 50px tap height.</span></li>
+    <li><span class="check">✓</span><span><strong>NBCFC look kept.</strong> Dark surfaces, teal highlight, current logo and familiar type.</span></li>
+   </ul>
+  </div>
+  <p class="smallprint">Preview only. The highlighted section opens on load to show the submenu state. Tap another tile to preview its links. No live site files changed.</p>
+ </aside>
+</main>
+<script>
+const menu={
+ about:[['Who We Are','About NBCFC'],['Our Pastors','Meet our leadership team'],['Our Story','The NBCFC journey'],['Statement of Faith','What we believe'],['Locations','Where to find us'],['New Building','Our building project'],['Contact Us','Get in touch']],
+ nextgen:[['NBCFC Kids',"Children’s ministry"],['418 Youth','Youth ministry']],
+ steps:[['Plan Your Visit','First time? Start here'],['New Believers','Welcome & next steps'],['Growth Track','Discover your purpose'],['Baptism','Water baptism'],['Small Groups','Community & fellowship']],
+ watch:[['Sermons','Watch & listen'],['Events','Upcoming events'],['Resources','Tools, guides & content']],
+ ministries:[['Bible Institute','Supernatural Bible Institute'],['NBCFC Cares','Care requests and support'],['NBCFC Worship','Our worship music']]
+};
+const titles={about:'About',nextgen:'Next Gen',steps:'Next Steps',watch:'Watch & Listen',ministries:'Ministries'};
+const links={about:['/about','/about/pastors','/about/story','/statement-of-faith','/locations','/new-building-project','/contact'],nextgen:['/kids','/youth'],steps:['/visit','/new-believers','/growth-track','/baptism','/small-groups'],watch:['/sermons','/events','/resources'],ministries:['/supernatural-bible-institute','/nbcfc-cares','/worship']};
+document.querySelectorAll('.nav-tile').forEach(btn=>btn.addEventListener('click',()=>{
+ const key=btn.dataset.key;
+ document.querySelectorAll('.nav-tile').forEach(x=>x.setAttribute('aria-expanded',String(x===btn)));
+ document.getElementById('submenu-title').textContent=titles[key];
+ document.getElementById('submenu-links').innerHTML=menu[key].map((x,i)=>`<a class="sub-link" href="${links[key][i]}"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M9 12h6"/></svg>${x[0]}</a>`).join('');
+ document.getElementById('submenu').classList.add('open');
+}));
+</script>
+</body></html>
