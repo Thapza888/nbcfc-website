@@ -168,6 +168,7 @@ export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [mobileSection, setMobileSection] = useState(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('All');
@@ -214,7 +215,7 @@ export default function Header() {
         panel.querySelectorAll(
           'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
         )
-      );
+      ).filter((element) => element.getClientRects().length > 0);
 
     const focusTimer = setTimeout(() => drawerCloseRef.current?.focus(), 60);
 
@@ -258,7 +259,7 @@ export default function Header() {
   useEffect(() => {
     const handler = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') { e.preventDefault(); setSearchOpen(true); }
-      if (e.key === 'Escape') { setSearchOpen(false); setMobileOpen(false); setActiveDropdown(null); }
+      if (e.key === 'Escape') { setSearchOpen(false); setMobileOpen(false); setMobileSection(null); setActiveDropdown(null); }
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
@@ -273,9 +274,14 @@ export default function Header() {
     setActiveDropdown((prev) => (prev === key ? null : key));
   }, []);
 
-  const toggleMobileNav = useCallback(() => {
-    setMobileOpen((prev) => !prev);
+  const openMobileNav = useCallback(() => {
+    setMobileOpen(true);
     setActiveDropdown(null);
+  }, []);
+
+  const closeMobileNav = useCallback(() => {
+    setMobileOpen(false);
+    setMobileSection(null);
   }, []);
 
   const handleNavTriggerKeyDown = useCallback((e, label) => {
@@ -341,7 +347,7 @@ export default function Header() {
             <button
               type="button"
               className="header__hamburger"
-              onClick={toggleMobileNav}
+              onClick={mobileOpen ? closeMobileNav : openMobileNav}
               aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileOpen}
               aria-controls="mobile-navigation-drawer"
@@ -686,7 +692,7 @@ export default function Header() {
       {/* ══════════════ MOBILE DRAWER ══════════════ */}
       {mobileOpen && (
         <>
-          <div className={`drawer-overlay${seasonalHome ? ' drawer-overlay--seasonal' : ''}`} onClick={() => setMobileOpen(false)} aria-hidden="true" />
+          <div className={`drawer-overlay${seasonalHome ? ' drawer-overlay--seasonal' : ''}`} onClick={closeMobileNav} aria-hidden="true" />
           <aside
             id="mobile-navigation-drawer"
             className={`drawer${seasonalHome ? ' drawer--seasonal' : ''}`}
@@ -702,7 +708,7 @@ export default function Header() {
               <Link
                 href="/"
                 className="drawer__brand"
-                onClick={() => setMobileOpen(false)}
+                onClick={closeMobileNav}
                 aria-label="NBCFC Home"
               >
                 <span className="drawer__brand-orbit" aria-hidden="true">
@@ -722,32 +728,71 @@ export default function Header() {
                 />
                 <span className="drawer__brand-flame" aria-hidden="true" />
               </Link>
-              <button ref={drawerCloseRef} className="drawer__close" onClick={() => setMobileOpen(false)} aria-label="Close menu">
+              <button ref={drawerCloseRef} type="button" className="drawer__close" onClick={closeMobileNav} aria-label="Close menu">
                 <X className="drawer__close-icon" aria-hidden="true" />
               </button>
               <div className="drawer__head-rule" aria-hidden="true" />
             </div>
 
             {/* Scrollable nav */}
-            <nav className="drawer__nav">
-              {NAV_ITEMS.map((item, idx) => (
-                <DrawerSection key={item.label} item={item} idx={idx} onClose={() => setMobileOpen(false)} isActive={isActive} />
-              ))}
+            <nav className="drawer__nav" aria-label="Mobile navigation">
+              <p className="drawer__section-label">Find your way</p>
+              <div className="drawer__tile-grid">
+                {NAV_ITEMS.map((item) => (
+                  <DrawerSection
+                    key={item.label}
+                    item={item}
+                    open={mobileSection === item.label}
+                    onToggle={() => setMobileSection((current) => current === item.label ? null : item.label)}
+                    isActive={isActive}
+                  />
+                ))}
+              </div>
+
+              <div
+                id="drawer-section-links"
+                className="drawer__submenu-panel"
+                role="region"
+                aria-labelledby="drawer-section-heading"
+                hidden={!mobileSection}
+              >
+                <h3 id="drawer-section-heading" className="drawer__submenu-heading">
+                  {mobileSection || 'Navigation links'}
+                </h3>
+                {mobileSection && NAV_ITEMS.find((item) => item.label === mobileSection)?.dropdown?.map((sub) => {
+                  const Icon = sub.icon;
+                  const active = pathname === sub.href;
+                  return (
+                    <a
+                      key={sub.href}
+                      href={sub.href}
+                      className={`drawer__sub-link${active ? ' is-active' : ''}`}
+                      onClick={closeMobileNav}
+                      aria-current={active ? 'page' : undefined}
+                    >
+                      <Icon className="drawer__sub-icon" aria-hidden="true" />
+                      <span>{sub.label}</span>
+                    </a>
+                  );
+                })}
+              </div>
 
               {/* Primary drawer CTAs — visit first, then give */}
-              <a href="/visit" className="drawer__visit" onClick={() => setMobileOpen(false)}>
-                <MapPin size={16} aria-hidden="true" /> Plan a Visit
-              </a>
+              <div className="drawer__actions">
+                <a href="/visit" className="drawer__visit" onClick={closeMobileNav}>
+                  <MapPin size={16} aria-hidden="true" /> Plan a Visit
+                </a>
 
-              <a href="/giving" className="drawer__give" onClick={() => setMobileOpen(false)}>
-                Give Online
-              </a>
+                <a href="/giving" className="drawer__give" onClick={closeMobileNav}>
+                  Give Online
+                </a>
+              </div>
 
               {/* Extras */}
               <div className="drawer__extras">
-                <a href="/nbcfc-cares" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><MessageCircle size={15} /> Prayer Request</a>
-                <a href="/privacy-policy" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><FileText size={15} /> Privacy Policy</a>
-                <a href="/kids-church-survey" className="drawer__extra-link" onClick={() => setMobileOpen(false)}><FileText size={15} /> Kids Church Survey</a>
+                <a href="/nbcfc-cares" className="drawer__extra-link" onClick={closeMobileNav}><MessageCircle size={15} aria-hidden="true" /> Prayer Request</a>
+                <a href="/privacy-policy" className="drawer__extra-link" onClick={closeMobileNav}><FileText size={15} aria-hidden="true" /> Privacy Policy</a>
+                <a href="/kids-church-survey" className="drawer__extra-link" onClick={closeMobileNav}><FileText size={15} aria-hidden="true" /> Kids Church Survey</a>
               </div>
 
               {/* Contact & Socials Section */}
@@ -759,6 +804,7 @@ export default function Header() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="drawer__contact-item"
+                    onClick={closeMobileNav}
                   >
                     <MapPin className="drawer__contact-icon" size={16} />
                     <span className="drawer__contact-text">
@@ -771,6 +817,7 @@ export default function Header() {
                     rel="noopener noreferrer"
                     className="drawer__contact-item drawer__contact-item--whatsapp"
                     aria-label={`Chat with NBCFC on WhatsApp at ${DRAWER_WHATSAPP_DISPLAY}`}
+                    onClick={closeMobileNav}
                   >
                     <WhatsAppIcon size={16} className="drawer__contact-icon drawer__contact-icon--whatsapp" />
                     <span className="drawer__contact-text">
@@ -778,7 +825,7 @@ export default function Header() {
                       {DRAWER_WHATSAPP_DISPLAY}
                     </span>
                   </a>
-                  <a href="mailto:admin@nbcfc.org.za" className="drawer__contact-item">
+                  <a href="mailto:admin@nbcfc.org.za" className="drawer__contact-item" onClick={closeMobileNav}>
                     <Mail className="drawer__contact-icon" size={16} />
                     <span className="drawer__contact-text">admin@nbcfc.org.za</span>
                   </a>
@@ -792,6 +839,7 @@ export default function Header() {
                     rel="noopener noreferrer"
                     className="drawer__social-link"
                     aria-label="Facebook"
+                    onClick={closeMobileNav}
                   >
                     <Facebook size={18} />
                   </a>
@@ -801,6 +849,7 @@ export default function Header() {
                     rel="noopener noreferrer"
                     className="drawer__social-link"
                     aria-label="Instagram"
+                    onClick={closeMobileNav}
                   >
                     <Instagram size={18} />
                   </a>
@@ -810,6 +859,7 @@ export default function Header() {
                     rel="noopener noreferrer"
                     className="drawer__social-link"
                     aria-label="YouTube"
+                    onClick={closeMobileNav}
                   >
                     <Youtube size={18} />
                   </a>
@@ -828,101 +878,31 @@ export default function Header() {
   );
 }
 
-/* ─── Drawer accordion section ─── */
-function DrawerSection({ item, idx, onClose, isActive }) {
-  const [open, setOpen] = useState(false);
-  const [showAllLinks, setShowAllLinks] = useState(false);
-  const sectionId = `drawer-section-${item.label.toLowerCase().replace(/\s+/g, '-')}`;
-  const isLargeMenu = item.label === 'Get Connected';
-  const menuOnly = item.menuOnly || !item.href || item.href === '#';
-  const linkIsActive = typeof isActive === 'function' && isActive(item.href);
-  const sectionIsActive =
-    linkIsActive ||
-    (Array.isArray(item.dropdown) && item.dropdown.some((sub) => typeof isActive === 'function' && isActive(sub.href)));
-
-  const handleTriggerKeyDown = (e) => {
-    if (e.key === 'Enter' || e.key === ' ') {
-      e.preventDefault();
-      setOpen((prev) => !prev);
-      if (!open) setShowAllLinks(false);
-    }
-  };
-
-  if (!item.dropdown) {
-    return (
-      <a
-        href={item.href}
-        className={`drawer__link drawer__link--top${linkIsActive ? ' is-active' : ''}`}
-        onClick={onClose}
-        aria-current={linkIsActive ? 'page' : undefined}
-        style={{ animationDelay: `${idx * 0.05}s` }}
-      >
-        {item.label}
-        <ArrowRight className="drawer__link-arrow" aria-hidden="true" />
-      </a>
-    );
-  }
+/* ─── Mobile drawer section tile ─── */
+function DrawerSection({ item, open, onToggle, isActive }) {
+  const sectionIsActive = Array.isArray(item.dropdown)
+    && item.dropdown.some((sub) => typeof isActive === 'function' && isActive(sub.href));
+  const TileIcon = item.label === 'About'
+    ? Info
+    : item.label === 'Next Gen'
+      ? Users
+      : item.label === 'Next Steps'
+        ? Shield
+        : item.label === 'Watch & Listen'
+          ? PlayCircle
+          : Building2;
 
   return (
-    <div className="drawer__section" style={{ animationDelay: `${idx * 0.05}s` }}>
-      <button
-        type="button"
-        className={`drawer__section-trigger${sectionIsActive ? ' is-active' : ''}`}
-        onClick={() => {
-          setOpen((prev) => !prev);
-          if (open) setShowAllLinks(false);
-        }}
-        onKeyDown={handleTriggerKeyDown}
-        aria-expanded={open}
-        aria-controls={sectionId}
-        aria-label={menuOnly ? `${item.label} menu` : undefined}
-      >
-        {item.label}
-        <ChevronDown className={`drawer__section-chevron ${open ? 'drawer__section-chevron--open' : ''}`} aria-hidden="true" />
-      </button>
-
-      {open && isLargeMenu && !showAllLinks && (
-        <div className="drawer__section-preview">
-          <p className="drawer__section-preview-text">
-            {item.dropdown.length} ways to connect — sermons, groups, events, and more.
-          </p>
-          <button
-            type="button"
-            className="drawer__view-all-btn"
-            onClick={() => setShowAllLinks(true)}
-            aria-expanded={showAllLinks}
-            aria-controls={sectionId}
-          >
-            View all
-            <ArrowRight className="drawer__view-all-icon" aria-hidden="true" />
-          </button>
-        </div>
-      )}
-
-      {open && (!isLargeMenu || showAllLinks) && (
-        <div
-          id={sectionId}
-          className={`drawer__section-items ${isLargeMenu ? 'drawer__section-items--scrollable' : ''}`}
-          role="region"
-          aria-label={`${item.label} links`}
-        >
-          {item.dropdown.map((sub) => {
-            const Icon = sub.icon;
-            return (
-              <a
-                key={sub.href}
-                href={sub.href}
-                className={`drawer__sub-link${typeof isActive === 'function' && isActive(sub.href) ? ' is-active' : ''}`}
-                onClick={onClose}
-                aria-current={typeof isActive === 'function' && isActive(sub.href) ? 'page' : undefined}
-              >
-                <Icon className="drawer__sub-icon" aria-hidden="true" />
-                {sub.label}
-              </a>
-            );
-          })}
-        </div>
-      )}
-    </div>
+    <button
+      type="button"
+      className={`drawer__tile${open ? ' is-open' : ''}${sectionIsActive ? ' is-current' : ''}`}
+      onClick={onToggle}
+      aria-expanded={open}
+      aria-controls="drawer-section-links"
+    >
+      <span className="drawer__tile-icon"><TileIcon aria-hidden="true" /></span>
+      <span className="drawer__tile-label">{item.label}</span>
+      <ChevronDown className="drawer__tile-chevron" aria-hidden="true" />
+    </button>
   );
 }

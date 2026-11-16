@@ -124,6 +124,14 @@ html, body {
   overflow-x: hidden;
 }
 
+/* Preserve horizontal clipping without creating a sticky-header scroll container. */
+@media (min-width: 1024px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
+}
+
 /* Anchor targets land below the sticky header — Lenis handles smooth motion */
 section[id],
 div[id],
