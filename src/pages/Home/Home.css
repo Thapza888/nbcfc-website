@@ -1637,11 +1637,29 @@ html.dark .home-series-row .overflowing-love .series-card__image-wrapper,
   box-shadow: -6px 0 28px rgba(110, 43, 43, 0.3);
 }
 
-/* The ring sits 2px off the fill, over the paper: ink on page is 6.63:1. */
-.seasonal-scope.seasonal-scope ~ .website-feedback-fab .website-feedback-fab__tab:focus-visible {
-  outline: 2px solid var(--seasonal-focus);
-  outline-offset: 2px;
-}
+/*
+  No focus ring is authored here, and that is deliberate.
+
+  The block above already sets `box-shadow` on this element at (0,4,0), which
+  outranks the component's own focus rule at (0,2,0). So a ring declared here
+  does not sit alongside the component's indicator — it REPLACES it, because
+  the inner channel of that indicator is a `box-shadow` and this selector wins
+  the property outright.
+
+  What was here measured 6.63:1 against the paper, which is true and is why it
+  was written. But the ring is drawn 2px outside the control, and this control
+  is a fixed overlay in the bottom-right corner — so the surface behind it is
+  not always the paper. Over `--seasonal-oxblood` (#8a3a3a), which is both the
+  pill's seasonal fill and a full-bleed band on this page, the same colour
+  measures 1.34:1, and over `--seasonal-oxblood-deep` (#722f2f) it measures
+  1.06:1. Where the fill and the band behind it are the same colour there is no
+  boundary left either. One authored colour cannot answer that, which is the
+  finding that produced the component's two-channel ring in the first place.
+
+  Deleting this rule lets the component's own ring apply, whose outer channel
+  is the browser's adaptive `outline: auto` — the only thing that can answer a
+  background the stylesheet does not know. Do not re-add a ring here.
+*/
 
 .seasonal-scope.seasonal-scope ~ .back-to-top {
   background: var(--seasonal-oxblood);
