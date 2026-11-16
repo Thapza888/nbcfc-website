@@ -17,6 +17,38 @@
 
 export const sermons = [
   {
+    id: 'f0lKMRyQjUs',
+    title: 'Revival Night | NBCFC',
+    speaker: 'NBCFC',
+    date: '2026-11-15',
+    duration: '2:30:45',
+    videoUrl: 'https://www.youtube.com/watch?v=f0lKMRyQjUs',
+  },
+  {
+    id: 'S_yIRERjesA',
+    title: 'Legacy Sunday | Pastor Nicky Van Der Westhuizen',
+    speaker: 'Pastor Nicky Van Der Westhuizen',
+    date: '2026-11-15',
+    duration: '1:02:45',
+    videoUrl: 'https://www.youtube.com/watch?v=S_yIRERjesA',
+  },
+  {
+    id: 'jlowhT91zlI',
+    title: 'Is it Christlike to be poor? | Pastor Nicky Van Der Westhuizen',
+    speaker: 'Pastor Nicky Van Der Westhuizen',
+    date: '2026-11-10',
+    duration: '1:02:55',
+    videoUrl: 'https://www.youtube.com/watch?v=jlowhT91zlI',
+  },
+  {
+    id: 'XL6zCKX9LF4',
+    title: 'Three spirits that control money | Pastor Nicky Van Der Westhuizen',
+    speaker: 'Pastor Nicky Van Der Westhuizen',
+    date: '2026-11-08',
+    duration: '56:36',
+    videoUrl: 'https://www.youtube.com/watch?v=XL6zCKX9LF4',
+  },
+  {
     id: 'nf6W6D6OoAM',
     title: 'Sunday Celebration | NBCFC',
     speaker: 'NBCFC',
