@@ -1027,8 +1027,9 @@ export const october2026Calendar = [
 //     the October messages, not from the calendar month.
 //   - Whether 15 Nov closes the series is not recorded on the board, so no part
 //     is marked as final here. Confirm with the church before advertising an end.
-//   - Small Group Freedom Night runs on three separate Tuesdays (3, 10, 17 Nov), not one
-//     consecutive run, so it intentionally stays as three blocks.
+//   - Small Group Freedom Night ran on three separate Tuesdays (3, 10, 17 Nov).
+//     The 17 Nov block was removed from the public strip on 16 Nov at Thapza's
+//     instruction; 3 and 10 Nov are already past.
 //   - Times are listed only where the board states them. Nothing is inferred.
 //   - All Leaders Meeting (7 Nov), Staff Christmas Party (19 Nov), Dream Team
 //     Party (28 Nov) and APN & Ps Lil 31st Anniversary (25 Nov) are on the board
@@ -1040,7 +1041,6 @@ export const november2026Calendar = [
   { date: '2026-11-08', title: 'Life.Money.Legacy Part 4', subtitle: 'Sermon Series' },
   { date: '2026-11-10', title: 'Small Group Freedom Night', times: ['7:00 PM'] },
   { date: '2026-11-15', title: 'Life.Money.Legacy Part 5', subtitle: 'Sermon Series' },
-  { date: '2026-11-17', title: 'Small Group Freedom Night', times: ['7:00 PM'] },
   { date: '2026-11-22', title: 'Baptism Sunday' },
   { date: '2026-11-23', title: 'Small Groups Closing' },
   { date: '2026-11-29', title: '"HE WILL BE CALLED" Series Starts', subtitle: 'New Series' },
