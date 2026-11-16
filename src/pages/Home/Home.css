@@ -1677,9 +1677,21 @@ html.dark .home-series-row .overflowing-love .series-card__image-wrapper,
   box-shadow: 0 10px 20px rgba(110, 43, 43, 0.24);
 }
 
-.seasonal-scope.seasonal-scope ~ .back-to-top:focus-visible {
-  outline: 2px solid var(--seasonal-focus);
-  outline-offset: 3px;
-}
+/*
+  No focus ring is authored here either, for the reason given on the resources
+  tab above. This control's own ring is also two-channel — adaptive `outline:
+  auto` outside, the brand colour inside — and this rule overrode the outer
+  channel with a fixed `#6e2b2b`, which measures 1.34:1 on --seasonal-oxblood
+  and 1.06:1 on --seasonal-oxblood-deep. On a full-bleed oxblood band the
+  control is drawn on top of its own fill colour, so there was no boundary to
+  see at all.
+
+  Deleting it restores `outline: 2px auto`, which the browser derives from the
+  surface underneath. Note the inner brand channel stays suppressed on the
+  seasonal home — `.seasonal-scope.seasonal-scope ~ .back-to-top` sets
+  `box-shadow` at (0,3,0) and wins it even during focus. That is acceptable
+  here and only here: the outer adaptive channel is the one that answers an
+  unknown background, and it is not suppressed.
+*/
 
 /* §11 end. */
