@@ -92,15 +92,28 @@ const MinistryCard = memo(function MinistryCard({ ministry, index }) {
     <Link
       key={`${ministry.id}-${index}`}
       href={ministry.href || "#"}
+      /*
+        No `aria-label` here on purpose. The link is named by the text it
+        displays, so the accessible name and the visible text are the same
+        string by construction and cannot drift apart when the copy changes.
+
+        An explicit label was tried first and failed SC 2.5.3 twice: it dropped
+        the category entirely, and once that was added the em dashes between
+        the parts meant the name no longer contained the visible text as a
+        contiguous run. Deriving the name from the content removes the whole
+        class of bug rather than tuning it.
+
+        The photo below is decorative — the heading beside it already names the
+        ministry — so its alt is empty and it contributes nothing to the name.
+      */
       className={`ministry-card ministry-card--${ministry.id} ministry-card--with-image`}
-      aria-label={`${ministry.title} — ${ministry.description}`}
     >
       <div className="ministry-content">
         {ministry.imageUrl && (
           <div className="ministry-image-wrapper">
             <Image
               src={ministry.imageUrl}
-              alt={ministry.title}
+              alt=""
               className="ministry-image"
               fill
               sizes="(max-width: 767px) 80vw, 260px"
