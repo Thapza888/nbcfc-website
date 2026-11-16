@@ -3,15 +3,10 @@
 import React, { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { motion } from 'framer-motion';
 import './NextSteps.css';
 
-/* Same hero transition as Our Story: fade up, 0.9s, 0.2s delay, easeOut */
-const heroContentTransition = {
-  initial: { opacity: 0, y: 50 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.9, delay: 0.2, ease: 'easeOut' },
-};
+/* Growth Track hero: silent, decorative background loop. */
+const GROWTH_HERO_VIDEO_SRC = '/videos/growth-track-hero.mp4';
 
 /* Section separator – small Growth Track logo image between sections */
 const LOGO_DIVIDER_IMAGE = 'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/3eea8eed-e944-462e-9ebd-ee589bbd7b7d/c65bacd5-13be-4869-82b3-11c6de1dc396.png?content-type=image%2Fpng';
@@ -38,7 +33,82 @@ const NextStepsComponent = () => {
   const [isPastHero, setIsPastHero] = useState(false);
   const [openFaq, setOpenFaq] = useState(null);
   const [activeDetailStep, setActiveDetailStep] = useState(0);
-  const heroRef = useRef(null);
+  const [growthHeroVideoEnabled, setGrowthHeroVideoEnabled] = useState(false);
+  const heroVideoRef = useRef(null);
+  const heroLcpObservedRef = useRef(false);
+
+  // The poster paints first. An eligible client attaches the video only after
+  // the largest contentful paint and a genuine idle opportunity; if either
+  // moment cannot be observed, the hero stays on the poster.
+  useEffect(() => {
+    const motionPreference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const connection = navigator.connection;
+
+    if (motionPreference.matches || connection?.saveData) return undefined;
+
+    let idleId;
+    let frameId;
+    let cancelled = false;
+
+    const enableAfterIdle = () => {
+      if (cancelled) return;
+      const enable = () => {
+        if (cancelled || motionPreference.matches || navigator.connection?.saveData) return;
+        setGrowthHeroVideoEnabled(true);
+      };
+
+      if ('requestIdleCallback' in window) {
+        idleId = window.requestIdleCallback(enable);
+      } else {
+        frameId = window.requestAnimationFrame(enable);
+      }
+    };
+
+    let observer;
+    try {
+      observer = new PerformanceObserver((list) => {
+        if (list.getEntries().length === 0 || heroLcpObservedRef.current) return;
+        heroLcpObservedRef.current = true;
+        enableAfterIdle();
+      });
+      observer.observe({ type: 'largest-contentful-paint', buffered: true });
+    } catch {
+      // Without LCP observation there is no video request; the poster remains.
+    }
+
+    const stopVideoForPreference = () => {
+      if (motionPreference.matches || navigator.connection?.saveData) {
+        cancelled = true;
+        setGrowthHeroVideoEnabled(false);
+      }
+    };
+
+    motionPreference.addEventListener('change', stopVideoForPreference);
+    connection?.addEventListener?.('change', stopVideoForPreference);
+
+    return () => {
+      cancelled = true;
+      observer?.disconnect();
+      motionPreference.removeEventListener('change', stopVideoForPreference);
+      connection?.removeEventListener?.('change', stopVideoForPreference);
+      if (idleId !== undefined && 'cancelIdleCallback' in window) {
+        window.cancelIdleCallback(idleId);
+      }
+      if (frameId !== undefined) window.cancelAnimationFrame(frameId);
+    };
+  }, []);
+
+  // Autoplay can still be refused; a decorative background must never leave a
+  // broken surface or an unhandled rejection behind.
+  useEffect(() => {
+    if (!growthHeroVideoEnabled || !heroVideoRef.current) return undefined;
+    const video = heroVideoRef.current;
+    const playAttempt = video.play();
+    if (playAttempt && typeof playAttempt.catch === 'function') {
+      playAttempt.catch(() => setGrowthHeroVideoEnabled(false));
+    }
+    return () => video.pause();
+  }, [growthHeroVideoEnabled]);
 
   // Growth Track: Step 1 = 1st Sunday, Step 2 = 2nd Sunday, Step 3 = 3rd Sunday of the month.
   // Computed once per render to avoid hydration mismatch and ensure consistent state.
@@ -157,35 +227,6 @@ const NextStepsComponent = () => {
     return () => observer.disconnect();
   }, []);
 
-  // Hero parallax — subtle vertical shift on the hero photo layer via translateY
-  useEffect(() => {
-    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (prefersReduced) return;
-
-    let rafId = null;
-
-    const handleScroll = () => {
-      if (rafId) return;
-      rafId = requestAnimationFrame(() => {
-        rafId = null;
-        if (!heroRef.current) return;
-        // Apply translateY to the hero section so the background shifts with depth
-        const scrolled = window.scrollY;
-        const heroHeight = heroRef.current.offsetHeight;
-        const heroTop = heroRef.current.offsetTop;
-        const progress = Math.min(Math.max((scrolled - heroTop) / heroHeight, 0), 1);
-        const shift = progress * 30; // 30px max shift
-        heroRef.current.style.setProperty('--hero-parallax', `${shift}px`);
-      });
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-      if (rafId) cancelAnimationFrame(rafId);
-    };
-  }, []);
-
   // Smooth scroll to timeline function
   const scrollToTimeline = () => {
     const timelineSection = document.querySelector('.timeline-section');
@@ -301,20 +342,32 @@ const NextStepsComponent = () => {
   return (
     <div className="next-steps-container">
       {/* ── Growth Track Hero ───────────────────────────── */}
-      <section ref={heroRef} className="next-steps-hero" aria-label="Growth Track">
-        {/* Base gradient + logo with glow & watermark */}
-        <div className="hero-background" role="img" aria-label="Growth Track logo" />
+      <section className="next-steps-hero" aria-label="Growth Track">
+        {/* Poster paints immediately; eligible clients get the silent loop after LCP. */}
+        <div className="hero-background" aria-hidden="true">
+          {growthHeroVideoEnabled && (
+            <video
+              ref={heroVideoRef}
+              className="hero-background__video"
+              aria-hidden="true"
+              tabIndex={-1}
+              autoPlay
+              muted
+              loop
+              playsInline
+              preload="none"
+              poster="/images/growth-track-hero-poster.jpg"
+              src={GROWTH_HERO_VIDEO_SRC}
+              onError={() => setGrowthHeroVideoEnabled(false)}
+            />
+          )}
+        </div>
 
         {/* Gold bottom accent bar */}
         <div className="hero-accent-bar" aria-hidden="true" />
 
         {/* Content glass panel */}
-        <motion.div
-          className="hero-content"
-          initial={heroContentTransition.initial}
-          animate={heroContentTransition.animate}
-          transition={heroContentTransition.transition}
-        >
+        <div className="hero-content">
           <h1 className="hero-tagline">Growth&nbsp;<span className="hero-tagline-nowrap">Track</span></h1>
           <p className="hero-subline">
             Three Sundays. One journey. Discover who you are, why you&rsquo;re here,
@@ -325,7 +378,7 @@ const NextStepsComponent = () => {
           <div className="hero-scroll-hint" aria-hidden="true">
             <div className="scroll-line" />
           </div>
-        </motion.div>
+        </div>
       </section>
 
       {/* Timeline-style section nav (Elevation Giving style) - desktop */}

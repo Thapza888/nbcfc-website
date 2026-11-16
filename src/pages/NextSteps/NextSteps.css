@@ -438,7 +438,7 @@
   pointer-events: none;
 }
 
-/* Subtle animated shimmer streak – brand accent */
+/* Static brand-accent streak; the hero contains no motion. */
 .next-steps-hero::after {
   content: '';
   position: absolute;
@@ -452,29 +452,7 @@
       transparent 70%);
   z-index: 2;
   pointer-events: none;
-  animation: heroShimmer 8s ease-in-out infinite;
-}
-
-@keyframes heroShimmer {
-  0% {
-    transform: translateX(0);
-    opacity: 0;
-  }
-
-  10% {
-    transform: translateX(75%);
-    opacity: 1;
-  }
-
-  60% {
-    transform: translateX(450%);
-    opacity: 0.5;
-  }
-
-  100% {
-    transform: translateX(450%);
-    opacity: 0;
-  }
+  animation: none !important;
 }
 
 /* Gold bottom accent bar */
@@ -492,25 +470,13 @@
       rgba(224, 184, 76, 0.4) 80%,
       transparent 100%);
   pointer-events: none;
-  animation: accentBarFadeIn 1.2s ease-out 0.6s both;
+  animation: none !important;
 }
 
-@keyframes accentBarFadeIn {
-  from {
-    opacity: 0;
-    transform: scaleX(0.4);
-  }
-
-  to {
-    opacity: 1;
-    transform: scaleX(1);
-  }
-}
-
-/* Hero background: photo + brand tinted overlay */
+/* Hero background: permanent static poster beneath existing brand treatments. */
 .hero-background {
   --next-steps-logo: radial-gradient(circle at 50% 35%, rgba(69, 135, 135, 0.45), rgba(93, 156, 126, 0.12) 55%, transparent 85%);
-  --next-steps-photo: url('https://res.cloudinary.com/dzqygyvhx/image/upload/v1773322326/535012169_1146985320787532_1015738963257027618_n_rs9mqv.jpg');
+  --next-steps-photo: url('/images/growth-track-hero-poster.jpg');
   position: absolute;
   top: 0;
   left: 0;
@@ -520,11 +486,22 @@
   background-color: #1f1f1f;
   background-image: var(--next-steps-logo), var(--next-steps-photo);
   background-size: 14rem, cover;
-  /* first position = logo overlay (static), second = photo (parallax via CSS custom prop) */
-  background-position: center 20%, center calc(55% + var(--hero-parallax, 0px));
+  /* First position is the static brand tint; second is the centered cover crop. */
+  background-position: center 20%, 50% 50%;
   background-repeat: no-repeat, no-repeat;
   filter: drop-shadow(0 0 2rem rgba(90, 160, 146, 0.35)) drop-shadow(0 0 4rem rgba(90, 160, 146, 0.2));
-  animation: heroBgReveal 1.1s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+
+/* Route-scoped silent loop; sits inside .hero-background, never a control. */
+.hero-background__video {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+  pointer-events: none;
 }
 
 /* Tilted watermark stamp in corner */
@@ -542,18 +519,8 @@
   opacity: 0.11;
   transform: rotate(-12deg);
   pointer-events: none;
-}
-
-@keyframes heroBgReveal {
-  from {
-    opacity: 0;
-    transform: scale(1.03);
-  }
-
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  /* Stays above the optional background video layer. */
+  z-index: 1;
 }
 
 @media (min-width: 768px) {
@@ -564,8 +531,7 @@
 
   .hero-background {
     background-size: 18rem, cover;
-    /* first position = logo (static), second = photo (parallax via CSS custom prop) */
-    background-position: center 25%, center calc(30% + var(--hero-parallax, 0px));
+    background-position: center 25%, 50% 50%;
     background-color: transparent;
   }
 
@@ -594,48 +560,24 @@
   -webkit-backdrop-filter: blur(18px);
   box-sizing: border-box;
   min-width: 0;
-  /* Entrance: items stagger via animation-delay on children */
-  animation: heroContentSlideUp 0.75s cubic-bezier(0.22, 0.61, 0.36, 1) 0.3s both;
-}
-
-@keyframes heroContentSlideUp {
-  from {
-    opacity: 0;
-    transform: translateY(28px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  /* Content remains visible without entrance motion. */
+  animation: none !important;
 }
 
 .hero-tagline {
-  animation: heroFadeUp 0.65s ease-out 0.62s both;
+  animation: none !important;
 }
 
 .hero-subline {
-  animation: heroFadeUp 0.65s ease-out 0.74s both;
+  animation: none !important;
 }
 
 .hero-actions {
-  animation: heroFadeUp 0.65s ease-out 0.86s both;
+  animation: none !important;
 }
 
 .hero-scroll-hint {
-  animation: heroFadeUp 0.65s ease-out 1.05s both;
-}
-
-@keyframes heroFadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(14px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  animation: none !important;
 }
 
 /* Decorative teal glow behind the title area */
@@ -783,7 +725,7 @@ html {
   align-items: center;
   gap: 12px;
   opacity: 0.7;
-  animation: scrollPulse 2s ease-in-out infinite;
+  animation: none !important;
 }
 
 .scroll-line {
@@ -791,20 +733,6 @@ html {
   height: 30px;
   background: linear-gradient(to bottom, #458787, transparent);
   border-radius: 1px;
-}
-
-@keyframes scrollPulse {
-
-  0%,
-  100% {
-    transform: translateY(0);
-    opacity: 0.7;
-  }
-
-  50% {
-    transform: translateY(8px);
-    opacity: 1;
-  }
 }
 
 /* Hero: small mobile – compact block */
@@ -5863,14 +5791,7 @@ html {
       rgba(224,184,76,0.06) 46%,
       rgba(90,160,146,0.03) 54%,
       transparent 78%) !important;
-  animation: heroShimmerPremium 10s ease-in-out infinite !important;
-}
-
-@keyframes heroShimmerPremium {
-  0%, 22% { transform: translateX(0);    opacity: 0; }
-  26%     { transform: translateX(0);    opacity: 1; }
-  64%     { transform: translateX(475%); opacity: 0.35; }
-  100%    { transform: translateX(475%); opacity: 0; }
+  animation: none !important;
 }
 
 /*
@@ -5880,13 +5801,13 @@ html {
   while the page sat idle. `transform` moves the same pixels on the compositor
   and changes no layout box, so the streak looks identical and the shift is gone.
 
-  The guard below covers EVERY `animation: … infinite` declaration in this file,
+  The guard below covers every remaining `animation: … infinite` declaration in this file,
   which is the invariant worth holding: no self-starting animation here is left
   unguarded. What that coverage is worth is not uniform, though, and the honest
   accounting matters more than the count:
 
-    .next-steps-hero::after   reachable   reduce=none, no-pref=heroShimmerPremium 10s
-    .hero-scroll-hint         reachable   reduce=none, no-pref=scrollPulse 2s
+    .next-steps-hero::after   reachable   reduce=none, no-pref=none
+    .hero-scroll-hint         reachable   reduce=none, no-pref=none
     …__dot::after (active)    >=1440px    reduce=none, no-pref=navDotPulse 2s
                                           (its rule lives in @media (min-width:1440px))
 
@@ -5899,10 +5820,8 @@ html {
   is coverage that does not exist — so both rules and their keyframes are now
   deleted, and the guard names only selectors that can run.
 
-  One-shot entrance animations (heroContentSlideUp, heroFadeUp, heroBgReveal,
-  accentBarFadeIn) are deliberately NOT disabled — they run once, well under five
-  seconds, and disabling them would strand elements that rely on a `both` fill at
-  their pre-animation values.
+  The Growth Track hero is static: its poster, content, accent bar and overlays
+  have no entrance or looping motion.
 */
 @media (prefers-reduced-motion: reduce) {
   .next-steps-hero::after {
@@ -5915,10 +5834,9 @@ html {
   }
 }
 
-/* ─── Photo background: natural exposure with subtle grade ── */
+/* ─── Static poster background: preserve authored source exposure ── */
 .hero-background {
   filter:
-    brightness(1.02) saturate(1.06) contrast(1.02)
     drop-shadow(0 0 2rem rgba(90,160,146,0.25))
     drop-shadow(0 0 5rem rgba(69,135,135,0.10)) !important;
 }
@@ -5944,7 +5862,7 @@ html {
       rgba(224,184,76,0.08) 92%,
       transparent 100%) !important;
   box-shadow: 0 -2px 24px rgba(224,184,76,0.15) !important;
-  animation: accentBarFadeIn 1.4s ease-out 0.5s both !important;
+  animation: none !important;
 }
 
 /* ─── Content glass panel: refined, premium ───────────────── */
@@ -6000,11 +5918,6 @@ html {
   height: 22px !important;
   width: 1px !important;
   background: linear-gradient(to bottom, rgba(90,160,146,0.50), transparent) !important;
-}
-
-@keyframes scrollPulse {
-  0%, 100% { transform: translateY(0); opacity: 0.45; }
-  50%      { transform: translateY(6px); opacity: 0.75; }
 }
 
 /* ─── Tablet+ refinements ───────────────────────────────── */
