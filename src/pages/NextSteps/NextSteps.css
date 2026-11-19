@@ -146,6 +146,16 @@
 
 /* Base Styles */
 .next-steps-container {
+  --gt-rhythm-journey-desktop: 72px;
+  --gt-rhythm-journey-mobile: 56px;
+  --gt-rhythm-standard-desktop: 56px;
+  --gt-rhythm-standard-mobile: 40px;
+  --gt-divider-height-desktop: 64px;
+  --gt-divider-height-mobile: 48px;
+  --gt-section-content-gap: 40px;
+  --gt-journey-content-gap: 48px;
+  --gt-divider-mark-desktop: 64px;
+  --gt-divider-mark-mobile: 48px;
   min-height: 100vh;
   min-height: 100dvh;
   background: #1f1f1f;
@@ -155,6 +165,73 @@
   padding-right: env(safe-area-inset-right);
   box-sizing: border-box;
   position: relative;
+}
+
+/* Growth Track section rhythm: two section weights, one deliberate boundary. */
+.next-steps-container #your-journey,
+.next-steps-container #faqs {
+  padding-block: var(--gt-rhythm-journey-desktop);
+}
+
+.next-steps-container #locations,
+.next-steps-container #why,
+.next-steps-container #step-detail,
+.next-steps-container #quick-links {
+  padding-block: var(--gt-rhythm-standard-desktop);
+}
+
+.next-steps-container .section-header {
+  margin-bottom: var(--gt-section-content-gap);
+}
+
+.next-steps-container .timeline-header {
+  margin-bottom: var(--gt-journey-content-gap);
+}
+
+.next-steps-container .section-logo-divider {
+  box-sizing: border-box;
+  height: var(--gt-divider-height-desktop);
+  min-height: var(--gt-divider-height-desktop);
+  padding: 0;
+}
+
+.next-steps-container .section-logo-divider__img {
+  width: auto;
+  height: 100%;
+  aspect-ratio: 16 / 9;
+  max-width: 100%;
+  max-height: 100%;
+}
+
+.next-steps-container .section-heading {
+  line-height: 1.2;
+}
+
+@media (max-width: 767px) {
+  .next-steps-container #your-journey,
+  .next-steps-container #faqs {
+    padding-block: var(--gt-rhythm-journey-mobile);
+  }
+
+  .next-steps-container #locations,
+  .next-steps-container #why,
+  .next-steps-container #step-detail,
+  .next-steps-container #quick-links {
+    padding-block: var(--gt-rhythm-standard-mobile);
+  }
+
+  .next-steps-container .section-logo-divider {
+    height: var(--gt-divider-height-mobile);
+    min-height: var(--gt-divider-height-mobile);
+  }
+
+  .next-steps-container .section-logo-divider__img {
+    width: auto;
+    height: 100%;
+    aspect-ratio: 16 / 9;
+    max-width: 100%;
+    max-height: 100%;
+  }
 }
 
 .next-steps-main {
@@ -2256,10 +2333,19 @@ html {
   position: relative;
   padding-block: 5rem;
   background-image: linear-gradient(rgba(31, 31, 31, 0.85), rgba(31, 31, 31, 0.85)),
-    url('https://res.cloudinary.com/dzqygyvhx/image/upload/v1771503888/tina-dawson-Kim9COAIEGc-unsplash_kjr1a5.jpg');
+    url('/images/growth-track-value-nbcfc.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+}
+
+@media (min-width: 768px) {
+  .why-section {
+    background-image: linear-gradient(rgba(31, 31, 31, 0.85), rgba(31, 31, 31, 0.85)),
+      url('/images/growth-track-value-nbcfc-desktop.webp');
+    background-size: cover;
+    background-position: center;
+  }
 }
 
 .why-grid {
@@ -4203,11 +4289,20 @@ html {
 
 /* Why v2 – darker overlay in light mode for the Value section */
 .light .why-section {
-  background-image: linear-gradient(rgba(80, 95, 110, 0.45), rgba(90, 105, 120, 0.5)),
-    url('https://res.cloudinary.com/dzqygyvhx/image/upload/v1771503888/tina-dawson-Kim9COAIEGc-unsplash_kjr1a5.jpg');
+  background-image: linear-gradient(rgba(31, 31, 31, 0.78), rgba(31, 31, 31, 0.78)),
+    url('/images/growth-track-value-nbcfc.webp');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
+}
+
+@media (min-width: 768px) {
+  .light .why-section {
+    background-image: linear-gradient(rgba(31, 31, 31, 0.78), rgba(31, 31, 31, 0.78)),
+      url('/images/growth-track-value-nbcfc-desktop.webp');
+    background-size: cover;
+    background-position: center;
+  }
 }
 
 .light .why-section .section-eyebrow {
@@ -5447,6 +5542,12 @@ html {
   .faqs-section,
   .step-detail-section {
     padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  .next-steps-container #faqs,
+  .next-steps-container #step-detail,
+  .next-steps-container #quick-links {
+    padding-bottom: calc(var(--gt-rhythm-standard-mobile) + env(safe-area-inset-bottom, 0px));
   }
 }
 

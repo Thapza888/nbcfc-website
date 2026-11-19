@@ -568,8 +568,6 @@ const NextStepsComponent = () => {
           </div>
         </section>
 
-        <LogoDivider />
-
         {/* ── Why Complete ────────────────────────────────── */}
         <section id="why" className="why-section">
           <div className="container">
@@ -595,8 +593,6 @@ const NextStepsComponent = () => {
             </div>
           </div>
         </section>
-
-        <LogoDivider />
 
         {/* ── FAQs ────────────────────────────────────────── */}
         <section id="faqs" className="faqs-section">
@@ -647,8 +643,6 @@ const NextStepsComponent = () => {
             </div>
           </div>
         </section>
-
-        <LogoDivider />
 
         {/* ── Step Detail (tab switcher) ───────────────────── */}
         <section id="step-detail" className="step-detail-section">
@@ -718,8 +712,6 @@ const NextStepsComponent = () => {
             </div>
           </div>
         </section>
-
-        <LogoDivider />
 
         {/* ── Quick Links ──────────────────────────────────── */}
         <section id="quick-links" className="quick-links-section">
