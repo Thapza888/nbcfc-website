@@ -1,8 +1,11 @@
-/* Pastors — editorial leadership layout
-   Two groups in normal flow, portrait beside the copy, flat surfaces.
-   Crop rule: the portrait keeps `object-fit: cover` and `object-position: 50% 25%`,
-   and its box keeps the current ratios (0.7586 stacked, 2:3 desktop), so the
-   visible part of the photograph does not change. */
+/* Pastors — editorial profile page.
+   No cards, no tinted icon chips, no glass, no bento. Structure comes from
+   type, hairline rules and whitespace, so the page reads like a printed
+   profile spread rather than a dashboard tile.
+
+   Crop rule: the portraits keep `object-fit: cover` and `object-position:
+   50% 25%`, and their boxes keep the pre-change ratios (0.7586 stacked,
+   2:3 from 1024), so the visible photograph does not move. */
 
 .pastor-page {
   --pastor-inset: 20px;
@@ -11,7 +14,7 @@
 }
 
 .pastor-shell {
-  width: min(1200px, 100%);
+  width: min(1180px, 100%);
   margin-inline: auto;
   padding-inline: var(--pastor-inset);
 }
@@ -25,22 +28,22 @@
 }
 
 @media (min-width: 1024px) {
-  .pastor-page { --pastor-inset: 40px; }
+  .pastor-page { --pastor-inset: 48px; }
 }
 
 /* ---------------- Masthead ---------------- */
 
 .pastor-masthead {
-  padding-block: 64px 40px;
+  padding-block: 56px 0;
 }
 
 .pastor-masthead__title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-size: clamp(2.75rem, 7.5vw, 5rem);
   font-weight: 800;
-  line-height: 1.05;
-  letter-spacing: -0.025em;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
@@ -48,125 +51,110 @@
   color: var(--nbcfc-primary-text);
 }
 
-.pastor-masthead__subtitle {
-  margin: 16px 0 0;
-  max-width: 60ch;
+.pastor-masthead__standfirst {
+  margin: 24px 0 0;
+  max-width: 54ch;
   color: var(--text-secondary);
   font-family: var(--font-body);
-  font-size: clamp(1.0625rem, 1.5vw, 1.25rem);
-  line-height: 1.6;
+  font-size: clamp(1.0625rem, 1.4vw, 1.25rem);
+  line-height: 1.55;
+  text-wrap: pretty;
 }
 
 @media (min-width: 1024px) {
-  .pastor-masthead { padding-block: 96px 40px; }
+  .pastor-masthead { padding-block: 88px 0; }
 }
 
-/* ---------------- Groups ---------------- */
+/* ---------------- Section marker ---------------- */
 
 .pastor-group {
-  padding-block: 48px;
+  padding-block: 40px 48px;
 }
 
 .pastor-group + .pastor-group {
   padding-top: 0;
-  background-image: linear-gradient(var(--border-color), var(--border-color));
-  background-size: calc(min(1200px, 100%) - var(--pastor-inset) * 2) 1px;
-  background-position: center top;
-  background-repeat: no-repeat;
 }
 
-.pastor-group + .pastor-group > .pastor-shell {
-  padding-top: 48px;
-}
-
-.pastor-group__head {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 24px;
-}
-
-.pastor-group__icon {
-  flex: none;
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-pill);
-  background: var(--nbcfc-primary-tint);
-  color: var(--nbcfc-primary-text);
-}
-
-.pastor-group__icon--founders {
-  background: var(--nbcfc-secondary-tint);
-  color: var(--nbcfc-secondary-text);
+.pastor-group__marker {
+  padding-top: 20px;
+  border-top: 1px solid var(--border-color);
+  margin-bottom: 28px;
 }
 
 .pastor-group__title {
+  display: flex;
+  align-items: center;
+  gap: 14px;
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.375rem, 2.2vw, 1.75rem);
+  font-size: 0.75rem;
   font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.pastor-group__title::before {
+  content: "";
+  flex: none;
+  width: 28px;
+  height: 2px;
+  background: var(--nbcfc-primary-text);
 }
 
 @media (min-width: 1024px) {
-  .pastor-group { padding-block: 64px; }
-  .pastor-group + .pastor-group > .pastor-shell { padding-top: 64px; }
-  .pastor-group__head { margin-bottom: 32px; }
+  .pastor-group { padding-block: 56px 72px; }
+  .pastor-group + .pastor-group { padding-top: 0; }
+  .pastor-group__marker { padding-top: 24px; margin-bottom: 36px; }
 }
 
 /* ---------------- Profile ---------------- */
 
-.pastor-profile {
+.pastor-profile__name {
+  margin: 0 0 24px;
+  max-width: 22ch;
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4.4vw, 3.25rem);
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.pastor-profile__grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  border: 1px solid var(--card-border);
-  border-radius: var(--radius-card);
-  background: var(--card-bg);
+  gap: 28px;
+  align-items: start;
 }
 
 .pastor-profile__media {
-  padding: 12px 12px 0;
+  margin: 0;
 }
 
 .pastor-profile__image {
   display: block;
   width: 100%;
-  aspect-ratio: 318.625 / 420; /* keeps the current 375px crop */
+  aspect-ratio: 318.625 / 420; /* keeps the current stacked crop */
   object-fit: cover;
   object-position: 50% 25%;
-  border-radius: 12px;
-}
-
-.pastor-profile__body {
-  padding: 20px 20px 28px;
-}
-
-.pastor-profile__name {
-  margin: 0;
-  font-family: var(--font-display);
-  font-size: clamp(1.4rem, 3.4vw, 2rem);
-  font-weight: 800;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-  color: var(--text-primary);
-  text-wrap: balance;
 }
 
 .pastor-profile__lead {
-  margin: 12px 0 0;
-  max-width: 68ch;
-  color: var(--text-secondary);
+  margin: 0;
+  max-width: 62ch;
+  color: var(--text-primary);
   font-family: var(--font-body);
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  font-size: clamp(1.0625rem, 1.35vw, 1.25rem);
+  line-height: 1.5;
+  text-wrap: pretty;
 }
 
 .pastor-profile__copy {
-  margin: 12px 0 0;
-  max-width: 68ch;
+  margin: 18px 0 0;
+  max-width: 62ch;
   color: var(--text-secondary);
   font-family: var(--font-body);
   font-size: 1rem;
@@ -175,69 +163,61 @@
 }
 
 @media (min-width: 768px) {
-  .pastor-profile {
+  .pastor-profile__grid {
     grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
-    align-items: center;
-    gap: 24px;
+    gap: 32px;
   }
-
-  .pastor-profile__media { padding: 12px 0 12px 12px; }
-
-  .pastor-profile__body { padding: 20px 24px 20px 0; }
 }
 
 @media (min-width: 1024px) {
-  .pastor-profile {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
-    align-items: center;
-    gap: 24px;
+  .pastor-profile__name { margin-bottom: 32px; }
+
+  .pastor-profile__grid {
+    grid-template-columns: minmax(0, 4.5fr) minmax(0, 7.5fr);
+    gap: 56px;
   }
 
-  .pastor-profile__media { padding: 16px; }
-
   .pastor-profile__image { aspect-ratio: 2 / 3; } /* matches the current desktop box, so the crop is unchanged */
-
-  .pastor-profile__body { padding: 40px 40px 40px 0; }
 }
 
-/* ---------------- Feature rows ---------------- */
+/* ---------------- Ruled fact rows ---------------- */
 
-.pastor-features {
-  display: grid;
-  gap: 16px;
-  margin: 24px 0 0;
+.pastor-facts {
+  margin: 32px 0 0;
   padding: 0;
   list-style: none;
+  border-top: 1px solid var(--border-color);
 }
 
-.pastor-feature {
+.pastor-fact {
   display: grid;
-  grid-template-columns: 36px minmax(0, 1fr);
-  gap: 12px;
-  align-items: start;
+  gap: 4px;
+  padding-block: 16px 18px;
+  border-bottom: 1px solid var(--border-color);
 }
 
-.pastor-feature__icon {
-  display: grid;
-  place-items: center;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
-  background: var(--nbcfc-primary-tint);
-  color: var(--nbcfc-primary-text);
+@media (min-width: 1024px) {
+  .pastor-fact {
+    grid-template-columns: minmax(0, 34%) minmax(0, 1fr);
+    gap: 16px;
+    align-items: baseline;
+    padding-block: 18px 20px;
+  }
 }
 
-.pastor-feature__text h4 {
+.pastor-fact h4 {
   margin: 0;
   font-family: var(--font-display);
   font-size: 0.9375rem;
   font-weight: 700;
   line-height: 1.3;
+  letter-spacing: 0.005em;
   color: var(--text-primary);
 }
 
-.pastor-feature__text p {
-  margin: 4px 0 0;
+.pastor-fact p {
+  margin: 0;
+  max-width: 56ch;
   color: var(--text-secondary);
   font-family: var(--font-body);
   font-size: 0.9375rem;
@@ -247,31 +227,12 @@
 /* ---------------- Supernatural Ministries ---------------- */
 
 .pastor-smi {
-  margin-top: 24px;
-  padding: 20px;
-  border: 1px solid var(--nbcfc-secondary-border);
-  border-radius: 12px;
-  background: var(--nbcfc-secondary-tint);
+  margin-top: 32px;
+  padding-left: 20px;
+  border-left: 2px solid var(--nbcfc-primary-text);
 }
 
-.pastor-smi__head {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 12px;
-  align-items: center;
-}
-
-.pastor-smi__icon {
-  display: grid;
-  place-items: center;
-  width: 40px;
-  height: 40px;
-  border-radius: var(--radius-pill);
-  background: var(--card-bg);
-  color: var(--nbcfc-secondary-text);
-}
-
-.pastor-smi__head h4 {
+.pastor-smi__title {
   margin: 0;
   font-family: var(--font-display);
   font-size: 1rem;
@@ -280,7 +241,7 @@
   color: var(--text-primary);
 }
 
-.pastor-smi__head p {
+.pastor-smi__note {
   margin: 4px 0 0;
   color: var(--text-secondary);
   font-family: var(--font-body);
@@ -294,7 +255,7 @@
   align-items: center;
   gap: 8px;
   min-height: 44px;
-  padding: 0 16px;
+  padding: 0 18px;
   border-radius: var(--radius-control);
   background: var(--nbcfc-primary-dim);
   color: var(--nbcfc-on-primary);
@@ -313,27 +274,30 @@
   background: color-mix(in srgb, var(--nbcfc-primary-dim) 80%, #000);
 }
 
-/* ---------------- Socials ---------------- */
+/* ---------------- Social marks ---------------- */
 
 .pastor-socials {
   display: grid;
-  gap: 20px;
-  margin-top: 24px;
+  gap: 24px;
+  margin-top: 32px;
 }
 
 .pastor-socials__col h4 {
-  margin: 0 0 10px;
+  margin: 0 0 8px;
   font-family: var(--font-display);
-  font-size: 0.875rem;
+  font-size: 0.6875rem;
   font-weight: 700;
   line-height: 1.3;
-  color: var(--text-primary);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
 }
 
 .pastor-socials__row {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 2px;
+  margin-inline-start: -12px;
 }
 
 .pastor-socials__row a {
@@ -341,18 +305,13 @@
   place-items: center;
   width: 44px;
   height: 44px;
-  border-radius: 50%;
-  background: var(--nbcfc-primary-dim);
-  color: var(--nbcfc-on-primary);
-  transition: background-color 0.2s ease;
+  color: var(--nbcfc-primary-text);
+  transition: color 0.2s ease;
 }
 
-.pastor-socials__row a:hover {
-  background: color-mix(in srgb, var(--nbcfc-primary-dim) 88%, #000);
-}
-
+.pastor-socials__row a:hover,
 .pastor-socials__row a:active {
-  background: color-mix(in srgb, var(--nbcfc-primary-dim) 80%, #000);
+  color: var(--text-primary);
 }
 
 @media (min-width: 640px) {

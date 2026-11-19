@@ -299,3 +299,44 @@ The one number under 4.5 is the Senior Pastors group icon glyph in light mode at
 **Still not run, and not claimed**
 
 Lighthouse, axe, screen-reader pairings, contrast scan outside the pairs above, `saveData` opt-out, 320 px reflow, +30% text expansion, and throttled-4G LCP/INP/CLS. The two Cloudinary images are 135,355 and 240,092 bytes; the second is `loading="lazy"` and below the fold.
+
+---
+
+### Revision 2 — editorial pass (2026-11-19)
+
+Owner direction: stay off the current trend grammar that reads as machine-made. The tell is not a colour or a font, it is a signature — a rounded card around every block, a tinted circle behind every heading, an icon-plus-label-plus-one-line row, glass, bento, 3-D. Revision 1 still carried that signature. Revision 2 removes it.
+
+**What was deleted**
+
+| Removed | Why |
+|---|---|
+| The 16px card around each profile | A card per block is the single strongest template signal. Structure now comes from a hairline rule at each section marker and from type. |
+| Tinted circle chips behind `Users` / `Award` | Decorative icon in a tint is the second strongest. The section label is now a 12px uppercase marker with a 28px teal rule, no glyph. |
+| `Compass` / `Heart` icons on the two fact rows | They carried no information the label did not. The rows are now a ruled definition list. |
+| `Tv` icon in the Supernatural Ministries block | Replaced by a 2px teal left rule and a typographic kicker. |
+| Filled circles behind the social marks | The brand glyphs remain (they are brand marks, not decoration) at 20px in 44px hit areas, on the page surface. |
+
+**What replaced it**
+
+- The name is now a nameplate above the portrait at `clamp(1.9rem, 4.4vw, 3.25rem)`, tracking `-0.03em`, balanced wrapping. Hero is `clamp(2.75rem, 7.5vw, 5rem)` at `0.98` line-height.
+- Section markers: full-width hairline, then a 12px/700 uppercase label at `0.16em` tracking in `--text-secondary`, with a 28px teal bar before it.
+- Fact rows: `border-top` + `border-bottom` hairlines, label and copy on one baseline split 34/66 from 1024px, stacked below that.
+- Portrait column `4.5fr / 7.5fr` from 1024px (385 × 578 at 1280), `2fr / 3fr` from 768px, stacked below. No radius on the photograph.
+- Everything sits on `--bg-primary`; the card surface is gone from this route.
+
+**Re-measured on the production build**
+
+| Check | Result |
+|---|---|
+| `tsc --noEmit` / `npm run build` | clean / exit 0 |
+| `/about/pastors` first-load JS | 103 kB (budget 120) |
+| Console on load | zero entries |
+| Copy, links, aria-labels, image URLs, alt, group order | identical to the live page (same 16 strings, same order) |
+| Crop | boxes still 0.75863 stacked and 0.66667 from 1024; `cover` + `50% 25%` unchanged |
+| Contrast, dark | every text pair 6.06:1 or better; button label on its fill 5.70 |
+| Contrast, light | every text pair 5.23:1 or better; button label on its fill 5.70 |
+| Keyboard | all six page links reachable, `outline-style: solid` on each; ring 2px `--nbcfc-primary` at 3px offset |
+
+**Visible changes that are typographic, not content:** the group labels render uppercase via `text-transform` (the text is still `Senior Pastors` / `Founders`), and each name now sets above its portrait instead of beneath it. No word, link, href, `target`, `rel`, `aria-label`, image URL, `alt`, or group order changed.
+
+Still not run: Lighthouse, axe, screen readers, throttled-4G LCP/INP/CLS, 320 px reflow, +30% text. Route G1 remains BLOCK 10/15.
