@@ -1,10 +1,23 @@
 # Design System: NBCFC
 
-G1 contract. The shape of the brand, exact enough that two runs of the
+G1 candidate contract. The shape of the brand, exact enough that two runs of the
 pledge feature from this document produce the same UI. Existing tokens in
 `src/styles/variables.css`, `src/styles/nbcfc.scss`, and
 `src/app/lib/fonts.ts` are referenced as canonical; new tokens for the
 pledge feature are declared in §5 and §6.
+
+**Declared validation scope: whole-site NBCFC design system.** The historical and unit-scoped audits
+below are retained as records of their stated scope; they are not a current
+site-wide pass. The root contract's fifteen checks include a complete 50–950
+neutral ladder, a semantic info role, complete state rows for its mandatory
+component set, and responsive behavior for each component. Owner-approved
+documentation mappings are now recorded below, but the checked-in source does
+not contain those neutral/info CSS declarations and the full site-wide audit is
+not complete. **Current whole-site G1 status: BLOCK.** See the authoritative
+validator at the end for separate whole-site and `/about/pastors` route results.
+Every later embedded PASS/signature is scoped to its named feature, unit,
+historical revision, or audit sample. It is not a whole-document G1 verdict;
+no historical evidence is deleted or rewritten by this scope clarification.
 
 ---
 
@@ -14,7 +27,7 @@ pledge feature are declared in §5 and §6.
 
 | Adjective | Evidence |
 |---|---|
-| **Grounded** | Inter for headings over `clamp(1.25rem, 2.6vw, 1.875rem)` — never larger than 30px on body; weight 700 only for primary actions. Hero/H1 may go to 56px but the second-tier heading never escapes 30px. The barometers are horizontal rails (no diagonal/thermometer theatrics) — a construction-fund tool, not a startup pitch deck. |
+| **Grounded** | Montserrat is the global heading face (`src/styles/global.css:47–50`), with the display scale bounded by the authored `clamp()` rows in §3; the separate pledge-card heading cap is 30px. Weights 600–900 are in shipped page styles, so weight 700 is not exclusive to actions. The barometers are horizontal rails (no diagonal/thermometer theatrics) — a construction-fund tool, not a startup pitch deck. |
 | **Quiet warmth** | Brand teal `#458787` (`--nbcfc-primary`), not neon. Backgrounds are `#121212` (dark default) and `#f5f5f5` (light) — never `#ffffff`. Section padding 96px / 56px (desktop / mobile). Radius 4px on text inputs and 16px on controls and cards; no 24px bubbles. |
 | **Honest** | Barometer percentages are calculated from real sums, never fabricated. The rail maps 0 → goal and the fill is clamped to the end of it; an overshoot is stated in words — "112% — over target" in the warning token — never drawn as a bar escaping its own track. Numbers are written in plain Rand, not engineered. No celebratory language ("You're amazing!") above R0. |
 
@@ -27,25 +40,53 @@ pledge feature are declared in §5 and §6.
 
 **Anti-reference.** The page must never resemble a Kickstarter reward-tier page, a crypto-airdrop progress bar, or a stock-trading app's "you are here" gauge. Consequence: no diagonal thermometers, no fire/confetti animations when a pledge lands, and no autoplay video on pledge or campaign surfaces. A narrowly scoped, silent Growth Track welcome-footage background is specified in §4/§8; it is never a site-wide video precedent and never plays audio.
 
+**Scope note.** The adjectives and numeric rhythm above describe the pledge
+surface, not a fully reconciled site-wide visual language. Seasonal variants
+and route-specific surface palettes are separately documented in §§10–12 and
+later appendices. They introduce additional hues beyond one site-wide accent;
+the root contract's one-accent-hue rule therefore cannot be claimed for the
+whole repository without an owner ruling on whether route-scoped seasonal
+palettes are exceptions.
+
 ---
 
 ## 2. Color Palette & Roles
 
-Tokens live in `src/styles/variables.css`. Both modes fully authored — dark is default; light class on `<html>` (`.light`). Never `filter: invert`.
+Tokens live in `src/styles/variables.css`. Both modes are independently authored
+in source; this does not make the complete required palette present in both
+modes. Dark is default; light class on `<html>` (`.light`). Never `filter: invert`.
 
 ### Brand
 
 | Token | Hex | HSL | Role | Contrast against own foreground |
 |---|---|---|---|---|
-| `--nbcfc-primary` | `#458787` | `hsl(180 31% 40%)` | Primary actions, accessible barometer fill, focus ring | 4.14:1 vs white — fails AA for text and for a white label; decorative, never text |
+| `--nbcfc-primary` | `#458787` | `hsl(180 32% 40%)` | Primary actions, accessible barometer fill, focus ring | 4.14:1 vs white — fails AA for text and for a white label; decorative, never text |
 | `--nbcfc-primary-dim` | `#3a6f6f` | `hsl(180 31% 33%)` | Primary carrying text, button backgrounds with white text | 5.70:1 vs white — passes WCAG AA for normal text |
-| `--nbcfc-on-primary` | `#ffffff` | — | Text on `--nbcfc-primary-dim` | 5.70:1, AA |
-| `--nbcfc-secondary` | `#5d9c7e` | `hsl(146 25% 46%)` | Success state, `Received` barometer fill, confirmations | 3.22:1 vs white — large text only |
-| `--nbcfc-light` | `#8bb8b8` | `hsl(180 24% 63%)` | Teal that carries text on **dark** surfaces (eyebrows, inline links, step icons) and the light stop on hero rails | 8.61:1 on `#121212`, 7.99:1 on a dark card — AAA. **2.00:1 on `#f5f5f5`** — dark-only, never text on light |
-| `--nbcfc-primary-tint` | `rgba(69,135,135,0.15)` | — | Hover surface on primary backgrounds | n/a |
-| `--nbcfc-primary-border` | `rgba(69,135,135,0.4)` | — | Form input borders in focus state | n/a |
+| `--nbcfc-on-primary` | `#ffffff` | `hsl(0 0% 100%)` | Text on `--nbcfc-primary-dim` | 5.70:1, AA |
+| `--nbcfc-secondary` | `#5d9c7e` | `hsl(151 25% 49%)` | Success state, `Received` barometer fill, confirmations | 3.22:1 vs white — large text only |
+| `--nbcfc-light` | `#8bb8b8` | `hsl(180 31% 63%)` | Teal that carries text on **dark** surfaces (eyebrows, inline links, step icons) and the light stop on hero rails | 8.61:1 on `#121212`, 7.99:1 on a dark card — AAA. **2.00:1 on `#f5f5f5`** — dark-only, never text on light |
+| `--nbcfc-primary-tint` | `rgba(69,135,135,0.15)` | `hsl(180 32% 40% / 15%)` (source RGBA, converted representation) | Hover surface on primary backgrounds | n/a |
+| `--nbcfc-primary-border` | `rgba(69,135,135,0.4)` | `hsl(180 32% 40% / 40%)` (source RGBA, converted representation) | Form input borders in focus state | n/a |
 
 **Forbidden:** raw hex in JSX (`text-[#458787]` is a gate failure). Default Tailwind palette (`#3B82F6`, `#6B7280`, `#EF4444`) appearing as brand is a failure. The forbidden `#ba877c` per brand guidelines.
+
+**Color contract status and HSL documentation method.** Owner approved the
+neutral stops and info mapping recorded below. They are **documented semantic
+mapping proposals approved for the design contract only**; `variables.css` has
+not been changed and they are not existing CSS custom properties. HSL values in
+this document are documentation conversions only, not a claim that CSS is
+authored in HSL. Conversion is deterministic: parse sRGB hex bytes to [0,1],
+convert using standard HSL max/min/delta formulas, then round hue degrees and
+saturation/lightness percentages to nearest integer (half up). RGBA tokens
+must be measured after compositing on their named surface; their source alpha
+form and computed display HSL are distinct representations. A complete audit
+of every literal/hex across this historical document and the source tree is
+still open. The 84-pair script is a bounded feature/site sample, not a
+repository-wide palette validator. Owner has also approved documenting
+deterministic HSL conversions without changing the CSS source format: the HSL
+columns in this section are representations, not CSS declarations. The root
+contract's required canonical HSL custom-property format remains unresolved;
+`variables.css` continues to use its existing hex/RGBA authoring.
 
 **Two tokens this section did not name until now, and one colour that stays a literal.**
 
@@ -115,48 +156,91 @@ the SCSS variable `$nbcfc-gray` (`nbcfc.scss:7`, consumed at line 119), and that
 compile** — see §13.12 item 29. The declaration it feeds ships invalid and is dropped, which is why
 removing the CSS token changes nothing.
 
-### Neutral swatch ladder (semantic, documentation-only)
+### Existing neutral and surface source values
 
-The repository does not ship a generic neutral runtime ramp. To satisfy the design-system inventory without inventing colors or adding CSS tokens, this nine-row table is a **semantic swatch ladder** derived only from existing surface literals in `src/styles/variables.css`. The `50–950` labels are stable documentation slots, **not** a claim of nine distinct or evenly spaced shades, and the rows are not consumed as a runtime scale. Repeated values are intentional: the current site has only four distinct opaque neutral surfaces per mode, so this ladder is deliberately compact rather than fabricated surface diversity. Dark/light pairs preserve the source semantic surface roles; they are not intended to be a monotonic cross-mode luminance ramp.
-
-| Slot | Dark swatch: hex / HSL / source | Light swatch: hex / HSL / source | Semantic role | Contrast note |
-|---|---|---|---|---|
-| Neutral 50 | `#1a1a1a` / `hsl(0 0% 10.2%)` / `--bg-secondary`, `--card-bg` | `#fafafa` / `hsl(0 0% 98%)` / `--card-bg` | Raised card surface | Surface only; text contrast is specified by the text tokens below |
-| Neutral 100 | `#1a1a1a` / `hsl(0 0% 10.2%)` / `--bg-secondary`, `--card-bg` | `#fafafa` / `hsl(0 0% 98%)` / `--card-bg` | Raised card surface; repeated rung | Intentional repeat; no text role assigned |
-| Neutral 200 | `#1a1a1a` / `hsl(0 0% 10.2%)` / `--bg-secondary`, `--card-bg` | `#e8e8e8` / `hsl(0 0% 91%)` / `--bg-secondary` | Secondary surface | Intentional dark repeat; no text role assigned |
-| Neutral 300 | `#121212` / `hsl(0 0% 7.1%)` / `--bg-primary` | `#f5f5f5` / `hsl(0 0% 96.1%)` / `--bg-primary` | Page base | Surface only; text contrast is specified by the text tokens below |
-| Neutral 400 | `#121212` / `hsl(0 0% 7.1%)` / `--bg-primary` | `#f5f5f5` / `hsl(0 0% 96.1%)` / `--bg-primary` | Page base; repeated rung | Intentional repeat; no text role assigned |
-| Neutral 500 | `#121212` / `hsl(0 0% 7.1%)` / `--bg-primary` | `#f5f5f5` / `hsl(0 0% 96.1%)` / `--bg-primary` | Page base; repeated rung | Intentional repeat; no text role assigned |
-| Neutral 600 | `#0a0a0a` / `hsl(0 0% 3.9%)` / `--bg-tertiary` | `#dcdcdc` / `hsl(0 0% 86.3%)` / `--bg-tertiary` | Sunken surface | Surface only; text contrast is specified by the text tokens below |
-| Neutral 800 | `#0a0a0a` / `hsl(0 0% 3.9%)` / `--bg-tertiary` | `#dcdcdc` / `hsl(0 0% 86.3%)` / `--bg-tertiary` | Sunken surface; repeated rung | Intentional repeat of the existing `--bg-tertiary` value; no text role assigned |
-| Neutral 950 | `#333333` / `hsl(0 0% 20%)` / `--card-border` | `#e8e8e8` / `hsl(0 0% 91%)` / `--bg-secondary` | Card boundary / secondary surface | Boundary is non-text; light swatch reuses existing secondary surface |
-
-These are the nine documentation slots 50, 100, 200, 300, 400, 500, 600, 800, and 950; they are not nine distinct colors. Slot 800 intentionally repeats the existing `--bg-tertiary` pair from slot 600. Slot 700 is omitted so the ladder remains nine steps while adding the requested source-backed 800 rung; this is a semantic swatch ladder, not a fabricated evenly spaced ramp. Source values are `variables.css:129–132, 141–142, 151–153, 159`. No palette color or runtime property is introduced. The four semantic surfaces remain `--bg-primary`, `--bg-secondary`, `--bg-tertiary`, and `--card-bg`; `--card-border` is a boundary, not a text-bearing surface.
-
-Existing neutral text roles:
+The checked-in `variables.css` has semantic surface values, but no nine neutral
+custom properties. The source facts below remain separate from the approved
+documentation mapping that follows.
 
 | Token | Dark | Light | Role | Measured contrast |
 |---|---|---|---|---|
-| `--text-primary` | `#ffffff` | `#1a1a1a` | Headlines, h2, primary CTA text | 17.40:1 dark / 16.67:1 light on a card — AAA |
-| `--text-secondary` | `rgba(255,255,255,0.7)` | `rgba(26,26,26,0.75)` | Body, descriptions | 9.00:1 / 6.84:1 on a card — AAA |
-| `--text-tertiary` | `rgba(255,255,255,0.5)` | `rgba(26,26,26,0.6)` | Metadata on the page background only | 5.32:1 / 4.44:1 on `--bg-primary` |
-| `--text-meta` | `rgba(255,255,255,0.55)` | `rgba(26,26,26,0.68)` | Small uppercase metadata **on a card** (barometer labels, timestamps, helper text) | 6.03:1 / 5.46:1 |
+| `--text-primary` | `#ffffff` (`hsl(0 0% 100%)`) | `#1a1a1a` (`hsl(0 0% 10%)`) | Headlines, h2, primary CTA text | 17.40:1 dark / 16.67:1 light on a card — AAA |
+| `--text-secondary` | `rgba(255,255,255,0.7)` (`hsl(0 0% 100% / 70%)`) | `rgba(26,26,26,0.75)` (`hsl(0 0% 10% / 75%)`) | Body, descriptions | 9.00:1 / 6.84:1 on a card — AAA |
+| `--text-tertiary` | `rgba(255,255,255,0.5)` (`hsl(0 0% 100% / 50%)`) | `rgba(26,26,26,0.6)` (`hsl(0 0% 10% / 60%)`) | Metadata on the page background only; approved disabled mapping | 5.32:1 dark / 4.44:1 light on `--bg-primary` |
+| `--text-meta` | `rgba(255,255,255,0.55)` (`hsl(0 0% 100% / 55%)`) | `rgba(26,26,26,0.68)` (`hsl(0 0% 10% / 68%)`) | Small uppercase metadata **on a card** (barometer labels, timestamps, helper text) | 6.03:1 / 5.46:1 |
+
+### Owner-approved neutral scale — documentation mapping, not CSS declarations
+
+The owner approved nine stops and the encoded-sRGB interpolation/endpoints in
+`docs/design/root-contract-proposals.md`. Values are documented semantic
+tokens for future consumption; they are **not present in `variables.css`** and
+must not be treated as implemented until separately authorized. Starting with
+source endpoints, interpolate each encoded sRGB channel at `t=i/8`, `i=0…8`,
+round each 8-bit channel to nearest integer (half up), and assign stops in
+light-to-dark order. Both modes are independently authored mappings; no filter
+or inversion is involved. The approved stop IDs are exactly nine, not the ten
+stop conventional 50–950 ladder some systems use.
+
+| Proposed semantic token | Stop | Dark hex | Dark HSL | Light hex | Light HSL | Proposed role |
+|---|---:|---|---|---|---|---|
+| `--neutral-50` | 50 | `#fafafa` | `hsl(0 0% 98%)` | `#fafafa` | `hsl(0 0% 98%)` | Lightest neutral; non-text light neutral only |
+| `--neutral-100` | 100 | `#dcdcdc` | `hsl(0 0% 86%)` | `#dedede` | `hsl(0 0% 87%)` | Inactive track/decorative neutral candidate |
+| `--neutral-200` | 200 | `#bebebe` | `hsl(0 0% 75%)` | `#c2c2c2` | `hsl(0 0% 76%)` | Neutral icon/border candidate |
+| `--neutral-300` | 300 | `#a0a0a0` | `hsl(0 0% 63%)` | `#a6a6a6` | `hsl(0 0% 65%)` | Strong non-text boundary candidate |
+| `--neutral-500` | 500 | `#828282` | `hsl(0 0% 51%)` | `#8a8a8a` | `hsl(0 0% 54%)` | Mid-neutral candidate, not body text without surface audit |
+| `--neutral-700` | 700 | `#646464` | `hsl(0 0% 39%)` | `#6e6e6e` | `hsl(0 0% 43%)` | Darker neutral / raised-surface candidate |
+| `--neutral-800` | 800 | `#464646` | `hsl(0 0% 27%)` | `#525252` | `hsl(0 0% 32%)` | Dark neutral boundary candidate |
+| `--neutral-900` | 900 | `#282828` | `hsl(0 0% 16%)` | `#363636` | `hsl(0 0% 21%)` | Near-base neutral candidate |
+| `--neutral-950` | 950 | `#0a0a0a` | `hsl(0 0% 4%)` | `#1a1a1a` | `hsl(0 0% 10%)` | Darkest neutral; source dark sunken / light primary-text endpoint |
+
+The sequence is monotonically darker in both modes by encoded-sRGB channel
+ordering. These are not assigned as text colors, so no text contrast is
+implied. Border/icon use still requires 3:1 against the actual adjacent
+surface. Semantic surface tokens remain separate; the neutral ladder does not
+replace `--bg-primary`, `--bg-secondary`, `--bg-tertiary`, or `--card-bg`.
 
 `--text-tertiary` clears 4.5:1 on the page background but **not** on a card
 (4.44:1 light), so anything sitting inside a card uses `--text-meta`. Every
-figure above is produced by `node scripts/contrast-audit.mjs`, not estimated.
+figure above is the historical measurement recorded for its stated surface.
+The current `node scripts/contrast-audit.mjs` run covers 84 named feature/site
+pairs and reports 0 failures; it does not test every text token in the repository
+or every component adjacency. Owner approved reuse of `--text-tertiary` as the
+disabled-text semantic mapping, with a 3:1 advisory (not a 4.5:1 requirement);
+this remains a documentation mapping, not a new or aliased declaration in
+`variables.css`. Measure effective foreground against the actual composited
+surface for each control because alpha tokens render differently on each one.
+
+| Disabled candidate | Source token | Actual surface | Effective foreground after alpha composite | Measured contrast | Advisory |
+|---|---|---|---|---:|---|
+| Dark page | `rgba(255,255,255,.5)` | `#121212` | `#888888` | 5.32:1 | ≥3:1 pass |
+| Dark card | `rgba(255,255,255,.5)` | `#1a1a1a` | `#8c8c8c` | 5.21:1 | ≥3:1 pass |
+| Light page | `rgba(26,26,26,.6)` | `#f5f5f5` | `#727272` | 4.44:1 | ≥3:1 pass; disabled exemption applies |
+| Light card | `rgba(26,26,26,.6)` | `#fafafa` | `#747474` | 4.50:1 | ≥3:1 pass |
+
+Disabled semantics, boundary, focusability and discoverability are control-specific; do not use opacity-only styling. The existing global input border does not meet 3:1, so this foreground mapping does not approve that boundary.
 
 ### Surfaces
 
 | Token | Dark | Light | Role |
 |---|---|---|---|
-| `--bg-primary` | `#121212` | `#f5f5f5` | Page base |
-| `--bg-secondary` | `#1a1a1a` | `#e8e8e8` | Card base |
-| `--bg-tertiary` | `#0a0a0a` | `#dcdcdc` | Sunken surface (code blocks, disabled) |
+| `--bg-primary` | `#121212` (`hsl(0 0% 7%)`) | `#f5f5f5` (`hsl(0 0% 96%)`) | Page base |
+| `--bg-secondary` | `#1a1a1a` (`hsl(0 0% 10%)`) | `#e8e8e8` (`hsl(0 0% 91%)`) | Card base |
+| `--bg-tertiary` | `#0a0a0a` (`hsl(0 0% 4%)`) | `#dcdcdc` (`hsl(0 0% 86%)`) | Sunken surface (code blocks, disabled) |
 
 ### Borders
 
-`--border-color` (subtle, 12% on dark / 12% black on light) and `--border-hover` (25% / 20%). Inputs use `--input-border`. Cards use `--card-border`. **One rule:** form inputs carry borders; cards carry shadow OR border, never both at full strength (see §6).
+| Token | Source value: dark / light | Documentation HSL: dark / light | Role |
+|---|---|---|---|
+| `--border-color` | `rgba(255,255,255,0.1)` / `rgba(0,0,0,0.12)` | `hsl(0 0% 100% / 10%)` / `hsl(0 0% 0% / 12%)` | Subtle separators |
+| `--border-hover` | `rgba(255,255,255,0.25)` / `rgba(0,0,0,0.2)` | `hsl(0 0% 100% / 25%)` / `hsl(0 0% 0% / 20%)` | Stronger hover boundary |
+
+Inputs use `--input-border`; cards use `--card-border`. The named two border
+roles do not replace those component-specific boundaries. **One rule:** form
+inputs carry borders; cards carry shadow OR border, never both at full strength
+(see §6). `--card-border` is dark `#333333` (`hsl(0 0% 20%)`) and light
+`rgba(0,0,0,.12)` (`hsl(0 0% 0% / 12%)`); it is a separate source value and
+not a third semantic border tier. Its adjacent-surface contrast is not
+measured in the bounded 84-pair script.
 
 ### Semantic
 
@@ -165,17 +249,66 @@ near-black card and a light one at the same time, and the measurement below is
 what forced the split — the single-hex version passed on dark and failed on
 light.
 
-| Role | Dark | Light | Purpose | Threshold |
+| Role | Dark hex / HSL | Light hex / HSL | Purpose | Threshold |
 |---|---|---|---|---|
-| `--nbcfc-primary-text` | `#6fb0b0` | `#3a6f6f` | Teal that carries *text* (eyebrow, links). `--nbcfc-primary-dim` is tuned for light surfaces and only measures 3.29:1 on dark | 4.5:1 — 7.59 / 5.23 |
-| `--nbcfc-success-text` | `#7fbf9d` | `#2f5c45` | Success copy and the Active badge | 4.5:1 — 6.60 / 5.50 |
-| `--nbcfc-warning-text` | `#d4a14a` | `#6d4f0c` | "Pledge over goal" copy | 4.5:1 — 7.46 / 6.18 |
-| `--nbcfc-danger-text` | `#e07a76` | `#a8342f` | Error copy, Deleted badge | 4.5:1 — 5.98 / 5.36 |
-| `--nbcfc-danger-strong` | `#b9453f` | `#b9453f` | Red fill carrying white text (Wipe button). `--nbcfc-danger` gives only 4.36:1 under white | 4.5:1 — 5.27 |
-| `--nbcfc-secondary-dim` | `#5d9c7e` | `#3d7359` | `Received` barometer fill against the rail track | 3:1 — 6.15 / 4.04 |
+| `--nbcfc-primary-text` | `#6fb0b0` / `hsl(180 29% 56%)` | `#3a6f6f` / `hsl(180 31% 33%)` | Teal that carries *text* (eyebrow, links). `--nbcfc-primary-dim` is tuned for light surfaces and only measures 3.29:1 on dark | 4.5:1 — 7.59 / 5.23 |
+| `--nbcfc-success-text` | `#7fbf9d` / `hsl(148 33% 62%)` | `#2f5c45` / `hsl(149 32% 27%)` | Success copy and the Active badge | 4.5:1 — 6.60 / 5.50 |
+| `--nbcfc-warning-text` | `#d4a14a` / `hsl(38 62% 56%)` | `#6d4f0c` / `hsl(41 80% 24%)` | "Pledge over goal" copy | 4.5:1 — 7.46 / 6.18 |
+| `--nbcfc-danger-text` | `#e07a76` / `hsl(2 63% 67%)` | `#a8342f` / `hsl(2 56% 42%)` | Error copy, Deleted badge | 4.5:1 — 5.98 / 5.36 |
+| `--nbcfc-danger-strong` | `#b9453f` / `hsl(3 49% 49%)` | `#b9453f` / `hsl(3 49% 49%)` | Red fill carrying white text (Wipe button). `--nbcfc-danger` gives only 4.36:1 under white | 4.5:1 — 5.27 |
+| `--nbcfc-secondary-dim` | `#5d9c7e` / `hsl(151 25% 49%)` | `#3d7359` / `hsl(151 31% 35%)` | `Received` barometer fill against the rail track | 3:1 — 6.15 / 4.04 |
 | `--nbcfc-{success,warning,danger}` | as specified | as specified | Borders, icons, indicators — never text | 3:1 |
-| `--input-border-strong` | `rgba(255,255,255,0.35)` | `rgba(0,0,0,0.5)` | Identifiable form-control boundary (WCAG 1.4.11). The global `--input-border` measures 1.59:1 / 1.31:1 and is left alone — promoting it would restyle every form on the site | 3:1 — 3.22 / 3.81 |
+| `--input-border-strong` | `rgba(255,255,255,0.35)` / `hsl(0 0% 100% / 35%)` | `rgba(0,0,0,0.5)` / `hsl(0 0% 0% / 50%)` | Identifiable form-control boundary (WCAG 1.4.11). The global `--input-border` measures 1.59:1 / 1.31:1 and is left alone — promoting it would restyle every form on the site | 3:1 — 3.22 / 3.81 |
 | `--nbcfc-{x}-tint` | 12% alpha | 12% alpha | Paired surface variant for backgrounds | n/a |
+
+**Approved disabled mapping, RGBA HSL documentation.** Alpha values below are
+the checked-in source values. HSL is a deterministic representation of the
+uncomposited source RGB plus the unchanged alpha; effective contrast still
+depends on actual surface. `--text-disabled` remains a semantic role mapping to
+`--text-tertiary`, not an existing property.
+
+| Token / semantic role | Source declaration | Documentation HSL | Role |
+|---|---|---|---|
+| `--text-primary` | `#ffffff` / `#1a1a1a` | `hsl(0 0% 100%)` / `hsl(0 0% 10%)` | Primary text |
+| `--text-secondary` | `rgba(255,255,255,.7)` / `rgba(26,26,26,.75)` | `hsl(0 0% 100% / 70%)` / `hsl(0 0% 10% / 75%)` | Secondary text |
+| `--text-tertiary` (`--text-disabled` mapping) | `rgba(255,255,255,.5)` / `rgba(26,26,26,.6)` | `hsl(0 0% 100% / 50%)` / `hsl(0 0% 10% / 60%)` | Metadata; owner-approved disabled-text candidate |
+| `--text-meta` | `rgba(255,255,255,.55)` / `rgba(26,26,26,.68)` | `hsl(0 0% 100% / 55%)` / `hsl(0 0% 10% / 68%)` | Small card metadata |
+
+The measured effective pairings for the disabled mapping are in the table
+above: 5.32:1 dark page, 5.21:1 dark card, 4.44:1 light page, and 4.50:1 light
+card. The owner-approved 3:1 advisory is met on those four surfaces. Each
+control's rendered adjacent surface must be measured separately; this does not
+approve a global disabled boundary or replace per-control state semantics.
+
+**Owner-approved info role — documentation mapping, not CSS declarations.**
+Info conveys neutral contextual guidance, not success, warning or danger. It
+reuses the existing mode-aware `--nbcfc-primary-text` and an 8% sRGB mix of the
+locked `--nbcfc-primary` over the actual base/card surface. The foreground and
+surface mapping is documented here; no `--info-*` declaration has been added to
+`variables.css`. Pair with visible “info” text or an appropriate icon; color
+alone never communicates status.
+
+| Mode/surface | Info foreground (existing token) | Foreground HSL | Proposed 8% info surface | Surface HSL | Measured text contrast |
+|---|---|---|---|---|---:|
+| Dark page base | `#6fb0b0` | `hsl(180 29% 56%)` | `#161b1b` | `hsl(180 10% 10%)` | 7.05:1 |
+| Dark raised card | `#6fb0b0` | `hsl(180 29% 56%)` | `#1d2323` | `hsl(180 9% 13%)` | 6.46:1 |
+| Light page base | `#3a6f6f` | `hsl(180 31% 33%)` | `#e7ecec` | `hsl(180 12% 92%)` | 4.78:1 |
+| Light raised card | `#3a6f6f` | `hsl(180 31% 33%)` | `#ecf1f1` | `hsl(180 15% 94%)` | 5.00:1 |
+
+Surface derivation is `color-mix(in srgb, #458787 8%, <actual surface>)`; the
+HSL values above are documentation conversions only. Foreground contrast is
+≥4.5:1 for the listed pairs. Any other surface or opacity requires a new
+measurement; the semantic surface variant is not assumed to be interchangeable
+between page and card.
+
+**Primary interaction values remain component/route-specific.** The
+shipped `--nbcfc-primary` / `--nbcfc-primary-dim` values and the component-level
+button rows below do not define one exact semantic-token value for primary
+hover and active across the site. The `6% darker` / `8% darker` language in the
+pledge button row is not a named CSS token or a mode-authored hex/HSL pair.
+There is no global primary-hover or primary-active custom property in
+`variables.css`, and owner approved no global value. Use the exact source-backed
+per-component treatment where it exists; do not normalize it site-wide.
 
 The barometer's rail is not an interactive control, so WCAG 1.4.11 applies to
 **fill against track** (the thing carrying the state), not to the decorative
@@ -228,7 +361,14 @@ and pins both to the section box instead of the viewport. The sticky/modal pair
 are siblings of `.container`, so animating `.container` is safe and animating the
 section is not.
 
-**Known repo-wide defect — recorded, not fixed here.** `--font-heading` is
+**Canonical heading decision — owner-approved.** Montserrat is the canonical
+heading face for this system. The existing `/new-building-project` rules still
+reference undefined `--font-heading` with an Oswald fallback, while Oswald is
+not loaded. This design contract resolves the intended face to Montserrat;
+the source discrepancy is recorded and implementation must be separately
+authorized and verified before that route can claim the intended face.
+
+**Known repo-wide source discrepancy — not changed here.** `--font-heading` is
 referenced by `.building__hero-title` and `.building__section-title` and is
 **defined in no stylesheet**; `src/app/lib/fonts.ts` imports Bebas_Neue, Inter,
 Montserrat and Poppins and never Oswald. The landing page's display face is
@@ -237,11 +377,9 @@ the OS has no Oswald — the page does not ship its own heading face. Measured o
 the built page, the live heading renders "Vision" at **162.70px**, identical to
 generic `sans-serif` (**162.70**) and unlike `'Oswald'` (**170.72**).
 
-The pledge section references the *same token*, so both sections agree on every
-device. The defect is escalated for a separate decision — ship Oswald as a
-webfont, or replace the token with a loaded face — rather than fixed
-unilaterally inside a typographic-alignment task, because either fix changes the
-hero title and every section heading on the page.
+The pledge section references the same unresolved source token; the approved
+design intent is Montserrat, but runtime equivalence is not claimed until the
+route's source is separately updated and tested.
 
 ---
 
@@ -249,17 +387,23 @@ hero title and every section heading on the page.
 
 ### Pairing
 
-- **Display / H1 / H2**: Montserrat via `src/app/lib/fonts.ts` (`--font-montserrat`). Variable; axes: weight (300–900) — single font, not a stack.
-- **Page section headings on `/new-building-project`** are the one exception: they take the *host page's* token, `var(--font-heading, 'Oswald', sans-serif)` (§2). The pledge section's heading does the same, so it sits in the page's rhythm instead of arguing with the five sections above it.
+- **Display / H1 / H2**: Montserrat via `src/app/lib/fonts.ts` (`--font-montserrat`). Variable; configured weights 300–900. The shared global heading rule in `src/styles/global.css:47–50` also selects Montserrat at weight 700.
+- **Source discrepancy — `/new-building-project` section headings.** They request `var(--font-heading, 'Oswald', sans-serif)` (§2), but no `--font-heading` definition exists and Oswald is not loaded by `fonts.ts`. The owner has selected Montserrat as the canonical design face; the current CSS runtime fallback may still render Oswald if locally available or generic sans-serif. No application change is authorized here, so implementation must verify the route after its separately authorized source correction.
 - **Figures** — the `Pledged` and `Received` amounts — stay on `--font-display` (Montserrat) with tabular numerals at every size. Two faces do the section's work: the host page's face for the heading, the design system's face for the data. A third is not added.
-- **Body / labels / inputs**: Poppins (`--font-poppins`). Wght 300–900.
+- **Body / labels / inputs**: Poppins (`--font-poppins`). Configured weights 300–900; `body` uses Poppins in `src/app/layout.tsx` and `global.css`.
 - **Numbers in barometers**: Montserrat with `font-feature-settings: 'tnum' 1`. Tabular numerals so the 0 doesn't shift while the figure animates.
 - **Stack strings** (CSS variable ready):
 
 ```css
 --font-display: var(--font-montserrat), 'Montserrat', system-ui, sans-serif;
 --font-body:    var(--font-poppins),    'Poppins',   system-ui, sans-serif;
+--font-mono:    ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 ```
+
+The mono stack is the platform fallback; `fonts.ts` loads no mono face and the
+source contract has no named mono token. It is not asserted that a dedicated
+mono face is a brand pairing. This remains a whole-site owner decision; a route
+that does not use mono may catalogue it as unused for that route.
 
 ### Scale
 
@@ -274,18 +418,31 @@ Every step uses `clamp()` for display/heading; body is fixed.
 | `body-lg` | `1.0625rem` (17px) | 1.55 | 0 | 400 | Pledge section description |
 | `body-md` | `1rem` (16px) | 1.6 | 0 | 400 | Default body |
 | `body-sm` | `0.875rem` (14px) | 1.5 | 0 | 400 | Helper, metadata |
-| `caption` | `0.75rem` (12px) | 1.4 | 0.05em | 600 | Last-updated label; UPPERCASE where stated |
+| `caption` | `0.75rem` (12px) | 1.4 | 0.05em | 600 | Last-updated label; UPPERCASE where stated — below the 14px floor and not legal microcopy |
 | `number-xl` | `clamp(2.25rem, 5vw, 3.5rem)` | 1.0 | -0.02em | 800 | R-barometer big number, tabular |
+
+**Below-floor scale exception — owner decision still open.** `caption` is
+12px and is not legal microcopy; it is retained because it is an existing
+source token. The root contract allows below-14px type only for legal
+microcopy with a stated reason. This remains a whole-site ambiguity: approve
+the non-legal exception or authorize raising it to at least 14px and verify
+affected components. A route that does not use `caption` is not blocked by
+this site-wide font-size exception. The under-14px exception remains expressly
+unapproved.
 
 **Measure**: pledge description and form helper text — `max-width: 60ch`. Body paragraphs — `66ch`. Above 75ch on desktop breaks comprehension on long pledge copy.
 
 **Fluid type**: `clamp()` on display and heading steps only. Body stays fixed at 16px; fluid body breaks zoom behaviour.
 
-**Weights in use**: 400, 500, 600, 700, 800, and **900** — 600 is the §3 `caption` token (last-updated label) and 900's only recorded consumer was the hero's church block, removed in §10.9. Loaded weights 300, 400, 500, 600, 700, 800, 900; 300 generated but unused — **performance defect to address at next font audit**: drop 300 from `fonts.ts`. **600 must not be dropped** (used by `caption`); **900's consumer left with §10.9**, so 900 is now a removal candidate — confirm with a repo-wide `font-weight: 900` check first. Until then, the faces ship one unused weight.
+**Weights in use and loading inventory.** The root font module configures Montserrat and Poppins at 300/400/500/600/700/800/900, Inter at 400/500/600/700, and Bebas Neue at 400. Shipped page styles contain weights including 300, 400, 500, 600, 700, 800 and 900; font-family use of Inter and Bebas Neue is present in the Series Discussions Survey stylesheet. This confirms that the document's previous claim that Inter is unused was incorrect, but this source check is not a complete per-face/per-weight consumer inventory. Do not remove configured weights from this document based on the earlier claim; a full inventory is an owner-approved follow-up needed to state exact used weights without inference.
 
-**Loading**: next/font with `display: swap`, `size-adjust` to suppress CLS. Latin subset. (South Africa is bilingual English/Afrikaans on this site; Afrikaans glyph coverage is in Latin-1, so the Latin subset is sufficient. Future multilingual support is a §3 revisit.)
+**Loading**: `next/font/google`, `subsets: ['latin']`, `display: 'swap'` in `src/app/lib/fonts.ts`. No `adjustFontFallback`, `size-adjust`, or equivalent is specified there, so CLS suppression by size-adjust is not evidenced. `src/app/layout.tsx` declares `lang="en-ZA"`; the font subset is Latin. The claim of verified glyph coverage for all actual site content is not supported by a repository-wide script/content audit. Owner decision needed: approve English/Afrikaans as the complete language set and accept Latin coverage, or name additional scripts to verify.
 
-**Mono**: none required.
+**Mono**: no first-party mono font is loaded. `ui-monospace, SFMono-Regular,
+Menlo, Consolas, monospace` is a documented system fallback only. Whole-site
+G1 remains open until the owner decides whether NBCFC needs a dedicated mono
+face or explicitly approves system mono. `/about/pastors` does not use mono,
+so this is not a route blocker.
 
 ---
 
@@ -298,6 +455,57 @@ authoring any pledge component).
 ### Pl-exposed component set
 
 The pledge feature exposes / extends these components. Each must ship with state rows before code.
+
+**Root-contract coverage gap.** The following minimum set is mandatory for a
+site-wide G1 pass: button (primary / secondary / ghost / destructive × sm / md /
+lg), link (inline / standalone), input, textarea, select, checkbox, radio,
+switch, card, badge, alert, tooltip, modal, drawer, tabs, table, pagination,
+nav, breadcrumb, avatar, skeleton and empty state. The pledge-specific rows
+below are not a substitute for that set. Root `DESIGN.md` has no full five-field
+state row set for most of these components; elsewhere in this document are
+scoped component records and historical audits, not complete state contracts
+for every variant/size. Existing component behavior is deliberately not guessed
+here. For each missing component, the owner must approve its shipped anatomy,
+tokens, sizes and interactions before its states can be specified.
+
+**State-row audit against `~/.config/opencode/references/component-states.md`.**
+This is a gap register, not a replacement for complete state contracts. For
+each named state below, no five-field row is being fabricated: `tokens consumed
+→ UNRESOLVED; behaviour → UNRESOLVED; ARIA → UNRESOLVED; test → UNRESOLVED`.
+The component's source anatomy/interaction and owner-approved treatment are
+needed first. Existing scoped rows in this section do not close these
+site-wide gaps.
+
+| Mandatory component / source state set | State rows not established site-wide |
+|---|---|
+| Button — primary / secondary / ghost / destructive × sm / md / lg | Existing pledge row covers default, hover, focus-visible, active, disabled only for its described instance. **Missing** loading; selected/toggle; destructive variant; and every per-variant/per-size state mapping. Each missing row: `state → tokens consumed UNRESOLVED → behaviour UNRESOLVED → ARIA UNRESOLVED → test UNRESOLVED`. |
+| Link — inline / standalone | Drawer-link rows cover one navigation instance. **Missing** site-wide variant anatomy, tokens and sizes for inline and standalone links; for each type, default / visited / hover / focus-visible / active row mapping is not established. Each missing row has all four remaining fields UNRESOLVED. |
+| Input | Pledge text input rows cover default/focus/error only. **Missing** hover / filled / success / disabled / readonly / prefix-suffix, and global default/focus/error mapping. All missing rows have tokens, behaviour, ARIA and test UNRESOLVED. |
+| Textarea | **Missing** default / hover / focus / filled / error / success / disabled / readonly / prefix-suffix, resize behavior, and counter states (absent / within / at limit / over limit). Each row's tokens, behaviour, ARIA and test are UNRESOLVED. |
+| Select | **Missing** closed / open / option-hover / option-selected / disabled / multi-value-overflow. Tokens, behaviour, ARIA and test are UNRESOLVED per state. |
+| Checkbox | Pledge consent has a scoped default row only. **Missing** unchecked / checked / indeterminate / hover / focus-visible / disabled / error mapping and all sizes/instances. All fields beyond state are UNRESOLVED per row. |
+| Radio | **Missing** unchecked / checked / indeterminate (not applicable to native radio; owner must confirm omission) / hover / focus-visible / disabled / error. Tokens, behaviour, ARIA and test are UNRESOLVED; whether the reference's checkbox-shared indeterminate row applies to radio requires owner decision. |
+| Switch | **Missing** off / on / hover / focus-visible / disabled / pending. Tokens, behaviour, ARIA and test are UNRESOLVED per state. |
+| Card | Pledge console and drawer tile are scoped. **Missing** generic default / hover-if-clickable / focus-visible / selected / disabled / skeleton; conditional clickable-vs-static anatomy and tokens are UNRESOLVED. |
+| Badge | **Missing** info / success / warning / danger / dismissible states, sizes, anatomy, token use, ARIA and exact tests. |
+| Alert | **Missing** info / success / warning / danger / dismissible states, sizes, anatomy, token use, ARIA and exact tests. |
+| Tooltip | **Missing** hidden / visible / delayed / dismissed; trigger semantics, keyboard/touch invocation and timing are unresolved. |
+| Modal | Pledge modal and drawer share some scoped patterns. **Missing** global entering / open / exiting / scroll-locked / dismiss-blocked rows and variant-wide tokens, ARIA and tests. |
+| Drawer | Navigation and admin drawers are scoped. **Missing** global entering / open / exiting / scroll-locked / dismiss-blocked rows for remaining variants. |
+| Tabs | **Missing** default / hover / focus-visible / selected / disabled / overflow, including keyboard model and overflow response. |
+| Table (table row states) | Admin table is scoped. **Missing** generic row default / hover / selected / focused / expanded / loading / empty with tokens, behavior, ARIA and tests. |
+| Pagination | **Missing** default / hover / focus-visible / current / disabled / truncated / loading. |
+| Nav item | Drawer tile and shared header records are scoped. **Missing** site-wide default / hover / focus-visible / active-current / disabled mapping for all nav families. |
+| Breadcrumb | **Missing** default / hover / focus-visible / current-not-link / truncated / collapsed. |
+| Avatar | **No component state set is present in component-states.md**; anatomy, fallback and sizes still require source/owner definition before a contract can be written. |
+| Skeleton | State reference covers skeleton geometry under loading but not a separate component state row. Global anatomy, source-specific dimensions and reduced-motion behavior are not defined here. |
+| Empty state | **No separate state row is present in component-states.md**; content/action/tone, anatomy, responsive behavior and exact test require owner/source decisions. |
+
+The component-state reference also lists Toast, Combobox/Autocomplete,
+Date/Time picker, Multi-step wizard and Slider/Range, none of which are in the
+root contract's minimum set. Their existence as reference categories does not
+assert these components ship in NBCFC; if the owner confirms any are in scope,
+their complete state sets must be added before those components are built.
 
 #### `Button` (primary / secondary / ghost × sm / md / lg)
 
@@ -596,7 +804,7 @@ This validator applies the contract's fifteen checks to the mobile navigation un
 
 **Change boundary.** No visual render, browser test, accessibility run, or content check is claimed as performed by this spec amendment. The assertions above are implementation acceptance criteria. No deploy is authorized.
 
-**Neutral-ramp scope.** Root §2 defines nine documentation-only semantic swatch slots from existing source surfaces. Repeated values are explicit and intentional; the ladder is compact rather than fabricated. It introduces no runtime tokens or colors. This route refinement adds no neutral value.
+**Neutral-ramp scope.** Root §2 defines the nine-stop owner-approved neutral scale as a documentation mapping, not a runtime ramp. It introduces no runtime tokens or colors. This route refinement adds no neutral value.
 
 **Route-scoped G1 check ledger (15 checks).**
 
@@ -604,7 +812,7 @@ This validator applies the contract's fifteen checks to the mobile navigation un
 |---:|---|---|---|
 | 1 | Nine required sections, no unexplained N/A | PASS | Root §1–§9 remain in order; this is additive §4/§5/§8 route amendment. |
 | 2 | Every hex has semantic name and role | PASS | No hex/color token introduced; existing surfaces retained. |
-| 3 | Nine-step neutral ramp | PASS | Root §2 lists nine slots (50, 100, 200, 300, 400, 500, 600, 800, 950) with source token, hex, HSL, dark/light value and semantic role. Neutral 800 explicitly repeats the existing `--bg-tertiary` pair; the ladder is documentation-only and introduces no CSS token or color. |
+| 3 | Nine-step neutral ramp | PASS | Root §2 carries the nine-stop owner-approved neutral scale (50, 100, 200, 300, 500, 700, 800, 900, 950) as a documentation mapping; the ladder is documentation-only and introduces no CSS token or color. This route refinement adds no neutral value. |
 | 4 | Both modes authored independently | PASS | Existing dark/light section treatment preserved; no inversion. |
 | 5 | Measured contrast for every text token | PASS — inherited | No text color changes. Global measured contrast audit recorded in root §2; screenshot review remains required. |
 | 6 | Type rows complete | PASS | Existing root §3 type scale retains size, line-height, tracking, weight and use; this amendment changes section heading line-height only to 1.2. |
@@ -704,6 +912,18 @@ this section's existing table.
 | 481–768 | 24px |
 | 769–1024 | 32px |
 | ≥1025 | 40px |
+
+**Scope and authority.** Owner approved `src/styles/global.css`'s existing
+`.container` padding as the general-route rule. The values in the table above
+are retained only for pledge-specific layout/sections that explicitly own
+their section padding; they do not override `.container` and are not a
+site-wide edge-padding rule. General route behavior follows the cascade in
+source: 12px at ≤480; 15px at 481–768 (the later `max-width: 768px` rule wins
+at exactly 768); 30px at 769–1023; 40px at 1024–1439; and 60px at ≥1440 with
+a 1400px large-desktop max-width. These resolved ranges include the overlapping
+media-query precedence, rather than listing each selector's raw range
+independently.
+Do not “correct” either value family by applying it to the other scope.
 
 **Radius ladder.**
 
@@ -962,6 +1182,14 @@ method that produced them, and the audit trail, are in §13.12.
 
 **z-ladder.**
 
+The named values below are the design-level semantic ladder. The shared header
+currently has source values 200/300/300/400/500 that collide with or exceed the
+semantic `--z-toast`/`--z-modal` order. Owner direction is to **document the
+collision without restacking** in this docs-only pass. No CSS order is changed;
+the raw header stack remains a known site-wide implementation conflict and
+must be considered by any route that opens those overlays. Do not silently
+claim the current source is a reconciled total order.
+
 | Layer | Value | Use |
 |---|---|---|
 | `--z-base` | `0` | All content |
@@ -975,10 +1203,10 @@ method that produced them, and the audit trail, are in §13.12.
 **Header stack (shipped raw — recorded, not renamed).** `Header.css` places the
 bar at `200`, the mega panel at `300`, the drawer scrim at `300` and the drawer
 at `400`. The bar therefore collides with `--z-toast`, and the panel/scrim/drawer
-sit above `--z-modal` (`100`). This is a pre-existing defect of the shared
-header, outside the §11 colour pass; it is recorded here so the ladder is not
-read as complete. Correcting it means renaming four raw values into the ladder
-above, which changes stacking on every route and needs its own verification.
+sit above `--z-modal` (`100`). This is a pre-existing shared-header conflict,
+outside this docs-only scope. It is recorded so the ladder is not read as a
+reconciled total order. Correcting it changes stacking on every route and
+requires separate authorization and verification.
 
 ---
 
@@ -994,7 +1222,15 @@ Border-vs-shadow policy: **borders carry separation by default; shadows carry el
 | 3 — modal | `0 24px 48px rgba(0,0,0,0.6)` | Modal dialogs |
 | 4 — toast | `0 32px 64px rgba(0,0,0,0.7)` | Status banners |
 
-Light mode shadows reduce alpha by half.
+**Owner-approved light elevation rule.** Keep the same shadow geometry and
+halve only each shadow color's alpha for light mode; retain offsets, blur and
+spread exactly. For example, tier 1 is
+`0 1px 2px rgba(0,0,0,0.2)`; tier 2 is
+`0 8px 24px rgba(0,0,0,0.25)`; tier 3 is
+`0 24px 48px rgba(0,0,0,0.3)`; tier 4 is
+`0 32px 64px rgba(0,0,0,0.35)`. Tier 0 remains `none`. These are the exact
+documentation strings derived from the existing dark strings and approved
+rule. No CSS shadow token is added or modified in this pass.
 
 **Overlay scrim**: `rgba(0,0,0,0.6)` dark, `rgba(255,255,255,0.4)` light. Used only behind modals.
 
@@ -1023,9 +1259,9 @@ Light mode shadows reduce alpha by half.
 3. **Don't** hardcode the goal as `R2,000,000` anywhere in code. Always read from `CampaignSettings`. Consequence: every finance update requires code.
 4. **Don't** show individual pledger names or amounts on the public page. Only the totals. Consequence: POPIA breach + a public donation list becomes a competitive status game.
 5. **Don't** use the existing `--nbcfc-primary` (`#458787`) as text on `--bg-primary`. Measured: **4.52:1** on dark `#121212` (0.02 over the floor — fragile) and **3.80:1** on light `#f5f5f5`, which fails. The earlier 3.01:1 figure was not reproducible on either surface and is corrected here. For text use `--nbcfc-primary-text`; on primary fills use `--nbcfc-primary-dim` paired with `--nbcfc-on-primary`.
-6. **Don't** paginate the admin list above 50 rows. Larger pages require a server-side query, not in-memory filter, and the design contract does not govern query plans.
+6. **Don't** paginate the admin list above 50 rows. Larger pages require a server-side query, not in-memory filtering; consequence: larger in-memory pages increase response/render work and make this presentation contract silently imply an unbounded client-side data load. Query-plan design itself is outside this design contract.
 7. **Don't** ship a wiped pledges count anywhere public (e.g., "× pledges from × families"). Consequence: a sparse barometer in week one reads as failed-the-launched-not-the-project.
-8. **Don't** add a third display face without a named job for it. The repo already loads Bebas_Neue and Inter unused. One exception was on record: `Playfair Display` 600, loaded for the homepage service-times strip because the hero's poster face (`WelcomeChristmas`) cannot be served (§10.1). **That exception is closed.** The poster is retired, the strip is back in Montserrat, and the face was deleted from `fonts.ts` rather than left in the root class with no rule pointing at it. There are no open exceptions.
+8. **Don't** add a third display face without a named job for it. `fonts.ts` configures Montserrat, Poppins, Inter and Bebas Neue; Inter and Bebas Neue have stylesheet consumers in the Series Discussions Survey, so they are not evidence of unused faces. Playfair Display's former seasonal-strip exception is closed: the poster is retired, the strip is back in Montserrat, and Playfair Display was removed rather than shipped without a consumer. A font without a named visual role adds transfer and layout cost without a designed benefit.
 9. **Don't** set seasonal text in `--nbcfc-primary-dim` on the hero wall — it measures **3.68:1** against `--seasonal-wall-1`, below the 4.5:1 AA floor. The retired ramp's base stop `#D3BDA6` was worse (oxblood 4.22:1, teal 3.15:1). Per §10.4 no text sits on the wall at all; the plate carries it.
 10. **Don't** ship a self-starting, infinite animation without a `@media (prefers-reduced-motion: reduce)` counter-rule on the same selector — WCAG 2.2 SC 2.2.2. It is checkable rather than a judgement: every `animation: … infinite` declaration in a **shipping** stylesheet must be matched by its selector inside a reduced-motion block; one-shot entrance animations are out of scope because they do not loop. **43 such declarations across 18 stylesheets** ship, and every one carries a counter-rule — verified by parsing the rule set, not by grep. A selector that is provably unreachable is **deleted, not guarded**: a guard on dead CSS is coverage that does not exist. Consequence: looping motion a user cannot stop, which is the thing 2.2.2 forbids.
 
@@ -1049,6 +1285,40 @@ Light mode shadows reduce alpha by half.
 | 1536 | Canvas ceiling | Content remains centred with `max-width: 1200px` |
 
 **Collapsing strategy.**
+
+**Root-contract coverage gap.** The strategies below describe only named,
+source-backed instances. The site-wide mandatory component set in §4 does not
+have an approved per-component responsive matrix here. Rows marked
+**UNSPECIFIED — owner decision** cannot be completed from a shared CSS rule or
+from the pledge/drawer examples without inventing behavior.
+
+| Component / variant | Current source-backed behavior | G1 status / decision required |
+|---|---|---|
+| Button: primary / secondary / ghost / destructive, sm / md / lg | Pledge button sizes and one primary action are specified in §4; site-wide variant/size mappings are not. | **UNSPECIFIED** — approve each variant/size's wrap, stack, full-width and minimum-size behavior. |
+| Link: inline / standalone | Drawer submenu links wrap; no site-wide responsive mapping for both link types. | **UNSPECIFIED** — decide line wrapping, truncation and target behavior by type. |
+| Input | Pledge inputs full-width below 768px, two columns max above (§4). | Scoped only; approve global/form-specific breakpoints and prefix/suffix behavior. |
+| Textarea | No complete state or resize policy. | **UNSPECIFIED** — approve resize, counter and narrow-width policy. |
+| Select | No complete state/overflow or native-vs-custom responsive behavior. | **UNSPECIFIED** — owner decision required. |
+| Checkbox / radio | Pledge consent checkbox only; no responsive policy for radio or grouped controls. | **UNSPECIFIED** — approve group wrapping and target spacing. |
+| Switch | No complete component/responsive contract. | **UNSPECIFIED** — owner decision required. |
+| Card | Pledge card source and drawer tiles are scoped; responsive strategy for generic/clickable/selected cards is absent. | **UNSPECIFIED** — approve card grid and card-to-list behavior by route family. |
+| Badge | Existing semantic badge colors are recorded; no wrap/overflow policy for badge collections. | **UNSPECIFIED** — approve wrap vs truncation. |
+| Alert | No global alert layout states or responsive policy. | **UNSPECIFIED** — owner decision required. |
+| Tooltip | No complete interaction or narrow-screen alternative. | **UNSPECIFIED** — approve touch/keyboard fallback and placement. |
+| Modal | Pledge modal is specified; no global width, height, scroll, or breakpoint mapping. | **UNSPECIFIED** — approve modal variants and mobile presentation. |
+| Drawer | Mobile navigation drawer is specified below 1024px; pledge admin drawer has a scoped 360px/full-screen rule. | Scoped only; approve remaining drawer usages and common token mapping. |
+| Tabs | No overflow/collapse strategy. | **UNSPECIFIED** — approve scroll, wrap, or select replacement per tab set. |
+| Table | Admin table's narrow card-list/horizontal scroll behavior is specified; behavior for other data tables is not. | Scoped only; approve global table-to-card threshold and exceptions. |
+| Pagination | No responsive layout/collapse strategy. | **UNSPECIFIED** — approve compact controls and truncation threshold. |
+| Nav | Shared header desktop/drawer breakpoint at 1024px and drawer structure are specified. | Scoped only; approve other navs and their collapse threshold. |
+| Breadcrumb | No wrap, truncation or collapse strategy. | **UNSPECIFIED** — owner decision required. |
+| Avatar | No size ladder, overflow, or responsive behavior. | **UNSPECIFIED** — owner decision required. |
+| Skeleton | No responsive geometry contract for mandatory generic component. | **UNSPECIFIED** — approve per-component sizing/matching rule. |
+| Empty state | No content/layout responsive contract. | **UNSPECIFIED** — approve message/action stacking and illustration behavior. |
+
+The existing breakpoints and pledge-only responsive rules following this table
+remain intact. They do not turn an unspecified mandatory component into a
+resolved state or a global rule.
 
 - Nav `≥1024` → drawer/modal `<1024`.
 - Header "Plan a Visit" hides `≤1180`; "Give" hides `≤640`. There is no single
@@ -1136,11 +1406,33 @@ Light mode shadows reduce alpha by half.
 
 **+30% string expansion.** The pledge form's first-name field holds 40 chars max. The copy "Pledge towards the new campus" is 32 characters and grows under localisation into Afrikaans — every container is tested with the longest realistic string before sign-off.
 
+**Coverage limit.** That requirement is a pledge/drawer acceptance note, not
+evidence that every mandatory component or every route survives +30% copy.
+No site-wide expansion run is recorded; the responsive check remains blocked
+until the owner defines representative content/locales and the full component
+matrix is tested.
+
 ---
 
 ## 9. Agent Prompt Guide
 
 ### Quick reference (copy-pasteable)
+
+The following compact block is the pledge/drawer quick reference; it is not a
+complete site-wide 6–8-value brief because its source tokens have the gaps
+called out in §2. The later longer block is retained as historical detailed
+handoff material, not a second source of truth.
+
+```text
+primary fill:       --nbcfc-primary-dim / --nbcfc-on-primary (5.70:1)
+text:               --text-primary; body 16px / 1.6
+display/body:       Montserrat / Poppins via next/font
+spacing base:       4px; related group 16px; card related 24px
+radius:             input 4px; control/card/modal 16px; pill 999px
+focus:              --nbcfc-primary, 2px / 3px offset; ≥3:1 both surfaces
+container:          max 1200px; pledge host page max 1100px
+nav:                drawer below 1024px; desktop navigation at ≥1024px
+```
 
 ```
 --nbcfc-primary:        #458787  hsl(180 31% 40%)   decorative
@@ -6017,3 +6309,115 @@ the text only moves the boundary outwards — so the attestation of this text li
 checked rather than read: in the commit that carries it, whose message states the delta mechanically
 (`git diff --numstat 563bca9..HEAD -- DESIGN.md`) instead of describing it. This paragraph therefore
 makes no claim about its own coverage, which is the only form that needs no sixth pass to close.
+
+---
+
+## Current root-contract validator — whole-site and `/about/pastors` G1
+
+**Scope and evidence.** This is the current root-document verdict, superseding
+any earlier whole-document pass language. Whole-site and `/about/pastors`
+route-design scopes are evaluated independently using the approved amended
+validator in `~/.config/opencode/references/design-contract.md`; the route-only
+scope does not pass or waive whole-site G1. Evidence reviewed includes the
+current `src/styles/variables.css`, `src/app/lib/fonts.ts`, `src/app/layout.tsx`,
+`src/styles/global.css`, route delta `docs/design/pastors-landing.md`, route
+discovery and route/shared-shell source. State names were checked against
+`/Users/nbcfcdesign/WorkBuddy AI/2026-10-20-09-49-59/THAPZA-WEB-DESIGN-v2/references/component-states.md`.
+`node scripts/contrast-audit.mjs` was run: **84 named measurements, 0
+failures**. This is a bounded feature/site sample, not a repository-wide audit
+of every text token, mode, palette role, component adjacency, or route. Only
+project-root `DESIGN.md` was edited in this pass; no application or route-spec
+source was changed.
+
+### Section ledger
+
+| Section | Status |
+|---|---|
+| 1. Visual Theme & Atmosphere | Present. Measurable pledge scope; one-accent interpretation for seasonal/route palettes remains a whole-site decision. |
+| 2. Color Palette & Roles | Present. Nine neutral stops and disabled/info roles are owner-approved documentation mappings, not CSS declarations; full literal/HSL census, canonical HSL source format, global hover/active and semantic surface audit remain open. |
+| 3. Typography Rules | Present. Montserrat is canonical by owner decision; source alias/runtime verification, mono face, size-adjust, weight-use census, language/glyph verification and 12px caption exception remain open. |
+| 4. Component Stylings | Present. The whole-site 22-family state gap register remains incomplete. `/about/pastors` page links/card have rows, but the route inventory omits applicable shared-shell components and their complete state rows. |
+| 5. Layout Principles | Present. General `.container` source padding is authoritative and pledge padding is scoped; the 4px scale is stated, but whole-site spacing census and shared-header z-order reconciliation remain incomplete. |
+| 6. Depth & Elevation | Present. Elevations 0–4 have authored dark strings and exact light strings derived by the approved half-alpha rule; surface/separation use and remaining source-site audit are not fully reconciled. |
+| 7. Do's and Don'ts | Present. 9 Do / 10 Don't; every Don't names a consequence. |
+| 8. Responsive Behaviour | Present. Whole-site component/page matrix is incomplete. `/about/pastors` gives route-content breakpoints but omits shared header, drawer, search, footer and fixed-widget behavior. |
+| 9. Agent Prompt Guide | Present. Quick reference, three prompts, iteration order and five drift errors are present; its core values remain feature-scoped. |
+
+### Token inventory (source-backed, not target completeness)
+
+| Inventory item | Delivered in current source/document | Contract target | Result |
+|---|---:|---:|---|
+| Neutral steps | 9 documented stops (`50,100,200,300,500,700,800,900,950`) per mode; 0 declarations in `variables.css` | 9 documented | Mapping approved; implementation/source declarations absent |
+| Surfaces | 3 mapped page surfaces per mode; `--card-bg` additionally | 3 per mode | 3/3 base/raised/sunken source values; info base/card mappings also documented |
+| Borders | 2 named roles (`--border-color`, `--border-hover`); `--card-border` and input-specific values also exist | 2 | Two semantic roles present; exhaustive role/HSL census incomplete |
+| Text roles | 3 source roles (`--text-primary`, `--text-secondary`, `--text-tertiary`) plus `--text-meta`; `--text-disabled` maps to tertiary | 3 primary/secondary/disabled | Disabled mapping approved; 4 documented surface measurements pass ≥3:1 advisory; per-control measurement remains required |
+| Semantic roles | Success, warning, danger, and owner-approved info mapping | 4 | 4 documented roles; info uses primary-text and 8% teal surface mix; no new CSS declaration |
+| Focus ring | 1 primary teal ring; source measurements 4.52/4.20 dark and 3.80/3.38 light against page/card | 1, ≥3:1 against both adjacent surfaces | Listed pairs pass; full route/component adjacency census incomplete |
+| Elevation | 5 tiers, 0–4 | 5 | Dark and exact half-alpha light documentation strings present; no CSS changes |
+| Radius steps | 5 semantic steps: 4px input, 16px control/card/modal, 999px pill; circular 50% treatment | Full ladder + assignment | Ladder and assignments present; historical source divergences documented |
+| Spacing steps | 9 named steps (`--space-1`, 2, 3, 4, 6, 8, 12, 16, 24) | Base-derived scale | 4px base; whole-site live spacing-token/use census remains incomplete |
+| Z-layers | 5 semantic layers plus drawer aliases and raw header/search values | Named reconciled ladder | Names documented; shared header values collide with semantic order, no restack authorized |
+
+### State row-set coverage
+
+| Scope | Coverage result |
+|---|---|
+| Whole-site | **Incomplete — 22 mandatory component families.** §4 records missing state rows by name, but these are gap entries, not five-field rows. Complete contracts are not inferred for unbuilt/undocumented behavior. |
+| `/about/pastors` route inventory | **Incomplete.** The delta specifies five-field link rows and informational-card rows. The route also includes the shared Header (desktop nav/menus, mobile drawer, search dialog, theme switcher, CTAs), Footer links, BackToTop button and Resources feedback/fixed link from `src/app/layout.tsx`; the route delta does not inventory/specify all their applicable state rows. `Pastors.tsx` still ships a two-button group switcher, while the delta explicitly removes that interaction; verify its removal during implementation review, but it is not an unresolved target behavior in the route spec. |
+
+### Fifteen checks
+
+| # | Validator check | Result | Evidence / exact status |
+|---:|---|---|---|
+| 1 | Nine required sections present; no unexplained N/A | **PASS — both** | Sections 1–9 are present in contract order. |
+| 2 | Every hex has semantic name, HSL and role | **BLOCK — both** | Whole-site §2 still lacks a complete census of hex/RGBA literals and semantic roles across this long historical document/source tree; route spec uses `--card-border` (`#333` / light RGBA) without a documented HSL pairing, and shared-shell route colors are not completely inventoried. HSL conversions are documentation-only, not CSS format claims. |
+| 3 | Neutral scale has nine steps | **PASS — both** | §2 now documents the nine owner-approved stops and both-mode values with roles. These are contract mappings, not `variables.css` declarations. |
+| 4 | Both modes fully authored independently | **BLOCK — both** | Whole-site semantic surface variants, every palette role, and global primary hover/active remain incomplete. The route specifies dark/light for its page tokens, but the actual shared-shell inventory and its modes are not fully covered; not enough evidence to pass the route-level mode contract. |
+| 5 | Measured contrast beside every text token | **BLOCK — whole-site; PASS — route text only** | The 84-pair script passes its bounded cases. Whole-site all-token/all-surface measurement is missing. Route body/name/link text pairings have stated measured card values; shared-shell and every conditional state are outside that table and contribute to the route inventory gap. |
+| 6 | Every type-scale row has size, line-height, tracking, weight, use | **PASS — both** | §3 scale rows have all required fields; route delta gives explicit size, line-height, tracking, weight and use. |
+| 7 | Body measure stated in `ch` | **PASS — both** | Root states 60ch/66ch; route delta states 68ch. |
+| 8 | Scope-aware complete five-field state row sets | **BLOCK — whole-site and route** | Whole-site mandatory component gap register is not a set of completed five-field rows. Route delta covers content links and informational cards, but omits shared header/nav, dropdowns, drawer, search dialog/input/results, theme switcher, footer links and fixed widgets. The existing group switcher is explicitly removed by the route target; verify source conformance during implementation review. |
+| 9 | Spacing scale derives from one stated base | **BLOCK — whole-site; PASS — route values** | Whole-site live spacing-use/off-scale audit remains incomplete. The route delta uses the declared 4px-based token ladder and route spacing values in multiples of 4px; it uses root spacing and does not redefine the scale. |
+| 10 | Radius ladder defined | **PASS — both** | §5 defines and assigns the five semantic radius steps plus the circular treatment; the route consumes the specified input/control/card steps. |
+| 11 | Named z-index ladder | **BLOCK — both** | The names exist, but the shared Header raw values (200/300/300/400/500) collide with or exceed semantic modal/toast ordering. The route includes the shared header and overlays, so the unresolved collision affects its scope too. |
+| 12 | Shadow strings authored, not framework defaults | **PASS — both** | §6 supplies exact authored 0–4 strings for dark and exact light strings under the approved half-alpha rule; route profile surfaces use tier 0. |
+| 13 | §7 has ≥8 Do and ≥8 Don't; every Don't has consequence | **PASS — both** | Root §7 has 9 Do / 10 Don't with consequences; route delta has 8 Do / 8 Don't with consequences. |
+| 14 | Scope-aware responsive coverage | **BLOCK — whole-site and route** | Whole-site matrix is incomplete. Route delta covers masthead, profile sections, portraits, social links and copy, but not shared header nav/drawer/search, footer, BackToTop or Resources fixed link; these are in the actual root layout inventory. |
+| 15 | No value ambiguous enough to be read two ways | **BLOCK — both** | Whole-site still has unresolved palette/HSL census, spacing coverage, z-order, typography source discrepancies, below-floor caption, state and responsive gaps. Route inherits the shared z collision and has no complete shared-shell inventory; its specified page-content behavior does not resolve those route-visible uncertainties. |
+
+### Exact sections changed in this repair
+
+Sections **1–9** received owner-approved documentation mappings and scoped
+clarifications: §1 scope, §2 neutral/info/disabled values and HSL conversion
+method, §3 Montserrat intent, §5 container-padding authority and z collision,
+§6 exact light-shadow strings, plus opening/current-validator scope language.
+The long historical sections, prior audit evidence, and route-specific
+amendments remain intact. No source other than root `DESIGN.md` was changed.
+
+### Open owner decisions (blocking)
+
+1. **Section 1 palette scope:** decide whether shipped seasonal and route-specific palettes are explicit exceptions to the one-accent-hue system rule. Until decided, the whole-site palette scope remains ambiguous.
+2. **Section 2 format and audit:** decide whether canonical CSS custom properties must be migrated to HSL (or approve hex/RGBA source with HSL documentation-only). Authorize the full source/document literal-to-semantic-role/HSL census and exhaustive contrast matrix. The nine-stop values, info mapping and disabled mapping are approved for documentation only; applying them as source declarations requires a separate source-change authorization.
+3. **Section 2 interactions/roles:** authorize source-backed component/route-specific hover/active inventory (no global primary values were approved); complete the semantic surface variants and actual adjacent-surface contrast audit for all shipped palette roles.
+4. **Section 3 fonts/languages:** authorize resolving the `/new-building-project` `--font-heading` source discrepancy to canonical Montserrat; decide system mono versus a dedicated mono face; approve `size-adjust`/fallback sizing policy; confirm actual language/script set for glyph verification; decide whether the 12px non-legal `caption` is raised to ≥14px or explicitly excepted. Complete the per-face/per-weight consumer inventory.
+5. **Section 4 components:** complete source/owner-approved anatomy, tokens, variants/sizes, interactions, ARIA and exact tests for the 22-family whole-site minimum set. For any component not currently built, owner must decide whether and how it is intended to behave before implementation. Existing gap entries are not state rows.
+6. **Section 5 layout:** complete the whole-site spacing-token/use census and identify any actual off-scale values to normalize or explicitly except. General `.container` padding is resolved to the existing global source; pledge section padding remains feature-scoped. Owner approval is still needed to reconcile the shared-header z stack with the semantic ladder; no restacking was authorized.
+7. **Section 8 responsive:** complete the site-wide shipped-page/component responsive matrix, touch/overflow and +30% expansion verification. For `/about/pastors`, add shared shell components to its inventory and document their applicable responsive behavior, or define a narrower route-shell composition by owner decision. Route-specific content behavior is stated; no speculative site-wide collapse behavior was added.
+
+### Verdict
+
+**Whole-site G1: BLOCK — 7/15 checks pass** (checks 1, 3, 6, 7, 10, 12, 13).
+The owner-approved neutral scale is documented but is not implemented in CSS;
+whole-site audit gaps remain. **`/about/pastors` route G1: BLOCK — 8/15 checks
+pass** (checks 1, 3, 6, 7, 9, 10, 12, 13). This route result does not
+change whole-site status. Route blockers are checks 2, 4, 5, 8, 11, 14 and 15,
+chiefly the unlisted shared shell, its color/contrast/state/responsive rows, the
+shared z-order collision, and the incomplete route-visible hex census. Add the
+shared-shell inventory/state/responsive specification and close those exact
+palette/z ambiguities, then rerun the route validator before route component
+implementation. Whole-site G1 requires closure of the site-wide open items and
+a fresh fifteen-check audit.
+
+**Application-code statement:** no application code, component, stylesheet,
+page, route delta, or runtime source was changed in this pass. Only root
+`DESIGN.md` was edited.
