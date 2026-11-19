@@ -228,4 +228,74 @@ This table validates this named route only. It does not assert or imply a whole-
 4. **Fallback metrics (check 15):** Do you accept Next 15.5.7's default `adjustFontFallback=true` from the current `next/font/google` calls as satisfying the root's explicit fallback-metrics/`size-adjust` requirement, or specify an alternative policy? The now-successful build resolves the transient DNS failure only.
 5. **Image gate (G3, not a design choice):** no crop change is authorized. During implementation verification compare source-coordinate crop at 375×812 and 1280×900 against §4; if it differs, stop and seek explicit owner approval before any crop change.
 
-**Implementation statement:** no application component, TS/TSX, CSS, or runtime code was changed or assessed. Only this route design delta was edited. No deployment was attempted.
+**Implementation statement (as of the original validator run):** no application component, TS/TSX, CSS, or runtime code had been changed or assessed; only this route design delta was edited, and no deployment was attempted.
+
+**Superseded by the implementation record below.** Code for this route was written on 19 Nov 2026 on explicit owner direction, with route G1 still BLOCK. The validator result above stands as the specification-level verdict; it is not a PASS, and no deployment of this route has been made.
+
+---
+
+### Implementation record — post-G1 build (2026-11-19)
+
+Owner direction on 18 Nov was to stop designing and ship the page, so the build proceeded with route G1 still **BLOCK** (checks 2, 5, 8, 11, 15). This section records what was built and what was measured. It does not change the validator result above and it does not claim G1 PASS.
+
+**Files changed**
+
+| File | Change |
+|---|---|
+| `src/pages/Pastors/Pastors.tsx` | Rewritten as a server component. `'use client'`, `useState`, `useEffect`, `framer-motion` and `AnimatePresence` removed. Two `<section>` groups in normal flow, `aria-labelledby="senior-pastors"` / `"founders"`, heading order h1 → h2 group → h3 name → h4 feature/SMI/socials. |
+| `src/pages/Pastors/Pastors.css` | Rewritten. Route-local shell padding, masthead, group rhythm, flat card, inset group rule, two-column profile, 44×44 social targets, explicit focus ring. |
+
+No shared-shell file, token, or other route was touched.
+
+**Content parity — verified on the rendered production build, not in source**
+
+Rendered at `localhost:3101` (new) and `localhost:3100` (current live page, with the Founders tab clicked):
+
+- Every text node identical, in the same order: 16 strings, exact match including `’Heartbeat Woman’` and `women’s empowerment`.
+- All 6 links identical: same `href`, `target="_blank"`, `rel="noopener noreferrer"`, same `aria-label` values (`Facebook`, `Instagram`, `YouTube`).
+- Both image URLs and both `alt` strings identical.
+- The only text reduced from two occurrences to one each is `Senior Pastors` and `Founders`: they appeared twice in the old page (tab button plus badge) and once now (group heading). No label was lost, only its duplicate.
+- Group order unchanged: Senior Pastors, then Founders.
+
+**Photo crop — measured against the pre-change geometry**
+
+`object-fit: cover` and `object-position: 50% 25%` are unchanged on both images. Box ratios are held to the pre-change values:
+
+| Viewport | Old box | New box | Ratio | Rendered overflow |
+|---|---|---|---|---|
+| 375×812 | 318.625 × 420 (0.75863) | 294 × 387.53 (0.75863) | identical | proportional (13.45 px top / 40.35 px bottom vs 14.56 / 43.68) |
+| 768×1024 | stacked, same ratio | 255 × 336 in a 2fr/3fr card | identical | proportional |
+| 1280×900 | 507.09 × 761.11 (0.66626) | 423.83 × 635.73 (0.66667) | identical within 0.06% | Senior: 0 px. Founders source is 1638×2048 so 2:3 crops 8% per side — the same crop the old desktop box applied. |
+
+**Breakpoints** — 375 / 481 / 768 / 1024. The profile is stacked below 768, two-column from 768, and 5fr/7fr from 1024. The group rule is inset to the shell width via a background gradient, not a full-bleed border.
+
+**Build and budget**
+
+- `npx tsc --noEmit`: clean.
+- `npm run build`: exit 0, all routes generated.
+- `/about/pastors` first-load JS: **103 kB** (church budget < 120 kB).
+- Console on production build load: **zero entries**. All four images loaded (`naturalWidth > 0`).
+
+**Contrast — measured on the rendered page, both themes**
+
+Computed from resolved styles and alpha-composited over the real surfaces (dark page `#121212`, dark card `#1a1a1a`, light page `#f5f5f5`, light card `#fafafa`):
+
+| Element | Dark | Light |
+|---|---|---|
+| h1 / h2 group / h3 name | 18.73 / 18.73 / 17.40 | 15.96 / 15.96 / 16.67 |
+| h1 accent | 7.59 | 5.23 |
+| Masthead subtitle | 9.43 | 7.31 |
+| Profile lead and copy | 9.00 | 7.49 |
+| Feature heading / copy | 17.40 / 9.00 | 16.67 / 7.49 |
+| SMI heading / copy | 14.09 / 7.70 | 14.42 / 6.90 |
+| MySMI button label on `--nbcfc-primary-dim` | 5.70 | 5.70 |
+| Social icon on `--nbcfc-primary-dim` | 5.70 | 5.70 |
+| Group icon glyph in tint chip | 6.47 / 7.22 (founders) | **4.42** / 6.11 (founders) |
+
+The one number under 4.5 is the Senior Pastors group icon glyph in light mode at **4.42:1**. It is a decorative, `aria-hidden` 18 px glyph inside a redundant heading row, so the applicable requirement is the 3:1 non-text threshold, which it clears. It is recorded rather than adjusted, because darkening it would require either a new colour literal or a per-theme tint change the contract does not currently authorise.
+
+**Keyboard** — tabbed the full cycle on the built page. All six page links are reachable and every focused element resolves `outline-style: solid` (2 px `--nbcfc-primary`, 3 px offset; ring contrast 4.57:1 on the dark page, 3.75:1 on the light card). No element on this route traps or skips focus. The ring follows each control's own radius, so the 44 px social circles keep circular rings.
+
+**Still not run, and not claimed**
+
+Lighthouse, axe, screen-reader pairings, contrast scan outside the pairs above, `saveData` opt-out, 320 px reflow, +30% text expansion, and throttled-4G LCP/INP/CLS. The two Cloudinary images are 135,355 and 240,092 bytes; the second is `loading="lazy"` and below the fold.
