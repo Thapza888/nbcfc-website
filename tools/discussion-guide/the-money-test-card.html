@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<title>The Money Test — card image</title>
+<style>
+/* ============================================================
+   NBCFC — Faith, Money, Legacy · resources-card image
+   Output: 1920 x 1080 (16:9)
+
+   WHY THIS COMPOSITION
+   The resources card is `.res-card__thumb { height: 200px }` with a fluid
+   width, so the rendered box ratio swings from 1.287:1 (900px viewport)
+   to 1.910:1 (414px viewport). object-fit is `cover`, position 50% 50%.
+
+   Measured visible source region per viewport (1920x1080 source):
+     900px  -> 1390x1080   loses 27.6% of WIDTH   safe x 265-1655
+     1280px -> 1728x1080   loses 10.0% of WIDTH
+     414px  -> 1920x1005   loses  6.9% of HEIGHT  safe y  37-1043
+
+   So the binding constraint is HORIZONTAL, driven by the 900px 3-column
+   breakpoint. Everything is centred inside x 265-1655 / y 37-1043 so no
+   viewport clips the lockup.
+
+   The card also lays a 38x38 white badge over the top-left and a
+   10% -> 45% black gradient over the image, so nothing critical sits
+   in the top-left or the bottom band.
+   ============================================================ */
+
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-500.ttf') format('truetype');font-weight:500}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-600.ttf') format('truetype');font-weight:600}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-700.ttf') format('truetype');font-weight:700}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-800.ttf') format('truetype');font-weight:800}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-900.ttf') format('truetype');font-weight:900}
+@font-face{font-family:'Poppins';src:url('./fonts/Poppins-400.ttf') format('truetype');font-weight:400}
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+html,body{
+  width:1920px;height:1080px;overflow:hidden;
+  background:#458787;
+  -webkit-font-smoothing:antialiased;
+}
+
+.card{
+  position:relative;
+  width:1920px;height:1080px;
+  background:#458787;
+  overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+
+/* ── field texture, mirrored from the guide's cover ── */
+.grid{
+  position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.055) 0 1px,transparent 1px 120px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.045) 0 1px,transparent 1px 120px);
+}
+.arc{position:absolute;border-radius:50%;pointer-events:none}
+.arc1{right:-460px;top:-400px;width:1500px;height:1500px;border:1px solid rgba(255,255,255,.15)}
+.arc2{right:-230px;top:-170px;width:1500px;height:1500px;border:1px solid rgba(255,255,255,.10)}
+.arc3{right:0;top:60px;width:1500px;height:1500px;border:1px solid rgba(255,255,255,.065)}
+.arcL{left:-560px;bottom:-620px;width:1400px;height:1400px;border:1px solid rgba(255,255,255,.07)}
+.glow{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 760px 620px at 20% 104%,rgba(255,255,255,.11) 0%,rgba(255,255,255,0) 70%);
+}
+.vignette{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 1560px 1140px at 50% 46%,rgba(18,54,54,0) 42%,rgba(18,54,54,.26) 100%);
+}
+
+/* ── lockup ── */
+.lock{
+  position:relative;z-index:5;
+  display:flex;flex-direction:column;align-items:center;
+  text-align:center;
+  padding-bottom:54px;
+}
+
+.flame{height:96px;width:auto;display:block;margin-bottom:28px}
+
+.eyebrow{
+  font-family:'Montserrat',sans-serif;
+  font-size:44px;font-weight:700;letter-spacing:.34em;text-transform:uppercase;
+  color:rgba(255,255,255,.90);
+  text-indent:.34em;
+}
+
+.series{
+  display:inline-flex;align-items:center;gap:26px;
+  margin-top:26px;
+  border:2px solid rgba(255,255,255,.46);
+  border-radius:999px;
+  padding:11px 34px 9px;
+  font-family:'Montserrat',sans-serif;
+  font-size:40px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;
+  color:#fff;
+  text-indent:.26em;
+}
+.series .lbl{font-weight:800;letter-spacing:.30em;color:rgba(255,255,255,.62);text-indent:.30em}
+.series .sep{display:block;width:2px;height:30px;background:rgba(255,255,255,.40)}
+
+.title{
+  margin-top:46px;
+  font-family:'Montserrat',sans-serif;
+  font-weight:900;
+  font-size:140px;
+  line-height:.97;
+  letter-spacing:-.022em;
+  text-transform:uppercase;
+  color:#fff;
+}
+.title span{display:block}
+.title .dim{color:rgba(255,255,255,.86)}
+
+.rule{width:300px;height:7px;background:#fff;opacity:.94;margin-top:38px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="grid"></div>
+  <div class="arc arc1"></div><div class="arc arc2"></div><div class="arc arc3"></div><div class="arc arcL"></div>
+  <div class="glow"></div><div class="vignette"></div>
+
+  <div class="lock">
+    <img class="flame" src="./nbcfc-mark-white.png" alt="">
+    <div class="eyebrow">Discussion Guide</div>
+    <div class="series">
+      <span class="lbl">Series</span><span class="sep"></span><span>Faith, Money, Legacy</span>
+    </div>
+    <div class="title">
+      <span>The</span>
+      <span class="dim">Money Test</span>
+    </div>
+    <div class="rule"></div>
+  </div>
+</div>
+</body>
+</html>

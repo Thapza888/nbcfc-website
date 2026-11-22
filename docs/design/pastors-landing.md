@@ -339,4 +339,67 @@ Owner direction: stay off the current trend grammar that reads as machine-made. 
 
 **Visible changes that are typographic, not content:** the group labels render uppercase via `text-transform` (the text is still `Senior Pastors` / `Founders`), and each name now sets above its portrait instead of beneath it. No word, link, href, `target`, `rel`, `aria-label`, image URL, `alt`, or group order changed.
 
-Still not run: Lighthouse, axe, screen readers, throttled-4G LCP/INP/CLS, 320 px reflow, +30% text. Route G1 remains BLOCK 10/15.
+### Verification record — 19 Nov 2026, production URL `www.nbcfc.co.za/about/pastors`
+
+Run against the deployed build of commit `3bd6738`, plus the local production build for the one change made after it.
+
+**Lighthouse 12 (mobile preset, simulated 4G: 1.6 Mbps, 150 ms RTT, 4× CPU)**
+
+| Category | Score |
+|---|---|
+| Performance | 100 |
+| Accessibility | 100 |
+| Best practices | 100 |
+| SEO | 100 |
+
+LCP 1,446 ms · CLS 0 · TBT 17 ms · FCP 1,221 ms. Accessibility audit failures: **0**. LCP element: `article.pastor-profile > div.pastor-profile__grid > div.pastor-profile__media > img.pastor-profile__image` (the senior portrait).
+
+**Lighthouse 12 (desktop preset)** — 100 / 100 / 100 / 100. LCP 709 ms · CLS 0 · TBT 0 ms · FCP 279 ms. Accessibility failures: **0**.
+
+**axe-core 4.11.0**, tags `wcag2a wcag2aa wcag21a wcag21aa wcag22aa best-practice`, injected over `puppeteer-core` + Chrome, four runs in isolated browser contexts (375 dark, 375 light, 1280 dark, 1280 light):
+
+| Severity | Count |
+|---|---|
+| Critical | 0 |
+| Serious | 0 |
+| Moderate | 0 |
+| Minor | 0 |
+
+Zero violations and zero incomplete results in all four runs.
+
+**Keyboard walkthrough (live)** — all six page links reachable in DOM order, `outline-style: solid` on each when focused.
+
+**Real throttling, not simulated** (CDP, 375 × 812, 4× CPU throttling applied to the renderer, network actually shaped to 150 ms RTT / 1.6 Mbps down / 750 kbps up, cache disabled, cold load):
+
+| Metric | Live (`3bd6738`) | Local build + `fetchPriority` |
+|---|---|---|
+| LCP | 3,448 ms | 3,044 ms |
+| CLS | 0.00072 | 0.00072 |
+| INP p98 | — | 56 ms |
+| INP max | 80 ms | 80 ms |
+| INP median | 16 ms | 16 ms |
+
+INP decomposition on the slowest interaction: input delay 3.4 ms, processing 0.4 ms, presentation 52.2 ms. Nothing on this route executes long enough to block input.
+
+**The two LCP numbers, and why they disagree.** Lighthouse reports 1,446 ms because it simulates 4G with a Lantern model that assumes full parallel connection use. Actual shaping at the same 4G profile reports 3,044 ms. The second number is the truthful one for a real phone on a real 1.6 Mbps link.
+
+**What the remaining 544 ms is.** Two isolation runs, same profile, request interception only:
+
+| Condition | LCP |
+|---|---|
+| As shipped | 3,044 ms |
+| Founders photograph blocked | 2,744 ms |
+| Founders photograph + light-theme logo blocked | 2,644 ms |
+| Both logo PNGs blocked, founders left in | 2,788 ms |
+
+The founders photograph is 235,092 bytes and starts at 1,029 ms — inside the LCP image's own download window — because Chrome's lazy-load threshold on a slow link fetches it early regardless of `fetchpriority="low"`. The header ships both `logo-white.png` (23 KB) and `logo-black.png` (22 KB) on every load; the second is `alt="" aria-hidden="true"` and only needed in light theme. Between them they take ~400 ms off LCP.
+
+Even with both removed the floor is 2,644 ms: 103 kB of first-load JS and a 105,938-byte hero photograph do not fit a 2.5 s LCP on a 1.6 Mbps pipe. The lever that closes it is delivery width — the senior portrait is requested at `w_1200` and rendered at 372 × 490 CSS px on a 375 viewport. Dropping to `w_800` and adding the missing `q_auto,f_auto,w_1200,c_limit` to the founders URL are both URL changes and are held for owner approval.
+
+**`fetchPriority` applied after the deploy, not yet shipped:** `high` on the senior portrait, `low` on the founders portrait. Measured effect on real throttling: 3,284 ms → 3,044 ms (−240 ms) on the same local build.
+
+**Screen readers: NOT RUN.** No pairing was tested. VoiceOver + Safari was not attempted (VoiceOver output cannot be captured without a loopback audio device, and none is installed); NVDA + Chrome and JAWS + Chrome need a Windows host; TalkBack + Chrome needs an Android device. None of those exist on this machine. No claim is made for any of the three.
+
+**Accessibility tree as substitute evidence** (CDP `Accessibility.getFullAXTree`, both 375 and 1280): heading outline is `h1 Our Pastors` → `h2 Senior Pastors` → `h2 Founders` → `h3` per profile → `h4` per sub-block, with **no skipped levels** at either width. Landmarks: `banner`, `main`, `contentinfo`, `navigation "Primary navigation"`, `region "SENIOR PASTORS"`, `region "FOUNDERS"`, `navigation "Footer links"`. Decorative light-theme logo carries `alt=""` and `aria-hidden="true"`; the named logo carries the full church name. Two known non-violations are recorded here rather than fixed, because fixing them means editing aria-labels: the senior and founders groups each expose a link named `Facebook` and one named `Instagram` with no group qualifier, and the section labels reach the tree uppercase via `text-transform` while the DOM text remains `Senior Pastors` / `Founders`.
+
+Re-measured caveat carried forward: 320 px reflow and +30% text sizing were not re-run in this pass. Route G1 remains BLOCK 10/15 for the shared-shell rows.

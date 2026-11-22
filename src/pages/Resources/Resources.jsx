@@ -462,17 +462,16 @@ export default function Resources() {
 
           <div className="res-cards__grid">
 
-            {/* Discussion Guide — Legacy Sunday · A House For The Next Generation
-                Standalone: not a Faith, Money, Legacy entry, so no guide number.
-                released 15 Nov 2026 */}
+            {/* Discussion Guide — The Money Test (Matthew 6:21)
+                Series: Faith, Money, Legacy · Guide 13 · released 22 Nov 2026 */}
             {(activeFilter === 'All' || activeFilter === 'Sermon Notes') && (
             <ScheduledCard
-              releaseDate={new Date('2026-11-15T07:00:00+02:00')}
-              pdfPath="/Legacy%20Sunday%20-%20Discussion%20Guide.pdf"
-              title="Legacy Sunday"
-              description="Discussion guide, Acts 13:36. A house for the next generation — what we will leave behind, and the three marks of a legacy mindset: life is short, eternity is long, Jesus is the only way."
+              releaseDate={new Date('2026-11-22T07:00:00+02:00')}
+              pdfPath="/The%20Money%20Test%20-%20Discussion%20Guide.pdf"
+              title="The Money Test"
+              description="Discussion guide, Matthew 6:21. The three tests money brings every time we get it — stewardship, priority and the heart — and why the harvest always comes with responsibility."
               downloadLabel="Download discussion guide"
-              thumbnail="/legacy-sunday-thumb.jpg"
+              thumbnail="/the-money-test-thumb.jpg"
               thumbPosition="center"
               onMouseMove={handleCardMouseMove}
               onMouseLeave={handleCardMouseLeave}

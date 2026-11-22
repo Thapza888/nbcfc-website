@@ -46,6 +46,7 @@ function Pastors() {
                   alt="Ps Nicky & Ps Tyneal van der Westhuizen"
                   className="pastor-profile__image"
                   loading="eager"
+                  fetchPriority="high"
                 />
               </div>
 
@@ -90,6 +91,7 @@ function Pastors() {
                   alt="Dr Nicky & Ps Lillian van der Westhuizen"
                   className="pastor-profile__image"
                   loading="lazy"
+                  fetchPriority="low"
                 />
               </div>
 
