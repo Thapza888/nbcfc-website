@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="en-ZA">
+<head>
+<meta charset="utf-8">
+<title>The Money Test — Discussion Guide</title>
+<meta name="author" content="New Beginnings Christian Family Church">
+<meta name="description" content="Faith, Money, Legacy — a discussion guide on the three tests money brings: stewardship, priority and the heart.">
+<meta name="keywords" content="NBCFC, discussion guide, faith, money, legacy, stewardship, tithe, generosity">
+<style>
+/* ============================================================
+   NBCFC DISCUSSION GUIDE — print system  ·  4-page format
+   Brand: #458787 (primary teal) · #5d9c7e (secondary green) · #3a6f6f (accent)
+   Type:  Montserrat (display) · Poppins (text)
+   Page:  A4 · 210 x 297 mm
+   ============================================================ */
+
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-400.ttf') format('truetype');font-weight:400;font-display:block}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-500.ttf') format('truetype');font-weight:500;font-display:block}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-600.ttf') format('truetype');font-weight:600;font-display:block}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-700.ttf') format('truetype');font-weight:700;font-display:block}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-800.ttf') format('truetype');font-weight:800;font-display:block}
+@font-face{font-family:'Montserrat';src:url('./fonts/Montserrat-900.ttf') format('truetype');font-weight:900;font-display:block}
+@font-face{font-family:'Poppins';src:url('./fonts/Poppins-300.ttf') format('truetype');font-weight:300;font-display:block}
+@font-face{font-family:'Poppins';src:url('./fonts/Poppins-400.ttf') format('truetype');font-weight:400;font-display:block}
+@font-face{font-family:'Poppins';src:url('./fonts/Poppins-500.ttf') format('truetype');font-weight:500;font-display:block}
+@font-face{font-family:'Poppins';src:url('./fonts/Poppins-600.ttf') format('truetype');font-weight:600;font-display:block}
+@font-face{font-family:'Poppins';src:url('./fonts/Poppins-700.ttf') format('truetype');font-weight:700;font-display:block}
+
+:root{
+  --teal:#458787;
+  --teal-deep:#356b6b;
+  --accent:#3a6f6f;
+  --green:#5d9c7e;
+  --teal-light:#8bb8b8;
+  --teal-wash:#eef4f4;
+  --paper:#ffffff;
+  --ink:#122a2a;
+  --ink-soft:#3c5a5a;
+  --ink-mute:#6f8787;
+  --hair:rgba(69,135,135,.24);
+  --hair-soft:rgba(69,135,135,.13);
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+@page{size:A4;margin:0}
+
+html,body{
+  background:#8f8f8f;
+  font-family:'Poppins',sans-serif;
+  color:var(--ink);
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;
+  text-rendering:geometricPrecision;font-kerning:normal;
+}
+
+.page{
+  position:relative;width:210mm;height:297mm;
+  background:var(--paper);overflow:hidden;
+  page-break-after:always;break-after:page;
+  margin:0 auto 8mm;
+}
+.page:last-child{page-break-after:auto;break-after:auto;margin-bottom:0}
+@media print{html,body{background:#fff}.page{margin:0}}
+
+/* ══════════════════════════ COVER ══════════════════════════ */
+.cover{background:var(--teal);color:#fff;position:relative;overflow:hidden}
+.cover__grid{
+  position:absolute;inset:0;
+  background-image:
+    repeating-linear-gradient(90deg,rgba(255,255,255,.05) 0 1px,transparent 1px 15mm),
+    repeating-linear-gradient(0deg,rgba(255,255,255,.04) 0 1px,transparent 1px 15mm);
+}
+.cover__glow{
+  position:absolute;left:-20%;bottom:-34%;width:130%;height:80%;
+  background:radial-gradient(ellipse at 32% 100%,rgba(255,255,255,.17) 0%,rgba(255,255,255,0) 64%);
+}
+.cover__shade{
+  position:absolute;inset:0;
+  background:linear-gradient(178deg,rgba(18,54,54,.34) 0%,rgba(18,54,54,0) 32%,rgba(18,54,54,0) 58%,rgba(18,54,54,.44) 100%);
+}
+.cover__arc,.cover__arc2,.cover__arc3{position:absolute;border-radius:50%;pointer-events:none}
+.cover__arc{right:-56mm;top:-48mm;width:186mm;height:186mm;border:1px solid rgba(255,255,255,.15)}
+.cover__arc2{right:-28mm;top:-20mm;width:186mm;height:186mm;border:1px solid rgba(255,255,255,.10)}
+.cover__arc3{right:0mm;top:8mm;width:186mm;height:186mm;border:1px solid rgba(255,255,255,.065)}
+
+.cover__inner{
+  position:relative;z-index:3;height:100%;
+  padding:15mm 16mm 13mm;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.cover__top{display:flex;align-items:flex-start;justify-content:space-between;gap:8mm}
+.cover__lock{display:flex;align-items:center;gap:3.6mm}
+.cover__flame{height:16mm;width:auto;display:block}
+.cover__church{
+  font-family:'Montserrat',sans-serif;
+  font-size:6.5pt;font-weight:600;letter-spacing:.20em;text-transform:uppercase;
+  line-height:1.8;color:rgba(255,255,255,.86);
+}
+.cover__church b{font-weight:800;color:#fff}
+.cover__tag{
+  text-align:right;font-family:'Montserrat',sans-serif;
+  font-size:7pt;font-weight:700;letter-spacing:.34em;text-transform:uppercase;
+  color:rgba(255,255,255,.9);padding-top:1.6mm;white-space:nowrap;
+}
+.cover__mid{display:flex;flex-direction:column;padding-bottom:2mm}
+.cover__series{
+  align-self:flex-start;
+  display:inline-flex;align-items:center;gap:4.2mm;
+  font-family:'Montserrat',sans-serif;
+  font-size:7.4pt;font-weight:600;letter-spacing:.30em;text-transform:uppercase;
+  color:#fff;border:1px solid rgba(255,255,255,.42);
+  border-radius:999px;padding:1.9mm 5.6mm 1.7mm;margin-bottom:8mm;
+}
+.cover__series .lbl{font-weight:800;letter-spacing:.34em;color:rgba(255,255,255,.58)}
+.cover__series .sep{flex:0 0 auto;display:block;width:1px;height:3.6mm;background:rgba(255,255,255,.38)}
+.cover__num{
+  font-family:'Montserrat',sans-serif;
+  font-weight:900;font-size:54pt;line-height:.82;letter-spacing:-.045em;
+  color:rgba(255,255,255,.96);margin-bottom:4.5mm;
+}
+.cover__title{
+  font-family:'Montserrat',sans-serif;
+  font-weight:900;font-size:35pt;line-height:1.0;
+  letter-spacing:-.024em;text-transform:uppercase;color:#fff;max-width:158mm;
+}
+.cover__title span{display:block}
+.cover__title .l2{color:rgba(255,255,255,.85)}
+.cover__rule{width:36mm;height:2.8pt;background:#fff;margin:9mm 0 6.5mm;opacity:.94}
+.cover__key{
+  font-family:'Montserrat',sans-serif;
+  font-size:10pt;font-weight:700;letter-spacing:.26em;text-transform:uppercase;color:#fff;
+}
+.cover__keysub{
+  font-family:'Poppins',sans-serif;
+  font-size:9.4pt;font-weight:300;letter-spacing:.05em;
+  color:rgba(255,255,255,.76);margin-top:3mm;
+}
+.cover__toc{margin-top:11mm;padding-top:6mm;border-top:1px solid rgba(255,255,255,.32)}
+.cover__toc h4{
+  font-family:'Montserrat',sans-serif;
+  font-size:6.4pt;font-weight:700;letter-spacing:.30em;text-transform:uppercase;
+  color:rgba(255,255,255,.72);margin-bottom:4mm;
+}
+.cover__toc ol{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:3.2mm 10mm}
+.cover__toc li{
+  display:flex;gap:3.4mm;align-items:baseline;
+  font-family:'Poppins',sans-serif;font-size:9pt;font-weight:400;color:rgba(255,255,255,.94);
+}
+.cover__toc li i{
+  font-family:'Montserrat',sans-serif;font-style:normal;
+  font-size:7pt;font-weight:800;letter-spacing:.06em;color:rgba(255,255,255,.68);
+}
+.cover__foot{
+  border-top:1px solid rgba(255,255,255,.30);padding-top:5.4mm;
+  display:grid;grid-template-columns:1.2fr 1.3fr .8fr;gap:6mm;
+}
+.cover__foot div{font-size:6.8pt;line-height:1.75;color:rgba(255,255,255,.86);letter-spacing:.03em}
+.cover__foot h4{
+  font-family:'Montserrat',sans-serif;
+  font-size:6.3pt;font-weight:700;letter-spacing:.24em;text-transform:uppercase;
+  color:#fff;margin-bottom:2mm;
+}
+.cover__foot .r{text-align:right}
+
+/* ═══════════════════════ CONTENT PAGES ═══════════════════════ */
+.sheet{height:297mm;padding:13mm 15mm 11mm;display:flex;flex-direction:column;background:var(--paper)}
+
+.rh{
+  flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:6mm;
+  padding-bottom:3.2mm;border-bottom:1px solid var(--hair);margin-bottom:6.5mm;
+}
+.rh__l{display:flex;align-items:center;gap:2.8mm}
+.rh__mark{width:2.6mm;height:2.6mm;background:var(--teal);display:block}
+.rh__series{
+  font-family:'Montserrat',sans-serif;
+  font-size:7pt;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--teal);
+}
+.rh__r{
+  font-family:'Poppins',sans-serif;
+  font-size:7pt;font-weight:400;letter-spacing:.10em;text-transform:uppercase;color:var(--ink-mute);
+}
+.pf{
+  flex:0 0 auto;margin-top:auto;padding-top:3.6mm;border-top:1px solid var(--hair);
+  display:flex;align-items:center;justify-content:space-between;gap:6mm;
+}
+.pf span{
+  font-family:'Montserrat',sans-serif;
+  font-size:6.2pt;font-weight:600;letter-spacing:.20em;text-transform:uppercase;color:var(--ink-mute);
+}
+.pf .pf__pg{color:var(--teal);font-weight:700;letter-spacing:.14em}
+
+.body{
+  flex:1 1 auto;min-height:0;padding-bottom:5mm;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.grp{flex:0 0 auto}
+.grp + .grp .eyebrow{margin-top:1.5mm}
+.body > .grp:last-child{margin-bottom:3mm}
+
+.eyebrow{
+  display:flex;align-items:center;gap:3mm;
+  font-family:'Montserrat',sans-serif;
+  font-size:7.2pt;font-weight:700;letter-spacing:.32em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:3.6mm;
+}
+.eyebrow::after{content:"";flex:1;height:1px;background:var(--hair)}
+
+h1.pt{
+  font-family:'Montserrat',sans-serif;
+  font-size:22pt;font-weight:900;line-height:1.06;letter-spacing:-.018em;
+  color:var(--ink);text-transform:uppercase;margin-bottom:4mm;
+}
+h1.pt em{font-style:normal;color:var(--teal)}
+h2.sh{
+  font-family:'Montserrat',sans-serif;
+  font-size:15.5pt;font-weight:800;line-height:1.16;letter-spacing:-.008em;
+  color:var(--ink);text-transform:uppercase;margin-bottom:4mm;
+}
+.lede{
+  font-family:'Poppins',sans-serif;
+  font-size:11.6pt;font-weight:300;line-height:1.54;color:var(--ink-soft);
+  padding-left:4.6mm;border-left:2.2pt solid var(--teal-light);margin-bottom:5mm;
+}
+
+p{font-size:10.6pt;line-height:1.68;color:var(--ink-soft);font-weight:400;margin-bottom:3.4mm}
+p:last-child{margin-bottom:0}
+p strong{font-weight:600;color:var(--ink)}
+
+.epigraph{
+  border-left:2.2pt solid var(--teal-light);padding-left:5mm;margin-bottom:1mm;
+}
+.epigraph p{
+  font-family:'Poppins',sans-serif;font-style:italic;font-weight:300;
+  font-size:10.4pt;line-height:1.58;color:var(--accent);margin:0;
+}
+.epigraph__src{
+  font-family:'Montserrat',sans-serif;font-size:6.6pt;font-weight:700;
+  letter-spacing:.26em;text-transform:uppercase;color:var(--ink-mute);margin-top:2.6mm;
+}
+
+.pull{
+  background:var(--teal-wash);border-left:3pt solid var(--teal);
+  padding:4.8mm 6mm;margin:0;
+}
+.pull__q{font-family:'Poppins',sans-serif;font-size:11.2pt;font-weight:300;line-height:1.56;color:var(--accent)}
+.pull__src{
+  font-family:'Montserrat',sans-serif;
+  font-size:7pt;font-weight:700;letter-spacing:.22em;text-transform:uppercase;
+  color:var(--teal);margin-top:2.6mm;
+}
+
+.block{display:flex;gap:4.6mm;margin-bottom:3mm;break-inside:avoid}
+.block:last-child{margin-bottom:0}
+.block__n{
+  flex:0 0 auto;width:8.6mm;height:8.6mm;border:1.4pt solid var(--teal);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Montserrat',sans-serif;font-size:9.6pt;font-weight:800;color:var(--teal);line-height:1;
+}
+.block__n--fill{background:var(--teal);color:#fff;border-color:var(--teal)}
+.block__body{flex:1;min-width:0}
+.block__t{
+  font-family:'Montserrat',sans-serif;
+  font-size:11.4pt;font-weight:800;line-height:1.24;letter-spacing:-.006em;
+  color:var(--ink);margin-bottom:1.6mm;
+}
+.block__ref{
+  display:block;font-family:'Montserrat',sans-serif;
+  font-size:7.2pt;font-weight:700;letter-spacing:.15em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:2.2mm;
+}
+.block__body p{font-size:10.4pt;line-height:1.64;margin-bottom:1.8mm}
+
+ul.dash{list-style:none;margin:2.4mm 0 2.6mm}
+ul.dash li{
+  position:relative;padding-left:6.2mm;
+  font-size:10.4pt;line-height:1.6;color:var(--ink-soft);margin-bottom:1.6mm;
+}
+ul.dash li::before{
+  content:"";position:absolute;left:.4mm;top:2.8mm;width:3.4mm;height:1.3pt;background:var(--teal);
+}
+
+.callout{background:var(--teal);color:#fff;padding:4.4mm 6.2mm;margin-top:4mm}
+.callout p{color:rgba(255,255,255,.96);font-family:'Poppins',sans-serif;font-size:10.6pt;font-weight:400;line-height:1.6;margin:0}
+
+.panel{border:1px solid var(--hair);background:#fbfcfc;padding:4mm 5.4mm 3.8mm;margin:0}
+.panel__t{
+  font-family:'Montserrat',sans-serif;
+  font-size:8pt;font-weight:800;letter-spacing:.17em;text-transform:uppercase;
+  color:var(--teal);margin-bottom:3.2mm;
+}
+.panel__grid{display:grid;grid-template-columns:1fr 1fr;gap:2.4mm 7mm}
+.panel__item{display:flex;align-items:flex-start;gap:2.8mm;font-size:10.2pt;line-height:1.44;color:var(--ink-soft)}
+.panel__box{flex:0 0 auto;width:3.2mm;height:3.2mm;border:1.2pt solid var(--teal);margin-top:1.1mm}
+
+/* ── ten-key ledger ── */
+.keys{margin-top:1mm}
+.key{display:flex;gap:3.6mm;padding:2.85mm 0;border-bottom:1px solid var(--hair-soft);break-inside:avoid}
+.key:last-child{border-bottom:0;padding-bottom:0}
+.key__n{
+  flex:0 0 auto;width:6.4mm;
+  font-family:'Montserrat',sans-serif;font-size:8.4pt;font-weight:800;
+  letter-spacing:.02em;color:var(--teal);line-height:1.5;
+}
+.key__b{flex:1;min-width:0}
+.key__t{
+  font-family:'Montserrat',sans-serif;font-size:9.7pt;font-weight:800;
+  line-height:1.22;color:var(--ink);letter-spacing:-.004em;
+}
+.key__ref{
+  font-family:'Montserrat',sans-serif;font-style:normal;font-size:8pt;font-weight:500;
+  letter-spacing:.01em;color:var(--teal);margin-left:1.5mm;
+}
+.key__x{
+  font-family:'Poppins',sans-serif;font-size:9pt;font-weight:400;
+  line-height:1.44;color:var(--ink-soft);margin-top:.9mm;
+}
+
+.act{display:flex;gap:4.6mm;padding:2.15mm 0;border-bottom:1px solid var(--hair-soft);break-inside:avoid}
+.act:last-child{border-bottom:0;padding-bottom:0}
+.act__n{
+  flex:0 0 auto;width:8.2mm;height:8.2mm;background:var(--teal);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Montserrat',sans-serif;font-size:9.4pt;font-weight:800;line-height:1;
+}
+.act__t{font-family:'Montserrat',sans-serif;font-size:10.6pt;font-weight:800;color:var(--ink);margin-bottom:1.2mm;line-height:1.24}
+.act__b{font-size:9.8pt;line-height:1.5;color:var(--ink-soft)}
+
+.q{display:flex;gap:4.6mm;padding-top:1.8mm;break-inside:avoid}
+.q__n{
+  flex:0 0 auto;width:7.2mm;height:7.2mm;border-radius:50%;border:1.4pt solid var(--teal);
+  color:var(--teal);display:flex;align-items:center;justify-content:center;
+  font-family:'Montserrat',sans-serif;font-size:8.6pt;font-weight:800;line-height:1;
+}
+.q__b{flex:1;min-width:0}
+.q__t{font-family:'Poppins',sans-serif;font-size:10.2pt;font-weight:500;line-height:1.5;color:var(--ink)}
+
+.prayer{background:var(--teal-wash);border-top:2.6pt solid var(--teal);padding:5mm 6.4mm}
+.prayer p{font-family:'Poppins',sans-serif;font-size:10.2pt;font-weight:300;line-height:1.66;color:var(--accent);margin-bottom:2.6mm}
+.prayer p:last-child{margin-bottom:0}
+.prayer .amen{
+  font-family:'Montserrat',sans-serif;font-size:7.8pt;font-weight:700;
+  letter-spacing:.28em;text-transform:uppercase;color:var(--teal);margin-top:3.2mm;
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════ 01 — COVER ══════════════════════════ -->
+<section class="page cover">
+  <div class="cover__grid"></div>
+  <div class="cover__arc"></div><div class="cover__arc2"></div><div class="cover__arc3"></div>
+  <div class="cover__glow"></div><div class="cover__shade"></div>
+
+  <div class="cover__inner">
+
+    <div class="cover__top">
+      <div class="cover__lock">
+        <img class="cover__flame" src="./nbcfc-mark-white.png" alt="">
+        <div class="cover__church">
+          <b>New Beginnings</b><br>Christian Family Church
+        </div>
+      </div>
+      <div class="cover__tag">Discussion Guide</div>
+    </div>
+
+    <div class="cover__mid">
+      <div class="cover__series">
+        <span class="lbl">Series</span><span class="sep"></span><span>Faith, Money, Legacy</span>
+      </div>
+
+      <div class="cover__num">13</div>
+
+      <h1 class="cover__title">
+        <span>The Money</span>
+        <span class="l2">Test</span>
+      </h1>
+
+      <div class="cover__rule"></div>
+      <div class="cover__key">Matthew 6:21 &nbsp;&middot;&nbsp; NKJV</div>
+      <div class="cover__keysub">Everyone writes a money test.</div>
+
+      <div class="cover__toc">
+        <h4>In This Guide</h4>
+        <ol>
+          <li><i>01</i> Test 01 &middot; The Stewardship Test</li>
+          <li><i>02</i> The Harvest &middot; Responsibility</li>
+          <li><i>03</i> Test 02 &middot; The Priority Test</li>
+          <li><i>04</i> Test 03 &middot; The Heart Test</li>
+          <li><i>05</i> Talk About It &middot; Prayer</li>
+        </ol>
+      </div>
+    </div>
+
+    <div class="cover__foot">
+      <div><h4>Sunday Services</h4>8:30 AM &middot; 10:30 AM<br>5:00 PM</div>
+      <div><h4>Find Us</h4>5 Huckleberry Road<br>Freeway Park, Boksburg</div>
+      <div class="r"><h4>Online</h4>nbcfc.co.za</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════ 02 — TEST 01 · STEWARDSHIP + THE HARVEST ═══════════ -->
+<section class="page">
+  <div class="sheet">
+    <header class="rh">
+      <div class="rh__l"><span class="rh__mark"></span><span class="rh__series">Faith, Money, Legacy Series</span></div>
+      <div class="rh__r">Test 01 &middot; The Stewardship Test</div>
+    </header>
+
+    <div class="body">
+      <div class="grp">
+        <div class="eyebrow" style="margin-top:4.5mm">Test 01 &middot; The Stewardship Test</div>
+        <h1 class="pt">It All Belongs <em>to God</em></h1>
+        <p class="lede">Stewardship is recognising that everything I own belongs to God. I am just a manager of it.</p>
+        <p>You think you own your stuff, but it actually belongs to God. &ldquo;I work hard for my money&rdquo; &mdash; well, who gave you the ability to work? Who gave you the brain to study? Who opened the door to that job? Biblical stewards recognise that it all belongs to God, and if God owns it all, trust that He can provide it all.</p>
+        <p>In this church we still believe in a God who does financial miracles in 2026. There is nothing too hard for our God.</p>
+      </div>
+
+      <div class="grp">
+        <div class="panel">
+          <div class="panel__t">Three miracles, one message</div>
+          <div class="keys" style="margin-top:0">
+            <div class="key" style="padding-top:0">
+              <div class="key__n">01</div>
+              <div class="key__b">
+                <div class="key__t">The coin in the fish&rsquo;s mouth<span class="key__ref">Matthew 17</span></div>
+                <div class="key__x">If He wants to get something to you, He can use a fish to get it to you.</div>
+              </div>
+            </div>
+            <div class="key">
+              <div class="key__n">02</div>
+              <div class="key__b">
+                <div class="key__t">The miracle of the oil<span class="key__ref">2 Kings 4</span></div>
+                <div class="key__x">She never ran out of oil &mdash; she ran out of containers.</div>
+              </div>
+            </div>
+            <div class="key" style="border-bottom:0;padding-bottom:0">
+              <div class="key__n">03</div>
+              <div class="key__b">
+                <div class="key__t">Five loaves, two fish<span class="key__ref">John 6</span></div>
+                <div class="key__x">God doesn&rsquo;t need much to do a lot. He can use whatever you have today.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="eyebrow">The Harvest &middot; Responsibility</div>
+        <h2 class="sh">Provision Does Not Remove Responsibility</h2>
+        <p>But here is the bigger question: what is the point of getting financial breakthroughs while we keep breaking biblical financial principles? The woman whose oil flowed in 2 Kings 4 still had work to do:</p>
+        <ul class="dash">
+          <li>Obey the man of God&rsquo;s instruction &mdash; the obedience test.</li>
+          <li>Sell the oil &mdash; start the business, go to work.</li>
+          <li>Pay the debts &mdash; make good decisions.</li>
+          <li>Live on the rest &mdash; budget.</li>
+        </ul>
+        <p>The miracle was instantaneous, but she still had to manage a harvest that kept coming. Are you managing your harvest, or spending it?</p>
+        <div class="callout">
+          <p>The harvest comes with responsibility.</p>
+        </div>
+      </div>
+    </div>
+
+    <footer class="pf">
+      <span>New Beginnings Christian Family Church</span>
+      <span class="pf__pg">Page 02 / 04</span>
+    </footer>
+  </div>
+</section>
+
+<!-- ═══════════ 03 — TEST 02 · THE PRIORITY TEST ═══════════ -->
+<section class="page">
+  <div class="sheet">
+    <header class="rh">
+      <div class="rh__l"><span class="rh__mark"></span><span class="rh__series">Faith, Money, Legacy Series</span></div>
+      <div class="rh__r">Test 02 &middot; The Priority Test</div>
+    </header>
+
+    <div class="body">
+      <div class="grp">
+        <div class="eyebrow">Test 02 &middot; The Priority Test</div>
+        <h1 class="pt">Put God <em>First</em></h1>
+        <span class="block__ref" style="margin-bottom:2.4mm">Deuteronomy 14:23 &middot; TLB</span>
+        <p>Good stewardship means placing God first. I would not be a good pastor if I did not teach you this basic biblical principle of tithes and offerings.</p>
+        <p>Imagine what we could accomplish as a church if more of us understood the power and purpose of biblical giving.</p>
+      </div>
+
+      <div class="grp">
+        <h2 class="sh" style="margin-top:3mm">What is the tithe?</h2>
+        <p>The tithe is the first 10% of our income given back to God for the building of His house, the expansion of His kingdom and the prosperity of His people.</p>
+        <div class="pull">
+          <div class="pull__q">Tithing is a teacher. It teaches us to fear the Lord, to trust in the Lord, to honour God, and to put God first.</div>
+          <div class="pull__src">Until God is in His proper order, your life will be out of order</div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <p>Tithing is a revelation. If you don&rsquo;t get it, please don&rsquo;t do it &mdash; ask God for the revelation of it first, before trying it. Tithing is not tipping. It is not just about how much we give; it is <strong>what</strong> we give.</p>
+        <span class="block__ref" style="margin-bottom:2.4mm">Proverbs 3:9&ndash;10 &middot; AMP</span>
+        <p>It doesn&rsquo;t take much faith to give God what&rsquo;s left. It takes faith to give God what&rsquo;s first. When I give God the first, it doesn&rsquo;t mean the rest doesn&rsquo;t belong to Him &mdash; the tithe just reminds me that it <strong>all</strong> belongs to Him. The tithe is a declaration that He is the source of my wealth and my abilities.</p>
+      </div>
+
+      <div class="grp">
+        <div class="panel">
+          <div class="panel__t">Genesis 14 &middot; Two Hebrew words</div>
+          <div class="panel__grid">
+            <div class="panel__item"><span class="panel__box"></span><div><strong>magen</strong> &mdash; shield, military protection</div></div>
+            <div class="panel__item"><span class="panel__box"></span><div><strong>sakar</strong> &mdash; wages, compensation, reward</div></div>
+          </div>
+          <div class="key__x" style="margin-top:3mm">&ldquo;After these things&rdquo; &mdash; after communion and the tithe &mdash; God says to Abraham: I will be your protection and your wages. When we declare through the tithe that God is our source instead of the world, God becomes our monthly compensation. He is far greater than your salary.</div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="eyebrow">Malachi 3:10&ndash;11 &middot; NKJV</div>
+        <ul class="dash" style="margin:1.4mm 0 1.8mm">
+          <li><strong>Open the windows of heaven</strong> &mdash; compensation.</li>
+          <li><strong>God pays well</strong> &mdash; until there is no room. In 2 Kings 4 the provision was there until the jars stopped.</li>
+          <li><strong>He will rebuke the devourer</strong> &mdash; the shield of Genesis 15.</li>
+        </ul>
+        <p>The tithe is more significant and powerful than we think. It is a response to the goodness of God &mdash; and then God responds with more goodness.</p>
+      </div>
+    </div>
+
+    <footer class="pf">
+      <span>New Beginnings Christian Family Church</span>
+      <span class="pf__pg">Page 03 / 04</span>
+    </footer>
+  </div>
+</section>
+
+<!-- ══════════ 04 — TEST 03 · THE HEART TEST + PRACTICAL + TALK + PRAYER ══════════ -->
+<section class="page">
+  <div class="sheet">
+    <header class="rh">
+      <div class="rh__l"><span class="rh__mark"></span><span class="rh__series">Faith, Money, Legacy Series</span></div>
+      <div class="rh__r">Test 03 &middot; The Heart Test</div>
+    </header>
+
+    <div class="body">
+      <div class="grp">
+        <div class="eyebrow">Test 03 &middot; The Heart Test</div>
+        <h1 class="pt">Giving Protects <em>the Heart</em></h1>
+        <p>Am I using money to serve God&rsquo;s purposes, or just my own? Abraham&rsquo;s heart was tested in that story &mdash; who will he trust, God or the world? When you receive money and you are asked to give it away, your heart gets tested. The only thing that can keep your heart intact when it comes to money is to become a giver.</p>
+        <div class="callout" style="margin-top:3.4mm">
+          <p>Giving protects my heart from greed. I need to tithe and give offerings for the sake of my heart.</p>
+        </div>
+      </div>
+
+      <div class="grp">
+        <p>If I keep and consume everything that comes into my hands, eventually I will become consumed with myself. People who say money doesn&rsquo;t make you happy haven&rsquo;t given enough of it away. Warren Buffett has given <strong>$68 billion</strong> away in his lifetime.</p>
+        <div class="panel" style="margin-top:3.4mm">
+          <div class="panel__t">Giving in 2025</div>
+          <div class="panel__grid">
+            <div class="panel__item" style="gap:0"><div>MacKenzie Scott <strong>$7.2 billion</strong></div></div>
+            <div class="panel__item" style="gap:0"><div>Michael Bloomberg <strong>$4.3 billion</strong></div></div>
+            <div class="panel__item" style="gap:0"><div>Bill Gates <strong>$3.7 billion</strong></div></div>
+            <div class="panel__item" style="gap:0"><div>Warren Buffett <strong>$1.3 billion</strong></div></div>
+          </div>
+        </div>
+        <p style="margin-top:3.4mm">If the wealthiest people on earth think giving matters, how much more should we give to the greatest cause &mdash; the Gospel of Jesus Christ? Prosperity is not how much we accumulate. It is how much we give away.</p>
+      </div>
+
+      <div class="grp">
+        <div class="eyebrow">Talk About It</div>
+        <div class="q">
+          <div class="q__n">1</div>
+          <div class="q__b"><div class="q__t">Which of the three tests is God speaking to you about right now?</div></div>
+        </div>
+        <div class="q">
+          <div class="q__n">2</div>
+          <div class="q__b"><div class="q__t">Where are you managing your harvest well, and where are you simply spending it?</div></div>
+        </div>
+        <div class="q">
+          <div class="q__n">3</div>
+          <div class="q__b"><div class="q__t">What would it look like to give God the first of your income, not what is left?</div></div>
+        </div>
+        <div class="q">
+          <div class="q__n">4</div>
+          <div class="q__b"><div class="q__t">Has giving protected your heart from greed? How can you give more this month?</div></div>
+        </div>
+      </div>
+
+      <div class="grp">
+        <div class="eyebrow">Prayer</div>
+        <div class="prayer">
+          <p>Lord, You own everything and we are only managers of it. Forgive us for holding what is Yours. Teach us to steward the harvest and put You first, not last.</p>
+          <p>Guard our hearts from greed, and make us givers &mdash; because the greatest offering ever given was not money, but Your Son. In Jesus&rsquo; name.</p>
+          <div class="amen">Amen</div>
+        </div>
+      </div>
+    </div>
+
+    <footer class="pf">
+      <span>New Beginnings Christian Family Church</span>
+      <span class="pf__pg">Page 04 / 04</span>
+    </footer>
+  </div>
+</section>
+
+</body>
+</html>
