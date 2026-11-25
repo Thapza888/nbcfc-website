@@ -25,14 +25,6 @@ export const sermons = [
     videoUrl: 'https://www.youtube.com/watch?v=RBkcTSkooFY',
   },
   {
-    id: 'f0lKMRyQjUs',
-    title: 'Revival Night | NBCFC',
-    speaker: 'NBCFC',
-    date: '2026-11-15',
-    duration: '2:30:45',
-    videoUrl: 'https://www.youtube.com/watch?v=f0lKMRyQjUs',
-  },
-  {
     id: 'S_yIRERjesA',
     title: 'Legacy Sunday | Pastor Nicky Van Der Westhuizen',
     speaker: 'Pastor Nicky Van Der Westhuizen',
@@ -55,14 +47,6 @@ export const sermons = [
     date: '2026-11-08',
     duration: '56:36',
     videoUrl: 'https://www.youtube.com/watch?v=XL6zCKX9LF4',
-  },
-  {
-    id: 'nf6W6D6OoAM',
-    title: 'Sunday Celebration | NBCFC',
-    speaker: 'NBCFC',
-    date: '2026-11-08',
-    duration: '1:59:15',
-    videoUrl: 'https://www.youtube.com/watch?v=nf6W6D6OoAM',
   },
   {
     id: 'oWvKDQCVJ60',
