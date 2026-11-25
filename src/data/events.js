@@ -768,6 +768,51 @@ const staticEvents = [
       'Operation Giving Hope is our Christmas outreach to children in the community — each child receives a gift set of a toy and sweet treats, packed by hand and prayed over by the team. This year’s goal is 100 children. Packing night is Wednesday 2 December 2026 at 7:00 PM; the outreach day is Saturday 5 December 2026. Registration is free and open now.',
     image: '/operation-giving-hope-2026-4x3.jpg',
   },
+  {
+    // No flyer exists for Growth Track, so the card art is a designed
+    // typographic panel built from the house palette (Montserrat 800, brand
+    // teal rail, black field) — see public/growth-track-step-*-2026-4x3.jpg.
+    // Dates and step labels come from the December key dates Thapza supplied.
+    // Descriptions are drafted copy, flagged for the church to approve.
+    id: 'growth-track-step-1-2026-12-06',
+    name: 'Growth Track — Step 1',
+    slug: 'growth-track-step-1-2026-12-06',
+    date: '2026-12-06',
+    dateDisplay: 'Sunday 6 Dec 2026',
+    time: '',
+    timeShort: '',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'growth-track',
+    badge: 'in-person',
+    ctaText: 'Learn more',
+    registerUrl: '',
+    linkHref: '/growth-track',
+    description:
+      'Growth Track Step 1 at NBCFC on Sunday 6 December 2026 — the first step: become a member, meet the team, and hear the heart behind the house.',
+    alt: 'Growth Track Step 1 — Sunday 6 December 2026 at NBCFC',
+    image: '/growth-track-step-1-2026-4x3.jpg',
+  },
+  {
+    // Steps 2 and 3 run as one session in December, which is why they share a
+    // date here; the Key Dates strip collapses to this same single block.
+    id: 'growth-track-step-2-3-2026-12-13',
+    name: 'Growth Track — Step 2 & 3',
+    slug: 'growth-track-step-2-3-2026-12-13',
+    date: '2026-12-13',
+    dateDisplay: 'Sunday 13 Dec 2026',
+    time: '',
+    timeShort: '',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'growth-track',
+    badge: 'in-person',
+    ctaText: 'Learn more',
+    registerUrl: '',
+    linkHref: '/growth-track',
+    description:
+      'Growth Track Steps 2 and 3 at NBCFC on Sunday 13 December 2026 — both steps together in one Sunday: discover how God has shaped you, then find the team where you can serve.',
+    alt: 'Growth Track Steps 2 and 3 — Sunday 13 December 2026 at NBCFC',
+    image: '/growth-track-step-2-3-2026-4x3.jpg',
+  },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────

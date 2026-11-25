@@ -670,7 +670,7 @@ function EventCard({ event: ev, index }) {
           {hasImage && (
             <Image
               src={imageSrc}
-              alt={eventFlyerAlt(ev.name, ev.description, ev.altFull ? Infinity : 120)}
+              alt={ev.alt || eventFlyerAlt(ev.name, ev.description, ev.altFull ? Infinity : 120)}
               className="events__image"
               loading="lazy"
               width={600}
