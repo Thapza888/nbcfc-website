@@ -2,7 +2,13 @@
  * NBCFC sermon catalogue — static base layer.
  *
  * Sourced from youtube.com/@NBCFconline/streams on 2026-11-02, with exact
- * publish dates and durations read from each video's own watch page.
+ * broadcast dates and durations read from each video's own watch page.
+ *
+ * `date` is the live-broadcast date (liveBroadcastDetails.startTimestamp),
+ * not the upload date. YouTube stamps a Sunday service uploaded on Monday
+ * with Monday's date, which moves a Sunday message out of the Sunday archive
+ * and makes a Tuesday midweek stream indistinguishable from one. Read the
+ * broadcast date; never sort or label by publish date.
  *
  * Why this exists: YouTube returns HTTP 404 for this channel's RSS feed
  * (tested 2026-11-02 against /feeds/videos.xml with channel_id, playlist_id
@@ -33,14 +39,6 @@ export const sermons = [
     videoUrl: 'https://www.youtube.com/watch?v=S_yIRERjesA',
   },
   {
-    id: 'jlowhT91zlI',
-    title: 'Is it Christlike to be poor? | Pastor Nicky Van Der Westhuizen',
-    speaker: 'Pastor Nicky Van Der Westhuizen',
-    date: '2026-11-10',
-    duration: '1:02:55',
-    videoUrl: 'https://www.youtube.com/watch?v=jlowhT91zlI',
-  },
-  {
     id: 'XL6zCKX9LF4',
     title: 'Three spirits that control money | Pastor Nicky Van Der Westhuizen',
     speaker: 'Pastor Nicky Van Der Westhuizen',
@@ -52,7 +50,7 @@ export const sermons = [
     id: 'oWvKDQCVJ60',
     title: 'Faith | Pastor Tshepiso Malahlela',
     speaker: 'Pastor Tshepiso Malahlela',
-    date: '2026-11-02',
+    date: '2026-11-01',
     duration: '2:12:45',
     videoUrl: 'https://www.youtube.com/watch?v=oWvKDQCVJ60',
   },
@@ -68,7 +66,7 @@ export const sermons = [
     id: 'TrnejFmPdcM',
     title: 'Let us Advance | Ps Thabo Marais',
     speaker: 'Ps Thabo Marais',
-    date: '2026-10-26',
+    date: '2026-10-25',
     duration: '59:03',
     videoUrl: 'https://www.youtube.com/watch?v=TrnejFmPdcM',
   },
@@ -76,7 +74,7 @@ export const sermons = [
     id: 'yE09hXQWHaA',
     title: 'Breaking the Bondage of Debt | Apostle Nicky Van Der Westhuizen',
     speaker: 'Apostle Nicky Van Der Westhuizen',
-    date: '2026-10-26',
+    date: '2026-10-25',
     duration: '54:36',
     videoUrl: 'https://www.youtube.com/watch?v=yE09hXQWHaA',
   },
@@ -84,7 +82,7 @@ export const sermons = [
     id: 'NFZRq_OJFcc',
     title: 'Do Christians still have a sin nature? | Ps Nicky Van Der Westhuizen',
     speaker: 'Ps Nicky Van Der Westhuizen',
-    date: '2026-10-21',
+    date: '2026-10-20',
     duration: '1:00:29',
     videoUrl: 'https://www.youtube.com/watch?v=NFZRq_OJFcc',
   },
@@ -92,7 +90,7 @@ export const sermons = [
     id: 'geqgPQbM8-U',
     title: 'The Lord will provide | NBCFC',
     speaker: 'NBCFC',
-    date: '2026-10-19',
+    date: '2026-10-18',
     duration: '45:00',
     videoUrl: 'https://www.youtube.com/watch?v=geqgPQbM8-U',
   },
@@ -108,7 +106,7 @@ export const sermons = [
     id: 'YuehClnRISs',
     title: 'Night of Healing | Apostle Nicky Van Der Westhuizen',
     speaker: 'Apostle Nicky Van Der Westhuizen',
-    date: '2026-10-12',
+    date: '2026-10-11',
     duration: '1:31:14',
     videoUrl: 'https://www.youtube.com/watch?v=YuehClnRISs',
   },
@@ -124,7 +122,7 @@ export const sermons = [
     id: 'kQrJyMc8Dkk',
     title: 'The Greatest Miracle Is That Your Sins Are Forgiven | Weekend of Hope | Pastor Kabelo Mabalane',
     speaker: 'Pastor Kabelo Mabalane',
-    date: '2026-10-05',
+    date: '2026-10-04',
     duration: '1:09:29',
     videoUrl: 'https://www.youtube.com/watch?v=kQrJyMc8Dkk',
   },
@@ -148,7 +146,7 @@ export const sermons = [
     id: '12TtcEOdkCE',
     title: 'From Prayer to Rebuilding The Home | Apostle Nicky van der Westhuizen',
     speaker: 'Apostle Nicky van der Westhuizen',
-    date: '2026-09-21',
+    date: '2026-09-20',
     duration: '1:14:33',
     videoUrl: 'https://www.youtube.com/watch?v=12TtcEOdkCE',
   },
@@ -172,7 +170,7 @@ export const sermons = [
     id: '3koohVCWf9I',
     title: 'Prayer Rally | NBCFC',
     speaker: 'NBCFC',
-    date: '2026-09-17',
+    date: '2026-09-16',
     duration: '1:11:20',
     videoUrl: 'https://www.youtube.com/watch?v=3koohVCWf9I',
   },
@@ -180,7 +178,7 @@ export const sermons = [
     id: 'p37Td7oJZS0',
     title: 'Confidence In Prayer | Pastor Nicky van der Westhuizen',
     speaker: 'Pastor Nicky van der Westhuizen',
-    date: '2026-09-14',
+    date: '2026-09-13',
     duration: '40:22',
     videoUrl: 'https://www.youtube.com/watch?v=p37Td7oJZS0',
   },
@@ -196,7 +194,7 @@ export const sermons = [
     id: '_nHOpgMKnag',
     title: 'Living Under An Open Heaven | Apostle Nicky van der Westhuizen',
     speaker: 'Apostle Nicky van der Westhuizen',
-    date: '2026-09-07',
+    date: '2026-09-06',
     duration: '53:39',
     videoUrl: 'https://www.youtube.com/watch?v=_nHOpgMKnag',
   },
