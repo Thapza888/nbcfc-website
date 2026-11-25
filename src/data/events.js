@@ -773,7 +773,9 @@ const staticEvents = [
     // typographic panel built from the house palette (Montserrat 800, brand
     // teal rail, black field) — see public/growth-track-step-*-2026-4x3.jpg.
     // Dates and step labels come from the December key dates Thapza supplied.
-    // Descriptions are drafted copy, flagged for the church to approve.
+    // The descriptions state only what is known: what Growth Track is for and
+    // when the step runs. They deliberately avoid naming what happens in each
+    // step, because that has not been confirmed for December.
     id: 'growth-track-step-1-2026-12-06',
     name: 'Growth Track — Step 1',
     slug: 'growth-track-step-1-2026-12-06',
@@ -788,7 +790,7 @@ const staticEvents = [
     registerUrl: '',
     linkHref: '/growth-track',
     description:
-      'Growth Track Step 1 at NBCFC on Sunday 6 December 2026 — the first step: become a member, meet the team, and hear the heart behind the house.',
+      'Growth Track is where you get connected at NBCFC. Step 1 runs on Sunday 6 December 2026.',
     alt: 'Growth Track Step 1 — Sunday 6 December 2026 at NBCFC',
     image: '/growth-track-step-1-2026-4x3.jpg',
   },
@@ -809,7 +811,7 @@ const staticEvents = [
     registerUrl: '',
     linkHref: '/growth-track',
     description:
-      'Growth Track Steps 2 and 3 at NBCFC on Sunday 13 December 2026 — both steps together in one Sunday: discover how God has shaped you, then find the team where you can serve.',
+      'Steps 2 and 3 of Growth Track run together on Sunday 13 December 2026.',
     alt: 'Growth Track Steps 2 and 3 — Sunday 13 December 2026 at NBCFC',
     image: '/growth-track-step-2-3-2026-4x3.jpg',
   },

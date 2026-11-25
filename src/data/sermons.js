@@ -167,14 +167,6 @@ export const sermons = [
     videoUrl: 'https://www.youtube.com/watch?v=qLK7OJ4QhrA',
   },
   {
-    id: '3koohVCWf9I',
-    title: 'Prayer Rally | NBCFC',
-    speaker: 'NBCFC',
-    date: '2026-09-16',
-    duration: '1:11:20',
-    videoUrl: 'https://www.youtube.com/watch?v=3koohVCWf9I',
-  },
-  {
     id: 'p37Td7oJZS0',
     title: 'Confidence In Prayer | Pastor Nicky van der Westhuizen',
     speaker: 'Pastor Nicky van der Westhuizen',
