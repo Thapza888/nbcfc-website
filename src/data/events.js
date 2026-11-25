@@ -1045,3 +1045,20 @@ export const november2026Calendar = [
   { date: '2026-11-23', title: 'Small Groups Closing' },
   { date: '2026-11-29', title: '"HE WILL BE CALLED" Series Starts', subtitle: 'New Series' },
 ];
+
+// December 2026 calendar key dates for the calendar strip
+//
+// Source: dates and titles supplied by Thapza on 25 Nov 2026. Weekdays were
+// checked against the calendar and match: 6, 13, 20 and 27 Dec are Sundays,
+// 25 Dec is a Friday, 31 Dec is a Thursday.
+//   - No service times were given, so none are listed. Don't infer them.
+//   - Communion Sunday is documented as the first Sunday of the month, but it
+//     was not in the list handed over for December, so it is not added here.
+export const december2026Calendar = [
+  { date: '2026-12-06', title: 'Growth Track', subtitle: 'Step 1' },
+  { date: '2026-12-13', title: 'Growth Track', subtitle: 'Step 2-3' },
+  { date: '2026-12-20', title: 'Christmas at NBCFC' },
+  { date: '2026-12-25', title: 'Online Christmas Service' },
+  { date: '2026-12-27', title: 'Baptism Sunday' },
+  { date: '2026-12-31', title: 'New Year Eve Service' },
+];

@@ -17,7 +17,7 @@ const heroContentTransition = {
 };
 import { useAnalytics } from '../../hooks/useAnalytics';
 import { useIsClient } from '../../hooks/useIsClient';
-import { EVENT_CATEGORIES, february2026Calendar, april2026Calendar, may2026Calendar, june2026Calendar, july2026Calendar, august2026Calendar, september2026Calendar, october2026Calendar, november2026Calendar, events as defaultEvents } from '../../data/events';
+import { EVENT_CATEGORIES, february2026Calendar, april2026Calendar, may2026Calendar, june2026Calendar, july2026Calendar, august2026Calendar, september2026Calendar, october2026Calendar, november2026Calendar, december2026Calendar, events as defaultEvents } from '../../data/events';
 
 const HERO_IMAGE = 'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/5b82b8ba-90ce-44b9-a38d-7c1e004edc5c/587985719_1228157499336980_4944276221889954886_n.jpg?content-type=image%2Fjpeg';
 
@@ -888,6 +888,7 @@ function EventsCalendarStrip() {
     september2026Calendar,
     october2026Calendar,
     november2026Calendar,
+    december2026Calendar,
   ]
     .flatMap((month) => month)
     .filter((item) => item?.date && inWindow.includes(item.date.slice(0, 7)))
