@@ -17,6 +17,14 @@
 
 export const sermons = [
   {
+    id: 'RBkcTSkooFY',
+    title: 'The Money Test | Pastor Nicky Van Der Westhuizen',
+    speaker: 'Pastor Nicky Van Der Westhuizen',
+    date: '2026-11-22',
+    duration: '50:19',
+    videoUrl: 'https://www.youtube.com/watch?v=RBkcTSkooFY',
+  },
+  {
     id: 'f0lKMRyQjUs',
     title: 'Revival Night | NBCFC',
     speaker: 'NBCFC',
