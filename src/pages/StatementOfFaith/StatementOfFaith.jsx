@@ -1,9 +1,13 @@
 // Programmer by Thapza
 'use client';
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import { fadeInUp, staggerContainer } from '../../components/Animations/Animations';
+// Statement of Faith — editorial layout.
+//
+// No entrance animation: the old framer-motion fade held the first paint back
+// to ~3.2s on a throttled phone, and a page of doctrinal text has nothing to
+// gain from arriving late. The only script here is the index scroll-spy.
+
+import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
 import './StatementOfFaith.css';
 
@@ -61,59 +65,124 @@ const SECTIONS = [
   },
 ];
 
+const pad = (n) => String(n).padStart(2, '0');
+
 export default function StatementOfFaith() {
+  const [active, setActive] = useState(SECTIONS[0].id);
+
+  // Which belief is the reader standing in? Computed from live geometry rather
+  // than a stored scroll offset, so it stays correct when the index wraps on a
+  // phone and the sections change height.
+  //
+  // One scroll listener, coalesced to a frame, instead of an IntersectionObserver:
+  // a jump straight to the foot of the page crossed no threshold, so the last
+  // belief never lit up. Ten rect reads per frame is cheaper than that bug.
+  useEffect(() => {
+    const els = SECTIONS.map((s) => document.getElementById(s.id)).filter(Boolean);
+    if (!els.length) return;
+
+    let frame = 0;
+
+    const measure = () => {
+      frame = 0;
+      let current = els[0].id;
+      for (const el of els) {
+        if (el.getBoundingClientRect().top <= 160) current = el.id;
+      }
+      const atEnd =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - 4;
+      if (atEnd) current = els[els.length - 1].id;
+      setActive(current);
+    };
+
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(measure);
+    };
+
+    measure();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule, { passive: true });
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+    };
+  }, []);
+
   return (
     <div className="statement-of-faith">
-      <motion.article
-        className="statement-of-faith__container container"
-        initial="initial"
-        animate="animate"
-        variants={staggerContainer}
-        aria-labelledby="statement-heading"
-      >
-        <header className="statement-of-faith__header">
-          <motion.h1 id="statement-heading" className="statement-of-faith__title" variants={fadeInUp}>
+      <header className="sof__masthead">
+        <div className="sof__shell">
+          <p className="sof__eyebrow">{SECTIONS.length} beliefs</p>
+          <h1 id="statement-heading" className="sof__title">
             Statement of Faith
-          </motion.h1>
-          <motion.p className="statement-of-faith__subtitle" variants={fadeInUp}>
+          </h1>
+          <p className="sof__lede">
             Learn about the core beliefs that guide our faith and practice at NBCFC
-          </motion.p>
-        </header>
+          </p>
+        </div>
+      </header>
 
-        <div className="statement-of-faith__sections">
+      <div className="sof__shell sof__layout">
+        <nav className="sof__index" aria-label="Statement of faith sections">
+          <ol>
+            {SECTIONS.map((section, i) => (
+              <li key={section.id}>
+                <a
+                  href={`#${section.id}`}
+                  aria-current={active === section.id ? 'location' : undefined}
+                >
+                  <span className="sof__index-num" aria-hidden="true">
+                    {pad(i + 1)}
+                  </span>
+                  <span>{section.title}</span>
+                </a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <article className="sof__article" aria-labelledby="statement-heading">
           {SECTIONS.map((section, i) => (
-            <motion.section
-              key={section.id}
-              id={section.id}
-              className="statement-of-faith__section"
-              variants={fadeInUp}
-            >
-              <h2 className="statement-of-faith__section-title">{section.title}</h2>
-              <p className="statement-of-faith__section-body">{section.body}</p>
+            <section key={section.id} id={section.id} className="sof__section">
+              <h2 className="sof__section-title">
+                <span className="sof__num" aria-hidden="true">
+                  {pad(i + 1)}
+                </span>
+                {section.title}
+              </h2>
+              <p className="sof__body">{section.body}</p>
               {section.verse && (
-                <blockquote className="statement-of-faith__verse" cite="https://www.bible.com/bible/59/MAT.28.19-20">
+                <blockquote
+                  className="sof__verse"
+                  cite="https://www.bible.com/bible/59/MAT.28.19-20"
+                >
                   {section.verse}
                 </blockquote>
               )}
-            </motion.section>
+            </section>
           ))}
-        </div>
 
-        <motion.footer className="statement-of-faith__cta" variants={fadeInUp}>
-          <h2 className="statement-of-faith__cta-title">Join Us in Faith</h2>
-          <p className="statement-of-faith__cta-text">
-            Experience the power and presence of God in every area of life at New Beginning Christian Family Church.
-          </p>
-          <div className="statement-of-faith__cta-buttons">
-            <Link href="/visit" className="statement-of-faith__cta-btn statement-of-faith__cta-btn--primary">
-              Plan Your Visit
-            </Link>
-            <Link href="/contact" className="statement-of-faith__cta-btn statement-of-faith__cta-btn--secondary">
-              Contact Us
-            </Link>
-          </div>
-        </motion.footer>
-      </motion.article>
+          <footer className="sof__cta">
+            <div>
+              <h2 className="sof__cta-title">Join Us in Faith</h2>
+              <p className="sof__cta-text">
+                Experience the power and presence of God in every area of life at New
+                Beginning Christian Family Church.
+              </p>
+            </div>
+            <div className="sof__cta-actions">
+              <Link href="/visit" className="sof__btn sof__btn--primary">
+                Plan Your Visit
+              </Link>
+              <Link href="/contact" className="sof__btn sof__btn--secondary">
+                Contact Us
+              </Link>
+            </div>
+          </footer>
+        </article>
+      </div>
     </div>
   );
 }
