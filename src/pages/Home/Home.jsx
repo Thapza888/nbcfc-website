@@ -10,7 +10,15 @@ import Ministries from '../../components/Ministries/Ministries';
 import GetInvolved from '../../components/GetInvolved/GetInvolved';
 import './Home.css';
 
-function Home() {
+/**
+ * @param {{
+ *   upcomingEvents?: Array<{
+ *     id: string, name: string, day: string, month: string,
+ *     dateLabel: string, time: string, href: string, external: boolean
+ *   }>
+ * }} props
+ */
+function Home({ upcomingEvents = [] }) {
   return (
     <div className="home">
       <Hero />
@@ -88,7 +96,7 @@ function Home() {
           </div>
         </div>
       </section>
-      <WhatsHappening />
+      <WhatsHappening upcoming={upcomingEvents} />
       <LatestMessage />
       <Ministries />
 

@@ -1,162 +1,237 @@
 /* ─────────────────────────────────────
    WHAT'S HAPPENING AT NBCFC
-   Image-free, date-free invitation band.
-   One statement, one line, one door.
-   No event data — the section exists to
-   send people to /events, nothing else.
+   Editorial two-column band: the invitation on the left, the next three
+   events on the right. It used to be a centred hero with no dates in it —
+   a slogan where the one section on a church homepage that people scan for
+   a calendar should be.
 ───────────────────────────────────── */
 
 .whats-happening {
   position: relative;
-  padding: clamp(2.5rem, 5vw, 4rem) 0;
+  padding: clamp(3rem, 6vw, 4.5rem) 0;
 }
 
-.whats-happening__inner {
+.wh__inner {
   width: 100%;
-  max-width: 52rem;
-  margin-left: auto;
-  margin-right: auto;
-  padding-left: 1.5rem;
-  padding-right: 1.5rem;
-  text-align: center;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: clamp(1.25rem, 5vw, 3rem);
+  padding-right: clamp(1.25rem, 5vw, 3rem);
 }
 
-/* ── Eyebrow ──────────────────────── */
-.whats-happening__eyebrow {
-  display: inline-block;
+.wh__grid {
+  display: grid;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+
+@media (min-width: 900px) {
+  .wh__grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    column-gap: clamp(3rem, 6vw, 5rem);
+    align-items: start;
+  }
+}
+
+/* ── The invitation ─────────────────────────────────────────────────────── */
+
+.wh__eyebrow {
+  display: block;
+  margin-bottom: 1rem;
   font-family: 'Montserrat', system-ui, sans-serif;
   font-size: 0.75rem;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   color: var(--nbcfc-primary-text, #3a6f6f);
-  margin-bottom: 1.1rem;
 }
 
-/* ── Statement ────────────────────── */
-.whats-happening__title {
-  margin: 0 auto;
-  max-width: 30ch;
-  color: var(--text-primary, #0f172a);
+.wh__title {
+  margin: 0 0 1rem;
+  max-width: 22ch;
   font-family: 'Montserrat', system-ui, sans-serif;
-  font-size: clamp(2rem, 5.5vw, 3.5rem);
-  font-weight: 800;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
+  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--text-primary, #fff);
   text-wrap: balance;
 }
 
-.whats-happening__accent {
+.wh__accent {
   color: var(--nbcfc-primary-text, #3a6f6f);
 }
 
-/* ── Supporting line ──────────────── */
-.whats-happening__lede {
-  margin: 1.5rem auto 0;
+.wh__lede {
+  margin: 0 0 clamp(1.5rem, 3vw, 2rem);
   max-width: 46ch;
   font-family: 'Poppins', system-ui, sans-serif;
-  font-size: clamp(1rem, 2vw, 1.15rem);
-  line-height: 1.7;
+  font-size: clamp(1rem, 1.5vw, 1.0625rem);
+  line-height: 1.65;
   color: var(--text-secondary, rgba(255, 255, 255, 0.7));
+  text-wrap: pretty;
 }
 
-/* ── The door ─────────────────────── */
-.whats-happening__action {
-  margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
-}
-
-.whats-happening__cta {
+.wh__cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.65rem;
-  padding: 1.05rem 2rem;
-  border-radius: var(--radius-control);
-  background: var(--nbcfc-primary, #458787);
-  color: #ffffff;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.85rem 1.5rem;
+  border-radius: var(--radius-control, 16px);
+  background: var(--nbcfc-primary-dim, #3a6f6f);
+  color: #fff;
   font-family: 'Montserrat', system-ui, sans-serif;
-  /* 19.2px bold qualifies as WCAG large text, so the brand teal
-     clears AA at 3:1 against white without needing a darker fill. */
-  font-size: 1.2rem;
-  font-weight: 700;
-  line-height: 1;
-  letter-spacing: 0.005em;
+  font-size: 0.9375rem;
+  font-weight: 600;
   text-decoration: none;
-  box-shadow: 0 10px 30px rgba(69, 135, 135, 0.28);
-  transition: background-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+  transition: background-color 0.18s ease;
 }
 
-.whats-happening__cta-icon {
-  width: 19px;
-  height: 19px;
-  transition: transform 0.25s ease;
+.wh__cta:hover {
+  background: color-mix(in srgb, var(--nbcfc-primary-dim, #3a6f6f) 84%, #000);
 }
 
-.whats-happening__cta:hover {
-  background: #2a5656;
-  transform: translateY(-2px);
-  box-shadow: 0 16px 38px rgba(69, 135, 135, 0.34);
+.wh__cta:focus-visible {
+  outline: 2px solid var(--nbcfc-primary-text, #3a6f6f);
+  outline-offset: 3px;
 }
 
-.whats-happening__cta:hover .whats-happening__cta-icon {
-  transform: translateX(4px);
+.wh__cta-icon {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.18s ease;
 }
 
-.whats-happening__cta:focus-visible {
-  outline: 3px solid var(--nbcfc-primary, #458787);
-  outline-offset: 4px;
+.wh__cta:hover .wh__cta-icon {
+  transform: translateX(3px);
 }
 
-/* Light mode: white on #458787 is only 4.14:1, so the fill deepens
-   to #336767 (6.4:1) — passes AA even at normal text size. */
-.light .whats-happening__cta {
-  background: #336767;
+/* ── The next three events ──────────────────────────────────────────────── */
+
+.wh__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
 }
 
-.light .whats-happening__cta:hover {
-  background: #275050;
+.wh__item {
+  border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
 }
 
-/* ── 320px baseline ───────────────── */
-@media (max-width: 360px) {
-  .whats-happening__inner {
-    padding-left: 1.15rem;
-    padding-right: 1.15rem;
+.wh__row {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  min-height: 76px;
+  padding: 1rem 0;
+  text-decoration: none;
+}
+
+.wh__row:focus-visible {
+  outline: 2px solid var(--nbcfc-primary-text, #3a6f6f);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.wh__date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.wh__day {
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 1.375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary, #fff);
+}
+
+.wh__month {
+  margin-top: 0.3rem;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--nbcfc-primary-text, #3a6f6f);
+}
+
+.wh__text {
+  min-width: 0;
+}
+
+.wh__name {
+  display: block;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--text-primary, #fff);
+  text-wrap: balance;
+  transition: color 0.18s ease;
+}
+
+.wh__meta {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.7));
+}
+
+.wh__arrow {
+  width: 18px;
+  height: 18px;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.7));
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.wh__row:hover .wh__name,
+.wh__row:hover .wh__arrow,
+.wh__row:hover .wh__month {
+  color: var(--nbcfc-primary-text, #3a6f6f);
+}
+
+.wh__row:hover .wh__arrow {
+  transform: translateX(3px);
+}
+
+/* ── Small screens ──────────────────────────────────────────────────────── */
+
+@media (max-width: 480px) {
+  .wh__row {
+    grid-template-columns: 2.75rem minmax(0, 1fr) auto;
+    gap: 0.85rem;
   }
 
-  .whats-happening__title {
-    font-size: 1.75rem;
-    line-height: 1.14;
+  .wh__day {
+    font-size: 1.25rem;
   }
 
-  .whats-happening__lede {
-    margin-top: 1.15rem;
-  }
-
-  .whats-happening__cta {
-    padding: 0.95rem 1.5rem;
-    font-size: 1.2rem;
-    gap: 0.5rem;
-  }
-
-  .whats-happening__cta-icon {
-    width: 17px;
-    height: 17px;
+  .wh__name {
+    font-size: 1rem;
   }
 }
 
-/* ── Reduced motion ───────────────── */
+/* ── Reduced motion ─────────────────────────────────────────────────────── */
+
 @media (prefers-reduced-motion: reduce) {
-  .whats-happening__cta,
-  .whats-happening__cta-icon {
+  .wh__cta,
+  .wh__cta-icon,
+  .wh__name,
+  .wh__arrow {
     transition: none;
   }
 
-  .whats-happening__cta:hover {
-    transform: none;
-  }
-
-  .whats-happening__cta:hover .whats-happening__cta-icon {
+  .wh__cta:hover .wh__cta-icon,
+  .wh__row:hover .wh__arrow {
     transform: none;
   }
 }
