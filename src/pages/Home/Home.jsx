@@ -62,7 +62,7 @@ function Home() {
                       </span>
                       <span className="home-leadership__handle-text">
                         <span className="home-leadership__handle-name">Pastor Nicky</span>
-                        <span className="home-leadership__handle-at">@njwest_the3rd</span>
+                        <span className="home-leadership__handle-platform">Instagram</span>
                       </span>
                     </a>
                   </li>
@@ -78,7 +78,7 @@ function Home() {
                       </span>
                       <span className="home-leadership__handle-text">
                         <span className="home-leadership__handle-name">Pastor Tyneal</span>
-                        <span className="home-leadership__handle-at">@tyneal_west</span>
+                        <span className="home-leadership__handle-platform">Instagram</span>
                       </span>
                     </a>
                   </li>

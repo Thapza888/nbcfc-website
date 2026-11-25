@@ -582,7 +582,7 @@ html.dark .home-series-row .overflowing-love .series-card__image-wrapper,
   white-space: nowrap;
 }
 
-.home-leadership__handle-at {
+.home-leadership__handle-platform {
   font-size: 0.76rem;
   font-weight: 500;
   color: var(--text-secondary, #64748b);
@@ -605,7 +605,7 @@ html.dark .home-series-row .overflowing-love .series-card__image-wrapper,
   transform: scale(1.06);
 }
 
-.home-leadership__handle:hover .home-leadership__handle-at {
+.home-leadership__handle:hover .home-leadership__handle-platform {
   color: var(--nbcfc-primary-text, #3a6f6f);
 }
 
@@ -615,8 +615,8 @@ html.dark .home-series-row .overflowing-love .series-card__image-wrapper,
 }
 
 /* Light theme: #458787 only reaches 4.1:1 on white — darken the small handle text */
-.light .home-leadership__handle-at,
-.light .home-leadership__handle:hover .home-leadership__handle-at {
+.light .home-leadership__handle-platform,
+.light .home-leadership__handle:hover .home-leadership__handle-platform {
   color: #336767;
 }
 
@@ -642,7 +642,7 @@ html.dark .home-series-row .overflowing-love .series-card__image-wrapper,
 @media (prefers-reduced-motion: reduce) {
   .home-leadership__handle,
   .home-leadership__handle-icon,
-  .home-leadership__handle-at {
+  .home-leadership__handle-platform {
     transition: none;
   }
   .home-leadership__handle:hover {
@@ -764,7 +764,7 @@ html.dark .home-series-row .overflowing-love .series-card__image-wrapper,
   color: var(--seasonal-on-oxblood);
 }
 
-.seasonal-scope.seasonal-scope .home-leadership__handle:hover .home-leadership__handle-at {
+.seasonal-scope.seasonal-scope .home-leadership__handle:hover .home-leadership__handle-platform {
   color: var(--seasonal-ink);
 }
 
