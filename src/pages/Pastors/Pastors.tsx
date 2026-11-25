@@ -9,10 +9,10 @@ import {
 import './Pastors.css';
 
 const COMBINED_PASTORS_IMAGE =
-  'https://res.cloudinary.com/dzqygyvhx/image/upload/v1773840001/1E6A1663.jpg_woaaoe.jpg';
+  'https://res.cloudinary.com/dzqygyvhx/image/upload/q_auto,f_auto,w_1200,c_limit/v1773840001/1E6A1663.jpg_woaaoe.jpg';
 
 const SENIOR_PASTORS_IMAGE =
-  'https://res.cloudinary.com/dzqygyvhx/image/upload/q_auto,f_auto,w_1200,c_limit/v1786611340/WhatsApp_Image_2026-08-12_at_14.47.20_1_jlbtyx.jpg';
+  'https://res.cloudinary.com/dzqygyvhx/image/upload/q_auto,f_auto,w_800,c_limit/v1786611340/WhatsApp_Image_2026-08-12_at_14.47.20_1_jlbtyx.jpg';
 
 function Pastors() {
   return (
