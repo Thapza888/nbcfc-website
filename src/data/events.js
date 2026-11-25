@@ -796,7 +796,7 @@ const staticEvents = [
     // Steps 2 and 3 run as one session in December, which is why they share a
     // date here; the Key Dates strip collapses to this same single block.
     id: 'growth-track-step-2-3-2026-12-13',
-    name: 'Growth Track — Step 2 & 3',
+    name: 'Growth Track — Step 2-3',
     slug: 'growth-track-step-2-3-2026-12-13',
     date: '2026-12-13',
     dateDisplay: 'Sunday 13 Dec 2026',
@@ -1088,7 +1088,7 @@ export const november2026Calendar = [
   { date: '2026-11-15', title: 'Life.Money.Legacy Part 5', subtitle: 'Sermon Series' },
   { date: '2026-11-22', title: 'Baptism Sunday' },
   { date: '2026-11-23', title: 'Small Groups Closing' },
-  { date: '2026-11-29', title: '"HE WILL BE CALLED" Series Starts', subtitle: 'New Series' },
+  { date: '2026-11-29', title: 'Miracle Offering Sunday', subtitle: 'AM & PM · Ps Nicky' },
 ];
 
 // December 2026 calendar key dates for the calendar strip
