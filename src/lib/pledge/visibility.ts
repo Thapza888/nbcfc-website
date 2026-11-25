@@ -34,4 +34,4 @@
 // Making it visible again is this one line. There is no re-do: it is a switch,
 // not a removal.
 
-export const PLEDGE_SECTION_VISIBLE = false;
+export const PLEDGE_SECTION_VISIBLE = true;

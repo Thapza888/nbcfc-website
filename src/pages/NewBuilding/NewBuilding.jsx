@@ -131,7 +131,10 @@ const NewBuilding = () => {
         </motion.div>
       </section>
 
-      <main className="building__main">
+      {/* The shell in app/layout.tsx already renders <main>. A second main here
+          made every landmark rule fail on this route (duplicate main, main not
+          top-level, non-unique landmark). */}
+      <div className="building__main">
         <motion.section
           id="vision"
           className="building__section building__vision"
@@ -284,7 +287,7 @@ const NewBuilding = () => {
             is the only thing hidden; everything above it stays public. */}
         {PLEDGE_SECTION_VISIBLE && <PledgeSection />}
 
-      </main>
+      </div>
     </div>
   );
 };
