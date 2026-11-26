@@ -4,8 +4,8 @@
 //
 // Four sections, in the owner's order:
 //   1. Hero, on the shared inner-page shell (src/styles/page-hero.css)
-//   2. One block stating what the campaign builds — three amounts and their
-//      sum — and the pledge form directly beneath it
+//   2. One block stating what the campaign builds — three amounts and the
+//      campaign total — and the pledge form directly beneath it
 //   3. The full campaign instrument — pledged and received on one scale
 //   4. Giving rails: SnapScan, PayFast, bank transfer, under one reference
 //

@@ -5214,41 +5214,60 @@ through the same validated route.
 | Band | What it carries | Why here |
 |---|---|---|
 | 1. Hero | `.page-hero` shell, the church's own signage photograph, two art-directed crops | Same shell as the other 11 photo heroes (§13.2), so the page cannot drift into its own geometry |
-| 2. Projects | Three cards, each with its own target that falls as pledges arrive, then the form beneath them | The card is the decision; the form is where the decision is recorded. Splitting them by a scroll distance was the thing being fixed |
+| 2. What it builds | One block: three amounts and the campaign total, then the form beneath them | The campaign is one thing, so it is one block. The form is where the intent is recorded — splitting it from the figures by a scroll was the thing being fixed |
 | 3. Campaign | `PledgeConsole`, unchanged, on the campaign total | One barometer component site-wide. A second implementation would eventually disagree with the first |
 | 4. Giving | SnapScan, PayFast, bank transfer — duplicated from `/giving`, reference `Renovations` | A pledge is intent; a gift moves the number. The page must be able to take both |
 
-### 14.2 The figures, and how three passes arrived at them
+### 14.2 The figures, and how four passes arrived at them
 
 The church's "2027 Vision" document itemises three amounts and announces a
-fourth thing without a figure. Two owner clarifications settled it:
+campaign total that the three do not add up to. The owner's word on the final
+shape:
 
-1. **East Rand Campus Church and the "Church Renovation" are one thing, not
-   two.** The document gives them separate headings; the owner does not.
-2. **The remaining R400 000 belongs to that same thing, as one figure.** Not a
-   fourth card, and not an unassigned bay.
+1. **East Rand Campus Church keeps its own figure, R1 050 000.** It is not
+   merged with the R400 000 or with anything else.
+2. **The campaign total stays at R2 500 000.** That is the figure the church is
+   trusting God for. It is a target, not a sum.
+3. **The R400 000 difference is not published.** Not as a fourth line, not as a
+   footnote, not as an "unassigned" bay.
 
-So the campus carries the two added together, and the page now divides the full
-total into exactly three parts:
+What the page prints:
 
 | Line | Amount |
 |---|---|
-| East Rand Campus Church (R1 050 000 + R400 000) | **R1 450 000** |
+| East Rand Campus Church | **R1 050 000** |
 | Coffee Shop | R670 000 |
 | Guest Experience Center | R380 000 |
-| **Sum of the three** | **R2 500 000** |
-| **Stated campaign total** | **R2 500 000** |
+| **Campaign total** | **R2 500 000** |
 
-`UNALLOCATED_CENTS` is therefore zero and the dashed "not yet assigned" bay does
-not render. It stays derived rather than deleted, so if any figure moves the bay
-reappears by itself instead of a bar quietly reaching its total on parts that do
-not add up.
+`UNALLOCATED_CENTS` is therefore **R400 000**: computed from the two stated
+figures, correct, and rendered nowhere. It stays derived rather than deleted, so
+if a figure moves the number moves with it and whoever next reads this file can
+see the gap without reconstructing it.
 
-**Card names are not the document's labels.** The document says "Church
-Renovation" and "Coffee Shop Renovation". The owner's instruction is to use the
-short names and drop "Renovation" from the cards: *East Rand Campus Church*,
-*Coffee Shop*, *Guest Experience Center*. The accounting labels live in this
-document, not on the page. Spelling is the owner's choice of "Center".
+**The cost of not printing it, recorded plainly.** A reader who adds the three
+lines finds R2 100 000 under a R2 500 000 total and no explanation. The owner
+knows; the total is a confession of faith, not a shortfall to advertise. A gap
+line reading *Trusting God for R400 000* was built, measured and removed on the
+owner's instruction — it put the church's asking on a public page. This is the
+one place on the site where an arithmetic check does not reconcile, and it is
+deliberate.
+
+**Four passes.** Pass one named the first line *East Rand Campus Church* at
+R1 050 000 and printed a R400 000 unassigned bay. Pass two read the document
+literally, renamed it *Church Renovation* and added the campus as a fourth
+full-width card worth R400 000. Pass three folded the R400 000 into the campus,
+so the three lines added to the total exactly — the owner had said the campus and
+the renovation were one thing. Pass four is the reversal: campus back to its own
+figure, total unchanged, gap unprinted. The sequence is the lesson. The document
+is an internal accounting artefact; only the owner knows which of its lines are
+one thing, which are a target, and which are neither.
+
+**Names are not the document's labels.** The document says "Church Renovation"
+and "Coffee Shop Renovation". The owner's instruction is to use the short names
+and drop "Renovation" from the page: *East Rand Campus Church*, *Coffee Shop*,
+*Guest Experience Center*. The accounting labels live in this document, not on
+the page. Spelling is the owner's choice of "Center".
 
 The document also answers "why" for two of the three: *Family, community,
 relationships* for the coffee shop, and *Souls … because they matter to God and
@@ -5257,28 +5276,19 @@ experience. Those are the church's words on the lines. The campus line carries
 no such sentence, and the owner's instruction is to leave it that way rather than
 invent one.
 
-**Three passes, recorded rather than tidied away.** Pass one named the first
-card *East Rand Campus Church* at R1 050 000 and printed a R400 000 unassigned
-bay. Pass two read the document literally, renamed it *Church Renovation* and
-added the campus as a fourth full-width card worth R400 000. Both were wrong:
-the first split one figure across two readings of the total, the second split
-one thing into two cards. Pass three is what is built. The lesson is in the
-sequence — the document is an internal accounting artefact, and only the owner
-knows which of its lines are the same thing.
-
 Consequence for the barometer: the console's `goalCents` is
 `CAMPAIGN_TOTAL_CENTS = 250_000_000` in code, and `CampaignSettings.goalCents`
 reads the same figure in production. The code value is what the page reads, so an
 edit to that setting cannot silently shrink the campaign's own scale underneath
 its stated targets.
 
-**A fourth pass, on the owner's word: one block, not three cards.** "The 1st
-section must be one, it must not separate." Three separately bordered boxes read
-as three campaigns sharing a page, and the form underneath asked the giver to
-choose between them — which is the separation, put into a question. Section 2 is
-now a single `--card-bg` panel: three lines divided by hairlines, then the sum
-under a double rule. The form stopped asking for a project in the same pass, so
-the page says one thing and collects one thing.
+**The section itself: one block, not three cards.** "The 1st section must be
+one, it must not separate." Three separately bordered boxes read as three
+campaigns sharing a page, and the form underneath asked the giver to choose
+between them — which is the separation, put into a question. Section 2 is now a
+single `--card-bg` panel: three lines divided by hairlines, then the total under
+a double rule. The form stopped asking for a project in the same pass, so the
+page says one thing and collects one thing.
 
 The block is a two-column grid with fixed areas (`name`/`amount` on line one,
 `why` spanning beneath), not flex-wrap. The first build wrapped: at 375 the
@@ -5286,9 +5296,10 @@ amounts sat at 46 / 47 / 47px from their row tops and at 600 they ran 18 / 19 /
 120px, because a long "why" pushed its own amount onto a second line while its
 neighbours kept theirs on the first. Three rows that do not line up is the exact
 impression the block exists to remove. The grid measured 46 / 47 / 47px and
-18 / 19 / 19px respectively. Under 520px the amount takes its own line, still
-right-aligned; that rule is declared last in the stylesheet so it also applies to
-the total row, whose own two-column areas are set above it.
+18 / 19 / 19px respectively, with every amount sharing one right edge. Under
+520px the amount takes its own line, still right-aligned; that rule is declared
+last in the stylesheet so it also applies to the total row, whose own two-column
+areas are set above it.
 
 **Correction, recorded rather than quietly fixed.** An earlier draft of this
 section said the database setting read R2 000 000 and needed raising. That was
@@ -5327,7 +5338,7 @@ the live site needed removing.
 
 Surfaces are `--card-bg` with a 1px `--border-color` hairline and
 `--radius-card`. Nothing here is glass, gradient, shadowed or bento. Figures are
-Montserrat with `font-variant-numeric: tabular-nums`, so R670 000 and R1 450 000
+Montserrat with `font-variant-numeric: tabular-nums`, so R670 000 and R1 050 000
 align on the digit rather than the glyph.
 
 Two measurement-driven corrections worth recording:
