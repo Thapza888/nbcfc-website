@@ -28,8 +28,9 @@ section is what the old link scrolled to. If the hero should carry both, put it
 back as `.hero__button--secondary` — the style already exists in `Hero.css` and
 is currently used by nothing.
 
-The seasonal Christmas hero keeps its own button and was not touched; it renders
-on a different composition and is switched off outside the campaign.
+The seasonal Christmas hero that used to sit behind this flag has since been
+deleted from the repository (see `DESIGN.md` §10), so `/` now renders one hero
+and the button rules above apply to it alone.
 
 ## 2. One heading size
 

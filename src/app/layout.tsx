@@ -6,7 +6,6 @@ import Header from '../components/Common/Header/Header';
 import Footer from '../components/Common/Footer/Footer';
 import BackToTop from '../components/Common/BackToTop/BackToTop';
 import WebsiteFeedbackFab from '../components/Common/WebsiteFeedback/WebsiteFeedbackFab';
-import SeasonalScope from '../components/SeasonalScope/SeasonalScope';
 import SmoothScroll from '../components/SmoothScroll';
 
 import { ThemeProvider } from '../contexts/ThemeContext';
@@ -73,11 +72,8 @@ export default function RootLayout({
         <ThemeProvider>
           <div className="app">
             <Header />
-            {/* scope stops below the Header, reaches <main> and <Footer> — DESIGN.md §11.6 */}
-            <SeasonalScope>
-              <main>{children}</main>
-              <Footer />
-            </SeasonalScope>
+            <main>{children}</main>
+            <Footer />
             <BackToTop />
             <WebsiteFeedbackFab />
           </div>

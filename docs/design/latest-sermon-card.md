@@ -109,7 +109,8 @@ the rendered values instead):
 
 Before the Christmas retone that month was `#6fb0b0` on the cream wall: **1.59:1**.
 It was invisible on the seasonal surface and axe could not see it, because the
-span is `aria-hidden`. Fixed in `Home.css` (§ "Seasonal").
+span is `aria-hidden`. It was fixed there, and then that surface was deleted
+altogether (§ "Seasonal" below).
 
 ## Accessibility
 
@@ -131,21 +132,12 @@ span is `aria-hidden`. Fixed in `Home.css` (§ "Seasonal").
 
 ## Seasonal
 
-`/` can carry the Christmas wall (`SEASONAL_HOME` in
-`components/Hero/heroVariant.ts`). The shared stylesheet already recolours
-through `--text-*` and `--border-color`, which the page scope remaps; the
-`Home.css` block that used to style the old card (filled button, shadow, near
-white secondary, `tertiary`, `play-icon`) was stale and would have broken the
-new markup. It now carries only what the token remap cannot:
-
-- month and arrow → `--seasonal-focus` (teal is 1.59:1 on the cream wall)
-- primary hover → `--seasonal-focus`
-- poster keyline → `--seasonal-rule` (cream poster on a cream wall)
-- focus ring → `--seasonal-focus`
-
-Verified by flipping `SEASONAL_HOME` to `true`, building, screenshotting and
-running axe at 1280 and 375 (0 violations), then flipping it back to `false`
-and rebuilding. The flag is `false` as committed.
+The Christmas homepage surface (`SEASONAL_HOME`, `.seasonal-scope`,
+`--seasonal-*`, the seasonal header and drawer) has since been **deleted from
+the repository**, along with the `Home.css` block that retoned this card for it.
+`/` now resolves the same tokens as every other route, so this block inherits the
+page's mode and nothing else. The ratios recorded below for that surface are kept
+only as history — the surface no longer ships.
 
 ## What did not change
 

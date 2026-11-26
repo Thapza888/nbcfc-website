@@ -13,7 +13,6 @@ import Link from 'next/link';
 import ThemeSwitcher from '../ThemeSwitcher/ThemeSwitcher';
 import { NBCFC_LOGO_ALT } from '../../../lib/image-alt';
 import { isBeyondSurveyOpen } from '../../../lib/beyondSurveySchedule';
-import { SEASONAL_HOME } from '../../Hero/heroVariant';
 import './Header.css';
 
 const NBCFC_LOGO_SRC = '/logo-white.png';
@@ -175,7 +174,6 @@ export default function Header() {
   const [selectedIndex, setSelectedIndex] = useState(0);
 
   const pathname = usePathname();
-  const seasonalHome = SEASONAL_HOME && pathname === '/';
   const router = useRouter();
   const dropdownTimer = useRef(null);
   const searchInputRef = useRef(null);
@@ -339,7 +337,7 @@ export default function Header() {
 
   return (
     <>
-      <header className={`header ${scrolled ? 'header--scrolled' : 'header--top'}${seasonalHome ? ' header--seasonal' : ''}`} role="banner">
+      <header className={`header ${scrolled ? 'header--scrolled' : 'header--top'}`} role="banner">
         <div className="header__container">
 
           {/* ── LEFT: hamburger + logo ── */}
@@ -373,11 +371,6 @@ export default function Header() {
                 aria-hidden="true"
                 className="header__logo-img header__logo-img--black"
               />
-              {/* Seasonal homepage mark: the same flame, cut out of a candle
-                  gradient. Masked rather than redrawn, so the silhouette is the
-                  brand asset itself and nothing was traced by eye. Decorative —
-                  the link already carries the name. */}
-              <span className="header__logo-flame" aria-hidden="true" />
             </Link>
           </div>
 
@@ -692,10 +685,10 @@ export default function Header() {
       {/* ══════════════ MOBILE DRAWER ══════════════ */}
       {mobileOpen && (
         <>
-          <div className={`drawer-overlay${seasonalHome ? ' drawer-overlay--seasonal' : ''}`} onClick={closeMobileNav} aria-hidden="true" />
+          <div className="drawer-overlay" onClick={closeMobileNav} aria-hidden="true" />
           <aside
             id="mobile-navigation-drawer"
-            className={`drawer${seasonalHome ? ' drawer--seasonal' : ''}`}
+            className="drawer"
             aria-label="Mobile navigation"
             role="dialog"
             aria-modal="true"
@@ -726,7 +719,6 @@ export default function Header() {
                   aria-hidden="true"
                   className="drawer__brand-logo drawer__brand-logo--shimmer drawer__brand-logo--black"
                 />
-                <span className="drawer__brand-flame" aria-hidden="true" />
               </Link>
               <button ref={drawerCloseRef} type="button" className="drawer__close" onClick={closeMobileNav} aria-label="Close menu">
                 <X className="drawer__close-icon" aria-hidden="true" />
