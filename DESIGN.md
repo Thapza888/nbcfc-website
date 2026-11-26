@@ -5195,6 +5195,201 @@ makes no claim about its own coverage, which is the only form that needs no sixt
 
 ---
 
+## 14. `/pledge` — the campaign page
+
+**Status: built and verified locally. Not deployed. Four bands, all figures server-rendered, no unverified row claimed below.**
+
+### 14.1 What it is, and what it is not
+
+`/pledge` is the campaign's own page, carved out of the pledge section on
+`/new-building-project`. That section answers "how is the campaign going?" and
+opens a modal form that cannot name a project. This page answers the second
+question the section created — *which part of the building does my pledge
+belong to?* — and it is the only surface where a pledge carries a project.
+
+It is not a second campaign. There is one goal, one console component and one
+`/api/pledge` endpoint; this page reads the same `Pledge` table and writes
+through the same validated route.
+
+| Band | What it carries | Why here |
+|---|---|---|
+| 1. Hero | `.page-hero` shell, campaign render as placeholder | Same shell as the other 11 photo heroes (§13.2), so the page cannot drift into its own geometry |
+| 2. Projects | Three cards, each with its own target that falls as pledges arrive, then the form beneath them | The card is the decision; the form is where the decision is recorded. Splitting them by a scroll distance was the thing being fixed |
+| 3. Campaign | `PledgeConsole`, unchanged, on the campaign total | One barometer component site-wide. A second implementation would eventually disagree with the first |
+| 4. Giving | SnapScan, PayFast, bank transfer — duplicated from `/giving`, reference `Renovations` | A pledge is intent; a gift moves the number. The page must be able to take both |
+
+### 14.2 The arithmetic that does not close — printed, not faked
+
+The owner supplied four figures. Three of them are project targets; the fourth
+is the campaign total.
+
+| Line | Amount |
+|---|---|
+| East Rand Campus Church | R1 050 000 |
+| Coffee Shop | R670 000 |
+| Guest Experience Centre | R380 000 |
+| **Sum of the three** | **R2 100 000** |
+| **Stated campaign total** | **R2 500 000** |
+| **Unaccounted** | **R400 000** |
+
+Three targets cannot add to the stated total, and the page does not pretend
+they do. The scope band prints the three segments in proportion and then a
+dashed fourth bay labelled **"Not yet assigned to a project — R400 000"**, which
+is what is actually true: the money is in the campaign and no project owns it.
+The owner's instruction is to leave it as it stands — the R400 000 is contingency
+headroom, not a fourth project.
+
+Consequence for the barometer: the console's `goalCents` is
+`CAMPAIGN_TOTAL_CENTS = 250_000_000` in code, and `CampaignSettings.goalCents`
+reads the same figure in production. The code value is what the page reads, so an
+edit to that setting cannot silently shrink the campaign's own scale underneath
+its four stated targets.
+
+**Correction, recorded rather than quietly fixed.** An earlier draft of this
+section said the database setting read R2 000 000 and needed raising. That was
+wrong about production: the live row has always been R2 500 000, and the
+R2 000 000 on screen during review came from this machine's test database, which
+had drifted. The test database now matches production at R2 500 000. Nothing on
+the live site needed removing.
+
+### 14.3 Reuse, and the two things deliberately not built
+
+- **`PledgeConsole`** — used unchanged. It already animates its rail by width
+  (not `scaleX`, which flattens the pill radius at low percentages) and honours
+  `prefers-reduced-motion`.
+- **`PledgeForm`** — gained three *optional* props (`projects`, `project`,
+  `onProjectChange`). Rendered without them it is the same component the modal
+  uses; `PledgeSection` passes nothing and is otherwise untouched. One form,
+  one validation path, one rate limit.
+- **No modal.** The card calls to action are anchors to `#pledge-form` that set
+  the selected project. A card opening a dialog would have needed a second copy
+  of the focus trap, scroll lock and Escape handling already in `PledgeSection`,
+  and two modal implementations drift.
+- **No per-card description sentence.** Each card carries a name, an index, a
+  target and figures. A sentence describing scope would be copy the church has
+  not written, on a page about money.
+
+### 14.4 Colour, type, motion — all tokens, no literals outside the photograph
+
+Surfaces are `--card-bg` with a 1px `--border-color` hairline and
+`--radius-card`. Nothing here is glass, gradient, shadowed or bento. Figures are
+Montserrat with `font-variant-numeric: tabular-nums`, so R670 000 and R1 050 000
+align on the digit rather than the glyph. The scope band is one hue at three
+opacities (1 / 0.62 / 0.38) — a print tonal step, not three competing colours —
+with the legend naming every segment so colour is never the only signal.
+
+Two measurement-driven corrections worth recording:
+
+1. **Empty rails were invisible.** The console and the cards used
+   `--bg-tertiary` (#0a0a0a) for the empty track, which is *darker* than the card
+   it sat on (#1a1a1a); at 0% the bar read as a hairline. Both now use
+   `--input-bg`, the token already tuned to sit one visible step off a card in
+   both themes.
+2. **The selected project option failed contrast in light mode.**
+   `--nbcfc-primary-text` on `--nbcfc-primary-tint` measures 3.9:1 — under AA for
+   the 11–13px labels it was applied to. Selection is now carried by border,
+   tint, radio and weight. axe confirmed 0 violations afterwards in all four
+   theme × width combinations.
+
+Motion: 0.7s width transition on the card fill (the console's own curve), 0.18s
+on hover states, `transform` and `background-color` only, all cancelled under
+`prefers-reduced-motion`.
+
+### 14.5 Per-project progress needs a column, and degrades without it
+
+`Pledge.project String?` plus `@@index([project, deletedAt])`, migration
+`20261126120000_add_pledge_project`. Nullable on purpose: every pledge taken
+before this page existed has no project, and backfilling it with a guess would
+be inventing a fact.
+
+`totals.ts` wraps the `groupBy` in a try/catch. On a database without the
+column the page prints R0 per project and logs
+`[pledge] per-project totals unavailable` instead of returning 500 — the cards
+and the target figures are static and still worth reading during a migration
+window. The migration has since been applied to production by hand
+(`psql -f`, column present, index present, existing rows untouched) so the
+figures are live before the page is; the guard stays because the code must
+survive the next additive column the same way.
+
+### 14.6 Performance — two measured causes, both fixed
+
+| Cause | Before | After |
+|---|---|---|
+| `force-dynamic` + DB round trip before the first byte | TTFB **1.30s** (vs 7ms for every cached route) | `revalidate = 60`, TTFB **3ms** |
+| Hero served as one 1500w URL on every device | 193 KB on a phone; LCP 3.7s | Width tiers, descriptors corrected to delivered pixels; phone fetches 750px / **54 KB** |
+
+The `force-dynamic` line was the larger error and it bought nothing: the page
+already re-fetches its own totals on mount and every 30s while visible, so a
+per-request render was paying 1.3s of LCP to make a figure that was about to be
+corrected marginally fresher. A minute of staleness is honest for a barometer;
+the first paint still carries real server-rendered figures, so there is no
+R0 flash.
+
+Squarespace does not honour an arbitrary width — `format=480w` returns 500px,
+`640w` returns 750px, `800w` returns 1000px, `1200w`/`1500w` both return 1500px.
+Declaring those as 480/640/800 made every candidate understate its own pixels,
+so a 721px-wide phone was told the 1000px file was 800px and fetched 92 KB
+instead of 53 KB. The srcset now states delivered widths.
+
+A `<link rel="preload" as="image">` carries the same srcset and `sizes`, so the
+hero starts downloading with the stylesheet rather than after the header markup:
+request start moved from 2132ms to 176ms in the instrumented run.
+
+**Measured, both instruments, on the local production build:**
+
+| Row | Instrumented CDP¹ | Lighthouse mobile (simulate)² |
+|---|---|---|
+| FCP | 1.01s | 1.1s |
+| **LCP** | **2.17s** | **3.2s** |
+| CLS | 0 | 0 |
+| TBT | — | 10ms |
+| Performance score | — | **93** |
+| Accessibility | — | **100** |
+| Best practices | — | **100** |
+| Total transfer | — | 472 KiB |
+
+¹ 412×823, DPR 1.75, 4× CPU throttle, 1.6 Mbps down / 750 kbps up, 150ms RTT.
+² `lighthouse --form-factor=mobile --throttling-method=simulate`.
+
+The two LCP numbers disagree and both are reported. The instrumented run
+watches the actual paint; Lantern models it from a trace and is the harsher of
+the two. **LCP is not a clean pass under Lighthouse's model** — 3.2s against the
+2.5s budget — and it is not claimed as one. The same 3.7s LCP was already
+recorded on `/` before this page existed; what is left is the hero photograph,
+which is a placeholder the owner will replace.
+
+Route JS: **6.82 kB** page, **115 kB** first load against the 120 kB church
+budget.
+
+### 14.7 Accessibility — what was run, and what was not
+
+| Check | Result |
+|---|---|
+| axe (critical + serious) | **0** at 375 and 1280, dark and light |
+| Keyboard walkthrough | **22** in-page stops, every interactive element reachable, every one paints a visible ring |
+| Visible focus | `outline: 2px solid var(--nbcfc-primary)`, offset 3px, on every control |
+| Target size (2.5.8) | No sub-24px target except the consent sentence's inline `visit our Giving page` link, which the inline exception covers |
+| Link names | Three identical card links would read as three identical entries in a screen-reader link list; each now carries the project name in a `.visually-hidden` span |
+| Form labels | None missing — every input has a `<label>`; the project fieldset is a real `fieldset`/`legend` of radios |
+
+**Screen readers: NOT RUN.** No loopback audio device, no Windows host and no
+Android device in this environment. The accessibility tree was inspected through
+CDP as substitute evidence, which is not a substitute for a screen-reader pass
+and is not recorded as one.
+
+### 14.8 The entry point, and the one place copy was added
+
+Nothing linked to `/pledge` but the sitemap. A page nothing links to is reachable
+only by search engine. `PledgeSection` now carries one quiet secondary link
+beneath **Make a pledge** — *"Pledge to a specific project →"* — so the campaign
+page is reachable from the campaign. On phones, where the sticky bar replaces the
+in-flow button, the row is kept and the primary button hidden, so the link does
+not disappear on the device most givers use.
+
+**These six words are drafted copy and need the church's approval.**
+
+---
+
 ## Current root-contract validator — whole-site and `/about/pastors` G1
 
 **Scope and evidence.** This is the current root-document verdict, superseding

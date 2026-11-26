@@ -1,0 +1,676 @@
+/*
+  /pledge — the building campaign page.
+
+  Reads as a printed campaign sheet rather than an app screen: left-aligned
+  ruled headings, figures set in tabular Montserrat, hairlines doing the
+  dividing instead of boxes inside boxes. Deliberately NOT used anywhere here:
+  glass, gradients, icon chips, coloured top bars, split panels.
+
+  Every colour is a token from src/styles/variables.css, so dark and light are
+  two authored states of one surface. The only literals are inside the hero,
+  which is photographic and theme-invariant by design (DESIGN.md §13.6).
+*/
+
+.pledge-page {
+  background: var(--bg-primary);
+}
+
+/* ── 1. Hero ─────────────────────────────────────────────────────────────── */
+
+/* Framing is per-photo; the shell deliberately leaves object-position unset.
+   Opacity sits on the image, not the layer, so the scrim above it keeps its
+   own strength — the family band is 0.50–0.55 for this stage.
+
+   The scale is not taste. This render carries the architect's credit box in
+   its top-left corner, about 12% of the frame wide, and at 16:9 inside a 90dvh
+   stage `object-fit: cover` only crops ~11% of the width — so no
+   `object-position` value can move the box out of view, and any offset just
+   slices it, which reads as a broken image rather than as a credit. A 1.3
+   scale gives the crop enough room to clear it and pulls the composition in
+   off the empty sky. */
+.pledge-hero__img {
+  object-position: 50% 50%;
+  transform: scale(1.3);
+  opacity: 0.55;
+}
+
+.pledge-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 1.6rem;
+  border-radius: var(--radius-control);
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.pledge-btn--primary {
+  background: var(--nbcfc-primary-dim);
+  color: #ffffff;
+}
+
+.pledge-btn--primary:hover {
+  background: var(--nbcfc-primary);
+  transform: translateY(-1px);
+}
+
+.pledge-btn--ghost {
+  background: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.pledge-btn--ghost:hover {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.pledge-btn:focus-visible {
+  outline: 2px solid var(--nbcfc-primary);
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .pledge-btn {
+    width: 100%;
+  }
+}
+
+/* ── Shared page rhythm ──────────────────────────────────────────────────── */
+
+.pledge-main {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.pledge-section {
+  padding: clamp(3rem, 6vw, 5.5rem) 0;
+  /* The site header is sticky. An in-page jump must not land under it. */
+  scroll-margin-top: 6.5rem;
+}
+
+.pledge-section + .pledge-section {
+  border-top: 1px solid var(--border-color);
+}
+
+/* Left-aligned, unlike the centred headings on /new-building-project. This
+   page is a document with figures to read down, and a centred measure makes
+   the eye re-anchor on every line. */
+.pledge-section__head {
+  max-width: 46rem;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+}
+
+.pledge-section__title {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: var(--type-section);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+.pledge-section__intro {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+}
+
+.pledge-section__reference {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+}
+
+.pledge-section__footnote {
+  max-width: 46rem;
+  margin: clamp(1.5rem, 3vw, 2rem) 0 0;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--text-meta);
+}
+
+/* ── 2. Project cards ────────────────────────────────────────────────────── */
+
+.pledge-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pledge-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: clamp(1.25rem, 2.2vw, 1.6rem);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+}
+
+/* The index and the name on one baseline, a hairline under both. It is the
+   only structure the card needs; no icon, no coloured cap. */
+.pledge-card__head {
+  display: flex;
+  align-items: baseline;
+  gap: 0.625rem;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.pledge-card__index {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--nbcfc-primary-text);
+}
+
+.pledge-card__name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+
+.pledge-card__label {
+  margin: 1.25rem 0 0.375rem;
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-meta);
+}
+
+/* The largest thing on the card, because it is the number the reader came for. */
+.pledge-card__target {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum' 1;
+  font-size: clamp(1.75rem, 2.6vw + 0.5rem, 2.25rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+}
+
+.pledge-card__rail {
+  height: 8px;
+  margin: 1.125rem 0 1rem;
+  /* The page background is near-black and so is the card; an empty track in
+     `--bg-tertiary` disappeared into the card and read as a hairline rather
+     than as a bar waiting to fill. The input fill is the one token that is
+     already tuned to sit one visible step off a card in both themes. */
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+/* Width, not transform: a scaleX would flatten the pill's own radius at low
+   percentages. The same choice the campaign console already makes, and the
+   transition is cancelled outright under reduced motion. */
+.pledge-card__fill {
+  display: block;
+  height: 100%;
+  background: var(--nbcfc-primary);
+  border-radius: inherit;
+  transition: width 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+.pledge-card__figures {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+}
+
+.pledge-card__figure {
+  min-width: 0;
+}
+
+.pledge-card__figure dt {
+  margin-bottom: 0.25rem;
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-meta);
+}
+
+.pledge-card__figure dd {
+  margin: 0;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.pledge-card__figure--accent {
+  color: var(--nbcfc-primary-text);
+}
+
+/* Pinned to the card's foot so three cards of unequal name length still line
+   their calls to action up. */
+.pledge-card__cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-color);
+  border-radius: var(--radius-control);
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--nbcfc-primary-text);
+  text-decoration: none;
+  transition: color 0.18s ease;
+}
+
+.pledge-card__cta:hover {
+  color: var(--text-primary);
+}
+
+.pledge-card__cta:hover .pledge-card__cta-arrow {
+  transform: translateX(3px);
+}
+
+.pledge-card__cta:focus-visible {
+  outline: 2px solid var(--nbcfc-primary);
+  outline-offset: 3px;
+}
+
+.pledge-card__cta-arrow {
+  transition: transform 0.18s ease;
+}
+
+@media (min-width: 900px) {
+  .pledge-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* ── 2b. The form band ───────────────────────────────────────────────────── */
+
+.pledge-form-band {
+  margin-top: clamp(2.5rem, 5vw, 3.5rem);
+  padding-top: clamp(2rem, 4vw, 2.5rem);
+  border-top: 1px solid var(--border-color);
+  scroll-margin-top: 6.5rem;
+}
+
+.pledge-form-band__head {
+  max-width: 40rem;
+  margin-bottom: 1.5rem;
+}
+
+.pledge-form-band__title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.375rem, 1.4vw + 0.9rem, 1.75rem);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--text-primary);
+}
+
+.pledge-form-band__intro {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+/* ── 3. The scope band ───────────────────────────────────────────────────── */
+
+.pledge-scope {
+  margin-top: 1.5rem;
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+}
+
+.pledge-scope__caption {
+  margin: 0 0 0.875rem;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-meta);
+}
+
+.pledge-scope__bar {
+  display: flex;
+  gap: 2px;
+  height: 12px;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+}
+
+.pledge-scope__segment {
+  flex-basis: 0;
+  min-width: 0;
+}
+
+/* One hue, three weights — a print tonal step rather than three competing
+   colours. The legend names every part, so colour is never the only signal. */
+.pledge-scope__segment--1 {
+  background: var(--nbcfc-primary);
+}
+
+.pledge-scope__segment--2 {
+  background: var(--nbcfc-primary);
+  opacity: 0.62;
+}
+
+.pledge-scope__segment--3 {
+  background: var(--nbcfc-primary);
+  opacity: 0.38;
+}
+
+/* The part of the total with no project. Shown as an empty dashed bay, so it
+   reads as space not yet filled rather than as a fourth project. */
+.pledge-scope__segment--rest {
+  background: transparent;
+  border: 1px dashed var(--border-hover);
+  border-radius: 2px;
+}
+
+.pledge-scope__legend {
+  display: grid;
+  gap: 0.5rem;
+  margin: 1rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pledge-scope__item {
+  display: grid;
+  grid-template-columns: 10px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.pledge-scope__swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+}
+
+.pledge-scope__name {
+  min-width: 0;
+}
+
+.pledge-scope__figure {
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* ── 4. Giving rails ─────────────────────────────────────────────────────── */
+
+/* Three columns divided by rules, not three boxes. Equal-height cards left the
+   SnapScan and PayFast panels with a screen of empty space under two lines of
+   copy, because the bank column is five rows tall — the classic card-plus-panel
+   emptiness. Rules let each column end where its content ends and still read as
+   one table. */
+.pledge-rails {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+.pledge-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  min-width: 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.pledge-rail__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-primary);
+}
+
+.pledge-rail__logo {
+  height: 34px;
+  width: auto;
+  align-self: flex-start;
+  object-fit: contain;
+}
+
+/* The PayFast mark is dark artwork supplied for a light surface. */
+.pledge-rail__logo--payfast {
+  filter: invert(1) brightness(2);
+}
+
+.light .pledge-rail__logo--payfast {
+  filter: none;
+}
+
+.pledge-rail__text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.pledge-rail__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  margin-top: 0.25rem;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: var(--nbcfc-primary-dim);
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: 0.875rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.pledge-rail__btn:hover {
+  background: var(--nbcfc-primary);
+  transform: translateY(-1px);
+}
+
+.pledge-rail__btn:focus-visible,
+.pledge-rail__amount-input:focus-visible,
+.pledge-bank__copy:focus-visible {
+  outline: 2px solid var(--nbcfc-primary);
+  outline-offset: 3px;
+}
+
+.pledge-rail__payfast {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+}
+
+.pledge-rail__amount-label {
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-meta);
+}
+
+.pledge-rail__amount-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.pledge-rail__amount-input {
+  width: 5.5rem;
+  min-height: 44px;
+  padding: 0 0.75rem;
+  background: var(--input-bg);
+  color: var(--text-primary);
+  border: 1px solid var(--input-border-strong);
+  border-radius: var(--radius-input);
+  font-family: var(--font-body);
+  font-size: 1rem;
+}
+
+.pledge-rail__amount-input::-webkit-outer-spin-button,
+.pledge-rail__amount-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.pledge-rail__amount-row .pledge-rail__btn {
+  flex: 1;
+  margin-top: 0;
+}
+
+/* ── Bank transfer ───────────────────────────────────────────────────────── */
+
+.pledge-bank {
+  margin: 0;
+}
+
+.pledge-bank__row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 0.25rem 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.pledge-bank__row:first-child {
+  border-top: 1px solid var(--border-color);
+}
+
+.pledge-bank__term {
+  grid-column: 1;
+  grid-row: 1;
+  font-family: var(--font-body);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-meta);
+}
+
+.pledge-bank__value {
+  grid-column: 1;
+  grid-row: 2;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.pledge-bank__copy {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-input);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color 0.18s ease, color 0.18s ease;
+}
+
+.pledge-bank__copy:hover {
+  border-color: var(--border-hover);
+  color: var(--text-primary);
+}
+
+.pledge-bank__note {
+  min-height: 1.1em;
+  margin: 0.875rem 0 0;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  color: var(--text-meta);
+}
+
+@media (min-width: 900px) {
+  .pledge-rails {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0 2.5rem;
+  }
+}
+
+/* ── Motion ──────────────────────────────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .pledge-card__fill,
+  .pledge-btn,
+  .pledge-card__cta,
+  .pledge-card__cta-arrow,
+  .pledge-rail__btn,
+  .pledge-bank__copy {
+    transition: none;
+  }
+
+  .pledge-btn:hover,
+  .pledge-rail__btn:hover,
+  .pledge-card__cta:hover .pledge-card__cta-arrow {
+    transform: none;
+  }
+}

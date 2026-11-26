@@ -20,6 +20,7 @@ const ROUTES = [
   '/sermons',
   '/streaming',
   '/giving',
+  '/pledge',
   '/new-building-project',
   '/kids',
   '/youth',

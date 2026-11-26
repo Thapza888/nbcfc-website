@@ -127,6 +127,11 @@ model Pledge {
   normalizedEmail      String
   monthlyCents         Int
   totalCents           Int
+  /// Which campaign project the pledge is counted against. Nullable because
+  /// every pledge taken before the pledge page existed has no allocation, and
+  /// because a pledge is still valid if it names no project. A null is
+  /// surfaced as unallocated, never silently pushed onto a project.
+  project              String?
   consentAt            DateTime
   ipHash               String?
   userAgent            String?
@@ -136,6 +141,9 @@ model Pledge {
 
   @@index([deletedAt, createdAt])
   @@index([normalizedEmail, createdAt])
+  /// The pledge page sums per project on every load. Without this the aggregate
+  /// is a sequential scan once the table grows.
+  @@index([project, deletedAt])
   @@map("pledges")
 }
 
