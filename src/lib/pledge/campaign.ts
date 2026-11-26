@@ -12,11 +12,23 @@ export type ProjectId =
   | 'coffee-shop'
   | 'guest-experience-centre';
 
+/**
+ * A photograph of the thing the money buys. `base` is the file prefix in
+ * /public/images; two crops exist per photo — a square for the desktop triptych
+ * and a 16:10 for phones — at 400 and 800 pixels wide. Alt text describes what
+ * is visible, never what the project is for.
+ */
+export type CampaignPhoto = {
+  base: string;
+  alt: string;
+};
+
 export type CampaignProject = {
   id: ProjectId;
   /** Short name, as the church names it on a poster. No "Renovation" suffix:
       the document's accounting labels are not what a person reads on a card. */
   name: string;
+  photo: CampaignPhoto;
   /**
    * The church's own answer to "why this one". Quoted from the 2027 Vision
    * document, not written here. Absent where the document gives none — an empty
@@ -34,37 +46,58 @@ export const CAMPAIGN_TOTAL_CENTS = 250_000_000;
 /**
  * Figures from the church's "2027 Vision" document, supplied 26 November 2026.
  *
- *   East Rand Campus Church     R1 450 000.00   (R1 050 000 + the R400 000)
+ *   East Rand Campus Church     R1 050 000.00
  *   Coffee Shop                   R670 000.00   why: family / community / relationships
  *   Guest Experience Center       R380 000.00   why: souls
  *                              ─────────────
- *   total                       R2 500 000
+ *   named work                  R2 100 000
+ *   trusting God for              R400 000
+ *                              ─────────────
+ *   campaign                    R2 500 000
  *
- * The document itemises R1 050 000, R670 000 and R380 000 and lists the East Rand
- * Campus Church under its own heading with no figure. The owner's clarifications:
- * the campus and the "Church Renovation" are ONE thing, not two; and the
- * remaining R400 000 belongs to it. So the campus carries R1 450 000 as a single
- * figure and the three targets now add to the stated total exactly.
+ * The document itemises R1 050 000, R670 000 and R380 000. A first pass folded
+ * the remaining R400 000 into the campus so the three lines added to the stated
+ * total. The owner's later word: the campus goes back to its own figure, and the
+ * R2 500 000 stays as the target the church is trusting God for. So the three
+ * named amounts add to R2 100 000 and the gap is R400 000.
+ *
+ * The gap is derived here and printed nowhere. The owner was explicit that it is
+ * not public: the total is a matter of faith, not a shortfall to advertise. A
+ * reader who adds the three lines will find the difference; that is the accepted
+ * cost of not putting a collection target the church has not received on a
+ * public page.
  *
  * The document calls the second line "Coffee Shop Renovation". The owner's
  * instruction is to use the short names and drop the word "Renovation" from the
- * cards, so the card names are the names on a poster, not the accounting labels.
+ * page, so these names are the names on a poster, not the accounting labels.
  */
 export const CAMPAIGN_PROJECTS: CampaignProject[] = [
   {
     id: 'east-rand-campus',
     name: 'East Rand Campus Church',
-    targetCents: 145_000_000,
+    photo: {
+      base: 'pledge-card-east-rand-campus',
+      alt: 'The church\u2019s NBCFC sign standing vertically on the wall, half in evening sun and half in shade.',
+    },
+    targetCents: 105_000_000,
   },
   {
     id: 'coffee-shop',
     name: 'Coffee Shop',
+    photo: {
+      base: 'pledge-card-coffee-shop',
+      alt: 'A coffee counter with a light timber front, hanging plants, and a round black sign reading Westside Coffee Company.',
+    },
     why: 'Family, community, relationships.',
     targetCents: 67_000_000,
   },
   {
     id: 'guest-experience-centre',
     name: 'Guest Experience Center',
+    photo: {
+      base: 'pledge-card-guest-experience',
+      alt: 'People talking under a white tent and a tall banner that reads \u201cNew here? Start here.\u201d',
+    },
     why: 'Souls. Every person deserves the best experience at NBCFC, because they matter to God — and we want to do everything we can to get them back to church.',
     targetCents: 38_000_000,
   },

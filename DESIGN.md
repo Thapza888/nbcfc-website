@@ -5214,63 +5214,126 @@ through the same validated route.
 | Band | What it carries | Why here |
 |---|---|---|
 | 1. Hero | `.page-hero` shell, the church's own signage photograph, two art-directed crops | Same shell as the other 11 photo heroes (§13.2), so the page cannot drift into its own geometry |
-| 2. Projects | Three cards, each with its own target that falls as pledges arrive, then the form beneath them | The card is the decision; the form is where the decision is recorded. Splitting them by a scroll distance was the thing being fixed |
+| 2. What it builds | One frame: three photographed panels — name, amount, the church's reason — and the campaign total beneath them, then the form | The campaign is one thing, so it is one frame with three windows, not three cards. The form is where the intent is recorded — splitting it from the figures by a scroll was the thing being fixed |
 | 3. Campaign | `PledgeConsole`, unchanged, on the campaign total | One barometer component site-wide. A second implementation would eventually disagree with the first |
 | 4. Giving | SnapScan, PayFast, bank transfer — duplicated from `/giving`, reference `Renovations` | A pledge is intent; a gift moves the number. The page must be able to take both |
 
-### 14.2 The figures, and how three passes arrived at them
+### 14.2 The figures, and how four passes arrived at them
 
 The church's "2027 Vision" document itemises three amounts and announces a
-fourth thing without a figure. Two owner clarifications settled it:
+campaign total that the three do not add up to. The owner's word on the final
+shape:
 
-1. **East Rand Campus Church and the "Church Renovation" are one thing, not
-   two.** The document gives them separate headings; the owner does not.
-2. **The remaining R400 000 belongs to that same thing, as one figure.** Not a
-   fourth card, and not an unassigned bay.
+1. **East Rand Campus Church keeps its own figure, R1 050 000.** It is not
+   merged with the R400 000 or with anything else.
+2. **The campaign total stays at R2 500 000.** That is the figure the church is
+   trusting God for. It is a target, not a sum.
+3. **The R400 000 difference is not published.** Not as a fourth line, not as a
+   footnote, not as an "unassigned" bay.
 
-So the campus carries the two added together, and the page now divides the full
-total into exactly three parts:
+What the page prints:
 
 | Line | Amount |
 |---|---|
-| East Rand Campus Church (R1 050 000 + R400 000) | **R1 450 000** |
+| East Rand Campus Church | **R1 050 000** |
 | Coffee Shop | R670 000 |
 | Guest Experience Center | R380 000 |
-| **Sum of the three** | **R2 500 000** |
-| **Stated campaign total** | **R2 500 000** |
+| **Campaign total** | **R2 500 000** |
 
-`UNALLOCATED_CENTS` is therefore zero and the dashed "not yet assigned" bay does
-not render. It stays derived rather than deleted, so if any figure moves the bay
-reappears by itself instead of a bar quietly reaching its total on parts that do
-not add up.
+`UNALLOCATED_CENTS` is therefore **R400 000**: computed from the two stated
+figures, correct, and rendered nowhere. It stays derived rather than deleted, so
+if a figure moves the number moves with it and whoever next reads this file can
+see the gap without reconstructing it.
 
-**Card names are not the document's labels.** The document says "Church
-Renovation" and "Coffee Shop Renovation". The owner's instruction is to use the
-short names and drop "Renovation" from the cards: *East Rand Campus Church*,
-*Coffee Shop*, *Guest Experience Center*. The accounting labels live in this
-document, not on the page. Spelling is the owner's choice of "Center".
+**The cost of not printing it, recorded plainly.** A reader who adds the three
+lines finds R2 100 000 under a R2 500 000 total and no explanation. The owner
+knows; the total is a confession of faith, not a shortfall to advertise. A gap
+line reading *Trusting God for R400 000* was built, measured and removed on the
+owner's instruction — it put the church's asking on a public page. This is the
+one place on the site where an arithmetic check does not reconcile, and it is
+deliberate.
+
+**Four passes.** Pass one named the first line *East Rand Campus Church* at
+R1 050 000 and printed a R400 000 unassigned bay. Pass two read the document
+literally, renamed it *Church Renovation* and added the campus as a fourth
+full-width card worth R400 000. Pass three folded the R400 000 into the campus,
+so the three lines added to the total exactly — the owner had said the campus and
+the renovation were one thing. Pass four is the reversal: campus back to its own
+figure, total unchanged, gap unprinted. The sequence is the lesson. The document
+is an internal accounting artefact; only the owner knows which of its lines are
+one thing, which are a target, and which are neither.
+
+**Names are not the document's labels.** The document says "Church Renovation"
+and "Coffee Shop Renovation". The owner's instruction is to use the short names
+and drop "Renovation" from the page: *East Rand Campus Church*, *Coffee Shop*,
+*Guest Experience Center*. The accounting labels live in this document, not on
+the page. Spelling is the owner's choice of "Center".
 
 The document also answers "why" for two of the three: *Family, community,
 relationships* for the coffee shop, and *Souls … because they matter to God and
 we want to do everything we can to get them back to church* for the guest
-experience. Those are the church's words on the cards. The campus card carries
-no such line, and the owner's instruction is to leave it that way rather than
+experience. Those are the church's words on the lines. The campus line carries
+no such sentence, and the owner's instruction is to leave it that way rather than
 invent one.
-
-**Three passes, recorded rather than tidied away.** Pass one named the first
-card *East Rand Campus Church* at R1 050 000 and printed a R400 000 unassigned
-bay. Pass two read the document literally, renamed it *Church Renovation* and
-added the campus as a fourth full-width card worth R400 000. Both were wrong:
-the first split one figure across two readings of the total, the second split
-one thing into two cards. Pass three is what is built. The lesson is in the
-sequence — the document is an internal accounting artefact, and only the owner
-knows which of its lines are the same thing.
 
 Consequence for the barometer: the console's `goalCents` is
 `CAMPAIGN_TOTAL_CENTS = 250_000_000` in code, and `CampaignSettings.goalCents`
 reads the same figure in production. The code value is what the page reads, so an
 edit to that setting cannot silently shrink the campaign's own scale underneath
 its stated targets.
+
+**The section itself: one frame, three windows.** "The 1st section must be
+one, it must not separate." Three separately bordered boxes read as three
+campaigns sharing a page, and the form underneath asked the giver to choose
+between them — which is the separation, put into a question. The form stopped
+asking for a project, so the page collects one thing.
+
+The first shape was a price list: one `--card-bg` panel, three lines divided by
+hairlines, the total under a double rule. It was measured and shipped to the
+owner, who then supplied a photograph for each project. So the section became
+what it should have been from the start: **a photographic triptych.** Three
+panels inside one border, the photographs run flush to the frame and divided by
+the same hairline as everything else, the type sits beneath each photograph, and
+the campaign total spans the full width under a double rule. One object with
+three windows in it. The alternative — three image cards in a grid, gaps between
+them, each with its own border and radius — is the pattern this page exists to
+avoid, and it is what "one thing, not three" was about.
+
+Layout: `1fr` at phone, `repeat(3, minmax(0, 1fr))` from 768px. The breakpoint is
+768 rather than the 900 used by the giving rails because three stacked 16:10
+photographs put the block at **1 792px** on a portrait tablet — two screens
+before a single figure was read. At 768 the block is **558px**; at 1280, **640px**.
+
+No hover state and no shadow: nothing in the triptych is clickable, and a card
+that lifts under the cursor promises an action that does not exist.
+
+**Two crops per photograph, and the aspect is declared in CSS.** Each image
+ships as a square for the triptych and a 16:10 for phones, at 400 and 800 pixels
+wide — twelve files, **284 KB on disk in total**, of which a desktop first view
+loads three (≈ 44 KB) and a phone loads three at 400w (≈ 24 KB). The frame's
+`aspect-ratio` is set in CSS rather than read from the file so the space is
+reserved before a lazy image arrives; measured CLS after the photographs were
+added is **0.0315**, unchanged from before them (it is the Montserrat swap, not
+the images).
+
+The crops are editorial decisions, recorded:
+
+| Project | Square (≥768) | Phone (16:10) |
+|---|---|---|
+| East Rand Campus Church | the whole sign, N through C, wall and shadow centred | N, B and C complete, cut in the gap before F |
+| Coffee Shop | the counter, plants and the round hanging sign | the full room, ceiling to counter foot |
+| Guest Experience Center | tent, banner and the people talking under it | the same, with the out-of-focus foreground kept as a frame |
+
+A letter sliced in half reads as a mistake, so the phone crop of the campus
+stops in the gap between C and F rather than through F: that was the one crop
+that needed a second pass after looking at it at 375.
+
+**The header image is the same photograph as the hero.** The owner supplied
+`IMG_5313.jpg` for the campus card and the page's hero already uses it. The two
+crops do not look alike — the hero is a wide band with the F cut by the frame,
+the card is a square of the whole sign — but it is one photograph used twice on
+one page, which is recorded here rather than forgotten. If the owner supplies a
+second campus image, the hero should take it and the card keep this one.
 
 **Correction, recorded rather than quietly fixed.** An earlier draft of this
 section said the database setting read R2 000 000 and needed raising. That was
@@ -5285,43 +5348,57 @@ the live site needed removing.
 - **`PledgeConsole`** — used unchanged. It already animates its rail by width
   (not `scaleX`, which flattens the pill radius at low percentages) and honours
   `prefers-reduced-motion`.
-- **`PledgeForm`** — gained three *optional* props (`projects`, `project`,
-  `onProjectChange`). Rendered without them it is the same component the modal
-  uses; `PledgeSection` passes nothing and is otherwise untouched. One form,
-  one validation path, one rate limit.
-- **No modal.** The card calls to action are anchors to `#pledge-form` that set
-  the selected project. A card opening a dialog would have needed a second copy
-  of the focus trap, scroll lock and Escape handling already in `PledgeSection`,
-  and two modal implementations drift.
-- **No per-card description sentence.** Each card carries a name, an index, a
-  target and figures. A sentence describing scope would be copy the church has
-  not written, on a page about money.
+- **`PledgeForm`** — used unchanged. It takes `onTotals` and nothing else. An
+  earlier pass gave it an optional project selector; that is gone with the
+  selector's reason for existing. One form, one validation path, one rate limit.
+- **No modal.** A card opening a dialog would have needed a second copy of the
+  focus trap, scroll lock and Escape handling already in `PledgeSection`, and
+  two modal implementations drift.
+- **No question asking the giver to pick a part.** The campaign is one thing;
+  a pledge counts towards the whole of it. The three amounts say what the money
+  buys, and the only figure that moves is the campaign's own.
+- **No per-project progress on this block.** It was built, measured and
+  removed. Three rails under three targets implied three races, and with the
+  form no longer collecting a project there is nothing to allocate a pledge to
+  — a rail would sit at R0 for ever and read as failure.
+- **No segmented scope band under the barometer.** It was built, then removed
+  in the same pass as the cards: it restated section 2's three amounts and its
+  total a second time, and its whole job was to show how the total *divides* —
+  the one idea this page is arguing against. Section 3 is now the barometer and
+  nothing else: pledged and received on the full R2 500 000, which is what the
+  brief asked for.
 
 ### 14.4 Colour, type, motion — all tokens, no literals outside the photograph
 
 Surfaces are `--card-bg` with a 1px `--border-color` hairline and
 `--radius-card`. Nothing here is glass, gradient, shadowed or bento. Figures are
-Montserrat with `font-variant-numeric: tabular-nums`, so R670 000 and R1 050 000
-align on the digit rather than the glyph. The scope band is one hue at three
-opacities (1 / 0.62 / 0.38) — a print tonal step, not three competing colours —
-with the legend naming every segment so colour is never the only signal.
+Montserrat with `font-variant-numeric: tabular-nums`, so the digits inside each
+amount sit on the same grid as the total beneath them — three panels of unequal
+width at 768 all read as prices rather than as paragraphs.
 
 Two measurement-driven corrections worth recording:
 
-1. **Empty rails were invisible.** The console and the cards used
-   `--bg-tertiary` (#0a0a0a) for the empty track, which is *darker* than the card
-   it sat on (#1a1a1a); at 0% the bar read as a hairline. Both now use
-   `--input-bg`, the token already tuned to sit one visible step off a card in
-   both themes.
+1. **Empty rails were invisible.** The console used `--bg-tertiary` (#0a0a0a) for
+   the empty track, which is *darker* than the card it sat on (#1a1a1a); at 0%
+   the bar read as a hairline. It now uses `--input-bg`, the token already tuned
+   to sit one visible step off a card in both themes.
 2. **The selected project option failed contrast in light mode.**
-   `--nbcfc-primary-text` on `--nbcfc-primary-tint` measures 3.9:1 — under AA for
-   the 11–13px labels it was applied to. Selection is now carried by border,
-   tint, radio and weight. axe confirmed 0 violations afterwards in all four
-   theme × width combinations.
+   `--nbcfc-primary-text` on `--nbcfc-primary-tint` measured 3.9:1 — under AA for
+   the 11–13px labels it was applied to. It was first fixed by moving selection
+   onto border, tint, radio and weight; the selector has since been removed
+   altogether, so the failure is gone with the component. Recorded because the
+   token pair remains a trap for anything else that tints and then re-colours its
+   label.
 
-Motion: 0.7s width transition on the card fill (the console's own curve), 0.18s
-on hover states, `transform` and `background-color` only, all cancelled under
-`prefers-reduced-motion`.
+The one place `--nbcfc-primary-text` still carries text on this page is the
+campaign total, where it sits on `--card-bg`: **7.06:1** dark (#6fb0b0 on
+#1a1a1a) and **5.46:1** light (#3a6f6f on #fafafa). Both clear the 4.5:1 body
+floor, so the figure is legible at any size.
+
+Motion: 0.18s on hover states, `transform` and `background-color` only, all
+cancelled under `prefers-reduced-motion`. The 0.7s card-fill transition went with
+the per-project rails. The console's own rail animation is unchanged and still
+animates width rather than `scaleX`.
 
 ### 14.5 Per-project progress needs a column, and degrades without it
 
@@ -5330,14 +5407,28 @@ on hover states, `transform` and `background-color` only, all cancelled under
 before this page existed has no project, and backfilling it with a guess would
 be inventing a fact.
 
+**Nothing writes it now.** The form stopped asking for a project, so the column
+is inert: a null on every new row, kept because dropping a column from a live
+table buys nothing and the migration is already on production. The public API
+still accepts and allowlist-checks a project if one is ever sent — the New
+Building section's form could send one tomorrow without a migration — but the
+campaign page sends none, and the totals query therefore reports everything as
+one campaign.
+
+An admin Project column was built, tested and **reverted** in the same pass that
+made this change. It was correct when the form collected a project; with the
+form no longer collecting one it would have printed "Not specified" on every
+pledge for ever, and its edit dropdown would have let the office invent an
+allocation the giver never made. Production holds one pledge and it names no
+project, so nothing was lost. The code is in `4726fe3` if per-project tracking
+returns.
+
 `totals.ts` wraps the `groupBy` in a try/catch. On a database without the
-column the page prints R0 per project and logs
-`[pledge] per-project totals unavailable` instead of returning 500 — the cards
-and the target figures are static and still worth reading during a migration
-window. The migration has since been applied to production by hand
-(`psql -f`, column present, index present, existing rows untouched) so the
-figures are live before the page is; the guard stays because the code must
-survive the next additive column the same way.
+column it reports R0 per project and logs `[pledge] per-project totals
+unavailable` instead of returning 500. The migration has been applied to
+production by hand (`psql -f`, column present, index present, existing rows
+untouched); the guard stays because the code must survive the next additive
+column the same way.
 
 ### 14.6 Performance — three measured causes, all fixed
 
@@ -5470,12 +5561,16 @@ and is not recorded as one.
 
 Nothing linked to `/pledge` but the sitemap. A page nothing links to is reachable
 only by search engine. `PledgeSection` now carries one quiet secondary link
-beneath **Make a pledge** — *"Pledge to a specific project →"* — so the campaign
-page is reachable from the campaign. On phones, where the sticky bar replaces the
-in-flow button, the row is kept and the primary button hidden, so the link does
-not disappear on the device most givers use.
+beneath **Make a pledge** — *"See the full campaign →"* — so the campaign page is
+reachable from the campaign. On phones, where the sticky bar replaces the in-flow
+button, the row is kept and the primary button hidden, so the link does not
+disappear on the device most givers use.
 
-**These six words are drafted copy and need the church's approval.**
+The label read *"Pledge to a specific project →"* while the form asked which
+project. Once it stopped asking, the words promised a choice the page no longer
+offers, so the label changed with the page.
+
+**These five words are drafted copy and need the church's approval.**
 
 ---
 

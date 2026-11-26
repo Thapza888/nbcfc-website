@@ -17,7 +17,6 @@
 
 import React, { useId, useRef, useState } from 'react';
 import { formatRand } from '../../lib/pledge/format';
-import type { CampaignProject } from '../../lib/pledge/campaign';
 import styles from './PledgeForm.module.css';
 
 type Fields = {
@@ -33,7 +32,7 @@ type SubmissionState =
   | { phase: 'idle' }
   | { phase: 'submitting' }
   | { phase: 'success'; message: string; firstName: string; totalCents: number }
-  | { phase: 'error'; message: string; field?: keyof Fields | 'project' };
+  | { phase: 'error'; message: string; field?: keyof Fields };
 
 type Totals = {
   pledgedCents: number;
@@ -45,20 +44,11 @@ type Totals = {
 
 type Props = {
   onTotals: (totals: Totals) => void;
-  /**
-   * The campaign's projects. When present the pledge must name one, and a
-   * selector is rendered above the amounts. The section inside
-   * `/new-building-project` passes nothing and behaves exactly as before.
-   */
-  projects?: CampaignProject[];
-  /** Controlled selection. The pledge page owns it so a card can set it. */
-  project?: string;
-  onProjectChange?: (id: string) => void;
 };
 
 const EMPTY: Fields = { firstName: '', surname: '', email: '', monthlyCents: '', totalCents: '', consent: false };
 
-export default function PledgeForm({ onTotals, projects, project, onProjectChange }: Props) {
+export default function PledgeForm({ onTotals }: Props) {
   const formId = useId();
   const [fields, setFields] = useState<Fields>(EMPTY);
   const [state, setState] = useState<SubmissionState>({ phase: 'idle' });
@@ -76,7 +66,6 @@ export default function PledgeForm({ onTotals, projects, project, onProjectChang
       ...fields,
       monthlyCents: fields.monthlyCents === '' ? '' : Number(fields.monthlyCents) * 100,
       totalCents: fields.totalCents === '' ? '' : Number(fields.totalCents) * 100,
-      ...(projects && projects.length > 0 ? { project } : {}),
       website: '',          // honeypot
     };
 
@@ -87,18 +76,16 @@ export default function PledgeForm({ onTotals, projects, project, onProjectChang
         body: JSON.stringify(payload),
       });
       const data = await res.json().catch(() => null) as
-        { success?: boolean; ignored?: boolean; duplicate?: boolean; error?: string; field?: keyof Fields | 'project'; totals?: Totals; id?: string } | null;
+        { success?: boolean; ignored?: boolean; duplicate?: boolean; error?: string; field?: keyof Fields; totals?: Totals; id?: string } | null;
 
       // `duplicate` means the server recognised a second press of the same
       // pledge inside its dedupe window: still a success, counted once.
       if (data?.success && data.id && data.totals) {
-        const chosenProject = projects?.find((p) => p.id === project)?.name;
         onTotals(data.totals);
         setState({
           phase: 'success',
           message:
             `Thank you, ${fields.firstName}. Your pledge of ${formatRand(Number(fields.totalCents) * 100)}` +
-            (chosenProject ? ` towards ${chosenProject}` : '') +
             ' is now part of the campaign.' +
             (data.duplicate ? ' You had already submitted this same pledge, so it is counted once.' : ''),
           firstName: fields.firstName,
@@ -143,44 +130,12 @@ export default function PledgeForm({ onTotals, projects, project, onProjectChang
           <p className={styles.successHeading}>Pledge received.</p>
           <p className={styles.successText}>{state.message}</p>
           <p className={styles.successSecondary}>
-            We&rsquo;ve emailed the details to you. Want to support the project today?{' '}
+            We&rsquo;ve emailed the details to you. Want to support the campaign today?{' '}
             <a href="/giving" className={styles.giveLink}>Give now</a>.
           </p>
         </div>
       ) : (
         <form id={formId} className={styles.form} onSubmit={onSubmit} noValidate>
-          {projects && projects.length > 0 && (
-            <fieldset
-              className={styles.projectFieldset}
-              aria-invalid={state.phase === 'error' && state.field === 'project' ? true : undefined}
-            >
-              <legend className={styles.label}>
-                Project<span className={styles.required}> *</span>
-              </legend>
-              <div className={styles.projectOptions}>
-                {projects.map((p) => (
-                  <label
-                    key={p.id}
-                    className={`${styles.projectOption}${project === p.id ? ` ${styles.projectOptionOn}` : ''}`}
-                  >
-                    <input
-                      type="radio"
-                      name="project"
-                      value={p.id}
-                      checked={project === p.id}
-                      onChange={() => onProjectChange?.(p.id)}
-                      className={styles.projectRadio}
-                    />
-                    <span className={styles.projectText}>
-                      <span className={styles.projectName}>{p.name}</span>
-                    </span>
-                    <span className={styles.projectTarget}>{formatRand(p.targetCents)}</span>
-                  </label>
-                ))}
-              </div>
-            </fieldset>
-          )}
-
           <div className={styles.row2}>
             <Field
               label="First name"

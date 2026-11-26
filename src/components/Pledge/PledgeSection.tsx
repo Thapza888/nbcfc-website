@@ -249,12 +249,13 @@ export default function PledgeSection({ copy, initial }: Props) {
               →
             </span>
           </button>
-          {/* The campaign page exists to let a giver name the project their
-              pledge supports, which this section's form cannot do. Without a
-              route to it from the one place the campaign is announced, the page
-              is reachable only from the sitemap. */}
+          {/* The campaign page carries the full picture — three amounts, the
+              sum, the barometer and the giving rails. This section summarises
+              it and cannot hold all of that, so it links out. Without a route
+              to it from the one place the campaign is announced, the page is
+              reachable only from the sitemap. */}
           <Link href="/pledge" className={styles.projectLink}>
-            Pledge to a specific project
+            See the full campaign
             <span aria-hidden="true"> →</span>
           </Link>
         </div>

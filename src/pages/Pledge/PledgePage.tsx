@@ -4,16 +4,21 @@
 //
 // Four sections, in the owner's order:
 //   1. Hero, on the shared inner-page shell (src/styles/page-hero.css)
-//   2. The project cards — a short name, a target, live figures — and the
-//      pledge form directly beneath them
+//   2. One framed triptych — three photographed panels with a name, an amount
+//      and the church's reason — and the campaign total beneath them
 //   3. The full campaign instrument — pledged and received on one scale
 //   4. Giving rails: SnapScan, PayFast, bank transfer, under one reference
 //
+// The campaign is one thing and the page says so: one block of amounts, one
+// barometer, one form, and no question asking the giver to pick a part. The
+// three figures are what the money buys, not three separate appeals. A pledge
+// counts towards the total, so the only figure that moves as pledges arrive is
+// the campaign's own.
+//
 // Why the form sits inside section 2 rather than on its own: a visitor who has
-// just read a card's target is the visitor most likely to pledge to it, and a
-// card's call to action that lands them 600px below a barometer has spent the
-// intent it was given. The link sets the form's selected project on the way
-// down, so the choice they made on the card is still the choice in the form.
+// just read what the money builds is the visitor most likely to pledge, and a
+// call to action that lands them 600px below a barometer has spent the intent
+// it was given.
 //
 // Every figure on this page comes from `lib/pledge/campaign.ts` or from the
 // database. Nothing is typed twice, and nothing is invented to make a bar look
@@ -27,8 +32,6 @@ import {
   CAMPAIGN_PROJECTS,
   CAMPAIGN_REFERENCE,
   CAMPAIGN_TOTAL_CENTS,
-  UNALLOCATED_CENTS,
-  type CampaignProject,
 } from '../../lib/pledge/campaign';
 import PledgeConsole from '../../components/Pledge/PledgeConsole';
 import './PledgePage.css';
@@ -113,16 +116,9 @@ type Props = {
   initial?: Totals | null;
 };
 
-/** Cents → a 0–1 fraction that never leaves its rail. */
-function fraction(part: number, whole: number): number {
-  if (!whole || whole <= 0) return 0;
-  return Math.max(0, Math.min(1, part / whole));
-}
-
 export default function PledgePage({ initial }: Props) {
   const [totals, setTotals] = useState<Totals>(initial ?? ZERO);
   const [busy, setBusy] = useState(!initial);
-  const [selected, setSelected] = useState<CampaignProject['id']>(CAMPAIGN_PROJECTS[0].id);
   const [copied, setCopied] = useState<string | null>(null);
   const copyTimer = useRef<number | null>(null);
 
@@ -183,8 +179,6 @@ export default function PledgePage({ initial }: Props) {
          on screen in full and selectable; nothing to apologise for. */
     }
   };
-
-  const pledgedFor = (p: CampaignProject) => totals.byProject[p.id] ?? 0;
 
   // The console is the campaign's own instrument and takes the campaign's own
   // total, not the database's default goal, so this page and the scope band
@@ -272,94 +266,70 @@ export default function PledgePage({ initial }: Props) {
       </section>
 
       <div className="pledge-main">
-        {/* ═══ 2. THE PROJECTS ═══ */}
+        {/* ═══ 2. WHAT IT BUILDS — one block ═══ */}
         <section id="pledge-projects" className="pledge-section" aria-labelledby="pledge-projects-title">
           <header className="pledge-section__head">
             <h2 id="pledge-projects-title" className="pledge-section__title">
               What your pledge builds
             </h2>
             <p className="pledge-section__intro">
-              Each project carries its own target. A pledge is counted against the project it
-              names, and the figures below move as pledges arrive.
+              One campaign, three parts. A pledge counts towards the whole of it — these are
+              the amounts it pays for.
             </p>
           </header>
 
-          <ul className="pledge-cards">
-            {CAMPAIGN_PROJECTS.map((project) => {
-              const pledged = pledgedFor(project);
-              const remaining = Math.max(0, project.targetCents - pledged);
-              const pct = fraction(pledged, project.targetCents);
-              return (
-                <li key={project.id} className="pledge-card">
-                  <div className="pledge-card__head">
-                    <h3 className="pledge-card__name">{project.name}</h3>
+          <div className="pledge-build">
+            <ul className="pledge-panels">
+              {CAMPAIGN_PROJECTS.map((project) => (
+                <li key={project.id} className="pledge-panel">
+                  <div className="pledge-panel__media">
+                    <picture>
+                      {/* Desktop is a square, so three sit side by side as one
+                          photographic strip. Phones get a 16:10 crop of the
+                          same photograph: three squares stacked would take a
+                          screen and a half before a single figure was read. */}
+                      <source
+                        media="(min-width: 768px)"
+                        type="image/webp"
+                        srcSet={`/images/${project.photo.base}-square-400.webp 400w, /images/${project.photo.base}-square-800.webp 800w`}
+                        sizes="(min-width: 768px) 33vw, 100vw"
+                      />
+                      <img
+                        src={`/images/${project.photo.base}-wide-800.webp`}
+                        srcSet={`/images/${project.photo.base}-wide-400.webp 400w, /images/${project.photo.base}-wide-800.webp 800w`}
+                        sizes="100vw"
+                        alt={project.photo.alt}
+                        width={800}
+                        height={500}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
                   </div>
-
-                  <p className="pledge-card__label">Target</p>
-                  <p className="pledge-card__target">{formatRand(project.targetCents)}</p>
-
-                  <div
-                    className="pledge-card__rail"
-                    role="img"
-                    aria-label={`${Math.round(pct * 100)}% of this project's target is pledged`}
-                  >
-                    <span
-                      className="pledge-card__fill"
-                      style={{ width: `${pct * 100}%` }}
-                    />
+                  <div className="pledge-panel__body">
+                    <h3 className="pledge-panel__name">{project.name}</h3>
+                    <p className="pledge-panel__amount">{formatRand(project.targetCents)}</p>
+                    {project.why && <p className="pledge-panel__why">{project.why}</p>}
                   </div>
-
-                  <dl className="pledge-card__figures">
-                    <div className="pledge-card__figure">
-                      <dt>Pledged</dt>
-                      <dd>{formatRand(pledged)}</dd>
-                    </div>
-                    <div className="pledge-card__figure">
-                      <dt>Still needed</dt>
-                      <dd className="pledge-card__figure--accent">{formatRand(remaining)}</dd>
-                    </div>
-                  </dl>
-
-                  {/* The church's own reason for the project, in the church's
-                      words, and last on the card so the targets and the pairs
-                      of figures stay on one line across the row. A
-                      card whose reason is longer should not push its own number
-                      down out of line with its neighbours. */}
-                  {project.why && <p className="pledge-card__why">{project.why}</p>}
-
-                  <a
-                    href="#pledge-form"
-                    className="pledge-card__cta"
-                    onClick={() => setSelected(project.id)}
-                  >
-                    Pledge to this project
-                    {/* Three identical link names on one page are three
-                        indistinguishable entries in a screen reader's links
-                        list, where the surrounding card is not announced. The
-                        visible words stay exactly as written; the project name
-                        is appended for assistive technology only, which keeps
-                        the accessible name a superset of the visible one. */}
-                    <span className="visually-hidden">, {project.name}</span>
-                    <span className="pledge-card__cta-arrow" aria-hidden="true">→</span>
-                  </a>
                 </li>
-              );
-            })}
-          </ul>
+              ))}
+            </ul>
+            <div className="pledge-build__total">
+              <p className="pledge-build__total-label">Campaign total</p>
+              <p className="pledge-build__total-amount">{formatRand(CAMPAIGN_TOTAL_CENTS)}</p>
+            </div>
+          </div>
 
           {/* ═══ 2b. THE FORM ═══ */}
           <div id="pledge-form" className="pledge-form-band">
             <header className="pledge-form-band__head">
               <h3 className="pledge-form-band__title">Make a pledge</h3>
               <p className="pledge-form-band__intro">
-                Choose the project, then tell us what you intend to give. We follow up with
-                monthly statements and a final receipt.
+                Tell us what you intend to give. We follow up with monthly statements and a
+                final receipt.
               </p>
             </header>
             <PledgeForm
-              projects={CAMPAIGN_PROJECTS}
-              project={selected}
-              onProjectChange={(id) => setSelected(id as CampaignProject['id'])}
               onTotals={(t) =>
                 setTotals((prev) => ({
                   ...prev,
@@ -389,52 +359,6 @@ export default function PledgePage({ initial }: Props) {
 
           <PledgeConsole totals={consoleTotals} busy={busy} />
 
-          {/* How the total divides. Three targets plus the part of the total
-              that has not been assigned to a project yet — printed, because a
-              segmented bar that stops short of its own stated total is a
-              question the reader has already asked. */}
-          <div className="pledge-scope">
-            <p className="pledge-scope__caption">
-              How the {formatRand(CAMPAIGN_TOTAL_CENTS)} divides
-            </p>
-            <div className="pledge-scope__bar" aria-hidden="true">
-              {CAMPAIGN_PROJECTS.map((p, i) => (
-                <span
-                  key={p.id}
-                  className={`pledge-scope__segment pledge-scope__segment--${i + 1}`}
-                  style={{ flexGrow: p.targetCents }}
-                />
-              ))}
-              {UNALLOCATED_CENTS > 0 && (
-                <span
-                  className="pledge-scope__segment pledge-scope__segment--rest"
-                  style={{ flexGrow: UNALLOCATED_CENTS }}
-                />
-              )}
-            </div>
-            <ul className="pledge-scope__legend">
-              {CAMPAIGN_PROJECTS.map((p, i) => (
-                <li key={p.id} className="pledge-scope__item">
-                  <span
-                    className={`pledge-scope__swatch pledge-scope__segment--${i + 1}`}
-                    aria-hidden="true"
-                  />
-                  <span className="pledge-scope__name">{p.name}</span>
-                  <span className="pledge-scope__figure">{formatRand(p.targetCents)}</span>
-                </li>
-              ))}
-              {UNALLOCATED_CENTS > 0 && (
-                <li className="pledge-scope__item">
-                  <span
-                    className="pledge-scope__swatch pledge-scope__segment--rest"
-                    aria-hidden="true"
-                  />
-                  <span className="pledge-scope__name">Not yet assigned to a project</span>
-                  <span className="pledge-scope__figure">{formatRand(UNALLOCATED_CENTS)}</span>
-                </li>
-              )}
-            </ul>
-          </div>
         </section>
 
         {/* ═══ 4. GIVING ═══ */}
