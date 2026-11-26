@@ -5213,7 +5213,7 @@ through the same validated route.
 
 | Band | What it carries | Why here |
 |---|---|---|
-| 1. Hero | `.page-hero` shell, campaign render as placeholder | Same shell as the other 11 photo heroes (§13.2), so the page cannot drift into its own geometry |
+| 1. Hero | `.page-hero` shell, the church's own signage photograph, two art-directed crops | Same shell as the other 11 photo heroes (§13.2), so the page cannot drift into its own geometry |
 | 2. Projects | Three cards, each with its own target that falls as pledges arrive, then the form beneath them | The card is the decision; the form is where the decision is recorded. Splitting them by a scroll distance was the thing being fixed |
 | 3. Campaign | `PledgeConsole`, unchanged, on the campaign total | One barometer component site-wide. A second implementation would eventually disagree with the first |
 | 4. Giving | SnapScan, PayFast, bank transfer — duplicated from `/giving`, reference `Renovations` | A pledge is intent; a gift moves the number. The page must be able to take both |
@@ -5339,12 +5339,13 @@ window. The migration has since been applied to production by hand
 figures are live before the page is; the guard stays because the code must
 survive the next additive column the same way.
 
-### 14.6 Performance — two measured causes, both fixed
+### 14.6 Performance — three measured causes, all fixed
 
 | Cause | Before | After |
 |---|---|---|
 | `force-dynamic` + DB round trip before the first byte | TTFB **1.30s** (vs 7ms for every cached route) | `revalidate = 60`, TTFB **3ms** |
-| Hero served as one 1500w URL on every device | 193 KB on a phone; LCP 3.7s | Width tiers, descriptors corrected to delivered pixels; phone fetches 750px / **54 KB** |
+| Hero served as one 1500w URL on every device | 193 KB on a phone, LCP 3.7s | Width tiers whose descriptors state delivered pixels; phone fetched 54 KB |
+| Hero was a landscape render cropped into a portrait phone frame | half the photograph off-frame; same file for a 375px phone and a 1440px desk | two art-directed crops, local WebP; phone fetches **9–25 KB**, desk **26–61 KB** |
 
 The `force-dynamic` line was the larger error and it bought nothing: the page
 already re-fetches its own totals on mount and every 30s while visible, so a
@@ -5353,40 +5354,100 @@ corrected marginally fresher. A minute of staleness is honest for a barometer;
 the first paint still carries real server-rendered figures, so there is no
 R0 flash.
 
-Squarespace does not honour an arbitrary width — `format=480w` returns 500px,
-`640w` returns 750px, `800w` returns 1000px, `1200w`/`1500w` both return 1500px.
-Declaring those as 480/640/800 made every candidate understate its own pixels,
-so a 721px-wide phone was told the 1000px file was 800px and fetched 92 KB
-instead of 53 KB. The srcset now states delivered widths.
+### 14.6.1 The photograph, and why it is two files
 
-A `<link rel="preload" as="image">` carries the same srcset and `sizes`, so the
-hero starts downloading with the stylesheet rather than after the header markup:
-request start moved from 2132ms to 176ms in the instrumented run.
+The owner supplied the page's own image on 26 November 2026: the NBCFC signage
+on the lit corner of the building, shot portrait at 1638×2048. It replaces the
+campaign render that stood in as a placeholder.
+
+It cannot be one file. The shell is a **0.52** frame on a 375px phone and a
+**1.58–1.78** band on a desktop, and `object-fit: cover` on a 0.80 master would
+cut a desktop band through the middle of the vertical N-B-C-F-C, leaving two and
+a half letters — the only thing the photograph says, lost. So the browser gets
+two crops and a media query:
+
+| Crop | Geometry | Source region | Serves | Files (WebP) |
+|---|---|---|---|---|
+| **wide** | 1.78:1 | y 200–1120 of the master — N, B, C at full scale, F cut by the frame edge | `min-width: 1024px` | 960w 11.5 KB · 1280w 26 KB · 1638w 61 KB |
+| **tall** | 3:4 | the full sign, 6% of the width trimmed | everything below 1024px | 480w 9 KB · 720w 16 KB · 900w 25 KB · 1200w 53 KB |
+
+The F cut by the frame edge is deliberate: a partial letter reads as a crop. A
+sign clipped symmetrically top and bottom reads as a photograph that did not
+fit. The wide crop starts at y 200 rather than y 0 so the frame edge passes
+through the letterform, not through empty wall above the N.
+
+The master is 1638px wide, so 1638 is the ceiling. There is no 2x file beyond
+it and none is invented: on a 1440px screen at DPR 1 the 1638 file is already a
+0.88 downscale, and on Retina the browser takes the 1638 file and upscales. The
+photograph is grain-heavy 35mm with motion blur at the edges; a synthetic 2x
+would cost bytes and buy nothing visible.
+
+One JPEG exists — `tall-720.jpg` — only as the `<img src>` for a browser that
+reports no WebP support. Nothing modern fetches it. The whole set is 280 KB on
+disk for every device, against 193 KB for the single file it replaced.
+
+Two preloads carry the same srcsets and `sizes` as the two `<source>` elements,
+each with the `media` query it serves, so the browser fetches the crop it will
+render and never both. A single unqualified preload would download the wrong
+crop on every device that is not the one it was written for.
+
+**Opacity and scrim, both page-scoped.** The hero family runs 0.50–0.55 opacity
+and a three-stop bottom scrim. That band was set on photographs of scenes with
+bright skies; this one is a grey wall with white lettering, and at 0.55 the sign
+dissolved into the backing. This page runs **0.70** and pays for it with a
+five-stop scrim that holds the top two-fifths almost clear and drops to 0.85 by
+52% of the height. 52% is not a guess: the headline's top edge measures at
+53–54% of the hero at every width from 375 to 1440, so the drop has to have
+happened by then. The letters read above the type and disappear behind it
+instead of fighting it.
+
+Contrast was measured, not assumed: with the hero text hidden, the brightest 1%
+of the pixels under the headline and under the subtitle were sampled from the
+rendered page at 375, 768, 1024, 1280 and 1440.
+
+| Width | Headline background | White on it | Subtitle background | White on it |
+|---|---|---|---|---|
+| 375 | L 0.0251 | **13.98:1** | L 0.0044 | 19.30:1 |
+| 768 | L 0.0081 | **18.08:1** | L 0.0027 | 19.94:1 |
+| 1024 | L 0.0405 | **11.60:1** | L 0.0033 | 19.71:1 |
+| 1280 | L 0.0250 | **13.99:1** | L 0.0031 | 19.79:1 |
+| 1440 | L 0.0340 | **12.50:1** | L 0.0031 | 19.79:1 |
+
+Worst case 11.60:1 against a 4.5:1 floor. The subtitle is `--hero-text-secondary`
+(0.88 white), which composited on those backgrounds still clears 14:1.
 
 **Measured, both instruments, on the local production build:**
 
 | Row | Instrumented CDP¹ | Lighthouse mobile (simulate)² |
 |---|---|---|
-| FCP | 1.01s | 1.1s |
-| **LCP** | **2.17s** | **3.2s** |
-| CLS | 0 | 0 |
+| FCP | 0.86s | 1.1s |
+| **LCP** | **1.49s** | **3.1s** |
+| LCP element | the hero `<img>` (`tall-900.webp`, 25 KB) | — |
+| CLS | 0.032³ | 0 |
 | TBT | — | 10ms |
-| Performance score | — | **93** |
+| Performance score | — | **94** |
 | Accessibility | — | **100** |
 | Best practices | — | **100** |
-| Total transfer | — | 472 KiB |
+| Total transfer | — | 446 KiB |
 
 ¹ 412×823, DPR 1.75, 4× CPU throttle, 1.6 Mbps down / 750 kbps up, 150ms RTT.
 ² `lighthouse --form-factor=mobile --throttling-method=simulate`.
+³ The one shift is the hero content block at 1454ms, when the Montserrat
+swap changes the headline's line breaks and the bottom-anchored block reflows.
+It is 0.032 against a 0.1 budget and it is the font, not the photograph: with
+the image hidden the shift still measures the same.
 
 The two LCP numbers disagree and both are reported. The instrumented run
 watches the actual paint; Lantern models it from a trace and is the harsher of
-the two. **LCP is not a clean pass under Lighthouse's model** — 3.2s against the
-2.5s budget — and it is not claimed as one. The same 3.7s LCP was already
-recorded on `/` before this page existed; what is left is the hero photograph,
-which is a placeholder the owner will replace.
+the two. The photograph changed the instrumented number from 2.17s to **1.49s**
+and Lighthouse's from 3.2s to 3.1s, and **LCP is still not a clean pass under
+Lighthouse's model** — 3.1s against the 2.5s budget — so it is not claimed as
+one. Shrinking the hero further will not close that gap: at 25 KB it is no
+longer the weight, and the remaining simulated cost is the CSS/JS/font chain
+every route on this site pays. The 3.7s LCP recorded on `/` before this page
+existed is the same ceiling.
 
-Route JS: **6.82 kB** page, **115 kB** first load against the 120 kB church
+Route JS: **6.95 kB** page, **115 kB** first load against the 120 kB church
 budget.
 
 ### 14.7 Accessibility — what was run, and what was not

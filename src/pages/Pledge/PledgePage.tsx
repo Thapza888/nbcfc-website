@@ -42,30 +42,36 @@ const PledgeForm = dynamic(() => import('../../components/Pledge/PledgeForm'), {
 });
 
 /**
- * The campaign render, standing in until the owner supplies the page's own
- * photograph. Same asset the New Building page uses, so this page cannot show
- * a building the campaign is not about.
+ * The hero photograph — the church's own signage, supplied 26 November 2026.
  *
- * Squarespace does not honour an arbitrary width: it serves four fixed tiers,
- * and labelling them with the number that was requested is a lie the browser
- * acts on. Measured from the origin — `format=480w` returns 500px/25 KB,
- * `640w` returns 750px/53 KB, `800w` returns 1000px/92 KB, `1200w` and `1500w`
- * both return 1500px/193 KB. Declaring those requests as `480w`/`640w`/`800w`
- * made every candidate understate its own pixels, so a 721px-wide phone was
- * told the 1000px file was only 800px and fetched it — 39 KB it did not need.
- * The descriptors below are the delivered widths; the URLs are the requests
- * that produce them.
+ * It is a portrait frame (1638x2048) and the hero shell is a landscape band on
+ * desktop and a tall frame on a phone. One crop cannot serve both: cropped to a
+ * 16:9 band, the vertical N-B-C-F-C runs out of the top and bottom of the frame
+ * and the only thing the photograph says is lost. So the browser is given two
+ * crops and picks by width:
+ *
+ *   wide  1.78:1, from y 200 to 1120 of the master — N, B and C at full scale,
+ *         F cut by the frame edge. The deliberate edge crop is what makes it
+ *         read as art direction rather than as a sign that did not fit.
+ *   tall  3:4, the whole sign, for every frame narrower than 1024.
+ *
+ * Widths are the file's real pixel widths — never a requested number that the
+ * file does not contain. The master is 1638px wide, so 1638 is the ceiling for
+ * the wide crop; there is no 2x file beyond it, and the photograph is soft at
+ * the edges by nature, so upscaling would buy nothing and cost bytes.
  */
-const HERO_BASE =
-  'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/a190e651-a807-4341-8189-a4e57db41cd1/NBCFC_Renders_33.webp?content-type=image%2Fwebp&format=';
-const HERO_TIERS: Array<[request: number, width: number]> = [
-  [480, 500],
-  [640, 750],
-  [800, 1000],
-  [1200, 1500],
-];
-const HERO_SRC_SET = HERO_TIERS.map(([req, w]) => `${HERO_BASE}${req}w ${w}w`).join(', ');
-const HERO_SRC = `${HERO_BASE}800w`;
+const HERO_WIDE_SET = [960, 1280, 1638]
+  .map((w) => `/images/pledge-hero-wide-${w}.webp ${w}w`)
+  .join(', ');
+const HERO_TALL_SET = [480, 720, 900, 1200]
+  .map((w) => `/images/pledge-hero-tall-${w}.webp ${w}w`)
+  .join(', ');
+const HERO_WIDE_SRC = '/images/pledge-hero-wide-1280.webp';
+const HERO_TALL_SRC = '/images/pledge-hero-tall-720.webp';
+/** Only reached by a browser with no WebP support. */
+const HERO_FALLBACK = '/images/pledge-hero-tall-720.jpg';
+/** The breakpoint where the shell stops being a tall frame and becomes a band. */
+const HERO_WIDE_MEDIA = '(min-width: 1024px)';
 
 /** Giving rails. Public merchant identifiers, not credentials. */
 const SNAPSCAN_URL = 'https://pos.snapscan.io/qr/PXMP4148';
@@ -190,15 +196,29 @@ export default function PledgePage({ initial }: Props) {
       {/* The hero image is the page's largest paint, and without this the
           browser does not discover it until it has parsed past the header and
           the whole hero's markup. React lifts a preload link into <head>, so the
-          download starts alongside the stylesheet instead of behind it. Same
-          srcset and same `sizes` as the <img> below: a preload that disagrees
-          with the element is a second download, not a saving. */}
+          download starts alongside the stylesheet instead of behind it.
+          Two preloads, each scoped to the media query its crop serves, so the
+          browser fetches the crop it will actually render and not both. Same
+          srcset and same `sizes` as the <picture> below: a preload that
+          disagrees with the element is a second download, not a saving. */}
       <link
         rel="preload"
         as="image"
-        href={HERO_SRC}
-        imageSrcSet={HERO_SRC_SET}
+        type="image/webp"
+        href={HERO_WIDE_SRC}
+        imageSrcSet={HERO_WIDE_SET}
         imageSizes="100vw"
+        media={HERO_WIDE_MEDIA}
+        fetchPriority="high"
+      />
+      <link
+        rel="preload"
+        as="image"
+        type="image/webp"
+        href={HERO_TALL_SRC}
+        imageSrcSet={HERO_TALL_SET}
+        imageSizes="100vw"
+        media={`(max-width: 1023.98px)`}
         fetchPriority="high"
       />
       {/* ═══ 1. HERO ═══ */}
@@ -206,20 +226,28 @@ export default function PledgePage({ initial }: Props) {
         <div className="pledge-hero__bg page-hero__bg" aria-hidden="true">
           {/* A plain <img> rather than next/image: this site's custom loader
               only rewrites Cloudinary URLs, so next/image would pass the same
-              file through at every descriptor. The srcset has to be built here
-              for the browser to have anything to choose from. */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={HERO_SRC}
-            srcSet={HERO_SRC_SET}
-            sizes="100vw"
-            alt=""
-            width={1500}
-            height={844}
-            className="pledge-hero__img"
-            fetchPriority="high"
-            decoding="async"
-          />
+              file through at every descriptor, and `picture` is what art
+              direction needs anyway. Empty alt because the sign is decorative
+              here — the heading already names the church. */}
+          <picture>
+            <source
+              media={HERO_WIDE_MEDIA}
+              type="image/webp"
+              srcSet={HERO_WIDE_SET}
+              sizes="100vw"
+            />
+            <source type="image/webp" srcSet={HERO_TALL_SET} sizes="100vw" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={HERO_FALLBACK}
+              alt=""
+              width={1200}
+              height={1600}
+              className="pledge-hero__img"
+              fetchPriority="high"
+              decoding="async"
+            />
+          </picture>
         </div>
         <div className="pledge-hero__overlay page-hero__overlay" aria-hidden="true" />
         <div className="pledge-hero__content page-hero__content">
