@@ -225,11 +225,11 @@ export default function PledgePage({ initial }: Props) {
         <div className="pledge-hero__content page-hero__content">
           <div className="page-hero__text">
             <h1 id="pledge-hero-title" className="page-hero__title">
-              Pledge towards the new campus
+              What are you building your legacy around?
             </h1>
             <p className="page-hero__subtitle">
-              Three projects, one target. A pledge is a commitment of intent, not a payment —
-              choose the project you want to support and promise what you plan to give.
+              When all of us are gone, there will be another generation preaching the gospel
+              in this area — and they will thank us for the sacrifices we made.
             </p>
           </div>
           <div className="pledge-hero__actions page-hero__cta">
@@ -248,11 +248,11 @@ export default function PledgePage({ initial }: Props) {
         <section id="pledge-projects" className="pledge-section" aria-labelledby="pledge-projects-title">
           <header className="pledge-section__head">
             <h2 id="pledge-projects-title" className="pledge-section__title">
-              What your pledge builds
+              The 2027 Vision
             </h2>
             <p className="pledge-section__intro">
-              Each project carries its own target. A pledge is counted against the project it
-              names, and the figures below move as pledges arrive.
+              Three parts, each with its own target. A pledge is counted against the project it
+              names, and every figure below comes down as pledges arrive.
             </p>
           </header>
 
@@ -292,6 +292,13 @@ export default function PledgePage({ initial }: Props) {
                       <dd className="pledge-card__figure--accent">{formatRand(remaining)}</dd>
                     </div>
                   </dl>
+
+                  {/* The church's own reason for the project, in the church's
+                      words, and last on the card so the three targets and the
+                      three pairs of figures stay on one line across the row. A
+                      card whose reason is longer should not push its own number
+                      down out of line with its neighbours. */}
+                  {project.why && <p className="pledge-card__why">{project.why}</p>}
 
                   <a
                     href="#pledge-form"

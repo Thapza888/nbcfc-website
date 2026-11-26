@@ -6,7 +6,7 @@ import { getPublicTotals } from '../../lib/pledge/totals';
 export const metadata: Metadata = {
   title: 'Pledge • NBCFC',
   description:
-    'Pledge towards the new NBCFC campus. Three projects, one target — East Rand Campus Church, Coffee Shop and the Guest Experience Centre.',
+    'Pledge towards the NBCFC 2027 Vision. Three projects, one target — the Church Renovation, the Coffee Shop Renovation and the Guest Experience Centre.',
 };
 
 /**

@@ -8,8 +8,8 @@
 // number the congregation reads.
 
 export type ProjectId =
-  | 'east-rand-campus'
-  | 'coffee-shop'
+  | 'church-renovation'
+  | 'coffee-shop-renovation'
   | 'guest-experience-centre';
 
 export type CampaignProject = {
@@ -17,6 +17,12 @@ export type CampaignProject = {
   /** The card's edge number. Ordinal, so the reader can cite a project. */
   index: string;
   name: string;
+  /**
+   * The church's own answer to "why this one". Quoted from the 2027 Vision
+   * document, not written here. Absent where the document gives none — an empty
+   * card is better than an invented sentence about money.
+   */
+  why?: string;
   targetCents: number;
 };
 
@@ -26,37 +32,45 @@ export type CampaignProject = {
 export const CAMPAIGN_TOTAL_CENTS = 250_000_000;
 
 /**
- * Owner-supplied figures, 26 November 2026.
+ * Figures and names from the church's "2027 Vision" document, supplied 26
+ * November 2026:
  *
- * `east-rand-campus`    R1 050 000
- * `coffee-shop`           R670 000
- * `guest-experience-centre` R380 000
- *                       ─────────
- * itemised              R2 100 000
- * stated total          R2 500 000
- * unallocated             R400 000
+ *   Church Renovation        R1 050 000.00
+ *   Coffee Shop Renovation     R670 000.00   why: family / community / relationships
+ *   Guest Experience Center    R380 000.00   why: souls
+ *                            ─────────────
+ *   itemised                 R2 100 000
+ *   stated total             R2 500 000
+ *   unallocated                R400 000
  *
- * The gap is real and is NOT papered over: `unallocatedCents` below is derived
- * and the page prints it. A bar divided into three parts that does not reach
- * its own stated total is a lie the reader can do the arithmetic on.
+ * The same document carries a separate "BIG ANNOUNCEMENT" — East Rand Campus
+ * Church — with no figure against it. That is why the first project is the
+ * Church Renovation and not the campus: the campus is not one of the three
+ * amounts, and printing it against R1 050 000 was wrong.
+ *
+ * The R400 000 gap is real and is NOT papered over: `unallocatedCents` below is
+ * derived and the page prints it. A bar divided into three parts that does not
+ * reach its own stated total is a lie the reader can do the arithmetic on.
  */
 export const CAMPAIGN_PROJECTS: CampaignProject[] = [
   {
-    id: 'east-rand-campus',
+    id: 'church-renovation',
     index: '01',
-    name: 'East Rand Campus Church',
+    name: 'Church Renovation',
     targetCents: 105_000_000,
   },
   {
-    id: 'coffee-shop',
+    id: 'coffee-shop-renovation',
     index: '02',
-    name: 'Coffee Shop',
+    name: 'Coffee Shop Renovation',
+    why: 'Family, community, relationships.',
     targetCents: 67_000_000,
   },
   {
     id: 'guest-experience-centre',
     index: '03',
     name: 'Guest Experience Centre',
+    why: 'Souls. Every person deserves the best experience at NBCFC, because they matter to God — and we want to do everything we can to get them back to church.',
     targetCents: 38_000_000,
   },
 ];

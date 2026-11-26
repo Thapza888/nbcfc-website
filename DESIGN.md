@@ -5223,10 +5223,27 @@ through the same validated route.
 The owner supplied four figures. Three of them are project targets; the fourth
 is the campaign total.
 
+**Naming correction, from the church's own "2027 Vision" document.** The first
+page built here named its first project *East Rand Campus Church*. The document
+does not. It itemises three amounts — **Church Renovation** R1 050 000,
+**Coffee Shop Renovation** R670 000, **Guest Experience Center** R380 000 — and
+then, under a separate heading, **BIG ANNOUNCEMENT: East Rand Campus Church**,
+with no figure against it. R1 050 000 belongs to the church renovation, not to
+the campus. Both card names and the scope band were corrected. The ids changed
+with them (`church-renovation`, `coffee-shop-renovation`), which was safe only
+because no pledge had yet been recorded against the old ones — production held
+none.
+
+The same document answers "why" for two of the three: *Family, community,
+relationships* for the coffee shop, and *Souls … because they matter to God and
+we want to do everything we can to get them back to church* for the guest
+experience. Those two lines are the church's words on the cards. The church
+renovation has no such line in the document, so its card carries none.
+
 | Line | Amount |
 |---|---|
-| East Rand Campus Church | R1 050 000 |
-| Coffee Shop | R670 000 |
+| Church Renovation | R1 050 000 |
+| Coffee Shop Renovation | R670 000 |
 | Guest Experience Centre | R380 000 |
 | **Sum of the three** | **R2 100 000** |
 | **Stated campaign total** | **R2 500 000** |
@@ -5237,7 +5254,11 @@ they do. The scope band prints the three segments in proportion and then a
 dashed fourth bay labelled **"Not yet assigned to a project — R400 000"**, which
 is what is actually true: the money is in the campaign and no project owns it.
 The owner's instruction is to leave it as it stands — the R400 000 is contingency
-headroom, not a fourth project.
+headroom, not a fourth project. One arithmetic fact is recorded here without being
+acted on: R2 100 000 + R400 000 = R2 500 000 exactly, and the one item the
+document announces without a figure is the East Rand Campus Church. If that is
+where the R400 000 belongs, the page would print it as a fourth named line
+instead of as unassigned. It does not, until the owner says so.
 
 Consequence for the barometer: the console's `goalCents` is
 `CAMPAIGN_TOTAL_CENTS = 250_000_000` in code, and `CampaignSettings.goalCents`

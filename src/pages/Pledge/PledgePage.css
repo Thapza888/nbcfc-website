@@ -193,6 +193,19 @@
   color: var(--text-primary);
 }
 
+/* The church's own reason for the project, in body voice: it explains, and the
+   number above it stays the loudest thing on the card. Placed after the figures
+   so a longer sentence cannot push one card's target out of line with its
+   neighbours. */
+.pledge-card__why {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
 .pledge-card__label {
   margin: 1.25rem 0 0.375rem;
   font-family: var(--font-body);
