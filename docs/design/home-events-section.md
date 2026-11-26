@@ -96,15 +96,15 @@ colour-contrast checks on the hero photograph.
 Keyboard: the event row and the button both take focus with a 2px
 `--nbcfc-primary-text` outline at 3px offset. No target under 24px.
 
-## Known, not fixed
+## The RESOURCES tab
 
-The global floating **RESOURCES** tab still crosses the right ~110px of the
-button while it passes through the bottom-right band on a 375px phone. Because
-the tab is fixed and the button is full width, a tap on that corner opens the
-feedback dialog instead of the calendar. The tab is one shared component used on
-every route and has collided with four different blocks now; the fix belongs
-there — either an auto-hiding tab or a 44px icon button on phones — not in this
-section.
+The floating RESOURCES tab used to cross the right ~110px of this button while
+it passed the bottom-right band on a phone. That is now gone: the tab is not
+rendered below 768px at all. See `docs/design/floating-resources-tab.md`.
+
+What remains in the corner is `.back-to-top`, a 40px circle, which still crosses
+the button's right edge (36 × 40px) at some scroll offsets — the conventional
+behaviour of a back-to-top control, left alone.
 
 ## Not verified
 

@@ -14,6 +14,10 @@
   `.back-to-top` uses, and the visible band no longer overlaps anything at rest.
   See REVEAL_AT in WebsiteFeedbackFab.jsx.
 
+  Below 768px the tab is not rendered at all. See the block at the end of this
+  file: on a phone the corner is the thumb zone and every section scrolls
+  through it, so there is no position that is not on top of something.
+
   The stack is arithmetic on purpose, and it mirrors BackToTop.css exactly at
   that file's own breakpoints: base = 24px bottom + 44px control + 12px gap,
   and <=640 = 18px bottom + 40px control + 12px gap. See the responsive blocks
@@ -401,19 +405,33 @@
 
 @media (max-width: 767px) {
   /*
-    Shape only. The stack is `.back-to-top`'s, and `.back-to-top` does not
-    change size at this breakpoint — it changes at 640. Carrying the position
-    here instead produced a 2px gap at 641-767, where the sibling is still the
-    full 44px at bottom:24px while this block assumed its compact 40px at 18px,
-    and left the two controls unaligned (right:16px here, right:20px there).
-  */
-  .website-feedback-fab__tab {
-    writing-mode: horizontal-tb;
-    text-orientation: mixed;
-    min-width: 0;
-    min-height: 44px;
-    padding: 0.65rem 0.95rem;
-    font-size: 0.75rem;
+    No floating tab on a phone.
+
+    This reverses a decision, so here is what killed it. The tab came back to
+    mobile as a horizontal pill on the argument that the old objection was
+    legibility and width, not occlusion — and that occlusion was not a ground
+    because the tab only appears past REVEAL_AT (380px), by which point the
+    heroes' CTAs have left the band.
+
+    The first half held. The second did not. Past 380px the band is not empty,
+    it is the middle of the document, and every block scrolls through it. On
+    `/` alone it was measured sitting on the pastors' Instagram pills, on the
+    sermon card's pastor line, and across the right edge of the events button
+    and its event rows. On a 375px screen the pill plus the back-to-top control
+    beneath it hold a 114 x 96 block — 3.6% of the viewport, in the thumb zone,
+    for the whole length of every page.
+
+    There is no better position, because the objection is to a fixed overlay on
+    a narrow screen, not to this particular corner: higher up is where the copy
+    is, lower down is the thumb, the left edge is where the headings break.
+
+    Nothing is lost. /resources is in the drawer twice over — Watch & Listen →
+    Resources, and the Resources Library entry the search index carries — and
+    in the footer. What is left in the corner is `.back-to-top`: 40px, appears
+    only once you have scrolled, and in the one corner position people expect a
+    control to be. */
+  .website-feedback-fab {
+    display: none;
   }
 }
 
