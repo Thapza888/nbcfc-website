@@ -24,7 +24,7 @@ function parseDay(iso?: string | null): Date | null {
   return Number.isNaN(date.getTime()) ? null : date;
 }
 
-function upcomingForHome(limit = 3) {
+function upcomingForHome(limit = 1) {
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 

@@ -1,9 +1,11 @@
 /* ─────────────────────────────────────
    WHAT'S HAPPENING AT NBCFC
-   Editorial two-column band: the invitation on the left, the next three
-   events on the right. It used to be a centred hero with no dates in it —
-   a slogan where the one section on a church homepage that people scan for
-   a calendar should be.
+
+   A centred stack: label, statement, one line, the next event, one door.
+   It used to be a centred hero with no dates in it; then a two-column band
+   with the next three. One event reads better than three — the nearest one is
+   the only one that answers "what is on", and a list of three turned a
+   signpost into a section of its own.
 ───────────────────────────────────── */
 
 .whats-happening {
@@ -13,23 +15,11 @@
 
 .wh__inner {
   width: 100%;
-  max-width: 1120px;
+  max-width: 38rem;
   margin: 0 auto;
-  padding-left: clamp(1.25rem, 5vw, 3rem);
-  padding-right: clamp(1.25rem, 5vw, 3rem);
-}
-
-.wh__grid {
-  display: grid;
-  gap: clamp(2rem, 4vw, 3rem);
-}
-
-@media (min-width: 900px) {
-  .wh__grid {
-    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-    column-gap: clamp(3rem, 6vw, 5rem);
-    align-items: start;
-  }
+  padding-left: clamp(1.25rem, 5vw, 2rem);
+  padding-right: clamp(1.25rem, 5vw, 2rem);
+  text-align: center;
 }
 
 /* ── The invitation ─────────────────────────────────────────────────────── */
@@ -46,7 +36,7 @@
 }
 
 .wh__title {
-  margin: 0 0 1rem;
+  margin: 0 auto 1rem;
   max-width: 22ch;
   font-family: 'Montserrat', system-ui, sans-serif;
   font-size: var(--type-section, 2.5rem);
@@ -62,8 +52,8 @@
 }
 
 .wh__lede {
-  margin: 0 0 clamp(1.5rem, 3vw, 2rem);
-  max-width: 46ch;
+  margin: 0 auto clamp(1.75rem, 4vw, 2.25rem);
+  max-width: 44ch;
   font-family: 'Poppins', system-ui, sans-serif;
   font-size: clamp(1rem, 1.5vw, 1.0625rem);
   line-height: 1.65;
@@ -71,13 +61,104 @@
   text-wrap: pretty;
 }
 
+/* ── The next event ─────────────────────────────────────────────────────── */
+
+.wh__next {
+  display: grid;
+  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem 1.15rem;
+  padding: 1.25rem 0;
+  border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  text-align: left;
+  text-decoration: none;
+}
+
+.wh__next:focus-visible {
+  outline: 2px solid var(--nbcfc-primary-text, #3a6f6f);
+  outline-offset: 3px;
+  border-radius: var(--radius-control);
+}
+
+.wh__date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.wh__day {
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-primary, #fff);
+}
+
+.wh__month {
+  margin-top: 0.3rem;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--nbcfc-primary-text, #3a6f6f);
+}
+
+.wh__text {
+  min-width: 0;
+}
+
+.wh__name {
+  display: block;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+  color: var(--text-primary, #fff);
+  text-wrap: balance;
+  transition: color 0.18s ease;
+}
+
+.wh__meta {
+  display: block;
+  margin-top: 0.25rem;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.7));
+}
+
+.wh__arrow {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.7));
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.wh__next:hover .wh__name,
+.wh__next:hover .wh__arrow,
+.wh__next:hover .wh__month {
+  color: var(--nbcfc-primary-text, #3a6f6f);
+}
+
+.wh__next:hover .wh__arrow {
+  transform: translateX(3px);
+}
+
+/* ── The door ───────────────────────────────────────────────────────────── */
+
 .wh__cta {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.6rem;
-  min-height: 48px;
-  padding: 0.85rem 1.5rem;
+  min-height: 52px;
+  margin-top: clamp(1.5rem, 3.5vw, 2rem);
+  padding: 0.9rem 1.75rem;
   border-radius: var(--radius-control, 16px);
   background: var(--nbcfc-primary-dim, #3a6f6f);
   color: #fff;
@@ -107,116 +188,30 @@
   transform: translateX(3px);
 }
 
-/* ── The next three events ──────────────────────────────────────────────── */
-
-.wh__list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
-}
-
-.wh__item {
-  border-bottom: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
-}
-
-.wh__row {
-  display: grid;
-  grid-template-columns: 3.25rem minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 1rem;
-  min-height: 76px;
-  padding: 1rem 0;
-  text-decoration: none;
-}
-
-.wh__row:focus-visible {
-  outline: 2px solid var(--nbcfc-primary-text, #3a6f6f);
-  outline-offset: 3px;
-  border-radius: var(--radius-control);
-}
-
-.wh__date {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  line-height: 1;
-}
-
-.wh__day {
-  font-family: 'Montserrat', system-ui, sans-serif;
-  font-size: 1.375rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--text-primary, #fff);
-}
-
-.wh__month {
-  margin-top: 0.3rem;
-  font-family: 'Montserrat', system-ui, sans-serif;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  color: var(--nbcfc-primary-text, #3a6f6f);
-}
-
-.wh__text {
-  min-width: 0;
-}
-
-.wh__name {
-  display: block;
-  font-family: 'Montserrat', system-ui, sans-serif;
-  font-size: 1.0625rem;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  color: var(--text-primary, #fff);
-  text-wrap: balance;
-  transition: color 0.18s ease;
-}
-
-.wh__meta {
-  display: block;
-  margin-top: 0.25rem;
-  font-family: 'Poppins', system-ui, sans-serif;
-  font-size: 0.875rem;
-  line-height: 1.45;
-  color: var(--text-secondary, rgba(255, 255, 255, 0.7));
-}
-
-.wh__arrow {
-  width: 18px;
-  height: 18px;
-  color: var(--text-secondary, rgba(255, 255, 255, 0.7));
-  transition: transform 0.18s ease, color 0.18s ease;
-}
-
-.wh__row:hover .wh__name,
-.wh__row:hover .wh__arrow,
-.wh__row:hover .wh__month {
-  color: var(--nbcfc-primary-text, #3a6f6f);
-}
-
-.wh__row:hover .wh__arrow {
-  transform: translateX(3px);
-}
-
-/* ── Small screens ──────────────────────────────────────────────────────── */
+/* ── Phones ─────────────────────────────────────────────────────────────── */
 
 @media (max-width: 480px) {
-  .wh__row {
+  .wh__next {
     grid-template-columns: 2.75rem minmax(0, 1fr) auto;
-    gap: 0.85rem;
+    gap: 0.85rem 1rem;
   }
 
   .wh__day {
-    font-size: 1.25rem;
+    font-size: 1.375rem;
   }
 
   .wh__name {
     font-size: 1rem;
+  }
+
+  /* A 181px pill alone on a 335px line reads as a leftover. Full width of the
+     column edges the button up with the rules above it, so the block reads as
+     one object rather than a button floating in a gap. */
+  .wh__cta {
+    display: flex;
+    width: 100%;
+    margin-left: auto;
+    margin-right: auto;
   }
 }
 
@@ -231,7 +226,7 @@
   }
 
   .wh__cta:hover .wh__cta-icon,
-  .wh__row:hover .wh__arrow {
+  .wh__next:hover .wh__arrow {
     transform: none;
   }
 }

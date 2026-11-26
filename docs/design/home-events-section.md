@@ -5,101 +5,106 @@ Route: `/` → `src/app/page.tsx` → `src/pages/Home/Home.jsx` →
 
 ## What it was
 
-A centred, image-free signpost: eyebrow, 56px headline, one line of copy, one
-button. No dates, by design — the component's own header comment said carrying
-none kept `src/data/events.js` out of the homepage bundle.
+Originally a centred, image-free signpost: eyebrow, 56px headline, one line of
+copy, one button. No dates, by design — the component's own header comment said
+carrying none kept `src/data/events.js` out of the homepage bundle.
 
 That reasoning was about bundle weight, and it was solved the wrong way. The
 band sat directly under the hero, 468px tall on desktop, labelled **What's
-happening**, and answered the question with a slogan. It was also the only
-centred block left on an otherwise left-aligned page, so it read as a hero that
-had drifted into the middle of the document.
+happening**, and answered the question with a slogan.
 
-Measured before:
+## What it is now
 
-| | Desktop 1280 | Phone 375 |
-|---|---|---|
-| Section height | 468 px | 443 px |
-| Headline | 56 px / 800 | 32 px / 800 |
-| Body line | 45 chars | 30 chars |
-| Button | 231 × 53 | — |
-| Dates shown | 0 | 0 |
+A centred stack, one column: label, statement, one line of copy, the **single
+next event** on a ruled row, then one door to the calendar.
 
-## What it does now
+```
+              LIFE AT NBCFC
+      There's always something happening
+                  at NBCFC.
+   Come and see: Sunday services, youth nights…
 
-Two columns from 900px up: the invitation on the left, the next three events on
-the right, each with its day, month, weekday, date and time, on a ruled stack.
-Below 900px they stack — invitation first, then the three rows.
+  ──────────────────────────────────────────────
+   05    Operation Giving Hope              →
+   DEC   Saturday 5 December 2026
+  ──────────────────────────────────────────────
 
-The event data is selected **on the server**, in `src/app/page.tsx`, and arrives
-in the client component as three trimmed records. `src/data/events.js` (49 KB)
-is still never shipped to the browser: the build was checked by reading every
-JS chunk the page actually loads — none contains the event dataset.
+         [        See what's on  →        ]
+```
 
-`export const revalidate = 3600` keeps the list honest without a deploy. The
-page is still statically generated; once an hour it re-renders, so a past event
-drops off on its own. The filter is the same rule the `/events` page uses:
-`hidden` events are excluded, and an event stays listed through its `endDate`
-inclusive.
+**One event, not three.** The nearest event is the only one that answers "what
+is on". Three rows made the block tall enough to be a section in its own right
+and pushed the sermon and the ministries further down the page. It went from
+658px to 507px on a phone.
 
-Links follow the `/events` page exactly, so nothing new is promised:
+### Where the data comes from
+
+Selected **on the server** in `src/app/page.tsx` and passed as one trimmed
+record, so `src/data/events.js` (49 KB) still never ships to the browser —
+verified by reading every JS chunk the page loads.
+
+`export const revalidate = 3600` keeps it current without a deploy: the page is
+still statically generated and re-renders hourly, so a past event drops off on
+its own. The filter is the `/events` page's own rule — `hidden` excluded, listed
+through `endDate` inclusive, sorted by start date.
+
+Link behaviour follows `/events` exactly:
 
 | Event | Link | Target |
 |---|---|---|
 | Operation Giving Hope | Church Center registration URL | new tab, `noopener` |
-| Growth Track — Step 1 | `/growth-track` | same tab |
-| Growth Track — Step 2-3 | `/growth-track` | same tab |
+
+### The centred layout
+
+The block is centred by direction, not by default: an earlier version was
+left-aligned in two columns and was asked for centred. Column width is 38rem,
+one event row spans it, and on phones the button is the full width of the
+column so its edges line up with the rules above it.
 
 ## Copy
 
-**None written for this section.** The eyebrow, headline, lede, button label and
-button destination are all the strings that were already there. The only visible
-text that is new is the event names, dates and times, which come from the
-dataset. The lede still reads "Come and see: Sunday services, youth nights, kids
+**None written for this section.** The eyebrow, headline, lede and button label
+are the strings that were already there. The only new visible text is the event
+name, date and time, which come from the dataset.
+
+The lede still reads "Come and see: Sunday services, youth nights, kids
 ministry, small groups and conferences" — the line that repeats the Ministries
 menu. It was left alone because replacing it means writing copy the church has
 not approved.
 
-## Measured after
+## Measured
 
 | | Desktop 1280 | Phone 375 |
 |---|---|---|
-| Section height | 508 px | 658 px |
-| Headline | 40 px / 700 | 28 px / 700 |
-| Event rows | 3 × 78 px, 521 px wide | 3 × 77 px, 335 px wide |
-| Button | 181 × 50 | 181 × 50 |
+| Section height | 546 px | 507 px |
+| Event rows | 1, 544 px wide | 1, 335 px wide |
+| Button | 189 × 52 | 335 × 52 (edges flush with the rules) |
 | Horizontal overflow | none | none |
 
-Phone is taller than before — 658 against 443 — because it now carries three
-dated events instead of a sentence. That is the trade: the information moved
-from behind a tap on `/events` to the page itself.
+Before the single-event change: 508 px desktop, 658 px phone.
 
-Contrast (measured from computed colours, light and dark):
+Contrast, computed from the rendered colours, light and dark:
 
-- headline on background — 15.96:1 light, 18.73:1 dark
-- accent word — 5.23:1 light, 7.59:1 dark
-- eyebrow and month label — same tokens, same ratios
-- row meta — 0.7 alpha over the page, ≥ 7:1 both themes
-- button text on button — 5.71:1 (white on `--nbcfc-primary-dim`)
+- headline 15.96:1 light / 18.73:1 dark; accent word 5.23 / 7.59
+- row meta and arrow at 0.7 alpha — ≥ 7:1 both themes
+- button text on `--nbcfc-primary-dim` — 5.71:1
 
-axe, 375 and 1280, dark and light, entrances settled: **0 violations** in all
-four passes. The 2–3 `incomplete` items per pass are the same pre-existing
-colour-contrast ones on the hero, not this section.
+axe at 375 and 1280, dark and light, entrances settled: **0 violations** in all
+four passes. The 2–3 `incomplete` items per pass are the pre-existing
+colour-contrast checks on the hero photograph.
 
-Keyboard: all three rows and the button take focus and show a 2px
-`--nbcfc-primary-text` outline at 3px offset. Rows are 77–78px tall and full
-width, so the target is far above 24px.
-
-No header ids repeated; one `<main>`; no console errors.
+Keyboard: the event row and the button both take focus with a 2px
+`--nbcfc-primary-text` outline at 3px offset. No target under 24px.
 
 ## Known, not fixed
 
-The global floating **RESOURCES** tab overlaps the right end of an event row
-while scrolling through this band on a 375px phone — 110px across, up to 44px
-down. It covers the arrow, and because the whole row is the link, tapping there
-opens the feedback dialog instead of the event. That tab is one shared component
-used on every page and already collides with three other blocks; fixing it is a
-site-wide change, not a change to this section.
+The global floating **RESOURCES** tab still crosses the right ~110px of the
+button while it passes through the bottom-right band on a 375px phone. Because
+the tab is fixed and the button is full width, a tap on that corner opens the
+feedback dialog instead of the calendar. The tab is one shared component used on
+every route and has collided with four different blocks now; the fix belongs
+there — either an auto-hiding tab or a 44px icon button on phones — not in this
+section.
 
 ## Not verified
 
