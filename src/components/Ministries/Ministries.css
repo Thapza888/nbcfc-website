@@ -35,32 +35,14 @@
   justify-items: center;
 }
 
-.ministries-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  width: fit-content;
-  justify-self: center;
-  padding: 0.4rem 1rem;
-  border-radius: 999px;
-  border: 1px solid rgba(69, 135, 134, 0.15);
-  background: rgba(69, 135, 134, 0.08);
-  color: var(--nbcfc-primary-text, #3a6f6f);
-  font-family: 'Montserrat', system-ui, sans-serif;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
-}
-
 .ministries-title {
   margin: 0;
   width: 100%;
   text-align: center;
   color: var(--text-primary, #0f172a);
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(1.75rem, 4.5vw, 3.25rem);
-  font-weight: 800;
+  font-size: var(--type-section, 2.5rem);
+  font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.02em;
 }
@@ -325,13 +307,6 @@ html.dark .ministries::before,
   background: 
     radial-gradient(circle at 10% 0%, rgba(69, 135, 134, 0.15) 0%, transparent 40%),
     radial-gradient(circle at 90% 100%, rgba(93, 156, 126, 0.1) 0%, transparent 40%);
-}
-
-html.dark .ministries-eyebrow,
-.dark .ministries-eyebrow {
-  background: rgba(69, 135, 134, 0.1);
-  border-color: rgba(69, 135, 134, 0.2);
-  color: var(--nbcfc-primary-text, #3a6f6f);
 }
 
 html.dark .ministries-title,

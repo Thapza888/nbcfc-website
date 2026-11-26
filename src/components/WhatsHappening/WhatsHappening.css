@@ -49,7 +49,7 @@
   margin: 0 0 1rem;
   max-width: 22ch;
   font-family: 'Montserrat', system-ui, sans-serif;
-  font-size: clamp(1.75rem, 3.4vw, 2.5rem);
+  font-size: var(--type-section, 2.5rem);
   font-weight: 700;
   line-height: 1.12;
   letter-spacing: -0.02em;
@@ -133,7 +133,7 @@
 .wh__row:focus-visible {
   outline: 2px solid var(--nbcfc-primary-text, #3a6f6f);
   outline-offset: 3px;
-  border-radius: 4px;
+  border-radius: var(--radius-control);
 }
 
 .wh__date {

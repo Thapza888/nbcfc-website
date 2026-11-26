@@ -109,9 +109,6 @@ function GetInvolved() {
         <div className="get-involved__cta">
           <div className="get-involved__cta-main">
             <div className="get-involved__cta-copy">
-              <span className="get-involved__cta-eyebrow">
-                Stay Connected
-              </span>
               <h3 className="get-involved__cta-title">Stay close to what God is doing at NBCFC.</h3>
               <p>Follow along for updates, messages, moments from church life, and the next steps available for your family.</p>
             </div>

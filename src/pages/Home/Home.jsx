@@ -46,7 +46,6 @@ function Home({ upcomingEvents = [] }) {
             </div>
 
             <div className="home-leadership__copy">
-              <span className="home-leadership__eyebrow">Senior Pastors</span>
               <h2 id="home-leadership-heading" className="home-leadership__title">
                 Meet our Senior Pastors
               </h2>

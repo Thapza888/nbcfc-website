@@ -33,21 +33,20 @@
   text-align: center;
 }
 
+/* One of the two section labels left standing, and it is set exactly like the
+   other one (.wh__eyebrow): bare uppercase text, no chip. It used to be a
+   bordered capsule, which made it a different kind of object from the label
+   above it on the same page — two survivors of five with two treatments is
+   the same drift the count was meant to fix. */
 .get-involved__eyebrow {
-  display: inline-flex;
-  align-items: center;
+  display: block;
   justify-self: center;
-  gap: 0.5rem;
-  width: fit-content;
-  padding: 0.4rem 1rem;
-  border-radius: 999px;
-  border: 1px solid rgba(69, 135, 134, 0.15);
-  background: rgba(69, 135, 134, 0.08);
+  margin-bottom: 1rem;
   color: var(--nbcfc-primary-text, #3a6f6f);
   font-family: 'Montserrat', system-ui, sans-serif;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.25em;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
   text-transform: uppercase;
 }
 
@@ -55,9 +54,9 @@
   margin: 0;
   color: var(--text-primary, #0f172a);
   font-family: 'Montserrat', sans-serif;
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  font-weight: 800;
-  line-height: 1.1;
+  font-size: var(--type-section, 2.5rem);
+  font-weight: 700;
+  line-height: 1.12;
   letter-spacing: -0.02em;
 }
 
@@ -83,7 +82,7 @@
   display: grid;
   grid-template-rows: auto 1fr;
   min-height: 100%;
-  border-radius: 24px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   background: #111;
   border: 1px solid rgba(15, 23, 42, 0.08);
@@ -95,7 +94,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 24px;
+  border-radius: var(--radius-card);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.15);
   pointer-events: none;
   z-index: 3;
@@ -252,7 +251,7 @@
   display: flex;
   flex-direction: column;
   padding: 0;
-  border-radius: 32px;
+  border-radius: var(--radius-card);
   border: 1px solid rgba(69, 135, 134, 0.15);
   background: 
     radial-gradient(circle at top right, rgba(93, 156, 126, 0.08), transparent 40%),
@@ -267,7 +266,7 @@
   content: "";
   position: absolute;
   inset: 0;
-  border-radius: 32px;
+  border-radius: var(--radius-card);
   box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.5);
   pointer-events: none;
 }
@@ -285,23 +284,6 @@
   gap: 16px;
   position: relative;
   z-index: 2;
-}
-
-.get-involved__cta-eyebrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  width: fit-content;
-  padding: 0.4rem 1rem;
-  border-radius: 999px;
-  background: rgba(69, 135, 134, 0.08);
-  border: 1px solid rgba(69, 135, 134, 0.15);
-  color: var(--nbcfc-primary-text, #3a6f6f);
-  font-family: 'Montserrat', system-ui, sans-serif;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.25em;
-  text-transform: uppercase;
 }
 
 .get-involved__cta-title {
@@ -473,11 +455,7 @@ html.dark .get-involved::before,
 }
 
 html.dark .get-involved__eyebrow,
-.dark .get-involved__eyebrow,
-html.dark .get-involved__cta-eyebrow,
-.dark .get-involved__cta-eyebrow {
-  background: rgba(69, 135, 134, 0.1);
-  border-color: rgba(69, 135, 134, 0.2);
+.dark .get-involved__eyebrow {
   color: var(--nbcfc-primary-text, #3a6f6f);
 }
 
@@ -601,11 +579,11 @@ html.dark .get-involved__stay-connected,
   }
 
   .get-involved__cta {
-    border-radius: 20px;
+    border-radius: var(--radius-card);
   }
 
   .get-involved__cta::before {
-    border-radius: 20px;
+    border-radius: var(--radius-card);
   }
 
   .get-involved__cta-main {
@@ -709,12 +687,6 @@ html.dark .get-involved__stay-connected,
   .get-involved__cta-main {
     padding: 1.125rem 1rem 1.25rem;
     gap: 1.125rem;
-  }
-
-  .get-involved__cta-eyebrow {
-    font-size: 0.625rem;
-    letter-spacing: 0.2em;
-    padding: 0.35rem 0.75rem;
   }
 
   .get-involved__cta-title {

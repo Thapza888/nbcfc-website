@@ -225,9 +225,6 @@ function Ministries() {
     <section className="ministries" aria-labelledby="ministries-title">
       <div className="ministries-container">
         <div className="ministries-header">
-          <span className="ministries-eyebrow">
-            Find Your Place
-          </span>
           <h2 id="ministries-title" className="ministries-title">Explore Ministry Life at NBCFC</h2>
           <p className="ministries-subtitle">
             Discipleship, community, outreach. Every ministry here is a doorway

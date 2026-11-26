@@ -99,6 +99,14 @@
   --font-display: var(--font-montserrat), 'Montserrat', system-ui, sans-serif;
   --font-body: var(--font-poppins), 'Poppins', system-ui, sans-serif;
 
+  /* Section heading scale — ONE size for every section-level h2 on a page.
+     The homepage carried five at 1280 (49.6 / 40 / 36.8 / 52 / 52) because
+     each component wrote its own clamp. Five section sizes on one page is not
+     a hierarchy, it is five opinions; every section shouted at the same
+     volume and nothing could be quiet. Components now reference this and
+     change together. Card titles (h3) stay in the component's own scale. */
+  --type-section: clamp(1.75rem, 2.6vw + 0.6rem, 2.5rem);
+
   /* Radius scale — DESIGN.md §5. One value per role, and no role has two.
      Controls are 16px: Elevation's measured button radius (19/19 of their
      `MuiButton-contained` CTAs, and their cards and media too). Circular icon

@@ -33,7 +33,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   align-items: stretch;
-  border-radius: 28px;
+  border-radius: var(--radius-card);
   overflow: hidden;
   background: #0d1117;
   box-shadow:
@@ -419,7 +419,7 @@ html.dark .latest-sermon-card__tertiary:hover,
   }
 
   .latest-sermon-card {
-    border-radius: 22px;
+    border-radius: var(--radius-card);
   }
 
   .latest-sermon-card__content {
@@ -476,7 +476,7 @@ html.dark .latest-sermon-card__tertiary:hover,
   }
 
   .latest-sermon-card {
-    border-radius: 18px;
+    border-radius: var(--radius-card);
   }
 
   .latest-sermon-card__play {
