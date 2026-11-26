@@ -8,14 +8,14 @@
 // number the congregation reads.
 
 export type ProjectId =
-  | 'church-renovation'
-  | 'coffee-shop-renovation'
+  | 'east-rand-campus'
+  | 'coffee-shop'
   | 'guest-experience-centre';
 
 export type CampaignProject = {
   id: ProjectId;
-  /** The card's edge number. Ordinal, so the reader can cite a project. */
-  index: string;
+  /** Short name, as the church names it on a poster. No "Renovation" suffix:
+      the document's accounting labels are not what a person reads on a card. */
   name: string;
   /**
    * The church's own answer to "why this one". Quoted from the 2027 Vision
@@ -32,50 +32,45 @@ export type CampaignProject = {
 export const CAMPAIGN_TOTAL_CENTS = 250_000_000;
 
 /**
- * Figures and names from the church's "2027 Vision" document, supplied 26
- * November 2026:
+ * Figures from the church's "2027 Vision" document, supplied 26 November 2026.
  *
- *   Church Renovation        R1 050 000.00
- *   Coffee Shop Renovation     R670 000.00   why: family / community / relationships
- *   Guest Experience Center    R380 000.00   why: souls
- *                            ─────────────
- *   itemised                 R2 100 000
- *   stated total             R2 500 000
- *   unallocated                R400 000
+ *   East Rand Campus Church     R1 450 000.00   (R1 050 000 + the R400 000)
+ *   Coffee Shop                   R670 000.00   why: family / community / relationships
+ *   Guest Experience Center       R380 000.00   why: souls
+ *                              ─────────────
+ *   total                       R2 500 000
  *
- * The same document carries a separate "BIG ANNOUNCEMENT" — East Rand Campus
- * Church — with no figure against it. That is why the first project is the
- * Church Renovation and not the campus: the campus is not one of the three
- * amounts, and printing it against R1 050 000 was wrong.
+ * The document itemises R1 050 000, R670 000 and R380 000 and lists the East Rand
+ * Campus Church under its own heading with no figure. The owner's clarifications:
+ * the campus and the "Church Renovation" are ONE thing, not two; and the
+ * remaining R400 000 belongs to it. So the campus carries R1 450 000 as a single
+ * figure and the three targets now add to the stated total exactly.
  *
- * The R400 000 gap is real and is NOT papered over: `unallocatedCents` below is
- * derived and the page prints it. A bar divided into three parts that does not
- * reach its own stated total is a lie the reader can do the arithmetic on.
+ * The document calls the second line "Coffee Shop Renovation". The owner's
+ * instruction is to use the short names and drop the word "Renovation" from the
+ * cards, so the card names are the names on a poster, not the accounting labels.
  */
 export const CAMPAIGN_PROJECTS: CampaignProject[] = [
   {
-    id: 'church-renovation',
-    index: '01',
-    name: 'Church Renovation',
-    targetCents: 105_000_000,
+    id: 'east-rand-campus',
+    name: 'East Rand Campus Church',
+    targetCents: 145_000_000,
   },
   {
-    id: 'coffee-shop-renovation',
-    index: '02',
-    name: 'Coffee Shop Renovation',
+    id: 'coffee-shop',
+    name: 'Coffee Shop',
     why: 'Family, community, relationships.',
     targetCents: 67_000_000,
   },
   {
     id: 'guest-experience-centre',
-    index: '03',
-    name: 'Guest Experience Centre',
+    name: 'Guest Experience Center',
     why: 'Souls. Every person deserves the best experience at NBCFC, because they matter to God — and we want to do everything we can to get them back to church.',
     targetCents: 38_000_000,
   },
 ];
 
-/** Sum of the three named targets. Derived, never typed. */
+/** Sum of the named targets. Derived, never typed. */
 export const ITEMISED_CENTS = CAMPAIGN_PROJECTS.reduce(
   (sum, p) => sum + p.targetCents,
   0

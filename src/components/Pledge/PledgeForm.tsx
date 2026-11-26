@@ -172,7 +172,6 @@ export default function PledgeForm({ onTotals, projects, project, onProjectChang
                       className={styles.projectRadio}
                     />
                     <span className={styles.projectText}>
-                      <span className={styles.projectIndex} aria-hidden="true">{p.index}</span>
                       <span className={styles.projectName}>{p.name}</span>
                     </span>
                     <span className={styles.projectTarget}>{formatRand(p.targetCents)}</span>

@@ -4,8 +4,8 @@
 //
 // Four sections, in the owner's order:
 //   1. Hero, on the shared inner-page shell (src/styles/page-hero.css)
-//   2. Three project cards, each with its own target and its own progress,
-//      and the pledge form directly beneath them
+//   2. The project cards — a short name, a target, live figures — and the
+//      pledge form directly beneath them
 //   3. The full campaign instrument — pledged and received on one scale
 //   4. Giving rails: SnapScan, PayFast, bank transfer, under one reference
 //
@@ -244,15 +244,15 @@ export default function PledgePage({ initial }: Props) {
       </section>
 
       <div className="pledge-main">
-        {/* ═══ 2. THE THREE PROJECTS ═══ */}
+        {/* ═══ 2. THE PROJECTS ═══ */}
         <section id="pledge-projects" className="pledge-section" aria-labelledby="pledge-projects-title">
           <header className="pledge-section__head">
             <h2 id="pledge-projects-title" className="pledge-section__title">
-              The 2027 Vision
+              What your pledge builds
             </h2>
             <p className="pledge-section__intro">
-              Three parts, each with its own target. A pledge is counted against the project it
-              names, and every figure below comes down as pledges arrive.
+              Each project carries its own target. A pledge is counted against the project it
+              names, and the figures below move as pledges arrive.
             </p>
           </header>
 
@@ -264,7 +264,6 @@ export default function PledgePage({ initial }: Props) {
               return (
                 <li key={project.id} className="pledge-card">
                   <div className="pledge-card__head">
-                    <span className="pledge-card__index" aria-hidden="true">{project.index}</span>
                     <h3 className="pledge-card__name">{project.name}</h3>
                   </div>
 
@@ -294,8 +293,8 @@ export default function PledgePage({ initial }: Props) {
                   </dl>
 
                   {/* The church's own reason for the project, in the church's
-                      words, and last on the card so the three targets and the
-                      three pairs of figures stay on one line across the row. A
+                      words, and last on the card so the targets and the pairs
+                      of figures stay on one line across the row. A
                       card whose reason is longer should not push its own number
                       down out of line with its neighbours. */}
                   {project.why && <p className="pledge-card__why">{project.why}</p>}

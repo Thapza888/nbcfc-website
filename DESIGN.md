@@ -5218,53 +5218,59 @@ through the same validated route.
 | 3. Campaign | `PledgeConsole`, unchanged, on the campaign total | One barometer component site-wide. A second implementation would eventually disagree with the first |
 | 4. Giving | SnapScan, PayFast, bank transfer — duplicated from `/giving`, reference `Renovations` | A pledge is intent; a gift moves the number. The page must be able to take both |
 
-### 14.2 The arithmetic that does not close — printed, not faked
+### 14.2 The figures, and how three passes arrived at them
 
-The owner supplied four figures. Three of them are project targets; the fourth
-is the campaign total.
+The church's "2027 Vision" document itemises three amounts and announces a
+fourth thing without a figure. Two owner clarifications settled it:
 
-**Naming correction, from the church's own "2027 Vision" document.** The first
-page built here named its first project *East Rand Campus Church*. The document
-does not. It itemises three amounts — **Church Renovation** R1 050 000,
-**Coffee Shop Renovation** R670 000, **Guest Experience Center** R380 000 — and
-then, under a separate heading, **BIG ANNOUNCEMENT: East Rand Campus Church**,
-with no figure against it. R1 050 000 belongs to the church renovation, not to
-the campus. Both card names and the scope band were corrected. The ids changed
-with them (`church-renovation`, `coffee-shop-renovation`), which was safe only
-because no pledge had yet been recorded against the old ones — production held
-none.
+1. **East Rand Campus Church and the "Church Renovation" are one thing, not
+   two.** The document gives them separate headings; the owner does not.
+2. **The remaining R400 000 belongs to that same thing, as one figure.** Not a
+   fourth card, and not an unassigned bay.
 
-The same document answers "why" for two of the three: *Family, community,
-relationships* for the coffee shop, and *Souls … because they matter to God and
-we want to do everything we can to get them back to church* for the guest
-experience. Those two lines are the church's words on the cards. The church
-renovation has no such line in the document, so its card carries none.
+So the campus carries the two added together, and the page now divides the full
+total into exactly three parts:
 
 | Line | Amount |
 |---|---|
-| Church Renovation | R1 050 000 |
-| Coffee Shop Renovation | R670 000 |
-| Guest Experience Centre | R380 000 |
-| **Sum of the three** | **R2 100 000** |
+| East Rand Campus Church (R1 050 000 + R400 000) | **R1 450 000** |
+| Coffee Shop | R670 000 |
+| Guest Experience Center | R380 000 |
+| **Sum of the three** | **R2 500 000** |
 | **Stated campaign total** | **R2 500 000** |
-| **Unaccounted** | **R400 000** |
 
-Three targets cannot add to the stated total, and the page does not pretend
-they do. The scope band prints the three segments in proportion and then a
-dashed fourth bay labelled **"Not yet assigned to a project — R400 000"**, which
-is what is actually true: the money is in the campaign and no project owns it.
-The owner's instruction is to leave it as it stands — the R400 000 is contingency
-headroom, not a fourth project. One arithmetic fact is recorded here without being
-acted on: R2 100 000 + R400 000 = R2 500 000 exactly, and the one item the
-document announces without a figure is the East Rand Campus Church. If that is
-where the R400 000 belongs, the page would print it as a fourth named line
-instead of as unassigned. It does not, until the owner says so.
+`UNALLOCATED_CENTS` is therefore zero and the dashed "not yet assigned" bay does
+not render. It stays derived rather than deleted, so if any figure moves the bay
+reappears by itself instead of a bar quietly reaching its total on parts that do
+not add up.
+
+**Card names are not the document's labels.** The document says "Church
+Renovation" and "Coffee Shop Renovation". The owner's instruction is to use the
+short names and drop "Renovation" from the cards: *East Rand Campus Church*,
+*Coffee Shop*, *Guest Experience Center*. The accounting labels live in this
+document, not on the page. Spelling is the owner's choice of "Center".
+
+The document also answers "why" for two of the three: *Family, community,
+relationships* for the coffee shop, and *Souls … because they matter to God and
+we want to do everything we can to get them back to church* for the guest
+experience. Those are the church's words on the cards. The campus card carries
+no such line, and the owner's instruction is to leave it that way rather than
+invent one.
+
+**Three passes, recorded rather than tidied away.** Pass one named the first
+card *East Rand Campus Church* at R1 050 000 and printed a R400 000 unassigned
+bay. Pass two read the document literally, renamed it *Church Renovation* and
+added the campus as a fourth full-width card worth R400 000. Both were wrong:
+the first split one figure across two readings of the total, the second split
+one thing into two cards. Pass three is what is built. The lesson is in the
+sequence — the document is an internal accounting artefact, and only the owner
+knows which of its lines are the same thing.
 
 Consequence for the barometer: the console's `goalCents` is
 `CAMPAIGN_TOTAL_CENTS = 250_000_000` in code, and `CampaignSettings.goalCents`
 reads the same figure in production. The code value is what the page reads, so an
 edit to that setting cannot silently shrink the campaign's own scale underneath
-its four stated targets.
+its stated targets.
 
 **Correction, recorded rather than quietly fixed.** An earlier draft of this
 section said the database setting read R2 000 000 and needed raising. That was
@@ -5272,6 +5278,7 @@ wrong about production: the live row has always been R2 500 000, and the
 R2 000 000 on screen during review came from this machine's test database, which
 had drifted. The test database now matches production at R2 500 000. Nothing on
 the live site needed removing.
+
 
 ### 14.3 Reuse, and the two things deliberately not built
 

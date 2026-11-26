@@ -165,23 +165,14 @@
   border-radius: var(--radius-card);
 }
 
-/* The index and the name on one baseline, a hairline under both. It is the
-   only structure the card needs; no icon, no coloured cap. */
+/* The name on its own baseline, a hairline under it. It is the only structure
+   the card needs; no icon, no coloured cap, no edge number. */
 .pledge-card__head {
   display: flex;
   align-items: baseline;
   gap: 0.625rem;
   padding-bottom: 0.875rem;
   border-bottom: 1px solid var(--border-color);
-}
-
-.pledge-card__index {
-  font-family: var(--font-display);
-  font-variant-numeric: tabular-nums;
-  font-size: 0.6875rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: var(--nbcfc-primary-text);
 }
 
 .pledge-card__name {
