@@ -35,7 +35,7 @@ html.dark .youth-418 {
 .youth-418 h2,
 .youth-418 h3,
 .youth-418 .youth-418__display {
-  font-family: var(--font-outfit), 'Outfit', 'Montserrat', sans-serif;
+  font-family: var(--font-display);
   font-weight: 800;
   margin: 0;
 }
@@ -385,7 +385,7 @@ html:not(.dark) .youth-418__hero-meta-item svg {
   align-items: center;
   gap: 2rem;
   padding-right: 2rem;
-  font-family: var(--font-outfit), 'Outfit', sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(1.5rem, 4vw, 3rem);
   font-weight: 900;
   letter-spacing: -0.03em;
@@ -458,7 +458,7 @@ html:not(.dark) .youth-418__hero-meta-item svg {
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-family: var(--font-outfit), 'Outfit', sans-serif;
+  font-family: var(--font-display);
   font-size: 1rem;
   font-weight: 900;
   line-height: 1.05;
@@ -639,7 +639,7 @@ html.dark .youth-418__card-brutal:hover {
 }
 
 .youth-418__card-num {
-  font-family: var(--font-outfit), 'Outfit', sans-serif;
+  font-family: var(--font-display);
   font-size: 3rem;
   font-weight: 900;
   color: color-mix(in srgb, var(--y418-text) 12%, transparent);
@@ -933,7 +933,7 @@ html.dark .youth-418__bento-growth:hover svg {
 }
 
 .youth-418__bank-value--lg {
-  font-family: var(--font-outfit), 'Outfit', sans-serif;
+  font-family: var(--font-display);
   font-size: 1.85rem;
   font-weight: 900;
   letter-spacing: 0.04em;
@@ -1201,7 +1201,7 @@ html.dark .youth-418__connect p {
 }
 
 .youth-418__page-footer-mark {
-  font-family: var(--font-outfit), 'Outfit', sans-serif;
+  font-family: var(--font-display);
   font-size: 2.5rem;
   font-weight: 900;
   letter-spacing: -0.05em;

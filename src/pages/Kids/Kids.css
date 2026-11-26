@@ -8,15 +8,6 @@
 @import '../../components/Kids/KidsScriptureSplit.css';
 @import '../../components/Kids/KidsAmbientLego.css';
 
-/* Lego Thick Font */
-@font-face {
-  font-family: 'LegoThick';
-  src: url('/fonts/Legothick.ttf') format('truetype');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
 /* =====================
    LEGO COLOR VARIABLES
    ===================== */
@@ -117,15 +108,19 @@
 }
 
 .kids-hero-title {
-  font-family: 'LegoThick', sans-serif;
+  font-family: var(--font-display);
   font-size: clamp(48px, 8vw, 88px);
   font-weight: 800;
   text-transform: uppercase;
   line-height: 1.05;
   color: var(--lego-white);
   margin-bottom: 24px;
-  text-shadow: 0 8px 0 rgba(0,0,0,0.15), 0 16px 24px rgba(0,0,0,0.2);
-  letter-spacing: 1px;
+  /* The old face was a blocky novelty cut, and an 8px hard shadow read as a
+     bevelled edge on it. Montserrat has thinner strokes, so the same offset
+     printed the word twice. 3px still gives the title weight on the red field
+     without a ghost. */
+  text-shadow: 0 3px 0 rgba(0,0,0,0.18), 0 12px 26px rgba(0,0,0,0.28);
+  letter-spacing: 0.5px;
 }
 
 .kids-hero-subtitle-box {

@@ -539,7 +539,7 @@ body.drawer-open { overflow: hidden; }
   border: 1px solid rgba(255,255,255,0.12);
   border-radius: 4px;
   padding: 1px 5px;
-  font-family: monospace;
+  font-family: var(--font-body);
   color: rgba(255,255,255,0.62);
   line-height: 1.4;
 }
@@ -801,7 +801,7 @@ html.light .header__visit-btn:hover,
 }
 .search-palette__cancel-kbd {
   font-size: 0.65rem;
-  font-family: monospace;
+  font-family: var(--font-body);
   padding: 1px 5px;
   background: rgba(255,255,255,0.08);
   border-radius: 4px;

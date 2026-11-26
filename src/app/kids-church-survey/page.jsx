@@ -288,7 +288,7 @@ function KidsChurchSurveyForm() {
               <div className="series-survey-thankyou-icon" aria-hidden="true" style={{ background: 'var(--beyond-teal)' }}>
                 ✓
               </div>
-              <h2 style={{ color: 'var(--beyond-yellow)', fontFamily: 'var(--font-bebas-neue), Bebas Neue, Impact, sans-serif', fontSize: 'clamp(2rem, 9vw, 3.5rem)', textTransform: 'uppercase', lineHeight: 1.1, maxWidth: '100%', overflowWrap: 'break-word' }}>
+              <h2 style={{ color: 'var(--beyond-yellow)', fontFamily: 'var(--font-display)', fontSize: 'clamp(2rem, 9vw, 3.5rem)', textTransform: 'uppercase', lineHeight: 1.1, maxWidth: '100%', overflowWrap: 'break-word' }}>
                 Thank You!
               </h2>
               <p style={{ color: 'var(--beyond-muted)', maxWidth: '28rem', margin: '0.5rem auto', lineHeight: 1.6 }}>

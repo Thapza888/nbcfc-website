@@ -1555,7 +1555,7 @@ html.light .contact__glass-card,
   border: none;
   background: transparent;
   color: var(--text-secondary);
-  font-family: Inter, Poppins, sans-serif;
+  font-family: var(--font-body);
   font-weight: 600;
   font-size: 0.9rem;
   cursor: pointer;
@@ -1601,7 +1601,7 @@ html.light .contact__glass-card,
   padding: 0.9rem 1.5rem;
   border: none;
   border-radius: var(--radius-control);
-  font-family: Poppins, Inter, sans-serif;
+  font-family: var(--font-body);
   font-size: clamp(0.95rem, 2.5vw, 1.05rem);
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -1644,7 +1644,7 @@ html.light .contact__glass-card,
   background: transparent;
   border: none;
   border-bottom: 2px solid var(--border-color);
-  font-family: Inter, Poppins, sans-serif;
+  font-family: var(--font-body);
   font-size: 1rem;
   color: var(--text-primary);
   outline: none;
@@ -1660,7 +1660,7 @@ html.light .contact__glass-card,
   position: absolute;
   top: 1rem;
   left: 0;
-  font-family: Inter, Poppins, sans-serif;
+  font-family: var(--font-body);
   font-size: 1rem;
   color: var(--text-tertiary);
   pointer-events: none;
@@ -1696,7 +1696,7 @@ html.light .contact__glass-card,
 }
 
 .contact__checkbox-group label {
-  font-family: Inter, Poppins, sans-serif;
+  font-family: var(--font-body);
   font-size: 0.95rem;
   color: var(--text-secondary);
   cursor: pointer;
@@ -1715,7 +1715,7 @@ html.light .contact__glass-card,
      carries text or sits under it. */
   background: var(--nbcfc-primary-dim);
   color: #fff;
-  font-family: Inter, Montserrat, sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 1rem;
   border: none;
@@ -1775,7 +1775,7 @@ html.light .contact__glass-card,
 }
 
 .contact__success-card p {
-  font-family: Inter, Poppins, sans-serif;
+  font-family: var(--font-body);
   font-size: 1.05rem;
   color: var(--text-secondary);
   line-height: 1.6;
@@ -1788,7 +1788,7 @@ html.light .contact__glass-card,
   background: transparent;
   color: var(--text-primary);
   border: 2px solid var(--border-color);
-  font-family: Inter, Poppins, sans-serif;
+  font-family: var(--font-body);
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
@@ -1837,7 +1837,7 @@ html.dark .contact__modern-map-iframe,
   background: #fff;
   color: #1e293b;
   border-radius: var(--radius-control);
-  font-family: Inter, Poppins, sans-serif;
+  font-family: var(--font-body);
   font-weight: 700;
   font-size: 0.95rem;
   text-decoration: none;

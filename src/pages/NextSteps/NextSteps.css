@@ -2923,7 +2923,7 @@ html {
 }
 
 .testimonial-card__quote-mark {
-  font-family: Georgia, serif;
+  font-family: var(--font-display);
   font-size: 5rem;
   line-height: 0.6;
   color: rgba(69, 135, 135, 0.25);
@@ -3929,7 +3929,7 @@ html {
 }
 
 .testimonials-featured__mark {
-  font-family: Georgia, 'Times New Roman', serif;
+  font-family: var(--font-display);
   font-size: clamp(5rem, 12vw, 8rem);
   line-height: 0.5;
   color: rgba(69, 135, 135, 0.3);

@@ -1210,7 +1210,7 @@
   background: var(--worship-border);
   padding: 0.25rem 0.5rem;
   border-radius: 4px;
-  font-family: monospace;
+  font-family: var(--font-body);
 }
 
 /* Loading skeleton */

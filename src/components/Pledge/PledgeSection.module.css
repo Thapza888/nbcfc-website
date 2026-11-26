@@ -26,12 +26,12 @@
   margin: 0 auto;
 }
 
-/* Font is the host page's heading token, so this heading sits in the same voice
-   as the five `.building__section-title`s above it. Sentence case in the DOM,
-   uppercased in CSS — identical to the page, and screen readers still get
-   ordinary sentence casing. */
+/* `--font-display`, the same token the five `.building__section-title`s above
+   use, so this heading sits in the same voice as the host page. Sentence case
+   in the DOM, uppercased in CSS — identical to the page, and screen readers
+   still get ordinary sentence casing. */
 .heading {
-  font-family: var(--font-heading, 'Oswald', sans-serif);
+  font-family: var(--font-display);
   font-size: clamp(2rem, 4vw, 3rem);
   font-weight: 700;
   line-height: 1.15;

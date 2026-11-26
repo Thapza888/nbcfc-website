@@ -1,15 +1,6 @@
 import React from 'react';
 import { Metadata } from 'next';
-import { Outfit } from 'next/font/google';
-import { inter } from '../lib/fonts';
 import Youth from '../../pages/Youth/Youth';
-
-const outfit = Outfit({
-  subsets: ['latin'],
-  weight: ['400', '700', '800', '900'],
-  variable: '--font-outfit',
-  display: 'swap',
-});
 
 export const metadata: Metadata = {
   title: '418 Youth | NBCFC',
@@ -20,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function YouthPage() {
   return (
-    <div className={`${outfit.variable} ${inter.className}`}>
+    <div>
       <Youth />
     </div>
   );

@@ -822,7 +822,7 @@ h1.sbi__hero-title .sbi__hero-accent {
   left: 50%;
   transform: translateX(-50%);
   font-size: 5rem;
-  font-family: Georgia, serif;
+  font-family: var(--font-body);
   color: var(--sbi-accent);
   opacity: 0.35;
   line-height: 1;
@@ -1928,7 +1928,8 @@ h1.sbi__hero-title .sbi__hero-accent {
   font-size: 1rem;
   font-weight: 600;
   color: rgba(255, 255, 255, 0.95);
-  font-family: 'Monaco', 'Consolas', monospace;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
 }
 
 .sbi__banking-info {
@@ -1957,7 +1958,8 @@ h1.sbi__hero-title .sbi__hero-accent {
 }
 
 .sbi__banking-item--highlight .sbi__banking-value {
-  font-family: 'Monaco', 'Consolas', monospace;
+  font-family: var(--font-body);
+  font-variant-numeric: tabular-nums;
   font-size: 1.1rem;
   color: var(--sbi-accent);
 }

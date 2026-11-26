@@ -43,6 +43,15 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+/* Controls carry the UA's own font (Arial on macOS and Windows) unless told
+   otherwise, which is how the worship filters and two homepage buttons were
+   rendering off-brand while every other element was in Poppins. Inheriting
+   keeps a control in the voice of the surface it sits on; anything that needs
+   the display face still sets `--font-display` locally. */
+button, input, select, textarea {
+  font-family: inherit;
+}
+
 /* Global Typography */
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-montserrat), 'Montserrat', sans-serif;

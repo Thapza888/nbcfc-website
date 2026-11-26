@@ -1,4 +1,4 @@
-import { Bebas_Neue, Inter, Montserrat, Poppins } from 'next/font/google';
+import { Montserrat, Poppins } from 'next/font/google';
 
 export const montserrat = Montserrat({
   subsets: ['latin'],
@@ -14,31 +14,16 @@ export const poppins = Poppins({
   display: 'swap',
 });
 
-export const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  variable: '--font-inter',
-  display: 'swap',
-});
-
-export const bebasNeue = Bebas_Neue({
-  subsets: ['latin'],
-  weight: '400',
-  variable: '--font-bebas-neue',
-  display: 'swap',
-});
-
 /**
- * Every face here must be referenced by a component. Playfair Display was
- * loaded for one job — the homepage service-times strip under the Christmas
- * poster, standing in for the poster's unservable `WelcomeChristmas` (§10.1,
- * §11.3). With the poster retired and the strip back in Montserrat, nothing
- * references `--font-display-serif`, so the face was removed rather than left
- * as dead weight in this class. §7 don't #8 exists to stop exactly that.
+ * Two faces, and only two: Montserrat and Poppins are the NBCFC brand. A page
+ * may not introduce a third — Inter, Bebas Neue and Outfit were each loaded
+ * here for one component and each has been removed with its last consumer.
+ * The SBI landing page is the sole exception to the brand pair, and it brings
+ * its own Soccer League College webfont in `pages/SBI/SBI.css`; its secondary
+ * face is Poppins, the same body face as the rest of the site.
+ *
+ * Every face here must be referenced by a component — an unused family in this
+ * file is dead weight in the root class on every route. §7 don't #8 exists to
+ * stop exactly that.
  */
-export const rootFontClassName = [
-  montserrat.variable,
-  poppins.variable,
-  inter.variable,
-  bebasNeue.variable,
-].join(' ');
+export const rootFontClassName = [montserrat.variable, poppins.variable].join(' ');

@@ -148,7 +148,7 @@ html:has(.heartbeat-conference) {
 .heartbeat-conference__title-script {
   display: inline-block;
   color: var(--heartbeat-blue-deep);
-  font-family: 'Times New Roman', Georgia, serif;
+  font-family: var(--font-display);
   font-size: 0.62em;
   font-style: italic;
   font-weight: 600;

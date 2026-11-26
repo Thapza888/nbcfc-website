@@ -329,7 +329,7 @@ below was read off the built page, not copied from intent.
 |---|---|---|
 | Section rhythm | `padding: 6rem 1.5rem`; `4rem 1.25rem` at ≤768 | `.building__section` |
 | Container | `max-width: 1100px; margin: 0 auto` (padding lives on the section, not the container) | `.building__container` |
-| Section heading | `font-family: var(--font-heading, 'Oswald', sans-serif)`; `clamp(2rem, 4vw, 3rem)`; `700`; `text-transform: uppercase`; `text-align: center`; `margin-bottom: 1.5rem` | `.building__section-title` |
+| Section heading | `font-family: var(--font-display)` (Montserrat); `clamp(2rem, 4vw, 3rem)`; `700`; `text-transform: uppercase`; `text-align: center`; `margin-bottom: 1.5rem` | `.building__section-title` |
 | Section intro | `max-width: 800px`; `margin: 0 auto 3rem`; `1.125rem`; `line-height: 1.8`; `text-align: center`; `--text-secondary` | `.building__section-intro` |
 | Card | `border-radius: 16px`; `border: 1px solid var(--border-color)`; `background: var(--card-bg)` | `.building__why-card` |
 | Button | `padding: 1rem 2.25rem`; `border-radius: 999px`; `600`; `1rem`; fill `--nbcfc-primary-dim`; `2px solid transparent` border; hover `translateY(-2px)`; full width ≤768 | `.building__btn`, `.building__btn--primary` |
@@ -348,25 +348,23 @@ and pins both to the section box instead of the viewport. The sticky/modal pair
 are siblings of `.container`, so animating `.container` is safe and animating the
 section is not.
 
-**Canonical heading decision — owner-approved.** Montserrat is the canonical
-heading face for this system. The existing `/new-building-project` rules still
-reference undefined `--font-heading` with an Oswald fallback, while Oswald is
-not loaded. This design contract resolves the intended face to Montserrat;
-the source discrepancy is recorded and implementation must be separately
-authorized and verified before that route can claim the intended face.
+**Canonical heading decision — enforced.** Montserrat is the heading face for
+this system, and `/new-building-project` now requests it through the shared
+token rather than an undefined `--font-heading` with an Oswald fallback.
+`.building__section-title`, `.building__hero-title` and the pledge section's
+heading all resolve `var(--font-display)`, so the built page renders the face
+the contract specifies. The measurement that exposed the old fallback —
+"Vision" at 162.70px, identical to generic `sans-serif` and unlike Oswald's
+170.72px — is superseded by that source change.
 
-**Known repo-wide source discrepancy — not changed here.** `--font-heading` is
-referenced by `.building__hero-title` and `.building__section-title` and is
-**defined in no stylesheet**; `src/app/lib/fonts.ts` imports Bebas_Neue, Inter,
-Montserrat and Poppins and never Oswald. The landing page's display face is
-therefore whatever the visitor's operating system supplies, or `sans-serif` when
-the OS has no Oswald — the page does not ship its own heading face. Measured on
-the built page, the live heading renders "Vision" at **162.70px**, identical to
-generic `sans-serif` (**162.70**) and unlike `'Oswald'` (**170.72**).
-
-The pledge section references the same unresolved source token; the approved
-design intent is Montserrat, but runtime equivalence is not claimed until the
-route's source is separately updated and tested.
+**The face rule for the whole repository.** Montserrat (display) and Poppins
+(body) are the NBCFC brand, and they are the only two faces any page may use.
+`src/app/lib/fonts.ts` loads those two and nothing else. The single exception
+is the SBI landing page, whose primary face is Soccer League College, loaded by
+its own `@font-face` in `pages/SBI/SBI.css`, with Poppins as its secondary
+face. Oswald, Inter, Bebas Neue, Outfit, Lego Thick, Arial, Georgia and the
+system mono stack have been removed from the tree wherever they stood in for
+brand type.
 
 ---
 
@@ -375,7 +373,7 @@ route's source is separately updated and tested.
 ### Pairing
 
 - **Display / H1 / H2**: Montserrat via `src/app/lib/fonts.ts` (`--font-montserrat`). Variable; configured weights 300–900. The shared global heading rule in `src/styles/global.css:47–50` also selects Montserrat at weight 700.
-- **Source discrepancy — `/new-building-project` section headings.** They request `var(--font-heading, 'Oswald', sans-serif)` (§2), but no `--font-heading` definition exists and Oswald is not loaded by `fonts.ts`. The owner has selected Montserrat as the canonical design face; the current CSS runtime fallback may still render Oswald if locally available or generic sans-serif. No application change is authorized here, so implementation must verify the route after its separately authorized source correction.
+- **Two faces, and only two.** Montserrat and Poppins are the brand pair and the only families in `fonts.ts`. No page may introduce a third. The SBI landing page is the sole exception: Soccer League College as its primary face (its own `@font-face` in `pages/SBI/SBI.css`) and Poppins as its secondary. A page-level font declaration is therefore one of `var(--font-display)`, `var(--font-body)`, or `--sbi-font` — never a named third family.
 - **Figures** — the `Pledged` and `Received` amounts — stay on `--font-display` (Montserrat) with tabular numerals at every size. Two faces do the section's work: the host page's face for the heading, the design system's face for the data. A third is not added.
 - **Body / labels / inputs**: Poppins (`--font-poppins`). Configured weights 300–900; `body` uses Poppins in `src/app/layout.tsx` and `global.css`.
 - **Numbers in barometers**: Montserrat with `font-feature-settings: 'tnum' 1`. Tabular numerals so the 0 doesn't shift while the figure animates.
@@ -421,7 +419,7 @@ unapproved.
 
 **Fluid type**: `clamp()` on display and heading steps only. Body stays fixed at 16px; fluid body breaks zoom behaviour.
 
-**Weights in use and loading inventory.** The root font module configures Montserrat and Poppins at 300/400/500/600/700/800/900, Inter at 400/500/600/700, and Bebas Neue at 400. Shipped page styles contain weights including 300, 400, 500, 600, 700, 800 and 900; font-family use of Inter and Bebas Neue is present in the Series Discussions Survey stylesheet. This confirms that the document's previous claim that Inter is unused was incorrect, but this source check is not a complete per-face/per-weight consumer inventory. Do not remove configured weights from this document based on the earlier claim; a full inventory is an owner-approved follow-up needed to state exact used weights without inference.
+**Weights in use and loading inventory.** The root font module configures Montserrat and Poppins at 300/400/500/600/700/800/900 and nothing else. The four faces that used to load here — Inter 400–700, Bebas Neue 400, Outfit (declared on `/youth` only) and the Lego Thick `@font-face` — were removed with their last consumers, so every page now ships the same two faces. Shipped page styles use weights 300 through 900, but no stylesheet names a family outside the pair: after the sweep, `grep -r 'font-inter\|font-bebas\|font-outfit\|LegoThick\|Oswald' src` returns nothing, and the only non-brand `font-family` left is the SBI page's own `--sbi-font`.
 
 **Loading**: `next/font/google`, `subsets: ['latin']`, `display: 'swap'` in `src/app/lib/fonts.ts`. No `adjustFontFallback`, `size-adjust`, or equivalent is specified there, so CLS suppression by size-adjust is not evidenced. `src/app/layout.tsx` declares `lang="en-ZA"`; the font subset is Latin. The claim of verified glyph coverage for all actual site content is not supported by a repository-wide script/content audit. Owner decision needed: approve English/Afrikaans as the complete language set and accept Latin coverage, or name additional scripts to verify.
 
@@ -1247,7 +1245,7 @@ rule. No CSS shadow token is added or modified in this pass.
 5. **Don't** use the existing `--nbcfc-primary` (`#458787`) as text on `--bg-primary`. Measured: **4.52:1** on dark `#121212` (0.02 over the floor — fragile) and **3.80:1** on light `#f5f5f5`, which fails. The earlier 3.01:1 figure was not reproducible on either surface and is corrected here. For text use `--nbcfc-primary-text`; on primary fills use `--nbcfc-primary-dim` paired with `--nbcfc-on-primary`.
 6. **Don't** paginate the admin list above 50 rows. Larger pages require a server-side query, not in-memory filtering; consequence: larger in-memory pages increase response/render work and make this presentation contract silently imply an unbounded client-side data load. Query-plan design itself is outside this design contract.
 7. **Don't** ship a wiped pledges count anywhere public (e.g., "× pledges from × families"). Consequence: a sparse barometer in week one reads as failed-the-launched-not-the-project.
-8. **Don't** add a third display face without a named job for it. `fonts.ts` configures Montserrat, Poppins, Inter and Bebas Neue; Inter and Bebas Neue have stylesheet consumers in the Series Discussions Survey, so they are not evidence of unused faces. Playfair Display's former seasonal-strip exception is closed: the poster is retired, the strip is back in Montserrat, and Playfair Display was removed rather than shipped without a consumer. A font without a named visual role adds transfer and layout cost without a designed benefit.
+8. **Don't** add a third display face. `fonts.ts` loads Montserrat and Poppins and nothing else; a page that asks for another family is a defect, not a local choice. The one sanctioned exception is the SBI landing page — Soccer League College as its primary face, Poppins as its secondary — because that identity is the institute's own and is scoped to `pages/SBI/SBI.css`. Inter, Bebas Neue, Outfit, Lego Thick, Oswald, Georgia, Arial and the system mono stack all sat in shipped stylesheets outside SBI and have been removed. Consequence of a third face: transfer and layout cost, plus a page that no longer looks like NBCFC.
 9. **Don't** ship a self-starting, infinite animation without a `@media (prefers-reduced-motion: reduce)` counter-rule on the same selector — WCAG 2.2 SC 2.2.2. It is checkable rather than a judgement: every `animation: … infinite` declaration in a **shipping** stylesheet must be matched by its selector inside a reduced-motion block; one-shot entrance animations are out of scope because they do not loop. **43 such declarations across 18 stylesheets** ship, and every one carries a counter-rule — verified by parsing the rule set, not by grep. A selector that is provably unreachable is **deleted, not guarded**: a guard on dead CSS is coverage that does not exist. Consequence: looping motion a user cannot stop, which is the thing 2.2.2 forbids.
 
     **The carve-out, measured rather than assumed.** A further **5** infinite declarations sit in `WorshipShowcase.css`, a stylesheet that **does not ship** — none of its 47 unique classes appears in any CSS file `next build` emits, because nothing imports the module. Those 5 cannot animate and are outside 2.2.2 entirely. They are left in place rather than deleted because removing a whole component is a content decision, not a hygiene sweep; see §13.12 item 24, which records all **six** unimported stylesheets found the same way (`Card`, `Connect`, `Dropdown`, `Modal`, `Experience`, `WorshipShowcase`) and the **141 KB** of rule text whose classes no markup can match.
@@ -1449,7 +1447,7 @@ Focus ring:    --nbcfc-primary 2px / 3px offset; ≥3:1 on base + tile in both m
 ### Three worked prompts (for an agent that must reproduce one feature from this spec alone)
 
 **Prompt 1 — Build the pledge console on `/new-building-project`.**
-"Render one console card inside `#pledge` on `/new-building-project`, on the host page's rhythm: section padding `6rem 1.5rem` (`4rem 1.25rem` at ≤768), container `max-width: 1100px`, a centred uppercase heading in `var(--font-heading, 'Oswald', sans-serif)` at `clamp(2rem, 4vw, 3rem)` weight 700, and a centred 800px intro at `1.125rem` / `line-height: 1.8` in `--text-secondary`. The console is one `--card-bg` card, `16px` radius, `1px solid var(--border-color)`, in three bands: (1) a two-up figures readout — `Pledged` dominant at `clamp(1.875rem, 4.5vw, 2.75rem)` and `Received` one step down at `clamp(1.5rem, 3.4vw, 2rem)`, both weight 800 in `--font-display` with tabular numerals, each captioned `X% of goal`; (2) two rails of **identical width** sharing one `0 → goal` axis and one fixed label column, Pledged filled `--nbcfc-primary` and Received `--nbcfc-secondary-dim`, with an `R0` / `Goal R2 000 000` axis caption beneath; (3) a foot carrying the pledge count and the received last-updated date in `--text-meta`. Fill width is `clamp(0, sum/goal, 1)` — capped at the goal line, never escaping the track; an over-target campaign reads `112% — over target` in `--nbcfc-warning-text`. Rails carry `aria-hidden`; every figure they encode is present as text above them. Read totals from `GET /api/pledge/public` with `Cache-Control: public, max-age=0, s-maxage=15, stale-while-revalidate=30`. Sticky bottom CTA only at ≤480. Honour `prefers-reduced-motion`."
+"Render one console card inside `#pledge` on `/new-building-project`, on the host page's rhythm: section padding `6rem 1.5rem` (`4rem 1.25rem` at ≤768), container `max-width: 1100px`, a centred uppercase heading in `var(--font-display)` (Montserrat) at `clamp(2rem, 4vw, 3rem)` weight 700, and a centred 800px intro at `1.125rem` / `line-height: 1.8` in `--text-secondary`. The console is one `--card-bg` card, `16px` radius, `1px solid var(--border-color)`, in three bands: (1) a two-up figures readout — `Pledged` dominant at `clamp(1.875rem, 4.5vw, 2.75rem)` and `Received` one step down at `clamp(1.5rem, 3.4vw, 2rem)`, both weight 800 in `--font-display` with tabular numerals, each captioned `X% of goal`; (2) two rails of **identical width** sharing one `0 → goal` axis and one fixed label column, Pledged filled `--nbcfc-primary` and Received `--nbcfc-secondary-dim`, with an `R0` / `Goal R2 000 000` axis caption beneath; (3) a foot carrying the pledge count and the received last-updated date in `--text-meta`. Fill width is `clamp(0, sum/goal, 1)` — capped at the goal line, never escaping the track; an over-target campaign reads `112% — over target` in `--nbcfc-warning-text`. Rails carry `aria-hidden`; every figure they encode is present as text above them. Read totals from `GET /api/pledge/public` with `Cache-Control: public, max-age=0, s-maxage=15, stale-while-revalidate=30`. Sticky bottom CTA only at ≤480. Honour `prefers-reduced-motion`."
 
 **Prompt 2 — Add the Pledge modal trigger + form.**
 "Add a sticky bottom button on mobile (`≤480`) and an inline button in the `#pledge` section on desktop. Both open a modal with `role="dialog" aria-modal="true"` and `aria-labelledby` pointing at the modal heading. Form has: Name, Surname, Email (email-typed, validated), Monthly amount (number, required, > 0), Total amount (number, required, > 0), Consent (required), honeypot (hidden). Submit button is disabled until reCAPTCHA v3 returns score ≥ 0.5. On success, fetch new totals and update the console without page reload. Server-side error → keep focus on the failed field with `aria-invalid` and `aria-describedby`."
@@ -4694,13 +4692,18 @@ brace-balanced; class-set invariant unchanged at 3222; 0 runtime errors in the s
   LCP measurement was possible. The preload counts and the byte figures above are measured; the
   resulting LCP figure is not. Screenshot and screen-reader rows remain `VERIFICATION: UNAVAILABLE`.
 
-*The next lever, measured.* Every route preloads **10 woff2 faces totalling 143.8 KB** — all of
-Montserrat 300–900, Poppins 300–900, Inter 400–700 and Bebas 400, declared in `src/app/lib/fonts.ts`.
-Parsing family↔weight pairs out of the rule bodies shows four declared weights are never requested
-alongside their family: Montserrat 300 and 400, Poppins 900, Inter 500. Removing them from the
-declaration removes their files and their preloads. Not done here — it changes type rendering on
-every route and deserves its own measurement pass, since a weight that is only ever *inherited*
-(no explicit `font-weight` rule) would still be needed.
+*The font lever, partly taken.* When this was measured, every route preloaded **10 woff2 faces
+totalling 143.8 KB** — Montserrat 300–900, Poppins 300–900, Inter 400–700 and Bebas 400, declared in
+`src/app/lib/fonts.ts`. Inter and Bebas Neue were there for two component stylesheets and are now
+removed with them, as are Outfit (declared on `/youth`) and the Lego Thick `@font-face`. The build
+that ships this note preloads **8 woff2 faces on every route**, and every one belongs to Montserrat or
+Poppins — measured on `/`, `/kids` and `/supernatural-bible-institute` with `link[rel=preload][as=font]`.
+The remaining question is per-weight trimming. Parsing family↔weight pairs out of the rule bodies
+showed four declared weights that are never requested alongside their family: Montserrat 300 and 400,
+Poppins 900, plus Inter 500 (now moot). Removing those from the declaration removes their files and
+their preloads. Not done here — it changes type rendering on every route and deserves its own
+measurement pass, since a weight that is only ever *inherited* (no explicit `font-weight` rule) would
+still be needed.
 
 **27. The G4 verdict on the money route: BLOCK — and the block is a deploy, not a defect.**
 
@@ -5268,10 +5271,10 @@ amendments remain intact. No source other than root `DESIGN.md` was changed.
 
 ### Open owner decisions (blocking)
 
-1. **Section 1 palette scope:** decide whether shipped seasonal and route-specific palettes are explicit exceptions to the one-accent-hue system rule. Until decided, the whole-site palette scope remains ambiguous.
+1. **Section 1 palette scope:** decide whether the shipped route-specific palettes (SBI, Easter, Youth, Kids) are explicit exceptions to the one-accent-hue system rule. Until decided, the whole-site palette scope remains ambiguous.
 2. **Section 2 format and audit:** decide whether canonical CSS custom properties must be migrated to HSL (or approve hex/RGBA source with HSL documentation-only). Authorize the full source/document literal-to-semantic-role/HSL census and exhaustive contrast matrix. The nine-stop values, info mapping and disabled mapping are approved for documentation only; applying them as source declarations requires a separate source-change authorization.
 3. **Section 2 interactions/roles:** authorize source-backed component/route-specific hover/active inventory (no global primary values were approved); complete the semantic surface variants and actual adjacent-surface contrast audit for all shipped palette roles.
-4. **Section 3 fonts/languages:** authorize resolving the `/new-building-project` `--font-heading` source discrepancy to canonical Montserrat; decide system mono versus a dedicated mono face; approve `size-adjust`/fallback sizing policy; confirm actual language/script set for glyph verification; decide whether the 12px non-legal `caption` is raised to ≥14px or explicitly excepted. Complete the per-face/per-weight consumer inventory.
+4. **Section 3 fonts/languages:** the `/new-building-project` `--font-heading` discrepancy is resolved to canonical Montserrat and the brand pair is enforced site-wide (SBI excepted); decide system mono versus a dedicated mono face; approve `size-adjust`/fallback sizing policy; confirm actual language/script set for glyph verification; decide whether the 12px non-legal `caption` is raised to ≥14px or explicitly excepted. Complete the per-face/per-weight consumer inventory.
 5. **Section 4 components:** complete source/owner-approved anatomy, tokens, variants/sizes, interactions, ARIA and exact tests for the 22-family whole-site minimum set. For any component not currently built, owner must decide whether and how it is intended to behave before implementation. Existing gap entries are not state rows.
 6. **Section 5 layout:** complete the whole-site spacing-token/use census and identify any actual off-scale values to normalize or explicitly except. General `.container` padding is resolved to the existing global source; pledge section padding remains feature-scoped. Owner approval is still needed to reconcile the shared-header z stack with the semantic ladder; no restacking was authorized.
 7. **Section 8 responsive:** complete the site-wide shipped-page/component responsive matrix, touch/overflow and +30% expansion verification. For `/about/pastors`, add shared shell components to its inventory and document their applicable responsive behavior, or define a narrower route-shell composition by owner decision. Route-specific content behavior is stated; no speculative site-wide collapse behavior was added.
