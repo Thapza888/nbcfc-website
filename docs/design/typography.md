@@ -14,10 +14,14 @@ NBCFC has two faces:
 `src/app/lib/fonts.ts` loads those two and nothing else. A page may not
 introduce a third family.
 
-The **only** exception is the Supernatural Bible Institute landing page:
-Soccer League College is its primary/display face (loaded by its own
-`@font-face` in `pages/SBI/SBI.css`), and Poppins is its secondary/body face.
-`--sbi-font` exists for that page alone.
+There are two exceptions, both owner-directed and both scoped to one route:
+
+- **`/supernatural-bible-institute`** — Soccer League College is the
+  primary/display face (its own `@font-face` in `pages/SBI/SBI.css`) and Poppins
+  is the secondary/body face. `--sbi-font` exists for that page alone.
+- **`/kids`** — Lego Thick is the display face for the hero title and the
+  scripture reference (its own `@font-face` in `pages/Kids/Kids.css`), with
+  Montserrat and Poppins doing the rest of the page.
 
 ## What was wrong
 
@@ -34,8 +38,6 @@ The same sweep found more of the same, outside SBI:
   (2), `nbcfc.scss` (10, on the contact form), and `fonts.ts`.
 - Bebas Neue — `PromoConference.css` (6) and `SeriesDiscussionsSurvey.css` (3).
 - Outfit — `Youth.css` (6), loaded by `next/font` in `app/youth/page.tsx`.
-- Lego Thick — a `@font-face` in `Kids.css` behind the kids hero title and the
-  scripture reference, plus `public/fonts/Legothick.ttf`.
 - Georgia / Times New Roman — decorative quote marks on `/next-steps`, the
   italic word "Conference" on `/heartbeat-conference-promo`, and a quote glyph
   on `/sbi`.
@@ -52,7 +54,7 @@ The same sweep found more of the same, outside SBI:
 | `PromoConference.css`, `SeriesDiscussionsSurvey.css` | Inter | `var(--font-body)` |
 | same two files | Bebas Neue, weight 400 | `var(--font-display)`, weight 800 |
 | `Youth.css` + `app/youth/page.tsx` | Outfit (next/font) | `var(--font-display)` |
-| `Kids.css`, `KidsScriptureSplit.css` | Lego Thick `@font-face` | `var(--font-display)` |
+| `Kids.css`, `KidsScriptureSplit.css` | — (Lego Thick is kept, see above) | — |
 | `NextSteps.css`, `HeartbeatConferencePromo.css` | Georgia / Times | `var(--font-display)` |
 | `ExperienceSurveyModal.css` | Arial | `var(--font-body)` |
 | `SBI.css` | Georgia, Monaco | `var(--font-body)` + `tabular-nums` |
@@ -68,13 +70,15 @@ surface they sit on; anything that wants the display face still sets
 `fonts.ts` now loads Montserrat and Poppins only, and `rootFontClassName` is
 those two variables.
 
-## One adjustment the face swap required
+## The Kids page keeps its face
 
-`.kids-hero-title` carried `text-shadow: 0 8px 0 rgba(0,0,0,0.15)` — an
-extrusion tuned to Lego Thick's blocky strokes. On Montserrat that offset
-printed the title a second time, visibly. It is now
-`0 3px 0 rgba(0,0,0,0.18), 0 12px 26px rgba(0,0,0,0.28)`, which keeps the
-weight on the red field without the ghost.
+The first pass of this sweep moved the kids hero title to Montserrat, and that
+exposed why the rule should not apply there: the title carried
+`text-shadow: 0 8px 0 rgba(0,0,0,0.15)`, an extrusion tuned to Lego Thick's
+blocky strokes. On Montserrat the same offset printed the word a second time.
+The face and its shadow are back exactly as they were — Lego Thick,
+`0 8px 0` + `0 16px 24px`, `letter-spacing: 1px` — and the file
+`public/fonts/Legothick.ttf` is restored.
 
 ## Verified
 
@@ -90,7 +94,9 @@ weight on the red field without the ghost.
   screenshots at 375 and 1280.
 - **Font transfer.** 8 `woff2` preloads on `/`, `/kids` and
   `/supernatural-bible-institute`, all Montserrat or Poppins. Inter, Bebas
-  Neue, Outfit and Lego Thick are gone from the build.
+  Neue and Outfit are gone from the build. Lego Thick ships as
+  `Legothick.ttf` and is fetched by the Kids stylesheet on `/kids` only; Soccer
+  League College likewise on the SBI route.
 - **axe.** `/promo`, `/new-building-project` and
   `/supernatural-bible-institute` are clean at 375 and 1280 in both themes.
   `/kids`, `/youth`, `/heartbeat-conference-promo`, `/worship` and `/contact`
@@ -113,3 +119,4 @@ weight on the red field without the ghost.
   pass.
 - `/sbi`'s decorative quote glyph is now Poppins at 5rem. It was Georgia. It
   reads as a quote mark, not as serif typography.
+- `Legothick.ttf` stays in `public/fonts`, referenced only by `Kids.css`.

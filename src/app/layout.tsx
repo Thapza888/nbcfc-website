@@ -38,13 +38,14 @@ export default function RootLayout({
       <head>
         {/* No font preloads here, deliberately.
             Montserrat and Poppins arrive through `next/font` on <html>, which
-            self-preloads. The only other face in the tree is Soccer League
-            College (+ italic), and it belongs to one route: the Supernatural
-            Bible Institute page. Preloading it in the root layout would put that
-            fetch on the critical path of every route, including the ones that
-            never paint it — which is exactly what happened before, with Chrome
-            logging "preloaded but not used" on `/`. The SBI stylesheet still
-            fetches the face, and only where it is actually painted. */}
+            self-preloads. The only other faces in the tree are Soccer League
+            College (+ italic) on the Supernatural Bible Institute page and
+            Lego Thick on the Kids page. Preloading either in the root layout
+            would put that fetch on the critical path of every route, including
+            the ones that never paint them — which is exactly what happened
+            before, with Chrome logging "preloaded but not used" on `/`. Each
+            page's own stylesheet fetches its face, and only where it is
+            actually painted. */}
         <script dangerouslySetInnerHTML={{ __html: themeInitScript }} />
         <Script
           id="mcpa-analytics"

@@ -358,11 +358,17 @@ the contract specifies. The measurement that exposed the old fallback —
 170.72px — is superseded by that source change.
 
 **The face rule for the whole repository.** Montserrat (display) and Poppins
-(body) are the NBCFC brand, and they are the only two faces any page may use.
-`src/app/lib/fonts.ts` loads those two and nothing else. The single exception
-is the SBI landing page, whose primary face is Soccer League College, loaded by
-its own `@font-face` in `pages/SBI/SBI.css`, with Poppins as its secondary
-face. Oswald, Inter, Bebas Neue, Outfit, Lego Thick, Arial, Georgia and the
+(body) are the NBCFC brand, and they are the only two faces `fonts.ts` loads.
+Two pages carry a third face, each through its own `@font-face` and each scoped
+to that page alone:
+
+- **`/supernatural-bible-institute`** — Soccer League College as its primary
+  face, Poppins as its secondary (`--sbi-font` in `pages/SBI/SBI.css`).
+- **`/kids`** — Lego Thick as its display face, on the hero title and the
+  scripture reference (`pages/Kids/Kids.css`), with Montserrat and Poppins doing
+  the rest of the page.
+
+Oswald, Inter, Bebas Neue, Outfit, Arial, Georgia, Times New Roman and the
 system mono stack have been removed from the tree wherever they stood in for
 brand type.
 
@@ -373,7 +379,7 @@ brand type.
 ### Pairing
 
 - **Display / H1 / H2**: Montserrat via `src/app/lib/fonts.ts` (`--font-montserrat`). Variable; configured weights 300–900. The shared global heading rule in `src/styles/global.css:47–50` also selects Montserrat at weight 700.
-- **Two faces, and only two.** Montserrat and Poppins are the brand pair and the only families in `fonts.ts`. No page may introduce a third. The SBI landing page is the sole exception: Soccer League College as its primary face (its own `@font-face` in `pages/SBI/SBI.css`) and Poppins as its secondary. A page-level font declaration is therefore one of `var(--font-display)`, `var(--font-body)`, or `--sbi-font` — never a named third family.
+- **Two faces, and two sanctioned thirds.** Montserrat and Poppins are the brand pair and the only families in `fonts.ts`. No page may introduce a third family of its own. There are exactly two exceptions, both owner-directed and both scoped to one route: `/supernatural-bible-institute` uses Soccer League College as its primary face (its own `@font-face` in `pages/SBI/SBI.css`) with Poppins as its secondary, and `/kids` uses Lego Thick as its display face (its own `@font-face` in `pages/Kids/Kids.css`) with Montserrat and Poppins around it. Away from those two pages, a font declaration is `var(--font-display)` or `var(--font-body)` — never a named third family.
 - **Figures** — the `Pledged` and `Received` amounts — stay on `--font-display` (Montserrat) with tabular numerals at every size. Two faces do the section's work: the host page's face for the heading, the design system's face for the data. A third is not added.
 - **Body / labels / inputs**: Poppins (`--font-poppins`). Configured weights 300–900; `body` uses Poppins in `src/app/layout.tsx` and `global.css`.
 - **Numbers in barometers**: Montserrat with `font-feature-settings: 'tnum' 1`. Tabular numerals so the 0 doesn't shift while the figure animates.
@@ -419,7 +425,7 @@ unapproved.
 
 **Fluid type**: `clamp()` on display and heading steps only. Body stays fixed at 16px; fluid body breaks zoom behaviour.
 
-**Weights in use and loading inventory.** The root font module configures Montserrat and Poppins at 300/400/500/600/700/800/900 and nothing else. The four faces that used to load here — Inter 400–700, Bebas Neue 400, Outfit (declared on `/youth` only) and the Lego Thick `@font-face` — were removed with their last consumers, so every page now ships the same two faces. Shipped page styles use weights 300 through 900, but no stylesheet names a family outside the pair: after the sweep, `grep -r 'font-inter\|font-bebas\|font-outfit\|LegoThick\|Oswald' src` returns nothing, and the only non-brand `font-family` left is the SBI page's own `--sbi-font`.
+**Weights in use and loading inventory.** The root font module configures Montserrat and Poppins at 300/400/500/600/700/800/900 and nothing else. Three faces that used to load there — Inter 400–700, Bebas Neue 400 and Outfit (declared on `/youth` only) — were removed with their last consumers. Shipped page styles use weights 300 through 900, and no stylesheet names a family outside the pair except the two page-scoped ones: the SBI page's `--sbi-font` (Soccer League College) and the Kids page's `'LegoThick'`. `grep -r 'font-inter\|font-bebas\|font-outfit\|Oswald' src` returns nothing.
 
 **Loading**: `next/font/google`, `subsets: ['latin']`, `display: 'swap'` in `src/app/lib/fonts.ts`. No `adjustFontFallback`, `size-adjust`, or equivalent is specified there, so CLS suppression by size-adjust is not evidenced. `src/app/layout.tsx` declares `lang="en-ZA"`; the font subset is Latin. The claim of verified glyph coverage for all actual site content is not supported by a repository-wide script/content audit. Owner decision needed: approve English/Afrikaans as the complete language set and accept Latin coverage, or name additional scripts to verify.
 
@@ -1245,7 +1251,7 @@ rule. No CSS shadow token is added or modified in this pass.
 5. **Don't** use the existing `--nbcfc-primary` (`#458787`) as text on `--bg-primary`. Measured: **4.52:1** on dark `#121212` (0.02 over the floor — fragile) and **3.80:1** on light `#f5f5f5`, which fails. The earlier 3.01:1 figure was not reproducible on either surface and is corrected here. For text use `--nbcfc-primary-text`; on primary fills use `--nbcfc-primary-dim` paired with `--nbcfc-on-primary`.
 6. **Don't** paginate the admin list above 50 rows. Larger pages require a server-side query, not in-memory filtering; consequence: larger in-memory pages increase response/render work and make this presentation contract silently imply an unbounded client-side data load. Query-plan design itself is outside this design contract.
 7. **Don't** ship a wiped pledges count anywhere public (e.g., "× pledges from × families"). Consequence: a sparse barometer in week one reads as failed-the-launched-not-the-project.
-8. **Don't** add a third display face. `fonts.ts` loads Montserrat and Poppins and nothing else; a page that asks for another family is a defect, not a local choice. The one sanctioned exception is the SBI landing page — Soccer League College as its primary face, Poppins as its secondary — because that identity is the institute's own and is scoped to `pages/SBI/SBI.css`. Inter, Bebas Neue, Outfit, Lego Thick, Oswald, Georgia, Arial and the system mono stack all sat in shipped stylesheets outside SBI and have been removed. Consequence of a third face: transfer and layout cost, plus a page that no longer looks like NBCFC.
+8. **Don't** add a third display face. `fonts.ts` loads Montserrat and Poppins and nothing else; a page that asks for another family is a defect, not a local choice. Two exceptions are sanctioned, each scoped to its own route: the SBI landing page (Soccer League College primary, Poppins secondary, `pages/SBI/SBI.css`) and the Kids page (Lego Thick as its display face, `pages/Kids/Kids.css`). Inter, Bebas Neue, Outfit, Oswald, Georgia, Arial and the system mono stack all sat in shipped stylesheets outside those two pages and have been removed. Consequence of a third face: transfer and layout cost, plus a page that no longer looks like NBCFC.
 9. **Don't** ship a self-starting, infinite animation without a `@media (prefers-reduced-motion: reduce)` counter-rule on the same selector — WCAG 2.2 SC 2.2.2. It is checkable rather than a judgement: every `animation: … infinite` declaration in a **shipping** stylesheet must be matched by its selector inside a reduced-motion block; one-shot entrance animations are out of scope because they do not loop. **43 such declarations across 18 stylesheets** ship, and every one carries a counter-rule — verified by parsing the rule set, not by grep. A selector that is provably unreachable is **deleted, not guarded**: a guard on dead CSS is coverage that does not exist. Consequence: looping motion a user cannot stop, which is the thing 2.2.2 forbids.
 
     **The carve-out, measured rather than assumed.** A further **5** infinite declarations sit in `WorshipShowcase.css`, a stylesheet that **does not ship** — none of its 47 unique classes appears in any CSS file `next build` emits, because nothing imports the module. Those 5 cannot animate and are outside 2.2.2 entirely. They are left in place rather than deleted because removing a whole component is a content decision, not a hygiene sweep; see §13.12 item 24, which records all **six** unimported stylesheets found the same way (`Card`, `Connect`, `Dropdown`, `Modal`, `Experience`, `WorshipShowcase`) and the **141 KB** of rule text whose classes no markup can match.
@@ -4695,9 +4701,11 @@ brace-balanced; class-set invariant unchanged at 3222; 0 runtime errors in the s
 *The font lever, partly taken.* When this was measured, every route preloaded **10 woff2 faces
 totalling 143.8 KB** — Montserrat 300–900, Poppins 300–900, Inter 400–700 and Bebas 400, declared in
 `src/app/lib/fonts.ts`. Inter and Bebas Neue were there for two component stylesheets and are now
-removed with them, as are Outfit (declared on `/youth`) and the Lego Thick `@font-face`. The build
-that ships this note preloads **8 woff2 faces on every route**, and every one belongs to Montserrat or
-Poppins — measured on `/`, `/kids` and `/supernatural-bible-institute` with `link[rel=preload][as=font]`.
+removed with them, as was Outfit (declared on `/youth`). The build that ships this note preloads
+**8 woff2 faces on every route**, all Montserrat or Poppins — measured on `/`, `/kids` and
+`/supernatural-bible-institute` with `link[rel=preload][as=font]`. The two page-scoped faces are not
+preloaded in the root layout: Soccer League College is fetched by the SBI stylesheet and Lego Thick by
+the Kids stylesheet, on those routes only.
 The remaining question is per-weight trimming. Parsing family↔weight pairs out of the rule bodies
 showed four declared weights that are never requested alongside their family: Montserrat 300 and 400,
 Poppins 900, plus Inter 500 (now moot). Removing those from the declaration removes their files and
@@ -5274,7 +5282,7 @@ amendments remain intact. No source other than root `DESIGN.md` was changed.
 1. **Section 1 palette scope:** decide whether the shipped route-specific palettes (SBI, Easter, Youth, Kids) are explicit exceptions to the one-accent-hue system rule. Until decided, the whole-site palette scope remains ambiguous.
 2. **Section 2 format and audit:** decide whether canonical CSS custom properties must be migrated to HSL (or approve hex/RGBA source with HSL documentation-only). Authorize the full source/document literal-to-semantic-role/HSL census and exhaustive contrast matrix. The nine-stop values, info mapping and disabled mapping are approved for documentation only; applying them as source declarations requires a separate source-change authorization.
 3. **Section 2 interactions/roles:** authorize source-backed component/route-specific hover/active inventory (no global primary values were approved); complete the semantic surface variants and actual adjacent-surface contrast audit for all shipped palette roles.
-4. **Section 3 fonts/languages:** the `/new-building-project` `--font-heading` discrepancy is resolved to canonical Montserrat and the brand pair is enforced site-wide (SBI excepted); decide system mono versus a dedicated mono face; approve `size-adjust`/fallback sizing policy; confirm actual language/script set for glyph verification; decide whether the 12px non-legal `caption` is raised to ≥14px or explicitly excepted. Complete the per-face/per-weight consumer inventory.
+4. **Section 3 fonts/languages:** the `/new-building-project` `--font-heading` discrepancy is resolved to canonical Montserrat and the brand pair is enforced site-wide (SBI and Kids excepted, as documented in §2); decide system mono versus a dedicated mono face; approve `size-adjust`/fallback sizing policy; confirm actual language/script set for glyph verification; decide whether the 12px non-legal `caption` is raised to ≥14px or explicitly excepted. Complete the per-face/per-weight consumer inventory.
 5. **Section 4 components:** complete source/owner-approved anatomy, tokens, variants/sizes, interactions, ARIA and exact tests for the 22-family whole-site minimum set. For any component not currently built, owner must decide whether and how it is intended to behave before implementation. Existing gap entries are not state rows.
 6. **Section 5 layout:** complete the whole-site spacing-token/use census and identify any actual off-scale values to normalize or explicitly except. General `.container` padding is resolved to the existing global source; pledge section padding remains feature-scoped. Owner approval is still needed to reconcile the shared-header z stack with the semantic ladder; no restacking was authorized.
 7. **Section 8 responsive:** complete the site-wide shipped-page/component responsive matrix, touch/overflow and +30% expansion verification. For `/about/pastors`, add shared shell components to its inventory and document their applicable responsive behavior, or define a narrower route-shell composition by owner decision. Route-specific content behavior is stated; no speculative site-wide collapse behavior was added.

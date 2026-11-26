@@ -16,11 +16,12 @@ export const poppins = Poppins({
 
 /**
  * Two faces, and only two: Montserrat and Poppins are the NBCFC brand. A page
- * may not introduce a third — Inter, Bebas Neue and Outfit were each loaded
- * here for one component and each has been removed with its last consumer.
- * The SBI landing page is the sole exception to the brand pair, and it brings
- * its own Soccer League College webfont in `pages/SBI/SBI.css`; its secondary
- * face is Poppins, the same body face as the rest of the site.
+ * may not introduce a third family of its own — Inter, Bebas Neue and Outfit
+ * were each loaded here for one component and each has been removed with its
+ * last consumer. Two routes carry a third face, each through its own
+ * `@font-face` and never through this module: `/supernatural-bible-institute`
+ * (Soccer League College primary, Poppins secondary, `pages/SBI/SBI.css`) and
+ * `/kids` (Lego Thick display, `pages/Kids/Kids.css`).
  *
  * Every face here must be referenced by a component — an unused family in this
  * file is dead weight in the root class on every route. §7 don't #8 exists to
