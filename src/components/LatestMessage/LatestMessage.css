@@ -1,82 +1,66 @@
-/* LatestMessage.css — the latest sermon, set as a dated edition.
-   The poster already names the sermon and the preacher in its own artwork, so
-   the panel does not repeat them on desktop. What the poster cannot say is
-   when, so the date is the largest thing in the panel. */
+/* LatestMessage.css — the latest sermon, set as a dated print.
+
+   There is no card here. A rounded surface holding a poster on the left and a
+   dark panel of buttons on the right is the composition every template reaches
+   for, and it is the reason this block read as furniture. The poster is a print
+   on the page, the date is the label beside it, and the only rules are the ones
+   a page of type would have. */
 
 .latest-message {
   position: relative;
-  padding: clamp(2.5rem, 6vw, 4.5rem) 0 clamp(2.5rem, 5vw, 4rem);
-  background: var(--bg-primary, #ffffff);
+  padding: clamp(3rem, 6.5vw, 5.5rem) 0 clamp(3rem, 6vw, 5rem);
+  background: var(--bg-primary);
   scroll-margin-top: 90px;
-  overflow: hidden;
-}
-
-.latest-message::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 8% 15%, rgba(69, 135, 134, 0.1) 0%, transparent 42%),
-    radial-gradient(circle at 92% 85%, rgba(93, 156, 126, 0.08) 0%, transparent 42%),
-    linear-gradient(120deg, transparent 0%, rgba(69, 135, 134, 0.03) 50%, transparent 100%);
-  pointer-events: none;
-  z-index: 0;
 }
 
 .latest-message__container {
-  position: relative;
-  z-index: 1;
   width: min(1240px, calc(100% - 2rem));
   margin: 0 auto;
 }
 
-/* ── CARD ── */
 .latest-sermon-card {
-  position: relative;
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-  align-items: stretch;
-  border-radius: var(--radius-card);
-  overflow: hidden;
-  background: #0d1117;
-  box-shadow:
-    0 40px 100px rgba(15, 23, 42, 0.18),
-    0 0 0 1px rgba(69, 135, 134, 0.14);
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
 }
 
-/* Media — full-bleed, edge-to-edge within the card */
-.latest-sermon-card__media-wrap {
+/* ── THE POSTER ──
+   A print, not a player. No shadow, no rounded frame, no overlay, no play
+   disc: the whole image is the link and the line beside it names the action.
+   The keyline is what holds a pale photograph against a pale page. */
+.latest-sermon-card__poster {
   position: relative;
-  /* width MUST be declared. With an aspect-ratio and no width, the browser can
-     derive the width from the ratio and the stretched row height — which made
-     this column wider than its grid track at large sizes, so the video slid
-     under the content panel. */
   width: 100%;
   min-width: 0;
-  overflow: hidden;
-  /* 16:9 is the shape of the YouTube thumbnail. When the panel beside it is
-     shorter than this, the frame is a true 16:9 and the whole thumbnail shows.
-     When the panel is taller, the row grows and the thumbnail is centre-cropped
-     top and bottom of the frame — which is why the image uses object-fit: cover
-     with a centred position. */
   aspect-ratio: 16 / 9;
 }
 
 .latest-sermon-card__media {
-  /* Square, not rounded. The card already clips at its own radius; giving the
-     media its own 16px radius rounded the corners that sit against the panel,
-     leaving a dark wedge between the poster and the copy. */
-  border-radius: 0;
-  position: relative;
+  position: absolute;
+  inset: 0;
   display: block;
-  min-width: 0;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
   overflow: hidden;
+  border: 1px solid transparent;
+  background: #000;
   text-decoration: none;
   color: inherit;
-  background: #000;
+  transition: border-color 0.18s ease;
+}
+
+/* In light the poster is cream on a pale page, so it needs a printed keyline to
+   hold its edge. In dark it sits on near-black and holds itself; the keyline
+   appears only on hover, as the state. */
+.light .latest-sermon-card__media {
+  border-color: rgba(0, 0, 0, 0.16);
+}
+
+.latest-sermon-card__media:hover {
+  border-color: var(--border-hover);
+}
+
+.latest-sermon-card__media:focus-visible {
+  outline: 2px solid var(--nbcfc-primary-text);
+  outline-offset: 3px;
 }
 
 .latest-sermon-card__media-img {
@@ -84,115 +68,45 @@
   object-position: center center;
 }
 
-.latest-sermon-card__media-overlay {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background:
-    radial-gradient(ellipse 60% 50% at 50% 50%, rgba(139, 184, 184, 0.1) 0%, transparent 62%),
-    /* A light ease into the panel at the far right only. */
-    linear-gradient(90deg, transparent 72%, rgba(16, 32, 31, 0.38) 100%),
-    linear-gradient(180deg, rgba(13, 17, 23, 0.05) 0%, rgba(13, 17, 23, 0.25) 100%);
-}
-
-/* Broadcast play mark — one solid disc, no pulsing rings.
-   The rings reached 10px beyond the disc while the disc sat ~21px inside the
-   poster's right edge, so the outer ring was sliced flat against the card edge
-   at every width where the layout splits. Two circles clipped by a straight
-   line read as a bug, not as motion. The whole poster is already a link, so one
-   quiet mark does the job. */
-.latest-sermon-card__play {
-  position: absolute;
-  right: clamp(0.9rem, 2vw, 1.25rem);
-  bottom: clamp(0.9rem, 2vw, 1.25rem);
-  top: auto;
-  left: auto;
-  width: 56px;
-  height: 56px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.96);
-  border: none;
-  display: grid;
-  place-items: center;
-  box-shadow: 0 10px 26px rgba(10, 15, 30, 0.32);
-  pointer-events: none;
-  z-index: 3;
-}
-
-.latest-sermon-card__play-icon {
-  /* Sits inside .latest-sermon-card__play, a fixed rgba(255,255,255,0.96) disc
-     in both themes. --nbcfc-primary-text flips to the light #6fb0b0 in dark mode
-     and lands on that disc at 1.96:1, so this takes the non-themed token
-     (5.03:1 on the disc). */
-  color: var(--on-light-accent);
-  font-size: 1.2rem;
-  transform: translateX(2px);
-}
-
-/* ── CONTENT PANEL ──
-   No divider between the poster and the panel: the two are one object, and a
-   1px rule on the seam made them read as two boxes fighting for the same card. */
+/* ── THE LABEL ── */
 .latest-sermon-card__content {
-  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: center;
-  align-items: stretch;
+  gap: 0.9rem;
   min-width: 0;
-  padding: clamp(2.25rem, 4.5vw, 3.5rem);
-  /* A solid surface, not a translucent one. The video sits in the column
-     beside this panel and its own title graphics are large; a see-through
-     background let them read through the copy. This is a deep brand teal so
-     the panel reads as an NBCFC surface rather than plain black. */
-  background: #10201f;
-  text-align: left;
-  overflow: hidden;
+  padding-top: clamp(1.35rem, 4vw, 1.6rem);
 }
 
-/* One column on a phone. A grid from 641px so the date can stand beside the
-   copy; a single column again from 1025px, where the split panel is too narrow
-   for two. */
-.latest-sermon-card__body {
+/* The date is the only type this block sets, so it does the work: a numeral at
+   display size with the month set small and wide under it. */
+.latest-sermon-card__date {
   display: flex;
-  flex-direction: column;
-  gap: clamp(1rem, 2.2vw, 1.5rem);
-  min-width: 0;
-}
-
-/* ── THE DATE ──
-   Shown from 641px up. On a phone the meta line still carries it. */
-.latest-sermon-card__rail {
-  display: none;
-}
-
-.latest-sermon-card__rail-date {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.1rem 0.7rem;
   line-height: 1;
 }
 
-.latest-sermon-card__rail-day {
+.latest-sermon-card__day {
   font-family: 'Montserrat', system-ui, sans-serif;
-  font-size: clamp(2.9rem, 4.4vw, 3.75rem);
+  font-size: clamp(3.25rem, 12vw, 3.75rem);
   font-weight: 800;
   line-height: 0.82;
-  letter-spacing: -0.04em;
+  letter-spacing: -0.045em;
   font-variant-numeric: tabular-nums;
-  color: #6fd1cb;
+  color: var(--text-primary);
 }
 
-.latest-sermon-card__rail-month {
-  margin-top: 0.5rem;
+.latest-sermon-card__month {
   font-family: 'Montserrat', system-ui, sans-serif;
   font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.24em;
-  color: rgba(111, 209, 203, 0.85);
+  letter-spacing: 0.32em;
+  color: var(--nbcfc-primary-text);
 }
 
 /* The numeral and month are decorative; this is what a screen reader hears. */
-.latest-sermon-card__rail-full {
+.latest-sermon-card__date-text {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -204,347 +118,147 @@
   white-space: nowrap;
 }
 
-/* ── META ── */
-.latest-sermon-card__meta {
-  display: block;
-  margin-bottom: 0.125rem;
-  font-family: 'Montserrat', system-ui, sans-serif;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  line-height: 1.5;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: #6fd1cb;
-}
-
-.latest-sermon-card__sep {
-  color: rgba(111, 209, 203, 0.55);
-}
-
-.latest-sermon-card__date {
-  white-space: nowrap;
-}
-
+/* Phone: the poster is 300–360px wide, which prints the sermon name at about
+   26px and the preacher's name at about 9px — legible and unreadable. So on
+   phones the name of the sermon is set here as text, where it can be read,
+   and the description carries the week's line.
+   From 641 the poster is large enough to carry the name itself, so this text
+   stops being painted and stays only in the accessibility tree, holding the
+   section's heading. */
 .latest-sermon-card__title {
   margin: 0;
-  color: #f8fafc;
   font-family: 'Montserrat', system-ui, sans-serif;
-  max-width: none;
-  font-size: clamp(1.55rem, 3vw, 2.3rem);
+  font-size: clamp(1.5rem, 7vw, 1.85rem);
   font-weight: 800;
   line-height: 1.15;
   letter-spacing: -0.025em;
+  color: var(--text-primary);
   text-wrap: balance;
 }
 
 .latest-sermon-card__description {
   margin: 0;
-  max-width: 42ch;
-  color: rgba(226, 232, 240, 0.68);
+  max-width: 44ch;
   font-family: 'Poppins', system-ui, sans-serif;
-  font-size: clamp(0.9375rem, 1.4vw, 1.0625rem);
-  line-height: 1.7;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  text-wrap: pretty;
 }
 
-/* ── ACTIONS ── */
+/* ── THE ACTIONS ──
+   One rule, one line of type, one arrow. Not a filled pill: there are already
+   buttons in the hero and on every card below, and the poster is the largest
+   target on the page. */
 .latest-sermon-card__actions {
   display: flex;
-  gap: 0.625rem;
-  flex-wrap: wrap;
-  align-items: center;
-  margin-top: clamp(0.25rem, 1vw, 0.5rem);
-  padding-top: clamp(0.25rem, 1vw, 0.5rem);
-  width: 100%;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
 }
 
-.latest-sermon-card__primary,
-.latest-sermon-card__secondary,
-.latest-sermon-card__tertiary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: 1 1 auto;
-  text-align: center;
-  white-space: nowrap;
-  padding: 0.9rem 1.5rem;
-  /* A transparent border so the filled button and the bordered one are the
-     same height — they were 45 and 47 and the 2px step was visible. */
-  border: 1px solid transparent;
-  border-radius: var(--radius-control);
-  text-decoration: none;
-  font-family: 'Montserrat', system-ui, sans-serif;
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  transition: background-color 0.25s ease, border-color 0.25s ease,
-    transform 0.25s ease, box-shadow 0.25s ease, color 0.25s ease;
-}
-
-/* White on the brand teal is only 4.14:1 — under AA for 13px text.
-   #3d7a7a lifts it to 5.0:1 and still separates from the card (3.81:1). */
 .latest-sermon-card__primary {
-  background: #3d7a7a;
-  color: #ffffff;
-  box-shadow: 0 12px 26px rgba(61, 122, 122, 0.3);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  min-height: 52px;
+  padding: 0.65rem 0;
+  border-top: 1px solid var(--border-color);
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: color 0.18s ease, border-color 0.18s ease;
 }
 
-.latest-sermon-card__secondary {
-  border-color: rgba(255, 255, 255, 0.2);
-  background: rgba(255, 255, 255, 0.05);
-  color: #f8fafc;
-}
-
-.latest-sermon-card__tertiary {
-  border-color: rgba(69, 135, 134, 0.2);
-  background: rgba(69, 135, 134, 0.06);
-  color: var(--nbcfc-primary-text, #3a6f6f);
-}
-
-.latest-sermon-card__primary:hover,
-.latest-sermon-card__secondary:hover,
-.latest-sermon-card__tertiary:hover {
-  transform: translateY(-2px);
+.latest-sermon-card__arrow {
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--nbcfc-primary-text);
+  transition: transform 0.18s ease;
 }
 
 .latest-sermon-card__primary:hover {
-  background: #336767;
-  box-shadow: 0 16px 34px rgba(51, 103, 103, 0.38);
+  color: var(--nbcfc-primary-text);
+  border-top-color: var(--nbcfc-primary-text);
+}
+
+.latest-sermon-card__primary:hover .latest-sermon-card__arrow {
+  transform: translateX(4px);
+}
+
+.latest-sermon-card__primary:focus-visible {
+  outline: 2px solid var(--nbcfc-primary-text);
+  outline-offset: 4px;
+}
+
+.latest-sermon-card__secondary {
+  align-self: flex-start;
+  padding: 0.3rem 0;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+  transition: color 0.18s ease;
 }
 
 .latest-sermon-card__secondary:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.35);
+  color: var(--text-primary);
 }
 
-.latest-sermon-card__tertiary:hover {
-  border-color: var(--nbcfc-primary);
-  background: rgba(69, 135, 134, 0.12);
+.latest-sermon-card__secondary:focus-visible {
+  outline: 2px solid var(--nbcfc-primary-text);
+  outline-offset: 4px;
 }
 
-.latest-sermon-card__primary:focus-visible,
-.latest-sermon-card__secondary:focus-visible,
-.latest-sermon-card__tertiary:focus-visible,
-.latest-sermon-card__media:focus-visible {
-  outline: 3px solid rgba(69, 135, 134, 0.4);
-  outline-offset: 3px;
-}
-
-/* Dark Mode ----------------------------------------------------- */
-
-html.dark .latest-message,
-.dark .latest-message {
-  background: #0d1117;
-}
-
-html.dark .latest-message::before,
-.dark .latest-message::before {
-  background:
-    radial-gradient(circle at 10% 20%, rgba(69, 135, 134, 0.15) 0%, transparent 40%),
-    radial-gradient(circle at 90% 80%, rgba(93, 156, 126, 0.1) 0%, transparent 40%);
-}
-
-html.dark .latest-sermon-card__content,
-.dark .latest-sermon-card__content {
-  background: rgba(15, 23, 42, 0.6);
-}
-
-html.dark .latest-sermon-card__title,
-.dark .latest-sermon-card__title {
-  color: #f8fafc;
-}
-
-html.dark .latest-sermon-card__description,
-.dark .latest-sermon-card__description {
-  color: rgba(226, 232, 240, 0.68);
-}
-
-html.dark .latest-sermon-card__secondary,
-.dark .latest-sermon-card__secondary {
-  background: rgba(255, 255, 255, 0.05);
-  border-color: rgba(69, 135, 134, 0.4);
-  color: #f8fafc;
-  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
-}
-
-html.dark .latest-sermon-card__secondary:hover,
-.dark .latest-sermon-card__secondary:hover {
-  background: rgba(69, 135, 134, 0.2);
-  border-color: var(--nbcfc-primary);
-  color: var(--nbcfc-primary-text);
-}
-
-html.dark .latest-sermon-card__tertiary,
-.dark .latest-sermon-card__tertiary {
-  background: rgba(69, 135, 134, 0.1);
-  border-color: rgba(69, 135, 134, 0.3);
-  color: #f8fafc;
-}
-
-html.dark .latest-sermon-card__tertiary:hover,
-.dark .latest-sermon-card__tertiary:hover {
-  background: rgba(69, 135, 134, 0.2);
-  border-color: var(--nbcfc-primary);
-  color: var(--nbcfc-primary-text);
-}
-
-/* Responsiveness ----------------------------------------------------- */
-
-/* ── 641px and up: the date gets its own column ──────────────────────────
-   There is room here for the date to stand beside the copy, so it does: a
-   large numeral and month, a hairline rule, then the preacher, the title and
-   the summary. The rule runs the height of the text block.
-
-   The second action stops being a 335px box. Two equal buttons made the reader
-   choose twice; one filled button and one quiet link makes the choice once. */
+/* ── TABLET AND UP (641): the label becomes a caption bar under the print ──
+   Date on the left, actions on the right, one rule across. The breakpoint is
+   641, not 768, because the phone stack stretched over a 767px screen leaves a
+   full-width row with its arrow six hundred pixels from the label. Between 641
+   and 767 the two actions stack on the right so the bar holds at its tightest
+   width. */
 @media (min-width: 641px) {
-  .latest-sermon-card__body {
-    display: grid;
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-rows: auto auto auto auto;
-    column-gap: clamp(1.1rem, 1.8vw, 1.6rem);
-    row-gap: clamp(0.9rem, 1.4vw, 1.15rem);
-    align-content: start;
+  .latest-sermon-card__content {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+    margin-top: clamp(1.5rem, 3vw, 2rem);
+    padding-top: clamp(1.25rem, 2.4vw, 1.6rem);
+    border-top: 1px solid var(--border-color);
   }
 
-  .latest-sermon-card__rail {
-    display: block;
-    grid-column: 1;
-    grid-row: 1 / span 4;
-    align-self: stretch;
-    padding-right: clamp(0.9rem, 1.4vw, 1.3rem);
-    border-right: 1px solid rgba(111, 209, 203, 0.2);
-  }
-
-  .latest-sermon-card__meta { grid-column: 2; grid-row: 1; }
-  .latest-sermon-card__title { grid-column: 2; grid-row: 2; }
-  .latest-sermon-card__description { grid-column: 2; grid-row: 3; }
-  .latest-sermon-card__actions { grid-column: 2; grid-row: 4; }
-
-  /* The date now lives in the rail, so the meta line keeps the preacher only.
-     Nothing is lost: the rail's time element carries the full date for screen
-     readers. */
-  .latest-sermon-card__sep,
-  .latest-sermon-card__date {
-    display: none;
+  .latest-sermon-card__day {
+    font-size: clamp(3.75rem, 5.6vw + 1rem, 4.5rem);
   }
 
   .latest-sermon-card__actions {
-    flex-direction: row;
-    align-items: center;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    gap: 1.25rem;
-    width: auto;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.85rem;
     margin-top: 0;
-    padding-top: 0;
+  }
+
+  .latest-sermon-card__secondary {
+    align-self: flex-end;
   }
 
   .latest-sermon-card__primary {
-    flex: 0 0 auto;
-    width: auto;
-    min-width: 13.5rem;
+    min-height: 0;
+    padding: 0.5rem 0;
+    border-top: 0;
+    gap: 0.75rem;
   }
 
-  .latest-sermon-card__secondary,
-  html.dark .latest-sermon-card__secondary {
-    flex: 0 0 auto;
-    width: auto;
-    min-height: 24px;
-    padding: 0.4rem 0;
-    border: 0;
-    border-radius: 0;
-    background: none;
-    box-shadow: none;
-    color: rgba(226, 232, 240, 0.8);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.01em;
-    text-transform: none;
-  }
-
-  .latest-sermon-card__secondary::after {
-    content: '→';
-    display: inline-block;
-    margin-left: 0.55rem;
-    transition: transform 0.18s ease;
-  }
-
-  .latest-sermon-card__secondary:hover,
-  html.dark .latest-sermon-card__secondary:hover {
-    background: none;
-    border-color: transparent;
-    color: #6fd1cb;
-    transform: none;
-  }
-
-  .latest-sermon-card__secondary:hover::after {
-    transform: translateX(3px);
-  }
-
-  .latest-sermon-card__secondary:focus-visible {
-    outline: 2px solid rgba(111, 209, 203, 0.55);
-    outline-offset: 4px;
-  }
-}
-
-/* ── 1025px and up: the split panel is too narrow for a date column, so the
-   date turns horizontal and sits above the rule and the action ─────────── */
-@media (min-width: 1025px) {
-  .latest-sermon-card__content {
-    justify-content: flex-start;
-  }
-
-  .latest-sermon-card__body {
-    flex: 1 1 auto;
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-rows: auto 1fr auto auto;
-    row-gap: 0;
-    align-content: stretch;
-  }
-
-  .latest-sermon-card__meta {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .latest-sermon-card__rail {
-    grid-column: 1;
-    grid-row: 3;
-    align-self: end;
-    padding-right: 0;
-    padding-bottom: 1rem;
-    border-right: 0;
-    border-bottom: 1px solid rgba(111, 209, 203, 0.2);
-  }
-
-  .latest-sermon-card__rail-date {
-    flex-direction: row;
-    align-items: baseline;
-    gap: 0.6rem;
-  }
-
-  .latest-sermon-card__rail-month {
-    margin-top: 0;
-  }
-
-  .latest-sermon-card__actions {
-    grid-column: 1;
-    grid-row: 4;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.3rem;
-    margin-top: 1.15rem;
-  }
-
-  /* The poster carries the sermon name in its own artwork; repeating it here
-     made the two fight, and a text panel taller than a 16:9 frame stretched the
-     media column and cropped the thumbnail. The title stays in the
-     accessibility tree so the section keeps its heading. */
-  .latest-sermon-card__description {
-    display: none;
-  }
-
+  /* The poster carries both names at this size. Not painted, still in the
+     document. */
   .latest-sermon-card__title {
     position: absolute;
     width: 1px;
@@ -556,54 +270,88 @@ html.dark .latest-sermon-card__tertiary:hover,
     clip-path: inset(50%);
     white-space: nowrap;
   }
+
+  .latest-sermon-card__description {
+    display: none;
+  }
 }
 
-@media (max-width: 1024px) {
+@media (min-width: 768px) {
+  .latest-sermon-card__actions {
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+  }
+
+  .latest-sermon-card__secondary {
+    align-self: center;
+  }
+}
+
+/* ── DESKTOP: the label turns into a column, and the column rule is the
+   section's only frame ─────────────────────────────────────────────────── */
+@media (min-width: 1025px) {
   .latest-sermon-card {
-    grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
+    display: grid;
+    grid-template-columns: minmax(13.5rem, 18.5rem) minmax(0, 1fr);
+    column-gap: clamp(2rem, 3.2vw, 3.25rem);
     align-items: stretch;
   }
 
-  .latest-sermon-card__title {
-    font-size: clamp(1.4rem, 4.8vw, 1.85rem);
-  }
-}
-
-/* Below the date column: the two buttons are halves of one row. */
-@media (min-width: 481px) and (max-width: 640px) {
-  .latest-sermon-card__actions {
-    flex-direction: row;
-  }
-
-  .latest-sermon-card__primary,
-  .latest-sermon-card__secondary,
-  .latest-sermon-card__tertiary {
-    flex: 1 1 calc(50% - 0.375rem);
-    width: auto;
-  }
-}
-
-@media (max-width: 768px) {
-  .latest-message__container {
-    width: calc(100% - 1rem);
-  }
-
-  .latest-sermon-card {
-    border-radius: var(--radius-card);
+  .latest-sermon-card__poster {
+    grid-column: 2;
+    grid-row: 1;
   }
 
   .latest-sermon-card__content {
-    padding: clamp(1.25rem, 4vw, 1.5rem);
+    grid-column: 1;
+    grid-row: 1;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: space-between;
+    gap: 2rem;
+    margin: 0;
+    padding: 0 clamp(1.5rem, 2.4vw, 2.25rem) 0 0;
+    border-top: 0;
+    border-right: 1px solid var(--border-color);
   }
 
-  .latest-sermon-card__body {
-    gap: 0.875rem;
+  .latest-sermon-card__date {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+  }
+
+  .latest-sermon-card__day {
+    font-size: clamp(6.25rem, 10.5vw, 9.5rem);
+  }
+
+  .latest-sermon-card__month {
+    font-size: 0.8125rem;
+    letter-spacing: 0.36em;
   }
 
   .latest-sermon-card__actions {
-    margin-top: 0.125rem;
-    padding-top: 0.375rem;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    margin-top: 0;
+  }
+
+  .latest-sermon-card__primary {
+    padding: 1.05rem 0;
+    border-top: 1px solid var(--border-color);
+  }
+
+  .latest-sermon-card__secondary {
+    align-self: flex-start;
+  }
+}
+
+/* ── Containers and the tightest screens ─────────────────────────────────── */
+@media (max-width: 768px) {
+  .latest-message__container {
+    width: calc(100% - 1rem);
   }
 }
 
@@ -611,107 +359,40 @@ html.dark .latest-sermon-card__tertiary:hover,
   .latest-message__container {
     width: calc(100% - 0.8rem);
   }
-
-  .latest-sermon-card__play {
-    width: 52px;
-    height: 52px;
-  }
-
-  .latest-sermon-card__title {
-    font-size: clamp(1.35rem, 6.5vw, 1.6rem);
-  }
-
-  .latest-sermon-card__actions {
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .latest-sermon-card__primary,
-  .latest-sermon-card__secondary,
-  .latest-sermon-card__tertiary {
-    width: 100%;
-  }
 }
 
-/* 320px baseline — the tightest real device. */
 @media (max-width: 360px) {
   .latest-message {
-    padding: 2rem 0;
+    padding: 2.25rem 0;
   }
 
   .latest-message__container {
     width: calc(100% - 0.5rem);
   }
 
-  .latest-sermon-card {
-    border-radius: var(--radius-card);
+  .latest-sermon-card__day {
+    font-size: 2.75rem;
   }
 
-  .latest-sermon-card__play {
-    width: 46px;
-    height: 46px;
+  .latest-sermon-card__month {
+    font-size: 0.6875rem;
+    letter-spacing: 0.24em;
   }
 
-  .latest-sermon-card__play-icon {
+  .latest-sermon-card__primary {
     font-size: 1rem;
-  }
-
-  .latest-sermon-card__content {
-    padding: 1.15rem;
-  }
-
-  .latest-sermon-card__body {
-    gap: 0.85rem;
-  }
-
-  .latest-sermon-card__meta {
-    font-size: 0.75rem;
-    letter-spacing: 0.08em;
-  }
-
-  .latest-sermon-card__title {
-    font-size: 1.3rem;
-    line-height: 1.2;
-  }
-
-  .latest-sermon-card__description {
-    font-size: 0.9375rem;
-    line-height: 1.65;
-  }
-
-  .latest-sermon-card__primary,
-  .latest-sermon-card__secondary,
-  .latest-sermon-card__tertiary {
-    padding: 0.8rem 1.15rem;
-    font-size: 0.78rem;
-    letter-spacing: 0.06em;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .latest-sermon-card,
-  .latest-sermon-card__media-img,
-  .latest-sermon-card__media-overlay,
-  .latest-sermon-card__play,
+  .latest-sermon-card__media,
   .latest-sermon-card__primary,
-  .latest-sermon-card__secondary,
-  .latest-sermon-card__tertiary {
-    transition: none;
-    animation: none;
-  }
-
-  .latest-sermon-card__secondary::after {
+  .latest-sermon-card__arrow,
+  .latest-sermon-card__secondary {
     transition: none;
   }
 
-  .latest-sermon-card:hover,
-  .latest-sermon-card__primary:hover,
-  .latest-sermon-card__secondary:hover,
-  .latest-sermon-card__tertiary:hover {
-    transform: none;
-  }
-
-  .latest-sermon-card__secondary:hover::after {
+  .latest-sermon-card__primary:hover .latest-sermon-card__arrow {
     transform: none;
   }
 }

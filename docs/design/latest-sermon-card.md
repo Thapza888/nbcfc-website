@@ -1,142 +1,175 @@
-# Latest sermon card — the dated edition
+# Latest sermon — the dated print
 
 Component: `src/components/LatestMessage/{LatestMessage.jsx,.css}`
 Routes: `/` and `/resources` (the same component renders on both)
 
-## What it was
-
-A poster and a panel.
-
-- **Desktop (1025px+):** poster 672 wide, panel 448 × 378 holding **two buttons
-  and nothing else**. Measured: the buttons were 102px tall, with **82px of
-  empty panel above them and 82px below**, inside 56px padding. The panel was a
-  dark rectangle with two bars floating in the middle of it. The title, date and
-  speaker were hidden there on purpose: the poster's own artwork already says
-  *The Money Test* and *Pastor Nicky van der Westhuizen*, so repeating them in
-  the panel made the two fight, and a text panel taller than a 16:9 frame
-  stretched the media column and cropped the thumbnail.
-- **Tablet (641–1024):** the phone layout enlarged. Poster full width, then a
-  text block whose buttons stretched to **727–820px wide under a 396px
-  paragraph**. At 1024 the card was 865px tall; at 1025 it was 308.
-- **Play mark:** a 72px white disc with two pulsing rings, set 21px inside the
-  poster's right edge. The rings reached 10px beyond the disc, so **the outer
-  ring was sliced flat against the card edge at every width**. Two circles cut
-  by a straight line read as a bug.
+Previous record: the "dated edition" card (commit `b14ef3b`), rejected on sight.
+It kept the card — a rounded surface with a poster on one side and a dark panel
+on the other — and only rearranged what sat inside the panel. Same template,
+tidier contents. That is what this pass removes.
 
 ## What it is now
 
-The poster says *what* and *who*. The panel says the one thing the poster cannot:
-**when**. The date is the largest element in the panel, and the block reads as a
-dated edition rather than a video widget.
+There is no card. The poster is a print on the page: no frame, no radius, no
+shadow, no overlay, no play disc. Beside it (or under it) is a dated label, and
+the only lines in the block are the rules a page of type would have.
+
+The poster already prints the sermon name **and** the preacher's name in
+display type. The panel used to restate both. Neither is repeated anywhere now.
 
 ### Desktop (1025px+)
 
 ```
-PASTOR NICKY VAN DER WESTHUIZEN        ← running head, top
-
-             (air)
-
-22 NOV                                 ← 56–60px numeral, tabular
-────────────────────────────────────── ← hairline, full panel width
-[ WATCH LATEST SERMON ]
-View All Sermons →                     ← quiet link, not a second box
+┌───────────────┬──────────────────────────────────────────────┐
+│  22           │                                              │
+│  NOVEMBER     │            the poster, full bleed             │
+│               │            (its own title and preacher)       │
+│               │                                              │
+│ ───────────   │                                              │
+│ Watch Latest  │                                              │
+│ Sermon      → │                                              │
+│ View All      │                                              │
+│ Sermons       │                                              │
+└───────────────┴──────────────────────────────────────────────┘
+     label                  printed image
+     (column rule is the section's only frame)
 ```
 
-Two anchors — the preacher at the top, the edition mark and the action at the
-bottom — turn what used to be a hole into a margin. The rule above the action is
-the panel's only ornament.
+The date column is `minmax(13.5rem, 18.5rem)`, the numeral ramps
+`6.25rem → 9.5rem` (100–152px: 134px at 1280, 151px at 1440). Date top, actions
+bottom, one hairline closing the action. The column's right border is the only
+vertical rule on the section — it is what separates label from image, and it
+does the job a card's border used to do.
 
-### Tablet (641–1024)
+### Tablet and small windows (641–1024)
 
-There is room here for the date to stand beside the copy, so it does: a vertical
-rail (`22` over `NOV`, 46px), a hairline down the right of it, then the
-preacher, the title, the summary and the actions. The rule runs the height of
-the text block.
+The label turns into a caption bar under the print: date bottom-left, actions
+bottom-right, one rule across the full measure. Between 641 and 767 the two
+actions stack on the right, so the bar holds at its narrowest; at 768 they go
+into one row.
 
-The buttons stop being a bar: one filled button, one text link with an arrow,
-sitting under the paragraph's own measure.
+The breakpoint is 641, not 768. Above 641 the poster prints its own title at
+40px or more, so the text title stops being painted. Between 641 and 768 the
+phone stack would otherwise stretch to 721px with its arrow six hundred pixels
+from its label.
 
 ### Phone (640 and below)
 
-Unchanged composition: poster, meta line (preacher · full date), title,
-summary, two full-width buttons. The rail is `display: none` and the meta line
-carries the date, as it always did.
+Poster, then the date as a kicker, then the sermon title, the summary, and the
+two actions — the composition that was already there, minus the speaker. The
+preacher's name is not printed in text at any width; it lives only on the
+poster.
 
-## Why the date
+The title is painted here and not above 641 because the poster is 300–360px
+wide on a phone: it prints the sermon name at about 26px and the preacher's name
+at about 9px. The title is readable on the artwork; the speaker is not, and is
+not restored in text.
 
-Every alternative needed new words or new data. The dataset has no series, no
-duration, no episode number. It has a date and a preacher. The date is also the
-only fact that makes "latest" mean anything — a block that exists to show the
-newest message was setting its date in 13px type at the bottom of a paragraph
-while the poster repeated the title.
+## Why the name is gone
 
-So the date became the anchor, and the two things already in the data filled the
-panel. No copy was written.
+The user's instruction: do not repeat the pastor's name. The poster artwork
+prints `PASTOR NICKY VAN DER WESTHUIZEN` about 300px from where the panel set
+the same name in 13px caps. On a desktop the two sat side by side. Removing the
+string was not a copy decision — nothing was rewritten — it was removing a
+duplicate that the composition was drawing attention to.
 
-## Three repairs carried by the same pass
-
-1. **The pulsing rings are gone.** One 56px disc, 52px on phones, set 0.9–1.25rem
-   inside the poster. Nothing extends past the card edge, so nothing is clipped.
-2. **The poster's inner corners are square.** The media carried its own 16px
-   radius inside a card already clipping at 16px, which rounded the corners that
-   sit against the panel and left a dark wedge on the seam. The card provides
-   the radius; the media no longer does.
-3. **The two buttons are the same height.** 45 and 47, because one had a 1px
-   border and one did not. Both now carry a transparent 1px border: 47 and 47.
-
-The 1px divider between poster and panel is also gone. The two halves are one
-object.
+With the name gone the label's only data is the date. That is also the only fact
+in the dataset that makes "latest" mean anything, so the date became the label.
 
 ## Measured
 
-| | 1440 | 1280 | 1024 | 900 | 768 | 641 | 640 | 375 |
-|---|---|---|---|---|---|---|---|---|
-| Card height | 378 | 378 | 827 (was 865) | 757 (was 787) | 683 | 612 | 611 | 555 |
-| Date rail | horizontal | horizontal | vertical 77×222 | vertical 77×222 | 77×229 | 77×229 | hidden | hidden |
-| Actions | stacked 240 + link | stacked | row | row | row | row | two boxes 268 | two boxes 298 |
+All from the running build (`next start`, production output).
 
-- Panel content never overflows its panel at any width (checked 1440 → 375).
-- No horizontal overflow at any width.
-- Play disc fully inside the poster at every width (`inMedia: true`).
-- Route JS unchanged: **159 kB first load**, 11.1 kB page. No new dependency.
-- Page height at 1280 unchanged (4858); the card is 378 because the 16:9 poster
-  sets the height.
+| | 1920 | 1440 | 1280 | 1025 | 1024 | 900 | 768 | 641 | 640 | 375 | 320 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Section height | 546 | 550 | 552 | 430 | 730 | 619 | 550 | 513 | 708 | 543 | 531 |
+| Numeral | 152 | 151.2 | 134.4 | 107.6 | 72 | 66.4 | 60 | 60 | 60 | 52 | 44 |
+| Layout | column | column | column | column | bar | bar | bar | bar | stack | stack | stack |
+| Title painted | no | no | no | no | no | no | no | no | yes | yes | yes |
 
-Contrast, from the rendered colours:
+- No horizontal overflow at any width, 320 → 1920.
+- Nothing inside the section crosses the viewport edge at any width (checked
+  every descendant's rectangle).
+- Poster loads at every width: `naturalWidth` 1280, no fallback chain entered.
+- Route JS unchanged: **11 kB page / 159 kB first load** — over the 120 kB
+  church budget, pre-existing, and untouched by this pass.
+- Page height 5005 at 1280 (was 4858 in the card version; the section grew 62px
+  because the bar sits under the print).
+- Zero console errors at every width tested.
 
-- Date numeral `#6fd1cb` on `#10201f`: **9.34:1**
-- Month at 0.85 alpha: **7.07:1**
-- "View All Sermons" at 0.8 alpha: **9.15:1**
-- Primary white on `#3d7a7a`: 5.0:1 (unchanged)
+Contrast of the two colours that are *not* run through axe (both the numeral and
+the month are `aria-hidden`, so axe skips them — the ratios are computed from
+the rendered values instead):
+
+| | value | on | ratio | needs |
+|---|---|---|---|---|
+| Month, dark | `#6fb0b0` | `#121212` | 7.59:1 | 4.5:1 |
+| Month, light | `#3a6f6f` | `#f5f5f5` | 5.23:1 | 4.5:1 |
+| Month, Christmas wall | `#6e2b2b` | `#dacebe` | 6.63:1 | 4.5:1 |
+
+Before the Christmas retone that month was `#6fb0b0` on the cream wall: **1.59:1**.
+It was invisible on the seasonal surface and axe could not see it, because the
+span is `aria-hidden`. Fixed in `Home.css` (§ "Seasonal").
 
 ## Accessibility
 
-- axe at 375 and 1280, dark and light: **0 violations** in all four passes. The
-  2–3 `incomplete` items are the pre-existing colour-contrast checks on the hero
-  photograph, unchanged.
-- Three focusables in the section: the poster link, the primary button, the
-  secondary link. All take focus with a visible outline.
-- The secondary link measures **140 × 29** — above the 24px minimum target.
-- The date is announced as text: the numeral and month are `aria-hidden`, and a
-  clipped `22 Nov 2026` inside the `<time>` element carries the accessible name.
-  At 641px and up the meta line drops its date (the rail has it); at 640 and
-  below the meta line keeps the full date.
+- axe at 375, 640, 768, 1024 and 1280, dark and light where the theme differs:
+  **0 critical or serious violations** everywhere. The single `region`
+  (moderate) at ≥768 is the pre-existing floating Resources tab, which is a
+  sibling of `<main>`; not this component, and not introduced here.
+- Three focusables, in this order: poster link → `Watch Latest Sermon` →
+  `View All Sermons`. Every one takes a 2px visible outline at every width.
+- The poster link's accessible name is its `aria-label`; the image alt is
+  unchanged.
+- The `<time>` element carries `dateTime` plus a clipped `22 Nov 2026`; the
+  numeral and month are `aria-hidden` decorative spans. Removing the speaker
+  string removed one piece of duplicated text from the accessibility tree, not
+  a label.
+- The `h2` stays in the document at every width. Above 641 it is clipped, not
+  removed, so the heading order on `/` and `/resources` is unchanged.
+- Target sizes: primary 216–264 × 42–61, secondary 123 × 28, poster ≥338 × 190.
+
+## Seasonal
+
+`/` can carry the Christmas wall (`SEASONAL_HOME` in
+`components/Hero/heroVariant.ts`). The shared stylesheet already recolours
+through `--text-*` and `--border-color`, which the page scope remaps; the
+`Home.css` block that used to style the old card (filled button, shadow, near
+white secondary, `tertiary`, `play-icon`) was stale and would have broken the
+new markup. It now carries only what the token remap cannot:
+
+- month and arrow → `--seasonal-focus` (teal is 1.59:1 on the cream wall)
+- primary hover → `--seasonal-focus`
+- poster keyline → `--seasonal-rule` (cream poster on a cream wall)
+- focus ring → `--seasonal-focus`
+
+Verified by flipping `SEASONAL_HOME` to `true`, building, screenshotting and
+running axe at 1280 and 375 (0 violations), then flipping it back to `false`
+and rebuilding. The flag is `false` as committed.
 
 ## What did not change
 
-Poster, photo, alt text, link targets, `target`/`rel`, the title string, the
-summary, both button labels, the `h2`, the order of the section on the page, and
-the phone composition. No words were added or rewritten.
+Poster, photo source, alt text, link targets, `target`/`rel`, `aria-label`s, the
+title string, the summary, both action labels, the `h2`, the section's position
+on the page, and the phone copy. No words were added, removed or rewritten —
+the only text removed is the preacher's name, by instruction.
 
 ## Not verified
 
 - Screen readers: not run against this route (no loopback audio device, no
   Windows host, no Android device). Evidence is the CDP accessibility tree.
 - Safari and Firefox: not driven. Chromium only.
+- Lighthouse mobile reads **89 / LCP 3.7s** on this local production build. The
+  LCP element is `hero-poster-960.webp` (confirmed with a
+  `PerformanceObserver`), which paints above the fold and is untouched here; the
+  sermon section is ~3,000px down and its image weight is identical to the
+  previous version. Reported, not attributed to this pass, and not fixed —
+  fixing it means editing the hero, which was declined.
 
 ## Open
 
-At 1025–1199 the split panel is only 365–395px wide and cannot hold a date
-column beside the copy, so the date turns horizontal and sits above the rule.
-The preacher wraps to two lines at the narrowest of those widths. It holds, but
-it is the tightest the card gets.
+- 1024 → 1025 is a layout change, not a size change: the poster goes from
+  full-measure (912px wide) to a two-column grid (584px wide) and the section
+  shrinks from 730 to 430. It reads as a different composition, which it is.
+- The phone stack at 640 paints the title and summary that the bar at 641 hides.
+  That is deliberate (see above) but it is a content jump at one pixel.

@@ -799,52 +799,32 @@ html.dark .home-series-row .overflowing-love .series-card__image-wrapper,
 }
 
 /* ── LatestMessage · shared with /resources ─────────────────────────────── */
-/* The card is a media insert — a video thumbnail plus a deep panel — and it
-   renders identically in both modes. Only the band and the retoned controls
-   change; the insert's internals are retained. */
+/* The block is a printed poster with a dated label beside it: no panel, no
+   filled button, no card. Its type and rules read `--text-*` and
+   `--border-color`, and the page scope remaps those to oxblood on the cream
+   wall, so the insert recolours here with no selector per element. Only the
+   focus ring is bound: oxblood reads further on cream than teal. */
 .seasonal-scope.seasonal-scope .latest-message {
   background: transparent;
 }
 
-.seasonal-scope.seasonal-scope .latest-message::before {
-  background: none;
-}
-
-.seasonal-scope.seasonal-scope .latest-sermon-card__primary {
-  background: var(--seasonal-oxblood);
-  box-shadow: 0 12px 26px rgba(110, 43, 43, 0.28);
+/* Teal is a 1.59:1 accent on the cream wall — the month and the arrow all but
+   vanish. On this surface every mark is ink, and the hierarchy is carried by
+   size and tracking instead of hue. */
+.seasonal-scope.seasonal-scope .latest-sermon-card__month,
+.seasonal-scope.seasonal-scope .latest-sermon-card__arrow {
+  color: var(--seasonal-focus);
 }
 
 .seasonal-scope.seasonal-scope .latest-sermon-card__primary:hover {
-  background: var(--seasonal-oxblood-deep);
-  box-shadow: 0 16px 34px rgba(110, 43, 43, 0.34);
+  color: var(--seasonal-focus);
+  border-top-color: var(--seasonal-focus);
 }
 
-/* Was teal #458787 at 13px on the #10201f panel — 4.06:1, a fail. */
-.seasonal-scope.seasonal-scope .latest-sermon-card__tertiary {
-  color: #f8fafc;
-  border-color: rgba(248, 250, 252, 0.35);
-  background: rgba(248, 250, 252, 0.06);
-}
-
-.seasonal-scope.seasonal-scope .latest-sermon-card__tertiary:hover {
-  color: #f8fafc;
-  border-color: #f8fafc;
-  background: rgba(248, 250, 252, 0.12);
-}
-
-.seasonal-scope.seasonal-scope .latest-sermon-card__secondary {
-  border-color: rgba(248, 250, 252, 0.35);
-  color: #f8fafc;
-}
-
-.seasonal-scope.seasonal-scope .latest-sermon-card__secondary:hover {
-  border-color: #f8fafc;
-  background: rgba(248, 250, 252, 0.12);
-}
-
-.seasonal-scope.seasonal-scope .latest-sermon-card__play-icon {
-  color: var(--seasonal-ink);
+/* The poster is cream on a cream wall. In light it gets a printed keyline; on
+   the wall it needs one in the wall's own ink. */
+.seasonal-scope.seasonal-scope .latest-sermon-card__media {
+  border-color: var(--seasonal-rule);
 }
 
 .seasonal-scope.seasonal-scope .latest-sermon-card__media:focus-visible {

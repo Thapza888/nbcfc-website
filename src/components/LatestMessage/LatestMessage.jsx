@@ -85,68 +85,56 @@ export default function LatestMessage() {
   }, [videoIdentityKey]);
 
   // YouTube titles read "Sermon Name | Speaker", but some also carry the series
-  // in the middle ("Sermon | Series | Speaker"). Take the first part as the
-  // headline and the LAST part as the preacher, so a middle series name can
-  // never be mistaken for the speaker.
+  // in the middle ("Sermon | Series | Speaker"). Only the first part is used,
+  // as the headline. The preacher's name is printed on the poster itself and is
+  // deliberately not repeated in this block.
   const rawTitle = displayVideo.title || '';
   const titleParts = rawTitle.split('|').map((part) => part.trim()).filter(Boolean);
   const sermonTitle = titleParts[0] || rawTitle;
-  // Streams titled for the service rather than the sermon sign off with the
-  // channel name ("Sunday Celebration | NBCFC"). That is not a preacher, so it
-  // is dropped and the meta line falls back to the date alone.
-  const speakerSegment = titleParts.length > 1 ? titleParts[titleParts.length - 1] : '';
-  const speaker = speakerSegment.toLowerCase() === 'nbcfc' ? '' : speakerSegment;
   const description = displayVideo.description;
   const dateLabel = formatDate(displayVideo.publishedAt);
-  // The date is set large in the panel from 641px up. Split into its parts here
-  // rather than in CSS, because "22" and "NOV" are two type sizes, not one
-  // string upper-cased.
+  // The date is the only type this block sets, so it is split here into its
+  // two sizes rather than upper-cased as one string in CSS.
   const publishedDate = new Date(displayVideo.publishedAt);
   const hasPublishedDate = !Number.isNaN(publishedDate.getTime());
   const dayNumber = hasPublishedDate
     ? new Intl.DateTimeFormat('en-ZA', { day: '2-digit' }).format(publishedDate)
     : '';
   const monthLabel = hasPublishedDate
-    ? new Intl.DateTimeFormat('en-ZA', { month: 'short' }).format(publishedDate).toUpperCase()
+    ? new Intl.DateTimeFormat('en-ZA', { month: 'long' }).format(publishedDate).toUpperCase()
     : '';
   const watchUrl = displayVideo.videoUrl || '/sermons';
   const isExternal = watchUrl.startsWith('http');
-  const videoId = extractVideoIdFromUrl(displayVideo.videoUrl);
+  // No overlay, no play disc. A poster is a print, not a player: the whole
+  // image is the link, and the line beside it names the action.
   const mediaContent = (
-    <>
-      <Image
-        key={thumbUrl}
-        src={thumbUrl}
-        alt={sermonThumbnailAlt(sermonTitle)}
-        className="latest-sermon-card__media-img"
-        fill
-        sizes="(max-width: 768px) 100vw, (max-width: 1240px) 60vw, 700px"
-        unoptimized
-        onError={() => {
-          const list = getThumbnailCandidates(displayVideo);
-          setThumbIndex((current) => {
-            const failedUrl = list[current];
-            if (!failedUrl || lastFailedThumbUrlRef.current === failedUrl) return current;
-            lastFailedThumbUrlRef.current = failedUrl;
-            return current < list.length - 1 ? current + 1 : current;
-          });
-        }}
-      />
-      <div className="latest-sermon-card__media-overlay" />
-      {videoId && (
-        <div className="latest-sermon-card__play" aria-hidden="true">
-          <span className="latest-sermon-card__play-icon">▶</span>
-        </div>
-      )}
-    </>
+    <Image
+      key={thumbUrl}
+      src={thumbUrl}
+      alt={sermonThumbnailAlt(sermonTitle)}
+      className="latest-sermon-card__media-img"
+      fill
+      sizes="(max-width: 1024px) 100vw, 62vw"
+      unoptimized
+      onError={() => {
+        const list = getThumbnailCandidates(displayVideo);
+        setThumbIndex((current) => {
+          const failedUrl = list[current];
+          if (!failedUrl || lastFailedThumbUrlRef.current === failedUrl) return current;
+          lastFailedThumbUrlRef.current = failedUrl;
+          return current < list.length - 1 ? current + 1 : current;
+        });
+      }}
+    />
   );
 
   return (
     <section id="latest-message" className="latest-message" aria-label="Latest sermon highlight">
       <div className="latest-message__container container">
         <div className="latest-sermon-card">
-          {/* Media — full-bleed cinematic backdrop */}
-          <div className="latest-sermon-card__media-wrap">
+          {/* The poster, as a print rather than a player: a keyline and the
+              image, no frame, no shadow, no chrome. */}
+          <div className="latest-sermon-card__poster">
             {isExternal ? (
               <a
                 href={watchUrl}
@@ -168,67 +156,52 @@ export default function LatestMessage() {
             )}
           </div>
 
-          {/* Content panel */}
           <div className="latest-sermon-card__content">
-            <div className="latest-sermon-card__body">
-              <div className="latest-sermon-card__meta">
-                {speaker && (
-                  <>
-                    <span className="latest-sermon-card__speaker">{speaker}</span>
-                    <span className="latest-sermon-card__sep" aria-hidden="true"> · </span>
-                  </>
-                )}
-                <span className="latest-sermon-card__date">{dateLabel}</span>
-              </div>
+            {/* The date, and nothing the poster already says. The preacher's
+                name used to sit here, directly repeating the name printed on
+                the poster a few inches to the right of it. */}
+            <time className="latest-sermon-card__date" dateTime={displayVideo.publishedAt}>
+              <span className="latest-sermon-card__day" aria-hidden="true">{dayNumber}</span>
+              <span className="latest-sermon-card__month" aria-hidden="true">{monthLabel}</span>
+              <span className="latest-sermon-card__date-text">{dateLabel}</span>
+            </time>
 
-              {/* h2, not h3 — this sits directly under the page h1 on /resources
-                  and /, so an h3 here skipped a level and broke the outline. */}
-              <h2 className="latest-sermon-card__title">{sermonTitle || rawTitle}</h2>
+            {/* h2, not h3 — this sits directly under the page h1 on /resources
+                and /, so an h3 here skipped a level and broke the outline.
+                Painted on phones only; from 641 the poster is large enough to
+                carry the title and this stays in the accessibility tree. */}
+            <h2 className="latest-sermon-card__title">{sermonTitle || rawTitle}</h2>
 
-              {description && (
-                <p className="latest-sermon-card__description">{description}</p>
-              )}
+            {description && (
+              <p className="latest-sermon-card__description">{description}</p>
+            )}
 
-              {!description && (
-                <p className="latest-sermon-card__description">
-                  Receive a fresh word from this week&apos;s Sunday celebration and stay connected to what God is saying at NBCFC.
-                </p>
-              )}
+            {!description && (
+              <p className="latest-sermon-card__description">
+                Receive a fresh word from this week&apos;s Sunday celebration and stay connected to what God is saying at NBCFC.
+              </p>
+            )}
 
-              {/* The poster already says the sermon name and the preacher, so
-                  this panel says the one thing the poster cannot: when. The
-                  numeral and month are decorative; rail-full carries the date
-                  as text for assistive tech. */}
-              <div className="latest-sermon-card__rail">
-                <time
-                  className="latest-sermon-card__rail-date"
-                  dateTime={displayVideo.publishedAt}
+            <div className="latest-sermon-card__actions">
+              {isExternal ? (
+                <a
+                  href={watchUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="latest-sermon-card__primary"
                 >
-                  <span className="latest-sermon-card__rail-day" aria-hidden="true">{dayNumber}</span>
-                  <span className="latest-sermon-card__rail-month" aria-hidden="true">{monthLabel}</span>
-                  <span className="latest-sermon-card__rail-full">{dateLabel}</span>
-                </time>
-              </div>
-
-              <div className="latest-sermon-card__actions">
-                {isExternal ? (
-                  <a
-                    href={watchUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="latest-sermon-card__primary"
-                  >
-                    Watch Latest Sermon
-                  </a>
-                ) : (
-                  <Link href={watchUrl} className="latest-sermon-card__primary">
-                    Watch Latest Sermon
-                  </Link>
-                )}
-                <Link href="/sermons" className="latest-sermon-card__secondary" aria-label="View all sermons">
-                  View All Sermons
+                  <span>Watch Latest Sermon</span>
+                  <span className="latest-sermon-card__arrow" aria-hidden="true">→</span>
+                </a>
+              ) : (
+                <Link href={watchUrl} className="latest-sermon-card__primary">
+                  <span>Watch Latest Sermon</span>
+                  <span className="latest-sermon-card__arrow" aria-hidden="true">→</span>
                 </Link>
-              </div>
+              )}
+              <Link href="/sermons" className="latest-sermon-card__secondary" aria-label="View all sermons">
+                View All Sermons
+              </Link>
             </div>
           </div>
         </div>
@@ -236,4 +209,3 @@ export default function LatestMessage() {
     </section>
   );
 }
-
