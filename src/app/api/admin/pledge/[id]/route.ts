@@ -3,7 +3,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '../../../../../lib/prisma';
 import { requireAdmin } from '../../_guard';
-import { isProjectId } from '../../../../../lib/pledge/campaign';
 
 export const dynamic = 'force-dynamic';
 
@@ -14,8 +13,6 @@ type PatchBody = {
   surname?: string;
   email?: string;
   note?: string;
-  /** A project id, or null to clear it. Anything else is rejected, never stored. */
-  project?: string | null;
 };
 
 export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }> }) {
@@ -39,17 +36,6 @@ export async function PATCH(req: Request, ctx: { params: Promise<{ id: string }>
     }
     data.email = e;
     data.normalizedEmail = e;
-  }
-  // The office moves a pledge between projects, or clears the allocation when
-  // someone pledged before deciding. An unrecognised id is a client bug or a
-  // probe, and is refused rather than written.
-  if (body.project === null || body.project === '') {
-    data.project = null;
-  } else if (typeof body.project === 'string') {
-    if (!isProjectId(body.project)) {
-      return NextResponse.json({ error: 'Unknown project.' }, { status: 400 });
-    }
-    data.project = body.project;
   }
 
   try {

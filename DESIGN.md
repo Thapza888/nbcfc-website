@@ -5339,19 +5339,6 @@ window. The migration has since been applied to production by hand
 figures are live before the page is; the guard stays because the code must
 survive the next additive column the same way.
 
-**The ledger had to learn the column too.** `/admin/pledge` listed date, name,
-email, the two amounts and status — the pledge now carries a project the office
-could not see, and a CSV with no `project` column cannot be reconciled against
-the three target amounts. Fixed in the same shape as the rest of the surface:
-the table gains a **Project** column printing the name the congregation saw
-(never the stored id), an unallocated pledge prints **"Not specified"** rather
-than an empty cell, the edit dialog gains a project select with a
-clear-to-null option, the CSV carries `project` as the display name, and the
-PATCH route validates against `isProjectId` and answers 400 for anything else.
-Verified on a local session: the column renders, an edit round-trips through
-`PATCH`, the CSV emits the name, an unknown id is refused, and clearing writes
-null.
-
 ### 14.6 Performance — three measured causes, all fixed
 
 | Cause | Before | After |
