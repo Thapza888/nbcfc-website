@@ -189,11 +189,11 @@ export default function LatestMessage() {
                   rel="noopener noreferrer"
                   className="latest-sermon-card__primary"
                 >
-                  Watch Message
+                  Watch Latest Sermon
                 </a>
               ) : (
                 <Link href={watchUrl} className="latest-sermon-card__primary">
-                  Watch Message
+                  Watch Latest Sermon
                 </Link>
               )}
               <Link href="/sermons" className="latest-sermon-card__secondary" aria-label="View all sermons">
