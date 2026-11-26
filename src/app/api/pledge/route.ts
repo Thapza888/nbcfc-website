@@ -31,6 +31,7 @@ import { createHash } from 'node:crypto';
 import { prisma } from '../../../lib/prisma';
 import { rateLimit } from '../../../lib/pledge/rateLimit';
 import { getPublicTotals } from '../../../lib/pledge/totals';
+import { isProjectId, projectById, type ProjectId } from '../../../lib/pledge/campaign';
 import {
   sendOfficeNotificationEmail,
   sendPledgerConfirmationEmail,
@@ -78,6 +79,7 @@ type Body = {
   consent?: unknown;
   monthlyCents?: unknown;
   totalCents?: unknown;
+  project?: unknown;
   website?: unknown;       // honeypot
 };
 
@@ -147,6 +149,21 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: false, field: 'totalCents', error: 'Please enter a total pledge amount in Rand.' }, { status: 400 });
     }
 
+    // A project is optional — the pledge form inside the New Building section
+    // does not name one — but if one is sent it must be a real campaign project
+    // from the allowlist. Never trust the label the browser chose to send.
+    const rawProject = getString(body.project);
+    let project: ProjectId | null = null;
+    if (rawProject) {
+      if (!isProjectId(rawProject)) {
+        return NextResponse.json(
+          { success: false, field: 'project', error: 'Please choose the project this pledge supports.' },
+          { status: 400 }
+        );
+      }
+      project = rawProject;
+    }
+
     if (!rateLimit.perEmail(email)) {
       return NextResponse.json({ success: false, error: 'Too many submissions from this email. Please try again later.' }, { status: 429 });
     }
@@ -154,12 +171,18 @@ export async function POST(req: Request) {
     const normalizedEmail = email.toLowerCase();
     const userAgent = (req.headers.get('user-agent') || '').slice(0, 500);
 
-    // Same person, same amounts, moments apart: one pledge, not two.
+    // Same person, same amounts, same project, moments apart: one pledge, not
+    // two. The project is part of the identity of the pledge — the same amount
+    // given to two different projects is two commitments, not a double-tap.
+    // When no project is named the clause is omitted entirely rather than set
+    // to null, so this query still runs against a database that has not yet
+    // had the pledge-project migration applied.
     const recentDuplicate = await prisma.pledge.findFirst({
       where: {
         normalizedEmail,
         monthlyCents,
         totalCents,
+        ...(project ? { project } : {}),
         deletedAt: null,
         createdAt: { gte: new Date(Date.now() - DUPLICATE_WINDOW_MS) },
       },
@@ -185,6 +208,10 @@ export async function POST(req: Request) {
           normalizedEmail,
           monthlyCents,
           totalCents,
+          // Written only when a project was actually named. A null is left out
+          // of the insert rather than written, so a pledge from the older form
+          // cannot fail on a database that has not had the migration applied.
+          ...(project ? { project } : {}),
           consentAt: new Date(),
           ipHash: hashIp(ip),
           userAgent,
@@ -202,11 +229,14 @@ export async function POST(req: Request) {
 
     // Emails — fire and forget; do not block the response. Both run with the
     // same timeout/safety as the existing pledge-equivalent /api/contact-email.
+    // The office needs the project: a pledge it cannot allocate to a project is
+    // a phone call, not a figure.
+    const projectName = projectById(project)?.name ?? null;
     const promisedConfirmation = sendPledgerConfirmationEmail({
-      firstName, surname, email, monthlyCents, totalCents,
+      firstName, surname, email, monthlyCents, totalCents, projectName,
     });
     const promisedOffice = sendOfficeNotificationEmail({
-      firstName, surname, email, monthlyCents, totalCents,
+      firstName, surname, email, monthlyCents, totalCents, projectName,
     });
     void Promise.allSettled([promisedConfirmation, promisedOffice]).then((results) => {
       for (const r of results) {

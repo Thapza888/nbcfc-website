@@ -16,12 +16,17 @@ type PledgeConfirmedArgs = {
   email: string;
   monthlyCents: number;
   totalCents: number;
+  /** The project the pledge is counted against, when the pledger named one. */
+  projectName?: string | null;
 };
 
 export async function sendPledgerConfirmationEmail(args: PledgeConfirmedArgs): Promise<{ ok: boolean; error?: string }> {
   const monthly = formatRand(args.monthlyCents);
   const total = formatRand(args.totalCents);
-  const url = `${siteUrl()}/new-building-project#pledge`;
+  const projectRow = args.projectName
+    ? `<tr><td style="padding: 4px 16px 4px 0; color: #6b7280;">Project</td><td style="padding: 4px 0; font-weight: 600;">${args.projectName}</td></tr>`
+    : '';
+  const url = `${siteUrl()}/pledge`;
 
   const subject = `Your pledge towards the new NBCFC campus — ${total}`;
   const html = `
@@ -29,6 +34,7 @@ export async function sendPledgerConfirmationEmail(args: PledgeConfirmedArgs): P
   <h2 style="font-family: 'Montserrat', sans-serif; margin: 0 0 16px 0;">Thank you, ${args.firstName}.</h2>
   <p>We're grateful for your pledge towards the new NBCFC campus. Your commitment brings us one step closer to a place where more people can encounter God, live in freedom, discover their purpose, and make a difference.</p>
   <table cellpadding="0" cellspacing="0" style="border-collapse: collapse; margin: 24px 0; font-variant-numeric: tabular-nums;">
+    ${projectRow}
     <tr><td style="padding: 4px 16px 4px 0; color: #6b7280;">Monthly pledge</td><td style="padding: 4px 0; font-weight: 600;">${monthly}</td></tr>
     <tr><td style="padding: 4px 16px 4px 0; color: #6b7280;">Total pledge</td><td style="padding: 4px 0; font-weight: 600;">${total}</td></tr>
   </table>
@@ -40,6 +46,7 @@ export async function sendPledgerConfirmationEmail(args: PledgeConfirmedArgs): P
     `Thank you, ${args.firstName}.`,
     ``,
     `Your pledge towards the new NBCFC campus:`,
+    ...(args.projectName ? [`Project: ${args.projectName}`] : []),
     `Monthly: ${monthly}`,
     `Total:   ${total}`,
     ``,
@@ -64,6 +71,7 @@ type NotifyOfficeArgs = {
   email: string;
   monthlyCents: number;
   totalCents: number;
+  projectName?: string | null;
 };
 
 export async function sendOfficeNotificationEmail(args: NotifyOfficeArgs): Promise<{ ok: boolean; error?: string; skipped?: boolean }> {
@@ -74,6 +82,9 @@ export async function sendOfficeNotificationEmail(args: NotifyOfficeArgs): Promi
   }
   const monthly = formatRand(args.monthlyCents);
   const total = formatRand(args.totalCents);
+  const projectRow = args.projectName
+    ? `<tr><td style="padding: 4px 12px 4px 0; color: #6b7280;">Project</td><td>${args.projectName}</td></tr>`
+    : '';
   const subject = `New pledge: ${args.firstName} ${args.surname} — ${total}`;
   const html = `
 <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;">
@@ -81,6 +92,7 @@ export async function sendOfficeNotificationEmail(args: NotifyOfficeArgs): Promi
   <table cellpadding="0" cellspacing="0" style="border-collapse: collapse; margin: 12px 0;">
     <tr><td style="padding: 4px 12px 4px 0; color: #6b7280;">Name</td><td>${args.firstName} ${args.surname}</td></tr>
     <tr><td style="padding: 4px 12px 4px 0; color: #6b7280;">Email</td><td><a href="mailto:${args.email}">${args.email}</a></td></tr>
+    ${projectRow}
     <tr><td style="padding: 4px 12px 4px 0; color: #6b7280;">Monthly</td><td style="font-variant-numeric: tabular-nums;">${monthly}</td></tr>
     <tr><td style="padding: 4px 12px 4px 0; color: #6b7280;">Total</td><td style="font-variant-numeric: tabular-nums; font-weight: 600;">${total}</td></tr>
   </table>
@@ -91,7 +103,10 @@ export async function sendOfficeNotificationEmail(args: NotifyOfficeArgs): Promi
       to: office,
       subject,
       html,
-      text: `New Building Pledge\nName: ${args.firstName} ${args.surname}\nEmail: ${args.email}\nMonthly: ${monthly}\nTotal: ${total}`,
+      text:
+        `New Building Pledge\nName: ${args.firstName} ${args.surname}\nEmail: ${args.email}` +
+        (args.projectName ? `\nProject: ${args.projectName}` : '\nProject: not named') +
+        `\nMonthly: ${monthly}\nTotal: ${total}`,
     });
     return { ok: true };
   } catch (err) {

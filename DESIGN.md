@@ -5195,6 +5195,290 @@ makes no claim about its own coverage, which is the only form that needs no sixt
 
 ---
 
+## 14. `/pledge` — the campaign page
+
+**Status: built and verified locally. Not deployed. Four bands, all figures server-rendered, no unverified row claimed below.**
+
+### 14.1 What it is, and what it is not
+
+`/pledge` is the campaign's own page, carved out of the pledge section on
+`/new-building-project`. That section answers "how is the campaign going?" and
+opens a modal form that cannot name a project. This page answers the second
+question the section created — *which part of the building does my pledge
+belong to?* — and it is the only surface where a pledge carries a project.
+
+It is not a second campaign. There is one goal, one console component and one
+`/api/pledge` endpoint; this page reads the same `Pledge` table and writes
+through the same validated route.
+
+| Band | What it carries | Why here |
+|---|---|---|
+| 1. Hero | `.page-hero` shell, the church's own signage photograph, two art-directed crops | Same shell as the other 11 photo heroes (§13.2), so the page cannot drift into its own geometry |
+| 2. Projects | Three cards, each with its own target that falls as pledges arrive, then the form beneath them | The card is the decision; the form is where the decision is recorded. Splitting them by a scroll distance was the thing being fixed |
+| 3. Campaign | `PledgeConsole`, unchanged, on the campaign total | One barometer component site-wide. A second implementation would eventually disagree with the first |
+| 4. Giving | SnapScan, PayFast, bank transfer — duplicated from `/giving`, reference `Renovations` | A pledge is intent; a gift moves the number. The page must be able to take both |
+
+### 14.2 The figures, and how three passes arrived at them
+
+The church's "2027 Vision" document itemises three amounts and announces a
+fourth thing without a figure. Two owner clarifications settled it:
+
+1. **East Rand Campus Church and the "Church Renovation" are one thing, not
+   two.** The document gives them separate headings; the owner does not.
+2. **The remaining R400 000 belongs to that same thing, as one figure.** Not a
+   fourth card, and not an unassigned bay.
+
+So the campus carries the two added together, and the page now divides the full
+total into exactly three parts:
+
+| Line | Amount |
+|---|---|
+| East Rand Campus Church (R1 050 000 + R400 000) | **R1 450 000** |
+| Coffee Shop | R670 000 |
+| Guest Experience Center | R380 000 |
+| **Sum of the three** | **R2 500 000** |
+| **Stated campaign total** | **R2 500 000** |
+
+`UNALLOCATED_CENTS` is therefore zero and the dashed "not yet assigned" bay does
+not render. It stays derived rather than deleted, so if any figure moves the bay
+reappears by itself instead of a bar quietly reaching its total on parts that do
+not add up.
+
+**Card names are not the document's labels.** The document says "Church
+Renovation" and "Coffee Shop Renovation". The owner's instruction is to use the
+short names and drop "Renovation" from the cards: *East Rand Campus Church*,
+*Coffee Shop*, *Guest Experience Center*. The accounting labels live in this
+document, not on the page. Spelling is the owner's choice of "Center".
+
+The document also answers "why" for two of the three: *Family, community,
+relationships* for the coffee shop, and *Souls … because they matter to God and
+we want to do everything we can to get them back to church* for the guest
+experience. Those are the church's words on the cards. The campus card carries
+no such line, and the owner's instruction is to leave it that way rather than
+invent one.
+
+**Three passes, recorded rather than tidied away.** Pass one named the first
+card *East Rand Campus Church* at R1 050 000 and printed a R400 000 unassigned
+bay. Pass two read the document literally, renamed it *Church Renovation* and
+added the campus as a fourth full-width card worth R400 000. Both were wrong:
+the first split one figure across two readings of the total, the second split
+one thing into two cards. Pass three is what is built. The lesson is in the
+sequence — the document is an internal accounting artefact, and only the owner
+knows which of its lines are the same thing.
+
+Consequence for the barometer: the console's `goalCents` is
+`CAMPAIGN_TOTAL_CENTS = 250_000_000` in code, and `CampaignSettings.goalCents`
+reads the same figure in production. The code value is what the page reads, so an
+edit to that setting cannot silently shrink the campaign's own scale underneath
+its stated targets.
+
+**Correction, recorded rather than quietly fixed.** An earlier draft of this
+section said the database setting read R2 000 000 and needed raising. That was
+wrong about production: the live row has always been R2 500 000, and the
+R2 000 000 on screen during review came from this machine's test database, which
+had drifted. The test database now matches production at R2 500 000. Nothing on
+the live site needed removing.
+
+
+### 14.3 Reuse, and the two things deliberately not built
+
+- **`PledgeConsole`** — used unchanged. It already animates its rail by width
+  (not `scaleX`, which flattens the pill radius at low percentages) and honours
+  `prefers-reduced-motion`.
+- **`PledgeForm`** — gained three *optional* props (`projects`, `project`,
+  `onProjectChange`). Rendered without them it is the same component the modal
+  uses; `PledgeSection` passes nothing and is otherwise untouched. One form,
+  one validation path, one rate limit.
+- **No modal.** The card calls to action are anchors to `#pledge-form` that set
+  the selected project. A card opening a dialog would have needed a second copy
+  of the focus trap, scroll lock and Escape handling already in `PledgeSection`,
+  and two modal implementations drift.
+- **No per-card description sentence.** Each card carries a name, an index, a
+  target and figures. A sentence describing scope would be copy the church has
+  not written, on a page about money.
+
+### 14.4 Colour, type, motion — all tokens, no literals outside the photograph
+
+Surfaces are `--card-bg` with a 1px `--border-color` hairline and
+`--radius-card`. Nothing here is glass, gradient, shadowed or bento. Figures are
+Montserrat with `font-variant-numeric: tabular-nums`, so R670 000 and R1 050 000
+align on the digit rather than the glyph. The scope band is one hue at three
+opacities (1 / 0.62 / 0.38) — a print tonal step, not three competing colours —
+with the legend naming every segment so colour is never the only signal.
+
+Two measurement-driven corrections worth recording:
+
+1. **Empty rails were invisible.** The console and the cards used
+   `--bg-tertiary` (#0a0a0a) for the empty track, which is *darker* than the card
+   it sat on (#1a1a1a); at 0% the bar read as a hairline. Both now use
+   `--input-bg`, the token already tuned to sit one visible step off a card in
+   both themes.
+2. **The selected project option failed contrast in light mode.**
+   `--nbcfc-primary-text` on `--nbcfc-primary-tint` measures 3.9:1 — under AA for
+   the 11–13px labels it was applied to. Selection is now carried by border,
+   tint, radio and weight. axe confirmed 0 violations afterwards in all four
+   theme × width combinations.
+
+Motion: 0.7s width transition on the card fill (the console's own curve), 0.18s
+on hover states, `transform` and `background-color` only, all cancelled under
+`prefers-reduced-motion`.
+
+### 14.5 Per-project progress needs a column, and degrades without it
+
+`Pledge.project String?` plus `@@index([project, deletedAt])`, migration
+`20261126120000_add_pledge_project`. Nullable on purpose: every pledge taken
+before this page existed has no project, and backfilling it with a guess would
+be inventing a fact.
+
+`totals.ts` wraps the `groupBy` in a try/catch. On a database without the
+column the page prints R0 per project and logs
+`[pledge] per-project totals unavailable` instead of returning 500 — the cards
+and the target figures are static and still worth reading during a migration
+window. The migration has since been applied to production by hand
+(`psql -f`, column present, index present, existing rows untouched) so the
+figures are live before the page is; the guard stays because the code must
+survive the next additive column the same way.
+
+### 14.6 Performance — three measured causes, all fixed
+
+| Cause | Before | After |
+|---|---|---|
+| `force-dynamic` + DB round trip before the first byte | TTFB **1.30s** (vs 7ms for every cached route) | `revalidate = 60`, TTFB **3ms** |
+| Hero served as one 1500w URL on every device | 193 KB on a phone, LCP 3.7s | Width tiers whose descriptors state delivered pixels; phone fetched 54 KB |
+| Hero was a landscape render cropped into a portrait phone frame | half the photograph off-frame; same file for a 375px phone and a 1440px desk | two art-directed crops, local WebP; phone fetches **9–25 KB**, desk **26–61 KB** |
+
+The `force-dynamic` line was the larger error and it bought nothing: the page
+already re-fetches its own totals on mount and every 30s while visible, so a
+per-request render was paying 1.3s of LCP to make a figure that was about to be
+corrected marginally fresher. A minute of staleness is honest for a barometer;
+the first paint still carries real server-rendered figures, so there is no
+R0 flash.
+
+### 14.6.1 The photograph, and why it is two files
+
+The owner supplied the page's own image on 26 November 2026: the NBCFC signage
+on the lit corner of the building, shot portrait at 1638×2048. It replaces the
+campaign render that stood in as a placeholder.
+
+It cannot be one file. The shell is a **0.52** frame on a 375px phone and a
+**1.58–1.78** band on a desktop, and `object-fit: cover` on a 0.80 master would
+cut a desktop band through the middle of the vertical N-B-C-F-C, leaving two and
+a half letters — the only thing the photograph says, lost. So the browser gets
+two crops and a media query:
+
+| Crop | Geometry | Source region | Serves | Files (WebP) |
+|---|---|---|---|---|
+| **wide** | 1.78:1 | y 200–1120 of the master — N, B, C at full scale, F cut by the frame edge | `min-width: 1024px` | 960w 11.5 KB · 1280w 26 KB · 1638w 61 KB |
+| **tall** | 3:4 | the full sign, 6% of the width trimmed | everything below 1024px | 480w 9 KB · 720w 16 KB · 900w 25 KB · 1200w 53 KB |
+
+The F cut by the frame edge is deliberate: a partial letter reads as a crop. A
+sign clipped symmetrically top and bottom reads as a photograph that did not
+fit. The wide crop starts at y 200 rather than y 0 so the frame edge passes
+through the letterform, not through empty wall above the N.
+
+The master is 1638px wide, so 1638 is the ceiling. There is no 2x file beyond
+it and none is invented: on a 1440px screen at DPR 1 the 1638 file is already a
+0.88 downscale, and on Retina the browser takes the 1638 file and upscales. The
+photograph is grain-heavy 35mm with motion blur at the edges; a synthetic 2x
+would cost bytes and buy nothing visible.
+
+One JPEG exists — `tall-720.jpg` — only as the `<img src>` for a browser that
+reports no WebP support. Nothing modern fetches it. The whole set is 280 KB on
+disk for every device, against 193 KB for the single file it replaced.
+
+Two preloads carry the same srcsets and `sizes` as the two `<source>` elements,
+each with the `media` query it serves, so the browser fetches the crop it will
+render and never both. A single unqualified preload would download the wrong
+crop on every device that is not the one it was written for.
+
+**Opacity and scrim, both page-scoped.** The hero family runs 0.50–0.55 opacity
+and a three-stop bottom scrim. That band was set on photographs of scenes with
+bright skies; this one is a grey wall with white lettering, and at 0.55 the sign
+dissolved into the backing. This page runs **0.70** and pays for it with a
+five-stop scrim that holds the top two-fifths almost clear and drops to 0.85 by
+52% of the height. 52% is not a guess: the headline's top edge measures at
+53–54% of the hero at every width from 375 to 1440, so the drop has to have
+happened by then. The letters read above the type and disappear behind it
+instead of fighting it.
+
+Contrast was measured, not assumed: with the hero text hidden, the brightest 1%
+of the pixels under the headline and under the subtitle were sampled from the
+rendered page at 375, 768, 1024, 1280 and 1440.
+
+| Width | Headline background | White on it | Subtitle background | White on it |
+|---|---|---|---|---|
+| 375 | L 0.0251 | **13.98:1** | L 0.0044 | 19.30:1 |
+| 768 | L 0.0081 | **18.08:1** | L 0.0027 | 19.94:1 |
+| 1024 | L 0.0405 | **11.60:1** | L 0.0033 | 19.71:1 |
+| 1280 | L 0.0250 | **13.99:1** | L 0.0031 | 19.79:1 |
+| 1440 | L 0.0340 | **12.50:1** | L 0.0031 | 19.79:1 |
+
+Worst case 11.60:1 against a 4.5:1 floor. The subtitle is `--hero-text-secondary`
+(0.88 white), which composited on those backgrounds still clears 14:1.
+
+**Measured, both instruments, on the local production build:**
+
+| Row | Instrumented CDP¹ | Lighthouse mobile (simulate)² |
+|---|---|---|
+| FCP | 0.86s | 1.1s |
+| **LCP** | **1.49s** | **3.1s** |
+| LCP element | the hero `<img>` (`tall-900.webp`, 25 KB) | — |
+| CLS | 0.032³ | 0 |
+| TBT | — | 10ms |
+| Performance score | — | **94** |
+| Accessibility | — | **100** |
+| Best practices | — | **100** |
+| Total transfer | — | 446 KiB |
+
+¹ 412×823, DPR 1.75, 4× CPU throttle, 1.6 Mbps down / 750 kbps up, 150ms RTT.
+² `lighthouse --form-factor=mobile --throttling-method=simulate`.
+³ The one shift is the hero content block at 1454ms, when the Montserrat
+swap changes the headline's line breaks and the bottom-anchored block reflows.
+It is 0.032 against a 0.1 budget and it is the font, not the photograph: with
+the image hidden the shift still measures the same.
+
+The two LCP numbers disagree and both are reported. The instrumented run
+watches the actual paint; Lantern models it from a trace and is the harsher of
+the two. The photograph changed the instrumented number from 2.17s to **1.49s**
+and Lighthouse's from 3.2s to 3.1s, and **LCP is still not a clean pass under
+Lighthouse's model** — 3.1s against the 2.5s budget — so it is not claimed as
+one. Shrinking the hero further will not close that gap: at 25 KB it is no
+longer the weight, and the remaining simulated cost is the CSS/JS/font chain
+every route on this site pays. The 3.7s LCP recorded on `/` before this page
+existed is the same ceiling.
+
+Route JS: **6.95 kB** page, **115 kB** first load against the 120 kB church
+budget.
+
+### 14.7 Accessibility — what was run, and what was not
+
+| Check | Result |
+|---|---|
+| axe (critical + serious) | **0** at 375 and 1280, dark and light |
+| Keyboard walkthrough | **22** in-page stops, every interactive element reachable, every one paints a visible ring |
+| Visible focus | `outline: 2px solid var(--nbcfc-primary)`, offset 3px, on every control |
+| Target size (2.5.8) | No sub-24px target except the consent sentence's inline `visit our Giving page` link, which the inline exception covers |
+| Link names | Three identical card links would read as three identical entries in a screen-reader link list; each now carries the project name in a `.visually-hidden` span |
+| Form labels | None missing — every input has a `<label>`; the project fieldset is a real `fieldset`/`legend` of radios |
+
+**Screen readers: NOT RUN.** No loopback audio device, no Windows host and no
+Android device in this environment. The accessibility tree was inspected through
+CDP as substitute evidence, which is not a substitute for a screen-reader pass
+and is not recorded as one.
+
+### 14.8 The entry point, and the one place copy was added
+
+Nothing linked to `/pledge` but the sitemap. A page nothing links to is reachable
+only by search engine. `PledgeSection` now carries one quiet secondary link
+beneath **Make a pledge** — *"Pledge to a specific project →"* — so the campaign
+page is reachable from the campaign. On phones, where the sticky bar replaces the
+in-flow button, the row is kept and the primary button hidden, so the link does
+not disappear on the device most givers use.
+
+**These six words are drafted copy and need the church's approval.**
+
+---
+
 ## Current root-contract validator — whole-site and `/about/pastors` G1
 
 **Scope and evidence.** This is the current root-document verdict, superseding

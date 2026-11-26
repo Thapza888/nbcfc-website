@@ -68,8 +68,40 @@
 
 .ctaRow {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
   margin-top: 2rem;
+}
+
+/* The quieter of the two calls to action: same type voice as `.cta`, no fill.
+   It sits below the primary button so the section still reads as one decision.
+   `min-height` is the touch target: this is a standalone link, not one wrapped
+   inside a sentence, so the 24px minimum applies to it. */
+.projectLink {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--nbcfc-primary-text);
+  text-decoration: none;
+  border-radius: var(--radius-control);
+}
+
+.projectLink:hover {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.projectLink:focus-visible {
+  outline: 2px solid var(--nbcfc-primary);
+  outline-offset: 3px;
 }
 
 /* Matches `.building__btn` + `.building__btn--primary` exactly: same padding,
@@ -301,7 +333,15 @@
     display: block;
   }
 
+  /* The row stays on phones for the project link — the sticky bar only offers
+     "Pledge", and hiding the row outright left the campaign page unreachable
+     on the device most givers use. The in-flow primary button is dropped
+     because it would sit a few pixels above an identical sticky one. */
   .ctaRow {
+    margin-top: 1.25rem;
+  }
+
+  .ctaRow .cta {
     display: none;
   }
 }

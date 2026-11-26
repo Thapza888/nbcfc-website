@@ -14,6 +14,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
 import Image from 'next/image';
+import Link from 'next/link';
 import { motion, useReducedMotion } from 'framer-motion';
 import { fadeUp } from '../Animations/Animations';
 import PledgeConsole from './PledgeConsole';
@@ -248,6 +249,14 @@ export default function PledgeSection({ copy, initial }: Props) {
               →
             </span>
           </button>
+          {/* The campaign page exists to let a giver name the project their
+              pledge supports, which this section's form cannot do. Without a
+              route to it from the one place the campaign is announced, the page
+              is reachable only from the sitemap. */}
+          <Link href="/pledge" className={styles.projectLink}>
+            Pledge to a specific project
+            <span aria-hidden="true"> →</span>
+          </Link>
         </div>
       </motion.div>
 
