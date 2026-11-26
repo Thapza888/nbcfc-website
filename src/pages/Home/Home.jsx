@@ -8,6 +8,7 @@ import WhatsHappening from '../../components/WhatsHappening/WhatsHappening';
 import LatestMessage from '../../components/LatestMessage/LatestMessage';
 import Ministries from '../../components/Ministries/Ministries';
 import GetInvolved from '../../components/GetInvolved/GetInvolved';
+import ResourcesBand from '../../components/Common/ResourcesBand/ResourcesBand';
 import './Home.css';
 
 /**
@@ -96,6 +97,7 @@ function Home({ upcomingEvents = [] }) {
         </div>
       </section>
       <WhatsHappening upcoming={upcomingEvents} />
+      <ResourcesBand />
       <LatestMessage />
       <Ministries />
 

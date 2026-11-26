@@ -1,0 +1,103 @@
+/* ─────────────────────────────────────
+   RESOURCES BAND — phones only.
+
+   The floating RESOURCES tab is not rendered below 768px: a fixed overlay on
+   a narrow screen sits in the thumb zone and lands on whatever scrolls past
+   it. This band is the same destination placed in the flow of the page, so it
+   can never cover anything and nothing can cover it.
+
+   The breakpoint is the tab's own (see WebsiteFeedbackFab.css). If that one
+   changes, this one changes with it.
+
+   Deliberately not a card: the page already carries six of them. One rule, one
+   label, one line, one arrow — the same grammar as the event row directly
+   above it.
+───────────────────────────────────── */
+
+.res-band {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  .res-band {
+    display: block;
+  }
+}
+
+.res-band__inner {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: clamp(1.25rem, 5vw, 3rem);
+  padding-right: clamp(1.25rem, 5vw, 3rem);
+}
+
+.res-band__link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.15rem 0;
+  border-top: 1px solid var(--border-color, rgba(255, 255, 255, 0.1));
+  text-decoration: none;
+}
+
+.res-band__link:focus-visible {
+  outline: 2px solid var(--nbcfc-primary-text, #3a6f6f);
+  outline-offset: 3px;
+  border-radius: var(--radius-card);
+}
+
+.res-band__text {
+  min-width: 0;
+}
+
+.res-band__label {
+  display: block;
+  font-family: 'Montserrat', system-ui, sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--nbcfc-primary-text, #3a6f6f);
+  transition: color 0.18s ease;
+}
+
+.res-band__desc {
+  display: block;
+  margin-top: 0.4rem;
+  max-width: 40ch;
+  font-family: 'Poppins', system-ui, sans-serif;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.7));
+  text-wrap: pretty;
+}
+
+.res-band__arrow {
+  width: 18px;
+  height: 18px;
+  flex: none;
+  color: var(--text-secondary, rgba(255, 255, 255, 0.7));
+  transition: transform 0.18s ease, color 0.18s ease;
+}
+
+.res-band__link:hover .res-band__label,
+.res-band__link:hover .res-band__arrow {
+  color: var(--nbcfc-primary-text, #3a6f6f);
+}
+
+.res-band__link:hover .res-band__arrow {
+  transform: translateX(3px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .res-band__label,
+  .res-band__arrow {
+    transition: none;
+  }
+
+  .res-band__link:hover .res-band__arrow {
+    transform: none;
+  }
+}

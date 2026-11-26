@@ -10,7 +10,13 @@ corner and revealing itself after 380px of scroll.
 
 ## What it is now
 
-Tablet and desktop unchanged. **Below 768px it is not rendered.**
+Tablet and desktop unchanged. **Below 768px the tab is not rendered**, and a
+short inline band in the flow of the homepage — directly after the events
+section — carries the same link instead:
+
+`src/components/Common/ResourcesBand/` — one rule, the label, one line, one
+arrow. It is `display: none` at 768 and up, so exactly one affordance exists at
+every width: the band on phones, the tab above them.
 
 ## Why, and what it reverses
 
@@ -41,13 +47,16 @@ There is no better position, because the objection is to a fixed overlay on a
 narrow screen rather than to this corner. Higher up is where the copy is; lower
 down is the thumb; the left edge is where the headings break.
 
-## Nothing is lost
+## Reachability on a phone
 
-`/resources` is still reachable on a phone:
-
+- the **Resources band** after the events section on the homepage
 - hamburger → **Watch & Listen** → Resources
 - the footer's `Resources` link
 - the search index, which carries it as `Resources Library`
+
+The band is homepage-only. Every other route loses the shortcut on a phone and
+relies on the drawer and the footer; if that is not acceptable, the band is a
+drop-in component and can be added to those routes in the same place. 
 
 Verified in a phone-sized browser: the drawer expands and the `/resources`
 anchor is present.
@@ -63,6 +72,7 @@ people expect a control to occupy. It is not focusable when hidden and carries a
 | | 375 | 768 | 1280 |
 |---|---|---|---|
 | Tab rendered | no (display: none) | yes, 42×104 | yes, 44×120 |
+| Band rendered | yes, 335×100 | no | no |
 | `.back-to-top` | 40×40 at x 319 y 754 | 44×44 | 44×44 |
 | Tab reachable by keyboard | no | yes | yes |
 
