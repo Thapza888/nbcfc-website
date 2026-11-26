@@ -98,6 +98,17 @@ export default function LatestMessage() {
   const speaker = speakerSegment.toLowerCase() === 'nbcfc' ? '' : speakerSegment;
   const description = displayVideo.description;
   const dateLabel = formatDate(displayVideo.publishedAt);
+  // The date is set large in the panel from 641px up. Split into its parts here
+  // rather than in CSS, because "22" and "NOV" are two type sizes, not one
+  // string upper-cased.
+  const publishedDate = new Date(displayVideo.publishedAt);
+  const hasPublishedDate = !Number.isNaN(publishedDate.getTime());
+  const dayNumber = hasPublishedDate
+    ? new Intl.DateTimeFormat('en-ZA', { day: '2-digit' }).format(publishedDate)
+    : '';
+  const monthLabel = hasPublishedDate
+    ? new Intl.DateTimeFormat('en-ZA', { month: 'short' }).format(publishedDate).toUpperCase()
+    : '';
   const watchUrl = displayVideo.videoUrl || '/sermons';
   const isExternal = watchUrl.startsWith('http');
   const videoId = extractVideoIdFromUrl(displayVideo.videoUrl);
@@ -124,8 +135,6 @@ export default function LatestMessage() {
       <div className="latest-sermon-card__media-overlay" />
       {videoId && (
         <div className="latest-sermon-card__play" aria-hidden="true">
-          <span className="latest-sermon-card__play-ring" />
-          <span className="latest-sermon-card__play-ring latest-sermon-card__play-ring--slow" />
           <span className="latest-sermon-card__play-icon">▶</span>
         </div>
       )}
@@ -159,46 +168,67 @@ export default function LatestMessage() {
             )}
           </div>
 
-          {/* Glass content panel */}
+          {/* Content panel */}
           <div className="latest-sermon-card__content">
-            <div className="latest-sermon-card__meta">
-              <span className="latest-sermon-card__date">
-                {speaker ? `${speaker} · ${dateLabel}` : dateLabel}
-              </span>
-            </div>
+            <div className="latest-sermon-card__body">
+              <div className="latest-sermon-card__meta">
+                {speaker && (
+                  <>
+                    <span className="latest-sermon-card__speaker">{speaker}</span>
+                    <span className="latest-sermon-card__sep" aria-hidden="true"> · </span>
+                  </>
+                )}
+                <span className="latest-sermon-card__date">{dateLabel}</span>
+              </div>
 
-            {/* h2, not h3 — this sits directly under the page h1 on /resources
-                and /, so an h3 here skipped a level and broke the outline. */}
-            <h2 className="latest-sermon-card__title">{sermonTitle || rawTitle}</h2>
+              {/* h2, not h3 — this sits directly under the page h1 on /resources
+                  and /, so an h3 here skipped a level and broke the outline. */}
+              <h2 className="latest-sermon-card__title">{sermonTitle || rawTitle}</h2>
 
-            {description && (
-              <p className="latest-sermon-card__description">{description}</p>
-            )}
-
-            {!description && (
-              <p className="latest-sermon-card__description">
-                Receive a fresh word from this week&apos;s Sunday celebration and stay connected to what God is saying at NBCFC.
-              </p>
-            )}
-
-            <div className="latest-sermon-card__actions">
-              {isExternal ? (
-                <a
-                  href={watchUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="latest-sermon-card__primary"
-                >
-                  Watch Latest Sermon
-                </a>
-              ) : (
-                <Link href={watchUrl} className="latest-sermon-card__primary">
-                  Watch Latest Sermon
-                </Link>
+              {description && (
+                <p className="latest-sermon-card__description">{description}</p>
               )}
-              <Link href="/sermons" className="latest-sermon-card__secondary" aria-label="View all sermons">
-                View All Sermons
-              </Link>
+
+              {!description && (
+                <p className="latest-sermon-card__description">
+                  Receive a fresh word from this week&apos;s Sunday celebration and stay connected to what God is saying at NBCFC.
+                </p>
+              )}
+
+              {/* The poster already says the sermon name and the preacher, so
+                  this panel says the one thing the poster cannot: when. The
+                  numeral and month are decorative; rail-full carries the date
+                  as text for assistive tech. */}
+              <div className="latest-sermon-card__rail">
+                <time
+                  className="latest-sermon-card__rail-date"
+                  dateTime={displayVideo.publishedAt}
+                >
+                  <span className="latest-sermon-card__rail-day" aria-hidden="true">{dayNumber}</span>
+                  <span className="latest-sermon-card__rail-month" aria-hidden="true">{monthLabel}</span>
+                  <span className="latest-sermon-card__rail-full">{dateLabel}</span>
+                </time>
+              </div>
+
+              <div className="latest-sermon-card__actions">
+                {isExternal ? (
+                  <a
+                    href={watchUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="latest-sermon-card__primary"
+                  >
+                    Watch Latest Sermon
+                  </a>
+                ) : (
+                  <Link href={watchUrl} className="latest-sermon-card__primary">
+                    Watch Latest Sermon
+                  </Link>
+                )}
+                <Link href="/sermons" className="latest-sermon-card__secondary" aria-label="View all sermons">
+                  View All Sermons
+                </Link>
+              </div>
             </div>
           </div>
         </div>
