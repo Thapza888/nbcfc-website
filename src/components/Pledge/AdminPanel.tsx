@@ -13,6 +13,7 @@
 
 import React, { useCallback, useEffect, useState } from 'react';
 import { DEFAULT_GOAL_CENTS, formatRand } from '../../lib/pledge/format';
+import { CAMPAIGN_PROJECTS, projectById } from '../../lib/pledge/campaign';
 import styles from './AdminPanel.module.css';
 
 type PledgeRow = {
@@ -20,6 +21,10 @@ type PledgeRow = {
   firstName: string;
   surname: string;
   email: string;
+  /** The project the pledge was made against, or null for one that predates
+      the campaign page. The ledger prints the name the congregation saw, never
+      the stored id. */
+  project: string | null;
   monthlyCents: number;
   totalCents: number;
   deletedAt: string | null;
@@ -137,6 +142,9 @@ export default function AdminPanel({ adminEmail }: Props) {
       alert('Name fields required.');
       return;
     }
+    // The select always submits a value: an id, or '' for "Not specified",
+    // which the route stores as null.
+    patch.project = String(fd.get('project') ?? '') || null;
     try {
       const res = await fetch(`/api/admin/pledge/${editing.id}`, {
         method: 'PATCH',
@@ -295,6 +303,7 @@ export default function AdminPanel({ adminEmail }: Props) {
                 <th scope="col">First name</th>
                 <th scope="col">Surname</th>
                 <th scope="col">Email</th>
+                <th scope="col">Project</th>
                 <th scope="col" className={styles.numCol}>Monthly (R)</th>
                 <th scope="col" className={styles.numCol}>Total (R)</th>
                 <th scope="col">Status</th>
@@ -303,15 +312,16 @@ export default function AdminPanel({ adminEmail }: Props) {
             </thead>
             <tbody>
               {loading ? (
-                <tr><td colSpan={8} className={styles.empty}>Loading…</td></tr>
+                <tr><td colSpan={9} className={styles.empty}>Loading…</td></tr>
               ) : rows.length === 0 ? (
-                <tr><td colSpan={8} className={styles.empty}>No pledges match the filter.</td></tr>
+                <tr><td colSpan={9} className={styles.empty}>No pledges match the filter.</td></tr>
               ) : rows.map((r) => (
                 <tr key={r.id} className={r.deletedAt ? styles.deleted : ''}>
                   <td>{new Date(r.createdAt).toLocaleDateString('en-ZA')}</td>
                   <td>{r.firstName}</td>
                   <td>{r.surname}</td>
                   <td>{r.email}</td>
+                  <td>{r.project ? projectById(r.project)?.name ?? r.project : <span className={styles.muted}>Not specified</span>}</td>
                   <td className={styles.numCol}>{formatRand(r.monthlyCents)}</td>
                   <td className={styles.numCol}><strong>{formatRand(r.totalCents)}</strong></td>
                   <td>{r.deletedAt ? <span className={styles.badgeRed}>Deleted</span> : <span className={styles.badgeGreen}>Active</span>}</td>
@@ -349,6 +359,15 @@ export default function AdminPanel({ adminEmail }: Props) {
               <label className={styles.field}>
                 <span>Email</span>
                 <input type="email" name="email" defaultValue={editing.email} required maxLength={254} />
+              </label>
+              <label className={styles.field}>
+                <span>Project</span>
+                <select name="project" defaultValue={editing.project ?? ''}>
+                  <option value="">Not specified</option>
+                  {CAMPAIGN_PROJECTS.map((p) => (
+                    <option key={p.id} value={p.id}>{p.name}</option>
+                  ))}
+                </select>
               </label>
               <div className={styles.row2}>
                 <label className={styles.field}>

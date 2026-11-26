@@ -4,6 +4,7 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '../../../../lib/prisma';
 import { requireAdmin } from '../_guard';
+import { projectById } from '../../../../lib/pledge/campaign';
 
 export const dynamic = 'force-dynamic';
 
@@ -36,7 +37,11 @@ export async function GET(req: Request) {
   });
 
   if (format === 'csv') {
-    const header = ['id', 'createdAt', 'firstName', 'surname', 'email', 'monthlyCents', 'totalCents', 'deletedAt'];
+    // The project is written as the name the congregation sees, not the stored
+    // id: this file is read by the finance office, and `church-renovation` is
+    // not a thing anyone says out loud. A pledge made before the column
+    // existed carries no project and exports as an empty cell.
+    const header = ['id', 'createdAt', 'firstName', 'surname', 'email', 'project', 'monthlyCents', 'totalCents', 'deletedAt'];
     const escape = (v: unknown) => {
       const s = v === null || v === undefined ? '' : String(v);
       return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
@@ -49,6 +54,7 @@ export async function GET(req: Request) {
         escape(r.firstName),
         escape(r.surname),
         escape(r.email),
+        escape(r.project ? projectById(r.project)?.name ?? r.project : ''),
         escape(r.monthlyCents),
         escape(r.totalCents),
         escape(r.deletedAt?.toISOString() ?? ''),
