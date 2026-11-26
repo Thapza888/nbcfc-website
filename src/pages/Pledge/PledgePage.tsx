@@ -4,8 +4,8 @@
 //
 // Four sections, in the owner's order:
 //   1. Hero, on the shared inner-page shell (src/styles/page-hero.css)
-//   2. One block stating what the campaign builds — three amounts and the
-//      campaign total — and the pledge form directly beneath it
+//   2. One framed triptych — three photographed panels with a name, an amount
+//      and the church's reason — and the campaign total beneath them
 //   3. The full campaign instrument — pledged and received on one scale
 //   4. Giving rails: SnapScan, PayFast, bank transfer, under one reference
 //
@@ -278,23 +278,47 @@ export default function PledgePage({ initial }: Props) {
             </p>
           </header>
 
-          <ul className="pledge-build">
-            {CAMPAIGN_PROJECTS.map((project) => (
-              <li key={project.id} className="pledge-build__row">
-                <h3 className="pledge-build__name">{project.name}</h3>
-                <p className="pledge-build__amount">{formatRand(project.targetCents)}</p>
-                {/* The church's own reason for the project, in the church's
-                    words. Two of the three carry one; the campus has none in the
-                    document, so its row carries none rather than an invented
-                    sentence. */}
-                {project.why && <p className="pledge-build__why">{project.why}</p>}
-              </li>
-            ))}
-            <li className="pledge-build__row pledge-build__row--total">
-              <p className="pledge-build__name">Campaign total</p>
-              <p className="pledge-build__amount">{formatRand(CAMPAIGN_TOTAL_CENTS)}</p>
-            </li>
-          </ul>
+          <div className="pledge-build">
+            <ul className="pledge-panels">
+              {CAMPAIGN_PROJECTS.map((project) => (
+                <li key={project.id} className="pledge-panel">
+                  <div className="pledge-panel__media">
+                    <picture>
+                      {/* Desktop is a square, so three sit side by side as one
+                          photographic strip. Phones get a 16:10 crop of the
+                          same photograph: three squares stacked would take a
+                          screen and a half before a single figure was read. */}
+                      <source
+                        media="(min-width: 768px)"
+                        type="image/webp"
+                        srcSet={`/images/${project.photo.base}-square-400.webp 400w, /images/${project.photo.base}-square-800.webp 800w`}
+                        sizes="(min-width: 768px) 33vw, 100vw"
+                      />
+                      <img
+                        src={`/images/${project.photo.base}-wide-800.webp`}
+                        srcSet={`/images/${project.photo.base}-wide-400.webp 400w, /images/${project.photo.base}-wide-800.webp 800w`}
+                        sizes="100vw"
+                        alt={project.photo.alt}
+                        width={800}
+                        height={500}
+                        loading="lazy"
+                        decoding="async"
+                      />
+                    </picture>
+                  </div>
+                  <div className="pledge-panel__body">
+                    <h3 className="pledge-panel__name">{project.name}</h3>
+                    <p className="pledge-panel__amount">{formatRand(project.targetCents)}</p>
+                    {project.why && <p className="pledge-panel__why">{project.why}</p>}
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <div className="pledge-build__total">
+              <p className="pledge-build__total-label">Campaign total</p>
+              <p className="pledge-build__total-amount">{formatRand(CAMPAIGN_TOTAL_CENTS)}</p>
+            </div>
+          </div>
 
           {/* ═══ 2b. THE FORM ═══ */}
           <div id="pledge-form" className="pledge-form-band">

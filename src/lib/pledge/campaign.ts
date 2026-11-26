@@ -12,11 +12,23 @@ export type ProjectId =
   | 'coffee-shop'
   | 'guest-experience-centre';
 
+/**
+ * A photograph of the thing the money buys. `base` is the file prefix in
+ * /public/images; two crops exist per photo — a square for the desktop triptych
+ * and a 16:10 for phones — at 400 and 800 pixels wide. Alt text describes what
+ * is visible, never what the project is for.
+ */
+export type CampaignPhoto = {
+  base: string;
+  alt: string;
+};
+
 export type CampaignProject = {
   id: ProjectId;
   /** Short name, as the church names it on a poster. No "Renovation" suffix:
       the document's accounting labels are not what a person reads on a card. */
   name: string;
+  photo: CampaignPhoto;
   /**
    * The church's own answer to "why this one". Quoted from the 2027 Vision
    * document, not written here. Absent where the document gives none — an empty
@@ -63,17 +75,29 @@ export const CAMPAIGN_PROJECTS: CampaignProject[] = [
   {
     id: 'east-rand-campus',
     name: 'East Rand Campus Church',
+    photo: {
+      base: 'pledge-card-east-rand-campus',
+      alt: 'The church\u2019s NBCFC sign standing vertically on the wall, half in evening sun and half in shade.',
+    },
     targetCents: 105_000_000,
   },
   {
     id: 'coffee-shop',
     name: 'Coffee Shop',
+    photo: {
+      base: 'pledge-card-coffee-shop',
+      alt: 'A coffee counter with a light timber front, hanging plants, and a round black sign reading Westside Coffee Company.',
+    },
     why: 'Family, community, relationships.',
     targetCents: 67_000_000,
   },
   {
     id: 'guest-experience-centre',
     name: 'Guest Experience Center',
+    photo: {
+      base: 'pledge-card-guest-experience',
+      alt: 'People talking under a white tent and a tall banner that reads \u201cNew here? Start here.\u201d',
+    },
     why: 'Souls. Every person deserves the best experience at NBCFC, because they matter to God — and we want to do everything we can to get them back to church.',
     targetCents: 38_000_000,
   },

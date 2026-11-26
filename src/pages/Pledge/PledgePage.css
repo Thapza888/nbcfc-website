@@ -172,47 +172,65 @@
   color: var(--text-meta);
 }
 
-/* ── 2. What the campaign builds — one block, not three ─────────────────── */
+/* ── 2. What the campaign builds — one photographic triptych ─────────────── */
 
-/* The campaign is one thing, so it is one panel. Three separately bordered
-   boxes read as three campaigns that happen to share a page, which is the
-   opposite of what this page is for. The rows are divided by hairlines inside a
-   single card — the relationship a printed schedule has — and the sum is the
-   last row, so a reader never has to leave the block to add it up.
+/* One frame, three panels. The photographs run to the frame edge and are
+   divided by the same hairline as everything else on the page, so the section
+   reads as one object with three windows in it rather than three cards that
+   happen to sit next to each other. That was the condition: the first section
+   must be one thing, not three.
 
-   Grid, not flex-wrap. Flex wrapping let a row with a long "why" push its
-   amount onto a second line while its neighbours kept theirs on the first, and
-   three rows that do not line up is the exact impression this block exists to
-   avoid. The areas are fixed: name and amount on one line, the why spanning
-   underneath. */
+   No shadow, no lift, no hover state. Nothing here is clickable, and a card
+   that lifts under the cursor promises an action that does not exist. */
 .pledge-build {
-  margin: 0;
-  padding: 0;
-  list-style: none;
   background: var(--card-bg);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-card);
   overflow: hidden;
 }
 
-.pledge-build__row {
+.pledge-panels {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    'name amount'
-    'why why';
-  align-items: baseline;
-  gap: 0.375rem 1.5rem;
-  padding: clamp(1.1rem, 2.4vw, 1.5rem) clamp(1.25rem, 2.2vw, 1.6rem);
+  grid-template-columns: 1fr;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pledge-panel {
+  min-width: 0;
+}
+
+.pledge-panel + .pledge-panel {
   border-top: 1px solid var(--border-color);
 }
 
-.pledge-build__row:first-child {
-  border-top: 0;
+/* The frame the photograph sits in. The aspect is declared here rather than
+   read from the file, so the space is reserved before the image arrives and
+   the section cannot jump as three lazy images land. */
+.pledge-panel__media {
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg-primary);
 }
 
-.pledge-build__name {
-  grid-area: name;
+.pledge-panel__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.pledge-panel__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding: clamp(1.1rem, 2.4vw, 1.4rem) clamp(1.15rem, 2.2vw, 1.5rem)
+    clamp(1.35rem, 2.6vw, 1.7rem);
+}
+
+.pledge-panel__name {
   margin: 0;
   font-family: var(--font-display);
   font-size: 1.0625rem;
@@ -221,12 +239,25 @@
   color: var(--text-primary);
 }
 
-/* The church's own reason for the project, in the church's words. It explains;
-   it never competes with the figure on the first line. */
-.pledge-build__why {
-  grid-area: why;
+/* The figure is the loudest thing in the panel, not the photograph. Tabular
+   numerals keep the three amounts on the same digit grid as each other and as
+   the total beneath them. */
+.pledge-panel__amount {
   margin: 0;
-  max-width: 62ch;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
+  font-size: clamp(1.3rem, 2.4vw, 1.6rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+
+/* The church's own reason for the project, in the church's words. It explains;
+   it never competes with the figure above it. */
+.pledge-panel__why {
+  margin: 0.15rem 0 0;
+  max-width: 42ch;
   font-family: var(--font-body);
   font-size: 0.875rem;
   line-height: 1.55;
@@ -234,29 +265,36 @@
   text-wrap: pretty;
 }
 
-.pledge-build__amount {
-  grid-area: amount;
-  margin: 0;
-  justify-self: end;
-  font-family: var(--font-display);
-  font-variant-numeric: tabular-nums;
-  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.01em;
-  color: var(--text-primary);
-  white-space: nowrap;
+@media (min-width: 768px) {
+  .pledge-panels {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pledge-panel + .pledge-panel {
+    border-top: 0;
+    border-left: 1px solid var(--border-color);
+  }
+
+  .pledge-panel__media {
+    aspect-ratio: 1;
+  }
 }
 
 /* The sum, said out loud. A reader who is adding the three figures is a reader
-   the block should have added them for. A double rule is the print convention
+   the block should have added them for. The double rule is the print convention
    for a total and needs no fill, so it survives both themes unchanged. */
-.pledge-build__row--total {
-  grid-template-areas: 'name amount';
+.pledge-build__total {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding: clamp(1.1rem, 2.4vw, 1.5rem) clamp(1.25rem, 2.2vw, 1.6rem);
   border-top: 3px double var(--border-color);
 }
 
-.pledge-build__row--total .pledge-build__name {
+.pledge-build__total-label {
+  margin: 0;
   font-family: var(--font-body);
   font-size: 0.75rem;
   font-weight: 600;
@@ -265,26 +303,16 @@
   color: var(--text-secondary);
 }
 
-.pledge-build__row--total .pledge-build__amount {
-  color: var(--nbcfc-primary-text);
+.pledge-build__total-amount {
+  margin: 0 0 0 auto;
+  font-family: var(--font-display);
+  font-variant-numeric: tabular-nums;
   font-size: clamp(1.5rem, 3.2vw, 2.125rem);
-}
-
-/* Below 520 the name and a seven-figure amount cannot share a line without one
-   of them being crushed, so the amount takes its own line — still right-aligned,
-   so the block keeps reading as a price list rather than as three paragraphs.
-   Declared last so it also applies to the total row, whose two-column areas are
-   set above; a phone showing "CAMPAIGN / TOTAL" on two lines next to its figure
-   was the first build of this and looked broken. */
-@media (max-width: 519.98px) {
-  .pledge-build__row,
-  .pledge-build__row--total {
-    grid-template-columns: 1fr;
-    grid-template-areas:
-      'name'
-      'amount'
-      'why';
-  }
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--nbcfc-primary-text);
+  white-space: nowrap;
 }
 
 /* ── 2b. The form band ───────────────────────────────────────────────────── */

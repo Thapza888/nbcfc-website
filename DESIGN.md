@@ -5214,7 +5214,7 @@ through the same validated route.
 | Band | What it carries | Why here |
 |---|---|---|
 | 1. Hero | `.page-hero` shell, the church's own signage photograph, two art-directed crops | Same shell as the other 11 photo heroes (§13.2), so the page cannot drift into its own geometry |
-| 2. What it builds | One block: three amounts and the campaign total, then the form beneath them | The campaign is one thing, so it is one block. The form is where the intent is recorded — splitting it from the figures by a scroll was the thing being fixed |
+| 2. What it builds | One frame: three photographed panels — name, amount, the church's reason — and the campaign total beneath them, then the form | The campaign is one thing, so it is one frame with three windows, not three cards. The form is where the intent is recorded — splitting it from the figures by a scroll was the thing being fixed |
 | 3. Campaign | `PledgeConsole`, unchanged, on the campaign total | One barometer component site-wide. A second implementation would eventually disagree with the first |
 | 4. Giving | SnapScan, PayFast, bank transfer — duplicated from `/giving`, reference `Renovations` | A pledge is intent; a gift moves the number. The page must be able to take both |
 
@@ -5282,24 +5282,58 @@ reads the same figure in production. The code value is what the page reads, so a
 edit to that setting cannot silently shrink the campaign's own scale underneath
 its stated targets.
 
-**The section itself: one block, not three cards.** "The 1st section must be
+**The section itself: one frame, three windows.** "The 1st section must be
 one, it must not separate." Three separately bordered boxes read as three
 campaigns sharing a page, and the form underneath asked the giver to choose
-between them — which is the separation, put into a question. Section 2 is now a
-single `--card-bg` panel: three lines divided by hairlines, then the total under
-a double rule. The form stopped asking for a project in the same pass, so the
-page says one thing and collects one thing.
+between them — which is the separation, put into a question. The form stopped
+asking for a project, so the page collects one thing.
 
-The block is a two-column grid with fixed areas (`name`/`amount` on line one,
-`why` spanning beneath), not flex-wrap. The first build wrapped: at 375 the
-amounts sat at 46 / 47 / 47px from their row tops and at 600 they ran 18 / 19 /
-120px, because a long "why" pushed its own amount onto a second line while its
-neighbours kept theirs on the first. Three rows that do not line up is the exact
-impression the block exists to remove. The grid measured 46 / 47 / 47px and
-18 / 19 / 19px respectively, with every amount sharing one right edge. Under
-520px the amount takes its own line, still right-aligned; that rule is declared
-last in the stylesheet so it also applies to the total row, whose own two-column
-areas are set above it.
+The first shape was a price list: one `--card-bg` panel, three lines divided by
+hairlines, the total under a double rule. It was measured and shipped to the
+owner, who then supplied a photograph for each project. So the section became
+what it should have been from the start: **a photographic triptych.** Three
+panels inside one border, the photographs run flush to the frame and divided by
+the same hairline as everything else, the type sits beneath each photograph, and
+the campaign total spans the full width under a double rule. One object with
+three windows in it. The alternative — three image cards in a grid, gaps between
+them, each with its own border and radius — is the pattern this page exists to
+avoid, and it is what "one thing, not three" was about.
+
+Layout: `1fr` at phone, `repeat(3, minmax(0, 1fr))` from 768px. The breakpoint is
+768 rather than the 900 used by the giving rails because three stacked 16:10
+photographs put the block at **1 792px** on a portrait tablet — two screens
+before a single figure was read. At 768 the block is **558px**; at 1280, **640px**.
+
+No hover state and no shadow: nothing in the triptych is clickable, and a card
+that lifts under the cursor promises an action that does not exist.
+
+**Two crops per photograph, and the aspect is declared in CSS.** Each image
+ships as a square for the triptych and a 16:10 for phones, at 400 and 800 pixels
+wide — twelve files, **284 KB on disk in total**, of which a desktop first view
+loads three (≈ 44 KB) and a phone loads three at 400w (≈ 24 KB). The frame's
+`aspect-ratio` is set in CSS rather than read from the file so the space is
+reserved before a lazy image arrives; measured CLS after the photographs were
+added is **0.0315**, unchanged from before them (it is the Montserrat swap, not
+the images).
+
+The crops are editorial decisions, recorded:
+
+| Project | Square (≥768) | Phone (16:10) |
+|---|---|---|
+| East Rand Campus Church | the whole sign, N through C, wall and shadow centred | N, B and C complete, cut in the gap before F |
+| Coffee Shop | the counter, plants and the round hanging sign | the full room, ceiling to counter foot |
+| Guest Experience Center | tent, banner and the people talking under it | the same, with the out-of-focus foreground kept as a frame |
+
+A letter sliced in half reads as a mistake, so the phone crop of the campus
+stops in the gap between C and F rather than through F: that was the one crop
+that needed a second pass after looking at it at 375.
+
+**The header image is the same photograph as the hero.** The owner supplied
+`IMG_5313.jpg` for the campus card and the page's hero already uses it. The two
+crops do not look alike — the hero is a wide band with the F cut by the frame,
+the card is a square of the whole sign — but it is one photograph used twice on
+one page, which is recorded here rather than forgotten. If the owner supplies a
+second campus image, the hero should take it and the card keep this one.
 
 **Correction, recorded rather than quietly fixed.** An earlier draft of this
 section said the database setting read R2 000 000 and needed raising. That was
@@ -5338,8 +5372,9 @@ the live site needed removing.
 
 Surfaces are `--card-bg` with a 1px `--border-color` hairline and
 `--radius-card`. Nothing here is glass, gradient, shadowed or bento. Figures are
-Montserrat with `font-variant-numeric: tabular-nums`, so R670 000 and R1 050 000
-align on the digit rather than the glyph.
+Montserrat with `font-variant-numeric: tabular-nums`, so the digits inside each
+amount sit on the same grid as the total beneath them — three panels of unequal
+width at 768 all read as prices rather than as paragraphs.
 
 Two measurement-driven corrections worth recording:
 
