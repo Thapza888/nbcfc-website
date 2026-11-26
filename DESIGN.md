@@ -5253,8 +5253,8 @@ document, not on the page. Spelling is the owner's choice of "Center".
 The document also answers "why" for two of the three: *Family, community,
 relationships* for the coffee shop, and *Souls … because they matter to God and
 we want to do everything we can to get them back to church* for the guest
-experience. Those are the church's words on the cards. The campus card carries
-no such line, and the owner's instruction is to leave it that way rather than
+experience. Those are the church's words on the lines. The campus line carries
+no such sentence, and the owner's instruction is to leave it that way rather than
 invent one.
 
 **Three passes, recorded rather than tidied away.** Pass one named the first
@@ -5272,6 +5272,24 @@ reads the same figure in production. The code value is what the page reads, so a
 edit to that setting cannot silently shrink the campaign's own scale underneath
 its stated targets.
 
+**A fourth pass, on the owner's word: one block, not three cards.** "The 1st
+section must be one, it must not separate." Three separately bordered boxes read
+as three campaigns sharing a page, and the form underneath asked the giver to
+choose between them — which is the separation, put into a question. Section 2 is
+now a single `--card-bg` panel: three lines divided by hairlines, then the sum
+under a double rule. The form stopped asking for a project in the same pass, so
+the page says one thing and collects one thing.
+
+The block is a two-column grid with fixed areas (`name`/`amount` on line one,
+`why` spanning beneath), not flex-wrap. The first build wrapped: at 375 the
+amounts sat at 46 / 47 / 47px from their row tops and at 600 they ran 18 / 19 /
+120px, because a long "why" pushed its own amount onto a second line while its
+neighbours kept theirs on the first. Three rows that do not line up is the exact
+impression the block exists to remove. The grid measured 46 / 47 / 47px and
+18 / 19 / 19px respectively. Under 520px the amount takes its own line, still
+right-aligned; that rule is declared last in the stylesheet so it also applies to
+the total row, whose own two-column areas are set above it.
+
 **Correction, recorded rather than quietly fixed.** An earlier draft of this
 section said the database setting read R2 000 000 and needed raising. That was
 wrong about production: the live row has always been R2 500 000, and the
@@ -5285,43 +5303,56 @@ the live site needed removing.
 - **`PledgeConsole`** — used unchanged. It already animates its rail by width
   (not `scaleX`, which flattens the pill radius at low percentages) and honours
   `prefers-reduced-motion`.
-- **`PledgeForm`** — gained three *optional* props (`projects`, `project`,
-  `onProjectChange`). Rendered without them it is the same component the modal
-  uses; `PledgeSection` passes nothing and is otherwise untouched. One form,
-  one validation path, one rate limit.
-- **No modal.** The card calls to action are anchors to `#pledge-form` that set
-  the selected project. A card opening a dialog would have needed a second copy
-  of the focus trap, scroll lock and Escape handling already in `PledgeSection`,
-  and two modal implementations drift.
-- **No per-card description sentence.** Each card carries a name, an index, a
-  target and figures. A sentence describing scope would be copy the church has
-  not written, on a page about money.
+- **`PledgeForm`** — used unchanged. It takes `onTotals` and nothing else. An
+  earlier pass gave it an optional project selector; that is gone with the
+  selector's reason for existing. One form, one validation path, one rate limit.
+- **No modal.** A card opening a dialog would have needed a second copy of the
+  focus trap, scroll lock and Escape handling already in `PledgeSection`, and
+  two modal implementations drift.
+- **No question asking the giver to pick a part.** The campaign is one thing;
+  a pledge counts towards the whole of it. The three amounts say what the money
+  buys, and the only figure that moves is the campaign's own.
+- **No per-project progress on this block.** It was built, measured and
+  removed. Three rails under three targets implied three races, and with the
+  form no longer collecting a project there is nothing to allocate a pledge to
+  — a rail would sit at R0 for ever and read as failure.
+- **No segmented scope band under the barometer.** It was built, then removed
+  in the same pass as the cards: it restated section 2's three amounts and its
+  total a second time, and its whole job was to show how the total *divides* —
+  the one idea this page is arguing against. Section 3 is now the barometer and
+  nothing else: pledged and received on the full R2 500 000, which is what the
+  brief asked for.
 
 ### 14.4 Colour, type, motion — all tokens, no literals outside the photograph
 
 Surfaces are `--card-bg` with a 1px `--border-color` hairline and
 `--radius-card`. Nothing here is glass, gradient, shadowed or bento. Figures are
-Montserrat with `font-variant-numeric: tabular-nums`, so R670 000 and R1 050 000
-align on the digit rather than the glyph. The scope band is one hue at three
-opacities (1 / 0.62 / 0.38) — a print tonal step, not three competing colours —
-with the legend naming every segment so colour is never the only signal.
+Montserrat with `font-variant-numeric: tabular-nums`, so R670 000 and R1 450 000
+align on the digit rather than the glyph.
 
 Two measurement-driven corrections worth recording:
 
-1. **Empty rails were invisible.** The console and the cards used
-   `--bg-tertiary` (#0a0a0a) for the empty track, which is *darker* than the card
-   it sat on (#1a1a1a); at 0% the bar read as a hairline. Both now use
-   `--input-bg`, the token already tuned to sit one visible step off a card in
-   both themes.
+1. **Empty rails were invisible.** The console used `--bg-tertiary` (#0a0a0a) for
+   the empty track, which is *darker* than the card it sat on (#1a1a1a); at 0%
+   the bar read as a hairline. It now uses `--input-bg`, the token already tuned
+   to sit one visible step off a card in both themes.
 2. **The selected project option failed contrast in light mode.**
-   `--nbcfc-primary-text` on `--nbcfc-primary-tint` measures 3.9:1 — under AA for
-   the 11–13px labels it was applied to. Selection is now carried by border,
-   tint, radio and weight. axe confirmed 0 violations afterwards in all four
-   theme × width combinations.
+   `--nbcfc-primary-text` on `--nbcfc-primary-tint` measured 3.9:1 — under AA for
+   the 11–13px labels it was applied to. It was first fixed by moving selection
+   onto border, tint, radio and weight; the selector has since been removed
+   altogether, so the failure is gone with the component. Recorded because the
+   token pair remains a trap for anything else that tints and then re-colours its
+   label.
 
-Motion: 0.7s width transition on the card fill (the console's own curve), 0.18s
-on hover states, `transform` and `background-color` only, all cancelled under
-`prefers-reduced-motion`.
+The one place `--nbcfc-primary-text` still carries text on this page is the
+campaign total, where it sits on `--card-bg`: **7.06:1** dark (#6fb0b0 on
+#1a1a1a) and **5.46:1** light (#3a6f6f on #fafafa). Both clear the 4.5:1 body
+floor, so the figure is legible at any size.
+
+Motion: 0.18s on hover states, `transform` and `background-color` only, all
+cancelled under `prefers-reduced-motion`. The 0.7s card-fill transition went with
+the per-project rails. The console's own rail animation is unchanged and still
+animates width rather than `scaleX`.
 
 ### 14.5 Per-project progress needs a column, and degrades without it
 
@@ -5330,14 +5361,28 @@ on hover states, `transform` and `background-color` only, all cancelled under
 before this page existed has no project, and backfilling it with a guess would
 be inventing a fact.
 
+**Nothing writes it now.** The form stopped asking for a project, so the column
+is inert: a null on every new row, kept because dropping a column from a live
+table buys nothing and the migration is already on production. The public API
+still accepts and allowlist-checks a project if one is ever sent — the New
+Building section's form could send one tomorrow without a migration — but the
+campaign page sends none, and the totals query therefore reports everything as
+one campaign.
+
+An admin Project column was built, tested and **reverted** in the same pass that
+made this change. It was correct when the form collected a project; with the
+form no longer collecting one it would have printed "Not specified" on every
+pledge for ever, and its edit dropdown would have let the office invent an
+allocation the giver never made. Production holds one pledge and it names no
+project, so nothing was lost. The code is in `4726fe3` if per-project tracking
+returns.
+
 `totals.ts` wraps the `groupBy` in a try/catch. On a database without the
-column the page prints R0 per project and logs
-`[pledge] per-project totals unavailable` instead of returning 500 — the cards
-and the target figures are static and still worth reading during a migration
-window. The migration has since been applied to production by hand
-(`psql -f`, column present, index present, existing rows untouched) so the
-figures are live before the page is; the guard stays because the code must
-survive the next additive column the same way.
+column it reports R0 per project and logs `[pledge] per-project totals
+unavailable` instead of returning 500. The migration has been applied to
+production by hand (`psql -f`, column present, index present, existing rows
+untouched); the guard stays because the code must survive the next additive
+column the same way.
 
 ### 14.6 Performance — three measured causes, all fixed
 
@@ -5470,12 +5515,16 @@ and is not recorded as one.
 
 Nothing linked to `/pledge` but the sitemap. A page nothing links to is reachable
 only by search engine. `PledgeSection` now carries one quiet secondary link
-beneath **Make a pledge** — *"Pledge to a specific project →"* — so the campaign
-page is reachable from the campaign. On phones, where the sticky bar replaces the
-in-flow button, the row is kept and the primary button hidden, so the link does
-not disappear on the device most givers use.
+beneath **Make a pledge** — *"See the full campaign →"* — so the campaign page is
+reachable from the campaign. On phones, where the sticky bar replaces the in-flow
+button, the row is kept and the primary button hidden, so the link does not
+disappear on the device most givers use.
 
-**These six words are drafted copy and need the church's approval.**
+The label read *"Pledge to a specific project →"* while the form asked which
+project. Once it stopped asking, the words promised a choice the page no longer
+offers, so the label changed with the page.
+
+**These five words are drafted copy and need the church's approval.**
 
 ---
 

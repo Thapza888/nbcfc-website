@@ -172,38 +172,47 @@
   color: var(--text-meta);
 }
 
-/* ── 2. Project cards ────────────────────────────────────────────────────── */
+/* ── 2. What the campaign builds — one block, not three ─────────────────── */
 
-.pledge-cards {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1rem;
+/* The campaign is one thing, so it is one panel. Three separately bordered
+   boxes read as three campaigns that happen to share a page, which is the
+   opposite of what this page is for. The rows are divided by hairlines inside a
+   single card — the relationship a printed schedule has — and the sum is the
+   last row, so a reader never has to leave the block to add it up.
+
+   Grid, not flex-wrap. Flex wrapping let a row with a long "why" push its
+   amount onto a second line while its neighbours kept theirs on the first, and
+   three rows that do not line up is the exact impression this block exists to
+   avoid. The areas are fixed: name and amount on one line, the why spanning
+   underneath. */
+.pledge-build {
   margin: 0;
   padding: 0;
   list-style: none;
-}
-
-.pledge-card {
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  padding: clamp(1.25rem, 2.2vw, 1.6rem);
   background: var(--card-bg);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-card);
+  overflow: hidden;
 }
 
-/* The name on its own baseline, a hairline under it. It is the only structure
-   the card needs; no icon, no coloured cap, no edge number. */
-.pledge-card__head {
-  display: flex;
+.pledge-build__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas:
+    'name amount'
+    'why why';
   align-items: baseline;
-  gap: 0.625rem;
-  padding-bottom: 0.875rem;
-  border-bottom: 1px solid var(--border-color);
+  gap: 0.375rem 1.5rem;
+  padding: clamp(1.1rem, 2.4vw, 1.5rem) clamp(1.25rem, 2.2vw, 1.6rem);
+  border-top: 1px solid var(--border-color);
 }
 
-.pledge-card__name {
+.pledge-build__row:first-child {
+  border-top: 0;
+}
+
+.pledge-build__name {
+  grid-area: name;
   margin: 0;
   font-family: var(--font-display);
   font-size: 1.0625rem;
@@ -212,12 +221,12 @@
   color: var(--text-primary);
 }
 
-/* The church's own reason for the project, in body voice: it explains, and the
-   number above it stays the loudest thing on the card. Placed after the figures
-   so a longer sentence cannot push one card's target out of line with its
-   neighbours. */
-.pledge-card__why {
-  margin: 0 0 1.25rem;
+/* The church's own reason for the project, in the church's words. It explains;
+   it never competes with the figure on the first line. */
+.pledge-build__why {
+  grid-area: why;
+  margin: 0;
+  max-width: 62ch;
   font-family: var(--font-body);
   font-size: 0.875rem;
   line-height: 1.55;
@@ -225,128 +234,56 @@
   text-wrap: pretty;
 }
 
-.pledge-card__label {
-  margin: 1.25rem 0 0.375rem;
-  font-family: var(--font-body);
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--text-meta);
-}
-
-/* The largest thing on the card, because it is the number the reader came for. */
-.pledge-card__target {
+.pledge-build__amount {
+  grid-area: amount;
   margin: 0;
+  justify-self: end;
   font-family: var(--font-display);
   font-variant-numeric: tabular-nums;
-  font-feature-settings: 'tnum' 1;
-  font-size: clamp(1.75rem, 2.6vw + 0.5rem, 2.25rem);
-  font-weight: 800;
-  line-height: 1;
-  letter-spacing: -0.02em;
+  font-size: clamp(1.25rem, 2.6vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
   color: var(--text-primary);
+  white-space: nowrap;
 }
 
-.pledge-card__rail {
-  height: 8px;
-  margin: 1.125rem 0 1rem;
-  /* The page background is near-black and so is the card; an empty track in
-     `--bg-tertiary` disappeared into the card and read as a hairline rather
-     than as a bar waiting to fill. The input fill is the one token that is
-     already tuned to sit one visible step off a card in both themes. */
-  background: var(--input-bg);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-pill);
-  overflow: hidden;
+/* The sum, said out loud. A reader who is adding the three figures is a reader
+   the block should have added them for. A double rule is the print convention
+   for a total and needs no fill, so it survives both themes unchanged. */
+.pledge-build__row--total {
+  grid-template-areas: 'name amount';
+  border-top: 3px double var(--border-color);
 }
 
-/* Width, not transform: a scaleX would flatten the pill's own radius at low
-   percentages. The same choice the campaign console already makes, and the
-   transition is cancelled outright under reduced motion. */
-.pledge-card__fill {
-  display: block;
-  height: 100%;
-  background: var(--nbcfc-primary);
-  border-radius: inherit;
-  transition: width 0.7s cubic-bezier(0.22, 0.61, 0.36, 1);
-}
-
-.pledge-card__figures {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.75rem;
-  margin: 0 0 1.25rem;
-}
-
-.pledge-card__figure {
-  min-width: 0;
-}
-
-.pledge-card__figure dt {
-  margin-bottom: 0.25rem;
+.pledge-build__row--total .pledge-build__name {
   font-family: var(--font-body);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--text-meta);
+  color: var(--text-secondary);
 }
 
-.pledge-card__figure dd {
-  margin: 0;
-  font-family: var(--font-display);
-  font-variant-numeric: tabular-nums;
-  font-size: 0.9375rem;
-  font-weight: 700;
-  color: var(--text-primary);
-}
-
-.pledge-card__figure--accent {
+.pledge-build__row--total .pledge-build__amount {
   color: var(--nbcfc-primary-text);
+  font-size: clamp(1.5rem, 3.2vw, 2.125rem);
 }
 
-/* Pinned to the card's foot so three cards of unequal name length still line
-   their calls to action up. */
-.pledge-card__cta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-top: auto;
-  padding-top: 0.9rem;
-  border-top: 1px solid var(--border-color);
-  border-radius: var(--radius-control);
-  font-family: var(--font-display);
-  font-size: 0.8125rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  color: var(--nbcfc-primary-text);
-  text-decoration: none;
-  transition: color 0.18s ease;
-}
-
-.pledge-card__cta:hover {
-  color: var(--text-primary);
-}
-
-.pledge-card__cta:hover .pledge-card__cta-arrow {
-  transform: translateX(3px);
-}
-
-.pledge-card__cta:focus-visible {
-  outline: 2px solid var(--nbcfc-primary);
-  outline-offset: 3px;
-}
-
-.pledge-card__cta-arrow {
-  transition: transform 0.18s ease;
-}
-
-@media (min-width: 900px) {
-  .pledge-cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+/* Below 520 the name and a seven-figure amount cannot share a line without one
+   of them being crushed, so the amount takes its own line — still right-aligned,
+   so the block keeps reading as a price list rather than as three paragraphs.
+   Declared last so it also applies to the total row, whose two-column areas are
+   set above; a phone showing "CAMPAIGN / TOTAL" on two lines next to its figure
+   was the first build of this and looked broken. */
+@media (max-width: 519.98px) {
+  .pledge-build__row,
+  .pledge-build__row--total {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      'name'
+      'amount'
+      'why';
   }
 }
 
@@ -379,101 +316,6 @@
   font-size: 0.9375rem;
   line-height: 1.65;
   color: var(--text-secondary);
-}
-
-/* ── 3. The scope band ───────────────────────────────────────────────────── */
-
-.pledge-scope {
-  margin-top: 1.5rem;
-  padding: clamp(1.25rem, 2.5vw, 1.75rem);
-  background: var(--card-bg);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-card);
-}
-
-.pledge-scope__caption {
-  margin: 0 0 0.875rem;
-  font-family: var(--font-body);
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--text-meta);
-}
-
-.pledge-scope__bar {
-  display: flex;
-  gap: 2px;
-  height: 12px;
-  background: var(--bg-tertiary);
-  border-radius: var(--radius-pill);
-  overflow: hidden;
-}
-
-.pledge-scope__segment {
-  flex-basis: 0;
-  min-width: 0;
-}
-
-/* One hue, three weights — a print tonal step rather than three competing
-   colours. The legend names every part, so colour is never the only signal. */
-.pledge-scope__segment--1 {
-  background: var(--nbcfc-primary);
-}
-
-.pledge-scope__segment--2 {
-  background: var(--nbcfc-primary);
-  opacity: 0.62;
-}
-
-.pledge-scope__segment--3 {
-  background: var(--nbcfc-primary);
-  opacity: 0.38;
-}
-
-/* The part of the total with no project. Shown as an empty dashed bay, so it
-   reads as space not yet filled rather than as a fourth project. */
-.pledge-scope__segment--rest {
-  background: transparent;
-  border: 1px dashed var(--border-hover);
-  border-radius: 2px;
-}
-
-.pledge-scope__legend {
-  display: grid;
-  gap: 0.5rem;
-  margin: 1rem 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.pledge-scope__item {
-  display: grid;
-  grid-template-columns: 10px minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 0.75rem;
-  font-family: var(--font-body);
-  font-size: 0.875rem;
-  color: var(--text-secondary);
-}
-
-.pledge-scope__swatch {
-  width: 10px;
-  height: 10px;
-  border-radius: 2px;
-}
-
-.pledge-scope__name {
-  min-width: 0;
-}
-
-.pledge-scope__figure {
-  font-family: var(--font-display);
-  font-variant-numeric: tabular-nums;
-  font-size: 0.875rem;
-  font-weight: 700;
-  color: var(--text-primary);
-  white-space: nowrap;
 }
 
 /* ── 4. Giving rails ─────────────────────────────────────────────────────── */
@@ -691,18 +533,14 @@
 /* ── Motion ──────────────────────────────────────────────────────────────── */
 
 @media (prefers-reduced-motion: reduce) {
-  .pledge-card__fill,
   .pledge-btn,
-  .pledge-card__cta,
-  .pledge-card__cta-arrow,
   .pledge-rail__btn,
   .pledge-bank__copy {
     transition: none;
   }
 
   .pledge-btn:hover,
-  .pledge-rail__btn:hover,
-  .pledge-card__cta:hover .pledge-card__cta-arrow {
+  .pledge-rail__btn:hover {
     transform: none;
   }
 }
