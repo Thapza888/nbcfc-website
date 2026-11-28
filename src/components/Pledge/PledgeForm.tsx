@@ -253,9 +253,11 @@ export default function PledgeForm({ onTotals }: Props) {
             >
               {submitting ? 'Submitting…' : 'Pledge'}
             </button>
-            <p className={styles.reassure}>
-              We&rsquo;ll email a confirmation. Your pledge is fully refundable if your circumstances change.
-            </p>
+            {/* Only the confirmation promise. The half that used to follow it
+                was removed on the owner's instruction: nothing is charged here,
+                so there is nothing to give back, and the two lines above the
+                button already say a pledge is intent, not payment. */}
+            <p className={styles.reassure}>We&rsquo;ll email a confirmation.</p>
           </div>
 
           {/* Silent first-error focus anchor. */}
