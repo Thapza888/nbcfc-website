@@ -88,7 +88,7 @@ export const CAMPAIGN_PROJECTS: CampaignProject[] = [
     name: 'Coffee Shop',
     photo: {
       base: 'pledge-card-coffee-shop',
-      alt: 'A coffee counter with a light timber front, hanging plants, and a round black sign reading Westside Coffee Company.',
+      alt: 'A timber-clad coffee shop at dusk: a lit menu board, a round Westside Coffee sign, and tables on a paved terrace beneath a slatted roof.',
     },
     why: 'Family, community, relationships.',
     targetCents: 67_000_000,
