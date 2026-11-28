@@ -76,6 +76,11 @@ export const CAMPAIGN_PROJECTS: CampaignProject[] = [
       base: 'pledge-card-east-rand-campus',
       alt: 'The church\u2019s NBCFC sign standing vertically on the wall, half in evening sun and half in shade.',
     },
+    // Draft copy, awaiting the church's approval. It says what the money buys
+    // here: room. The other two panels answer "why" in the church's own words;
+    // this one had none, and a photographed panel with no sentence under it read
+    // as unfinished beside the two that had one.
+    why: 'Our home. Room to worship, and room for the people God is bringing.',
     targetCents: 145_000_000,
   },
   {
