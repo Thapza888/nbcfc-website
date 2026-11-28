@@ -5213,10 +5213,70 @@ through the same validated route.
 
 | Band | What it carries | Why here |
 |---|---|---|
-| 1. Hero | `.page-hero` shell, the church's own signage photograph, two art-directed crops | Same shell as the other 11 photo heroes (§13.2), so the page cannot drift into its own geometry |
+| 1. Hero | `.page-hero` shell, carrying a **rendered surface** instead of a photograph — the building's own timber-slat wall at dusk, in brand teal (§14.2.1) | Same shell as the other 11 photo heroes (§13.2), so the page cannot drift into its own geometry; the surface is the one thing the shell's photo stage does not assume |
 | 2. What it builds | One frame: three photographed panels — name, amount, the church's reason — and the campaign total beneath them, then the form | The campaign is one thing, so it is one frame with three windows, not three cards. The form is where the intent is recorded — splitting it from the figures by a scroll was the thing being fixed |
 | 3. Campaign | `PledgeConsole`, unchanged, on the campaign total | One barometer component site-wide. A second implementation would eventually disagree with the first |
 | 4. Giving | SnapScan, PayFast, bank transfer — duplicated from `/giving`, reference `Renovations` | A pledge is intent; a gift moves the number. The page must be able to take both |
+
+### 14.2.1 The hero is a surface, not a photograph
+
+The hero carries no image. It is three stacked gradients, a slat rhythm and a
+grain layer, all in `PledgePage.css`. Nothing is downloaded for it and there is
+no preload.
+
+**Why the photograph went.** The building this page raises money for does not
+exist yet, so every candidate frame is one of two things: a render of a
+building nobody has commissioned, or a soft phone snap of a wall. The snap was
+shipped and measured — 1638 × 2048, so not short of pixels, but shallow focus,
+a motion-blurred arm across the right third, a hard shadow slicing the letters
+and a blurred head in the bottom corner. In a full-bleed hero at 0.70 opacity
+that reads as atmosphere; the moment the same frame was reused at 349px in the
+campaign block it read as mush. A stock church photograph is worse, not better:
+it would say *this is our campus* about a building that is not theirs.
+
+**What replaced it.** The material. Both interiors this campaign already pays
+for — the coffee shop and the guest experience centre — are dressed in the same
+warm vertical timber slat wall. The hero is that wall at dusk, rendered in
+`--nbcfc-primary`'s teal instead of timber: a 15px slat rhythm lit from a
+radial wash at the top, masked so the rhythm dissolves as the light falls, a
+second tighter pool of light low and right so the field is not symmetrical, and
+a grain layer at 0.20 over `mix-blend-mode: overlay`.
+
+The grain is load-bearing, not decoration. A 1400px-wide teal gradient on an
+8-bit display bands into rings, and the bands land exactly behind the headline.
+Without it the surface is visibly stepped in the shot.
+
+**Measured contrast** (sampled from the rendered surface with the text hidden,
+worst pixel in each text box against `#fff`):
+
+| Width | Element | Size | Worst pixel | Mean | Floor | Result |
+|---|---|---|---|---|---|---|
+| 375 | h1 | 32px | 15.09:1 | 18.73:1 | 3:1 | PASS |
+| 375 | subtitle | 14px | 16.61:1 | 19.45:1 | 4.5:1 | PASS |
+| 375 | ghost CTA | 15px | 20.13:1 | 20.29:1 | 4.5:1 | PASS |
+| 1280 | h1 | 76.8px | 15.99:1 | 19.62:1 | 3:1 | PASS |
+| 1280 | subtitle | 19.2px | 19.84:1 | 20.20:1 | 4.5:1 | PASS |
+| 1280 | ghost CTA | 15px | 19.84:1 | 20.19:1 | 4.5:1 | PASS |
+
+axe returns those three nodes as *incomplete*, not as violations, because it
+cannot resolve a background gradient (`#pledge-hero-title`,
+`.page-hero__subtitle`, `.pledge-btn--ghost`). The table is the substitute
+evidence, and it is the measurement axe would have taken if it could.
+
+The surface is theme-invariant, as every hero on this site is (§13.6): white
+type on a dark wall in both modes, and the measurements above hold in both.
+
+**The scrim was retuned with it.** The old `.pledge-hero .pledge-hero__overlay`
+was built to fight a photograph of white lettering on a grey wall — 0.85 black
+at 52% of the height. Against a surface that already falls to `#06100f` at the
+foot that was doing the same job twice and killing the texture, so it is now
+0 → 0.06 → 0.46 → 0.62 → 0.66. The text contrast above is measured on that
+combination, not on the surface alone.
+
+**Deleted.** `pledge-hero-wide-{960,1280,1638}.webp`,
+`pledge-hero-tall-{480,720,900,1200}.webp` and `pledge-hero-tall-720.jpg` —
+280 KB, nine files, no longer referenced anywhere. The two `<link rel="preload">`
+links went with them, and the LCP element on this route is now the headline.
 
 ### 14.2 The figures, and why the first line is not the document's
 
