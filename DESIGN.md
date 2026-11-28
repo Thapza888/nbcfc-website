@@ -5218,50 +5218,40 @@ through the same validated route.
 | 3. Campaign | `PledgeConsole`, unchanged, on the campaign total | One barometer component site-wide. A second implementation would eventually disagree with the first |
 | 4. Giving | SnapScan, PayFast, bank transfer — duplicated from `/giving`, reference `Renovations` | A pledge is intent; a gift moves the number. The page must be able to take both |
 
-### 14.2 The figures, and how four passes arrived at them
+### 14.2 The figures, and why the first line is not the document's
 
-The church's "2027 Vision" document itemises three amounts and announces a
-campaign total that the three do not add up to. The owner's word on the final
-shape:
+The church's "2027 Vision" document itemises three amounts. It lists the East
+Rand Campus Church under its own heading with **no figure at all**, and states a
+campaign total of R2 500 000. The owner's answer settles both:
 
-1. **East Rand Campus Church keeps its own figure, R1 050 000.** It is not
-   merged with the R400 000 or with anything else.
-2. **The campaign total stays at R2 500 000.** That is the figure the church is
-   trusting God for. It is a target, not a sum.
-3. **The R400 000 difference is not published.** Not as a fourth line, not as a
-   footnote, not as an "unassigned" bay.
-
-What the page prints:
+1. **East Rand Campus Church and the "Church Renovation" are one thing, not
+   two.** The document gives them separate headings; the owner does not.
+2. **The remaining R400 000 belongs to that same thing.**
+3. So the campus carries the two added together, **R1 450 000**, and the three
+   lines add to the stated total exactly.
 
 | Line | Amount |
 |---|---|
-| East Rand Campus Church | **R1 050 000** |
+| East Rand Campus Church (R1 050 000 + R400 000) | **R1 450 000** |
 | Coffee Shop | R670 000 |
 | Guest Experience Center | R380 000 |
 | **Campaign total** | **R2 500 000** |
 
-`UNALLOCATED_CENTS` is therefore **R400 000**: computed from the two stated
-figures, correct, and rendered nowhere. It stays derived rather than deleted, so
-if a figure moves the number moves with it and whoever next reads this file can
-see the gap without reconstructing it.
+`UNALLOCATED_CENTS` is therefore **zero** and nothing renders for it. It stays
+derived rather than deleted, so if a figure ever moves the difference appears by
+itself instead of a bar quietly reaching its total on parts that do not add up.
 
-**The cost of not printing it, recorded plainly.** A reader who adds the three
-lines finds R2 100 000 under a R2 500 000 total and no explanation. The owner
-knows; the total is a confession of faith, not a shortfall to advertise. A gap
-line reading *Trusting God for R400 000* was built, measured and removed on the
-owner's instruction — it put the church's asking on a public page. This is the
-one place on the site where an arithmetic check does not reconcile, and it is
-deliberate.
-
-**Four passes.** Pass one named the first line *East Rand Campus Church* at
-R1 050 000 and printed a R400 000 unassigned bay. Pass two read the document
-literally, renamed it *Church Renovation* and added the campus as a fourth
-full-width card worth R400 000. Pass three folded the R400 000 into the campus,
-so the three lines added to the total exactly — the owner had said the campus and
-the renovation were one thing. Pass four is the reversal: campus back to its own
-figure, total unchanged, gap unprinted. The sequence is the lesson. The document
-is an internal accounting artefact; only the owner knows which of its lines are
-one thing, which are a target, and which are neither.
+**The figure moved twice, in both directions, and that is worth recording
+rather than tidying away.** First it was R1 450 000; then an instruction to
+"make East Rand Campus Church its original figure, leave R2 500 000 as it is"
+was read as R1 050 000, which left the three lines R400 000 short of the total
+and forced a decision about whether to print the difference. That version was
+built with a "Trusting God for R400 000" line, the line was removed on the
+owner's instruction, and the figure was then corrected to R1 450 000 — the
+reading that was meant all along. The arithmetic now reconciles and nothing has
+to be explained away. The lesson is the one this file keeps relearning: the
+document is an internal accounting artefact, and only the owner knows which of
+its lines are the same thing.
 
 **Names are not the document's labels.** The document says "Church Renovation"
 and "Coffee Shop Renovation". The owner's instruction is to use the short names
