@@ -462,16 +462,21 @@ export default function Resources() {
 
           <div className="res-cards__grid">
 
-            {/* Discussion Guide — The Money Test (Matthew 6:21)
-                Series: Faith, Money, Legacy · Guide 13 · released 22 Nov 2026 */}
+            {/* Discussion Guide — Wonderful Counselor (Isaiah 9:6)
+                Series: He Will Be Called · released Sunday 29 Nov 2026, 7am SAST.
+
+                The release is a timestamp on the card, not a deploy. Until
+                07:00 SAST on the 29th the card shows the locked state and the
+                address of the notes; from then on the same markup renders the
+                download. Nothing has to be pushed at 7am. */}
             {(activeFilter === 'All' || activeFilter === 'Sermon Notes') && (
             <ScheduledCard
-              releaseDate={new Date('2026-11-22T07:00:00+02:00')}
-              pdfPath="/The%20Money%20Test%20-%20Discussion%20Guide.pdf"
-              title="The Money Test"
-              description="Discussion guide, Matthew 6:21. The three tests money brings every time we get it — stewardship, priority and the heart — and why the harvest always comes with responsibility."
+              releaseDate={new Date('2026-11-29T07:00:00+02:00')}
+              pdfPath="/Wonderful%20Counselor%20-%20Discussion%20Guide.pdf"
+              title="Wonderful Counselor"
+              description="Discussion guide, Isaiah 9:6. Seven hundred years before the birth, the prophet named the Son who was to come: Pele Yoetz, the Wonderful Counselor who guides our steps, comforts our soul and heals our heart."
               downloadLabel="Download discussion guide"
-              thumbnail="/the-money-test-thumb.jpg"
+              thumbnail="/wonderful-counselor-thumb.jpg"
               thumbPosition="center"
               onMouseMove={handleCardMouseMove}
               onMouseLeave={handleCardMouseLeave}
