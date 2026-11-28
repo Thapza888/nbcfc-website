@@ -420,11 +420,6 @@ export default function PledgePage({ initial }: Props) {
               </p>
             </div>
           </div>
-
-          <p className="pledge-section__footnote">
-            A pledge is a commitment of intent. A gift is a payment. Both are welcome, and neither
-            replaces the other.
-          </p>
         </section>
       </div>
     </div>
