@@ -2,25 +2,43 @@
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);
   border-radius: var(--radius-card);
-  padding: clamp(1.25rem, 3vw, 2rem);
+  /* Pixels, not rem: this is space, not type. At the default 16px root the
+     clamp resolves to the same numbers it always did (20px at 375, 32px at
+     1280) — but at 200% text the old rem floor grew to 40px a side and ate
+     half a 320px screen, leaving a 142px input. */
+  padding: clamp(20px, 3vw, 32px);
+  /* The card is a flex/grid container's child everywhere it is used. Without
+     this it refuses to go narrower than the widest thing inside it — which,
+     before the `.input` fix below, was a 310px input that ignored the card's
+     own padding and hung over its edge. */
+  min-width: 0;
 }
 
 .form {
   display: flex;
   flex-direction: column;
   gap: 1rem;
+  min-width: 0;
 }
 
 .row2 {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1rem;
+  min-width: 0;
+}
+
+/* A grid track sized `1fr` is only as small as its item's min-content width
+   unless the item is told it may shrink. */
+.row2 > * {
+  min-width: 0;
 }
 
 .field {
   display: flex;
   flex-direction: column;
   gap: 6px;
+  min-width: 0;
 }
 
 .label {
@@ -35,10 +53,28 @@
   color: var(--nbcfc-primary-text);
 }
 
+/* `width: 100%` + `min-width: 0` is the whole of the mobile fix.
+ *
+ * An `<input>` carries an intrinsic width from its `size` attribute — about 20
+ * characters, so ~310px at the default 16px font. As a flex item it also gets
+ * `min-width: auto`, which means it refuses to shrink below that intrinsic
+ * width. At normal text size the card is wider than 310px, so nothing showed.
+ * At enlarged text — Android/iOS text scaling at ~175-200%, root font 28-32px —
+ * the card narrows while the input's intrinsic width stays 310-352px, and the
+ * input hangs over the card's right edge by 50-110px.
+ *
+ * `height` was the second half of the same bug: fixed at 44px it clipped the
+ * text once the font grew past it. `min-height` keeps the 44px touch target at
+ * normal size and lets the box grow with the type. */
 .input {
   font-family: var(--font-body);
   font-size: 1rem;
-  height: 44px;
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  /* 1.25 keeps the box at exactly 44px at the default 16px root (10 + 20 + 2 +
+     10) and lets it grow with the type instead of clipping it. */
+  line-height: 1.25;
   padding: 10px 12px;
   background: var(--input-bg);
   color: var(--text-primary);
@@ -159,7 +195,9 @@
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.0625rem;
-  height: 56px;
+  width: 100%;
+  min-width: 0;
+  min-height: 56px;
   border-radius: var(--radius-control);
   background: var(--nbcfc-primary-dim);
   color: var(--nbcfc-on-primary);

@@ -5591,6 +5591,48 @@ existed is the same ceiling.
 Route JS: **6.95 kB** page, **115 kB** first load against the 120 kB church
 budget.
 
+### 14.6.2 The form under enlarged text — a real overflow, and its cause
+
+Reported from a phone: every field in `PledgeForm` hung over the right edge of
+its card. It does not reproduce at default text size in Chrome, at any width
+from 320 to 1440, which is why it shipped. It reproduces the moment the text
+size is enlarged, and it was reproduced here by setting the root font to 28px
+and 32px — Android and iOS accessibility scaling at roughly 175% and 200%.
+
+| Root font | Viewport | Card | Input | Input past the card's edge |
+|---|---|---|---|---|
+| 16px | 375 | 327 | 285 | none |
+| 28px | 375 | 291 | 310 | **55px** |
+| 32px | 375 | 279 | 352 | **114px** |
+| 32px | 320 | 224 | 352 | **169px** |
+
+Two causes, both in `PledgeForm.module.css`, both fixed:
+
+1. **`.input` had no `width`, and flex items carry `min-width: auto`.** An
+   `<input>` has an intrinsic width from its `size` attribute — about 20
+   characters, so ~310px at 16px type and ~352px at 32px. Under `min-width:
+   auto` a flex item refuses to shrink below that. At normal text size the card
+   is comfortably wider than 310px, so the input filled it and nothing showed.
+   At enlarged text the card narrowed and the input did not. Fixed with
+   `width: 100%; min-width: 0` on `.input`, and `min-width: 0` on `.wrap`,
+   `.form`, `.field` and `.row2 > *` so no ancestor holds the width open.
+2. **`.input` and `.submitBtn` had fixed `height`.** 44px and 56px clip the type
+   once the line box outgrows them. Both are `min-height` now, with
+   `line-height: 1.25` on the input so the box is still exactly 44px at the
+   default 16px root — the field rhythm at normal size is byte-for-byte what it
+   was.
+
+One more, found while fixing: the card's `padding: clamp(1.25rem, 3vw, 2rem)`
+was rem-floored, so at 200% text it became 40px a side and ate half a 320px
+screen. Padding is space, not type, so it is now `clamp(20px, 3vw, 32px)` —
+identical numbers at the default root (20px at 375, 32px at 1280), no growth
+with text size.
+
+Measured after the fix, worst case at 320px and 200% text: the input's right
+edge sits **21px inside** the card's, its height grows to 62px rather than
+clipping, and the document does not scroll sideways. At default text size every
+measurement from §14.6 is unchanged.
+
 ### 14.7 Accessibility — what was run, and what was not
 
 | Check | Result |
