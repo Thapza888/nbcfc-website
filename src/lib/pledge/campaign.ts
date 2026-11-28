@@ -98,7 +98,7 @@ export const CAMPAIGN_PROJECTS: CampaignProject[] = [
     name: 'Guest Experience Center',
     photo: {
       base: 'pledge-card-guest-experience',
-      alt: 'People talking under a white tent and a tall banner that reads \u201cNew here? Start here.\u201d',
+      alt: 'The Guest Experience Center: a timber-lined lounge behind glass, with a Welcome wall, leather couches and armchairs, and a coffee counter.',
     },
     why: 'Souls. Every person deserves the best experience at NBCFC, because they matter to God — and we want to do everything we can to get them back to church.',
     targetCents: 38_000_000,
