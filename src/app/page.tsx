@@ -1,6 +1,7 @@
 // Programmer by Thapza
 import React from 'react';
 import Home from '../pages/Home/Home';
+import VisionPopup from '../components/Pledge/VisionPopup';
 import { events } from '../data/events';
 
 // The next three events are chosen here, on the server. The homepage never
@@ -54,5 +55,12 @@ function upcomingForHome(limit = 1) {
 }
 
 export default function Page() {
-  return <Home upcomingEvents={upcomingForHome()} />;
+  return (
+    <>
+      <Home upcomingEvents={upcomingForHome()} />
+      {/* Vision 27 pop-up. Mounted here, on the homepage route, and nowhere
+          else — a layout mount would put it on every page in the site. */}
+      <VisionPopup />
+    </>
+  );
 }

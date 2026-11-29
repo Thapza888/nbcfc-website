@@ -1,0 +1,275 @@
+/* Vision 27 pop-up — homepage only.
+ *
+ * A dialog, not a banner. It opens on the visitor's own scrolling (or after a
+ * delay), Escape closes it, Tab cannot leave it while it is open, and it is
+ * marked seen for the session the moment it appears — so it is shown once, not
+ * on every page view.
+ *
+ * Phone: a bottom sheet. Desktop: one frame, photograph left, type right — the
+ * same card language the pledge page uses, so it reads as the campaign and not
+ * as a newsletter overlay. No shadow: the backdrop does the separating.
+ *
+ * z-index 600 sits above the floating Resources tab (560), so the tab cannot
+ * poke through the panel. */
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 600;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(6, 10, 12, 0.72);
+  padding: 0;
+}
+
+.panel {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto;
+  width: 100%;
+  /* `dvh` where it exists, `vh` as the floor: mobile browsers resize `vh` when
+     the address bar hides, and a sheet that jumps with it is worse than one
+     that is slightly short. */
+  max-height: 92vh;
+  max-height: 92dvh;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+  animation: rise 0.22s ease-out both;
+}
+
+@media (min-width: 768px) {
+  .overlay {
+    align-items: center;
+    padding: 2rem;
+  }
+
+  .panel {
+    grid-template-rows: none;
+    grid-template-columns: 44% 1fr;
+    max-width: 860px;
+    max-height: 86vh;
+    max-height: 86dvh;
+    border-radius: var(--radius-card);
+    animation: fade 0.2s ease-out both;
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(14px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel:focus,
+.panel:focus-visible {
+  outline: none;
+}
+
+/* Transform and opacity only — the motion rule for this site. */
+@media (prefers-reduced-motion: reduce) {
+  .panel {
+    animation: none;
+  }
+}
+
+.media {
+  position: relative;
+  overflow: hidden;
+  background: var(--bg-primary);
+  aspect-ratio: 780 / 438;
+}
+
+@media (min-width: 768px) {
+  .media {
+    aspect-ratio: auto;
+    height: 100%;
+  }
+}
+
+.media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+/* Scrim exists only so the close button holds contrast over the sky. */
+.media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.38) 0%, rgba(0, 0, 0, 0) 40%);
+  pointer-events: none;
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: 1.35rem 1.25rem calc(1.25rem + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .body {
+    gap: 0.7rem;
+    padding: 2rem 2rem 1.85rem;
+    justify-content: center;
+  }
+}
+
+.eyebrow {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--nbcfc-primary-text);
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.375rem, 5.4vw, 2rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.25rem;
+  margin-top: 0.45rem;
+}
+
+.cta {
+  display: inline-flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 1.25rem;
+  border-radius: var(--radius-control);
+  background: var(--nbcfc-primary-dim);
+  color: var(--nbcfc-on-primary);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1rem;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  transition: background-color 0.18s ease;
+}
+
+.cta:hover {
+  background: var(--nbcfc-primary);
+}
+
+.dismiss {
+  width: 100%;
+  min-height: 44px;
+  padding: 0 0.25rem;
+  text-align: center;
+  border: 0;
+  background: none;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.dismiss:hover {
+  color: var(--text-primary);
+}
+
+/* Desktop: the action and the dismissal sit on one line, beside the
+   photograph. Declared here, after the phone rules, because a media query
+   placed earlier in the file loses to the base rule it is meant to override. */
+@media (min-width: 768px) {
+  .actions {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 0.45rem;
+  }
+
+  .cta,
+  .dismiss {
+    width: auto;
+  }
+}
+
+/* 44px square, sat on the photograph, above the scrim. */
+.close {
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: rgba(12, 18, 20, 0.62);
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 0.18s ease;
+}
+
+.close:hover {
+  background: rgba(12, 18, 20, 0.82);
+}
+
+.cta:focus-visible,
+.dismiss:focus-visible,
+.close:focus-visible {
+  outline: 2px solid var(--nbcfc-primary);
+  outline-offset: 3px;
+}
+
+/* Under 200% text the phone sheet can outgrow the viewport. The body already
+   scrolls; this keeps the photograph from eating the whole frame at that size. */
+@media (max-height: 520px) {
+  .media {
+    display: none;
+  }
+}

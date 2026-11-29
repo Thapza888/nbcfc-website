@@ -5713,6 +5713,76 @@ offers, so the label changed with the page.
 
 **These five words are drafted copy and need the church's approval.**
 
+### 14.9 The homepage pop-up — a dialog, not a banner
+
+The owner asked for a pop-up on the homepage carrying people to `/pledge`. It
+lives in `src/components/Pledge/VisionPopup.tsx` and is mounted from
+`src/app/page.tsx` — the route file, not the layout — so it can only ever render
+on `/`. Verified: no dialog after 9.5s on `/about/story` or on `/pledge`.
+
+**It is a dialog with rules, not an interstitial.**
+
+| Rule | Implementation | Measured |
+|---|---|---|
+| Never competes with the hero | Fires 8s after load, or on a scroll past 60% of the first screen, whichever first | dialog absent at 1.5s |
+| Shown once | `sessionStorage` key written the moment it opens | absent on reload |
+| No bytes for visitors who never see it | The component returns `null` until open; the image is not in the DOM | **0** requests for `vision-popup.jpg` before open, 1 after |
+| Escape closes | `keydown` handler | closed, `body` overflow and padding restored |
+| Backdrop closes | `mousedown` on the overlay, `event.target === currentTarget`, so a drag that ends outside does not | — |
+| Keyboard cannot leave | Tab cycles the panel's focusables; first/last wrap | 8 consecutive Tabs, all inside |
+| Focus lands somewhere sane | The panel itself, `tabIndex={-1}` — not the close button | `document.activeElement` is the dialog, `outline-style: none` |
+| Focus returns | The element holding focus at fire time | restored |
+| The page does not jump | Scrollbar width measured and paid back as `body` padding-right | CLS **0** at 375 and 1280, open and after close |
+
+The first build focused the close button, which painted a full teal
+`:focus-visible` ring on arrival for a visitor who never touched a keyboard.
+Focusing the container and giving it no outline removes that without losing the
+announcement — the title is still read from `aria-labelledby`.
+
+**Composition.** Phone: a bottom sheet, photograph across the top, type beneath,
+`Pledge towards Vision 27` full width with `Not now` centred under it. Desktop
+(≥768px): one 860px frame, photograph at 44%, type at 56%, action and dismissal
+on one line. The action/dismissal media query is declared **after** the phone
+rules — placed earlier it lost to the base rule on source order, and the first
+desktop build had them stacked. That is the second source-order bug of this
+build; both were caught by measuring rather than by looking.
+
+| Viewport | Panel | Fits viewport | Actions |
+|---|---|---|---|
+| 320 | 320×512 | yes | stacked, 278px each |
+| 360 | 360×511 | yes | stacked, 318px |
+| 375 | 375×520 | yes | stacked, 333px |
+| 768 | 704×368 | yes | row, wraps to two lines (255 + 69) |
+| 1280 | 860×312 | yes | one row, 255 + 69 |
+| 375 at 200% text | 375×747 | yes, body scrolls | stacked, 293px |
+| 320 at 200% text | 320×662 | yes, body scrolls | stacked, 238px |
+
+Under `prefers-reduced-motion: reduce` the panel has no animation; measured at
+375 and identical in geometry.
+
+**Accessibility.** axe: 0 violations with the dialog open at 320, 375, 768, 1280
+and at 200% text; 0 serious or critical on `/` with it closed. Console clean at
+every size. Close button is 44×44 with `aria-label="Close"`; the CTA is 48px
+tall; `role="dialog"`, `aria-modal="true"`, `aria-labelledby` and
+`aria-describedby` are set.
+
+**Performance.** The homepage first-load JS moved from **159 kB to 160 kB**
+gzip (+1 kB): the component is hooks and one `<img>`, no library. That is still
+over the 120 kB church budget, which is pre-existing and unrelated to this
+component — reported as it measures, not rounded.
+
+**Copy — drafted, needs the church's approval.** The eyebrow `Vision 27`, the
+heading `Help us build the new campus`, the line `Our goal is R2 500 000 towards
+the new NBCFC campus. You can pledge any monthly amount over 3, 6 or 12 months.`,
+the button `Pledge towards Vision 27` and `Not now` are all new words on the
+homepage. The R2 500 000 figure is the campaign goal already published on
+`/pledge` — no new claim, but new placement.
+
+**The photograph** is `public/images/vision-popup.jpg`, 780×438, 43.0 KB,
+resized from `render-33.jpg` at quality 78, mozjpeg, progressive. Alt text:
+"Architect's rendering of the new NBCFC campus." It is requested only when the
+dialog opens, so it is absent from the homepage's critical path.
+
 ---
 
 ## Current root-contract validator — whole-site and `/about/pastors` G1
