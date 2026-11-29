@@ -5412,9 +5412,15 @@ the live site needed removing.
 
 ### 14.3 Reuse, and the two things deliberately not built
 
-- **`PledgeConsole`** — used unchanged. It already animates its rail by width
-  (not `scaleX`, which flattens the pill radius at low percentages) and honours
-  `prefers-reduced-motion`.
+- **`PledgeConsole`** — shared, not forked, and it already animates its rail by
+  width (not `scaleX`, which flattens the pill radius at low percentages) and
+  honours `prefers-reduced-motion`. **Amended 29 November 2026:** the axis
+  caption under the rails lost its leading `R0` on the owner's instruction. It
+  labelled a starting point that needs no reading — the rails visibly begin at
+  the track's left edge — and it sat under the label column like a stray
+  figure. Only `Goal R2 500 000` remains, right-aligned to the rail's end, so
+  the one label there belongs to the one thing it names. Nothing else in the
+  console moved: same figures, same two rails, same percentages, same foot.
 - **`PledgeForm`** — used unchanged. It takes `onTotals` and nothing else. An
   earlier pass gave it an optional project selector; that is gone with the
   selector's reason for existing. One form, one validation path, one rate limit.

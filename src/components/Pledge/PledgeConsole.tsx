@@ -160,8 +160,12 @@ export default function PledgeConsole({ totals, busy = false }: Props) {
             <div className={`${styles.fill} ${styles.fillReceived}`} style={{ width: width(receivedDrawn) }} />
           </div>
         </div>
+        {/* The goal is the only thing this line has to say. A leading "R0"
+            labels a starting point nobody needs read to them — the rails
+            already begin at the track's left edge, where zero obviously is —
+            and it sat under the label column like a stray figure. Removed on
+            the owner's instruction, 29 Nov 2026. */}
         <div className={styles.axis} aria-hidden="true">
-          <span>R0</span>
           <span>Goal {goalLabel}</span>
         </div>
       </div>
