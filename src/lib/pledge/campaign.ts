@@ -17,6 +17,13 @@ export type ProjectId =
  * /public/images; two crops exist per photo — a square for the desktop triptych
  * and a 16:10 for phones — at 400 and 800 pixels wide. Alt text describes what
  * is visible, never what the project is for.
+ *
+ * `base` carries a version suffix (`-v2`, `-v3`, …) that is bumped every time
+ * the underlying photograph changes. A swapped photograph reused under its old
+ * name is invisible: the CDN, the browser cache and the person looking at the
+ * screen all keep serving the previous bytes, and the only sane conclusion is
+ * that the change never happened. The suffix makes a swap a new URL, so a stale
+ * copy cannot exist and the file on screen can be named.
  */
 export type CampaignPhoto = {
   base: string;
@@ -73,7 +80,7 @@ export const CAMPAIGN_PROJECTS: CampaignProject[] = [
     id: 'east-rand-campus',
     name: 'East Rand Campus Church',
     photo: {
-      base: 'pledge-card-east-rand-campus',
+      base: 'pledge-card-east-rand-campus-v2',
       alt: 'The church\u2019s NBCFC sign standing vertically on the wall, half in evening sun and half in shade.',
     },
     // Draft copy, awaiting the church's approval. It says what the money buys
@@ -87,7 +94,7 @@ export const CAMPAIGN_PROJECTS: CampaignProject[] = [
     id: 'coffee-shop',
     name: 'Coffee Shop',
     photo: {
-      base: 'pledge-card-coffee-shop',
+      base: 'pledge-card-coffee-shop-v2',
       alt: 'A timber-clad coffee shop at dusk: a lit menu board, a round Westside Coffee sign, and tables on a paved terrace beneath a slatted roof.',
     },
     why: 'Family, community, relationships.',
@@ -97,7 +104,7 @@ export const CAMPAIGN_PROJECTS: CampaignProject[] = [
     id: 'guest-experience-centre',
     name: 'Guest Experience Center',
     photo: {
-      base: 'pledge-card-guest-experience',
+      base: 'pledge-card-guest-experience-v2',
       alt: 'The Guest Experience Center: a timber-lined lounge behind glass, with a Welcome wall, leather couches and armchairs, and a coffee counter.',
     },
     why: 'Souls. Every person deserves the best experience at NBCFC, because they matter to God — and we want to do everything we can to get them back to church.',

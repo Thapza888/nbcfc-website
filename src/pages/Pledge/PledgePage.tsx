@@ -207,16 +207,36 @@ export default function PledgePage({ initial }: Props) {
                       {/* Desktop is a square, so three sit side by side as one
                           photographic strip. Phones get a 16:10 crop of the
                           same photograph: three squares stacked would take a
-                          screen and a half before a single figure was read. */}
+                          screen and a half before a single figure was read.
+
+                          Every crop ships twice — WebP first, JPEG second. A
+                          browser that can decode WebP takes the smaller file;
+                          one that cannot skips the `type="image/webp"` source
+                          and lands on the JPEG beside it. With WebP alone the
+                          panel is an empty box on iOS 13 and below, Opera Mini
+                          and old Android WebViews, which is a blank photograph
+                          for a real share of the congregation. The second
+                          source carries no `type` on purpose: the absence is
+                          what selects it. */}
                       <source
                         media="(min-width: 768px)"
                         type="image/webp"
                         srcSet={`/images/${project.photo.base}-square-400.webp 400w, /images/${project.photo.base}-square-800.webp 800w`}
                         sizes="(min-width: 768px) 33vw, 100vw"
                       />
-                      <img
-                        src={`/images/${project.photo.base}-wide-800.webp`}
+                      <source
+                        media="(min-width: 768px)"
+                        srcSet={`/images/${project.photo.base}-square-400.jpg 400w, /images/${project.photo.base}-square-800.jpg 800w`}
+                        sizes="(min-width: 768px) 33vw, 100vw"
+                      />
+                      <source
+                        type="image/webp"
                         srcSet={`/images/${project.photo.base}-wide-400.webp 400w, /images/${project.photo.base}-wide-800.webp 800w`}
+                        sizes="100vw"
+                      />
+                      <img
+                        src={`/images/${project.photo.base}-wide-800.jpg`}
+                        srcSet={`/images/${project.photo.base}-wide-400.jpg 400w, /images/${project.photo.base}-wide-800.jpg 800w`}
                         sizes="100vw"
                         alt={project.photo.alt}
                         width={800}
