@@ -5372,11 +5372,28 @@ The crops are editorial decisions, recorded:
 |---|---|---|
 | East Rand Campus Church | the whole sign, N through C, wall and shadow centred | N, B and C complete, cut in the gap before F |
 | Coffee Shop | the counter, plants and the round hanging sign | the full room, ceiling to counter foot |
-| Guest Experience Center | tent, banner and the people talking under it | the same, with the out-of-focus foreground kept as a frame |
+| Guest Experience Center | the lounge square: living wall behind the sofa, cafe tables, the counter inside the left edge of the glass | the same room, wider, with the terrace and lawn at the right and the counter column kept in frame |
 
 A letter sliced in half reads as a mistake, so the phone crop of the campus
 stops in the gap between C and F rather than through F: that was the one crop
 that needed a second pass after looking at it at 375.
+
+**Amendment, 29 November 2026 — the Guest Experience Center photograph was
+replaced.** The owner supplied a new render (1600×900, WhatsApp 16.18.07) of the
+finished lounge: black-framed glazing, a green living wall, cafe seating and the
+coffee counter. It supersedes the earlier tent-and-banner shot, which described
+a temporary structure rather than the room the money builds. The set ships under
+a new prefix, `pledge-card-guest-experience-v3`, at the same two crops, two
+widths and two formats — eight files, **436 KB** WebP and JPEG together, 64 KB
+for the 800px square WebP a desktop actually loads. The `-v2` files are deleted, not
+overwritten: a replaced image that keeps its name is a replaced image nobody
+sees. Alt text was rewritten to describe the new room rather than the old one;
+the old wording describes a tent that is no longer in the picture and would have
+been a false description read aloud. Nothing else on the card changed — same
+name, amount, reason, order, frame and `aspect-ratio`. Measured after the swap:
+image decoded at both widths (375 takes `wide-800.webp`, 1280 takes
+`square-800.webp`), zero failed requests, axe 0 serious or critical, console
+clean.
 
 **The header image is the same photograph as the hero.** The owner supplied
 `IMG_5313.jpg` for the campus card and the page's hero already uses it. The two

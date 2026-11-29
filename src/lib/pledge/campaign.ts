@@ -104,8 +104,8 @@ export const CAMPAIGN_PROJECTS: CampaignProject[] = [
     id: 'guest-experience-centre',
     name: 'Guest Experience Center',
     photo: {
-      base: 'pledge-card-guest-experience-v2',
-      alt: 'The Guest Experience Center: a timber-lined lounge behind glass, with a Welcome wall, leather couches and armchairs, and a coffee counter.',
+      base: 'pledge-card-guest-experience-v3',
+      alt: 'A lounge behind a black-framed glass wall: a green living wall behind a long sofa, cafe tables and chairs, and a coffee counter in the left corner.',
     },
     why: 'Souls. Every person deserves the best experience at NBCFC, because they matter to God — and we want to do everything we can to get them back to church.',
     targetCents: 38_000_000,
