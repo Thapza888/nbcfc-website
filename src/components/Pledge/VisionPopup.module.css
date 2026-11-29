@@ -1,9 +1,8 @@
 /* Vision 27 pop-up — homepage only.
  *
  * A dialog, not a banner. It opens on the visitor's own scrolling (or after a
- * delay), Escape closes it, Tab cannot leave it while it is open, and it is
- * marked seen for the session the moment it appears — so it is shown once, not
- * on every page view.
+ * delay), Escape closes it, and Tab cannot leave it while it is open. It keeps
+ * no memory of having been seen: every visit gets it.
  *
  * Phone: a bottom sheet. Desktop: one frame, photograph left, type right — the
  * same card language the pledge page uses, so it reads as the campaign and not

@@ -5725,7 +5725,7 @@ on `/`. Verified: no dialog after 9.5s on `/about/story` or on `/pledge`.
 | Rule | Implementation | Measured |
 |---|---|---|
 | Never competes with the hero | Fires 8s after load, or on a scroll past 60% of the first screen, whichever first | dialog absent at 1.5s |
-| Shown once | `sessionStorage` key written the moment it opens | absent on reload |
+| Every visit | No storage of any kind — no cookie, no `sessionStorage`, no day cap | present again on a reload |
 | No bytes for visitors who never see it | The component returns `null` until open; the image is not in the DOM | **0** requests for `vision-popup.jpg` before open, 1 after |
 | Escape closes | `keydown` handler | closed, `body` overflow and padding restored |
 | Backdrop closes | `mousedown` on the overlay, `event.target === currentTarget`, so a drag that ends outside does not | — |

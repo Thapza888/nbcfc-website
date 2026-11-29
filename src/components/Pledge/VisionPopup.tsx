@@ -7,8 +7,9 @@
 // back where it found it costs the visitor nothing but a glance.
 //
 // The rules it keeps:
-//   • once per browser session — sessionStorage, written the moment it opens,
-//     so closing it does not invite it back on the next route change
+//   • on every visit — the owner's instruction. There is no "seen" flag, no
+//     cookie and no storage of any kind: a reload re-opens it, and the same
+//     visitor sees it again next time. That is deliberate, not an oversight.
 //   • it waits. 8 seconds, or a scroll past 60% of the first screen, whichever
 //     comes first. It never competes with the hero for the first paint.
 //   • Escape closes, the backdrop closes, the close button closes
@@ -21,7 +22,6 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import styles from './VisionPopup.module.css';
 
-const SEEN_KEY = 'nbcfc:vision27-popup:seen';
 const DELAY_MS = 8000;
 
 export default function VisionPopup() {
@@ -36,23 +36,12 @@ export default function VisionPopup() {
   useEffect(() => {
     if (typeof window === 'undefined') return;
 
-    // Private mode can throw on sessionStorage. A pop-up that breaks the page
-    // to avoid being annoying once is not a trade worth making, so a failure
-    // here simply means it may appear again — never that it throws.
-    try {
-      if (window.sessionStorage.getItem(SEEN_KEY)) return;
-    } catch {
-      /* storage unavailable — carry on */
-    }
-
+    // `firedRef` is the only guard, and it lives for one mount: it stops the
+    // timer and the scroll listener firing twice, and nothing more. No storage
+    // is read or written, so every visit gets the dialog.
     const fire = () => {
       if (firedRef.current) return;
       firedRef.current = true;
-      try {
-        window.sessionStorage.setItem(SEEN_KEY, '1');
-      } catch {
-        /* storage unavailable — carry on */
-      }
       restoreRef.current = document.activeElement as HTMLElement | null;
       setOpen(true);
     };
