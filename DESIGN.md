@@ -5216,7 +5216,7 @@ through the same validated route.
 | 1. Hero | `.page-hero` shell, carrying a **rendered surface** instead of a photograph — the building's own timber-slat wall at dusk, in brand teal (§14.2.1) | Same shell as the other 11 photo heroes (§13.2), so the page cannot drift into its own geometry; the surface is the one thing the shell's photo stage does not assume |
 | 2. What it builds | One frame: three photographed panels — name, amount, the church's reason — and the campaign total beneath them, then the form | The campaign is one thing, so it is one frame with three windows, not three cards. The form is where the intent is recorded — splitting it from the figures by a scroll was the thing being fixed |
 | 3. Campaign | `PledgeConsole`, unchanged, on the campaign total | One barometer component site-wide. A second implementation would eventually disagree with the first |
-| 4. Giving | SnapScan, PayFast, bank transfer — duplicated from `/giving`, reference `Renovations` | A pledge is intent; a gift moves the number. The page must be able to take both |
+| 4. Giving | SnapScan, PayFast, bank transfer — duplicated from `/giving`, reference `Vision 27` with the giver's name in front | A pledge is intent; a gift moves the number. The page must be able to take both |
 
 ### 14.2.1 The hero is a surface, not a photograph
 

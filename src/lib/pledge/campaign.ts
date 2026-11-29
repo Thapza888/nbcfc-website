@@ -127,8 +127,13 @@ export const UNALLOCATED_CENTS = Math.max(
 /**
  * The EFT reference for this campaign. Money that arrives without it cannot be
  * allocated, so it is stored once and printed wherever a transfer is described.
+ *
+ * The office matches on `Vision 27`; the donor's own name sits in front of it —
+ * "Thapelo Vision 27" — so one line identifies both the giver and the campaign.
+ * The copy button copies `Vision 27` alone, because a placeholder pasted
+ * literally ("Name + Vision 27") would tell the office nothing about who gave.
  */
-export const CAMPAIGN_REFERENCE = 'Renovations';
+export const CAMPAIGN_REFERENCE = 'Vision 27';
 
 export function projectById(id: string | null | undefined): CampaignProject | undefined {
   if (!id) return undefined;

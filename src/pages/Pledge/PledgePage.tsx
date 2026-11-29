@@ -308,9 +308,9 @@ export default function PledgePage({ initial }: Props) {
               Give today
             </h2>
             <p className="pledge-section__intro">
-              A pledge records what you intend to give. A gift moves it. Use the reference{' '}
-              <strong className="pledge-section__reference">{CAMPAIGN_REFERENCE}</strong> on every
-              transfer so the office can allocate it to this campaign.
+              A pledge records what you intend to give. A gift moves it. Put your name and{' '}
+              <strong className="pledge-section__reference">{CAMPAIGN_REFERENCE}</strong> in the
+              reference on every transfer, so the office can allocate it to this campaign.
             </p>
           </header>
 
@@ -436,7 +436,9 @@ export default function PledgePage({ initial }: Props) {
                 ))}
               </dl>
               <p className="pledge-bank__note" role="status" aria-live="polite">
-                {copied ? 'Copied to clipboard.' : 'Use the reference exactly as written.'}
+                {copied
+                  ? 'Copied to clipboard.'
+                  : 'Your name first, then Vision 27 — for example, Sipho Vision 27.'}
               </p>
             </div>
           </div>
