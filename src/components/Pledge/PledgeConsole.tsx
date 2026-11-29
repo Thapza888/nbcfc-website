@@ -168,7 +168,14 @@ export default function PledgeConsole({ totals, busy = false }: Props) {
 
       <div className={styles.foot}>
         <span className={styles.meta}>
-          {totals.pledgeCount} {totals.pledgeCount === 1 ? 'pledge' : 'pledges'} made
+          {/* Nothing when no pledge came through the form. Beside a pledged
+              figure the office recorded outside this system, "0 pledges made"
+              reads as a contradiction — the money is real, the count is just
+              not the whole story. The count returns the moment a pledge is
+              entered on the form. */}
+          {totals.pledgeCount > 0
+            ? `${totals.pledgeCount} ${totals.pledgeCount === 1 ? 'pledge' : 'pledges'} made`
+            : '\u00A0'}
         </span>
         <span className={styles.meta}>
           Received last updated{' '}

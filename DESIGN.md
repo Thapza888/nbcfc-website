@@ -5828,6 +5828,33 @@ office nothing about who gave, and that is the one failure this row can produce.
 `CAMPAIGN_REFERENCE` itself is unchanged at `Vision 27` and is still what
 PayFast carries as its `item_name`.
 
+### 14.11 Pledged, Received, and the pledges the office holds on paper
+
+The two figures are not the same kind of number and the page says so: *"Pledged
+is what the church family has promised. Received is what finance has
+confirmed."* Received is a figure the office types into `/admin/pledge`.
+Pledged was only ever the sum of rows in `pledges` — so a promise recorded on
+paper, in person, or before the page existed could not be counted, and the
+barometer read low with no way to fix it that did not involve inventing donor
+rows.
+
+`campaign_settings.pledgedBaselineCents` (migration
+`20261129130000_add_pledged_baseline`) is that missing number: a figure the
+office holds outside this system. It is **added to** the database sum, never
+substituted for it, so a pledge entered on the form and a pledge entered here
+both count and neither can hide the other. It saves from the admin panel beside
+Received, labelled *"Pledged outside this system (R)"*.
+
+One consequence, handled: the console's footer read **"0 pledges made"** beside
+a pledged figure. With the baseline carrying the money and no rows in the
+table, those two statements contradict each other in public. The count is now
+suppressed when it is zero and returns the moment a real pledge is entered; the
+right-hand "Received last updated" keeps its place.
+
+Production holds R291 000 in both fields as of 29 November 2026 — R29 100 000
+cents in each, with zero live pledge rows. Every pledge entered from now on adds
+to the pledged figure on top of that baseline.
+
 ---
 
 ## Current root-contract validator — whole-site and `/about/pastors` G1

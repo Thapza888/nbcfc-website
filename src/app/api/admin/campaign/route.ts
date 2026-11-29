@@ -19,6 +19,7 @@ export async function GET() {
 type PutBody = {
   goalCents?: number;
   receivedCents?: number;
+  pledgedBaselineCents?: number;
   pledgeHeading?: string;
   pledgeBody?: string;
   pledgeHeroImageUrl?: string;
@@ -41,6 +42,9 @@ export async function PUT(req: Request) {
     // this null made the UI promise an attribution that never arrived.
     data.receivedUpdatedAt = new Date();
     data.receivedUpdatedBy = auth.email;
+  }
+  if (typeof body.pledgedBaselineCents === 'number' && body.pledgedBaselineCents >= 0) {
+    data.pledgedBaselineCents = Math.trunc(body.pledgedBaselineCents);
   }
   if (typeof body.pledgeHeading === 'string') data.pledgeHeading = body.pledgeHeading.trim().slice(0, 200);
   if (typeof body.pledgeBody === 'string') data.pledgeBody = body.pledgeBody.trim().slice(0, 800);

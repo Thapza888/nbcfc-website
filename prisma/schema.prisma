@@ -155,6 +155,10 @@ model CampaignSettings {
   id                       String    @id @default("default")
   goalCents                Int       @default(200000000) // R2,000,000 default
   receivedCents            Int       @default(0)
+  /// Pledges the office holds outside this system. Added to the database sum,
+  /// never replace it — a pledge entered here and a pledge entered on the form
+  /// are the same promise and must both count. Zero unless the office sets it.
+  pledgedBaselineCents     Int       @default(0)
   receivedUpdatedAt        DateTime?
   receivedUpdatedBy        String?
   pledgeHeading            String    @default("Pledge towards the new NBCFC campus")

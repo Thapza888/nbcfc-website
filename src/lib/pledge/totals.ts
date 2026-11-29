@@ -75,7 +75,9 @@ export async function getPublicTotals(): Promise<PublicTotals> {
     getPledgedByProject(),
   ]);
 
-  const pledgedCents = sum._sum.totalCents ?? 0;
+  // Pledges recorded outside this system are added, never substituted: the
+  // office can hold a promise the form never saw, and both are promises.
+  const pledgedCents = (sum._sum.totalCents ?? 0) + settings.pledgedBaselineCents;
   const allocated = Object.values(byProject).reduce((a, b) => a + b, 0);
 
   return {

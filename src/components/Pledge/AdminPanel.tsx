@@ -31,6 +31,8 @@ type PledgeRow = {
 type CampaignSettings = {
   goalCents: number;
   receivedCents: number;
+  /** Pledges the office holds outside this system; added to the form's sum. */
+  pledgedBaselineCents: number;
   receivedUpdatedAt: string | null;
   receivedUpdatedBy: string | null;
   pledgeHeading: string;
@@ -45,6 +47,7 @@ type Props = {
 const EMPTY_SETTINGS: CampaignSettings = {
   goalCents: DEFAULT_GOAL_CENTS,
   receivedCents: 0,
+  pledgedBaselineCents: 0,
   receivedUpdatedAt: null,
   receivedUpdatedBy: null,
   pledgeHeading: 'Pledge towards the new NBCFC campus',
@@ -105,6 +108,7 @@ export default function AdminPanel({ adminEmail }: Props) {
     const payload = {
       goalCents: Number(fd.get('goalRands') || 0) * 100,
       receivedCents: Number(fd.get('receivedRands') || 0) * 100,
+      pledgedBaselineCents: Number(fd.get('pledgedBaselineRands') || 0) * 100,
       pledgeHeading: String(fd.get('pledgeHeading') ?? ''),
       pledgeBody: String(fd.get('pledgeBody') ?? ''),
       pledgeHeroImageUrl: String(fd.get('pledgeHeroImageUrl') ?? ''),
@@ -218,6 +222,16 @@ export default function AdminPanel({ adminEmail }: Props) {
                 defaultValue={Math.round(settings.receivedCents / 100)}
                 min={0}
               />
+            </label>
+            <label className={styles.field}>
+              <span>Pledged outside this system (R)</span>
+              <input
+                type="number"
+                name="pledgedBaselineRands"
+                defaultValue={Math.round(settings.pledgedBaselineCents / 100)}
+                min={0}
+              />
+              <small>Added to the pledges entered on the form. It does not replace them.</small>
             </label>
           </div>
           <label className={styles.field}>
