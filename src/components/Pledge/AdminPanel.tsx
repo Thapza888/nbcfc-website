@@ -21,6 +21,8 @@ type PledgeRow = {
   surname: string;
   email: string;
   monthlyCents: number;
+  /** 3, 6 or 12; null on pledges taken before the term existed. */
+  months: number | null;
   totalCents: number;
   deletedAt: string | null;
   createdAt: string;
@@ -296,6 +298,7 @@ export default function AdminPanel({ adminEmail }: Props) {
                 <th scope="col">Surname</th>
                 <th scope="col">Email</th>
                 <th scope="col" className={styles.numCol}>Monthly (R)</th>
+                <th scope="col" className={styles.numCol}>Term</th>
                 <th scope="col" className={styles.numCol}>Total (R)</th>
                 <th scope="col">Status</th>
                 <th scope="col">Actions</th>
@@ -303,9 +306,9 @@ export default function AdminPanel({ adminEmail }: Props) {
             </thead>
             <tbody>
               {loading ? (
-                <tr><td colSpan={8} className={styles.empty}>Loading…</td></tr>
+                <tr><td colSpan={9} className={styles.empty}>Loading…</td></tr>
               ) : rows.length === 0 ? (
-                <tr><td colSpan={8} className={styles.empty}>No pledges match the filter.</td></tr>
+                <tr><td colSpan={9} className={styles.empty}>No pledges match the filter.</td></tr>
               ) : rows.map((r) => (
                 <tr key={r.id} className={r.deletedAt ? styles.deleted : ''}>
                   <td>{new Date(r.createdAt).toLocaleDateString('en-ZA')}</td>
@@ -313,6 +316,7 @@ export default function AdminPanel({ adminEmail }: Props) {
                   <td>{r.surname}</td>
                   <td>{r.email}</td>
                   <td className={styles.numCol}>{formatRand(r.monthlyCents)}</td>
+                  <td className={styles.numCol}>{r.months ? `${r.months} mo` : '—'}</td>
                   <td className={styles.numCol}><strong>{formatRand(r.totalCents)}</strong></td>
                   <td>{r.deletedAt ? <span className={styles.badgeRed}>Deleted</span> : <span className={styles.badgeGreen}>Active</span>}</td>
                   <td>

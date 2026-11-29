@@ -16,6 +16,8 @@ type PledgeConfirmedArgs = {
   email: string;
   monthlyCents: number;
   totalCents: number;
+  /** The term the total was derived over: 3, 6 or 12. */
+  months: number;
   /** The project the pledge is counted against, when the pledger named one. */
   projectName?: string | null;
 };
@@ -36,6 +38,7 @@ export async function sendPledgerConfirmationEmail(args: PledgeConfirmedArgs): P
   <table cellpadding="0" cellspacing="0" style="border-collapse: collapse; margin: 24px 0; font-variant-numeric: tabular-nums;">
     ${projectRow}
     <tr><td style="padding: 4px 16px 4px 0; color: #6b7280;">Monthly pledge</td><td style="padding: 4px 0; font-weight: 600;">${monthly}</td></tr>
+    <tr><td style="padding: 4px 16px 4px 0; color: #6b7280;">Pledge over</td><td style="padding: 4px 0; font-weight: 600;">${args.months} months</td></tr>
     <tr><td style="padding: 4px 16px 4px 0; color: #6b7280;">Total pledge</td><td style="padding: 4px 0; font-weight: 600;">${total}</td></tr>
   </table>
   <p style="color: #6b7280; font-size: 14px;">A pledge is a commitment of intent, not a payment. If you would like to give now, you can do so on the <a href="${siteUrl()}/giving">Giving page</a>.</p>
@@ -47,7 +50,7 @@ export async function sendPledgerConfirmationEmail(args: PledgeConfirmedArgs): P
     ``,
     `Your pledge towards the new NBCFC campus:`,
     ...(args.projectName ? [`Project: ${args.projectName}`] : []),
-    `Monthly: ${monthly}`,
+    `Monthly: ${monthly} for ${args.months} months`,
     `Total:   ${total}`,
     ``,
     `A pledge is a commitment of intent, not a payment. To give now, visit ${siteUrl()}/giving`,
@@ -71,6 +74,7 @@ type NotifyOfficeArgs = {
   email: string;
   monthlyCents: number;
   totalCents: number;
+  months: number;
   projectName?: string | null;
 };
 
@@ -94,6 +98,7 @@ export async function sendOfficeNotificationEmail(args: NotifyOfficeArgs): Promi
     <tr><td style="padding: 4px 12px 4px 0; color: #6b7280;">Email</td><td><a href="mailto:${args.email}">${args.email}</a></td></tr>
     ${projectRow}
     <tr><td style="padding: 4px 12px 4px 0; color: #6b7280;">Monthly</td><td style="font-variant-numeric: tabular-nums;">${monthly}</td></tr>
+    <tr><td style="padding: 4px 12px 4px 0; color: #6b7280;">Months</td><td style="font-variant-numeric: tabular-nums;">${args.months}</td></tr>
     <tr><td style="padding: 4px 12px 4px 0; color: #6b7280;">Total</td><td style="font-variant-numeric: tabular-nums; font-weight: 600;">${total}</td></tr>
   </table>
 </div>`;
@@ -106,7 +111,7 @@ export async function sendOfficeNotificationEmail(args: NotifyOfficeArgs): Promi
       text:
         `New Building Pledge\nName: ${args.firstName} ${args.surname}\nEmail: ${args.email}` +
         (args.projectName ? `\nProject: ${args.projectName}` : '\nProject: not named') +
-        `\nMonthly: ${monthly}\nTotal: ${total}`,
+        `\nMonthly: ${monthly}\nMonths: ${args.months}\nTotal: ${total}`,
     });
     return { ok: true };
   } catch (err) {

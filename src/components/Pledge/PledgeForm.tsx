@@ -17,6 +17,7 @@
 
 import React, { useId, useRef, useState } from 'react';
 import { formatRand } from '../../lib/pledge/format';
+import { DEFAULT_PLEDGE_TERM, PLEDGE_TERMS, type PledgeTerm } from '../../lib/pledge/campaign';
 import styles from './PledgeForm.module.css';
 
 type Fields = {
@@ -24,7 +25,7 @@ type Fields = {
   surname: string;
   email: string;
   monthlyCents: number | '';
-  totalCents: number | '';
+  months: PledgeTerm;
   consent: boolean;
 };
 
@@ -46,7 +47,14 @@ type Props = {
   onTotals: (totals: Totals) => void;
 };
 
-const EMPTY: Fields = { firstName: '', surname: '', email: '', monthlyCents: '', totalCents: '', consent: false };
+const EMPTY: Fields = {
+  firstName: '',
+  surname: '',
+  email: '',
+  monthlyCents: '',
+  months: DEFAULT_PLEDGE_TERM,
+  consent: false,
+};
 
 export default function PledgeForm({ onTotals }: Props) {
   const formId = useId();
@@ -62,10 +70,13 @@ export default function PledgeForm({ onTotals }: Props) {
     e.preventDefault();
     setState({ phase: 'submitting' });
 
+    // The total is not sent. The server derives it from monthly x months, so a
+    // tampered or stale browser cannot write a total that disagrees with the
+    // term the pledger chose.
     const payload: Record<string, unknown> = {
       ...fields,
-      monthlyCents: fields.monthlyCents === '' ? '' : Number(fields.monthlyCents) * 100,
-      totalCents: fields.totalCents === '' ? '' : Number(fields.totalCents) * 100,
+      monthlyCents: fields.monthlyCents === '' ? '' : monthlyRands * 100,
+      months: fields.months,
       website: '',          // honeypot
     };
 
@@ -85,11 +96,11 @@ export default function PledgeForm({ onTotals }: Props) {
         setState({
           phase: 'success',
           message:
-            `Thank you, ${fields.firstName}. Your pledge of ${formatRand(Number(fields.totalCents) * 100)}` +
-            ' is now part of the campaign.' +
+            `Thank you, ${fields.firstName}. Your pledge of ${formatRand(totalCents)}` +
+            ` over ${fields.months} months is now part of the campaign.` +
             (data.duplicate ? ' You had already submitted this same pledge, so it is counted once.' : ''),
           firstName: fields.firstName,
-          totalCents: Number(fields.totalCents) * 100,
+          totalCents,
         });
         setFields(EMPTY);
         return;
@@ -119,6 +130,10 @@ export default function PledgeForm({ onTotals }: Props) {
       setState({ phase: 'error', message: 'Network error. Please check your connection and try again.' });
     }
   };
+
+  // Derived, in whole Rands, exactly as the server derives it from cents.
+  const monthlyRands = fields.monthlyCents === '' ? 0 : Number(fields.monthlyCents);
+  const totalCents = monthlyRands * fields.months * 100;
 
   const submitting = state.phase === 'submitting';
   const showSuccess = state.phase === 'success';
@@ -170,37 +185,60 @@ export default function PledgeForm({ onTotals }: Props) {
             inputMode="email"
             invalid={state.phase === 'error' && state.field === 'email'}
           />
-          <div className={styles.row2}>
-            <Field
-              label="Monthly pledge (R)"
-              name="monthlyCents"
-              type="number"
-              value={fields.monthlyCents === '' ? '' : String(fields.monthlyCents)}
-              onChange={(v) => {
-                const n = v.replace(/[^0-9]/g, '').slice(0, 9);
-                setField('monthlyCents', n === '' ? '' : Number(n));
-              }}
-              required
-              inputMode="numeric"
-              min={1}
-              helper="Whole Rands, > 0"
-              invalid={state.phase === 'error' && state.field === 'monthlyCents'}
-            />
-            <Field
-              label="Total pledge (R)"
-              name="totalCents"
-              type="number"
-              value={fields.totalCents === '' ? '' : String(fields.totalCents)}
-              onChange={(v) => {
-                const n = v.replace(/[^0-9]/g, '').slice(0, 9);
-                setField('totalCents', n === '' ? '' : Number(n));
-              }}
-              required
-              inputMode="numeric"
-              min={1}
-              helper="Whole Rands, > 0"
-              invalid={state.phase === 'error' && state.field === 'totalCents'}
-            />
+          <Field
+            label="Monthly pledge (R)"
+            name="monthlyCents"
+            type="number"
+            value={fields.monthlyCents === '' ? '' : String(fields.monthlyCents)}
+            onChange={(v) => {
+              const n = v.replace(/[^0-9]/g, '').slice(0, 9);
+              setField('monthlyCents', n === '' ? '' : Number(n));
+            }}
+            required
+            inputMode="numeric"
+            min={1}
+            helper="Whole Rands, > 0"
+            invalid={state.phase === 'error' && state.field === 'monthlyCents'}
+          />
+
+          {/* The term replaces the old hand-typed total. Two editable amounts
+              that had to agree with each other was a promise the form could not
+              keep: a pledger who typed R1 000 a month and R3 000 total meant
+              three months, and nothing checked it. Now the total is arithmetic
+              and the only choice is how long. */}
+          <fieldset
+            className={styles.termSet}
+            aria-describedby={`${formId}-total-note`}
+          >
+            <legend className={styles.label}>
+              Pledge over<span className={styles.required}> *</span>
+            </legend>
+            <div className={styles.termRow}>
+              {PLEDGE_TERMS.map((term) => (
+                <label key={term} className={styles.term}>
+                  <input
+                    type="radio"
+                    name="months"
+                    value={term}
+                    checked={fields.months === term}
+                    onChange={() => setField('months', term)}
+                    className={styles.termInput}
+                    aria-invalid={state.phase === 'error' && state.field === 'months'}
+                  />
+                  <span className={styles.termLabel}>{term} months</span>
+                </label>
+              ))}
+            </div>
+          </fieldset>
+
+          <div className={styles.total}>
+            <p className={styles.totalLabel}>Total pledge</p>
+            <p className={styles.totalAmount}>{totalCents > 0 ? formatRand(totalCents) : '\u2014'}</p>
+            <p id={`${formId}-total-note`} className={styles.totalNote}>
+              {totalCents > 0
+                ? `${formatRand(monthlyRands * 100)} a month for ${fields.months} months.`
+                : 'Enter a monthly amount to see your total.'}
+            </p>
           </div>
 
           <label className={styles.consent}>

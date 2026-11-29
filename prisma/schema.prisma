@@ -127,6 +127,10 @@ model Pledge {
   normalizedEmail      String
   monthlyCents         Int
   totalCents           Int
+  /// How many months the pledge runs for: 3, 6 or 12. Nullable because every
+  /// pledge taken before the term selector existed has no term and cannot
+  /// invent one — its total was typed by the pledger, not derived.
+  months               Int?
   /// Which campaign project the pledge is counted against. Nullable because
   /// every pledge taken before the pledge page existed has no allocation, and
   /// because a pledge is still valid if it names no project. A null is

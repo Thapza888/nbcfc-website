@@ -36,7 +36,7 @@ export async function GET(req: Request) {
   });
 
   if (format === 'csv') {
-    const header = ['id', 'createdAt', 'firstName', 'surname', 'email', 'monthlyCents', 'totalCents', 'deletedAt'];
+    const header = ['id', 'createdAt', 'firstName', 'surname', 'email', 'monthlyCents', 'months', 'totalCents', 'deletedAt'];
     const escape = (v: unknown) => {
       const s = v === null || v === undefined ? '' : String(v);
       return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
@@ -50,6 +50,7 @@ export async function GET(req: Request) {
         escape(r.surname),
         escape(r.email),
         escape(r.monthlyCents),
+        escape(r.months ?? ''),
         escape(r.totalCents),
         escape(r.deletedAt?.toISOString() ?? ''),
       ].join(','));

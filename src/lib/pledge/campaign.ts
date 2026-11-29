@@ -135,6 +135,30 @@ export const UNALLOCATED_CENTS = Math.max(
  */
 export const CAMPAIGN_REFERENCE = 'Vision 27';
 
+/**
+ * The pledge terms a person may choose, in months. The form offers exactly
+ * these three and the server accepts exactly these three — a term that only
+ * exists in the browser is a term the ledger cannot explain.
+ */
+export const PLEDGE_TERMS = [3, 6, 12] as const;
+
+export type PledgeTerm = (typeof PLEDGE_TERMS)[number];
+
+/** The default the form opens on: the campaign's own span. */
+export const DEFAULT_PLEDGE_TERM: PledgeTerm = 12;
+
+export function isPledgeTerm(value: unknown): value is PledgeTerm {
+  return (
+    typeof value === 'number' &&
+    (PLEDGE_TERMS as readonly number[]).includes(value)
+  );
+}
+
+/** Whole cents for a monthly amount over a stated term. Never trusted from the client. */
+export function pledgeTotalCents(monthlyCents: number, months: PledgeTerm): number {
+  return monthlyCents * months;
+}
+
 export function projectById(id: string | null | undefined): CampaignProject | undefined {
   if (!id) return undefined;
   return CAMPAIGN_PROJECTS.find((p) => p.id === id);

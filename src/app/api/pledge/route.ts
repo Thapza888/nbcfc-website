@@ -31,7 +31,14 @@ import { createHash } from 'node:crypto';
 import { prisma } from '../../../lib/prisma';
 import { rateLimit } from '../../../lib/pledge/rateLimit';
 import { getPublicTotals } from '../../../lib/pledge/totals';
-import { isProjectId, projectById, type ProjectId } from '../../../lib/pledge/campaign';
+import {
+  isProjectId,
+  isPledgeTerm,
+  pledgeTotalCents,
+  projectById,
+  type PledgeTerm,
+  type ProjectId,
+} from '../../../lib/pledge/campaign';
 import {
   sendOfficeNotificationEmail,
   sendPledgerConfirmationEmail,
@@ -78,6 +85,9 @@ type Body = {
   email?: unknown;
   consent?: unknown;
   monthlyCents?: unknown;
+  /** 3, 6 or 12. The only field that decides the total. */
+  months?: unknown;
+  /** Accepted but ignored: the server derives the total from monthly × months. */
   totalCents?: unknown;
   project?: unknown;
   website?: unknown;       // honeypot
@@ -141,13 +151,25 @@ export async function POST(req: Request) {
       return NextResponse.json({ success: false, field: 'consent', error: 'Please confirm consent before pledging.' }, { status: 400 });
     }
     const monthlyCents = toInt(body.monthlyCents);
-    const totalCents = toInt(body.totalCents);
     if (monthlyCents === null || monthlyCents <= 0) {
       return NextResponse.json({ success: false, field: 'monthlyCents', error: 'Please enter a monthly pledge amount in Rand.' }, { status: 400 });
     }
-    if (totalCents === null || totalCents <= 0) {
-      return NextResponse.json({ success: false, field: 'totalCents', error: 'Please enter a total pledge amount in Rand.' }, { status: 400 });
+    // R100 000 a month is not a pledge this form should be able to record; a
+    // typo with one zero too many would otherwise inflate the public figure.
+    if (monthlyCents > 10_000_000) {
+      return NextResponse.json({ success: false, field: 'monthlyCents', error: 'That monthly amount is too large. Please check the figure.' }, { status: 400 });
     }
+
+    const months = toInt(body.months);
+    if (!isPledgeTerm(months)) {
+      return NextResponse.json({ success: false, field: 'months', error: 'Please choose 3, 6 or 12 months.' }, { status: 400 });
+    }
+
+    // Derived, never read from the request. `body.totalCents` is ignored on
+    // purpose: a total that disagrees with the term it was chosen over is a
+    // pledge the office cannot reconcile, and the browser is not the authority
+    // on money. Recomputing here also means an old cached form still works.
+    const totalCents = pledgeTotalCents(monthlyCents, months);
 
     // A project is optional — the pledge form inside the New Building section
     // does not name one — but if one is sent it must be a real campaign project
@@ -182,6 +204,7 @@ export async function POST(req: Request) {
         normalizedEmail,
         monthlyCents,
         totalCents,
+        months,
         ...(project ? { project } : {}),
         deletedAt: null,
         createdAt: { gte: new Date(Date.now() - DUPLICATE_WINDOW_MS) },
@@ -208,6 +231,7 @@ export async function POST(req: Request) {
           normalizedEmail,
           monthlyCents,
           totalCents,
+          months,
           // Written only when a project was actually named. A null is left out
           // of the insert rather than written, so a pledge from the older form
           // cannot fail on a database that has not had the migration applied.
@@ -233,10 +257,10 @@ export async function POST(req: Request) {
     // a phone call, not a figure.
     const projectName = projectById(project)?.name ?? null;
     const promisedConfirmation = sendPledgerConfirmationEmail({
-      firstName, surname, email, monthlyCents, totalCents, projectName,
+      firstName, surname, email, monthlyCents, totalCents, months, projectName,
     });
     const promisedOffice = sendOfficeNotificationEmail({
-      firstName, surname, email, monthlyCents, totalCents, projectName,
+      firstName, surname, email, monthlyCents, totalCents, months, projectName,
     });
     void Promise.allSettled([promisedConfirmation, promisedOffice]).then((results) => {
       for (const r of results) {

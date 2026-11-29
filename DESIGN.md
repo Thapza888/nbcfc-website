@@ -5633,6 +5633,55 @@ edge sits **21px inside** the card's, its height grows to 62px rather than
 clipping, and the document does not scroll sideways. At default text size every
 measurement from §14.6 is unchanged.
 
+### 14.6.3 The pledge term — 3, 6 or 12 months, and a total that is arithmetic
+
+The form asked for two amounts: `Monthly pledge (R)` and `Total pledge (R)`, both
+typed, both required, and nothing checked that the second was the first times
+anything. A pledger who typed R1 000 and R3 000 meant three months; the page
+recorded R1 000 and R3 000 and left the office to infer it. The owner's
+instruction was to let the pledger choose the term. The correction that follows
+from it is that the total stops being an input.
+
+**The control.** One `fieldset` / `legend` ("Pledge over"), three radios —
+3, 6, 12 months — defaulting to 12, the campaign's own span. Native radio
+inputs, visually hidden but focusable, with the painted pill drawn by the
+adjacent `<span>`: `:checked + span` and `:focus-visible + span` carry every
+state, because `:has()` is not available on the older phones this site still
+receives. Height 48px, radius `--radius-control`, selected fill
+`--nbcfc-primary-dim` with `--nbcfc-on-primary` text — the same pair as the
+submit button, so the selected pill and the action it leads to measure alike.
+Arrow keys move the selection; the group is announced from its legend.
+
+**The total.** A read-only block under the group: label, figure, and the
+sentence that explains it — `R12 000` / "R1 000 a month for 12 months." Before
+an amount is typed it reads an em dash and "Enter a monthly amount to see your
+total." The figure is `monthly × term` computed in the component and printed
+with the same `formatRand` as every other amount on the page.
+
+**The server does not trust it.** `POST /api/pledge` accepts `months`, rejects
+anything that is not 3, 6 or 12 (`400`, `field: "months"`), and derives
+`totalCents = monthlyCents × months` itself. A `totalCents` in the request body
+is accepted and **ignored** — verified by sending `totalCents: 1` with
+`monthlyCents: 100000, months: 3` and reading `300000` back from the database.
+Monthly is capped at R100 000; one extra zero cannot reach the public figure.
+The duplicate window now includes the term, so the same amount over 3 months and
+over 6 months are two different pledges, not a double-tap.
+
+**Storage.** `pledges.months INTEGER NULL` (migration
+`20261129080000_add_pledge_months`). Nullable on purpose: every pledge taken
+before the selector existed has a hand-typed total and no term, and there is
+nothing truthful to backfill. The admin ledger prints `12 mo`, or `—` where the
+term was never recorded, and the CSV export carries the column.
+
+**The row under text scaling.** Three across at every width from 360px up
+(85px per pill at 360, 90px at 375, 103px at 414, 323px at 1280). Below 360px
+they stack full width — two-plus-one reads as a hierarchy that is not there.
+Under 200% text the rem floor forces one per row above 360px too, which is the
+correct outcome: a 50px track clipped "months" to "montl" in the first build of
+this row, and the fix was `repeat(auto-fit, minmax(min(100%, 5rem), 1fr))` with
+`white-space: nowrap` and 14px labels, measured at 320 / 360 / 375 / 414 / 768 /
+1280 in both text sizes: zero clipped labels, zero horizontal overflow.
+
 ### 14.7 Accessibility — what was run, and what was not
 
 | Check | Result |
