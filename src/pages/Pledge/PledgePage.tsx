@@ -31,6 +31,8 @@ import { formatRand } from '../../lib/pledge/format';
 import {
   CAMPAIGN_PROJECTS,
   CAMPAIGN_REFERENCE,
+  CAMPAIGN_REFERENCE_EXAMPLE,
+  CAMPAIGN_REFERENCE_FORMAT,
   CAMPAIGN_TOTAL_CENTS,
 } from '../../lib/pledge/campaign';
 import PledgeConsole from '../../components/Pledge/PledgeConsole';
@@ -308,9 +310,10 @@ export default function PledgePage({ initial }: Props) {
               Give today
             </h2>
             <p className="pledge-section__intro">
-              A pledge records what you intend to give. A gift moves it. Put your name and{' '}
+              A pledge records what you intend to give. A gift moves it. Put your name before{' '}
               <strong className="pledge-section__reference">{CAMPAIGN_REFERENCE}</strong> in the
-              reference on every transfer, so the office can allocate it to this campaign.
+              reference on every transfer — with the plus sign — so the office can allocate it to
+              this campaign.
             </p>
           </header>
 
@@ -408,7 +411,7 @@ export default function PledgePage({ initial }: Props) {
                   { key: 'accountName', term: 'Account name', value: BANK.accountName },
                   { key: 'accountNumber', term: 'Account number', value: BANK.accountNumber },
                   { key: 'branchCode', term: 'Branch code', value: BANK.branchCode },
-                  { key: 'reference', term: 'Reference', value: CAMPAIGN_REFERENCE },
+                  { key: 'reference', term: 'Reference', value: CAMPAIGN_REFERENCE_FORMAT },
                 ].map(({ key, term, value }) => (
                   <div className="pledge-bank__row" key={key}>
                     <dt className="pledge-bank__term">{term}</dt>
@@ -438,7 +441,7 @@ export default function PledgePage({ initial }: Props) {
               <p className="pledge-bank__note" role="status" aria-live="polite">
                 {copied
                   ? 'Copied to clipboard.'
-                  : 'Your name first, then Vision 27 — for example, Sipho Vision 27.'}
+                  : `Your name, then + ${CAMPAIGN_REFERENCE} — for example, ${CAMPAIGN_REFERENCE_EXAMPLE}.`}
               </p>
             </div>
           </div>

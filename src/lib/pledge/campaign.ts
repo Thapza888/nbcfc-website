@@ -144,6 +144,21 @@ export const PLEDGE_TERMS = [3, 6, 12] as const;
 
 export type PledgeTerm = (typeof PLEDGE_TERMS)[number];
 
+/**
+ * The reference a giver types into their bank transfer, exactly as the owner
+ * specifies it: the giver's name, a plus sign, then the campaign.
+ *
+ *   Sipho + Vision 27
+ *
+ * The plus is not decoration and it is not optional — it is the instruction.
+ * The office sorts transfers by it, and a reference of "Vision 27" alone does
+ * not say who gave.
+ */
+export const CAMPAIGN_REFERENCE_FORMAT = 'Name + Vision 27';
+
+/** One worked example of the format, for the note under the bank rows. */
+export const CAMPAIGN_REFERENCE_EXAMPLE = 'Sipho + Vision 27';
+
 /** The default the form opens on: the campaign's own span. */
 export const DEFAULT_PLEDGE_TERM: PledgeTerm = 12;
 
