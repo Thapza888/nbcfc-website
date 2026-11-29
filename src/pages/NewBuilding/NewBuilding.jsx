@@ -25,27 +25,31 @@ const PledgeSection = dynamic(() => import('../../components/Pledge/PledgeSectio
   loading: () => null,
 });
 
-const HERO_IMAGE =
-  'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/a190e651-a807-4341-8189-a4e57db41cd1/NBCFC_Renders_33.webp?content-type=image%2Fwebp&format=1500w';
+/* The architectural renders are served from this origin, not from Squarespace.
+   Squarespace held them as WebP originals and answered every request with
+   `image/webp` — including a request that named `content-type=image/jpeg`, which
+   it ignored. A device that cannot decode WebP therefore drew nothing at all on
+   this page and on /our-story. The originals were downloaded, resized to the
+   width each slot actually renders at, and re-encoded as progressive JPEG, which
+   every browser since 1996 can read. That also removes a third-party host from
+   the critical path and lets our CDN cache under its own headers.
 
-/* Squarespace's CDN derives width variants from `format=<N>w`, and only at
-   certain steps: measured from the origin, no parameter returns 499,290 B,
-   `format=1600w` also returns 499,290 B (inert), while 1500w / 1400w / 1200w
-   all return 192,890 B and 1000w returns 91,942 B. 1500w is the widest step
-   that actually derives. This is a CSS background-image, so no srcSet is
-   available — a single capped width is the honest ceiling here. */
+   Measured at 82% with mozjpeg: hero 166 KB at 1500×844, vision cards 144–171 KB
+   at 1400×787, story 100 KB at 1200×675. The hero is a CSS background-image, so
+   no srcSet is available — a single capped width is the honest ceiling here. */
+const HERO_IMAGE = '/images/new-building/render-33-hero.jpg';
 
 const VISION_IMAGES = [
   {
-    src: 'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/a190e651-a807-4341-8189-a4e57db41cd1/NBCFC_Renders_33.webp?content-type=image%2Fwebp',
+    src: '/images/new-building/render-33.jpg',
     alt: 'Architectural rendering 1 of the new building',
   },
   {
-    src: 'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/eb9d703b-0e80-4260-a614-bbbbf9cc8c83/NBCFC_Renders_21.webp?content-type=image%2Fwebp',
+    src: '/images/new-building/render-21.jpg',
     alt: 'Architectural rendering 2 of the new building',
   },
   {
-    src: 'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/927d1e07-be98-45cb-9d40-f9c3b9cc175d/NBCFC_Renders_26.webp?content-type=image%2Fwebp',
+    src: '/images/new-building/render-26.jpg',
     alt: 'Architectural rendering 3 of the new building',
   },
 ];

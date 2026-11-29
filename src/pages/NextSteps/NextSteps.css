@@ -2333,7 +2333,16 @@ html {
   position: relative;
   padding-block: 5rem;
   background-image: linear-gradient(rgba(31, 31, 31, 0.85), rgba(31, 31, 31, 0.85)),
-    url('/images/growth-track-value-nbcfc.webp');
+    url('/images/growth-track-value-nbcfc-v2.jpg');
+  /* Two declarations, one image. The plain `url()` above is what an older
+     phone paints; the `image-set()` below hands the same photograph to any
+     browser that can decode WebP — 39 KB against 73 KB at 1200w. Sizes and
+     the re-encode are recorded once, in DESIGN.md, not in four comments. */
+  background-image: linear-gradient(rgba(31, 31, 31, 0.85), rgba(31, 31, 31, 0.85)),
+    image-set(
+      url('/images/growth-track-value-nbcfc-v2.webp') type('image/webp'),
+      url('/images/growth-track-value-nbcfc-v2.jpg') type('image/jpeg')
+    );
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -2342,7 +2351,12 @@ html {
 @media (min-width: 768px) {
   .why-section {
     background-image: linear-gradient(rgba(31, 31, 31, 0.85), rgba(31, 31, 31, 0.85)),
-      url('/images/growth-track-value-nbcfc-desktop.webp');
+      url('/images/growth-track-value-nbcfc-desktop-v2.jpg');
+    background-image: linear-gradient(rgba(31, 31, 31, 0.85), rgba(31, 31, 31, 0.85)),
+      image-set(
+        url('/images/growth-track-value-nbcfc-desktop-v2.webp') type('image/webp'),
+        url('/images/growth-track-value-nbcfc-desktop-v2.jpg') type('image/jpeg')
+      );
     background-size: cover;
     background-position: center;
   }
@@ -4290,7 +4304,12 @@ html {
 /* Why v2 – darker overlay in light mode for the Value section */
 .light .why-section {
   background-image: linear-gradient(rgba(31, 31, 31, 0.78), rgba(31, 31, 31, 0.78)),
-    url('/images/growth-track-value-nbcfc.webp');
+    url('/images/growth-track-value-nbcfc-v2.jpg');
+  background-image: linear-gradient(rgba(31, 31, 31, 0.78), rgba(31, 31, 31, 0.78)),
+    image-set(
+      url('/images/growth-track-value-nbcfc-v2.webp') type('image/webp'),
+      url('/images/growth-track-value-nbcfc-v2.jpg') type('image/jpeg')
+    );
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -4299,7 +4318,12 @@ html {
 @media (min-width: 768px) {
   .light .why-section {
     background-image: linear-gradient(rgba(31, 31, 31, 0.78), rgba(31, 31, 31, 0.78)),
-      url('/images/growth-track-value-nbcfc-desktop.webp');
+      url('/images/growth-track-value-nbcfc-desktop-v2.jpg');
+    background-image: linear-gradient(rgba(31, 31, 31, 0.78), rgba(31, 31, 31, 0.78)),
+      image-set(
+        url('/images/growth-track-value-nbcfc-desktop-v2.webp') type('image/webp'),
+        url('/images/growth-track-value-nbcfc-desktop-v2.jpg') type('image/jpeg')
+      );
     background-size: cover;
     background-position: center;
   }

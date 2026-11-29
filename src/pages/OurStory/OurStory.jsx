@@ -63,7 +63,7 @@ const TIMELINE = [
     description:
       'We are currently building a new facility where many souls and families will find salvation, and the body of Christ will unite in honour of the God we serve.',
     image:
-      'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/b233eacc-9d3f-4601-8fa7-5d2c951ebe98/NBCFC_Renders_17.webp?content-type=image%2Fwebp',
+      '/images/new-building/render-17.jpg',
   },
 ];
 
@@ -259,6 +259,10 @@ function OurStoryTimeline() {
           >
             <div className="our-story__timeline-card">
               <div className="our-story__timeline-media">
+                {/* `unoptimized` because the timed images are now local JPEGs at
+                    their final size: the project's loader is a Cloudinary
+                    rewriter, so `next/image` would emit a srcSet of identical
+                    URLs under different width descriptors. One honest URL. */}
                 <Image
                   src={item.image}
                   alt={item.title}
@@ -267,6 +271,7 @@ function OurStoryTimeline() {
                   width={800}
                   height={450}
                   sizes="(max-width: 768px) 100vw, 800px"
+                  unoptimized
                 />
                 <span className="our-story__timeline-year" aria-label={`Year: ${item.year}`}>
                   {item.year}
