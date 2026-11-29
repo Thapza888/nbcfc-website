@@ -182,7 +182,7 @@ export default function VisionPopup() {
         </div>
 
         <div className={styles.body}>
-          <p className={styles.eyebrow}>Vision 27</p>
+          <p className={styles.eyebrow}>+ Vision 27</p>
           <h2 id="vision-popup-title" className={styles.title}>
             Help us build the new campus
           </h2>
@@ -193,7 +193,7 @@ export default function VisionPopup() {
 
           <div className={styles.actions}>
             <Link href="/pledge" className={styles.cta} onClick={close}>
-              Pledge towards Vision 27
+              Pledge towards + Vision 27
             </Link>
             <button type="button" className={styles.dismiss} onClick={close}>
               Not now

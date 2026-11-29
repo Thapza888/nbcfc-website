@@ -5774,10 +5774,11 @@ gzip (+1 kB): the component is hooks and one `<img>`, no library. That is still
 over the 120 kB church budget, which is pre-existing and unrelated to this
 component — reported as it measures, not rounded.
 
-**Copy — drafted, needs the church's approval.** The eyebrow `Vision 27`, the
+**Copy — drafted, needs the church's approval.** The eyebrow `+ Vision 27` (the
+plus is part of the campaign's name now, as it is in the bank reference), the
 heading `Help us build the new campus`, the line `Our goal is R2 500 000 towards
 the new NBCFC campus. You can pledge any monthly amount over 3, 6 or 12 months.`,
-the button `Pledge towards Vision 27` and `Not now` are all new words on the
+the button `Pledge towards + Vision 27` and `Not now` are all new words on the
 homepage. The R2 500 000 figure is the campaign goal already published on
 `/pledge` — no new claim, but new placement.
 
