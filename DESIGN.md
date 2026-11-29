@@ -5216,7 +5216,7 @@ through the same validated route.
 | 1. Hero | `.page-hero` shell, carrying a **rendered surface** instead of a photograph — the building's own timber-slat wall at dusk, in brand teal (§14.2.1) | Same shell as the other 11 photo heroes (§13.2), so the page cannot drift into its own geometry; the surface is the one thing the shell's photo stage does not assume |
 | 2. What it builds | One frame: three photographed panels — name, amount, the church's reason — and the campaign total beneath them, then the form | The campaign is one thing, so it is one frame with three windows, not three cards. The form is where the intent is recorded — splitting it from the figures by a scroll was the thing being fixed |
 | 3. Campaign | `PledgeConsole`, unchanged, on the campaign total | One barometer component site-wide. A second implementation would eventually disagree with the first |
-| 4. Giving | SnapScan, PayFast, bank transfer — duplicated from `/giving`, reference `Vision 27` with the giver's name in front | A pledge is intent; a gift moves the number. The page must be able to take both |
+| 4. Giving | SnapScan, PayFast, bank transfer — duplicated from `/giving`, reference `Name + Vision 27` (the owner's wording, plus sign included) | A pledge is intent; a gift moves the number. The page must be able to take both |
 
 ### 14.2.1 The hero is a surface, not a photograph
 
@@ -5747,15 +5747,18 @@ rules — placed earlier it lost to the base rule on source order, and the first
 desktop build had them stacked. That is the second source-order bug of this
 build; both were caught by measuring rather than by looking.
 
-| Viewport | Panel | Fits viewport | Actions |
+| Viewport | Panel | Fits the viewport | Actions |
 |---|---|---|---|
-| 320 | 320×512 | yes | stacked, 278px each |
-| 360 | 360×511 | yes | stacked, 318px |
-| 375 | 375×520 | yes | stacked, 333px |
-| 768 | 704×368 | yes | row, wraps to two lines (255 + 69) |
-| 1280 | 860×312 | yes | one row, 255 + 69 |
-| 375 at 200% text | 375×747 | yes, body scrolls | stacked, 293px |
-| 320 at 200% text | 320×662 | yes, body scrolls | stacked, 238px |
+| 320 | 320×651 | yes | stacked, 278px each |
+| 375 | 375×683 | yes | stacked, 333px each |
+| 414 | 414×698 | yes | stacked, 372px each |
+| 768 | 768×828 | yes | stacked, full width |
+| 900 | 836×369 | yes | one row, 255 + 69 |
+| 1280 | 860×380 | yes | one row, 255 + 69 |
+| 1440 | 860×380 | yes | one row, 255 + 69 |
+| 320 at 200% text | 320×662 | yes, body scrolls | stacked, 238px each |
+| 375 at 200% text | 375×747 | yes, body scrolls | stacked, 293px each |
+| 360 at 200% text | 360×718 | yes, body scrolls | stacked, 278px each |
 
 Under `prefers-reduced-motion: reduce` the panel has no animation; measured at
 375 and identical in geometry.
@@ -5778,10 +5781,51 @@ the button `Pledge towards Vision 27` and `Not now` are all new words on the
 homepage. The R2 500 000 figure is the campaign goal already published on
 `/pledge` — no new claim, but new placement.
 
-**The photograph** is `public/images/vision-popup.jpg`, 780×438, 43.0 KB,
-resized from `render-33.jpg` at quality 78, mozjpeg, progressive. Alt text:
-"Architect's rendering of the new NBCFC campus." It is requested only when the
-dialog opens, so it is absent from the homepage's critical path.
+**The photograph** is the East Rand Campus card's own picture — the church's
+NBCFC sign on the wall — not the architect's render. Same files, same `-v2`
+version suffix, same WebP-then-JPEG pair as the card; nothing new ships for
+this. The card also carries a 16:10 slice for phones, and the first build here
+used it: it holds three of the five letters, so the dialog read **"NBC"** above
+a headline about the campus. The square crop holds the whole sign, so the dialog
+uses the square at every width, in a `1 / 1` frame — measured crop **0%** at
+320, 375, 768, 900, 1280 and 1440. Only one image is actually downloaded (the
+WebP, 200), confirmed on the CDP network log; the JPEG is the fallback that old
+browsers take and nobody else fetches. It is requested only when the dialog
+opens, so it is absent from the homepage's critical path.
+
+Alt text is the card's own: "The church's NBCFC sign standing vertically on the
+wall, half in evening sun and half in shade."
+
+**Two layout corrections, both from measurement.** The split layout started at
+768px, which left a 309px photograph and a cramped 330px column; it now starts
+at 900px, and 768 gets the bottom sheet with a full-width photo. And the desktop
+action row was declared before the phone rules, so source order handed the win
+to `.actions { flex-direction: column }` — the buttons stacked. Moved after the
+base rules.
+
+### 14.10 The EFT reference — `Name + Vision 27`, plus sign included
+
+The owner's instruction, given twice, is the literal string: the giver's name,
+a plus sign, then the campaign. `Sipho + Vision 27`.
+
+Three places carry it and all three now say the same thing:
+
+| Surface | Before | Now |
+|---|---|---|
+| Giving intro | "Put your name and **Vision 27** in the reference" | "Put your name before **Vision 27** in the reference — with the plus sign" |
+| Bank row, Reference | `Vision 27`, copied as-is | `Name + Vision 27`, copied as-is, so what is on screen is what lands on the clipboard |
+| Note under the rows | "Your name first, then Vision 27 — for example, Sipho Vision 27." | "Your name, then + Vision 27 — for example, Sipho + Vision 27." |
+
+`CAMPAIGN_REFERENCE_FORMAT` and `CAMPAIGN_REFERENCE_EXAMPLE` live in
+`campaign.ts` beside `CAMPAIGN_REFERENCE`, so the string is typed once. The copy
+button copies the row's own value, so the displayed reference and the copied
+reference cannot drift apart.
+
+The note telling the giver to replace `Name` with their own is load-bearing, not
+decoration. A pasted `Name + Vision 27` that is never edited still tells the
+office nothing about who gave, and that is the one failure this row can produce.
+`CAMPAIGN_REFERENCE` itself is unchanged at `Vision 27` and is still what
+PayFast carries as its `item_name`.
 
 ---
 

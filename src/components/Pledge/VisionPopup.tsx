@@ -163,13 +163,33 @@ export default function VisionPopup() {
         </button>
 
         <div className={styles.media}>
-          <img
-            src="/images/vision-popup.jpg"
-            alt="Architect's rendering of the new NBCFC campus."
-            width={780}
-            height={438}
-            decoding="async"
-          />
+          {/* The East Rand Campus card's own photograph — the church's NBCFC
+              sign, not the architect's render. Same files, same version suffix,
+              same two formats as the card: WebP first, JPEG beside it for the
+              phones that cannot decode it. Nothing new is shipped for this. */}
+          <picture>
+            {/* The East Rand Campus card's own photograph, and its square
+                crop. The card also ships a 16:10 slice for phones, but that
+                slice holds three of the five letters — "NBC" — and beside a
+                headline about the campus that reads as a mistake. The square
+                holds the whole sign, and a 1:1 frame crops none of it at any
+                width. Same files, same version suffix, same formats as the
+                card: nothing new ships for this. */}
+            <source
+              type="image/webp"
+              srcSet="/images/pledge-card-east-rand-campus-v2-square-400.webp 400w, /images/pledge-card-east-rand-campus-v2-square-800.webp 800w"
+              sizes="(min-width: 900px) 378px, 100vw"
+            />
+            <img
+              src="/images/pledge-card-east-rand-campus-v2-square-800.jpg"
+              srcSet="/images/pledge-card-east-rand-campus-v2-square-400.jpg 400w, /images/pledge-card-east-rand-campus-v2-square-800.jpg 800w"
+              sizes="(min-width: 900px) 378px, 100vw"
+              alt="The church’s NBCFC sign standing vertically on the wall, half in evening sun and half in shade."
+              width={800}
+              height={800}
+              decoding="async"
+            />
+          </picture>
         </div>
 
         <div className={styles.body}>

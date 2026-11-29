@@ -40,7 +40,7 @@
   animation: rise 0.22s ease-out both;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   .overlay {
     align-items: center;
     padding: 2rem;
@@ -95,14 +95,22 @@
   position: relative;
   overflow: hidden;
   background: var(--bg-primary);
-  aspect-ratio: 780 / 438;
+  /* Square at every width, matching the square crop exactly: zero crop, so
+     the whole NBCFC sign is on screen rather than the first three letters. */
+  aspect-ratio: 1 / 1;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   .media {
-    aspect-ratio: auto;
-    height: 100%;
+    height: auto;
+    align-self: start;
   }
+}
+
+.media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 .media img {
@@ -131,7 +139,7 @@
   min-width: 0;
 }
 
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   .body {
     gap: 0.7rem;
     padding: 2rem 2rem 1.85rem;
@@ -220,7 +228,7 @@
 /* Desktop: the action and the dismissal sit on one line, beside the
    photograph. Declared here, after the phone rules, because a media query
    placed earlier in the file loses to the base rule it is meant to override. */
-@media (min-width: 768px) {
+@media (min-width: 900px) {
   .actions {
     flex-direction: row;
     flex-wrap: wrap;
