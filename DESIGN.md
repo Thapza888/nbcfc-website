@@ -1795,6 +1795,23 @@ archive is `/sermons`, the detail route is `/sermons/nf6W6D6OoAM`.
 | axe-core | **0 critical, 0 serious**; 1 moderate `region` (site furniture — feedback tab, back-to-top — sits outside a landmark) | axe-core injected into the built route |
 | LCP / CLS / INP | CLS **0.00** both routes. LCP **0.94 s** archive (375 @ Slow 4G + 4× CPU), **2.40 s** detail (375 @ Slow 4G, no CPU throttle) and **5.34 s** detail with 4× CPU throttling — the 2.5 s row is met in the plain 4G run and missed in the harsher one. Warm cache; no cold-cache run. INP **not measured** | `PerformanceObserver` with buffered entries |
 
+**Re-measured 29–30 November 2026.** The catalogue has grown since the table
+above was taken on 2 November: it now holds **23 entries**, the newest being
+`-KvF5q8Ck54` ("He will be called - Wonderful Counsellor", broadcast
+2026-11-29). The row figures above — "21", "1 of 21", the 2026-11-08 JSON-LD
+date and "21 detail pages" — are that earlier measurement and are left as
+recorded rather than edited to look current. What was re-run on the new entry
+this pass is recorded here:
+
+| Check | Value |
+|---|---|
+| Catalogue in data / rendered | **23** in `src/data/sermons.js`; `/sermons` renders 12 cards, "Load 11 more", 23 sermons counted |
+| Newest entry on top | `-KvF5q8Ck54` first card, dated Nov 29, 2026, duration 1:45:40 |
+| Detail route | `GET /sermons/-KvF5q8Ck54` → **200**, title and poster present |
+| JSON-LD `uploadDate` | `2026-11-29T10:00:00+02:00` |
+| Homepage latest card | poster, `2026-11-29`, headline "He will be called - Wonderful Counsellor" |
+| Console | **0** errors on `/sermons`, the new detail page and `/` |
+
 **Repairs made because verification found them.**
 
 1. `YouTubePlayer.css` was never imported by `YouTubePlayer.tsx`, so the detail

@@ -23,6 +23,18 @@
 
 export const sermons = [
   {
+    // Broadcast 2026-11-29, 10:10 SAST (liveBroadcastDetails.startTimestamp
+    // 08:10:12Z, ended 09:55:38Z). Duration is lengthSeconds from the watch
+    // page, 6340s. The title is the video's own, with the channel name
+    // replaced by the preacher in the slot the catalogue uses for it.
+    id: '-KvF5q8Ck54',
+    title: 'He will be called - Wonderful Counsellor | Pastor Nicky Van Der Westhuizen',
+    speaker: 'Pastor Nicky Van Der Westhuizen',
+    date: '2026-11-29',
+    duration: '1:45:40',
+    videoUrl: 'https://www.youtube.com/watch?v=-KvF5q8Ck54',
+  },
+  {
     id: 'RBkcTSkooFY',
     title: 'The Money Test | Pastor Nicky Van Der Westhuizen',
     speaker: 'Pastor Nicky Van Der Westhuizen',
