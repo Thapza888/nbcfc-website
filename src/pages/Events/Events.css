@@ -30,6 +30,12 @@
      and 4.20:1 on --card-bg, failing AA. This is the readable counterpart,
      built from documented brand tokens only. */
   --events-brand-text: var(--nbcfc-light); /* dark: #8bb8b8 */
+  /* The green that carries the small caps — the "FIRST SUNDAY OF EVERY MONTH"
+     line and each card's category. --nbcfc-secondary (#5d9c7e) is a FILL
+     colour: on the dark page it measures 4.6:1 and passes, but as 11–12px copy
+     on the light page it scores 2.95–3.08:1, under AA. Dark keeps the brand
+     green; light swaps to the documented readable counterpart. */
+  --events-accent-text: var(--nbcfc-secondary); /* dark: #5d9c7e */
   --events-line: var(--border-color);
   --events-surface: var(--card-bg);
   --events-radius: 18px;
@@ -37,6 +43,7 @@
 
 .light .events {
   --events-brand-text: var(--nbcfc-primary-dim); /* light: #3a6f6f */
+  --events-accent-text: var(--nbcfc-secondary-text); /* light: #2f5c45 */
 }
 
 .events h1,
@@ -190,7 +197,7 @@
 .events__news-fresh {
   display: inline-block;
   border: 1px solid var(--nbcfc-secondary-border);
-  color: var(--nbcfc-secondary);
+  color: var(--events-accent-text);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -307,7 +314,7 @@
   font-size: 12px;
   letter-spacing: 0.22em;
   text-transform: uppercase;
-  color: var(--nbcfc-secondary);
+  color: var(--events-accent-text);
   font-weight: 600;
   margin-bottom: 6px;
 }
@@ -440,7 +447,7 @@
   font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--nbcfc-secondary);
+  color: var(--events-accent-text);
   font-weight: 600;
 }
 
