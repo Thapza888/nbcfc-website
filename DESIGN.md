@@ -5921,6 +5921,15 @@ on the page in December. The two lines read `FIRST SUNDAY OF EVERY MONTH` and
 Baptism took a `-v2` name because an image that is replaced must not keep its
 old name.
 
+**The green small caps.** The "FIRST SUNDAY OF EVERY MONTH" eyebrow and each
+card's category line used `--nbcfc-secondary` (#5d9c7e) directly. On the dark
+page that measures 4.6:1 and passes; on the light page it sits on a #f5f5f5 or
+#fafafa surface at **2.95–3.08:1** and fails AA for 11–12px text. Both now read
+a page-local `--events-accent-text`, which is the brand green in dark mode and
+`--nbcfc-secondary-text` (#2f5c45) in light. Dark mode is unchanged. The
+communion panel's scripture line keeps the raw green: it sits on a fixed
+`rgba(10,10,10,0.82)` overlay in both themes, where the ratio is fine.
+
 ---
 
 ## 16. `/give` — the pledge band
@@ -5946,6 +5955,29 @@ the pledge form does not accept.
 
 The words are drafted and awaiting the church's approval: the heading, the
 paragraph, "Campaign goal", "Make a pledge" and the nav label.
+
+---
+
+## 17. One spelling: **Counsellor**
+
+The 29 November sermon is called "He will be called - Wonderful **Counsellor**"
+in the church's own YouTube title, and that is the spelling the site uses
+everywhere. South African English takes the British `-ll-` form, and the
+church's own video is the authority, not a Bible translation's American
+typesetting.
+
+This was resolved on 1 December 2026. The discussion guide, its card artwork,
+its PDF and thumbnail, and the `/resources` card had all shipped as
+"Counselor". All of them now read "Counsellor", including the guide's prose
+("a really good counsellor on earth"), not only the title.
+
+The PDF and thumbnail took new file names —
+`public/Wonderful Counsellor - Discussion Guide.pdf` and
+`public/wonderful-counsellor-thumb.jpg` — and the old pair was deleted, so no
+cached copy can serve the old spelling. The build sources keep their old
+`wonderful-counselor.html` slug: it is an internal path in
+`tools/discussion-guide/`, never served, and renaming it would churn the build
+scripts for nothing visible.
 
 ---
 

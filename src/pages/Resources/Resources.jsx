@@ -462,7 +462,7 @@ export default function Resources() {
 
           <div className="res-cards__grid">
 
-            {/* Discussion Guide — Wonderful Counselor (Isaiah 9:6)
+            {/* Discussion Guide — Wonderful Counsellor (Isaiah 9:6)
                 Series: He Will Be Called · released Sunday 29 Nov 2026, 7am SAST.
 
                 The release is a timestamp on the card, not a deploy. Until
@@ -472,11 +472,11 @@ export default function Resources() {
             {(activeFilter === 'All' || activeFilter === 'Sermon Notes') && (
             <ScheduledCard
               releaseDate={new Date('2026-11-29T07:00:00+02:00')}
-              pdfPath="/Wonderful%20Counselor%20-%20Discussion%20Guide.pdf"
-              title="Wonderful Counselor"
-              description="Discussion guide, Isaiah 9:6. Seven hundred years before the birth, the prophet named the Son who was to come: Pele Yoetz, the Wonderful Counselor who guides our steps, comforts our soul and heals our heart."
+              pdfPath="/Wonderful%20Counsellor%20-%20Discussion%20Guide.pdf"
+              title="Wonderful Counsellor"
+              description="Discussion guide, Isaiah 9:6. Seven hundred years before the birth, the prophet named the Son who was to come: Pele Yoetz, the Wonderful Counsellor who guides our steps, comforts our soul and heals our heart."
               downloadLabel="Download discussion guide"
-              thumbnail="/wonderful-counselor-thumb.jpg"
+              thumbnail="/wonderful-counsellor-thumb.jpg"
               thumbPosition="center"
               onMouseMove={handleCardMouseMove}
               onMouseLeave={handleCardMouseLeave}
