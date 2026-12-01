@@ -6057,6 +6057,41 @@ scheduled or not.
 
 ---
 
+## 20. `/kids` — the festive break, and a closed dedication
+
+Two things changed on `src/app/kids/KidsPage.tsx` (the routed page; `src/pages/Kids/Kids.jsx` is the old Vite copy imported only by the unrouted `src/App.jsx`, and is untouched).
+
+**NBCFC Kids stops for the festive season on Sunday 13 December 2026.** The
+notice sits *inside* the Check-In Times card, under the 8:00 / 10:10 / 4:30
+schedule and the `SAST · Sundays` chip, because the three times above it are
+still the times and this only says when they stop. The subtitle "NBCFC Kids is
+open every Sunday" is left as written: it describes the normal rhythm, and the
+exception is stated in the same card, four lines below.
+
+The date is printed because the church set it. The **reopening** is not known,
+so the notice says "The reopening date will be announced here" rather than
+guessing January — same rule as §19.
+
+**Child Dedication is closed for now.** The green "Register for Child
+Dedication" Lego button pointed at a live Church Center registration; it is
+replaced by a closed box in the section's own grammar (2px black border, same
+`#FFF6DA` / yellow as the "A Special Milestone" badge above it) saying
+registration is closed and the next date will be announced here. No button
+takes its place: the Get In Touch panel is the next section down and already
+carries WhatsApp and a contact button, so a third contact link two hundred
+pixels above it would be noise.
+
+`#FFF6DA` with `#1a1a1a` text measures about 18:1; the new text is 15px/16px,
+weight 600–700.
+
+**Words added and awaiting approval:** "Festive season", the closure sentence,
+and the dedication closed sentence. Everything else on the page is unchanged.
+
+**Known copy that is now seasonally wrong elsewhere:** `/visit` and `/about`
+both say NBCFC Kids runs "during every Sunday service". Flagged, not changed.
+
+---
+
 ## Current root-contract validator — whole-site and `/about/pastors` G1
 
 **Scope and evidence.** This is the current root-document verdict, superseding

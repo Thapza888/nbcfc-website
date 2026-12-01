@@ -994,6 +994,47 @@
   display: inline-block;
 }
 
+/* Festive-season closure. It sits *under* the Sunday schedule on purpose: the
+   three times above it are still the times, and this only says when they stop.
+   Black on #FFF6DA measures 18:1, so the notice is readable at 15px without
+   being a warning banner. */
+.kids-times-notice {
+  margin: 20px auto 0;
+  max-width: 560px;
+  padding: 16px 20px;
+  background: #FFF6DA;
+  border: 2px solid var(--lego-black);
+  border-radius: 16px;
+  text-align: center;
+}
+
+.kids-times-notice-label {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.4px;
+  color: var(--lego-black);
+  background: var(--lego-yellow);
+  border-radius: 20px;
+  padding: 4px 12px;
+  margin-bottom: 8px;
+}
+
+.kids-times-notice-text {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--lego-black);
+}
+
+@media (min-width: 768px) {
+  .kids-times-notice-text {
+    font-size: 16px;
+  }
+}
+
 /* =====================
    CONTACT / GET IN TOUCH (side-by-side)
    ===================== */
@@ -1576,6 +1617,25 @@
   line-height: 1.7;
   margin-bottom: 28px;
   max-width: 480px;
+}
+
+/* Child Dedication registration is closed. This box stands where the register
+   button stood, in the same chunky grammar as the yellow badge above it — the
+   section still explains what a dedication is, and the Get In Touch panel
+   directly below is the way to ask about the next one. 18:1 on #FFF6DA. */
+.kids-dedication-status {
+  display: inline-block;
+  align-self: flex-start;
+  margin: 0;
+  padding: 12px 18px;
+  max-width: 480px;
+  background: #FFF6DA;
+  border: 2px solid var(--lego-black);
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--lego-black);
 }
 
 .kids-dedication-image-wrapper {

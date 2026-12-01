@@ -258,6 +258,13 @@ export default function KidsPage() {
                             </div>
                         </div>
                         <span className="kids-times-tz">SAST · Sundays</span>
+                        <div className="kids-times-notice">
+                            <span className="kids-times-notice-label">Festive season</span>
+                            <p className="kids-times-notice-text">
+                                NBCFC Kids closes for the festive season on <strong>Sunday 13 December 2026</strong>. The
+                                reopening date will be announced here.
+                            </p>
+                        </div>
                     </motion.div>
                 </div>
             </section>
@@ -428,15 +435,9 @@ export default function KidsPage() {
                             <p className="kids-dedication-desc">
                                 Child Dedication is a meaningful moment where parents publicly commit to raising their child in God’s ways. Our pastors pray over your family, asking for God’s guidance and blessing over your little one’s life.
                             </p>
-                            <LegoButton
-                                size="lg"
-                                color="green"
-                                href="https://nbcfc.churchcenter.com/registrations/events/3657305"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                Register for Child Dedication
-                            </LegoButton>
+                            <p className="kids-dedication-status">
+                                Registration is closed for now — the next Child Dedication date will be announced here.
+                            </p>
                         </div>
                         <div className="kids-dedication-image-wrapper">
                             <img
