@@ -306,6 +306,15 @@
     color: var(--text-secondary);
 }
 
+/* The Friday youth night's last 2026 meeting has passed. The row stays in the
+   week — the Friday slot is still the Friday slot — but the time steps back to
+   --text-secondary so the "Closed for the festive season" line reads as its
+   current state rather than a second detail. Contrast is the token already
+   proven for body copy at 0.82rem. */
+.locations__slot--ended .locations__slot-time {
+    color: var(--text-secondary);
+}
+
 /* ── Getting here: the drawn route ───────────────────────────────── */
 
 .locations__approach {

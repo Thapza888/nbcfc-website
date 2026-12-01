@@ -6092,6 +6092,46 @@ both say NBCFC Kids runs "during every Sunday service". Flagged, not changed.
 
 ---
 
+## 21. `/youth` and `/locations` — the 418 Youth break
+
+**The last youth service of 2026 is Friday 11 December.** Two surfaces carried
+the weekly Friday Night as if it always runs, and both now say when it stops.
+
+**`/youth`.** A band sits above the hero — not a chip on the photograph — because
+the closure is a fact about the whole page: every "Fridays" and "just show up"
+below it is true for the year and paused for this break, so it is said once,
+before anything else, in the page's own type. It reads: "Friday 11 December 2026
+is our last service of the year / 418 Youth is closed for the festive season and
+returns in the new year. The first Friday back will be announced here." The
+"Service Time" block in Find Us Here carries the same sentence in one line —
+that block is where people check times, and a deep link to `#location` skips the
+top of the page.
+
+**`/locations` — "When we meet".** The schedule is a weekly recurrence, and
+`findNextService` walked it uniformly, so the next service could be announced as
+"Friday · 7:00 PM · 418 Youth Night" in a week when the youth night no longer
+meets. A slot can now carry `lastOn` — the last Johannesburg calendar date it
+meets (`2026-12-11` for the Friday slot). After that date:
+
+1. the slot is skipped when picking the next service, so the readout can only
+   land on a Sunday meeting that actually happens;
+2. the row's mode line becomes **"Closed for the festive season"** instead of
+   naming a gathering that has finished, and the row's time steps back to
+   `--text-secondary`.
+
+The cutoff is the Johannesburg midnight *after* the last date, not a guessed
+service length: on Friday 11 December the row still says "418 Youth Night" all
+evening, and it flips the next morning. Both values are computed on the client
+only, so the server HTML and the first client render agree.
+
+**Words added and awaiting approval:** the `/youth` band heading and sentence,
+its "Service Time" line, and "Closed for the festive season" on `/locations`.
+
+**To reopen:** delete `lastOn` from the Friday slot and remove the band +
+`__season-inline` line. The row label returns to "418 Youth Night" by itself.
+
+---
+
 ## Current root-contract validator — whole-site and `/about/pastors` G1
 
 **Scope and evidence.** This is the current root-document verdict, superseding

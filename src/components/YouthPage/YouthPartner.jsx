@@ -122,6 +122,9 @@ export default function YouthPartner({ onCopyAccount }) {
                 <p className="youth-418__lead" style={{ marginTop: '0.35rem' }}>
                   Fridays at 7:00 PM
                 </p>
+                <p className="youth-418__season-inline">
+                  Closed for the festive season after Friday 11 December — back in the new year.
+                </p>
               </div>
             </div>
           </div>

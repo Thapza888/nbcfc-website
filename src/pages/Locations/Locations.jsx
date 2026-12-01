@@ -31,12 +31,18 @@ const LOCATION = {
 };
 
 /* The weekly recurrence. `day` is the JS weekday index: 0 = Sunday. Times are
-   South African local time. */
+   South African local time.
+
+   `lastOn` is the last Johannesburg calendar date the slot meets. The Friday
+   youth night's last 2026 meeting is 11 December; after that date the row is
+   still listed — it is the standing Friday — but it stops being offered as
+   "Next service" and its mode line says it is closed instead of naming a
+   gathering that has finished. */
 const SCHEDULE = [
   { day: 0, weekday: 'Sunday', time: '08:30', display: '8:30 AM', mode: 'In person only' },
   { day: 0, weekday: 'Sunday', time: '10:30', display: '10:30 AM', mode: 'In person & online' },
   { day: 0, weekday: 'Sunday', time: '17:00', display: '5:00 PM', mode: 'In person & online' },
-  { day: 5, weekday: 'Friday', time: '19:00', display: '7:00 PM', mode: '418 Youth Night' },
+  { day: 5, weekday: 'Friday', time: '19:00', display: '7:00 PM', mode: '418 Youth Night', lastOn: '2026-12-11' },
 ];
 
 const OFFICE = 'Monday to Thursday, 8:00 AM – 4:00 PM';
@@ -98,9 +104,13 @@ function findNextService(now) {
   for (let offset = 0; offset <= 8; offset += 1) {
     const dayStart = midnightUtc + offset * 86400000;
     const weekday = new Date(dayStart).getUTCDay();
+    /* dayStart is Johannesburg midnight expressed as a UTC instant, so its
+       ISO date is the Johannesburg calendar date being tested. */
+    const dateKey = new Date(dayStart).toISOString().slice(0, 10);
 
     for (const slot of SCHEDULE) {
       if (slot.day !== weekday) continue;
+      if (slot.lastOn && dateKey > slot.lastOn) continue;
 
       const [hours, minutes] = slot.time.split(':').map(Number);
       const at = dayStart + (hours - SA_UTC_OFFSET_HOURS) * 3600000 + minutes * 60000;
@@ -112,6 +122,18 @@ function findNextService(now) {
   }
 
   return best;
+}
+
+/* A slot is "over" from the Johannesburg midnight after its last date. That
+   keeps the last night itself listed as a real gathering all evening, and
+   flips the row the next morning — no invented service length. */
+function johannesburgDateKey(now) {
+  const { year, month, day } = johannesburgDateParts(now);
+  return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
+function slotHasEnded(slot, now) {
+  return Boolean(slot.lastOn) && johannesburgDateKey(now) > slot.lastOn;
 }
 
 function relativeLabel(msUntil) {
@@ -135,6 +157,9 @@ function Locations() {
   /* Null on the server and on the first client render, so the markup matches
      and hydration is clean. The effect fills it in a tick later. */
   const [next, setNext] = useState(null);
+  /* False on the server too, so the schedule row renders as the church wrote
+     it until the client clock has been read. */
+  const [youthNightClosed, setYouthNightClosed] = useState(false);
 
   useEffect(() => {
     const tick = () => {
@@ -143,6 +168,7 @@ function Locations() {
       setNext(
         found ? { slot: found.slot, relative: relativeLabel(found.at - now.getTime()) } : null
       );
+      setYouthNightClosed(SCHEDULE.some((slot) => slotHasEnded(slot, now)));
     };
 
     tick();
@@ -270,13 +296,18 @@ function Locations() {
           </div>
 
           <ul className="locations__schedule">
-            {SCHEDULE.map((slot) => (
-              <li className="locations__slot" key={`${slot.weekday}-${slot.time}`}>
-                <span className="locations__slot-day">{slot.weekday}</span>
-                <span className="locations__slot-time">{slot.display}</span>
-                <span className="locations__slot-mode">{slot.mode}</span>
-              </li>
-            ))}
+            {SCHEDULE.map((slot) => {
+              const ended = slot.lastOn && youthNightClosed;
+              return (
+                <li className={`locations__slot${ended ? ' locations__slot--ended' : ''}`} key={`${slot.weekday}-${slot.time}`}>
+                  <span className="locations__slot-day">{slot.weekday}</span>
+                  <span className="locations__slot-time">{slot.display}</span>
+                  <span className="locations__slot-mode">
+                    {ended ? 'Closed for the festive season' : slot.mode}
+                  </span>
+                </li>
+              );
+            })}
           </ul>
         </div>
       </section>

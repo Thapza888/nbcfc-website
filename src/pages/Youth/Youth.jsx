@@ -6,6 +6,7 @@ import { useAnalytics } from '../../hooks/useAnalytics';
 import { useScrollReveal } from '../../components/YouthPage/hooks/useScrollReveal';
 import { useHeroParallax } from '../../components/YouthPage/hooks/useHeroParallax';
 import YouthHero from '../../components/YouthPage/YouthHero';
+import YouthSeasonNotice from '../../components/YouthPage/YouthSeasonNotice';
 import YouthMarquee from '../../components/YouthPage/YouthMarquee';
 import YouthAbout from '../../components/YouthPage/YouthAbout';
 import YouthLeadership from '../../components/YouthPage/YouthLeadership';
@@ -40,6 +41,7 @@ function Youth() {
         </div>
       )}
 
+      <YouthSeasonNotice />
       <YouthHero />
       <YouthMarquee />
       <YouthAbout />
