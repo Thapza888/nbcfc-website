@@ -6132,6 +6132,43 @@ its "Service Time" line, and "Closed for the festive season" on `/locations`.
 
 ---
 
+## 22. New Year's Eve Services — the dated one-off card
+
+The church is holding **two services on New Year's Eve, Thursday 31 December
+2026: 6:00 PM – 8:00 PM and 8:30 PM – 10:30 PM**, with registration through a
+Microsoft Forms page. It is now a normal event in `src/data/events.js`
+(`new-years-eve-services-2026-12-31`), so it appears in Upcoming Events, in Key
+Dates, and on its own `/events/…` page, and its Register button points at the
+form.
+
+**The card carries a date and the times**, unlike the Communion and Baptism
+cards in §15. Those two recur every month and their dates go stale; this one
+happens once, so the artwork is the flyer the church would otherwise post. The
+card body underneath still prints the date and both times, so the image can be
+shared on its own without losing either.
+
+**Artwork.** `public/new-years-eve-card-4x3.jpg`, 1600 × 1200, the same grammar
+as its siblings: #0A0A0A ground, 340px #458787 panel with the rotated black
+"NBCFC", 2px #7FAFAF rule over the tracked "SERVICES" eyebrow, the name in
+Montserrat 800 on two lines at 140px, a #2E2E2E rule, and a #ADADAD tracked
+line. The editable source is `design/events/new-years-eve-card.html` — this one
+was built in Chrome rather than Photoshop, so the source is HTML instead of a
+PSD. Rendered at exactly 1600 × 1200 with the repo's own Montserrat files, it
+reproduces the published JPEG pixel for pixel. As with every replaced image, a
+future version takes a new filename.
+
+**One Key Dates entry, with times.** The December calendar array already held
+`31 Dec — New Year Eve Service` with no time. Its title now matches the event's
+name exactly, which is what the strip's dedupe compares: the bare entry is
+dropped and the event's own row — date, times, Add to Calendar — takes its
+place. Two entries on the same day would have read as two events.
+
+**Words:** the event name and the description sentence are the church's own
+wording ("we will have 2 services on the evening"), with the two times spelled
+out. Nothing else on `/events` changed.
+
+---
+
 ## Current root-contract validator — whole-site and `/about/pastors` G1
 
 **Scope and evidence.** This is the current root-document verdict, superseding

@@ -815,6 +815,27 @@ const staticEvents = [
     alt: 'Growth Track Steps 2 and 3 — Sunday 13 December 2026 at NBCFC',
     image: '/growth-track-step-2-3-2026-4x3.jpg',
   },
+  {
+    id: 'new-years-eve-services-2026-12-31',
+    name: "New Year's Eve Services",
+    slug: 'new-years-eve-services-2026-12-31',
+    date: '2026-12-31',
+    dateDisplay: 'Thursday 31 Dec 2026',
+    /* Two services on the night, and the gap between them, as the church
+       announced it. The card body prints this string verbatim. */
+    time: '6:00 PM – 8:00 PM · 8:30 PM – 10:30 PM',
+    timeShort: '6:00 PM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'services',
+    badge: 'in-person',
+    ctaText: 'Register',
+    registerUrl:
+      'https://forms.cloud.microsoft/pages/responsepage.aspx?id=qwciFJArS0uKbHgkJ4xjR58RQVtWu3pIqmseB_gsX51UOVBSNlI3VEEzN0laUVdERlpYN1BKQlhLNy4u&route=shorturl',
+    linkHref: '',
+    description:
+      "We will have 2 services on New Year's Eve evening — 6:00 PM – 8:00 PM and 8:30 PM – 10:30 PM.",
+    image: '/new-years-eve-card-4x3.jpg',
+  },
 ];
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1107,5 +1128,5 @@ export const december2026Calendar = [
   { date: '2026-12-20', title: 'Christmas at NBCFC' },
   { date: '2026-12-25', title: 'Online Christmas Service' },
   { date: '2026-12-27', title: 'Baptism Sunday' },
-  { date: '2026-12-31', title: 'New Year Eve Service' },
+  { date: '2026-12-31', title: "New Year's Eve Services" },
 ];
