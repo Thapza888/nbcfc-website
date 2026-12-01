@@ -698,15 +698,13 @@ function Groups() {
                 </p>
                 <div className="groups__portal-cta-box">
                   <h3>Ready to Lead?</h3>
-                  <p>Take the next step and come to a training session.</p>
-                  <a
-                    href="https://nbcfc.churchcenter.com/registrations/events/3742192"
-                    className="groups__portal-btn"
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Register for Training
-                  </a>
+                  <p>
+                    Training registration is closed for now. The next session will be announced here and on Church
+                    Center.
+                  </p>
+                  <Link href="/contact" className="groups__portal-btn">
+                    Questions? Contact us
+                  </Link>
                 </div>
               </div>
               <div className="groups__portal-tabs">

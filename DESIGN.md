@@ -6046,6 +6046,15 @@ now the one people see:
 intro card, the Find Your Group line, the closed call-out, and both FAQ answers
 about registration. Everything else on the page is unchanged.
 
+**Leader training is closed with the groups.** The Leadership Portal's "Ready
+to Lead?" box carried a "Register for Training" button pointing at the Church
+Center training registration. It now says training registration is closed and
+the next session will be announced on this page and on Church Center, and the
+button became "Questions? Contact us" → `/contact`, the same way out the small
+group call-out uses. The three teaching cards below it are unchanged: they
+explain what the training covers, and that stays true whether a session is
+scheduled or not.
+
 ---
 
 ## Current root-contract validator — whole-site and `/about/pastors` G1
