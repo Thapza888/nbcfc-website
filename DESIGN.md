@@ -5897,6 +5897,32 @@ to the pledged figure on top of that baseline.
 
 ---
 
+## 15. `/events` — the monthly service cards
+
+The two recurring service entries in "Upcoming Events" — Communion Sunday
+(first Sunday) and Baptism Sunday (fourth Sunday) — are typographic cards, not
+photography: `public/communion-sunday-card-4x3.jpg` and
+`public/baptism-sunday-card-4x3-v2.jpg`, both 1600×1200 (4:3, the card's own
+aspect ratio). Editable sources are `design/events/*.psd`.
+
+They follow the Growth Track card grammar the church already had: #0A0A0A
+ground, a 340px #458787 panel on the right carrying a rotated black "NBCFC", a
+2px #7FAFAF rule above a small tracked "SERVICES" eyebrow, the event name in
+Montserrat ExtraBold on two lines at 135pt, and a #2E2E2E rule above a tracked
+line of #ADADAD.
+
+**Neither card carries a date or service times.** Both entries recur every
+month, and the card body directly beneath already prints the live date and
+times from `src/data/events.js` (baptism times change for June–August 2026).
+The artwork that shipped before this one said "25 OCTOBER 2026" and was still
+on the page in December. The two lines read `FIRST SUNDAY OF EVERY MONTH` and
+`FOURTH SUNDAY OF EVERY MONTH` — the same sentences the event descriptions use.
+
+Baptism took a `-v2` name because an image that is replaced must not keep its
+old name.
+
+---
+
 ## Current root-contract validator — whole-site and `/about/pastors` G1
 
 **Scope and evidence.** This is the current root-document verdict, superseding

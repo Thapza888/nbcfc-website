@@ -898,7 +898,7 @@ function buildRecurringEvents(from = new Date(), monthsAhead = 1) {
         linkHref: '/visit',
         description:
           `Communion Sunday — ${WEEKDAYS_LONG[communion.getDay()]} ${communion.getDate()} ${monthLabel} ${year}. We share communion together at our Sunday services, remembering what Jesus did for us. Communion is held on the first Sunday of every month.`,
-        image: '',
+        image: '/communion-sunday-card-4x3.jpg',
       });
     }
 
@@ -922,7 +922,7 @@ function buildRecurringEvents(from = new Date(), monthsAhead = 1) {
         linkHref: '/baptism',
         description:
           `Baptism Sunday — ${WEEKDAYS_LONG[baptism.getDay()]} ${baptism.getDate()} ${monthLabel} ${year}. Take the next step of obedience in water baptism, a public declaration of your faith in Jesus. Baptism is held on the fourth Sunday of every month.`,
-        image: '/baptism-sunday-card-4x3.jpg',
+        image: '/baptism-sunday-card-4x3-v2.jpg',
       });
     }
   }
