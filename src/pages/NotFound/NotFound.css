@@ -3,117 +3,207 @@
    Purpose: Clean, brand-aligned 404 screen
    Scope: pages/NotFound only
    Note: Programmer  by Thapza
+
+   The page is set as a document, not a centred apology: the numeral is the
+   one display object, a hairline closes it, and the recovery links sit in a
+   numbered index in the second column. Every colour is a token, so the two
+   themes come from one set of rules. Nothing here is a photograph or an icon
+   — the page is type, rules and the brand teal, which is also why it costs
+   nothing to load.
    ===================================== */
 
 .notfound {
-  background-color: var(--bg-primary);
-  min-height: calc(100vh - 160px);
+  position: relative;
   display: flex;
   align-items: center;
+  /* The header is 68px and in flow; subtracting it keeps the composition
+     centred in what is left of the screen instead of under the fold. */
+  min-height: calc(100vh - 68px);
+  min-height: calc(100svh - 68px);
+  padding: clamp(3rem, 8vh, 6rem) 0 clamp(3.5rem, 9vh, 7rem);
+  background-color: var(--bg-primary);
+  /* The same top wash the Give page uses — a hint of brand colour behind the
+     header, not a gradient feature. */
+  background-image: radial-gradient(
+    ellipse 80% 60% at 50% -20%,
+    color-mix(in srgb, var(--nbcfc-primary) 11%, transparent),
+    transparent 70%
+  );
+  overflow-x: clip;
   transition: background-color 0.3s ease;
 }
 
-.notfound-container {
-  max-width: 920px;
+.notfound__container {
+  width: 100%;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 0 20px;
-  text-align: center;
+  padding: 0 clamp(1.25rem, 4vw, 2rem);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.75rem, 7vw, 3.5rem);
 }
 
-.notfound-title {
-  font-size: clamp(32px, 5vw, 56px);
-  line-height: 1.15;
-  font-weight: 700;
+/* ── The message ─────────────────────────────────────────────── */
+
+.notfound__message {
+  min-width: 0;
+}
+
+.notfound__code {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(4.25rem, 12vw, 8.5rem);
+  font-weight: 800;
+  line-height: 0.84;
+  letter-spacing: -0.045em;
   color: var(--nbcfc-primary-text);
-  margin-bottom: 12px;
+  font-variant-numeric: tabular-nums;
+  padding-bottom: clamp(1.1rem, 2.5vw, 1.6rem);
+  margin-bottom: clamp(1.4rem, 3vw, 1.9rem);
+  border-bottom: 1px solid var(--border-color);
 }
 
-.notfound-subtitle {
+.notfound__title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.9rem, 4vw, 2.6rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin: 0 0 0.75rem;
+}
+
+.notfound__subtitle {
   color: var(--text-secondary);
-  font-size: 16px;
-  margin-bottom: 28px;
+  font-size: clamp(0.98rem, 2vw, 1.06rem);
+  line-height: 1.7;
+  max-width: 46ch;
+  margin: 0 0 clamp(1.75rem, 3.5vw, 2.25rem);
 }
 
-.notfound-link {
-  display: inline-block;
+.notfound__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.8rem 1.9rem;
   /* 16px white label: primary fill 4.14:1, dim 5.70:1. */
   background: var(--nbcfc-primary-dim);
-  color: #ffffff;
+  color: var(--nbcfc-on-primary);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
   text-decoration: none;
-  padding: 12px 24px;
   border-radius: var(--radius-control);
-  font-weight: 600;
-  transition: background-color 0.2s ease, transform 0.2s ease;
+  box-shadow: 0 6px 20px rgba(69, 135, 135, 0.28);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-.notfound-link:hover {
+.notfound__link:hover {
   /* #5d9c7e under white is 3.22:1 — hover deepens instead. */
   background: color-mix(in srgb, var(--nbcfc-primary-dim) 84%, #000);
   transform: translateY(-1px);
+  box-shadow: 0 10px 26px rgba(69, 135, 135, 0.36);
 }
 
-/* Responsive – Elevation-style (768, 480, 375) */
-@media (max-width: 768px) {
-  .notfound-container {
-    padding: 0 1.25rem;
+.notfound__link:focus-visible {
+  outline: 2px solid var(--nbcfc-primary-text);
+  outline-offset: 3px;
+}
+
+/* ── The index ───────────────────────────────────────────────── */
+
+.notfound__index {
+  min-width: 0;
+}
+
+.notfound__index-label {
+  display: block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--nbcfc-primary-text);
+  margin-bottom: 0.9rem;
+}
+
+.notfound__index-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.notfound__index-item {
+  border-bottom: 1px solid var(--border-color);
+}
+
+.notfound__index-link {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9rem;
+  min-height: 46px;
+  padding: 0.7rem 0;
+  color: var(--text-primary);
+  text-decoration: none;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 600;
+  transition: color 0.18s ease;
+}
+
+.notfound__index-num {
+  flex: none;
+  min-width: 1.7rem;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  font-variant-numeric: tabular-nums;
+  color: var(--nbcfc-primary-text);
+}
+
+.notfound__index-text {
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+
+.notfound__index-link:hover .notfound__index-text {
+  text-decoration: underline;
+}
+
+.notfound__index-link:focus-visible {
+  outline: 2px solid var(--nbcfc-primary-text);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ── Two columns from 900px ──────────────────────────────────── */
+
+@media (min-width: 900px) {
+  .notfound__container {
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    align-items: end;
+    column-gap: clamp(3rem, 6vw, 5.5rem);
   }
 
-  .notfound-title {
-    font-size: clamp(28px, 8vw, 48px);
-  }
-
-  .notfound-subtitle {
-    font-size: 15px;
-    margin-bottom: 24px;
-  }
-
-  .notfound-link {
-    padding: 12px 22px;
-    font-size: 0.95rem;
+  .notfound__index {
+    border-left: 1px solid var(--border-color);
+    padding-left: clamp(1.75rem, 3vw, 2.75rem);
+    padding-bottom: 0.3rem;
   }
 }
+
+/* ── Phones ──────────────────────────────────────────────────── */
 
 @media (max-width: 480px) {
-  .notfound {
-    min-height: calc(100vh - 140px);
+  .notfound__code {
+    font-size: clamp(3.5rem, 22vw, 4.75rem);
   }
 
-  .notfound-container {
-    padding: 0 1rem;
-  }
-
-  .notfound-title {
-    font-size: clamp(24px, 10vw, 36px);
-  }
-
-  .notfound-subtitle {
-    font-size: 14px;
-    margin-bottom: 20px;
-  }
-
-  .notfound-link {
+  .notfound__link {
     width: 100%;
-    max-width: 280px;
-    text-align: center;
-    padding: 14px 24px;
-  }
-}
-
-@media (max-width: 375px) {
-  .notfound-container {
-    padding: 0 0.75rem;
-  }
-
-  .notfound-title {
-    font-size: 24px;
-  }
-
-  .notfound-subtitle {
-    font-size: 13px;
-  }
-
-  .notfound-link {
-    padding: 12px 20px;
-    font-size: 0.9rem;
+    max-width: 300px;
   }
 }

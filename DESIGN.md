@@ -5981,6 +5981,38 @@ scripts for nothing visible.
 
 ---
 
+## 18. The 404 — a document, not an apology
+
+`src/pages/NotFound/` is served by `src/app/not-found.tsx` with a real 404
+status. It was a centred heading, one sentence and one button on an otherwise
+empty screen; the page had no answer for anyone who arrived from a broken link.
+
+It is now set as a document. The numeral **404** is the one display object,
+Montserrat ExtraBold at `clamp(4.25rem, 12vw, 8.5rem)` in
+`--nbcfc-primary-text`, with a hairline closing it. Beneath: the existing
+heading and sentence, unchanged, then the existing "Back to Home" button. A
+second column carries a numbered index of five places to go instead — Home,
+Plan a Visit, Sermons, Events, Give — separated by the same hairlines, with a
+vertical rule between the columns from 900px. Below 900px the columns stack and
+the vertical rule drops.
+
+Nothing is a photograph, an icon or a card, so the page has no image to load and
+no LCP to spend. The only colour is the brand teal and the theme's own text and
+hairline tokens, which means one set of rules serves both themes: light mode
+prints the numeral at #3a6f6f (5.3:1) and dark at #6fb0b0 (7:1).
+
+The numeral is `aria-hidden`: a screen reader announcing "four hundred and four"
+before "Page not found" would only say the same thing twice. The index is a
+`<nav>` labelled by its own visible "Popular pages" line, and each row is a real
+link with a 46px target.
+
+**Words added and awaiting approval:** "Popular pages" and the five index
+labels are new to the page. "Home", "Plan a Visit", "Sermons", "Events" and
+"Give" are all words the site already uses elsewhere — the header's own CTA and
+the page titles of the routes they point at.
+
+---
+
 ## Current root-contract validator — whole-site and `/about/pastors` G1
 
 **Scope and evidence.** This is the current root-document verdict, superseding
