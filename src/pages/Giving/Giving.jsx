@@ -1,10 +1,17 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import Link from 'next/link';
 import { motion } from 'framer-motion';
 import { useAnalytics } from '../../hooks/useAnalytics';
 import { trackEvent, AnalyticsEvents } from '../../lib/analytics';
 import { cldHeroSrc, cldSrcSet } from '../../lib/hero-image';
+import {
+  CAMPAIGN_PROJECTS,
+  CAMPAIGN_TOTAL_CENTS,
+  PLEDGE_TERMS,
+} from '../../lib/pledge/campaign';
+import { formatRand } from '../../lib/pledge/format';
 import './Giving.css';
 
 const fadeUp = {
@@ -107,12 +114,20 @@ const GIVING_SECTION_IDS = [
   { id: 'giving-ways', label: 'Ways to Give' },
   { id: 'banking-details', label: 'Banking' },
   { id: 'give-online', label: 'Give Online' },
+  { id: 'giving-pledge', label: 'Pledge' },
   { id: 'giving-resources', label: 'Resources' },
   { id: 'giving-confessions', label: 'Confessions' },
   { id: 'giving-verse', label: 'Verse' },
   { id: 'giving-overview', label: 'Overview' },
   { id: 'giving-quick', label: 'Explore' },
 ];
+
+/** "3, 6 or 12" — spelled from the same array the pledge form offers, so the
+    sentence on this page cannot describe a term the form does not accept. */
+const PLEDGE_TERM_LABEL =
+  PLEDGE_TERMS.length > 1
+    ? `${PLEDGE_TERMS.slice(0, -1).join(', ')} or ${PLEDGE_TERMS[PLEDGE_TERMS.length - 1]}`
+    : String(PLEDGE_TERMS[0]);
 
 function Giving() {
   useAnalytics('Giving');
@@ -425,6 +440,50 @@ function Giving() {
                   </div>
                 </form>
               </motion.div>
+            </div>
+          </motion.section>
+
+          {/* Vision 27 — pledge */}
+          <motion.section
+            id="giving-pledge"
+            className="giving__section giving__section--pledge"
+            aria-labelledby="giving-pledge-title"
+            variants={fadeUp}
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true, amount: 0.15 }}
+          >
+            <div className="giving__pledge">
+              <div className="giving__pledge-copy">
+                <span className="giving__pledge-eyebrow">Vision 27</span>
+                <h2 id="giving-pledge-title" className="giving__pledge-title">
+                  Want to pledge towards the new campus?
+                </h2>
+                <p className="giving__pledge-text">
+                  Vision 27 is our new campus build. A pledge is a monthly amount you
+                  choose, over {PLEDGE_TERM_LABEL} months, and the campaign page shows
+                  where the total stands today.
+                </p>
+              </div>
+
+              <div className="giving__pledge-goal">
+                <span className="giving__pledge-goal-label">Campaign goal</span>
+                <span className="giving__pledge-goal-figure">
+                  {formatRand(CAMPAIGN_TOTAL_CENTS)}
+                </span>
+                <span className="giving__pledge-goal-note">
+                  {CAMPAIGN_PROJECTS.map((project) => (
+                    <span key={project.id} className="giving__pledge-goal-item">
+                      {project.name}
+                    </span>
+                  ))}
+                </span>
+              </div>
+
+              <Link href="/pledge" className="giving__pledge-cta">
+                <span>Make a pledge</span>
+                <span className="giving__pledge-cta-arrow" aria-hidden="true">→</span>
+              </Link>
             </div>
           </motion.section>
 

@@ -901,6 +901,176 @@
   outline-offset: 2px;
 }
 
+/* ── Vision 27 — pledge ────────────────────────────────────────────
+   The campaign is a different ask from the offerings above it: a monthly
+   commitment, not a once-off gift. So it is the one band on this page that
+   changes shape — a wide statement with the goal set as a figure — instead of
+   another card in the same grid. The surface, the radius, the hairline and the
+   3px accent rule are the page's own; nothing new is introduced. */
+.giving__section--pledge { padding: 0; }
+
+.giving__pledge {
+  position: relative;
+  display: grid;
+  grid-template-areas:
+    'copy'
+    'goal'
+    'cta';
+  gap: clamp(1.5rem, 4vw, 2.25rem);
+  padding: var(--giving-band-pad-block) var(--giving-band-pad-inline);
+  background: var(--card-bg);
+  border: 1px solid color-mix(in srgb, var(--nbcfc-primary) 14%, var(--border-color));
+  border-radius: var(--giving-radius-lg);
+  box-shadow: var(--giving-shadow-soft);
+  overflow: hidden;
+}
+
+.giving__pledge::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: var(--giving-accent-gradient);
+}
+
+.giving__pledge-copy { grid-area: copy; min-width: 0; }
+.giving__pledge-goal { grid-area: goal; min-width: 0; }
+.giving__pledge-cta { grid-area: cta; }
+
+.giving__pledge-eyebrow {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--nbcfc-primary-text);
+  margin-bottom: 0.85rem;
+}
+
+.giving__pledge-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.45rem, 3.4vw, 2.05rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin: 0 0 0.85rem;
+  max-width: 24ch;
+}
+
+.giving__pledge-text {
+  margin: 0;
+  max-width: 54ch;
+  font-size: clamp(0.95rem, 2vw, 1.02rem);
+  line-height: 1.75;
+  color: var(--text-secondary);
+}
+
+.giving__pledge-goal {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  align-self: end;
+}
+
+.giving__pledge-goal-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.giving__pledge-goal-figure {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2rem, 6vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.giving__pledge-goal-note {
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-width: 34ch;
+  text-wrap: balance;
+}
+
+/* The three builds are three lines at every width, so a name is never split
+   across two lines. */
+.giving__pledge-goal-item { display: block; }
+
+.giving__pledge-cta {
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0 1.6rem;
+  border-radius: var(--radius-control);
+  background: var(--giving-cta-gradient);
+  color: var(--nbcfc-on-primary);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  box-shadow: 0 6px 20px rgba(69, 135, 135, 0.3);
+  transition: transform 0.22s, box-shadow 0.22s;
+}
+
+.giving__pledge-cta-arrow {
+  transition: transform 0.22s;
+}
+
+@media (hover: hover) {
+  .giving__pledge-cta:hover {
+    color: var(--nbcfc-on-primary);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(69, 135, 135, 0.42);
+  }
+
+  .giving__pledge-cta:hover .giving__pledge-cta-arrow {
+    transform: translateX(3px);
+  }
+}
+
+.giving__pledge-cta:focus-visible {
+  outline: 2px solid var(--nbcfc-primary-text);
+  outline-offset: 3px;
+}
+
+/* Two columns from 900px: the ask reads left to right, the goal holds the
+   right edge, and the button sits under the sentence that asks for it. */
+@media (min-width: 900px) {
+  .giving__pledge {
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+    grid-template-areas:
+      'copy goal'
+      'cta  goal';
+    align-items: start;
+    column-gap: clamp(2rem, 4vw, 3.5rem);
+    row-gap: clamp(1.25rem, 2.4vw, 1.75rem);
+  }
+
+  .giving__pledge-goal {
+    align-self: center;
+    justify-self: end;
+    align-items: flex-end;
+    text-align: right;
+  }
+
+  .giving__pledge-goal-note {
+    max-width: 28ch;
+    text-wrap: balance;
+  }
+}
+
 /* ── Additional Resources ─────────────────────────────────────── */
 .giving__section--resources { padding: 0; }
 .giving__resources {

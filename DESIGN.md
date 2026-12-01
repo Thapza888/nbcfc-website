@@ -5923,6 +5923,32 @@ old name.
 
 ---
 
+## 16. `/give` — the pledge band
+
+The Give page carries one band that sends people to `/pledge`, placed after
+**Give Online** and before **Additional Resources**: the three ways to give are
+one-off, and the campaign is a monthly commitment, so it follows them rather
+than interrupting them. A fourth item, "Pledge", was added to the timeline nav
+between Give Online and Resources.
+
+It is the one block on that page that is not a card in a grid: the surface,
+radius, hairline and 3px accent rule are the page's own tokens, but the layout
+is a two-column statement at ≥900px (ask left, goal figure right) and a single
+stack below it. No photograph, no icon, no barometer — a live percentage on a
+page that does not fetch live data would be a number that goes stale, and the
+campaign page already owns that figure.
+
+**Every number is imported, never typed.** The goal comes from
+`CAMPAIGN_TOTAL_CENTS`, the project names from `CAMPAIGN_PROJECTS`, the terms
+from `PLEDGE_TERMS`, and the money is printed through `formatRand`, all in
+`src/lib/pledge/`. The sentence on this page therefore cannot describe a term
+the pledge form does not accept.
+
+The words are drafted and awaiting the church's approval: the heading, the
+paragraph, "Campaign goal", "Make a pledge" and the nav label.
+
+---
+
 ## Current root-contract validator — whole-site and `/about/pastors` G1
 
 **Scope and evidence.** This is the current root-document verdict, superseding
