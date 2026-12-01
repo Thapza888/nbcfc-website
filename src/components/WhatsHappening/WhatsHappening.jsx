@@ -72,7 +72,7 @@ function WhatsHappening({ upcoming = [] }) {
         )}
 
         <Link href="/events" className="wh__cta">
-          <span>See what&rsquo;s on</span>
+          <span>See all events</span>
           <ArrowRight className="wh__cta-icon" aria-hidden="true" />
         </Link>
       </div>
