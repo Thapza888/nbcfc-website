@@ -25,9 +25,11 @@
 }
 
 /* ── THE POSTER ──
-   A print, not a player. No shadow, no rounded frame, no overlay, no play
-   disc: the whole image is the link and the line beside it names the action.
-   The keyline is what holds a pale photograph against a pale page. */
+   A print, not a player. No shadow, no overlay, no play disc: the whole image
+   is the link and the line beside it names the action. The keyline is what
+   holds a pale photograph against a pale page. The corners are the site's card
+   radius, because every other image card — /events, /sermons — is rounded and
+   this block was the one rectangle on the site with square corners. */
 .latest-sermon-card__poster {
   position: relative;
   width: 100%;
@@ -41,6 +43,7 @@
   display: block;
   overflow: hidden;
   border: 1px solid transparent;
+  border-radius: var(--radius-card);
   background: #000;
   text-decoration: none;
   color: inherit;
