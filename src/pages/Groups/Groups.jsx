@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -23,47 +23,23 @@ const HERO_IMAGE =
   'https://res.cloudinary.com/dzqygyvhx/image/upload/v1775129970/649124273_1310851751067554_1020972567060477500_n_avfip1.jpg';
 
 /**
- * Single source of truth for small-group registration timing.
- * The page reads `opensAt` on the client and automatically swaps between
- * "closed / countdown" and "open / register" states.
+ * Single source of truth for small-group registration.
+ *
+ * `registrationOpen` is the whole switch: true renders the register-on-Church-
+ * Center state, false renders the closed state. It is a flag rather than a date
+ * on purpose. Quarter 4 closed on 23 November 2026 and the next window is set
+ * by the church, so the page names where the announcement will appear instead
+ * of printing a date that can be wrong by the time anyone reads it. The
+ * countdown that used to sit here needed a date to count to; it is gone with
+ * it, and both states now say only what is true today.
  */
 const REGISTRATION_STATUS = {
-  quarterClosed: 3,
-  quarterOpening: 4,
-  // South Africa is UTC+2 (SAST). NBCFC is in Boksburg.
-  opensAt: new Date('2026-10-04T00:00:00+02:00'),
-  opensOnLabel: '4 October 2026',
-  opensOnShort: '4 October',
+  registrationOpen: false,
+  quarterClosed: 4,
+  quarterOpening: 1,
   churchCenterUrl:
     'https://nbcfc.churchcenter.com/groups/unique?enrollment=open_signup%2Crequest_to_join&filter=enrollment',
 };
-
-/**
- * Live countdown to REGISTRATION_STATUS.opensAt. Returns null once the
- * registration is open (target ms <= 0).
- */
-function useCountdown(targetDate) {
-  const [now, setNow] = useState(() => Date.now());
-
-  useEffect(() => {
-    const id = setInterval(() => setNow(Date.now()), 1000);
-    return () => clearInterval(id);
-  }, []);
-
-  const diff = targetDate.getTime() - now;
-  if (diff <= 0) return null;
-
-  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-  const minutes = Math.floor((diff / (1000 * 60)) % 60);
-  const seconds = Math.floor((diff / 1000) % 60);
-
-  return { days, hours, minutes, seconds, totalMs: diff };
-}
-
-function pad2(n) {
-  return n < 10 ? `0${n}` : String(n);
-}
 
 /** Face-aware Cloudinary crop for group cards; passes through non-Cloudinary URLs unchanged. */
 function getGroupCardImageUrl(rawUrl, width = 800) {
@@ -265,17 +241,9 @@ function Groups() {
   const [activeCategory, setActiveCategory] = useState('All Groups');
   const [activeLeaderTab, setActiveLeaderTab] = useState(0);
 
-  // Mount-gate: prevents SSR/CSR hydration mismatch. Until we're on the
-  // client we render the closed state — same as the server output.
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  // Live registration state. Until mounted we treat it as closed so the
-  // server-rendered HTML matches the first client render exactly.
-  const isRegistrationOpen = mounted && Date.now() >= REGISTRATION_STATUS.opensAt.getTime();
-  const countdown = useCountdown(REGISTRATION_STATUS.opensAt);
+  // Registration state. A constant, not a clock: both renders agree, so there
+  // is no hydration dance and no blank first paint.
+  const isRegistrationOpen = REGISTRATION_STATUS.registrationOpen;
 
   const categories = ['All Groups', 'Men', 'Women', 'Students', 'Family', 'Outreach'];
 
@@ -289,11 +257,11 @@ function Groups() {
   const faqItems = useMemo(() => {
     const q3 = isRegistrationOpen
       ? 'Head to our Church Center registration page, pick a group that fits your week, and sign up.'
-      : `Registration is currently closed for Quarter ${REGISTRATION_STATUS.quarterClosed}. Quarter ${REGISTRATION_STATUS.quarterOpening} sign-up opens on ${REGISTRATION_STATUS.opensOnLabel}. Until then, explore the group types below and note the one that fits you best.`;
+      : `Registration is currently closed for Quarter ${REGISTRATION_STATUS.quarterClosed}. The Quarter ${REGISTRATION_STATUS.quarterOpening} window will be announced on this page and on Church Center. Until then, explore the group types below and note the one that fits you best.`;
 
     const q1 = isRegistrationOpen
       ? `Quarter ${REGISTRATION_STATUS.quarterOpening} registration is now open. Browse the group types below to find your fit, then register on Church Center.`
-      : `Quarter ${REGISTRATION_STATUS.quarterClosed} registration is now closed. Quarter ${REGISTRATION_STATUS.quarterOpening} registration opens on ${REGISTRATION_STATUS.opensOnLabel}. Browse group types on this page to find your fit, then return on ${REGISTRATION_STATUS.opensOnShort} to sign up on Church Center.`;
+      : `Quarter ${REGISTRATION_STATUS.quarterClosed} registration has closed. Quarter ${REGISTRATION_STATUS.quarterOpening} registration will be announced on this page and on Church Center. Browse the group types below in the meantime to find your fit.`;
 
     return [
       { question: 'When can I register for a Small Group?', answer: q1 },
@@ -385,7 +353,7 @@ function Groups() {
                   <>Quarter {REGISTRATION_STATUS.quarterOpening} is open — register on Church Center</>
                 ) : (
                   <>
-                    Quarter {REGISTRATION_STATUS.quarterClosed} is closed — Quarter {REGISTRATION_STATUS.quarterOpening} opens soon
+                    Quarter {REGISTRATION_STATUS.quarterClosed} has closed — Quarter {REGISTRATION_STATUS.quarterOpening} is next
                   </>
                 )}
               </h2>
@@ -397,8 +365,9 @@ function Groups() {
                   </>
                 ) : (
                   <>
-                    Small Group sign-up for Quarter {REGISTRATION_STATUS.quarterClosed} has ended. If you missed this window,
-                    you can still explore group types below and get ready for Quarter {REGISTRATION_STATUS.quarterOpening}.
+                    Small Group sign-up for Quarter {REGISTRATION_STATUS.quarterClosed} has ended. You can still
+                    browse the group types below, and the Quarter {REGISTRATION_STATUS.quarterOpening} window will be
+                    announced on this page and on Church Center.
                   </>
                 )}
               </p>
@@ -415,7 +384,9 @@ function Groups() {
                   >
                     {isRegistrationOpen ? 'Open Now' : 'Closed'}
                   </span>
-                  <span className="groups__registration-status-label">Quarter {REGISTRATION_STATUS.quarterOpening}</span>
+                  <span className="groups__registration-status-label">
+                    Quarter {isRegistrationOpen ? REGISTRATION_STATUS.quarterOpening : REGISTRATION_STATUS.quarterClosed}
+                  </span>
                   <strong className="groups__registration-status-value">
                     {isRegistrationOpen
                       ? 'Registrations are open'
@@ -433,23 +404,12 @@ function Groups() {
                 <div className="groups__registration-status groups__registration-status--upcoming" role="listitem">
                   <div className="groups__registration-status-body">
                     <span className="groups__registration-status-pill groups__registration-status-pill--upcoming">
-                      Opens {REGISTRATION_STATUS.opensOnShort}
+                      Next
                     </span>
                     <span className="groups__registration-status-label">Quarter {REGISTRATION_STATUS.quarterOpening}</span>
-                    <strong className="groups__registration-status-value">Registration opens {REGISTRATION_STATUS.opensOnLabel}</strong>
-                    {countdown && (
-                      <div
-                        className="groups__registration-status-countdown"
-                        aria-label={`Time until registration opens: ${countdown.days} days, ${countdown.hours} hours, ${countdown.minutes} minutes, ${countdown.seconds} seconds`}
-                      >
-                        <span className="groups__registration-status-countdown-label">Opens in</span>
-                        <span className="groups__registration-status-countdown-value">
-                          {countdown.days}<small>d</small> {pad2(countdown.hours)}<small>h</small> {pad2(countdown.minutes)}<small>m</small> {pad2(countdown.seconds)}<small>s</small>
-                        </span>
-                      </div>
-                    )}
+                    <strong className="groups__registration-status-value">Dates to be announced</strong>
                     <p className="groups__registration-status-note">
-                      Return on {REGISTRATION_STATUS.opensOnShort} to register on Church Center.
+                      Registration details will appear on this page and on Church Center.
                     </p>
                   </div>
                 </div>
@@ -477,7 +437,7 @@ function Groups() {
                 <>
                   <p className="groups__registration-banner-tip">
                     <strong>What to do now:</strong> browse the group types below, choose the community that fits you,
-                    then return on <strong>{REGISTRATION_STATUS.opensOnShort}</strong> to register on Church Center.
+                    and check back here when the next registration window opens.
                   </p>
                   <Link href="#find-your-group" className="groups__registration-banner-cta">
                     Browse group types
@@ -522,8 +482,7 @@ function Groups() {
                     </>
                   ) : (
                     <>
-                      Quarter {REGISTRATION_STATUS.quarterOpening} opens on{' '}
-                      <strong>{REGISTRATION_STATUS.opensOnLabel}</strong>.
+                      Quarter {REGISTRATION_STATUS.quarterOpening} opening dates will be announced here.
                     </>
                   )}
                 </p>
@@ -621,7 +580,7 @@ function Groups() {
                 ) : (
                   <>
                     Browse group types below to find your fit. Registration for Quarter {REGISTRATION_STATUS.quarterOpening}{' '}
-                    opens on <strong>{REGISTRATION_STATUS.opensOnLabel}</strong>. Sign-up on Church Center opens then too.
+                    is closed for now — the next window will be announced here.
                   </>
                 )}
               </p>
@@ -702,44 +661,19 @@ function Groups() {
               <div className="groups__church-center-cta groups__church-center-cta--closed">
                 <div className="groups__church-center-closed" role="status">
                   <p className="groups__church-center-closed-title">
-                    Registration opens {REGISTRATION_STATUS.opensOnLabel}
+                    Registration is closed
                   </p>
                   <p className="groups__church-center-closed-text">
-                    Quarter {REGISTRATION_STATUS.quarterClosed} sign-up has closed. Church Center registration for
-                    Quarter {REGISTRATION_STATUS.quarterOpening} will be available from {REGISTRATION_STATUS.opensOnShort}.
+                    Quarter {REGISTRATION_STATUS.quarterClosed} sign-up has ended. Quarter{' '}
+                    {REGISTRATION_STATUS.quarterOpening} registration will be announced on this page, and sign-up will
+                    open on Church Center at the same time.
                   </p>
-                  {countdown && (
-                    <div
-                      className="groups__church-center-countdown"
-                      aria-label={`Time until registration opens: ${countdown.days} days, ${countdown.hours} hours, ${countdown.minutes} minutes, ${countdown.seconds} seconds`}
-                    >
-                      <span className="groups__church-center-countdown-label">Opens in</span>
-                      <div className="groups__church-center-countdown-grid">
-                        <div className="groups__church-center-countdown-cell">
-                          <span className="groups__church-center-countdown-value">{countdown.days}</span>
-                          <span className="groups__church-center-countdown-unit">days</span>
-                        </div>
-                        <div className="groups__church-center-countdown-cell">
-                          <span className="groups__church-center-countdown-value">{pad2(countdown.hours)}</span>
-                          <span className="groups__church-center-countdown-unit">hrs</span>
-                        </div>
-                        <div className="groups__church-center-countdown-cell">
-                          <span className="groups__church-center-countdown-value">{pad2(countdown.minutes)}</span>
-                          <span className="groups__church-center-countdown-unit">min</span>
-                        </div>
-                        <div className="groups__church-center-countdown-cell">
-                          <span className="groups__church-center-countdown-value">{pad2(countdown.seconds)}</span>
-                          <span className="groups__church-center-countdown-unit">sec</span>
-                        </div>
-                      </div>
-                    </div>
-                  )}
                 </div>
                 <Link href="/contact" className="groups__church-center-btn groups__church-center-btn--secondary">
                   Questions? Contact us
                 </Link>
                 <p className="groups__church-center-note">
-                  Need help choosing a group before registration opens? Our team is happy to point you in the right direction.
+                  Need help choosing a group? Our team is happy to point you in the right direction.
                 </p>
               </div>
             )}

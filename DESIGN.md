@@ -6013,6 +6013,41 @@ the page titles of the routes they point at.
 
 ---
 
+## 19. `/small-groups` — closed, and no date printed
+
+Small Groups registration for Quarter 4 ended with the groups closing on
+23 November 2026. The page, however, still opened on **"REGISTRATION OPEN —
+register on Church Center"** because its state was computed from a date
+(`opensAt: 4 October 2026`) that had simply passed.
+
+The state is now a flag, not a clock: `REGISTRATION_STATUS.registrationOpen`
+in `src/pages/Groups/Groups.jsx`. False renders the closed state, true renders
+the register state, and both sets of copy still exist — reopening is one word.
+
+**No opening date is promised anywhere.** Quarter 1 is named, but every line
+that used to say "opens on 4 October" now says the window "will be announced on
+this page and on Church Center". A printed date is a date that goes stale the
+day it passes, and the church had not set the next window. The countdown timer
+went with the date: it had nothing left to count to, and the hook, its markup
+and its CSS are removed rather than left as dead branches.
+
+Two things were wrong in the closed state and are fixed because this state is
+now the one people see:
+
+1. The closed status card labelled itself `Quarter 1` — the *opening* quarter —
+   while reporting that registration had closed. It named the wrong quarter: the
+   one that closed is Quarter 4.
+2. `.groups__registration-status-label` was `rgba(21,37,35,.58)` on the closed
+   card's `rgba(247,245,241,.9)` surface — 4.3:1, under AA at 0.68rem. It is
+   now 0.72 alpha, matching the note under it.
+
+**Words added and awaiting approval:** the banner heading ("Quarter 4 has closed
+— Quarter 1 is next"), the two status cards, the "What to do now" line, the
+intro card, the Find Your Group line, the closed call-out, and both FAQ answers
+about registration. Everything else on the page is unchanged.
+
+---
+
 ## Current root-contract validator — whole-site and `/about/pastors` G1
 
 **Scope and evidence.** This is the current root-document verdict, superseding
