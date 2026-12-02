@@ -6135,11 +6135,26 @@ its "Service Time" line, and "Closed for the festive season" on `/locations`.
 ## 22. New Year's Eve Services — the dated one-off card
 
 The church is holding **two services on New Year's Eve, Thursday 31 December
-2026: 6:00 PM – 8:00 PM and 8:30 PM – 10:30 PM**, with registration through a
-Microsoft Forms page. It is now a normal event in `src/data/events.js`
-(`new-years-eve-services-2026-12-31`), so it appears in Upcoming Events, in Key
-Dates, and on its own `/events/…` page, and its Register button points at the
-form.
+2026: 6:00 PM – 8:00 PM and 8:30 PM – 10:30 PM**. It is a normal event in
+`src/data/events.js` (`new-years-eve-services-2026-12-31`), so it appears in
+Upcoming Events, in Key Dates, and on its own `/events/…` page.
+
+**Registration lives on our own page.** The church first shared a Microsoft
+Forms link, but in a signed-out browser every version of it landed on
+`login.microsoftonline.com` — the form was set to require a Microsoft account,
+so a visitor without one could not register at all. The link is gone. The event
+card and its Register button now go to `…-2026-12-31#register`, a section at the
+bottom of the event's own page that asks for first name, surname, email,
+cellphone, which of the two services, and how many people, then posts to
+`/api/event-registration`. That route mails the church office
+(`OFFICE_EMAIL`, falling back to `EMAIL_RECIPIENT` / `DEV_NOTIFY_EMAIL`) and
+returns success only if the mail was accepted — nothing is stored anywhere
+else, so a send failure is shown as a failure rather than a false confirmation.
+The service value is checked against the event's own `serviceOptions` before it
+reaches the email, and the usual honeypot and 8-per-15-minutes rate limit apply.
+The form itself is `src/pages/Events/EventRegistrationForm.jsx`; its heading,
+intro, times and guest limit all come from `registrationForm` on the event, so
+another event can reuse it by adding the same object.
 
 **The card carries a date and the times**, unlike the Communion and Baptism
 cards in §15. Those two recur every month and their dates go stale; this one
@@ -6165,7 +6180,10 @@ place. Two entries on the same day would have read as two events.
 
 **Words:** the event name and the description sentence are the church's own
 wording ("we will have 2 services on the evening"), with the two times spelled
-out. Nothing else on `/events` changed.
+out. The registration form adds words the church has not published before —
+heading, one intro sentence, six field labels, service and guest options, the
+button, and the confirmation — all listed for approval in the hand-over note.
+Nothing else on `/events` changed.
 
 ---
 

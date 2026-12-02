@@ -829,9 +829,18 @@ const staticEvents = [
     category: 'services',
     badge: 'in-person',
     ctaText: 'Register',
-    registerUrl:
-      'https://forms.cloud.microsoft/pages/responsepage.aspx?id=qwciFJArS0uKbHgkJ4xjR58RQVtWu3pIqmseB_gsX51UOVBSNlI3VEEzN0laUVdERlpYN1BKQlhLNy4u&route=shorturl',
-    linkHref: '',
+    /* No outside form. The Microsoft Forms link asked every visitor to sign in
+       to a Microsoft account before it would open, so registration lives in a
+       section on this event's own page and mails the church office. The card's
+       Register button and its artwork both jump straight to that section. */
+    linkHref: '/events/new-years-eve-services-2026-12-31#register',
+    registrationForm: {
+      heading: "Register for New Year's Eve",
+      intro:
+        'Two services on the evening. Tell us which one you are coming to and how many people are with you.',
+      serviceOptions: ['6:00 PM – 8:00 PM', '8:30 PM – 10:30 PM'],
+      maxGuests: 10,
+    },
     description:
       "We will have 2 services on New Year's Eve evening — 6:00 PM – 8:00 PM and 8:30 PM – 10:30 PM.",
     image: '/new-years-eve-card-4x3.jpg',

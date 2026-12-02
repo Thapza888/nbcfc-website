@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { events } from '../../data/events';
 import { useAnalytics } from '../../hooks/useAnalytics';
 import { eventFlyerAlt } from '../../lib/image-alt';
+import EventRegistrationForm from './EventRegistrationForm';
 import './Events.css';
 
 const FALLBACK_IMAGE = 'https://images.squarespace-cdn.com/content/66866fed2ede463b01604b71/ff8c2cf3-913b-4bf7-baeb-1958d23656fe/logo_brand_500x500_transparent.png?content-type=image%2Fpng';
@@ -74,6 +75,11 @@ function EventDetail() {
               <p className="events__detail-description">{ev.description}</p>
             )}
             <div className="events__detail-actions">
+              {ev.registrationForm && (
+                <a href="#register" className="events__card-cta events__detail-cta">
+                  {ctaText}
+                </a>
+              )}
               {ev.registerUrl && (
                 <a
                   href={ev.registerUrl}
@@ -90,6 +96,7 @@ function EventDetail() {
             </div>
           </div>
         </article>
+        {ev.registrationForm && <EventRegistrationForm event={ev} />}
       </div>
     </div>
   );
