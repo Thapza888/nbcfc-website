@@ -6,9 +6,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import { BookOpen, Clock, MapPin, Calendar } from 'lucide-react';
 import {
   formatBaptismServiceDate,
+  getBaptismResumeNote,
   getBaptismServiceIntro,
   getBaptismServiceTimesLabel,
-  getNextFourthSunday,
+  getNextBaptismService,
 } from '../../lib/baptismDate';
 import './Baptism.css';
 
@@ -44,7 +45,7 @@ const Baptism = () => {
   const openModal = () => setIsModalOpen(true);
 
   useEffect(() => {
-    const date = getNextFourthSunday();
+    const date = getNextBaptismService();
     setNextServiceDate(date);
     setNextService(formatBaptismServiceDate(date));
   }, []);
@@ -109,6 +110,10 @@ const Baptism = () => {
       setFormSubmitting(false);
     }
   };
+
+  // Shown only while the next service is the first one back after a break, so
+  // it announces the resume and then retires itself. Returns null otherwise.
+  const resumeNote = getBaptismResumeNote(nextServiceDate);
 
   return (
     <div className={`baptism${isPageReady ? ' baptism--loaded' : ''}`}>
@@ -250,6 +255,11 @@ const Baptism = () => {
             <p className="baptism__section-intro">
               {getBaptismServiceIntro(nextServiceDate)}
             </p>
+            {resumeNote && (
+              <p className="baptism__resume-note" role="note">
+                {resumeNote}
+              </p>
+            )}
             <div className="baptism__service-card">
               <div className="baptism__service-date" aria-live="polite">
                 {nextService ? (

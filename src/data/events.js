@@ -1,7 +1,7 @@
 // Programmer by Thapza
 // NBCFC Events – aligned with Squarespace /events and Elevation-level structure
 
-import { getNthSunday, getBaptismServiceTimesLabel } from '../lib/baptismDate';
+import { getNthSunday, getBaptismServiceTimesLabel, getBaptismSunday, isBaptismPaused } from '../lib/baptismDate';
 
 export const EVENT_CATEGORIES = [
   { id: 'all', label: 'All Events' },
@@ -923,9 +923,14 @@ function buildRecurringEvents(from = new Date(), monthsAhead = 1) {
       });
     }
 
-    // Baptism Sunday — fourth Sunday of the month
-    const baptism = getNthSunday(year, monthIndex, 4);
-    if (baptism && baptism >= start) {
+    // Baptism Sunday — fourth Sunday of the month. Skipped in paused months
+    // (none in December 2026) and pinned to the overridden Sunday in a resume
+    // month (January 2027 falls on the 5th Sunday, 31 January).
+    const baptism = getBaptismSunday(year, monthIndex);
+    const fourthSunday = getNthSunday(year, monthIndex, 4);
+    const isRegularBaptismSunday = !!fourthSunday && !!baptism
+      && baptism.getDate() === fourthSunday.getDate();
+    if (baptism && baptism >= start && !isBaptismPaused(baptism)) {
       out.push({
         id: `baptism-sunday-${toIsoDate(baptism)}`,
         name: 'Baptism Sunday',
@@ -942,7 +947,7 @@ function buildRecurringEvents(from = new Date(), monthsAhead = 1) {
         registerUrl: '',
         linkHref: '/baptism',
         description:
-          `Baptism Sunday — ${WEEKDAYS_LONG[baptism.getDay()]} ${baptism.getDate()} ${monthLabel} ${year}. Take the next step of obedience in water baptism, a public declaration of your faith in Jesus. Baptism is held on the fourth Sunday of every month.`,
+          `Baptism Sunday — ${WEEKDAYS_LONG[baptism.getDay()]} ${baptism.getDate()} ${monthLabel} ${year}. Take the next step of obedience in water baptism, a public declaration of your faith in Jesus.${isRegularBaptismSunday ? ' Baptism is held on the fourth Sunday of every month.' : ''}`,
         image: '/baptism-sunday-card-4x3-v2.jpg',
       });
     }
@@ -1122,11 +1127,14 @@ export const november2026Calendar = [
 //   - No service times were given, so none are listed. Don't infer them.
 //   - Communion Sunday is documented as the first Sunday of the month, but it
 //     was not in the list handed over for December, so it is not added here.
+//   - Baptism was listed for 27 Dec, but baptism is paused for December 2026.
+//     The entry is replaced with the pause the church is announcing, so anyone
+//     looking for the usual 4th-Sunday baptism is told why it is not there.
 export const december2026Calendar = [
   { date: '2026-12-06', title: 'Growth Track', subtitle: 'Step 1' },
   { date: '2026-12-13', title: 'Growth Track', subtitle: 'Step 2-3' },
   { date: '2026-12-20', title: 'Christmas at NBCFC' },
   { date: '2026-12-25', title: 'Online Christmas Service' },
-  { date: '2026-12-27', title: 'Baptism Sunday' },
+  { date: '2026-12-27', title: 'No Baptism Sunday', subtitle: 'Resumes 31 January 2027' },
   { date: '2026-12-31', title: "New Year's Eve Services" },
 ];

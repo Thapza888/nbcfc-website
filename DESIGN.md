@@ -6278,6 +6278,76 @@ the hero *image* still fades, and it is `aria-hidden` with an empty `alt`.)
 
 ---
 
+## 25. `/baptism` — the December pause and the January resume
+
+**What changed.** The church announced that Baptism Sunday pauses for December
+2026 and resumes in January 2027. The `/baptism` "Next Baptism Service" card
+computes the **next 4th Sunday** from the current date, so on 2 December 2026 it
+advertised **27 December 2026** — a baptism that is not happening. The page now
+skips the paused month and shows **31 January 2027**, with the owner's note
+rendered above the card:
+
+> Kindly note that Baptism Sunday will resume in January 2027. First one being
+> on the 31 January 2027 during our AM Services only.
+
+The note is the owner's wording verbatim, with the date read off the service so
+the two can never disagree. **31 January is the 5th Sunday of January**, not the
+4th, so the resumed month is pinned by an explicit override rather than the
+"4th Sunday" rule; the card's "Frequency: 4th Sunday of every month" line is
+left in place as the general rule.
+
+**Date source, not a hard-code.** The pause and the resume date live in one
+place — `src/lib/baptismDate.js` — and every consumer reads them:
+
+- `BAPTISM_PAUSE_PERIODS` holds the paused month (December 2026); the resume
+  date is pinned in `BAPTISM_SERVICE_OVERRIDES` (`'2027-01': 31`).
+- `getNextBaptismService()` (renamed from `getNextFourthSunday()` — the answer
+  is no longer always a 4th Sunday) skips paused months and returns
+  `getBaptismSunday(year, monthIndex)`, which is the 4th Sunday unless the month
+  is overridden. Card, intro and times all roll to 31 January 2027 together.
+- `isBaptismPaused()` is also used by the `/events` generator
+  (`src/data/events.js` `buildRecurringEvents`), so no "Baptism Sunday — 27
+  December 2026" event is produced. January's is generated from
+  `getBaptismSunday()` and therefore lands on 31 January too; for an overridden
+  month its description drops the "fourth Sunday of every month" sentence rather
+  than contradict the date.
+- `getBaptismResumeNote()` returns the note **only** when the next service is
+  the first one back after a pause (`isFirstServiceAfterPause`). It renders
+  conditionally and retires itself once January's service is the one ahead — no
+  dated copy to remember to delete.
+- 31 January 2027 is listed in `AM_ONLY_BAPTISM_DATES`, so
+  `getBaptismServiceTimesLabel()` shows **8:30 AM · 10:30 AM** (AM only), which
+  is what the note promises.
+
+**Knock-on corrected.** The hand-maintained `december2026Calendar` strip on
+`/events` listed "Baptism Sunday" for 27 Dec. It now reads
+**"No Baptism Sunday · Resumes 31 January 2027"**, so the calendar explains the
+gap instead of silently dropping the date.
+
+**Note styling.** `.baptism__resume-note` is a quiet tinted band — 58ch measure,
+`--radius-card`, a `color-mix` teal wash (`--nbcfc-primary` 7% over the page
+ground, 28% border) — deliberately quieter than the card: no icon, no accent
+rule, centred. `role="note"`. Text is `--text-primary`, which clears 4.5:1 on
+the tinted surface in both modes.
+
+**Verified** on the branch build. `npm run build` 0, `tsc --noEmit` 0, `next
+lint` 0. At 375 and 1280, dark and light: note renders with the exact wording
+above, card date **31 January 2027**, times **8:30 AM · 10:30 AM**, frequency
+line unchanged, axe 0 violations, console 0 errors, no horizontal overflow.
+`/events` shows no 27 December baptism and the resumed-calendar line. (An
+earlier "0 console errors" pass caught a `classList` error that proved to be the
+test harness's own `evaluateOnNewDocument`, not the page — the harness guards it
+now.)
+
+**The 4th-vs-5th Sunday question, settled.** The church's message named **31
+January 2027** while the page's rule says 4th Sunday; 31 January is the 5th. The
+owner confirmed **31 January**, so the resumed month is an explicit override
+rather than a rule. To move the resumed date later, edit two lines in
+`baptismDate.js` (`BAPTISM_SERVICE_OVERRIDES` and `AM_ONLY_BAPTISM_DATES`); the
+note, card, times and `/events` entry all follow.
+
+---
+
 ## Current root-contract validator — whole-site and `/about/pastors` G1
 
 **Scope and evidence.** This is the current root-document verdict, superseding

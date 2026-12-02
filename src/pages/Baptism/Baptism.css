@@ -146,6 +146,24 @@
   margin-bottom: 0;
 }
 
+/* Resume notice — carries the "kindly note" line only while the next service
+   is the first one after a break. Deliberately quieter than the card: a tinted
+   band with no icon and no accent rule, so it reads as a footnote to the date
+   rather than a second callout. */
+.baptism__resume-note {
+  max-width: 58ch;
+  margin: 0 auto clamp(1.25rem, 3vw, 1.75rem);
+  padding: clamp(0.85rem, 2.2vw, 1.05rem) clamp(1rem, 3vw, 1.4rem);
+  border-radius: var(--radius-card);
+  border: 1px solid color-mix(in srgb, var(--nbcfc-primary) 28%, transparent);
+  background: color-mix(in srgb, var(--nbcfc-primary) 7%, var(--bg-primary, #fff));
+  color: var(--text-primary);
+  font-size: clamp(0.95rem, 2vw, 1.0625rem);
+  line-height: 1.7;
+  text-align: center;
+  text-wrap: pretty;
+}
+
 .baptism__verse {
   display: flex;
   flex-direction: column;
