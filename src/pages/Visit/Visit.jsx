@@ -363,54 +363,61 @@ function Visit() {
           {/* ── WHAT TO EXPECT ──────────────────────────────── */}
           <motion.section
             id="first-time"
-            className="visit__section"
+            className="visit__section visit__expect"
             variants={fadeUp}
             initial="initial"
             whileInView="animate"
             viewport={{ once: true, amount: 0.1 }}
           >
-            <span className="visit__section-eyebrow">First Time?</span>
-            <h2 className="visit__section-title">What to Expect</h2>
-            <p className="visit__section-intro">
-              We know visiting a new church can feel nerve-wracking. Here’s everything you need to know before you walk through our doors.
-            </p>
-            <div className="visit__expect-grid">
+            <div className="visit__expect-head">
+              <span className="visit__section-eyebrow">First Time?</span>
+              <h2 className="visit__section-title">What to Expect</h2>
+              <p className="visit__section-intro">
+                We know visiting a new church can feel nerve-wracking. Here’s everything you need to know before you walk through our doors.
+              </p>
+            </div>
+
+            <ol className="visit__expect-list" role="list">
               {WHAT_TO_EXPECT.map((item, i) => (
-                <motion.div
+                <motion.li
                   key={item.title}
-                  className="visit__expect-card"
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.1 }}
-                  transition={{ duration: 0.5, delay: i * 0.07 }}
+                  className="visit__expect-row"
+                  initial={{ opacity: 0 }}
+                  whileInView={{ opacity: 1 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ duration: 0.45, delay: i * 0.05, ease: 'easeOut' }}
                 >
                   <h3 className="visit__expect-title">{item.title}</h3>
                   <p className="visit__expect-body">{item.body}</p>
-                </motion.div>
+                </motion.li>
               ))}
-              {/* Survey entry — opens the experience modal */}
-              <motion.button
-                type="button"
-                className="visit__expect-card visit__expect-card--action"
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.1 }}
-                transition={{ duration: 0.5, delay: WHAT_TO_EXPECT.length * 0.07 }}
-                onClick={() => {
-                  trackEvent('experience_survey_start');
-                  setShowExperienceModal(true);
-                }}
-                aria-haspopup="dialog"
-              >
-                <h3 className="visit__expect-title">Tell us about your experience</h3>
-                <p className="visit__expect-body">
+            </ol>
+
+            {/* Survey entry — opens the experience modal */}
+            <motion.button
+              type="button"
+              className="visit__expect-survey"
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.55, ease: 'easeOut' }}
+              onClick={() => {
+                trackEvent('experience_survey_start');
+                setShowExperienceModal(true);
+              }}
+              aria-haspopup="dialog"
+            >
+              <span className="visit__expect-survey-media" aria-hidden="true" />
+              <span className="visit__expect-survey-copy">
+                <span className="visit__expect-survey-title">Tell us about your experience</span>
+                <span className="visit__expect-survey-body">
                   Visited recently? Answer a few quick questions and help us serve you better.
-                </p>
+                </span>
                 <span className="visit__expect-cta" aria-hidden="true">
                   Start survey →
                 </span>
-              </motion.button>
-            </div>
+              </span>
+            </motion.button>
           </motion.section>
 
           <motion.section

@@ -1129,7 +1129,7 @@ across the tree; both are quantified below so the gap is known rather than assum
   variables and omitted `--giving-radius-lg`, `--giving-radius-pill` and `--gt-radius-xl`; that
   list was a sample presented as a census, and it is corrected here. `.series-landing__card`
   (24px) and `.res-prayer__card` (32px) are ordinary members of the 416, not special cases;
-  `.visit__expect-card` was 14px and is now on the card token, so it has left the register. Every
+  `.visit__expect-card` was 14px and is now on the card token, so it has left the register (that class is now `.visit__expect-row`, the survey entry `.visit__expect-survey`, §24). Every
   value in it is tabulated in §13.12 item 19.
   **Not normalised here** — the direction was controls.
 
@@ -3438,7 +3438,7 @@ control nobody can see must not be focusable, and that is verified below.
 - **Occlusion at rest: 0 controls covered, on all 26 routes at 375px.** Under scroll
   the tab is still a fixed overlay and the honest number is not zero: at 1400px of
   scroll it touches `latest-sermon-card__media` on `/` (2%), `visit__expect-card--action`
-  (6%), `giving__card-btn` (7%) and `giving__banking-copy` (34%). Nothing at rest, and
+  (6%; now `.visit__expect-survey`, §24), `giving__card-btn` (7%) and `giving__banking-copy` (34%). Nothing at rest, and
   no hero CTA at any scroll offset the hero is on screen for.
 - **Keyboard and hit-testing.** Hidden: not focusable, and `elementFromPoint` at the
   tab's own centre resolves to `about__hero-cta` — the CTA underneath is clickable.
@@ -3695,7 +3695,8 @@ elements with a fill or a border and an **inline** `style={{ borderRadius: '0.5r
 8px, on a live control, on two routes that were never in the sweep. And `/visit`'s
 `.visit__expect-card--action` — the survey entry `<button>` — was **14px**, inherited from
 `.visit__expect-card`. All five are now on the token (the base card carries `--radius-card`,
-the `--action` variant re-states `--radius-control` for intent). `/visit` went from 14 to 16
+the `--action` variant re-states `--radius-control` for intent). (Both `visit__expect-card`
+classes were later replaced by `.visit__expect-survey`; see §24.) `/visit` went from 14 to 16
 controls in the census once it was measured properly, which is the point of the next
 paragraph.
 
@@ -3714,7 +3715,7 @@ reads computed style.
 any element computing to `opacity: 0`. That is the *initial* state of every framer-motion
 `whileInView` element, and this site uses **130 of them across 21 files**. Every animated
 control below the fold was therefore invisible at rest. `.visit__expect-card--action` was one
-of them. The census now **force-reveals first** — scroll the whole document, let the reveals
+of them. (Now `.visit__expect-survey`, §24.) The census now **force-reveals first** — scroll the whole document, let the reveals
 fire (`once: true` keeps them), scroll back — and skips only `display: none` /
 `visibility: hidden`. Mid-reveal elements are counted and reported rather than dropped.
 
@@ -3767,7 +3768,7 @@ be invisible to a scan that keys on class names at rest:
 |---|---|---|
 | 1 | `.res-player__yt` | Its class name contains no token from the control-word filter |
 | 2 | the `--radius-rail` ladder row | A *statement* about the code, in the section that owns the contract |
-| 3 | the four inline-styled giving `<Link>`s, `.visit__expect-card--action` | Inline `style` attributes; pre-reveal `whileInView` opacity 0 |
+| 3 | the four inline-styled giving `<Link>`s, `.visit__expect-card--action` (now `.visit__expect-survey`, §24) | Inline `style` attributes; pre-reveal `whileInView` opacity 0 |
 | 4 | `.pastor-social-row a`, `.header__nav-link`, `.header__mega-item`, `.events__calendar-dropdown-menu a` | Styled by an **ancestor-owned descendant selector**, mounted after a click, and painting **only on hover** |
 
 **The element.** `.pastor-social-row a` is a bare `<a>` with no class of its own — the selector is
@@ -6204,6 +6205,65 @@ does not), so `migrate dev` wanted to reset the database and was not used; the
 SQL was applied and recorded with `migrate resolve --applied`. On production,
 apply this migration before deploying the code — otherwise saving fails
 (logged, mail still sends) and `/admin/surveys` errors.
+
+---
+
+## 24. `/visit` `#first-time` — the ledger, and the heading bar removed page-wide
+
+**What changed.** The "First Time? What to Expect" block on `/visit` was a
+3×2 grid of six equal cards (five expectations, plus the survey entry as a
+sixth). It is now a printed contents sheet: five typographic rows separated
+by hairlines, the first entry set a step larger as the lead, and the survey
+entry rebuilt as one closing band that keeps its photograph in its own cell.
+The header sits in a left rail beside the rows at ≥1024px.
+
+**Words unchanged.** Every title, body, alt, and the survey trigger's copy
+(`Tell us about your experience` / `Visited recently? Answer a few quick
+questions and help us serve you better.` / `Start survey →`) is the same
+string as before, in the same order. The card's photograph is the same file
+at the same crop (`/images/experience-survey-bg.jpg`, `center 30% / cover`),
+now in its own grid cell so no text is laid over it.
+
+**What was removed, and why.**
+
+- **The `01–05` ordinals.** A leading number is the most common decorative
+  tell of a generated layout, and the client rejected it as such. Order is
+  carried by the document (`<ol role="list">` — `role` present because
+  `list-style: none` otherwise drops list semantics in Safari/VoiceOver) and
+  prominence by the lead entry, so no numeral is needed.
+- **The gradient bar under every `/visit` heading.** `.visit__section-title::after`
+  (a 3px `linear-gradient` pill at `bottom: -10px`) rendered under all **nine**
+  headings on the page. It was deleted outright — rule and the `position:
+  relative` / `width: fit-content` that existed only to anchor it — not
+  overridden per-section. `/giving` was already clean (`content: none`,
+  replaced by the separate `.giving__accent-line` element) and the SBI
+  `::after` is an accordion chevron, not a bar, so `/visit` was the only page
+  affected.
+- **The hover bar and the CTA flourish.** The row hover accent (`scaleX` rule)
+  was replaced by a title colour shift; the survey CTA's partial-underline
+  animation became a plain `text-decoration: underline`.
+
+**Reduced motion.** The five rows fade in without translation, so the new
+block adds no movement for `prefers-reduced-motion` to answer for.
+
+**Classes.** `.visit__expect-grid`, `.visit__expect-card`,
+`.visit__expect-card--action`, `.visit__expect-num`, `.visit__expect-copy`
+and `.visit__expect-icon` are gone. Replacements: `.visit__expect` (section
+modifier), `.visit__expect-head`, `.visit__expect-list`, `.visit__expect-row`,
+`.visit__expect-title`, `.visit__expect-body`, `.visit__expect-survey`,
+`.visit__expect-survey-media`, `.visit__expect-survey-copy`,
+`.visit__expect-survey-title`, `.visit__expect-survey-body`,
+`.visit__expect-cta`. References to the old names earlier in this document
+describe the state before this change.
+
+**Verified.** `npm run build` 0, `tsc --noEmit` 0, `next lint` 0 errors.
+axe inside `#first-time` 0 violations (dark × light, 375 × 1280). Whole-page
+axe carries one pre-existing `.visit__cta--secondary` contrast finding (the
+in-person "Get Directions" button, 4.21:1 dark / 4.17:1 light) that this
+change did not touch. 0 console errors, no horizontal overflow, keyboard focus
+visible on the survey trigger (2px `#458787`), modal opens and closes, and
+screenshots at 375 and 1280 in both themes. Route JS **151 kB gzip, unchanged**
+(pre-existing, over the church's 120 kB ceiling; this change adds no imports).
 
 ---
 

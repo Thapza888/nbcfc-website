@@ -346,20 +346,11 @@
   margin: 0 0 0.85rem;
   line-height: 1.2;
   letter-spacing: 0.01em;
-  width: fit-content;
-  position: relative;
-}
-
-.visit__section-title::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -10px;
-  width: min(78px, 48%);
-  height: 3px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--nbcfc-primary), var(--nbcfc-secondary));
-  opacity: 0.95;
+  /* The gradient bar that used to sit under every heading lived in a `::after`
+     anchored here, and `position: relative` existed only to anchor it. Both the
+     bar and the anchor are removed: the heading is carried by its weight and
+     the eyebrow above it, which is the same device the survey band uses. No
+     `::after` on this class anywhere now. */
 }
 .visit__section-intro {
   font-family: 'Poppins', sans-serif;
@@ -566,96 +557,142 @@
   }
 }
 
-/* ── WHAT TO EXPECT grid ──────────────────────────────────────── */
-.visit__expect-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.25rem;
-  margin-bottom: 3rem;
+/* ── WHAT TO EXPECT — a printed contents sheet, not a card grid ───
+   Five entries set as typographic rows on hairlines: title, body, air.
+   No ordinals, no accent bars. The `01–05` numerals read as template
+   filler, and the gradient bar that sat under every `/visit` heading (see
+   `.visit__section-title` above — removed page-wide) read as decoration
+   laid on top of the hairlines. Order is carried by the document — this is
+   an `<ol>` — and prominence by the lead entry, so neither a number nor a
+   rule has to say it. The survey entry is one closing band and keeps its
+   photograph in its own cell. */
+.visit__expect-head {
+  margin-bottom: 2rem;
 }
-.visit__expect-card {
-  background: var(--card-bg);
-  border: 1px solid var(--border-color);
-  /* Cards AND the survey entry button share this base. Both roles land on 16px
-     (`--radius-card` and `--radius-control` are the same value), so the base
-     carries the card token and the `--action` variant re-states the control
-     token for intent — see §5. */
-  border-radius: var(--radius-card);
-  padding: 1.5rem 1.25rem;
-  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+/* The section intro has its own 2rem tail; inside the rail that would double
+   the gap before the first hairline, so the head owns the spacing. */
+.visit__expect-head .visit__section-intro { margin-bottom: 0; }
+
+.visit__expect-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border-color);
 }
-.visit__expect-card:hover {
-  border-color: var(--nbcfc-primary-border);
-  box-shadow: 0 18px 36px -28px var(--nbcfc-primary-border);
-  transform: translateY(-3px);
+
+.visit__expect-row {
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--border-color);
 }
-.visit__expect-icon {
-  font-size: 1.75rem;
-  display: block;
-  margin-bottom: 0.75rem;
-  line-height: 1;
-}
+
+/* One step of prominence, on the first entry only — an entry point with no
+   numeral and no rule to point at it. */
+.visit__expect-row:first-child { padding-top: 0.7rem; }
+.visit__expect-row:first-child .visit__expect-title { font-size: 1.375rem; }
+
 .visit__expect-title {
   font-family: 'Montserrat', sans-serif;
-  font-size: 1rem;
+  font-size: 1.0625rem;
   font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
   color: var(--text-primary);
-  margin: 0 0 0.5rem;
+  margin: 0 0 0.4rem;
+  transition: color 0.2s ease;
 }
+.visit__expect-row:hover .visit__expect-title { color: var(--nbcfc-primary-text); }
+
 .visit__expect-body {
   font-family: 'Poppins', sans-serif;
-  font-size: 0.875rem;
-  line-height: 1.65;
+  font-size: 0.9375rem;
+  line-height: 1.7;
   color: var(--text-secondary);
   margin: 0;
+  max-width: 54ch;
 }
 
-/* ── Survey entry card (button reset + CTA row) ── */
-.visit__expect-card--action {
+/* ── Survey entry — closing band, photograph intact ─────────────── */
+.visit__expect-survey {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+  align-items: stretch;
+  width: 100%;
+  margin-top: 2.75rem;
+  padding: 0;
   font: inherit;
   text-align: left;
-  cursor: pointer;
   color: inherit;
+  cursor: pointer;
+  background: #0b1524;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  transition: border-color 0.25s ease;
+}
+.visit__expect-survey:hover { border-color: var(--nbcfc-primary); }
+.visit__expect-survey:focus-visible {
+  outline: 2px solid var(--nbcfc-primary);
+  outline-offset: 3px;
+}
+
+.visit__expect-survey-copy {
   display: flex;
   flex-direction: column;
-  position: relative;
-  overflow: hidden;
-  /* A control, not a card: the survey entry is a <button>. Same 16px, stated in
-     the control role so the intent is explicit rather than inherited. */
-  border-radius: var(--radius-control);
-  border-color: transparent;
-  background:
-    linear-gradient(115deg, rgba(11, 21, 36, 0.9) 0%, rgba(11, 21, 36, 0.55) 55%, rgba(58, 111, 111, 0.35) 100%),
-    url('/images/experience-survey-bg.jpg') center 30% / cover no-repeat;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 1.9rem 1.75rem;
 }
 
-/* Light text on the photo in both themes */
-.visit__expect-card--action .visit__expect-title {
+.visit__expect-survey-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
   color: #ffffff;
 }
-.visit__expect-card--action .visit__expect-body {
-  color: rgba(255, 255, 255, 0.87);
-}
-.visit__expect-card--action .visit__expect-cta {
-  color: #8bb8b8;
+
+.visit__expect-survey-body {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 40ch;
 }
 
-.visit__expect-card--action:hover {
-  border-color: var(--nbcfc-primary, #458787);
-}
-
-.visit__expect-card--action:focus-visible {
-  outline: 2px solid var(--nbcfc-primary, #0d9488);
-  outline-offset: 2px;
+/* The photograph keeps its own cell, so nothing is laid over it and the
+   crop is the only thing the eye reads on that side. */
+.visit__expect-survey-media {
+  display: block;
+  min-height: 250px;
+  background: url('/images/experience-survey-bg.jpg') center 30% / cover no-repeat;
 }
 
 .visit__expect-cta {
   display: inline-block;
-  margin-top: 0.85rem;
+  margin-top: 0.35rem;
   font-family: 'Montserrat', sans-serif;
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--nbcfc-primary, #0d9488);
+  color: #8bb8b8;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* Wide screens: the heading becomes a rail beside the list, and the
+   survey band spans both columns as the section's closing note. */
+@media (min-width: 1024px) {
+  .visit__expect {
+    display: grid;
+    grid-template-columns: minmax(0, 15.5rem) minmax(0, 1fr);
+    column-gap: 3.5rem;
+    align-items: start;
+  }
+  /* No sticky here: `.visit` is an `overflow-x: hidden` scroll container, so a
+     sticky rail would stick to that container instead of the page and scroll
+     away with it. The list is short enough that the rail stays in view. */
+  .visit__expect-head { margin-bottom: 0; }
+  .visit__expect-survey { grid-column: 1 / -1; }
 }
 
 /* ── Live broadcast block ─────────────────────────────────── */
@@ -1081,7 +1118,8 @@
 
 /* ── Responsive ───────────────────────────────────────────────── */
 @media (max-width: 900px) {
-  .visit__expect-grid       { grid-template-columns: repeat(2, 1fr); }
+  .visit__expect-survey      { grid-template-columns: 1fr; }
+  .visit__expect-survey-media { min-height: 200px; }
   .visit__testimonials      { grid-template-columns: 1fr; }
   .visit__location-grid     { grid-template-columns: 1fr; }
   .visit__map-embed         { min-height: 280px; }
@@ -1098,7 +1136,6 @@
 }
 
 @media (max-width: 560px) {
-  .visit__expect-grid       { grid-template-columns: 1fr; }
   .visit__hero              { min-height: 65vh; min-height: 65dvh; }
   .visit__hero-content      { padding: 1.5rem 1rem; }
   .visit__container         { padding: 0 1rem 3rem; }
@@ -1130,7 +1167,6 @@
 /* ── Light mode ───────────────────────────────────────────────── */
 .light .visit__contact-block  { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
 .light .visit__address-card   { background: var(--nbcfc-primary-tint); }
-.light .visit__expect-card    { box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
 .light .visit__kids-card      { box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
 .light .visit__faq-item       { background: var(--card-bg); }
 .light .visit__faq-item--open { background: var(--nbcfc-primary-tint); }
