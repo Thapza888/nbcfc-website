@@ -6257,13 +6257,24 @@ modifier), `.visit__expect-head`, `.visit__expect-list`, `.visit__expect-row`,
 describe the state before this change.
 
 **Verified.** `npm run build` 0, `tsc --noEmit` 0, `next lint` 0 errors.
-axe inside `#first-time` 0 violations (dark × light, 375 × 1280). Whole-page
-axe carries one pre-existing `.visit__cta--secondary` contrast finding (the
-in-person "Get Directions" button, 4.21:1 dark / 4.17:1 light) that this
-change did not touch. 0 console errors, no horizontal overflow, keyboard focus
-visible on the survey trigger (2px `#458787`), modal opens and closes, and
-screenshots at 375 and 1280 in both themes. Route JS **151 kB gzip, unchanged**
-(pre-existing, over the church's 120 kB ceiling; this change adds no imports).
+axe inside `#first-time` 0 violations (dark × light, 375 × 1280); whole-page
+axe 0. 0 console errors, no horizontal overflow, keyboard focus visible on the
+survey trigger (2px `#458787`), modal opens and closes, and screenshots at 375
+and 1280 in both themes. Route JS **151 kB gzip, unchanged** (pre-existing,
+over the church's 120 kB ceiling; this change adds no imports).
+
+**The `.visit__cta--secondary` finding was a fade, not a colour.** Audits had
+long recorded `/visit`'s "Get Directions" button at ~4.2:1. It is not. At rest
+it is white on `--nbcfc-primary-dim` `#3a6f6f` — **5.70:1**, and the §13 table
+already said so. The finding only appeared when axe ran while
+`.visit__hero-content` was mid-reveal: that wrapper animated `opacity: 0 → 1`
+over 0.9s, and a partly transparent element's text blends toward the backdrop,
+so the *measured* ratio dipped into the 4.2 range for the length of the fade.
+That is why the flag was flaky — present on some runs, absent on others, and
+never present when axe ran after the animation settled. Fix: the hero content
+now animates `y` only, with no opacity, so text never sits below full opacity.
+The choreography reads the same. (The hero has no other opacity-animated text;
+the hero *image* still fades, and it is `aria-hidden` with an empty `alt`.)
 
 ---
 

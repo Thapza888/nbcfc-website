@@ -321,10 +321,15 @@ function Visit() {
             />
           </div>
           <div className="visit__hero-overlay" aria-hidden="true" />
+          {/* Reveal is a rise, not a fade. Text must never sit below full
+             opacity: while it fades, its colour blends toward the backdrop and
+             axe measures the "Get Directions" button at ~4.2:1 even though it
+             is 5.70:1 white-on-#3a6f6f at rest. Animating y only removes that
+             window — the choreography reads the same. */}
           <motion.div
             className="visit__hero-content"
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
+            initial={{ y: 50 }}
+            animate={{ y: 0 }}
             transition={{ duration: 0.9, delay: 0.2, ease: 'easeOut' }}
           >
             <div className="visit__hero-text">
