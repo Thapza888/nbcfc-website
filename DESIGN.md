@@ -6169,6 +6169,44 @@ out. Nothing else on `/events` changed.
 
 ---
 
+## 23. First Visit Survey — where the responses live
+
+The four-question sheet on `/visit` (card, or `/visit#experience-survey` /
+`?survey=experience`) used to exist only as an email to the office. It is now
+also stored: every submission writes a row to `experience_survey` before the
+notification is sent, and the church reads them at **`/admin/surveys`** behind
+the same sign-in as the campaign ledger. The pledge admin header links to it.
+
+**Why save before mailing.** The row is the record; the email is a
+notification. If the mail provider fails after the row is saved, the visitor
+still sees success and the response is not lost. If the save fails but the
+mail goes out, that is also a success. Only both failing returns an error. (The
+old behaviour — email only, 502 on a mail failure — lost the response.)
+
+**What is stored.** The four answers, the page it came from, the IP and user
+agent, and the time. There is no name, email or phone: the survey is
+anonymous by design, and the admin page says so. Adding contact fields would
+change the survey, not just the page.
+
+**The page.** Newest first, up to 500 rows, one card per response with only the
+questions that were answered. **Download CSV** exports the same data with a
+UTF-8 BOM so Excel reads the dashes and apostrophes correctly; the route
+checks the admin session and returns 401 without it. Empty state explains that
+older responses are only in the `admin@nbcfc.org.za` inbox.
+
+**Recipient.** `EXPERIENCE_SURVEY_RECIPIENT` if set, otherwise
+`admin@nbcfc.org.za`.
+
+**Migration.** `prisma/migrations/20261202090000_add_experience_survey`. The
+local migration history was already missing
+`20260401090856_add_sbi_interest_reminders` (the database has it, the folder
+does not), so `migrate dev` wanted to reset the database and was not used; the
+SQL was applied and recorded with `migrate resolve --applied`. On production,
+apply this migration before deploying the code — otherwise saving fails
+(logged, mail still sends) and `/admin/surveys` errors.
+
+---
+
 ## Current root-contract validator — whole-site and `/about/pastors` G1
 
 **Scope and evidence.** This is the current root-document verdict, superseding

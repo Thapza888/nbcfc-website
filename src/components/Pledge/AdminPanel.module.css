@@ -59,6 +59,28 @@
   outline-offset: 2px;
 }
 
+/* Link to the survey responses, same shape as the sign-out control. */
+.adminLink {
+  display: inline-flex;
+  align-items: center;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  padding: 6px 12px;
+  border-radius: var(--radius-control);
+  text-decoration: none;
+}
+
+.adminLink:hover {
+  border-color: var(--nbcfc-primary);
+}
+
+.adminLink:focus-visible {
+  outline: 2px solid var(--nbcfc-primary);
+  outline-offset: 2px;
+}
+
 .section {
   background: var(--bg-secondary);
   border: 1px solid var(--border-color);

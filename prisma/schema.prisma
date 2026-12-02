@@ -291,3 +291,23 @@ model KidsChurchSurvey {
   @@index([createdAt])
   @@map("kids_church_survey")
 }
+
+/// First Visit Survey — the four-question sheet on /visit.
+///
+/// Until now each submission existed only as an email to the office; this
+/// table is the record the church can actually look back at. No name or
+/// contact details are collected, so a row is anonymous by design.
+model ExperienceSurvey {
+  id        String   @id @default(cuid())
+  improve   String?
+  enjoy     String?
+  comeback  String?
+  extra     String?
+  pageUrl   String?
+  sourceIp  String?
+  userAgent String?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+  @@map("experience_survey")
+}

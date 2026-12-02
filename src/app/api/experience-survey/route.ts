@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { sendEmail } from '../../../lib/sendEmail';
+import { prisma } from '../../../lib/prisma';
 
 const RATE_LIMIT_WINDOW_MS = 30 * 60 * 1000;
 const RATE_LIMIT_MAX = 40;
@@ -147,12 +148,39 @@ ${row('Anything else you’d like to add?', extra)}
             2
         );
 
-        await sendEmail({
-            to: surveyRecipient(),
-            subject: 'New First Visit Experience Survey',
-            html,
-            text,
-        });
+        // Save first: the row is the record, the email is a notification.
+        // If the database is unavailable we still send the email, and if the
+        // email fails after a save the response is not lost — only both
+        // failing is an error.
+        let saved = false;
+        try {
+            await prisma.experienceSurvey.create({
+                data: {
+                    improve: improve || null,
+                    enjoy: enjoy || null,
+                    comeback: comeback || null,
+                    extra: extra || null,
+                    pageUrl: pageUrl || null,
+                    sourceIp: ip,
+                    userAgent: ua.slice(0, 300),
+                },
+            });
+            saved = true;
+        } catch (dbErr) {
+            console.error('experience-survey save failed:', dbErr);
+        }
+
+        try {
+            await sendEmail({
+                to: surveyRecipient(),
+                subject: 'New First Visit Experience Survey',
+                html,
+                text,
+            });
+        } catch (mailErr) {
+            console.error('experience-survey email failed:', mailErr);
+            if (!saved) throw mailErr;
+        }
 
         return NextResponse.json({ success: true });
     } catch (error) {
