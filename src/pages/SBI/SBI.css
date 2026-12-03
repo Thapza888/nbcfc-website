@@ -127,7 +127,28 @@
 
 /* Programmer by Thapza - SBI Page Styles */
 /* SBI Colors: Navy #1e3a5f, Gold #c9a227 */
-/* Soccer League College font: https://www.dafont.com/soccer-league.font */
+/* Soccer League font: https://www.dafont.com/soccer-league.font
+   Two cuts ship with the site. "College" is the ornamental rounded cut — its
+   counters are almost closed, so at heading size the letters read as solid
+   blobs. The plain "Soccer League" cut is the same collegiate family with open,
+   legible counters, so it is the one the headings use; College stays only as a
+   last-resort fallback. */
+
+@font-face {
+  font-family: 'Soccer League';
+  src: url('/fonts/SoccerLeague.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Soccer League';
+  src: url('/fonts/SoccerLeague-Italic.ttf') format('truetype');
+  font-weight: normal;
+  font-style: italic;
+  font-display: swap;
+}
 
 @font-face {
   font-family: 'Soccer League College';
@@ -151,7 +172,7 @@
   --sbi-accent-light: #e0b84c;
   --sbi-dark: #0d2137;
   --sbi-bg: #0f2847;
-  --sbi-font: 'Soccer League College', 'Impact', 'Arial Black', sans-serif;
+  --sbi-font: 'Soccer League', 'Soccer League College', 'Impact', 'Arial Black', sans-serif;
 }
 
 /* ---------------------------------------------------------------------------
