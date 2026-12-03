@@ -6348,6 +6348,169 @@ note, card, times and `/events` entry all follow.
 
 ---
 
+## 26. `/admin/status` and `/status` — the Website Health Console
+
+### 26.1 What it is, and what it is not
+
+An internal instrument. It answers one question with evidence: *is every link,
+file and payment rail on nbcfc.co.za alive right now?* It is not a public page
+and not a marketing surface. Two audiences touch it: the owner, signed in, and
+management, holding one read-only link. It exists because a dead download link
+(the budget template, the annual report) or a broken giving rail is invisible
+until a congregant hits it, and the owner asked to be able to prove liveness,
+not assert it.
+
+The console checks a **fixed manifest** of URLs shipped with the code
+(`src/lib/status/manifest.ts`): every public page and redirect, all 23
+downloadable files, the giving rails, every outside form and registration,
+socials, maps, streaming, music, and the site's own feeds. Each row shows the
+real HTTP status measured live, and is a link that opens the real target in a
+new tab.
+
+### 26.2 Distinctiveness Declaration
+
+**Visual thesis and craft credits.** A signal board, not a dashboard. One quiet
+ground, hairline rows, monospace readouts for URLs and response times, and
+exactly one saturated pixel per row — the status light. Energy: calm, precise,
+operational. Craft credits carried by this build, all four of four:
+
+1. **Two faces, two jobs.** The project's Montserrat (via `next/font`) sets the
+   headings; a dedicated monospace "instrument" stack, scoped to the console as
+   `--font-mono`, sets every URL, status code and duration. Different material
+   for a different kind of information — the same reason a flight instrument is
+   not set in a display face.
+2. **Optical tracking on display type.** The H1 is tightened (`-0.01em`); the
+   eyebrows are opened (`+0.18em`). Tracking is set by role, not left at zero.
+3. **Radius hierarchy.** 16px controls and cards (`--radius-control`,
+   `--radius-card`), a pill for filter chips and the broken-count badge
+   (`--radius-pill`), 50% for the 9px status lights. Three roles, no role with
+   two values.
+4. **Designed focus state.** Every button, link and chip takes a 2px
+   `--nbcfc-primary-text` ring at 3px offset on `:focus-visible`.
+
+**Anti-transferability test.** Swap the logo and product name for an unrelated
+product. The *shell* — a table of rows each carrying a status light — still
+fits, and that is stated plainly rather than hidden: a health console is
+instrument design, and it is supposed to be legible to an operator in two
+seconds. What does **not** transfer is everything that gives this one its
+meaning: the row taxonomy is this church's actual money and people (SnapScan,
+PayFast, the ChurchCenter forms, the Quicket conferences, the 23 named
+downloads, the sermon archive); the accent is the church's own teal; and the
+"Needs attention" section is ordered around the church's risk — giving and
+payment rails first. The composition passes the test the only way it honestly
+can: its distinctiveness is in the *content model and the hue*, not in invented
+chrome. A bespoke frame here would be worse for the two people who use it.
+
+**Named divergence from the previous build for this operator.** The last thing
+shipped was the page-inventory **report** — a static document, a snapshot with
+a date. This build is **live instrumentation**: server-verified on demand, swept
+daily on a schedule, and alerting by email when something breaks. The
+divergence is from document to instrument: same operator, opposite temporal
+model.
+
+**Accent hue and its origin.** `--nbcfc-primary-dim` `#3a6f6f` — the brand's
+accessible teal (5.70:1 as a fill or as text), already in `variables.css`. The
+primary button, the active filter and the redirects' status dot use it. It is
+the product's colour, not a default and not a new invention.
+
+### 26.3 Components and states
+
+| Component | States authored |
+|---|---|
+| Primary button (`Check everything`) | default, hover (`--nbcfc-primary`), active (1px down), disabled/loading (`progress`), focus-visible ring |
+| Ghost button (`Download CSV`, `Copy share link`) | default, hover (border + `--input-hover`), disabled, focus-visible ring, copied (label change) |
+| Ghost link (`Campaign ledger`) | default, hover, focus-visible ring |
+| Filter chip | default, hover, active (`aria-pressed=true`, filled), focus-visible ring |
+| Status light | ok / redirect / protected / broken — **colour + word**, never colour alone |
+| Result row | default, hover tint, problem tint (`--nbcfc-danger-tint`) |
+| Link cell | default, hover, focus-visible ring |
+| Summary stat | neutral / good / bad / warn |
+
+`<table>` with `<thead>` and `<th scope="col">` per group; a `<caption>`
+equivalent via the group `<h2>`. Status is announced by word. The summary
+carries `aria-live="polite"`; errors are a `role="alert"`.
+
+### 26.4 Security (G4 surface — money, auth and a public token)
+
+- **No SSRF.** The fetcher reads only `manifest.ts` plus the site's own curated
+  sermon ids. No request value ever becomes a fetch target.
+- **Auth.** `/api/status` requires either the admin session cookie (the same one
+  every `/api/admin/*` route trusts) or the read-only view token. `?fresh=1` is
+  honoured for admins only, so a shared link cannot force a sweep.
+- **The share token** (`STATUS_VIEW_TOKEN`) must be ≥16 chars; below that the
+  read-only page is disabled. Compared in constant time (`token.ts`). A wrong or
+  missing token yields a plain 404, so the route does not advertise itself.
+- **Rate limit.** `/api/status` is capped per IP (`rateLimit.perStatusIP`,
+  60/min).
+- **Cron.** `/api/cron/status-check` refuses to run with no `CRON_SECRET`;
+  Vercel sends `Authorization: Bearer $CRON_SECRET` for scheduled runs.
+- **Response shape.** Only the fields the table renders. No env, no internals.
+
+### 26.5 Performance and accessibility
+
+- Route JS: `/admin/status` and `/status` are 107 kB first load — inside the
+  church 120 kB ceiling and the G3 170 kB ceiling. The console imports no server
+  code into the client; types live in `types.ts`.
+- Both pages are `force-dynamic`; the first paint is the shell, and the sweep
+  runs in the background, so neither page blocks on 140 network calls.
+- Colour-blind and grayscale safe (word + dot). Tables are keyboard navigable.
+  Focus is designed on every control. Dark and light are both authored from
+  tokens.
+
+### 26.6 Environment variables
+
+| Name | Purpose | Required |
+|---|---|---|
+| `STATUS_VIEW_TOKEN` | read-only share token (≥16 chars) | for the shared link |
+| `STATUS_SITE_URL` | which host to check (default `https://www.nbcfc.co.za`) | optional |
+| `STATUS_ALERT_EMAIL` | breakage alert recipient (falls back to `OFFICE_EMAIL`, then the first admin) | for alerts |
+| `CRON_SECRET` | authorises the daily sweep | for the cron |
+
+### 26.7 Verification log — measured
+
+Local production build (`next start` on :3100, `STATUS_SITE_URL=http://localhost:3100`).
+Rows not run are stated as not run.
+
+| Check | Result |
+|---|---|
+| `tsc --noEmit` | 0 errors |
+| `next lint` | 0 errors (pre-existing warnings only) |
+| Production build | exit 0, compiled |
+| Route JS, first load | `/admin/status` 107 kB · `/status` 107 kB · `/api/status` 103 kB · cron 103 kB — church ceiling 120 kB met |
+| `GET /api/status` no auth | 401 |
+| `GET /api/status?key=<wrong>` | 401 |
+| `GET /api/status?key=<valid>` | 200, full sweep |
+| `GET /status?key=<valid>` | 200 |
+| `GET /status?key=<wrong>` | 404 |
+| `GET /admin/status` unauthenticated | redirects to `/admin/login` (clean browser context) |
+| `GET /api/cron/status-check` no secret | 401 |
+| `GET /api/cron/status-check?secret=<valid>` | 200, `{checked:160, broken:7}` |
+| Sweep | **160 links in 8.8 s** → 131 OK · 13 redirects · 9 protected · 7 broken/error |
+| axe (critical+serious) | **0** across 32 states (view + admin × dark/light × 375 + 1280) |
+| Console errors | 0 across all 32 states |
+| Horizontal overflow | 0 px across all 32 states |
+| Keyboard | Tab reaches *Check everything* and *Download CSV* with a visible focus ring; Enter refetches |
+| Landmarks | exactly one `<main>` (a nested `<main>` was found and fixed during this pass) |
+| LCP (throttled 4G) | 848 ms (budget 2500 ms) |
+| CLS (throttled 4G) | 0.0934 (budget 0.1) |
+| Screenshots | `status-{view,admin}-{dark,light}-{375,1280}.png`, built-in-browser-confirmed DOM (1 × `<h1>`, 1 × summary) |
+| **Real defects surfaced** | `/Beyond-survey` 404 **and** `/SeriesDiscussionsSurvey → /Beyond-survey`; ChurchCenter *find-a-group* 404 (verified in the real browser); ChurchCenter registrations **3546991 / 3657305 / 3742192** 404 (browser-verified; sibling 3397077 is 200); Streamworks live-player host `assetcdn.streamworks.co.za` **has no public DNS record** |
+| Not run | Tell Score — `ai-design-tells` is not installed, so no numeric score exists; the structural scan is clean (no ordinals, no accent bar, no pure black/white literal, radius spread present, craft credits 4/4). Lighthouse not run — axe + LCP/CLS stand in. Screen readers not run. |
+
+The seven breakages are reported, not silently fixed: the ChurchCenter ids and
+the Streamworks host are content/provider issues for the owner, not code the
+console can repair.
+
+### 26.8 Open owner decisions
+
+1. Confirm the alert recipient address (defaults to the office inbox).
+2. Generate and set `STATUS_VIEW_TOKEN` (and `CRON_SECRET`) in Vercel to arm
+   the shared link and the daily sweep.
+3. Decide whether the check target should be the production alias only (current
+   default) or also the latest preview deployment.
+
+---
+
 ## Current root-contract validator — whole-site and `/about/pastors` G1
 
 **Scope and evidence.** This is the current root-document verdict, superseding

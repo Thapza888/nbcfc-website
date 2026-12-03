@@ -42,4 +42,10 @@ export const rateLimit = {
   perIPHard(ip: string): boolean {
     return check(`ip-hard:${ip}`, 60 * 60 * 1000, 60);
   },
+  // The health console. One request per "Check everything" press, but a shared
+  // read-only link can be opened by several people at once, so the ceiling is
+  // generous while still bounding an abused link.
+  perStatusIP(ip: string): boolean {
+    return check(`status:${ip}`, 60 * 1000, 60);
+  },
 };
