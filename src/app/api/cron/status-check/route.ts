@@ -12,7 +12,7 @@
 import { NextResponse } from 'next/server';
 import { runChecks, type CheckResult } from '../../../../lib/status/check';
 import { adminEmails } from '../../../../lib/pledge/adminAuth';
-import { viewToken, isViewConfigured } from '../../../../lib/status/token';
+import { viewToken, isViewConfigured, constantTimeEqual } from '../../../../lib/status/token';
 import { sendEmail } from '../../../../lib/sendEmail';
 
 export const dynamic = 'force-dynamic';
@@ -21,13 +21,19 @@ export const maxDuration = 60;
 
 function isAuthorized(req: Request): boolean {
   const secret = (process.env.CRON_SECRET || '').trim();
-  if (!secret) return false;
+  // Refuse rather than run on an unset or trivially short secret.
+  if (secret.length < 16) return false;
 
+  // Vercel's scheduler sends `Authorization: Bearer $CRON_SECRET`. A secret in
+  // the query string is deliberately NOT accepted: query strings land in
+  // access logs and browser history. Compare in constant time.
   const auth = req.headers.get('authorization') || '';
   const bearer = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
   const custom = req.headers.get('x-cron-secret') || '';
-  const query = new URL(req.url).searchParams.get('secret') || '';
-  return bearer === secret || custom === secret || query === secret;
+  return (
+    (bearer.length > 0 && constantTimeEqual(bearer, secret)) ||
+    (custom.length > 0 && constantTimeEqual(custom, secret))
+  );
 }
 
 function alertRecipient(): string | null {

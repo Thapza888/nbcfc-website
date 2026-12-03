@@ -20,20 +20,106 @@
 import { MANIFEST, type ManifestEntry, type ManifestGroup } from './manifest';
 import { getCuratedSermons } from '../sermon-catalogue';
 import type { CheckOutcome, CheckResult, StatusGroupInfo, StatusPayload, StatusSummary } from './types';
+import { isIP } from 'node:net';
+import { lookup } from 'node:dns/promises';
 
 export type { CheckOutcome, CheckResult, StatusGroupInfo, StatusPayload, StatusSummary } from './types';
 
 const USER_AGENT =
   'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36';
 
-const TIMEOUT_MS = 12000;
+const TIMEOUT_MS = 10000;
 const MAX_HOPS = 6;
-const CONCURRENCY = 8;
+const CONCURRENCY = 10;
 const SLOW_MS = 3500;
 const CACHE_TTL_MS = 90_000;
 const SERMON_DETAIL_LIMIT = 25;
+// A hard ceiling on how long one sweep may run, so a wall of hanging hosts can
+// never run the serverless function past its maxDuration. The real sweep takes
+// ~9 s; this is the safety net.
+const DEADLINE_MS = 45_000;
 
 const FALLBACK_ORIGIN = 'https://www.nbcfc.co.za';
+
+// ── SSRF guard ───────────────────────────────────────────────────────────────
+// The initial URL comes from the fixed manifest and is trusted. A redirect
+// `Location` is not: a third-party host could answer with a 3xx pointing at
+// 127.0.0.1, the cloud metadata endpoint, or an RFC-1918 address. Every hop is
+// therefore re-validated before it is fetched: scheme must be http(s), the
+// host must not be a literal private/loopback address or a known metadata
+// name, and — for redirect targets — the hostname must not RESOLVE to a private
+// address. Anything else is refused and reported, never fetched.
+
+const BLOCKED_HOSTS = new Set([
+  'localhost',
+  'metadata',
+  'metadata.google.internal',
+  '100.100.100.200',
+  '169.254.169.254',
+]);
+
+function isPrivateAddress(ip: string): boolean {
+  const kind = isIP(ip);
+  if (kind === 4) {
+    const p = ip.split('.').map(Number);
+    if (p.length !== 4 || p.some((n) => !Number.isInteger(n) || n < 0 || n > 255)) return true;
+    if (p[0] === 0 || p[0] === 10 || p[0] === 127) return true;
+    if (p[0] === 169 && p[1] === 254) return true; // link-local incl. metadata
+    if (p[0] === 172 && p[1] >= 16 && p[1] <= 31) return true;
+    if (p[0] === 192 && p[1] === 168) return true;
+    if (p[0] === 100 && p[1] >= 64 && p[1] <= 127) return true; // CGNAT
+    return false;
+  }
+  if (kind === 6) {
+    const a = ip.toLowerCase();
+    if (a === '::1' || a === '::') return true;
+    if (a.startsWith('fe80') || a.startsWith('fc') || a.startsWith('fd')) return true;
+    if (a.startsWith('::ffff:')) return isPrivateAddress(a.slice(7));
+    return false;
+  }
+  // Not an IP at all — treat as unsafe.
+  return true;
+}
+
+function hostIsForbidden(hostname: string): boolean {
+  const h = hostname.toLowerCase().replace(/\.$/, '');
+  if (BLOCKED_HOSTS.has(h)) return true;
+  if (h.endsWith('.localhost') || h.endsWith('.local') || h.endsWith('.internal')) return true;
+  if (isIP(h)) return isPrivateAddress(h);
+  return false;
+}
+
+async function hostResolvesPrivate(hostname: string): Promise<boolean> {
+  if (isIP(hostname)) return isPrivateAddress(hostname);
+  try {
+    const addrs = await lookup(hostname, { all: true });
+    return addrs.some((a) => isPrivateAddress(a.address));
+  } catch {
+    return true; // cannot resolve → the fetch would fail anyway; refuse on redirects
+  }
+}
+
+/** Returns a safe absolute URL, or null if the hop must not be fetched. */
+async function assertSafeUrl(raw: string, isRedirect: boolean, trustedHost: string | null): Promise<string | null> {
+  let u: URL;
+  try {
+    u = new URL(raw);
+  } catch {
+    return null;
+  }
+  if (u.protocol !== 'https:' && u.protocol !== 'http:') return null;
+  // The operator-set site origin is trusted (it comes from env, which no
+  // visitor can influence), so it is exempt from the private-address rules.
+  // This is what lets a local `STATUS_SITE_URL=http://localhost:3100` work and
+  // what makes same-origin redirects (`/x → /y`) pass. Third-party redirect
+  // targets are NOT exempt and are guarded below.
+  if (trustedHost && u.hostname.toLowerCase() === trustedHost) return u.toString();
+  if (hostIsForbidden(u.hostname)) return null;
+  // Resolving costs a DNS call; only redirect targets need it (initial hosts
+  // are trusted manifest values), which keeps the common path fast.
+  if (isRedirect && (await hostResolvesPrivate(u.hostname))) return null;
+  return u.toString();
+}
 
 /** Normalise whatever host we were given into a bare origin. */
 export function resolveOrigin(preferred?: string | null): string {
@@ -77,11 +163,14 @@ function classify(entry: Pick<ManifestEntry, 'kind' | 'expect'>, status: number 
   return 'broken';
 }
 
-type Probe = { status: number | null; chain: string[]; finalUrl: string };
+type Probe = { status: number | null; chain: string[]; finalUrl: string; blocked?: boolean };
 
-async function probe(url: string, kind: ManifestEntry['kind']): Promise<Probe> {
+async function probe(url: string, kind: ManifestEntry['kind'], trustedHost: string | null): Promise<Probe> {
   const chain: string[] = [];
   let current = url;
+
+  const firstSafe = await assertSafeUrl(url, false, trustedHost);
+  if (!firstSafe) return { status: null, chain, finalUrl: url, blocked: true };
 
   for (let hop = 0; hop < MAX_HOPS; hop += 1) {
     const controller = new AbortController();
@@ -115,8 +204,10 @@ async function probe(url: string, kind: ManifestEntry['kind']): Promise<Probe> {
         return { status: res.status, chain, finalUrl: current };
       }
       if (chain.includes(next)) return { status: res.status, chain, finalUrl: current };
+      const safe = await assertSafeUrl(next, true, trustedHost);
+      if (!safe) return { status: res.status, chain, finalUrl: current, blocked: true };
       chain.push(next);
-      current = next;
+      current = safe;
       continue;
     }
 
@@ -128,7 +219,9 @@ async function probe(url: string, kind: ManifestEntry['kind']): Promise<Probe> {
 
 async function checkOne(
   entry: ManifestEntry & { group: string; groupLabel: string },
-  origin: string
+  origin: string,
+  trustedHost: string | null,
+  deadline: number
 ): Promise<CheckResult> {
   const url = absoluteUrl(entry, origin);
   const bare: Omit<CheckResult, 'outcome' | 'ok' | 'status' | 'chain' | 'finalUrl' | 'ms'> = {
@@ -145,10 +238,26 @@ async function checkOne(
     return { ...bare, status: null, outcome: 'error', ok: false, chain: [], finalUrl: '', ms: 0, note: 'No URL configured.' };
   }
 
+  if (Date.now() > deadline) {
+    return { ...bare, status: null, outcome: 'error', ok: false, chain: [], finalUrl: url, ms: 0, note: 'Not checked — the sweep reached its time budget.' };
+  }
+
   const started = Date.now();
   try {
-    const { status, chain, finalUrl } = await probe(url, entry.kind);
+    const { status, chain, finalUrl, blocked } = await probe(url, entry.kind, trustedHost);
     const ms = Date.now() - started;
+    if (blocked) {
+      return {
+        ...bare,
+        status,
+        outcome: 'error',
+        ok: false,
+        chain,
+        finalUrl,
+        ms,
+        note: 'Redirect target was not followed — it points at a private, loopback or unsupported address.',
+      };
+    }
     const outcome = classify(entry, status, chain);
     const notes = [entry.note, ms > SLOW_MS ? `slow (${ms}ms)` : ''].filter(Boolean);
     return {
@@ -251,12 +360,20 @@ export async function runChecks(opts: { origin?: string | null; maxAgeMs?: numbe
   if (CACHE && Date.now() - CACHE.at < maxAgeMs) return CACHE.payload;
 
   const origin = resolveOrigin(opts.origin);
+  const trustedHost = (() => {
+    try {
+      return new URL(origin).hostname.toLowerCase();
+    } catch {
+      return null;
+    }
+  })();
   const { groups, flat } = buildEntries();
   const started = Date.now();
+  const deadline = started + DEADLINE_MS;
 
   const results: CheckResult[] = new Array(flat.length);
   await pool(flat, CONCURRENCY, async (entry, index) => {
-    results[index] = await checkOne(entry, origin);
+    results[index] = await checkOne(entry, origin, trustedHost, deadline);
   });
 
   const payload: StatusPayload = {

@@ -6433,7 +6433,11 @@ carries `aria-live="polite"`; errors are a `role="alert"`.
 ### 26.4 Security (G4 surface — money, auth and a public token)
 
 - **No SSRF.** The fetcher reads only `manifest.ts` plus the site's own curated
-  sermon ids. No request value ever becomes a fetch target.
+  sermon ids. No request value ever becomes a fetch target. Additionally, every
+  redirect `Location` is re-validated before it is followed: scheme must be
+  http(s), the host must not be loopback/private/link-local/cloud-metadata or a
+  `.local`/`.internal` name, and a redirect target's hostname must not resolve
+  to a private address. A refused hop is reported, never fetched.
 - **Auth.** `/api/status` requires either the admin session cookie (the same one
   every `/api/admin/*` route trusts) or the read-only view token. `?fresh=1` is
   honoured for admins only, so a shared link cannot force a sweep.
@@ -6442,9 +6446,13 @@ carries `aria-live="polite"`; errors are a `role="alert"`.
   missing token yields a plain 404, so the route does not advertise itself.
 - **Rate limit.** `/api/status` is capped per IP (`rateLimit.perStatusIP`,
   60/min).
-- **Cron.** `/api/cron/status-check` refuses to run with no `CRON_SECRET`;
-  Vercel sends `Authorization: Bearer $CRON_SECRET` for scheduled runs.
+- **Cron.** `/api/cron/status-check` refuses to run when `CRON_SECRET` is unset
+  or shorter than 16 chars; the secret is compared in constant time and is
+  accepted only via `Authorization: Bearer` or the `x-cron-secret` header — never
+  in the query string, where it would land in access logs.
 - **Response shape.** Only the fields the table renders. No env, no internals.
+- **Time budget.** A total-run deadline (45 s) bounds the sweep so no wall of
+  hanging hosts can push the function past `maxDuration`.
 
 ### 26.5 Performance and accessibility
 
@@ -6508,6 +6516,32 @@ console can repair.
    the shared link and the daily sweep.
 3. Decide whether the check target should be the production alias only (current
    default) or also the latest preview deployment.
+
+### 26.9 Security pass — G4 (owner: `web-security`)
+
+Independent review of the auth, session, secret and fetcher surfaces, at HEAD
+`a0bfde6`. **Verdict: PASS — 0 critical, 0 high.** Eight threat surfaces argued
+with code evidence: SSRF (no request value reaches `fetch()`), the token route
+(timing-safe, server-side, real 404, bounded), the cron route (refuses without a
+secret), response shape (whitelisted fields only), DoS (fixed list, cached,
+auth-gated), client-bundle secrets (none), email injection (fixed subject,
+escaped body), PII (none — the feature checks links, not people).
+
+- **Medium — redirect-chain SSRF** (fixed in this pass): `probe()` followed a
+  `Location` with no scheme/host/IP check. Now every hop is validated by
+  `assertSafeUrl()` — http(s) only, no loopback/private/link-local/metadata
+  host, and redirect targets must not resolve to a private address. Not
+  request-triggerable (fixed manifest), so exploitation was never reproduced;
+  closed as hardening.
+- **Low — cron secret in query + non-constant-time compare** (fixed): the
+  `?secret=` branch is removed; comparison is constant-time.
+- **Low — `maxDuration` below worst case** (fixed): a 45 s run deadline is now
+  enforced inside the sweep.
+- **Low — per-instance cache/limiter** (accepted): module state is per-instance
+  without Redis; documented, not a defect.
+- **Low — `x-forwarded-for` trust** (accepted): platform-set on Vercel.
+- **Low — pre-existing** `vercel_envs*.json` committed to the repo (not this
+  feature): flagged to the owner separately for `git rm --cached` + rotation.
 
 ---
 

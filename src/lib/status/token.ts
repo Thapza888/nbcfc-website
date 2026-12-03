@@ -24,20 +24,19 @@ export function isViewConfigured(): boolean {
 export function viewTokenMatches(candidate: string | null | undefined): boolean {
   const expected = viewToken();
   if (expected.length < MIN_TOKEN_LENGTH) return false;
+  return constantTimeEqual((candidate || '').trim(), expected);
+}
 
-  const provided = (candidate || '').trim();
-  if (!provided) {
-    // Equal-length compare against a throwaway buffer keeps timing flat even
-    // when nothing was supplied.
-    timingSafeEqual(Buffer.from(expected), Buffer.from(expected));
+/**
+ * Constant-time string comparison for secrets. Unequal lengths are padded to a
+ * flat-time compare so the outcome cannot be read from timing.
+ */
+export function constantTimeEqual(a: string, b: string): boolean {
+  const x = Buffer.from(a);
+  const y = Buffer.from(b);
+  if (x.length !== y.length) {
+    timingSafeEqual(Buffer.alloc(Math.max(x.length, y.length)), Buffer.alloc(Math.max(x.length, y.length)));
     return false;
   }
-
-  const a = Buffer.from(provided);
-  const b = Buffer.from(expected);
-  if (a.length !== b.length) {
-    timingSafeEqual(b, Buffer.alloc(b.length));
-    return false;
-  }
-  return timingSafeEqual(a, b);
+  return timingSafeEqual(x, y);
 }
