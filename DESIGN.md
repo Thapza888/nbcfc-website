@@ -6493,7 +6493,7 @@ Rows not run are stated as not run.
 | `GET /admin/status` unauthenticated | redirects to `/admin/login` (clean browser context) |
 | `GET /api/cron/status-check` no secret | 401 |
 | `GET /api/cron/status-check?secret=<valid>` | 200, `{checked:160, broken:7}` |
-| Sweep | **160 links in 8.8 s** → 131 OK · 13 redirects · 9 protected · 7 broken/error |
+| Sweep | **160 links in ~7–9 s** → 131 OK · 13 redirects · 9 protected · 7 broken/error |
 | axe (critical+serious) | **0** across 32 states (view + admin × dark/light × 375 + 1280) |
 | Console errors | 0 across all 32 states |
 | Horizontal overflow | 0 px across all 32 states |
