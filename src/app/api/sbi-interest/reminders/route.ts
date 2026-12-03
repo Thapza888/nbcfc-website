@@ -1,6 +1,11 @@
 import { NextResponse } from 'next/server';
+import { timingSafeEqual } from 'node:crypto';
 import { prisma } from '../../../../lib/prisma';
 import { sendEmail } from '../../../../lib/sendEmail';
+
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
+export const maxDuration = 60;
 
 const DEFAULT_OPEN_DATE = '2026-10-04T00:00:00+02:00';
 const DEFAULT_APPLICATION_URL = 'https://www.nbcfc.co.za/sbi-form';
@@ -9,20 +14,51 @@ const DEFAULT_BATCH_SIZE = 100;
 // Typed from the generated client — the model is in prisma/schema.prisma.
 const sbiInterestDelegate = prisma.sbiInterest;
 
-function getReminderSecret() {
-    return process.env.SBI_REMINDER_SECRET || process.env.CRON_SECRET || '';
+// Vercel Cron Jobs always invoke the route with a GET, so a GET that answers
+// 405 left this reminder dead in production for months. Both the scheduled GET
+// and a manual POST now run the same handler.
+//
+// The scheduled request carries `Authorization: Bearer $CRON_SECRET`, but the
+// route previously preferred SBI_REMINDER_SECRET when it was set — which it is,
+// to a different value — so the cron failed authorisation even when it did
+// reach the code. The check now accepts EITHER configured secret, compared in
+// constant time.
+
+function constantTimeEqual(a: string, b: string): boolean {
+    const x = Buffer.from(a);
+    const y = Buffer.from(b);
+    if (x.length !== y.length) {
+        timingSafeEqual(Buffer.alloc(Math.max(x.length, y.length)), Buffer.alloc(Math.max(x.length, y.length)));
+        return false;
+    }
+    return timingSafeEqual(x, y);
 }
 
 function isAuthorized(req: Request) {
-    const expected = getReminderSecret();
-    if (!expected) {
+    const candidates = [process.env.CRON_SECRET, process.env.SBI_REMINDER_SECRET]
+        .map((s) => (s || '').trim())
+        .filter(Boolean);
+    if (candidates.length === 0) {
         return false;
     }
 
     const auth = req.headers.get('authorization') || '';
     const bearer = auth.startsWith('Bearer ') ? auth.slice(7).trim() : '';
     const custom = req.headers.get('x-reminder-secret') || req.headers.get('x-cron-secret') || '';
-    return bearer === expected || custom === expected;
+    const provided = [bearer, custom].filter(Boolean);
+    if (provided.length === 0) {
+        return false;
+    }
+
+    // No early return: every candidate is compared so timing cannot reveal
+    // which secret matched (or that none did).
+    let ok = false;
+    for (const p of provided) {
+        for (const c of candidates) {
+            if (constantTimeEqual(p, c)) ok = true;
+        }
+    }
+    return ok;
 }
 
 function getOpenDate() {
@@ -74,7 +110,7 @@ function buildReminderEmail(name: string, applicationUrl: string) {
     return { subject, html, text };
 }
 
-export async function POST(req: Request) {
+async function handle(req: Request) {
     try {
         if (!isAuthorized(req)) {
             return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 });
@@ -165,6 +201,11 @@ export async function POST(req: Request) {
     }
 }
 
-export async function GET() {
-    return NextResponse.json({ success: false, error: 'Method Not Allowed' }, { status: 405 });
+// GET is what Vercel Cron calls; POST stays for manual/replay runs. Same work.
+export async function GET(req: Request) {
+    return handle(req);
+}
+
+export async function POST(req: Request) {
+    return handle(req);
 }
