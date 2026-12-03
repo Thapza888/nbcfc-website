@@ -1,8 +1,8 @@
 // GET /api/cron/status-check — the daily sweep.
 //
 // Runs the full check and, only when something is broken, sends one email to
-// the office. Silence means healthy: no all-clear mail on a good day, so the
-// inbox stays meaningful.
+// the owner (thapelo@nbcfc.org.za). Silence means healthy: no all-clear mail on
+// a good day, so the inbox stays meaningful.
 //
 // Authorised like the other cron in this project: Vercel sends
 // `Authorization: Bearer $CRON_SECRET` automatically when CRON_SECRET is set.
@@ -11,7 +11,6 @@
 
 import { NextResponse } from 'next/server';
 import { runChecks, type CheckResult } from '../../../../lib/status/check';
-import { adminEmails } from '../../../../lib/pledge/adminAuth';
 import { viewToken, isViewConfigured, constantTimeEqual } from '../../../../lib/status/token';
 import { sendEmail } from '../../../../lib/sendEmail';
 
@@ -36,13 +35,14 @@ function isAuthorized(req: Request): boolean {
   );
 }
 
-function alertRecipient(): string | null {
-  const explicit = process.env.STATUS_ALERT_EMAIL?.trim();
-  if (explicit) return explicit;
-  const office = process.env.OFFICE_EMAIL?.trim();
-  if (office) return office;
-  const first = [...adminEmails()][0];
-  return first || null;
+// Every website-health notification goes to one inbox. The owner asked for all
+// of them at thapelo@nbcfc.org.za, so that is the default; STATUS_ALERT_EMAIL
+// can change it later without a code edit, but the owner's address is what
+// ships.
+const DEFAULT_ALERT_EMAIL = 'thapelo@nbcfc.org.za';
+
+function alertRecipient(): string {
+  return (process.env.STATUS_ALERT_EMAIL || '').trim() || DEFAULT_ALERT_EMAIL;
 }
 
 function row(r: CheckResult): string {
@@ -116,15 +116,11 @@ export async function GET(req: Request) {
     let emailed = false;
     if (broken.length > 0) {
       const to = alertRecipient();
-      if (to) {
-        try {
-          await sendEmail({ to, ...buildEmail(broken, payload.origin, payload.generatedAt) });
-          emailed = true;
-        } catch (error) {
-          console.error('[status-cron] alert email failed:', error);
-        }
-      } else {
-        console.warn('[status-cron] broken links found but no alert recipient is configured.');
+      try {
+        await sendEmail({ to, ...buildEmail(broken, payload.origin, payload.generatedAt) });
+        emailed = true;
+      } catch (error) {
+        console.error('[status-cron] alert email failed:', error);
       }
     }
 

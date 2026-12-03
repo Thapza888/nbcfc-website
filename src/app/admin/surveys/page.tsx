@@ -66,6 +66,9 @@ export default async function SurveysAdmin() {
             <Link className={styles.link} href="/admin/pledge">
               Campaign ledger
             </Link>
+            <Link className={styles.link} href="/admin/status">
+              Website health
+            </Link>
           </div>
         </header>
 

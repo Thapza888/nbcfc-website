@@ -6471,7 +6471,7 @@ carries `aria-live="polite"`; errors are a `role="alert"`.
 |---|---|---|
 | `STATUS_VIEW_TOKEN` | read-only share token (≥16 chars) | for the shared link |
 | `STATUS_SITE_URL` | which host to check (default `https://www.nbcfc.co.za`) | optional |
-| `STATUS_ALERT_EMAIL` | breakage alert recipient (falls back to `OFFICE_EMAIL`, then the first admin) | for alerts |
+| `STATUS_ALERT_EMAIL` | breakage alert recipient — defaults to `thapelo@nbcfc.org.za` | optional; only set to change the recipient |
 | `CRON_SECRET` | authorises the daily sweep | for the cron |
 
 ### 26.7 Verification log — measured

@@ -195,6 +195,7 @@ export default function AdminPanel({ adminEmail }: Props) {
         <div className={styles.headRight}>
           <span className={styles.signedInAs}>Signed in as <strong>{adminEmail}</strong></span>
           <a className={styles.adminLink} href="/admin/surveys">First Visit Survey</a>
+          <a className={styles.adminLink} href="/admin/status">Website health</a>
           <form action="/api/admin/auth/signout" method="POST" onSubmit={async (e) => { e.preventDefault(); await fetch('/api/admin/auth/signout', { method: 'POST' }); window.location.href = '/admin/login'; }}>
             <button type="submit" className={styles.signOut}>Sign out</button>
           </form>
