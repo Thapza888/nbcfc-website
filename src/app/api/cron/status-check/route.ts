@@ -6,7 +6,8 @@
 //
 // Authorised like the other cron in this project: Vercel sends
 // `Authorization: Bearer $CRON_SECRET` automatically when CRON_SECRET is set.
-// A `?secret=` query or `x-cron-secret` header is accepted for manual runs.
+// An `x-cron-secret` header is also accepted for manual runs. A secret in the
+// query string is deliberately refused — it would land in access logs.
 // With no CRON_SECRET configured the route refuses to run at all.
 
 import { NextResponse } from 'next/server';
