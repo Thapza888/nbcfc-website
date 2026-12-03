@@ -769,13 +769,13 @@ const staticEvents = [
     image: '/operation-giving-hope-2026-4x3.jpg',
   },
   {
-    // No flyer exists for Growth Track, so the card art is a designed
-    // typographic panel built from the house palette (Montserrat 800, brand
-    // teal rail, black field) — see public/growth-track-step-*-2026-4x3.jpg.
-    // Dates and step labels come from the December key dates Thapza supplied.
-    // The descriptions state only what is known: what Growth Track is for and
-    // when the step runs. They deliberately avoid naming what happens in each
-    // step, because that has not been confirmed for December.
+    // Step 1 now has real flyer art (the 6 Dec poster Thapza supplied). The
+    // poster is 4:5, so the card file is a 4:3 letterbox of the whole design —
+    // the flyer centred on its own blue, nothing cropped — because the card
+    // frames images with `object-fit: cover`. Steps 2-3 and the other steps
+    // still use the designed typographic panel (see public/growth-track-*.jpg)
+    // where no flyer exists. Dates and step labels come from the December key
+    // dates Thapza supplied. The descriptions state only what is known.
     id: 'growth-track-step-1-2026-12-06',
     name: 'Growth Track — Step 1',
     slug: 'growth-track-step-1-2026-12-06',
@@ -792,7 +792,7 @@ const staticEvents = [
     description:
       'Growth Track is where you get connected at NBCFC. Step 1 runs on Sunday 6 December 2026.',
     alt: 'Growth Track Step 1 — Sunday 6 December 2026 at NBCFC',
-    image: '/growth-track-step-1-2026-4x3.jpg',
+    image: '/growth-track-step-1-06-dec-2026-4x3.jpg',
   },
   {
     // Steps 2 and 3 run as one session in December, which is why they share a
