@@ -380,7 +380,7 @@ brand type.
 
 - **Display / H1 / H2**: Montserrat via `src/app/lib/fonts.ts` (`--font-montserrat`). Variable; configured weights 300–900. The shared global heading rule in `src/styles/global.css:47–50` also selects Montserrat at weight 700.
 - **Two faces, and two sanctioned thirds.** Montserrat and Poppins are the brand pair and the only families in `fonts.ts`. No page may introduce a third family of its own. There are exactly two exceptions, both owner-directed and both scoped to one route: `/supernatural-bible-institute` uses Soccer League College as its primary face (its own `@font-face` in `pages/SBI/SBI.css`) with Poppins as its secondary, and `/kids` uses Lego Thick as its display face (its own `@font-face` in `pages/Kids/Kids.css`) with Montserrat and Poppins around it. Away from those two pages, a font declaration is `var(--font-display)` or `var(--font-body)` — never a named third family.
-- **Figures** — the `Pledged` and `Received` amounts — stay on `--font-display` (Montserrat) with tabular numerals at every size. Two faces do the section's work: the host page's face for the heading, the design system's face for the data. A third is not added.
+- **Figures** — the `Received` amount — stays on `--font-display` (Montserrat) with tabular numerals at every size. Two faces do the section's work: the host page's face for the heading, the design system's face for the data. A third is not added.
 - **Body / labels / inputs**: Poppins (`--font-poppins`). Configured weights 300–900; `body` uses Poppins in `src/app/layout.tsx` and `global.css`.
 - **Numbers in barometers**: Montserrat with `font-feature-settings: 'tnum' 1`. Tabular numerals so the 0 doesn't shift while the figure animates.
 - **Stack strings** (CSS variable ready):
@@ -522,24 +522,23 @@ aligned columns, so the shorter bar is legibly shorter than the longer one.
 
 Anatomy, top to bottom:
 
-1. **Figures band** — a two-up readout, equal weight, no redundancy with the
-   rails below. Left cell: `PLEDGED` meta label → amount (`--font-display`,
-   `clamp(1.875rem, 4.5vw, 2.75rem)`, `800`, tabular) → `3.4% of goal`. Right
-   cell: `RECEIVED` meta label → amount (`clamp(1.5rem, 3.4vw, 2rem)`, `800`,
-   tabular) → `0.6% of goal`. `1px` `--border-color` divider between cells on
-   desktop; row border on stacked mobile. Pledged is the larger figure because
-   it is the campaign's headline measure and the one that moves on its own.
-2. **Scale band** — two rows, `[label 8ch] [rail 1fr]`, both rails the **same
-   width** by construction (shared grid), so equal goal-eighths land on equal
-   pixels. Row 1 `Pledged` → `--nbcfc-primary`. Row 2 `Received` →
-   `--nbcfc-secondary-dim`. Rails are `aria-hidden` decoration; every figure the
-   rails encode is already in band 1 as text.
-3. **Foot band** — `12 pledges` · `Received last updated 2 November 2026`, in
-   `caption`/`--text-meta`. Never the operator's name (§7 Don't #5).
+1. **Figures band** — one readout. `RECEIVED` meta label → amount
+   (`--font-display`, `clamp(1.875rem, 4.5vw, 2.75rem)`, `800`, tabular) →
+   `17.8% of goal`. Received is the campaign's measure now: the console reports
+   money finance has confirmed, against the goal. (A second `PLEDGED` figure sat
+   to its right until 5 Dec 2026, when the owner removed it — see §14.11.)
+2. **Scale band** — one row, `[label 8ch] [rail 1fr]`. `Received` →
+   `--nbcfc-secondary-dim`. The rail is `aria-hidden` decoration; the figure it
+   encodes is already in band 1 as text. The rail *is* the goal line — a fill
+   never leaves its track.
+3. **Foot band** — `Received last updated 2 November 2026`, in
+   `caption`/`--text-meta`. Never the operator's name (§7 Don't #5). A
+   `$n pledges made` count sat to its left until 5 Dec 2026, removed with the
+   pledged figure.
 
 | State | Tokens | Behaviour | ARIA | Test |
 |---|---|---|---|---|
-| default | card `--bg-secondary` + `1px --border-color` + `16px` radius; rails `--bg-tertiary`; fills as above | fill width = `clamp(0, sum/goal, 1)` — capped at the end of the rail, because the rail *is* the goal line | wrapper `role="status"`, `aria-label` carries both labelled figures; fills `aria-hidden="true"` | axe: aria-allowed-attr |
+| default | card `--bg-secondary` + `1px --border-color` + `16px` radius; rail `--bg-tertiary`; fill as above | fill width = `clamp(0, received/goal, 1)` — capped at the end of the rail, because the rail *is* the goal line | wrapper `role="status"`, `aria-label` names the received figure and the goal; fill `aria-hidden="true"` | axe: aria-allowed-attr |
 | loading | rails render at 0 | no shimmer; section carries `aria-busy` | `aria-busy="true"` on section | query `[aria-busy]` during fetch |
 | over-target | rail fill still caps at 100%; the percentage text turns `--nbcfc-warning-text` and reads `112% — over target` | the overshoot is stated in words, never drawn as a bar leaving its track | — | axe: text contrast; label contains "over target" |
 | reduced-motion | fill animates 0 → final over `0ms` | instant, at both CSS and JS layer | `prefers-reduced-motion` honoured | `matchMedia('(prefers-reduced-motion: reduce)')` |
@@ -1453,7 +1452,7 @@ Focus ring:    --nbcfc-primary 2px / 3px offset; ≥3:1 on base + tile in both m
 ### Three worked prompts (for an agent that must reproduce one feature from this spec alone)
 
 **Prompt 1 — Build the pledge console on `/new-building-project`.**
-"Render one console card inside `#pledge` on `/new-building-project`, on the host page's rhythm: section padding `6rem 1.5rem` (`4rem 1.25rem` at ≤768), container `max-width: 1100px`, a centred uppercase heading in `var(--font-display)` (Montserrat) at `clamp(2rem, 4vw, 3rem)` weight 700, and a centred 800px intro at `1.125rem` / `line-height: 1.8` in `--text-secondary`. The console is one `--card-bg` card, `16px` radius, `1px solid var(--border-color)`, in three bands: (1) a two-up figures readout — `Pledged` dominant at `clamp(1.875rem, 4.5vw, 2.75rem)` and `Received` one step down at `clamp(1.5rem, 3.4vw, 2rem)`, both weight 800 in `--font-display` with tabular numerals, each captioned `X% of goal`; (2) two rails of **identical width** sharing one `0 → goal` axis and one fixed label column, Pledged filled `--nbcfc-primary` and Received `--nbcfc-secondary-dim`, with an `R0` / `Goal R2 000 000` axis caption beneath; (3) a foot carrying the pledge count and the received last-updated date in `--text-meta`. Fill width is `clamp(0, sum/goal, 1)` — capped at the goal line, never escaping the track; an over-target campaign reads `112% — over target` in `--nbcfc-warning-text`. Rails carry `aria-hidden`; every figure they encode is present as text above them. Read totals from `GET /api/pledge/public` with `Cache-Control: public, max-age=0, s-maxage=15, stale-while-revalidate=30`. Sticky bottom CTA only at ≤480. Honour `prefers-reduced-motion`."
+"Render one console card inside `#pledge` on `/new-building-project`, on the host page's rhythm: section padding `6rem 1.5rem` (`4rem 1.25rem` at ≤768), container `max-width: 1100px`, a centred uppercase heading in `var(--font-display)` (Montserrat) at `clamp(2rem, 4vw, 3rem)` weight 700, and a centred 800px intro at `1.125rem` / `line-height: 1.8` in `--text-secondary`. The console is one `--card-bg` card, `16px` radius, `1px solid var(--border-color)`, in three bands: (1) a single figures readout — `Received` at `clamp(1.875rem, 4.5vw, 2.75rem)`, weight 800 in `--font-display` with tabular numerals, captioned `X% of goal`; (2) one rail on the `0 → goal` axis with a fixed label column, Received filled `--nbcfc-secondary-dim`, with a `Goal R2 000 000` axis caption beneath; (3) a foot carrying the received last-updated date in `--text-meta`. Fill width is `clamp(0, sum/goal, 1)` — capped at the goal line, never escaping the track; an over-target campaign reads `112% — over target` in `--nbcfc-warning-text`. Rails carry `aria-hidden`; every figure they encode is present as text above them. Read totals from `GET /api/pledge/public` with `Cache-Control: public, max-age=0, s-maxage=15, stale-while-revalidate=30`. Sticky bottom CTA only at ≤480. Honour `prefers-reduced-motion`."
 
 **Prompt 2 — Add the Pledge modal trigger + form.**
 "Add a sticky bottom button on mobile (`≤480`) and an inline button in the `#pledge` section on desktop. Both open a modal with `role="dialog" aria-modal="true"` and `aria-labelledby` pointing at the modal heading. Form has: Name, Surname, Email (email-typed, validated), Monthly amount (number, required, > 0), Total amount (number, required, > 0), Consent (required), honeypot (hidden). Submit button is disabled until reCAPTCHA v3 returns score ≥ 0.5. On success, fetch new totals and update the console without page reload. Server-side error → keep focus on the failed field with `aria-invalid` and `aria-describedby`."
@@ -2621,7 +2620,7 @@ already exist elsewhere in this document, not by redesigning anything.
 | 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
 | 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4, all authored. §13.4's two text-shadows are authored strings |
 | 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items |
-| 14 | §8 states collapsing strategy per component | PASS | §8 lists nav→drawer <1024, header CTAs, barometer pair <768, admin table→cards <1024; §13.3 adds the shell's own ladder |
+| 14 | §8 states collapsing strategy per component | PASS | §8 lists nav→drawer <1024, header CTAs, barometer (single readout; no pair to stack), admin table→cards <1024; §13.3 adds the shell's own ladder |
 | 15 | No value readable two ways | **FAIL** | Four instances — see below |
 
 **Check 2 — FAIL. The family surface is the third photographic surface in this
@@ -2773,7 +2772,7 @@ parsed directly; image and font bytes fetched from the origin.
 | 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
 | 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4 all authored strings. §13.4's two text-shadows are authored strings, recorded in §13.4 and declared as a carve-out in the block's own comment |
 | 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items, every Don't naming its consequence |
-| 14 | §8 states collapsing strategy per component | PASS | nav → drawer <1024; header CTAs ≤1180 / ≤640; barometer pair <768; admin table → cards <1024; §13.3 adds the shell's own ladder |
+| 14 | §8 states collapsing strategy per component | PASS | nav → drawer <1024; header CTAs ≤1180 / ≤640; barometer (single readout; no pair to stack); admin table → cards <1024; §13.3 adds the shell's own ladder |
 | 15 | No value readable two ways | **FAIL** | One surviving instance — the `/about` H1 accent. See below |
 
 **Check 2 — PASS. This is the round-1 defect that was actually closed.**
@@ -2959,7 +2958,7 @@ stack; hero palette **15** `--hero-*` tokens, declared once
 | 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
 | 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4 all authored strings; §13.4's two `text-shadow`s are authored strings |
 | 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items |
-| 14 | §8 states collapsing strategy per component | PASS | nav → drawer <1024; header CTAs ≤1180 / ≤640; barometer pair <768; admin table → cards <1024; §13.3 adds the shell's own ladder |
+| 14 | §8 states collapsing strategy per component | PASS | nav → drawer <1024; header CTAs ≤1180 / ≤640; barometer (single readout; no pair to stack); admin table → cards <1024; §13.3 adds the shell's own ladder |
 | 15 | No value readable two ways | **FAIL** | One instance — §13.9.1's `/about` breakdown. See below |
 
 **The round-2 check-15 defect is closed — verified on painted pixels, both themes.**
@@ -3104,7 +3103,7 @@ the five hero roots (`:72–76`). State row sets: §4's four components each car
 | 11 | Z-index ladder named | PASS | §5: base 0 / raise 10 / modal 100 / toast 200 / skip 1000, plus the recorded raw header stack |
 | 12 | Shadow strings authored, not framework defaults | PASS | §6 tiers 0–4 all authored strings; §13.4's two `text-shadow`s authored |
 | 13 | §7 has 8+ Do and 8+ Don't, each Don't with a consequence | PASS | 9 Do + 9 Don't = 18 items |
-| 14 | §8 states collapsing strategy per component | PASS | nav → drawer <1024; header CTAs ≤1180 / ≤640; barometer pair <768; admin table → cards <1024; §13.3 adds the shell's own ladder |
+| 14 | §8 states collapsing strategy per component | PASS | nav → drawer <1024; header CTAs ≤1180 / ≤640; barometer (single readout; no pair to stack); admin table → cards <1024; §13.3 adds the shell's own ladder |
 | 15 | No value readable two ways | **PASS** | The round-3 instance is closed — §13.9.1's `/about` table row and its breakdown now come from one run. See below |
 
 **Check 15 — PASS. The round-3 failure is closed: §13.9.1's `/about` reads from a single
@@ -5456,7 +5455,7 @@ the live site needed removing.
   in the same pass as the cards: it restated section 2's three amounts and its
   total a second time, and its whole job was to show how the total *divides* —
   the one idea this page is arguing against. Section 3 is now the barometer and
-  nothing else: pledged and received on the full R2 500 000, which is what the
+  nothing else: received against the full R2 500 000 target, which is what the
   brief asked for.
 
 ### 14.4 Colour, type, motion — all tokens, no literals outside the photograph
@@ -5870,6 +5869,14 @@ office nothing about who gave, and that is the one failure this row can produce.
 PayFast carries as its `item_name`.
 
 ### 14.11 Pledged, Received, and the pledges the office holds on paper
+
+> **Superseded 5 Dec 2026 (owner instruction).** The barometer now reports
+> **Received only**, against the goal: the `Pledged` figure and the `$n pledges
+> made` count were removed from the console, and the two-up readout became one
+> figure on one rail. `campaign_settings.pledgedBaselineCents` and the `pledges`
+> sum still exist and still feed `GET /api/pledge/public`, but no public surface
+> prints them — the owner kept the mobile bar on `/new-building-project` as it
+> was. The history below is retained, not deleted.
 
 The two figures are not the same kind of number and the page says so: *"Pledged
 is what the church family has promised. Received is what finance has
