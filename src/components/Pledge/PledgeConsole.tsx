@@ -2,18 +2,18 @@
 
 // PledgeConsole — the campaign's single measuring instrument.
 //
-// Why one card and not two progress cards: "pledged" and "received" are a
-// *comparison*. Two independent rails make the reader hold one width in their
-// head while looking at the other. Both rows here share one `0 → goal` axis and
-// one fixed label column, so equal fractions of the goal land on equal pixels
-// and the shorter bar is legibly shorter than the longer one.
+// One figure, one rail: "Received" is what finance has confirmed, measured
+// against the campaign goal. The campaign's other measure, "Pledged", was
+// removed on the owner's instruction (5 Dec 2026) — the page now reports only
+// money actually received, so there is nothing to compare and one rail is the
+// whole instrument.
 //
 // The rail is the goal line. A fill never leaves its track: a campaign past goal
 // says so in words ("112% — over target", in the warning token) rather than
 // drawing a bar that escapes. DESIGN.md §1, §4.
 //
-// Every figure the rails encode is also present as text in the band above, so
-// the rails are decoration and carry `aria-hidden`.
+// The figure the rail encodes is also present as text above it, so the rail is
+// decoration and carries `aria-hidden`.
 
 import React, { useEffect, useRef, useState } from 'react';
 import { formatRand, percentage, percentageLabel } from '../../lib/pledge/format';
@@ -107,15 +107,11 @@ function useDrawnFraction(target: number): number {
 
 export default function PledgeConsole({ totals, busy = false }: Props) {
   const goalLabel = formatRand(totals.goalCents);
-  const pledgedLabel = formatRand(totals.pledgedCents);
   const receivedLabel = formatRand(totals.receivedCents);
 
-  const pledgedPct = percentage(totals.pledgedCents, totals.goalCents);
   const receivedPct = percentage(totals.receivedCents, totals.goalCents);
-  const pledgedCaption = pctCaption(totals.pledgedCents, totals.goalCents);
   const receivedCaption = pctCaption(totals.receivedCents, totals.goalCents);
 
-  const pledgedDrawn = useDrawnFraction(pledgedPct.pct);
   const receivedDrawn = useDrawnFraction(receivedPct.pct);
 
   const width = (fraction: number) => `${Math.max(0, Math.min(1, fraction)) * 100}%`;
@@ -125,22 +121,12 @@ export default function PledgeConsole({ totals, busy = false }: Props) {
       className={styles.console}
       role="status"
       aria-busy={busy}
-      aria-label={
-        `Pledged ${pledgedLabel} of ${goalLabel}, ${pledgedCaption.text}. ` +
-        `Received to date ${receivedLabel}, ${receivedCaption.text}.`
-      }
+      aria-label={`Received to date ${receivedLabel}, ${receivedCaption.text}. Goal ${goalLabel}.`}
     >
       <div className={styles.figures}>
         <div className={styles.cell}>
-          <span className={styles.cellLabel}>Pledged</span>
-          <span className={styles.cellValue}>{pledgedLabel}</span>
-          <span className={`${styles.cellPct}${pledgedCaption.over ? ` ${styles.overTarget}` : ''}`}>
-            {pledgedCaption.text}
-          </span>
-        </div>
-        <div className={styles.cell}>
           <span className={styles.cellLabel}>Received</span>
-          <span className={`${styles.cellValue} ${styles.cellValueSecondary}`}>{receivedLabel}</span>
+          <span className={styles.cellValue}>{receivedLabel}</span>
           <span className={`${styles.cellPct}${receivedCaption.over ? ` ${styles.overTarget}` : ''}`}>
             {receivedCaption.text}
           </span>
@@ -149,38 +135,22 @@ export default function PledgeConsole({ totals, busy = false }: Props) {
 
       <div className={styles.scale}>
         <div className={styles.row}>
-          <span className={styles.rowLabel}>Pledged</span>
-          <div className={styles.rail} aria-hidden="true">
-            <div className={`${styles.fill} ${styles.fillPledged}`} style={{ width: width(pledgedDrawn) }} />
-          </div>
-        </div>
-        <div className={styles.row}>
           <span className={styles.rowLabel}>Received</span>
           <div className={styles.rail} aria-hidden="true">
             <div className={`${styles.fill} ${styles.fillReceived}`} style={{ width: width(receivedDrawn) }} />
           </div>
         </div>
         {/* The goal is the only thing this line has to say. A leading "R0"
-            labels a starting point nobody needs read to them — the rails
-            already begin at the track's left edge, where zero obviously is —
-            and it sat under the label column like a stray figure. Removed on
-            the owner's instruction, 29 Nov 2026. */}
+            labels a starting point nobody needs read to them — the rail already
+            begins at the track's left edge, where zero obviously is — and it sat
+            under the label column like a stray figure. Removed on the owner's
+            instruction, 29 Nov 2026. */}
         <div className={styles.axis} aria-hidden="true">
           <span>Goal {goalLabel}</span>
         </div>
       </div>
 
       <div className={styles.foot}>
-        <span className={styles.meta}>
-          {/* Nothing when no pledge came through the form. Beside a pledged
-              figure the office recorded outside this system, "0 pledges made"
-              reads as a contradiction — the money is real, the count is just
-              not the whole story. The count returns the moment a pledge is
-              entered on the form. */}
-          {totals.pledgeCount > 0
-            ? `${totals.pledgeCount} ${totals.pledgeCount === 1 ? 'pledge' : 'pledges'} made`
-            : '\u00A0'}
-        </span>
         <span className={styles.meta}>
           Received last updated{' '}
           <time dateTime={totals.receivedUpdatedAt ?? undefined}>{fmtDate(totals.receivedUpdatedAt)}</time>

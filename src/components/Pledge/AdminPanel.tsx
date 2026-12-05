@@ -106,9 +106,13 @@ export default function AdminPanel({ adminEmail }: Props) {
     const form = e.currentTarget as HTMLFormElement;
     const fd = new FormData(form);
     const payload = {
-      goalCents: Number(fd.get('goalRands') || 0) * 100,
-      receivedCents: Number(fd.get('receivedRands') || 0) * 100,
-      pledgedBaselineCents: Number(fd.get('pledgedBaselineRands') || 0) * 100,
+      goalCents: Math.round(Number(fd.get('goalRands') || 0) * 100),
+      // Received is the one figure finance reports to the cent, so it is entered
+      // with decimals and rounded to whole cents — `445290.16 * 100` is
+      // 44529016.00000001 in binary floating point, and a plain truncation
+      // would store a cent less than the office typed.
+      receivedCents: Math.round(Number(fd.get('receivedRands') || 0) * 100),
+      pledgedBaselineCents: Math.round(Number(fd.get('pledgedBaselineRands') || 0) * 100),
       pledgeHeading: String(fd.get('pledgeHeading') ?? ''),
       pledgeBody: String(fd.get('pledgeBody') ?? ''),
       pledgeHeroImageUrl: String(fd.get('pledgeHeroImageUrl') ?? ''),
@@ -221,7 +225,8 @@ export default function AdminPanel({ adminEmail }: Props) {
               <input
                 type="number"
                 name="receivedRands"
-                defaultValue={Math.round(settings.receivedCents / 100)}
+                step="0.01"
+                defaultValue={settings.receivedCents / 100}
                 min={0}
               />
             </label>

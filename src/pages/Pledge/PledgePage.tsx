@@ -6,14 +6,13 @@
 //   1. Hero, on the shared inner-page shell (src/styles/page-hero.css)
 //   2. One framed triptych — three photographed panels with a name, an amount
 //      and the church's reason — and the campaign total beneath them
-//   3. The full campaign instrument — pledged and received on one scale
+//   3. The full campaign instrument — received against the goal
 //   4. Giving rails: SnapScan, PayFast, bank transfer, under one reference
 //
 // The campaign is one thing and the page says so: one block of amounts, one
 // barometer, one form, and no question asking the giver to pick a part. The
-// three figures are what the money buys, not three separate appeals. A pledge
-// counts towards the total, so the only figure that moves as pledges arrive is
-// the campaign's own.
+// three figures are what the money buys, not three separate appeals. The
+// barometer reports what finance has confirmed, so it moves as gifts land.
 //
 // Why the form sits inside section 2 rather than on its own: a visitor who has
 // just read what the money builds is the visitor most likely to pledge, and a
@@ -293,8 +292,7 @@ export default function PledgePage({ initial }: Props) {
               The campaign so far
             </h2>
             <p className="pledge-section__intro">
-              Pledged is what the church family has promised. Received is what finance has
-              confirmed. Both are measured against the full target of{' '}
+              Received is what finance has confirmed, measured against the full target of{' '}
               {formatRand(CAMPAIGN_TOTAL_CENTS)}.
             </p>
           </header>

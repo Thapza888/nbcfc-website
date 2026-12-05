@@ -36,12 +36,6 @@
   min-width: 0;
 }
 
-/* Stacked: the second cell gets a rule above it instead of beside it. */
-.cell + .cell {
-  border-top: 1px solid var(--border-color);
-  padding-top: 1rem;
-}
-
 .cellLabel {
   font-family: var(--font-display);
   font-size: 0.6875rem;
@@ -60,12 +54,6 @@
   line-height: 1;
   letter-spacing: -0.02em;
   color: var(--text-primary);
-}
-
-/* Received is the secondary measure, so it is set one step down — a real
-   hierarchy, not two equal numbers competing for the same glance. */
-.cellValueSecondary {
-  font-size: clamp(1.5rem, 3.4vw, 2rem);
 }
 
 .cellPct {
@@ -133,10 +121,6 @@
   border-radius: inherit;
 }
 
-.fillPledged {
-  background: var(--nbcfc-primary);
-}
-
 .fillReceived {
   background: var(--nbcfc-secondary-dim);
 }
@@ -176,23 +160,6 @@
 /* ── Wide ─────────────────────────────────────────────────────────────────── */
 
 @media (min-width: 640px) {
-  .figures {
-    grid-template-columns: 1fr 1fr;
-    gap: 0;
-  }
-
-  /* Beside each other: a vertical rule between the cells, not above one. */
-  .cell + .cell {
-    border-top: none;
-    border-left: 1px solid var(--border-color);
-    padding-top: 0;
-    padding-left: clamp(1.25rem, 3vw, 2rem);
-  }
-
-  .cell:first-child {
-    padding-right: clamp(1.25rem, 3vw, 2rem);
-  }
-
   .scale {
     --label-w: 5.5rem;
   }
