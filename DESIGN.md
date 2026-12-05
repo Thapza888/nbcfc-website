@@ -1451,6 +1451,8 @@ Focus ring:    --nbcfc-primary 2px / 3px offset; ≥3:1 on base + tile in both m
 
 ### Three worked prompts (for an agent that must reproduce one feature from this spec alone)
 
+> Note (5 Dec 2026): the pledge section this prompt describes is currently **hidden** on `/new-building-project` — `PLEDGE_SECTION_VISIBLE = false` in `src/lib/pledge/visibility.ts`. The prompt is kept as the spec for reproducing the section; flip the switch to bring it back. `/pledge` is unaffected and still renders its own console.
+
 **Prompt 1 — Build the pledge console on `/new-building-project`.**
 "Render one console card inside `#pledge` on `/new-building-project`, on the host page's rhythm: section padding `6rem 1.5rem` (`4rem 1.25rem` at ≤768), container `max-width: 1100px`, a centred uppercase heading in `var(--font-display)` (Montserrat) at `clamp(2rem, 4vw, 3rem)` weight 700, and a centred 800px intro at `1.125rem` / `line-height: 1.8` in `--text-secondary`. The console is one `--card-bg` card, `16px` radius, `1px solid var(--border-color)`, in three bands: (1) a single figures readout — `Received` at `clamp(1.875rem, 4.5vw, 2.75rem)`, weight 800 in `--font-display` with tabular numerals, captioned `X% of goal`; (2) one rail on the `0 → goal` axis with a fixed label column, Received filled `--nbcfc-secondary-dim`, with a `Goal R2 000 000` axis caption beneath; (3) a foot carrying the received last-updated date in `--text-meta`. Fill width is `clamp(0, sum/goal, 1)` — capped at the goal line, never escaping the track; an over-target campaign reads `112% — over target` in `--nbcfc-warning-text`. Rails carry `aria-hidden`; every figure they encode is present as text above them. Read totals from `GET /api/pledge/public` with `Cache-Control: public, max-age=0, s-maxage=15, stale-while-revalidate=30`. Sticky bottom CTA only at ≤480. Honour `prefers-reduced-motion`."
 
@@ -5875,8 +5877,11 @@ PayFast carries as its `item_name`.
 > made` count were removed from the console, and the two-up readout became one
 > figure on one rail. `campaign_settings.pledgedBaselineCents` and the `pledges`
 > sum still exist and still feed `GET /api/pledge/public`, but no public surface
-> prints them — the owner kept the mobile bar on `/new-building-project` as it
-> was. The history below is retained, not deleted.
+> prints them. The whole pledge section on `/new-building-project` is now hidden
+> — `PLEDGE_SECTION_VISIBLE = false` (`src/lib/pledge/visibility.ts`, 5 Dec
+> 2026), so that page carries no barometer, no form and no sticky pledge CTA.
+> `/pledge` remains a standalone public page and keeps the Received barometer;
+> it is not gated by that switch. The history below is retained, not deleted.
 
 The two figures are not the same kind of number and the page says so: *"Pledged
 is what the church family has promised. Received is what finance has
