@@ -118,7 +118,6 @@ export const MANIFEST: ManifestGroup[] = [
       { id: 'dl-good-news', label: 'Good News booklet', path: '/Good-news-booklet.pdf', kind: 'file' },
       { id: 'dl-budget', label: 'Monthly budget template (Excel)', path: '/Monthly Budget Template.xlsx', kind: 'file', note: 'The budgeting tool on /resources.' },
       { id: 'dl-soul-winning', label: 'Soul winning script', path: '/Soul winning script.pdf', kind: 'file' },
-      { id: 'dl-wonderful-counsellor', label: 'Wonderful Counsellor — Discussion Guide', path: '/Wonderful Counsellor - Discussion Guide.pdf', kind: 'file' },
       { id: 'dl-el-gibbor', label: 'El Gibbor — Discussion Guide', path: '/El Gibbor - Discussion Guide.pdf', kind: 'file' },
       { id: 'dl-victorious-1', label: 'The Key to a Victorious Life — Part 1', path: '/The Key to a Victorious Life - Part 1.pdf', kind: 'file' },
       { id: 'dl-victorious-2', label: 'The Key to a Victorious Life — Part 2', path: '/The Key to a Victorious Life - Part 2.pdf', kind: 'file' },

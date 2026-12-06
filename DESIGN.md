@@ -5996,9 +5996,14 @@ scripts for nothing visible.
 
 The guide that follows is "He Will Be Called · **El Gibbor**", from the same
 Isaiah 9:6 passage, built from the sermon points of 2 December 2026. It is the
-series' second card on `/resources`, scheduled to unlock at **07:00 SAST on
-Sunday 6 December 2026** — the day of its service, matching the Wonderful
-Counsellor card. Five pages, same teal print system, no new components: the
+**only** discussion-guide card on `/resources`, scheduled to unlock at **07:00
+SAST on Sunday 6 December 2026** — the day of its service. The earlier
+Wonderful Counsellor card, its PDF (`/Wonderful Counsellor - Discussion
+Guide.pdf`) and its thumbnail were removed on the owner's instruction (6
+December 2026) so that only the new guide shows; the old link now 404s. Both
+removed files are in git history, and the print source
+(`tools/discussion-guide/wonderful-counselor.html`) is retained, so the guide
+can be rebuilt if it is ever wanted back. Five pages, same teal print system, no new components: the
 name (El/Gibbor) with "Before Time · Behold the Throne" on page 2, the Man of
 the In Between and the sacred oxymorons of the nativity on page 3, "Because He
 Is El Gibbor" with Philippians 2:9 and "Christ in You" on page 4, and the
