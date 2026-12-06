@@ -462,6 +462,27 @@ export default function Resources() {
 
           <div className="res-cards__grid">
 
+            {/* Discussion Guide — El Gibbor (Isaiah 9:6)
+                Series: He Will Be Called · released Sunday 6 Dec 2026, 7am SAST.
+
+                Second instalment of the series, after Wonderful Counsellor; the
+                name is from the same verse ("Mighty God"). Same scheduled-release
+                pattern: the timestamp is what unlocks the download, so nothing has
+                to be pushed at 7am. */}
+            {(activeFilter === 'All' || activeFilter === 'Sermon Notes') && (
+            <ScheduledCard
+              releaseDate={new Date('2026-12-06T07:00:00+02:00')}
+              pdfPath="/El%20Gibbor%20-%20Discussion%20Guide.pdf"
+              title="El Gibbor"
+              description="Discussion guide, Isaiah 9:6. El Gibbor: the Mighty God, the Mighty Warrior, the Champion who fights for us. The Man of the In Between, who stepped into the middle so that no one would have to stand there alone."
+              downloadLabel="Download discussion guide"
+              thumbnail="/el-gibbor-thumb.jpg"
+              thumbPosition="center"
+              onMouseMove={handleCardMouseMove}
+              onMouseLeave={handleCardMouseLeave}
+            />
+            )}
+
             {/* Discussion Guide — Wonderful Counsellor (Isaiah 9:6)
                 Series: He Will Be Called · released Sunday 29 Nov 2026, 7am SAST.
 

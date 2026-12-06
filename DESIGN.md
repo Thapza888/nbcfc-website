@@ -5992,6 +5992,21 @@ cached copy can serve the old spelling. The build sources keep their old
 `tools/discussion-guide/`, never served, and renaming it would churn the build
 scripts for nothing visible.
 
+### 17.1 The second instalment — **El Gibbor**
+
+The guide that follows is "He Will Be Called · **El Gibbor**", from the same
+Isaiah 9:6 passage, built from the sermon points of 2 December 2026. It is the
+series' second card on `/resources`, scheduled to unlock at **07:00 SAST on
+Sunday 6 December 2026** — the day of its service, matching the Wonderful
+Counsellor card. Five pages, same teal print system, no new components: the
+name (El/Gibbor) with "Before Time · Behold the Throne" on page 2, the Man of
+the In Between and the sacred oxymorons of the nativity on page 3, "Because He
+Is El Gibbor" with Philippians 2:9 and "Christ in You" on page 4, and the
+discussion apparatus on page 5. Every page was measured: headroom 11 / 54 / 55
+/ 58 px against a 956 px body, no page over. The card image keeps the sibling's
+`140px` `.title` — "THE MIGHTY GOD" measures 1272px inside the 1390px
+crop-safe band, so it needed no delta.
+
 ---
 
 ## 18. The 404 — a document, not an apology
