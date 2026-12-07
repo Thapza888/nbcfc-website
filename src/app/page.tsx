@@ -1,8 +1,40 @@
 // Programmer by Thapza
 import React from 'react';
+import { Metadata } from 'next';
 import Home from '../pages/Home/Home';
 import VisionPopup from '../components/Pledge/VisionPopup';
 import { events } from '../data/events';
+
+const HOME_TITLE = 'New Beginnings Christian Family Church | Boksburg';
+const HOME_DESCRIPTION =
+  'A life-giving church in Boksburg, South Africa. Join us Sundays at 8:30 AM, 10:30 AM and 5:00 PM for worship, teaching and community — or watch online.';
+
+export const metadata: Metadata = {
+  title: HOME_TITLE,
+  description: HOME_DESCRIPTION,
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'website',
+    siteName: 'New Beginnings Christian Family Church',
+    locale: 'en_ZA',
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: [
+      {
+        url: '/og-default.jpg',
+        width: 1200,
+        height: 630,
+        alt: 'New Beginnings Christian Family Church, Boksburg',
+      },
+    ],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: HOME_TITLE,
+    description: HOME_DESCRIPTION,
+    images: ['/og-default.jpg'],
+  },
+};
 
 // The next three events are chosen here, on the server. The homepage never
 // ships src/data/events.js (49 KB) to the browser — only these three trimmed

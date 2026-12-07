@@ -166,7 +166,7 @@ export const MANIFEST: ManifestGroup[] = [
       { id: 'form-cc-693056', label: 'ChurchCenter form 693056', url: 'https://nbcfc.churchcenter.com/people/forms/693056', kind: 'external' },
       { id: 'form-cc-786174', label: 'ChurchCenter form 786174', url: 'https://nbcfc.churchcenter.com/people/forms/786174', kind: 'external' },
       { id: 'form-cc-883713', label: 'ChurchCenter form 883713', url: 'https://nbcfc.churchcenter.com/people/forms/883713', kind: 'external' },
-      { id: 'form-cc-groups', label: 'ChurchCenter — find a group', url: 'https://nbcfc.churchcenter.com/groups/unique?enrollment=open_signup%2Crequest_to_join&filter=enrollment', kind: 'external', note: 'Currently 404 on ChurchCenter.' },
+      { id: 'form-cc-groups', label: 'ChurchCenter — find a group', url: 'https://nbcfc.churchcenter.com/groups', kind: 'external', note: 'Deep group links 404 on ChurchCenter; the group finder root answers 200.' },
       { id: 'form-reg-3397077', label: 'ChurchCenter registration 3397077', url: 'https://nbcfc.churchcenter.com/registrations/events/3397077', kind: 'external' },
       { id: 'form-reg-3397083', label: 'ChurchCenter registration 3397083', url: 'https://nbcfc.churchcenter.com/registrations/events/3397083', kind: 'external' },
       { id: 'form-reg-3397085', label: 'ChurchCenter registration 3397085', url: 'https://nbcfc.churchcenter.com/registrations/events/3397085', kind: 'external' },

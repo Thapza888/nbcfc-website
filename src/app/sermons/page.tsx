@@ -15,12 +15,12 @@ const ogImage = newestVideoId
   : undefined;
 
 export const metadata: Metadata = {
-  title: 'Sermons • NBCFC',
+  title: 'Sermons & Messages | New Beginnings Christian Family Church',
   description: 'Experience EPIC teaching and powerful messages that will transform your life.',
   alternates: { canonical: `${SITE_URL}/sermons` },
   openGraph: {
     type: 'video.other',
-    title: 'Sermons • NBCFC',
+    title: 'Sermons & Messages | New Beginnings Christian Family Church',
     description:
       'Experience EPIC teaching and powerful messages that will transform your life.',
     url: `${SITE_URL}/sermons`,
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: ogImage
     ? {
         card: 'summary_large_image',
-        title: 'Sermons • NBCFC',
+        title: 'Sermons & Messages | New Beginnings Christian Family Church',
         description:
           'Experience EPIC teaching and powerful messages that will transform your life.',
         images: [ogImage],

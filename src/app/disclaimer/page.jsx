@@ -48,7 +48,7 @@ export default function DisclaimerPage() {
                         If you have any questions or concerns about this disclaimer or the content on our website, please contact us at{' '}
                         <a
                             href="mailto:info@nbcfc.org.za"
-                            className="text-nbcfc-primary underline transition-colors duration-200 hover:text-nbcfc-secondary"
+                            className="legal-link"
                         >
                             info@nbcfc.org.za
                         </a>.

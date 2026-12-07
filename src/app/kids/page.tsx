@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 import KidsPage from './KidsPage';
 
 export const metadata: Metadata = {
-    title: 'NBCFC Kids • NBCFC',
+    title: 'NBCFC Kids | New Beginnings Christian Family Church',
     description:
         'Discover NBCFC Kids – a safe, Lego-inspired environment where children encounter God, make friends, and build faith one brick at a time.',
 };

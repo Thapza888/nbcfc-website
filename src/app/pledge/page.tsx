@@ -4,7 +4,7 @@ import PledgePage from '../../pages/Pledge/PledgePage';
 import { getPublicTotals } from '../../lib/pledge/totals';
 
 export const metadata: Metadata = {
-  title: 'Pledge • NBCFC',
+  title: 'Pledge | New Beginnings Christian Family Church',
   description:
     'Pledge towards the new NBCFC campus. Three projects, one target — East Rand Campus Church, Coffee Shop and the Guest Experience Center.',
 };

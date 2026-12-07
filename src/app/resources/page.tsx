@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 import Resources from '../../pages/Resources/Resources';
 
 export const metadata: Metadata = {
-    title: 'Resources | NBCFC',
+    title: 'Resources | New Beginnings Christian Family Church',
     description:
         'Explore resources from NBCFC — sermons, guides, devotionals, and tools to help you grow in your faith walk.',
 };

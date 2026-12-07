@@ -15,6 +15,21 @@ import { poppins, rootFontClassName } from './lib/fonts';
 import '../styles/variables.css';
 import '../styles/global.css';
 
+// The single 1200×630 share card, used site-wide unless a route supplies its
+// own. Cropped from the homepage hero (`public/og-default.jpg`) so a page that
+// is shared on WhatsApp, Facebook or X shows a real NBCFC photo and a title
+// instead of a bare link. A route that defines its own `openGraph` replaces
+// this object wholesale, so those routes carry their own image.
+const SHARE_IMAGE = {
+  url: '/og-default.jpg',
+  width: 1200,
+  height: 630,
+  alt: 'New Beginnings Christian Family Church, Boksburg',
+};
+
+const SITE_DESCRIPTION =
+  'NBCFC – sermons, streaming, locations, giving, groups, events, and more. A life-giving church in the East Rand helping people encounter God, live in freedom, discover their purpose and make a difference.';
+
 export const metadata: Metadata = {
   // Absolute base for the relative URLs Next emits (canonical, og:image, …).
   metadataBase: new URL('https://www.nbcfc.co.za'),
@@ -24,8 +39,24 @@ export const metadata: Metadata = {
   // while two hosts (www and non-www) were both advertised.
   alternates: { canonical: './' },
   title: 'NBCFC - New Beginnings Christian Family Church',
-  description: 'NBCFC – sermons, streaming, locations, giving, groups, events, and more. A life-giving church in the East Rand helping people encounter God, live in freedom, discover their purpose and make a difference.',
+  description: SITE_DESCRIPTION,
   keywords: 'church, christian, fellowship, sermons, events, giving, Boksburg, South Africa',
+  // Defaults for every route that does not set its own. No `title` or
+  // `description` here on purpose: when they are omitted, Next derives
+  // `og:title`/`og:description` (and the Twitter equivalents) from each page's
+  // own `title`/`description`, so a shared /events link reads "Upcoming Events
+  // | …" rather than the site-wide default. The image is the part a page can't
+  // usefully derive, so it lives here.
+  openGraph: {
+    type: 'website',
+    siteName: 'New Beginnings Christian Family Church',
+    locale: 'en_ZA',
+    images: [SHARE_IMAGE],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['/og-default.jpg'],
+  },
 };
 
 export default function RootLayout({

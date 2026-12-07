@@ -13,7 +13,7 @@ import GroupsClosed from '../../pages/Groups/GroupsClosed';
  * link to this route is kept and now lands on the notice.
  */
 export const metadata: Metadata = {
-    title: 'Small Groups • NBCFC',
+    title: 'Small Groups | New Beginnings Christian Family Church',
     description:
         'Small groups at NBCFC are taking a break for now. The next launch will be announced here and on Church Center — you are always welcome at our Sunday services in the meantime.',
 };

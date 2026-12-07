@@ -60,7 +60,7 @@ export default function PrivacyPolicyPage() {
                         If you have any questions about this Privacy Policy or how your information is handled, please contact us at{' '}
                         <a
                             href="mailto:info@nbcfc.org.za"
-                            className="text-nbcfc-primary underline transition-colors duration-200 hover:text-nbcfc-secondary"
+                            className="legal-link"
                         >
                             info@nbcfc.org.za
                         </a>.

@@ -62,6 +62,39 @@ p, span, div, a {
   font-family: var(--font-poppins), 'Poppins', sans-serif;
 }
 
+/* Legal pages (privacy policy, disclaimer): the single mailto link on each.
+   Those two pages carry Tailwind class names (`text-nbcfc-primary`,
+   `hover:text-nbcfc-secondary`) that this project never generates — it runs
+   Tailwind v4 against a v3 `tailwind.config.js`, and v4 does not read that
+   config, so the custom `nbcfc` colours produce no utility and the link fell
+   through to the browser default blue (#0000EE): unreadable on the dark ground,
+   axe `color-contrast` (serious). This restores the brand teal through the
+   token authored to carry *text*, which is correct in both themes —
+   #6fb0b0 on dark and #3a6f6f on light — and keeps the underline, hover and
+   reduced-motion behaviour the class list intended. Scoped to `.legal-link`,
+   which only these two links use; nothing else is affected. */
+.legal-link {
+  color: var(--nbcfc-primary-text);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  transition: color 160ms ease;
+}
+
+.legal-link:hover {
+  color: var(--nbcfc-secondary-text);
+}
+
+.legal-link:focus-visible {
+  outline: 2px solid var(--nbcfc-primary-text);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .legal-link {
+    transition: none;
+  }
+}
+
 /* Elevation Church-Inspired Responsive System */
 .container {
   max-width: 1200px;

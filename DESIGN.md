@@ -6654,6 +6654,91 @@ unused, as the source of truth for when small groups reopen.
 
 ---
 
+## 28. Metadata, sharing cards and the 404 title — a pass on a third-party audit
+
+### 28.1 Why
+
+A third-party audit (dated 3 Dec 2026) was checked against the live site and the
+code, claim by claim. Two of its loudest findings were false: the contact form
+is wired (`ContactPage.tsx` → `/api/contact-email` → Neon + Resend, proven by a
+live probe returning 400 and a real browser firing the POST), and the homepage
+hero is a 43 KB local image, not a 1.6 MB one — the 1.6 MB asset is one step in
+a responsive `srcset` a phone never selects. The rest were largely valid SEO
+groundwork, addressed here.
+
+### 28.2 What changed
+
+- **Unique metadata on the four pages that shared the site default:** `/`
+  (`src/app/page.tsx`), `/serving`, `/privacy-policy`, `/disclaimer`. The two
+  client routes get a server `layout.tsx` holding the metadata, because Next.js
+  does not allow a `metadata` export from a `"use client"` page.
+- **Site-wide Open Graph + Twitter defaults** in `src/app/layout.tsx`, with a
+  single 1200×630 share card (`public/og-default.jpg`, cropped from the homepage
+  hero). `title`/`description` are deliberately omitted from the layout's
+  `openGraph`, so Next derives `og:title`/`og:description` per page from that
+  page's own `title`/`description`. Routes with their own `openGraph` (sermons,
+  contact) keep their own image.
+- **404 title** — `src/app/not-found.tsx` now exports `metadata` with
+  `title: 'Page Not Found | NBCFC'` and `robots: noindex, follow`.
+- **Short titles expanded** to the `Page | New Beginnings Christian Family
+  Church` form across about, about/pastors, about/story, events, giving, kids,
+  sermons, streaming, visit, youth, new-believers, locations, statement-of-faith,
+  resources, nbcfc-cares, pledge, new-building-project, baptism, growth-track,
+  easter and small-groups.
+- **Broken Church Center link (`/new-believers`)** — the `groups/unique?…` deep
+  link returns 404 on Church Center's side (verified). The "Join Fresh Start"
+  button and the health-console manifest entry now point at
+  `https://nbcfc.churchcenter.com/groups`, which answers 200.
+
+### 28.3 Verification — measured (dev, `localhost:3100`; build exit 0)
+
+| Check | Result |
+|---|---|
+| `next build` | exit 0 (only pre-existing `<img>`/CSS warnings) |
+| Home / serving / privacy / disclaimer titles | unique — no longer the site default |
+| `og:image` + `twitter:card` on every sampled route | present |
+| `og:title` / `og:description` follow each page | yes |
+| 404 `<title>` | `Page Not Found | NBCFC`; `robots: noindex, follow` |
+| `/new-believers` group link | → `/groups` (200); old 404 deep link gone |
+| `/small-groups` + `/groups` | unchanged (closed notice) |
+| Console errors / overflow | 0 |
+
+### 28.4 Deliberately not changed
+
+- **HSTS `includeSubDomains`/`preload`** (audit item, Low): `src/middleware.ts`
+  carries a comment explaining this is deferred until the subdomain inventory is
+  confirmed — preload is one-way. Left as the deliberate decision it was.
+- **Tailwind setup** (v4 installed, v3 `tailwind.config.js`): left as-is. Wiring
+  the v3 config into v4 could shift styling site-wide, so it is an owner
+  decision, not a side effect of fixing one link.
+
+### 28.5 `/privacy-policy` and `/disclaimer` — the `mailto` link colour
+
+The one `mailto:info@nbcfc.org.za` link on each page rendered in the browser
+default blue (`rgb(0,0,238)`). The cause: the pages carried Tailwind class names
+(`text-nbcfc-primary`, `hover:text-nbcfc-secondary`) that this project never
+generates — Tailwind v4 does not read the v3 `tailwind.config.js`, so the custom
+`nbcfc` colours produce no utility and the link fell through to the UA default.
+On the dark ground that link failed colour contrast (axe `color-contrast`,
+serious).
+
+Fixed at the source, without touching the Tailwind setup: a single
+`.legal-link` rule in `src/styles/global.css`, using the token authored to carry
+*text* (`--nbcfc-primary-text`), and both anchors now use `class="legal-link"`.
+Nothing else is affected.
+
+Measured — computed colour and WCAG ratio, per theme and width (axe clean):
+
+| Theme | Ground | Link colour | Ratio | axe |
+|---|---|---|---|---|
+| dark | `#121212` | `#6fb0b0` | 7.59:1 | 0 |
+| light | `#f5f5f5` | `#3a6f6f` | 5.23:1 | 0 |
+
+Hover uses `--nbcfc-secondary-text` (also a text-role token); underline,
+`:focus-visible` and `prefers-reduced-motion` are handled in the same rule.
+
+---
+
 ## Current root-contract validator — whole-site and `/about/pastors` G1
 
 **Scope and evidence.** This is the current root-document verdict, superseding

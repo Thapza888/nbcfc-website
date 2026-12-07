@@ -5,8 +5,8 @@ import Events from '../../pages/Events/Events';
 import { getUpcomingEventSchemas, serializeJsonLd, toJsonLdGraph } from '../lib/structured-data';
 
 export const metadata: Metadata = {
-  title: 'Events • NBCFC',
-  description: 'Discover upcoming NBCFC events and ways to connect.',
+  title: 'Upcoming Events | New Beginnings Christian Family Church',
+  description: 'Discover upcoming events at New Beginnings Christian Family Church in Boksburg — services, conferences, and ways to connect.',
 };
 
 export default function EventsPage() {

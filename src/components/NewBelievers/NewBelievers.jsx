@@ -56,8 +56,11 @@ const SERMON_VIDEO_ID = getYouTubeVideoId(SERMON_VIDEO_RAW) || '1EAW3NFSG0g';
 
 const GOOD_NEWS_PDF = process.env.NEXT_PUBLIC_GOOD_NEWS_BOOKLET_PDF_URL?.trim() || '/Good-news-booklet.pdf';
 
-const FRESH_START_GROUP_URL =
-  'https://nbcfc.churchcenter.com/groups/unique?enrollment=open_signup%2Crequest_to_join&filter=enrollment%2Ctag&tag_id=2005648';
+// The old deep link
+// (`/groups/unique?enrollment=…&filter=…&tag_id=2005648`) returns 404 on
+// Church Center's side — verified live. The church's public group finder at
+// `/groups` answers 200, so the "Join Fresh Start" button now points there.
+const FRESH_START_GROUP_URL = 'https://nbcfc.churchcenter.com/groups';
 
 const FRESH_START_BG_BASE =
   process.env.NEXT_PUBLIC_NEW_BELIEVERS_FRESH_START_BG_IMAGE?.trim() ||
