@@ -6577,6 +6577,75 @@ escaped body), PII (none — the feature checks links, not people).
 
 ---
 
+## 27. `/small-groups` — landing page removed, a closed notice in its place
+
+### 27.1 What it is, and what it is not
+
+Small groups closed after Quarter 4 on 23 November 2026. `/small-groups` used
+to render the full landing page (the `Groups` component, shared with
+`/groups`). It now renders `GroupsClosed` — one message, two ways onward.
+
+Owner decision, 2026-12-07: **message only**. The route is kept (never a 404);
+every existing menu, footer and search link is kept and now lands on the
+notice. `/groups` is deliberately left as the landing page and is unchanged.
+
+Not a landing page: no hero, no benefits grid, no "find your group", no FAQ.
+One h1, one paragraph, two links. It is a **server component** — no state, no
+motion — so the route ships as static HTML and adds no client JavaScript.
+
+### 27.2 Distinctiveness Declaration
+
+- **Thesis.** A quiet, on-brand pause: the page ground, a teal eyebrow, a
+  balanced headline and two buttons. Restraint is the point — a closed notice
+  that shouted would read as an error state.
+- **Craft credits carried:** a designed `:focus-visible` (2px
+  `--nbcfc-primary-text`, 3px offset); optical tracking on the eyebrow
+  (`0.16em`, uppercase); the control radius role (`--radius-control`, 16px) on
+  both controls; balanced headline (`text-wrap: balance`) and pretty body
+  (`text-wrap: pretty`).
+- **Anti-transferability.** Swap the logo and the name for another church
+  pausing a programme and the composition still fits — because it is *meant*
+  to: this is a utility notice, not a campaign. Its value is that it is the
+  least designed-looking thing on the site that still belongs to it — it
+  inherits the brand system and adds no house style of its own.
+- **Named divergence.** Where §26 built a dense operational dashboard and §25 a
+  pause banner inside a full page, §27 is an entire route reduced to one idea —
+  the first page on the site whose whole content is a sentence and a choice.
+- **Accent.** `--nbcfc-primary-text` / `--nbcfc-primary-dim`, taken from the
+  product's own teal, not invented.
+
+### 27.3 Copy (owner-approved, "warm & simple")
+
+- Eyebrow: *Small Groups*
+- H1: *Small Groups is taking a break*
+- Body: *Our small-group season has wrapped up for now. Thank you for being
+  part of it. We'll announce the next launch right here and on Church Center.
+  You're always welcome at our Sunday services in the meantime.*
+- CTAs: *Explore Next Steps* → `/next-steps`; *Plan Your Visit* → `/visit`
+
+### 27.4 Verification — measured
+
+| Check | Result |
+|---|---|
+| Route renders notice, landing markup absent | PASS (`Find a Group` / `Community at NBCFC` not in the HTML) |
+| `/groups` unchanged | PASS (landing page still served) |
+| Build (`next build`) | exit 0 |
+| `/small-groups` First Load JS | **106 kB** (was 158 kB, sharing the landing page) |
+| Lint / `tsc` | 0 errors (build) |
+| axe (critical + serious), 375 & 1280, light & dark | 0 |
+| Console errors | 0 |
+| Overflow at 375 / 1280 | 0 |
+| Screenshots | 375 & 1280, light & dark |
+| Theme | tokens only — correct in both themes with no per-theme rule |
+
+### 27.5 Deliberate scope boundary
+
+`/groups` still renders the landing page, and is linked from the home page
+Ministries card (`src/components/Ministries/Ministries.jsx`). Re-pointing it at
+this notice is a one-line change; it is an open owner decision, not done here.
+
+---
+
 ## Current root-contract validator — whole-site and `/about/pastors` G1
 
 **Scope and evidence.** This is the current root-document verdict, superseding

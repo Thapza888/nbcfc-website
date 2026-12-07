@@ -1,0 +1,124 @@
+/* ─────────────────────────────────────────────────────────────────────────
+   Small Groups — closed notice (scope: /small-groups only)
+
+   Not a landing page: one column, one idea, two ways onward. Every value
+   below reads from the global token set in src/styles/variables.css, so the
+   page is correct in both themes without a per-theme rule of its own.
+
+     ground      --bg-primary        (dark #121212 / light #f5f5f5)
+     headline    --text-primary      (full-strength ink in both themes)
+     body        --text-secondary    (AA on the page ground in both themes)
+     eyebrow     --nbcfc-primary-text (teal that carries text, per-theme)
+     solid CTA   --nbcfc-primary-dim  (#3a6f6f, 5.70:1 under white ink)
+
+   Radius comes from the control role (--radius-control: 16px), matching the
+   site's buttons. Motion is limited to colour/transform on the CTAs and is
+   switched off under prefers-reduced-motion.
+   ───────────────────────────────────────────────────────────────────────── */
+
+.sg-closed {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  padding: clamp(4rem, 14vh, 9rem) 0;
+}
+
+.sg-closed__inner {
+  max-width: 44rem;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.sg-closed__eyebrow {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--nbcfc-primary-text);
+}
+
+.sg-closed__title {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw + 0.5rem, 3.25rem);
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  text-wrap: balance;
+}
+
+.sg-closed__lede {
+  max-width: 34rem;
+  margin: 0 auto;
+  font-family: var(--font-body);
+  font-size: clamp(1rem, 1.1vw + 0.78rem, 1.1875rem);
+  line-height: 1.7;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.sg-closed__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.875rem;
+  margin-top: 2.25rem;
+}
+
+.sg-closed__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  border-radius: var(--radius-control);
+  border: 1px solid transparent;
+  text-decoration: none;
+  transition: background-color 160ms ease, border-color 160ms ease,
+    color 160ms ease, transform 160ms ease;
+}
+
+.sg-closed__btn--solid {
+  background: var(--nbcfc-primary-dim);
+  color: #ffffff;
+  border-color: var(--nbcfc-primary-dim);
+}
+
+.sg-closed__btn--solid:hover {
+  background: color-mix(in srgb, var(--nbcfc-primary-dim) 88%, #000);
+  border-color: color-mix(in srgb, var(--nbcfc-primary-dim) 88%, #000);
+}
+
+.sg-closed__btn--ghost {
+  background: transparent;
+  color: var(--text-primary);
+  border-color: var(--border-hover);
+}
+
+.sg-closed__btn--ghost:hover {
+  color: var(--nbcfc-primary-text);
+  border-color: var(--nbcfc-primary);
+}
+
+.sg-closed__btn:active {
+  transform: translateY(1px);
+}
+
+.sg-closed__btn:focus-visible {
+  outline: 2px solid var(--nbcfc-primary-text);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-closed__btn {
+    transition: none;
+  }
+  .sg-closed__btn:active {
+    transform: none;
+  }
+}
