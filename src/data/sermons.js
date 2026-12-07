@@ -23,6 +23,19 @@
 
 export const sermons = [
   {
+    // Broadcast 2026-12-06, 10:10 SAST (liveBroadcastDetails.startTimestamp
+    // 08:10:40Z, ended 10:07:10Z) — the Sunday morning service, same 10:10
+    // slot as the week before. Duration is lengthSeconds from the watch page,
+    // 2870s. The title is the video's own; the preacher name already sits in
+    // the slot the catalogue uses for it, so nothing is rewritten.
+    id: '5DRhaEXrID8',
+    title: 'He will be called - Mighty God | Apostle Nicky Van Der Westhuizen',
+    speaker: 'Apostle Nicky Van Der Westhuizen',
+    date: '2026-12-06',
+    duration: '47:50',
+    videoUrl: 'https://www.youtube.com/watch?v=5DRhaEXrID8',
+  },
+  {
     // Broadcast 2026-11-29, 10:10 SAST (liveBroadcastDetails.startTimestamp
     // 08:10:12Z, ended 09:55:38Z). Duration is lengthSeconds from the watch
     // page, 6340s. The title is the video's own, with the channel name

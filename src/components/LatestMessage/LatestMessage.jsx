@@ -6,7 +6,7 @@ import Image from 'next/image';
 import { sermonThumbnailAlt } from '../../lib/image-alt';
 import './LatestMessage.css';
 
-const PREFERRED_LATEST_VIDEO_ID = '-KvF5q8Ck54';
+const PREFERRED_LATEST_VIDEO_ID = '5DRhaEXrID8';
 
 const PLACEHOLDER_THUMB =
   "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='360' viewBox='0 0 640 360'%3E%3Crect fill='%23e5e7eb' width='640' height='360'/%3E%3C/svg%3E";
@@ -55,11 +55,11 @@ const LATEST_SERMON = {
   // A stream titled for the service instead ("Sunday Celebration | NBCFC")
   // names neither, and the trailing "NBCFC" is the channel rather than a
   // speaker — the guard below drops it, leaving no preacher on the card.
-  title: 'He will be called - Wonderful Counsellor | Pastor Nicky Van Der Westhuizen',
+  title: 'He will be called - Mighty God | Apostle Nicky Van Der Westhuizen',
   description: '',
-  publishedAt: '2026-11-29',
-  videoUrl: 'https://youtu.be/-KvF5q8Ck54',
-  thumbnail: 'https://i.ytimg.com/vi/-KvF5q8Ck54/maxresdefault.jpg',
+  publishedAt: '2026-12-06',
+  videoUrl: 'https://youtu.be/5DRhaEXrID8',
+  thumbnail: 'https://i.ytimg.com/vi/5DRhaEXrID8/maxresdefault.jpg',
 };
 
 export default function LatestMessage() {
