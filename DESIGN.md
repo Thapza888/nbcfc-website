@@ -6587,7 +6587,10 @@ to render the full landing page (the `Groups` component, shared with
 
 Owner decision, 2026-12-07: **message only**. The route is kept (never a 404);
 every existing menu, footer and search link is kept and now lands on the
-notice. `/groups` is deliberately left as the landing page and is unchanged.
+notice. `/groups` — the second URL that used to render the same landing page
+and the target of the home-page Ministries card — now renders the same notice
+and canonicalises to `/small-groups`, so the two identical pages do not compete
+as duplicate content.
 
 Not a landing page: no hero, no benefits grid, no "find your group", no FAQ.
 One h1, one paragraph, two links. It is a **server component** — no state, no
@@ -6638,11 +6641,16 @@ motion — so the route ships as static HTML and adds no client JavaScript.
 | Screenshots | 375 & 1280, light & dark |
 | Theme | tokens only — correct in both themes with no per-theme rule |
 
-### 27.5 Deliberate scope boundary
+### 27.5 Consistency — `/groups`
 
-`/groups` still renders the landing page, and is linked from the home page
-Ministries card (`src/components/Ministries/Ministries.jsx`). Re-pointing it at
-this notice is a one-line change; it is an open owner decision, not done here.
+`/groups` used to render the same landing page and is linked from the home page
+Ministries card (`src/components/Ministries/Ministries.jsx`). It now renders the
+same closed notice, with `<link rel="canonical">` pointing at `/small-groups`
+so the duplicate is not indexed twice. `/groups` was removed from
+`src/app/sitemap.ts` for the same reason; it stays in the health-console
+manifest (`page-groups`) because it is still a live 200 route worth monitoring.
+The landing page itself (`src/pages/Groups/Groups.jsx`) is kept in the tree
+unused, as the source of truth for when small groups reopen.
 
 ---
 
