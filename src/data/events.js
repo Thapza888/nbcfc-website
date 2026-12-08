@@ -769,13 +769,14 @@ const staticEvents = [
     image: '/operation-giving-hope-2026-4x3.jpg',
   },
   {
-    // Step 1 now has real flyer art (the 6 Dec poster Thapza supplied). The
-    // poster is 4:5, so the card file is a 4:3 letterbox of the whole design —
-    // the flyer centred on its own blue, nothing cropped — because the card
-    // frames images with `object-fit: cover`. Steps 2-3 and the other steps
-    // still use the designed typographic panel (see public/growth-track-*.jpg)
-    // where no flyer exists. Dates and step labels come from the December key
-    // dates Thapza supplied. The descriptions state only what is known.
+    // Step 1 (6 Dec) and Steps 2-3 (13 Dec) now carry real flyer art that
+    // Thapza supplied. Each poster is 4:5, so the card file is a 4:3 letterbox
+    // of the whole design — the flyer centred on its own ground colour, nothing
+    // cropped — because the card frames images with `object-fit: cover`. The
+    // remaining steps use the designed typographic panel (see
+    // public/growth-track-*.jpg) where no flyer exists. Dates and step labels
+    // come from the December key dates Thapza supplied. The descriptions state
+    // only what is known.
     id: 'growth-track-step-1-2026-12-06',
     name: 'Growth Track — Step 1',
     slug: 'growth-track-step-1-2026-12-06',
@@ -813,7 +814,32 @@ const staticEvents = [
     description:
       'Steps 2 and 3 of Growth Track run together on Sunday 13 December 2026.',
     alt: 'Growth Track Steps 2 and 3 — Sunday 13 December 2026 at NBCFC',
-    image: '/growth-track-step-2-3-2026-4x3.jpg',
+    image: '/growth-track-step-2-3-13-dec-2026-4x3.jpg',
+  },
+  {
+    // Carols By Candlelight — a one-off Christmas-season evening service. Date
+    // and time as supplied by Thapza: Thursday 24 December 2026, 6:00 PM. It is
+    // a real entry in this array, so it shows in Upcoming Events AND in Key
+    // Dates by itself — the strip derives its rows from `events` (Events.jsx).
+    // That is why there is no matching entry in december2026Calendar: adding one
+    // would be deduped, and if the titles ever drifted it would double the row.
+    id: 'carols-by-candlelight-2026-12-24',
+    name: 'Carols By Candlelight',
+    slug: 'carols-by-candlelight-2026-12-24',
+    date: '2026-12-24',
+    dateDisplay: 'Thursday 24 Dec 2026',
+    time: '6:00 PM',
+    timeShort: '6:00 PM',
+    location: '5 Huckleberry Road, Freeway Park, Boksburg',
+    category: 'services',
+    badge: 'in-person',
+    ctaText: 'Learn more',
+    registerUrl: '',
+    linkHref: '',
+    description:
+      'Carols By Candlelight — an evening of carols and candlelight at NBCFC. Thursday 24 December 2026 at 6:00 PM. All welcome.',
+    alt: 'Carols By Candlelight — 24 December 2026 at 6:00 PM at NBCFC',
+    image: '/carols-by-candlelight-card-4x3.jpg',
   },
   {
     id: 'new-years-eve-services-2026-12-31',

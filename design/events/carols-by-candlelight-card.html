@@ -1,0 +1,145 @@
+<!--
+  Carols By Candlelight — the /events card, 1600 × 1200 (4:3).
+
+  This is the source for `public/carols-by-candlelight-card-4x3.jpg`. Same
+  grammar as `new-years-eve-card.html`, `communion-sunday-card.psd` and
+  `baptism-sunday-card.psd` in this folder — a #0A0A0A ground, a 340px side
+  panel carrying a rotated black "NBCFC", a 2px rule over a tracked "SERVICES"
+  eyebrow, the event name in Montserrat 800 on two lines at 140px/140px, a
+  #2E2E2E hairline, and a tracked muted foot line.
+
+  One deliberate departure from the siblings: the panel is candle gold
+  (#C89B3C) instead of brand teal (#458787). Carols By Candlelight is the one
+  Christmas-season evening in the set, and gold-on-black is the palette that
+  reads instant as candlelight without leaving the brand — the warmth is kept
+  off the semantic --nbcfc-warning token (#d4a14a) on purpose, so a decorative
+  card never collides with the "pledged over goal" warning colour.
+
+  Render it with headless Chrome at exactly 1600 × 1200 and JPEG quality 92:
+
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" \
+      --headless=new --disable-gpu --hide-scrollbars \
+      --allow-file-access-from-files --force-device-scale-factor=1 \
+      --window-size=1600,1200 --virtual-time-budget=5000 \
+      --run-all-compositor-stages-before-draw \
+      --screenshot=carols.png \
+      "file://$PWD/design/events/carols-by-candlelight-card.html"
+
+  then PNG → JPEG q92 via sharp. The card carries the date and the one time
+  because this is a one-off event, not a recurring one. If the image is ever
+  replaced, give the new file a new name (`-v2`) — a same-name swap lets caches
+  serve old bytes.
+-->
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  @font-face {
+    font-family: 'Montserrat';
+    font-weight: 800;
+    src: url('../../tools/discussion-guide/fonts/Montserrat-800.ttf') format('truetype');
+  }
+  @font-face {
+    font-family: 'Montserrat';
+    font-weight: 600;
+    src: url('../../tools/discussion-guide/fonts/Montserrat-600.ttf') format('truetype');
+  }
+
+  html, body { margin: 0; padding: 0; }
+  .card {
+    position: relative;
+    width: 1600px;
+    height: 1200px;
+    background: #0A0A0A;
+    overflow: hidden;
+    font-family: 'Montserrat', sans-serif;
+  }
+
+  .panel {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 340px;
+    background: #C89B3C;
+  }
+  .panel__mark {
+    position: absolute;
+    left: calc(50% - 28px);
+    bottom: 107px;
+    transform: translateX(-50%);
+    margin: 0;
+    writing-mode: vertical-rl;
+    font-size: 31px;
+    font-weight: 800;
+    letter-spacing: 0.65em;
+    color: #0A0A0A;
+    line-height: 1;
+  }
+
+  .copy {
+    position: absolute;
+    left: 150px;
+    top: 330px;
+    width: 1060px;
+  }
+
+  .copy__rule {
+    width: 86px;
+    height: 2px;
+    background: #D8B15C;
+    margin: 0 0 63px;
+  }
+
+  .copy__eyebrow {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #D8B15C;
+    line-height: 1;
+  }
+
+  .copy__title {
+    margin: 23px 0 0;
+    font-size: 140px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 140px;
+    text-transform: uppercase;
+    color: #FFF7EA;
+  }
+
+  .copy__hair {
+    width: 1030px;
+    height: 2px;
+    background: #2E2E2E;
+    margin: 68px 0 0;
+  }
+
+  .copy__foot {
+    margin: 27px 0 0;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #BDB29B;
+    line-height: 1;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <div class="panel">
+      <p class="panel__mark">NBCFC</p>
+    </div>
+    <div class="copy">
+      <div class="copy__rule"></div>
+      <p class="copy__eyebrow">Services</p>
+      <h1 class="copy__title">Carols By<br />Candlelight</h1>
+      <div class="copy__hair"></div>
+      <p class="copy__foot">24 December 2026 &middot; 6:00 PM</p>
+    </div>
+  </div>
+</body>
+</html>
