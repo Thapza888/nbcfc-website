@@ -923,6 +923,15 @@
 
 
 
+/* The detail page opens straight onto the card — there is no hero above it.
+   With no top padding the card sat flush against the sticky header (measured
+   gap 0px at 375 and 1280, so the header's shadow fell across the flyer). Give
+   it its own breathing room, matching the scale the rest of the page uses. */
+.events--detail {
+  padding-top: clamp(32px, 5vw, 64px);
+  padding-bottom: clamp(48px, 8vw, 96px);
+}
+
 .events__detail {
   display: grid;
   grid-template-columns: minmax(260px, 420px) minmax(0, 1fr);
@@ -1281,4 +1290,34 @@
 .events__calendar-dropdown-wrap--minimal .events__calendar-dropdown-menu {
   right: 0;
   left: auto;
+}
+
+
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Event detail card — stack below 768px.
+
+   `.events__detail` is a two-column grid — `minmax(260px,420px)` for the
+   flyer plus `minmax(0,1fr)` for the copy (line 928). Nothing ever collapsed
+   it, so between 320 and ~640px the flyer kept its 260–420px and the copy was
+   crushed to a 35px sliver that overflowed its own box. Measured on
+   `/events/carols-by-candlelight-2026-12-24` at 320/360/375/390/414/480: the
+   copy column was 35px wide with the title at 0px and 124px of internal
+   overflow. Below 768px the card is one column and the flyer runs full width
+   at its natural 4:3 (`height:auto`), so the whole poster shows and nothing is
+   cropped. At/above 768px the two-column card is unchanged.
+   ───────────────────────────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .events__detail {
+    grid-template-columns: 1fr;
+  }
+
+  .events__detail-media {
+    min-height: 0;
+  }
+
+  .events__detail-image {
+    height: auto;
+    min-height: 0;
+  }
 }
