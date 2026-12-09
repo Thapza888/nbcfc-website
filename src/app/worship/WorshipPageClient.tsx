@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import WorshipModern from '../../components/WorshipModern/WorshipModern';
 import { getWorshipCatalog } from '../../data/worshipCatalog';
-import '../../pages/Worship/Worship.css';
+import '../../views/Worship/Worship.css';
 
 /**
  * Worship route client shell — imports WorshipModern in the app route tree

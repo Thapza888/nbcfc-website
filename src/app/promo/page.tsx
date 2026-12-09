@@ -1,6 +1,6 @@
 import React from 'react';
 import { Metadata } from 'next';
-import PromoConference from '../../pages/PromoConference/PromoConference';
+import PromoConference from '../../views/PromoConference/PromoConference';
 
 export const metadata: Metadata = {
   title: 'Beyond Conference • NBCFC',

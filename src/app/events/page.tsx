@@ -1,7 +1,7 @@
 // Programmer by Thapza
 import React from 'react';
 import { Metadata } from 'next';
-import Events from '../../pages/Events/Events';
+import Events from '../../views/Events/Events';
 import { getUpcomingEventSchemas, serializeJsonLd, toJsonLdGraph } from '../lib/structured-data';
 
 export const metadata: Metadata = {

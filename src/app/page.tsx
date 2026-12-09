@@ -1,7 +1,7 @@
 // Programmer by Thapza
 import React from 'react';
 import { Metadata } from 'next';
-import Home from '../pages/Home/Home';
+import Home from '../views/Home/Home';
 import VisionPopup from '../components/Pledge/VisionPopup';
 import { events } from '../data/events';
 

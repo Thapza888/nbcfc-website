@@ -1,6 +1,6 @@
 import React from 'react';
 import { Metadata } from 'next';
-import NextSteps from '../../pages/NextSteps/NextSteps';
+import NextSteps from '../../views/NextSteps/NextSteps';
 
 export const metadata: Metadata = {
     title: 'Growth Track | New Beginnings Christian Family Church',

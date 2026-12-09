@@ -1,6 +1,6 @@
 import React from 'react';
 import { Metadata } from 'next';
-import Giving from '../../pages/Giving/Giving';
+import Giving from '../../views/Giving/Giving';
 
 export const metadata: Metadata = {
   title: 'Give Online | New Beginnings Christian Family Church',

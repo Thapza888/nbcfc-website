@@ -1,7 +1,7 @@
 // Programmer by Thapza
 import React from 'react';
 import { Metadata } from 'next';
-import Visit from '../../pages/Visit/Visit';
+import Visit from '../../views/Visit/Visit';
 
 export const metadata: Metadata = {
   title: 'Plan Your Visit | New Beginnings Christian Family Church',

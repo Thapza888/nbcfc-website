@@ -1,6 +1,6 @@
 import React from 'react';
 import { Metadata } from 'next';
-import HeartbeatConferencePromo from '../../pages/HeartbeatConferencePromo/HeartbeatConferencePromo';
+import HeartbeatConferencePromo from '../../views/HeartbeatConferencePromo/HeartbeatConferencePromo';
 import {
   HEARTBEAT_EVENT,
   HEARTBEAT_HERO_IMAGE,

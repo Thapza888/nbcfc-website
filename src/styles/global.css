@@ -13,6 +13,11 @@
    same pass, so in practice nothing competes. */
 @import './page-hero.css';
 
+/* The one section-rail design, shared by /growth-track, /giving, /about and
+   /visit. Each page's own rail block is removed in the same pass, so this
+   file is the single owner of that component. */
+@import './section-rail.css';
+
 * {
   box-sizing: border-box;
 }

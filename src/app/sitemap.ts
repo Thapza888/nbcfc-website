@@ -16,10 +16,8 @@ const ROUTES = [
   '/small-groups',
   // '/groups' removed: it is now the same closed notice as /small-groups and
   // canonicalises there, so it must not be advertised for indexing.
-  '/serving',
   '/events',
   '/sermons',
-  '/streaming',
   '/giving',
   '/pledge',
   '/new-building-project',

@@ -1,7 +1,7 @@
 // Programmer by Thapza
 import React from 'react';
 import { Metadata } from 'next';
-import SBI from '../../pages/SBI/SBI';
+import SBI from '../../views/SBI/SBI';
 
 export const metadata: Metadata = {
   title: 'Supernatural Bible Institute | SBI — NBCFC',

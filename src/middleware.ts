@@ -94,7 +94,7 @@ function buildPolicy(scriptSrc: string): string {
     `font-src 'self' data: https://fonts.gstatic.com`,
     `connect-src 'self' https: https://t.mcp-analytics.com`,
     `media-src 'self' https://audio-ssl.itunes.apple.com https://*.itunes.apple.com`,
-    `frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com https://assetcdn.streamworks.co.za`,
+    `frame-src 'self' https://www.youtube.com https://www.youtube-nocookie.com https://www.google.com`,
     `object-src 'none'`,
     `base-uri 'self'`,
     `frame-ancestors 'self'`,
@@ -152,7 +152,7 @@ export async function middleware(request: NextRequest) {
   // purpose. `require-corp` would block every subresource that does not send
   // `Cross-Origin-Resource-Policy`, which is most of what this site renders —
   // Cloudinary images through the custom loader, YouTube thumbnails and embeds,
-  // iTunes preview audio, the Streamworks iframe — and none of those origins can
+  // iTunes preview audio — and none of those origins can
   // be made to opt in. Isolation is not worth a broken page.
   response.headers.set('Cross-Origin-Opener-Policy', 'same-origin');
 

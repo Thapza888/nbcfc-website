@@ -1,7 +1,7 @@
 // Programmer by Thapza
 import React from 'react';
 import { Metadata } from 'next';
-import Pastors from '../../../pages/Pastors/Pastors';
+import Pastors from '../../../views/Pastors/Pastors';
 
 export const metadata: Metadata = {
   title: 'Our Pastors | New Beginnings Christian Family Church',

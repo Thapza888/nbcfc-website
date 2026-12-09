@@ -2297,9 +2297,10 @@ One other backing value existed and is gone: `.building__hero-bg` carried a raw 
 | `/supernatural-bible-institute` | `sbi__hero` — video surface (`/sbi-hero.mp4`) |
 | `/kids` | `kids-hero-section` — LEGO-themed split |
 | `/youth` | `youth-418__hero` — campaign masthead |
-| `/growth-track`, `/next-steps` | `.next-steps-hero` — graphic-panel hero |
 | `/nbcfc-cares` | `nbcfc-cares__hero` — solid two-column split |
 | `/worship` | `worship-modern-hero` |
+
+Growth Track (`/growth-track`, `/next-steps`) was converted to the shared `page-hero` shell, keeping only a route-scoped silent background loop. It is no longer held back.
 
 *Reason 2 — no full-bleed photo stage to inherit.* Converting these would be a redesign, not a normalisation: there is nothing for the shell to be the shell *of*.
 

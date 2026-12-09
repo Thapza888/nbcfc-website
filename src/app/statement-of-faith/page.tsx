@@ -1,7 +1,7 @@
 // Programmer by Thapza
 import React from 'react';
 import { Metadata } from 'next';
-import StatementOfFaith from '../../pages/StatementOfFaith/StatementOfFaith';
+import StatementOfFaith from '../../views/StatementOfFaith/StatementOfFaith';
 
 export const metadata: Metadata = {
   title: 'Statement of Faith | New Beginnings Christian Family Church',

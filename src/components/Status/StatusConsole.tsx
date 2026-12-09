@@ -356,41 +356,70 @@ function ResultTable({ rows, origin, highlight = false }: { rows: CheckResult[];
         </thead>
         <tbody>
           {rows.map((r) => (
-            <tr key={r.id} className={highlight || !r.ok ? styles.rowProblem : undefined}>
-              <td>
-                <span className={styles.statusCell}>
-                  <span className={`${styles.dot} ${outcomeClass(r.outcome)}`} aria-hidden="true" />
-                  <span className={`${styles.statusWord} ${wordClass(r.outcome)}`}>{OUTCOME_LABEL[r.outcome]}</span>
-                </span>
-              </td>
-              <td>
-                <a
-                  className={styles.link}
-                  href={r.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  title={r.url}
-                >
-                  {r.label}
-                </a>
-                {r.chain.length > 0 && r.ok && (
-                  <span className={styles.sub}> → {displayTarget(r.finalUrl, origin)}</span>
-                )}
-                {r.note && <span className={styles.note}>{r.note}</span>}
-              </td>
-              <td>
-                <code className={styles.path} title={r.url}>
-                  {displayTarget(r.url, origin)}
-                </code>
-              </td>
-              <td className={`${styles.numCol} ${styles.code}`}>
-                {r.status === null ? '—' : r.status}
-              </td>
-              <td className={`${styles.numCol} ${styles.ms}`}>{r.ms}</td>
-            </tr>
+            <ExpectedRow key={r.id} r={r} origin={origin} highlight={highlight} />
           ))}
         </tbody>
       </table>
     </div>
+  );
+}
+
+// One row. A non-2xx that the checker accepted as healthy — a POST-only
+// endpoint answering a GET with 400/405, or a social platform's bot wall —
+// is not a failure, so its code is muted and labelled rather than shown as a
+// bare number a reader could mistake for an error.
+function ExpectedRow({
+  r,
+  origin,
+  highlight,
+}: {
+  r: CheckResult;
+  origin: string;
+  highlight: boolean;
+}) {
+  const expectedCode =
+    r.status !== null &&
+    r.status >= 400 &&
+    r.outcome !== 'broken' &&
+    r.outcome !== 'error';
+
+  return (
+    <tr className={highlight || !r.ok ? styles.rowProblem : undefined}>
+      <td>
+        <span className={styles.statusCell}>
+          <span className={`${styles.dot} ${outcomeClass(r.outcome)}`} aria-hidden="true" />
+          <span className={`${styles.statusWord} ${wordClass(r.outcome)}`}>{OUTCOME_LABEL[r.outcome]}</span>
+        </span>
+      </td>
+      <td>
+        <a
+          className={styles.link}
+          href={r.url}
+          target="_blank"
+          rel="noopener noreferrer"
+          title={r.url}
+        >
+          {r.label}
+        </a>
+        {r.chain.length > 0 && r.ok && (
+          <span className={styles.sub}> → {displayTarget(r.finalUrl, origin)}</span>
+        )}
+        {r.note && <span className={styles.note}>{r.note}</span>}
+      </td>
+      <td>
+        <code className={styles.path} title={r.url}>
+          {displayTarget(r.url, origin)}
+        </code>
+      </td>
+      <td className={`${styles.numCol} ${styles.code}${expectedCode ? ` ${styles.codeExpected}` : ''}`}>
+        {r.status === null ? '—' : r.status}
+        {expectedCode && (
+          <span className={styles.expected}>
+            {r.outcome === 'protected' ? 'blocks bots' : 'expected'}
+          </span>
+        )}
+      </td>
+      <td className={`${styles.numCol} ${styles.ms}`}>{r.ms}</td>
+    </tr>
   );
 }

@@ -1,7 +1,7 @@
 // Programmer by Thapza
 import React from 'react';
 import { Metadata } from 'next';
-import GroupsClosed from '../../pages/Groups/GroupsClosed';
+import GroupsClosed from '../../views/Groups/GroupsClosed';
 
 /**
  * /groups — the second URL that used to render the Groups landing page, and

@@ -1,7 +1,7 @@
 // Programmer by Thapza
 import React from 'react';
 import { Metadata } from 'next';
-import GroupsClosed from '../../pages/Groups/GroupsClosed';
+import GroupsClosed from '../../views/Groups/GroupsClosed';
 
 /**
  * /small-groups — closed notice, not the landing page.

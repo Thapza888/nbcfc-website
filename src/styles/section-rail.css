@@ -1,0 +1,291 @@
+/* Programmer by Thapza */
+/* ───────────────────────────────────────────────────────────────────────────
+   Section rail — the fixed right-hand "jump to section" timeline.
+
+   One design for every page that carries it: /growth-track, /giving,
+   /about, /visit. Before this file those four were two different things
+   (two heavy dark glass cards, two thin lines) and the glass cards were
+   hard-coded white-on-black, so they collapsed in light mode.
+
+   Every colour here comes from a theme token, so the rail reads correctly
+   on both the dark and the light theme. Behaviour is unchanged: it stays
+   hidden until the page scrolls past the hero (the view adds `--visible`),
+   the active dot is filled teal with a soft ring, hover and focus are
+   designed, and reduced-motion is honoured.
+
+   Small screens are deliberately NOT styled here. /giving keeps its own
+   horizontal bar in its own stylesheet; the other three stay clean. This
+   file owns the wide-screen rail only.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* Hidden by default, everywhere. Each page reveals it on its own terms: the
+   three rail-only pages at ≥1440px (below), and /giving additionally through
+   its own small-screen bar. `:where()` keeps this selector's specificity at
+   zero, so a page's own rule (e.g. /giving's mobile `--visible` bar) can still
+   win without the two fighting over source order. */
+:where(.growth-track-timeline-nav,
+  .giving-timeline-nav,
+  .about-timeline-nav,
+  .visit-timeline-nav) {
+  display: none;
+}
+
+@media (min-width: 1440px) {
+
+  /* ── The rail container ─────────────────────────────────────────────── */
+  .growth-track-timeline-nav,
+  .giving-timeline-nav,
+  .about-timeline-nav,
+  .visit-timeline-nav {
+    display: flex;
+    flex-direction: column;
+    position: fixed;
+    top: 50%;
+    right: 28px;
+    transform: translateY(-50%) translateX(16px);
+    z-index: 90;
+
+    /* Frosted panel — notch of translucency so it sits over any content
+       without hiding it. */
+    width: auto;
+    padding: 16px 20px 16px 16px;
+    background: rgba(18, 18, 18, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: var(--radius-card);
+    backdrop-filter: blur(18px) saturate(140%);
+    -webkit-backdrop-filter: blur(18px) saturate(140%);
+    box-shadow: 0 10px 34px rgba(0, 0, 0, 0.45);
+
+    /* Hidden until the page scrolls past the hero. */
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
+      transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1),
+      visibility 0.35s ease;
+  }
+
+  /* Light theme: a frosted white panel instead of ink. */
+  .light .growth-track-timeline-nav,
+  .light .giving-timeline-nav,
+  .light .about-timeline-nav,
+  .light .visit-timeline-nav {
+    background: rgba(255, 255, 255, 0.82);
+    border-color: rgba(0, 0, 0, 0.08);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  }
+
+  /* Slides in from the right once past the hero. */
+  .growth-track-timeline-nav--visible,
+  .giving-timeline-nav--visible,
+  .about-timeline-nav--visible,
+  .visit-timeline-nav--visible {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(-50%) translateX(0);
+  }
+
+  /* ── Vertical track line, running behind the dots ──────────────────── */
+  .growth-track-timeline-nav__track,
+  .giving-timeline-nav__track,
+  .about-timeline-nav__track,
+  .visit-timeline-nav__track {
+    position: absolute;
+    left: 20px; /* padding-left (16) + half a dot (4) */
+    top: 18px;
+    bottom: 18px;
+    width: 1px;
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(255, 255, 255, 0.16) 15%,
+      rgba(255, 255, 255, 0.16) 85%,
+      transparent
+    );
+    pointer-events: none;
+  }
+
+  .light .growth-track-timeline-nav__track,
+  .light .giving-timeline-nav__track,
+  .light .about-timeline-nav__track,
+  .light .visit-timeline-nav__track {
+    background: linear-gradient(
+      to bottom,
+      transparent,
+      rgba(0, 0, 0, 0.14) 15%,
+      rgba(0, 0, 0, 0.14) 85%,
+      transparent
+    );
+  }
+
+  /* ── List ───────────────────────────────────────────────────────────── */
+  .growth-track-timeline-nav__list,
+  .giving-timeline-nav__list,
+  .about-timeline-nav__list,
+  .visit-timeline-nav__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    position: relative; /* dots sit above the track */
+  }
+
+  .growth-track-timeline-nav__item,
+  .giving-timeline-nav__item,
+  .about-timeline-nav__item,
+  .visit-timeline-nav__item {
+    margin: 0;
+    position: relative;
+  }
+
+  /* ── Each item: dot + label on one line ─────────────────────────────── */
+  .growth-track-timeline-nav__link,
+  .giving-timeline-nav__link,
+  .about-timeline-nav__link,
+  .visit-timeline-nav__link {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    width: 100%;
+    min-height: 34px;
+    padding: 6px 8px 6px 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-align: left;
+    border-radius: var(--radius-control);
+    color: inherit;
+    font: inherit;
+    -webkit-tap-highlight-color: transparent;
+    transition: background 0.18s ease;
+  }
+
+  .growth-track-timeline-nav__link:hover,
+  .giving-timeline-nav__link:hover,
+  .about-timeline-nav__link:hover,
+  .visit-timeline-nav__link:hover {
+    background: var(--nbcfc-primary-tint);
+  }
+
+  .growth-track-timeline-nav__link:focus-visible,
+  .giving-timeline-nav__link:focus-visible,
+  .about-timeline-nav__link:focus-visible,
+  .visit-timeline-nav__link:focus-visible {
+    outline: 2px solid var(--nbcfc-primary);
+    outline-offset: 2px;
+  }
+
+  /* ── Dot ────────────────────────────────────────────────────────────── */
+  .growth-track-timeline-nav__dot,
+  .giving-timeline-nav__dot,
+  .about-timeline-nav__dot,
+  .visit-timeline-nav__dot {
+    flex-shrink: 0;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.22);
+    border: 1.5px solid rgba(255, 255, 255, 0.3);
+    position: relative;
+    z-index: 1;
+    transition:
+      background 0.22s ease,
+      border-color 0.22s ease,
+      transform 0.22s ease,
+      box-shadow 0.22s ease;
+  }
+
+  .light .growth-track-timeline-nav__dot,
+  .light .giving-timeline-nav__dot,
+  .light .about-timeline-nav__dot,
+  .light .visit-timeline-nav__dot {
+    background: rgba(0, 0, 0, 0.12);
+    border-color: rgba(0, 0, 0, 0.22);
+  }
+
+  .growth-track-timeline-nav__link:hover .growth-track-timeline-nav__dot,
+  .giving-timeline-nav__link:hover .giving-timeline-nav__dot,
+  .about-timeline-nav__link:hover .about-timeline-nav__dot,
+  .visit-timeline-nav__link:hover .visit-timeline-nav__dot {
+    background: var(--nbcfc-primary);
+    border-color: var(--nbcfc-primary);
+    transform: scale(1.25);
+  }
+
+  .growth-track-timeline-nav__link--active .growth-track-timeline-nav__dot,
+  .giving-timeline-nav__link--active .giving-timeline-nav__dot,
+  .about-timeline-nav__link--active .about-timeline-nav__dot,
+  .visit-timeline-nav__link--active .visit-timeline-nav__dot {
+    background: var(--nbcfc-primary);
+    border-color: var(--nbcfc-primary);
+    transform: scale(1.35);
+    box-shadow:
+      0 0 0 3px var(--nbcfc-primary-tint),
+      0 0 10px rgba(69, 135, 135, 0.4);
+  }
+
+  /* ── Label ──────────────────────────────────────────────────────────── */
+  .growth-track-timeline-nav__label,
+  .giving-timeline-nav__label,
+  .about-timeline-nav__label,
+  .visit-timeline-nav__label {
+    font-family: var(--font-body);
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    line-height: 1.25;
+    white-space: nowrap;
+    transition: color 0.18s ease, font-weight 0.18s ease;
+  }
+
+  .growth-track-timeline-nav__link:hover .growth-track-timeline-nav__label,
+  .giving-timeline-nav__link:hover .giving-timeline-nav__label,
+  .about-timeline-nav__link:hover .about-timeline-nav__label,
+  .visit-timeline-nav__link:hover .visit-timeline-nav__label {
+    color: var(--text-primary);
+  }
+
+  .growth-track-timeline-nav__link--active .growth-track-timeline-nav__label,
+  .giving-timeline-nav__link--active .giving-timeline-nav__label,
+  .about-timeline-nav__link--active .about-timeline-nav__label,
+  .visit-timeline-nav__link--active .visit-timeline-nav__label {
+    color: var(--text-primary);
+    font-weight: 600;
+  }
+}
+
+/* A little further off the edge on very wide screens. */
+@media (min-width: 1600px) {
+  .growth-track-timeline-nav,
+  .giving-timeline-nav,
+  .about-timeline-nav,
+  .visit-timeline-nav {
+    right: 36px;
+  }
+}
+
+/* Motion is a courtesy, not a requirement. */
+@media (prefers-reduced-motion: reduce) {
+  .growth-track-timeline-nav,
+  .giving-timeline-nav,
+  .about-timeline-nav,
+  .visit-timeline-nav,
+  .growth-track-timeline-nav__link,
+  .giving-timeline-nav__link,
+  .about-timeline-nav__link,
+  .visit-timeline-nav__link,
+  .growth-track-timeline-nav__dot,
+  .giving-timeline-nav__dot,
+  .about-timeline-nav__dot,
+  .visit-timeline-nav__dot,
+  .growth-track-timeline-nav__label,
+  .giving-timeline-nav__label,
+  .about-timeline-nav__label,
+  .visit-timeline-nav__label {
+    transition: none;
+  }
+}

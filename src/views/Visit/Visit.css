@@ -1,0 +1,1084 @@
+/* Programmer by Thapza — Visit Page */
+
+/* ── Base ─────────────────────────────────────────────────────── */
+.visit {
+  min-height: 100vh;
+  background: radial-gradient(circle at 14% 12%, var(--nbcfc-primary-tint), transparent 46%),
+    radial-gradient(circle at 86% 8%, var(--nbcfc-secondary-tint), transparent 44%), var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Poppins', sans-serif;
+  overflow-x: hidden;
+}
+
+.visit__main { width: 100%; }
+.visit section[id] { scroll-margin-top: 5rem; }
+
+/* ── HERO (Elevation-style: content at bottom) ──────────────────── */
+.visit__hero {
+  position: relative;
+  height: 90vh;
+  height: 90dvh;
+  min-height: 560px;
+  max-height: 900px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  padding: 0 0 clamp(3rem, 8vw, 5rem);
+  box-sizing: border-box;
+  /* Photo is a partial-opacity layer: it composites over this element, so
+     without a backing it picks up the page background and washes out in
+     light mode (#f5f5f5). `--hero-backing` is declared with the rest of the
+     hero palette in src/styles/page-hero.css. */
+  background-color: var(--hero-backing);
+}
+.visit__hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.visit__hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 10%;
+}
+.visit__hero-overlay {
+  position: absolute;
+  inset: 0;
+  /* Reads the shared scrim tokens, so tone has one owner (page-hero.css). */
+  background: linear-gradient(to bottom, var(--hero-scrim-soft) 0%, var(--hero-scrim-mid) 50%, var(--hero-scrim-strong) 100%);
+  z-index: 2;
+}
+.visit__hero-content {
+  position: relative;
+  z-index: 3;
+  width: 100%;
+  max-width: 1200px;
+  padding: 0 1.75rem;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5rem;
+  text-align: left;
+  color: var(--nbcfc-on-media);
+}
+@media (min-width: 768px) {
+  .visit__hero-content {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+}
+.visit__hero-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+@media (max-width: 767px) {
+  .visit__hero-content {
+    align-items: center;
+    text-align: center;
+  }
+  .visit__hero-text {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .visit__hero-title,
+  .visit__hero-subtitle { text-align: center; }
+  .visit__hero-actions {
+    width: 100%;
+    justify-content: center;
+    align-items: stretch;
+  }
+}
+.visit__hero-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2.8rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+  margin: 0 0 1.1rem;
+  letter-spacing: -0.02em;
+  color: var(--hero-text);
+  text-shadow: 0 4px 24px rgba(0,0,0,0.4);
+}
+.visit__hero-subtitle {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1rem, 2vw, 1.2rem);
+  line-height: 1.65;
+  color: var(--hero-text-secondary);
+  margin: 0;
+  max-width: 600px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.visit__hero-br { display: none; }
+@media (min-width: 560px) { .visit__hero-br { display: inline; } }
+.visit__hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  justify-content: flex-start;
+  flex-shrink: 0;
+}
+@media (min-width: 768px) {
+  .visit__hero-actions { justify-content: flex-end; }
+}
+
+/* Compact service times strip just under hero */
+.visit__service-strip {
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  background: var(--overlay-bg);
+  color: var(--nbcfc-on-media);
+}
+
+.visit__service-strip-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0.8rem 1.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  font-family: 'Poppins', sans-serif;
+}
+
+.visit__service-strip-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  opacity: 0.9;
+}
+
+.visit__service-strip-times {
+  font-size: 0.92rem;
+  font-weight: 500;
+}
+
+@media (max-width: 560px) {
+  .visit__service-strip-inner {
+    padding: 0.75rem 1.1rem;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* ── CTA buttons (solid brand, pill) ───────────────────────────── */
+.visit__cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 28px;
+  border-radius: var(--radius-control);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  border: 2px solid transparent;
+  transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  font-family: 'Poppins', sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+}
+.visit__cta:focus-visible { outline: 2px solid var(--nbcfc-primary); outline-offset: 3px; }
+.visit__cta--primary {
+  background: var(--nbcfc-on-primary);
+  color: var(--nbcfc-primary-text);
+  border-color: var(--nbcfc-on-primary);
+}
+.visit__cta--primary:hover {
+  background: color-mix(in srgb, var(--nbcfc-on-primary) 92%, var(--nbcfc-primary-tint));
+  border-color: color-mix(in srgb, var(--nbcfc-on-primary) 92%, var(--nbcfc-primary-tint));
+  color: var(--nbcfc-primary-text);
+  transform: translateY(-2px);
+}
+.visit__cta--secondary {
+  /* #458787 under white text measures 4.14:1; the dim token measures 5.70:1. */
+  background: var(--nbcfc-primary-dim);
+  color: var(--nbcfc-on-primary);
+  border-color: var(--nbcfc-primary-dim);
+}
+.visit__cta--secondary:hover {
+  /* --nbcfc-secondary (#5d9c7e) under white is 3.22:1. Darkened 20% it keeps the
+     hue and measures 4.76:1. */
+  background: color-mix(in srgb, var(--nbcfc-secondary) 80%, #000);
+  border-color: color-mix(in srgb, var(--nbcfc-secondary) 80%, #000);
+  color: var(--nbcfc-on-primary);
+  transform: translateY(-2px);
+}
+.visit__cta--outline {
+  background: transparent;
+  color: var(--nbcfc-primary-text);
+  border-color: var(--nbcfc-primary);
+}
+.visit__cta--outline:hover { background: var(--nbcfc-primary-tint); transform: translateY(-2px); }
+
+/* ── Container & sections ─────────────────────────────────────── */
+.visit__container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 1.5rem 5rem;
+}
+.visit__section {
+  padding: 4.5rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+.visit__section:last-child { border-bottom: none; }
+
+.visit__section-eyebrow {
+  display: inline-block;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--nbcfc-secondary);
+  margin-bottom: 0.6rem;
+}
+.visit__section-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.5rem, 3.5vw, 2rem);
+  font-weight: 700;
+  color: var(--nbcfc-primary-text);
+  margin: 0 0 0.85rem;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  /* The gradient bar that used to sit under every heading lived in a `::after`
+     anchored here, and `position: relative` existed only to anchor it. Both the
+     bar and the anchor are removed: the heading is carried by its weight and
+     the eyebrow above it, which is the same device the survey band uses. No
+     `::after` on this class anywhere now. */
+}
+.visit__section-intro {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1rem, 2vw, 1.1rem);
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0 0 2rem;
+  max-width: 680px;
+}
+
+/* ── First-Time Visitor Journey (timeline) ─────────────────────── */
+.visit__journey {
+  border-bottom: none;
+  padding-bottom: 1rem;
+}
+
+.visit__journey-steps {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  position: relative;
+}
+
+.visit__journey-steps::before {
+  content: '';
+  position: absolute;
+  left: 20px;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(69, 135, 135, 0.16);
+}
+
+.visit__journey-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 2fr);
+  gap: 1.5rem;
+  padding: 1.25rem 1.25rem 1.25rem 3rem;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.12);
+  transition:
+    border-color 0.25s ease,
+    box-shadow 0.25s ease,
+    transform 0.25s ease,
+    background 0.25s ease;
+}
+
+.visit__journey-step::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 22px;
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  border: 3px solid var(--bg-primary);
+  background: rgba(69, 135, 135, 0.6);
+  box-shadow: 0 0 0 4px rgba(69, 135, 135, 0.2);
+}
+
+.visit__journey-step--active {
+  border-color: rgba(69, 135, 135, 0.85);
+  /* The green stop was rgba(93,156,126,0.95) — white on it measured 3.46:1 and
+     the step label (itself green) measured 1.07:1. Darkened to the same hue at
+     8.30:1 under white; the label flips below. */
+  background: linear-gradient(
+      120deg,
+      rgba(69, 135, 135, 0.35),
+      rgba(47, 92, 69, 0.95)
+    );
+  transform: translateY(-3px);
+  box-shadow: 0 10px 32px rgba(69, 135, 135, 0.55);
+}
+
+/* The active step paints a dark gradient in BOTH themes, so every text role
+   inside it has to be theme-independent. --text-primary and --text-secondary
+   flip to near-black under .light and would land on that gradient at about
+   1.9:1, so these are fixed light values. */
+.visit__journey-step--active .visit__journey-step-label {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.visit__journey-step--active .visit__journey-step-title {
+  color: #ffffff;
+}
+
+.visit__journey-step--active .visit__journey-step-body {
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.visit__journey-step--active::before {
+  background: var(--nbcfc-primary);
+  box-shadow: 0 0 0 6px rgba(69, 135, 135, 0.45);
+}
+
+.visit__journey-media {
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--bg-secondary);
+  aspect-ratio: 4 / 3;
+}
+
+.visit__journey-media img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s ease, filter 0.35s ease, opacity 0.35s ease;
+}
+
+.visit__journey-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.visit__journey-step-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--nbcfc-secondary-text);
+}
+
+.visit__journey-step-number {
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(69, 135, 135, 0.5);
+  background: rgba(69, 135, 135, 0.12);
+  font-weight: 700;
+}
+
+.visit__journey-step-tag {
+  opacity: 0.9;
+  font-weight: 600;
+}
+
+.visit__journey-step-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.visit__journey-step-body {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+.visit__journey-step--active .visit__journey-media img {
+  transform: scale(1.05);
+  filter: saturate(1.1);
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .visit__journey-steps::before {
+    left: 14px;
+  }
+
+  .visit__journey-step {
+    grid-template-columns: 1fr;
+    padding: 1.1rem 1.1rem 1.1rem 2.75rem;
+  }
+
+  .visit__journey-media {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@media (max-width: 560px) {
+  .visit__journey {
+    padding-top: 3.25rem;
+  }
+
+  .visit__journey-step {
+    padding-left: 2.5rem;
+  }
+
+  .visit__journey-step::before {
+    left: 9px;
+  }
+
+  /* Reduce image cropping on small screens */
+  .visit__journey-media {
+    aspect-ratio: auto;
+  }
+
+  .visit__journey-media img {
+    height: auto;
+    object-fit: contain;
+  }
+}
+
+/* ── WHAT TO EXPECT — a printed contents sheet, not a card grid ───
+   Five entries set as typographic rows on hairlines: title, body, air.
+   No ordinals, no accent bars. The `01–05` numerals read as template
+   filler, and the gradient bar that sat under every `/visit` heading (see
+   `.visit__section-title` above — removed page-wide) read as decoration
+   laid on top of the hairlines. Order is carried by the document — this is
+   an `<ol>` — and prominence by the lead entry, so neither a number nor a
+   rule has to say it. The survey entry is one closing band and keeps its
+   photograph in its own cell. */
+.visit__expect-head {
+  margin-bottom: 2rem;
+}
+/* The section intro has its own 2rem tail; inside the rail that would double
+   the gap before the first hairline, so the head owns the spacing. */
+.visit__expect-head .visit__section-intro { margin-bottom: 0; }
+
+.visit__expect-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.visit__expect-row {
+  padding: 1.4rem 0;
+  border-bottom: 1px solid var(--border-color);
+}
+
+/* One step of prominence, on the first entry only — an entry point with no
+   numeral and no rule to point at it. */
+.visit__expect-row:first-child { padding-top: 0.7rem; }
+.visit__expect-row:first-child .visit__expect-title { font-size: 1.375rem; }
+
+.visit__expect-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  line-height: 1.35;
+  letter-spacing: -0.005em;
+  color: var(--text-primary);
+  margin: 0 0 0.4rem;
+  transition: color 0.2s ease;
+}
+.visit__expect-row:hover .visit__expect-title { color: var(--nbcfc-primary-text); }
+
+.visit__expect-body {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 54ch;
+}
+
+/* ── Survey entry — closing band, photograph intact ─────────────── */
+.visit__expect-survey {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 40%);
+  align-items: stretch;
+  width: 100%;
+  margin-top: 2.75rem;
+  padding: 0;
+  font: inherit;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  background: #0b1524;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-control);
+  overflow: hidden;
+  transition: border-color 0.25s ease;
+}
+.visit__expect-survey:hover { border-color: var(--nbcfc-primary); }
+.visit__expect-survey:focus-visible {
+  outline: 2px solid var(--nbcfc-primary);
+  outline-offset: 3px;
+}
+
+.visit__expect-survey-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.55rem;
+  padding: 1.9rem 1.75rem;
+}
+
+.visit__expect-survey-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.visit__expect-survey-body {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9375rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 40ch;
+}
+
+/* The photograph keeps its own cell, so nothing is laid over it and the
+   crop is the only thing the eye reads on that side. */
+.visit__expect-survey-media {
+  display: block;
+  min-height: 250px;
+  background: url('/images/experience-survey-bg.jpg') center 30% / cover no-repeat;
+}
+
+.visit__expect-cta {
+  display: inline-block;
+  margin-top: 0.35rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #8bb8b8;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* Wide screens: the heading becomes a rail beside the list, and the
+   survey band spans both columns as the section's closing note. */
+@media (min-width: 1024px) {
+  .visit__expect {
+    display: grid;
+    grid-template-columns: minmax(0, 15.5rem) minmax(0, 1fr);
+    column-gap: 3.5rem;
+    align-items: start;
+  }
+  /* No sticky here: `.visit` is an `overflow-x: hidden` scroll container, so a
+     sticky rail would stick to that container instead of the page and scroll
+     away with it. The list is short enough that the rail stays in view. */
+  .visit__expect-head { margin-bottom: 0; }
+  .visit__expect-survey { grid-column: 1 / -1; }
+}
+
+/* ── Live broadcast block ─────────────────────────────────── */
+.visit__live-wrap {
+  margin-bottom: 1.75rem;
+}
+
+.visit__live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.visit__live-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #e11d48;
+  box-shadow: 0 0 0 4px rgba(225, 29, 72, 0.2);
+  animation: visit-live-pulse 2s ease-in-out infinite;
+}
+
+@keyframes visit-live-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visit__live-dot { animation: none; }
+}
+
+/* ── WestSide Coffee section ──────────────────────────────────── */
+.visit__westside-image {
+  margin-top: 2rem;
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  aspect-ratio: 16 / 9;
+  max-height: 420px;
+  background: var(--bg-secondary);
+}
+
+.visit__westside-image img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* ── Testimonials strip ───────────────────────────────────────── */
+.visit__testimonials {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  padding: 2rem 0 0;
+  border-top: 1px solid var(--border-color);
+}
+.visit__testimonial {
+  padding: 1.25rem 1.5rem;
+  background: var(--nbcfc-primary-tint);
+  border-radius: 12px;
+  border-left: 3px solid var(--nbcfc-primary);
+}
+.visit__testimonial-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  font-style: italic;
+  margin: 0 0 0.75rem;
+}
+.visit__testimonial-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--nbcfc-primary-text);
+  letter-spacing: 0.03em;
+}
+
+/* ── Location grid (address + map) ───────────────────────────── */
+.visit__location-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+  align-items: stretch;
+}
+.visit__address-card {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.75rem;
+  background: var(--nbcfc-primary-tint);
+  border-radius: 14px;
+  border-left: 4px solid var(--nbcfc-primary);
+}
+.visit__address-card strong {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+.visit__address-card p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  margin: 0;
+}
+.visit__map-embed {
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  min-height: 240px;
+  box-shadow: 0 18px 36px -28px var(--nbcfc-primary-border);
+}
+.visit__map-embed iframe {
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+  border: 0;
+  display: block;
+}
+
+/* ── Kids section ─────────────────────────────────────────────── */
+.visit__kids-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+.visit__kids-card {
+  padding: 1.5rem 1.75rem;
+  background: var(--card-bg);
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+}
+.visit__kids-card:hover {
+  border-color: var(--nbcfc-primary-border);
+  box-shadow: 0 18px 36px -30px var(--nbcfc-primary-border);
+}
+.visit__kids-card h3 {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--nbcfc-primary-text);
+  margin: 0 0 0.6rem;
+}
+.visit__kids-card p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin: 0;
+}
+.visit__kids-card--highlight {
+  border-color: var(--nbcfc-primary-border);
+  background: var(--nbcfc-primary-tint);
+  border-left: 4px solid var(--nbcfc-secondary);
+}
+.visit__kids-card--highlight h3 { color: var(--nbcfc-secondary); }
+
+/* ── Stream caption (service-times note under the live player) ─── */
+.visit__youtube-caption {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  padding: 0.6rem 1rem;
+  margin-bottom: 1.75rem;
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-color);
+  border-radius: 14px;
+  text-align: center;
+}
+
+/* ── Online buttons ───────────────────────────────────────────── */
+.visit__online-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.875rem;
+}
+.visit__platform-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 11px 22px;
+  border-radius: var(--radius-control);
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+  border: 2px solid transparent;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+.visit__platform-btn:hover { transform: translateY(-2px); }
+.visit__platform-btn:focus-visible { outline: 2px solid var(--nbcfc-primary); outline-offset: 3px; }
+.visit__platform-btn--youtube {
+  /* Same 4.14:1 defect: primary fill under on-primary text. */
+  background: var(--nbcfc-primary-dim);
+  color: var(--nbcfc-on-primary);
+  border-color: var(--nbcfc-primary-dim);
+  box-shadow: 0 18px 36px -30px var(--nbcfc-primary-border);
+}
+.visit__platform-btn--youtube:hover {
+  background: color-mix(in srgb, var(--nbcfc-secondary) 80%, #000);
+  border-color: color-mix(in srgb, var(--nbcfc-secondary) 80%, #000);
+  box-shadow: 0 18px 36px -28px var(--nbcfc-primary-border);
+}
+.visit__platform-btn--facebook {
+  background: transparent;
+  color: var(--nbcfc-primary-text);
+  border-color: var(--nbcfc-primary-border);
+  box-shadow: none;
+}
+.visit__platform-btn--facebook:hover {
+  background: var(--nbcfc-primary-tint);
+  border-color: var(--nbcfc-primary);
+}
+.visit__platform-btn--stream {
+  background: transparent;
+  color: var(--nbcfc-primary-text);
+  border-color: var(--nbcfc-primary-border);
+}
+.visit__platform-btn--stream:hover {
+  background: var(--nbcfc-primary-tint);
+  border-color: var(--nbcfc-primary);
+}
+.visit__platform-icon { font-size: 0.85rem; font-style: normal; line-height: 1; }
+
+/* ── Service Times ────────────────────────────────────────────── */
+.visit__times { display: flex; flex-direction: column; gap: 0.875rem; }
+.visit__time-block {
+  display: flex;
+  flex-direction: column;
+  padding: 1.1rem 1.5rem;
+  background: rgba(69,135,135,0.07);
+  border-radius: 12px;
+  border-left: 4px solid var(--nbcfc-primary);
+  transition: background 0.2s ease;
+}
+.visit__time-block:hover { background: var(--nbcfc-primary-tint); }
+.visit__time-block strong {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--nbcfc-primary-text);
+  margin-bottom: 0.25rem;
+}
+.visit__time-block span {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.visit__section--office { margin-top: 2rem; }
+
+/* ── FAQ ──────────────────────────────────────────────────────── */
+.visit__faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+}
+.visit__faq-item {
+  border-bottom: 1px solid var(--border-color);
+  background: var(--card-bg);
+  transition: background 0.2s ease;
+}
+.visit__faq-item:last-child { border-bottom: none; }
+.visit__faq-item--open { background: var(--nbcfc-primary-tint); }
+.visit__faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.97rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: color 0.2s ease;
+}
+.visit__faq-question:hover { color: var(--nbcfc-primary-text); }
+.visit__faq-question:focus-visible { outline: 2px solid var(--nbcfc-primary); outline-offset: -2px; }
+.visit__faq-icon {
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--nbcfc-primary-text);
+  flex-shrink: 0;
+  line-height: 1;
+  width: 24px;
+  text-align: center;
+}
+.visit__faq-answer {
+  overflow: hidden;
+}
+.visit__faq-answer p {
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  margin: 0;
+  padding: 0 1.5rem 1.25rem;
+}
+
+/* ── Contact ──────────────────────────────────────────────────── */
+.visit__contact-block {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  background: var(--card-bg);
+  border-radius: 14px;
+  border: 1px solid var(--border-color);
+  overflow: hidden;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+}
+.visit__contact-row {
+  display: flex;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+.visit__contact-row:last-child { border-bottom: none; }
+.visit__contact-label {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--nbcfc-primary-text);
+  flex-shrink: 0;
+  width: 80px;
+}
+.visit__contact-link { display: inline-flex; align-items: center; min-height: 24px; border-radius: var(--radius-control); color: var(--text-primary); text-decoration: none; font-weight: 500; transition: color 0.2s ease; }
+.visit__contact-link:hover { color: var(--nbcfc-primary-text); text-decoration: underline; }
+/* The radius lives on the box above so the outline follows it; §5 counts an outline
+   as a painted corner, so this element is a control and takes the ladder value. */
+.visit__contact-link:focus-visible { outline: 2px solid var(--nbcfc-primary); outline-offset: 2px; }
+
+.visit__contact-value {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.visit__contact-whatsapp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 18px;
+  border-radius: var(--radius-control);
+  /* #458787 under white is 4.14:1 — under AA at this 14.4px label. */
+  background: var(--nbcfc-primary-dim);
+  color: var(--nbcfc-on-primary);
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+  border: none;
+  box-shadow: 0 18px 36px -30px var(--nbcfc-primary-border);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.visit__contact-whatsapp-btn:hover {
+  /* Was var(--nbcfc-secondary) — #5d9c7e under white is 3.22:1. */
+  background: color-mix(in srgb, var(--nbcfc-secondary) 78%, #000);
+  transform: translateY(-1px);
+  box-shadow: 0 18px 36px -28px var(--nbcfc-primary-border);
+}
+
+.visit__contact-whatsapp-btn:focus-visible {
+  outline: 2px solid var(--nbcfc-primary);
+  outline-offset: 2px;
+}
+
+.visit__contact-note {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* ── Quick Links ──────────────────────────────────────────────── */
+.visit__quick-links { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.visit__quick-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  color: var(--text-primary);
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-control);
+  text-decoration: none;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 500;
+  font-size: 0.9rem;
+  transition: border-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.visit__quick-link:hover { color: var(--nbcfc-primary-text); border-color: var(--nbcfc-primary); transform: translateY(-2px); box-shadow: 0 4px 14px rgba(69,135,135,0.12); }
+.visit__quick-link:hover { color: var(--nbcfc-primary-text); border-color: var(--nbcfc-primary); transform: translateY(-2px); box-shadow: 0 18px 36px -30px var(--nbcfc-primary-border); }
+.visit__quick-link:focus-visible { outline: 2px solid var(--nbcfc-primary); outline-offset: 2px; }
+
+/* ── Responsive ───────────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .visit__expect-survey      { grid-template-columns: 1fr; }
+  .visit__expect-survey-media { min-height: 200px; }
+  .visit__testimonials      { grid-template-columns: 1fr; }
+  .visit__location-grid     { grid-template-columns: 1fr; }
+  .visit__map-embed         { min-height: 280px; }
+  .visit__map-embed iframe  { min-height: 280px; }
+}
+
+@media (max-width: 768px) {
+  .visit__hero              { min-height: 70vh; min-height: 70dvh; }
+  .visit__container         { padding: 0 1.25rem 4rem; }
+  .visit__section           { padding: 3.5rem 0; }
+  .visit__hero-actions      { flex-direction: column; align-items: center; }
+  .visit__cta               { width: 100%; max-width: 300px; }
+  .visit__kids-grid         { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 560px) {
+  .visit__hero              { min-height: 65vh; min-height: 65dvh; }
+  .visit__hero-content      { padding: 1.5rem 1rem; }
+  .visit__container         { padding: 0 1rem 3rem; }
+  .visit__section           { padding: 2.75rem 0; }
+  .visit__online-links      { flex-direction: column; }
+  .visit__platform-btn      { width: 100%; justify-content: center; }
+  .visit__contact-row       { flex-direction: column; gap: 0.3rem; }
+  .visit__contact-label     { width: auto; }
+  .visit__quick-link        { flex: 1 1 calc(50% - 0.375rem); justify-content: center; }
+}
+
+/* 480px — Elevation-style small mobile (between 560 and 375) */
+@media (max-width: 480px) {
+  .visit__hero              { min-height: 62vh; min-height: 62dvh; }
+  .visit__hero-title        { font-size: clamp(2.25rem, 10vw, 2.8rem); }
+  .visit__hero-subtitle     { font-size: 0.9375rem; }
+  .visit__container         { padding: 0 1.125rem 3.25rem; }
+  .visit__section           { padding: 3rem 0; }
+  .visit__section-title     { font-size: 1.375rem; }
+  .visit__section-intro     { font-size: 0.9375rem; }
+  .visit__cta               { padding: 12px 24px; font-size: 0.9rem; }
+}
+
+@media (max-width: 375px) {
+  .visit__hero              { min-height: 60vh; min-height: 60dvh; }
+  .visit__quick-link        { flex: 1 1 100%; }
+}
+
+/* ── Light mode ───────────────────────────────────────────────── */
+.light .visit__contact-block  { box-shadow: 0 4px 16px rgba(0,0,0,0.06); }
+.light .visit__address-card   { background: var(--nbcfc-primary-tint); }
+.light .visit__kids-card      { box-shadow: 0 2px 12px rgba(0,0,0,0.05); }
+.light .visit__faq-item       { background: var(--card-bg); }
+.light .visit__faq-item--open { background: var(--nbcfc-primary-tint); }
+
+/* Journey step tag — white text seated on a dark-teal chip so it
+   stays readable on the light card (plain white text would vanish). */
+.light .visit__journey-step-tag {
+  color: #ffffff;
+  background: #3a6f6f;
+  padding: 4px 12px;
+  border-radius: var(--radius-control);
+  opacity: 1;
+}

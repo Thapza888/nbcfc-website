@@ -1,6 +1,6 @@
 import React from 'react';
 import { Metadata } from 'next';
-import NbcfcCares from '../../pages/nbcfc-cares/NbcfcCares';
+import NbcfcCares from '../../views/nbcfc-cares/NbcfcCares';
 
 export const metadata: Metadata = {
     title: 'NBCFC Cares | New Beginnings Christian Family Church',

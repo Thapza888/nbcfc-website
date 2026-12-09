@@ -1,7 +1,7 @@
 // Programmer by Thapza
 import React from 'react';
 import { Metadata } from 'next';
-import Locations from '../../pages/Locations/Locations';
+import Locations from '../../views/Locations/Locations';
 
 export const metadata: Metadata = {
   title: 'Locations & Directions | New Beginnings Christian Family Church',

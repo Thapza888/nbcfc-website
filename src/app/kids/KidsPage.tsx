@@ -8,7 +8,7 @@ import KidsScriptureSplit from '../../components/Kids/KidsScriptureSplit';
 import KidsFloatingPromo from '../../components/Kids/KidsFloatingPromo';
 import KidsAmbientLego from '../../components/Kids/KidsAmbientLego';
 import { cldHeroSrc, cldSrcSet, cldImage } from '../../lib/hero-image';
-import '../../pages/Kids/Kids.css';
+import '../../views/Kids/Kids.css';
 
 const KIDS_WHATSAPP_URL = 'https://wa.me/27824888582?text=Hi';
 

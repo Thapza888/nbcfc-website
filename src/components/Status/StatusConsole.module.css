@@ -458,6 +458,25 @@
   font-weight: 600;
 }
 
+/* A non-2xx the checker accepted as healthy (POST-only endpoint answering a
+   GET, or a bot wall). Mute the number and label it, so a healthy row is never
+   read as an error. */
+.codeExpected {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.expected {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--text-meta);
+  white-space: nowrap;
+}
+
 /* ── footer ─────────────────────────────────────────────────────────── */
 
 .foot {

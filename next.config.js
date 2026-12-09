@@ -57,7 +57,9 @@ const nextConfig = {
       { source: '/new-believer', destination: '/new-believers', permanent: true },
       { source: '/newbelievers', destination: '/new-believers', permanent: true },
       { source: '/NewBelievers', destination: '/new-believers', permanent: true },
-      { source: '/SeriesDiscussionsSurvey', destination: '/Beyond-survey', permanent: true },
+      // /streaming page removed (2026-12). The church streams live on YouTube,
+      // so every existing "watch live" link now lands on the channel's live page.
+      { source: '/streaming', destination: 'https://www.youtube.com/@NBCFConline/live', permanent: false },
     ];
   },
 }

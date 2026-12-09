@@ -1,8 +1,8 @@
 'use client';
 
 import React, { useState } from 'react';
-import '../../pages/SeriesDiscussionsSurvey/SeriesDiscussionsSurvey.css';
-import KidsChurchSurveyProtected from '../../pages/KidsChurchSurvey/Protected';
+import '../../views/SeriesDiscussionsSurvey/SeriesDiscussionsSurvey.css';
+import KidsChurchSurveyProtected from '../../views/KidsChurchSurvey/Protected';
 
 /* ═══════ NBCFC Brand Overrides ═══════
    Replaces Beyond Conference yellow/charcoal theme with

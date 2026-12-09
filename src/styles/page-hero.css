@@ -14,10 +14,15 @@
 
    Eleven routes carry these classes.
 
-   Converted to the shell (7) — each had its superseded declarations removed
+   Converted to the shell (8) — each had its superseded declarations removed
    from its own stylesheet, so this file is the only source for the shell:
      /baptism, /new-building-project, /events, /contact, /sermons,
-     /resources, /new-believers
+     /resources, /new-believers, /growth-track
+
+   `/growth-track` (and its `/next-steps` alias) carries one route-scoped
+   addition: a deferred silent background loop inside `.page-hero__bg`.
+   `NextSteps.css` owns only that loop and its poster fallback; every geometry,
+   scrim and type rule comes from this sheet, so the hero matches the family.
 
    Already on the reference (4) — the reference and its peers; only the black
    backing was added:
@@ -30,7 +35,6 @@
        /supernatural-bible-institute   video surface (`/sbi-hero.mp4`)
        /kids                           LEGO-themed split
        /youth                          campaign masthead
-       /growth-track, /next-steps      graphic-panel hero
        /nbcfc-cares                    solid two-column split
        /worship                        `worship-modern-hero`
 

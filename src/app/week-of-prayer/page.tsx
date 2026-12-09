@@ -1,7 +1,7 @@
 // Programmer by Thapza
 import React from 'react';
 import { Metadata } from 'next';
-import WeekOfPrayerPage from '../../pages/WeekOfPrayerPage/WeekOfPrayerPage';
+import WeekOfPrayerPage from '../../views/WeekOfPrayerPage/WeekOfPrayerPage';
 
 export const metadata: Metadata = {
   title: 'Week of Prayer — Zoom Links • NBCFC',

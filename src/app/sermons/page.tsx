@@ -1,7 +1,7 @@
 // Programmer by Thapza
 import React from 'react';
 import { Metadata } from 'next';
-import Sermons from '../../pages/Sermons/Sermons';
+import Sermons from '../../views/Sermons/Sermons';
 import { getLatestSermonVideoInput } from '../lib/latest-sermon-schema';
 import { getVideoObjectSchema, serializeJsonLd } from '../lib/structured-data';
 import { getCuratedSermons, youtubeIdFromUrl } from '../../lib/sermon-catalogue';

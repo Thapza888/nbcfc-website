@@ -1,25 +1,24 @@
 import React from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
-import Home from './pages/Home/Home';
-import About from './pages/About/About';
-import Products from './pages/Products/Products';
-import NotFound from './pages/NotFound/NotFound';
-import Sermons from './pages/Sermons/Sermons';
-import Giving from './pages/Giving/Giving';
-import Groups from './pages/Groups/Groups';
-import Events from './pages/Events/Events';
-import SermonDetail from './pages/Sermons/SermonDetail';
-import EventDetail from './pages/Events/EventDetail';
-import Youth from './pages/Youth/Youth';
-import NextSteps from './pages/NextSteps/NextSteps';
-import SBI from './pages/SBI/SBI';
-import Pastors from './pages/Pastors/Pastors';
-import OurStory from './pages/OurStory/OurStory';
-import Kids from './pages/Kids/Kids';
-import Worship from './pages/Worship/Worship';
-import Baptism from './pages/Baptism/Baptism';
-import Contact from './pages/Contact/Contact';
-import NewBuilding from './pages/NewBuilding/NewBuilding';
+import Home from './views/Home/Home';
+import About from './views/About/About';
+import NotFound from './views/NotFound/NotFound';
+import Sermons from './views/Sermons/Sermons';
+import Giving from './views/Giving/Giving';
+import Groups from './views/Groups/Groups';
+import Events from './views/Events/Events';
+import SermonDetail from './views/Sermons/SermonDetail';
+import EventDetail from './views/Events/EventDetail';
+import Youth from './views/Youth/Youth';
+import NextSteps from './views/NextSteps/NextSteps';
+import SBI from './views/SBI/SBI';
+import Pastors from './views/Pastors/Pastors';
+import OurStory from './views/OurStory/OurStory';
+import Kids from './views/Kids/Kids';
+import Worship from './views/Worship/Worship';
+import Baptism from './views/Baptism/Baptism';
+import Contact from './views/Contact/Contact';
+import NewBuilding from './views/NewBuilding/NewBuilding';
 import Header from './components/Common/Header/Header';
 import Footer from './components/Common/Footer/Footer';
 import './styles/global.css';
@@ -45,7 +44,6 @@ function App() {
             <Route path="/small-groups" element={<Groups />} />
             <Route path="/events" element={<Events />} />
             <Route path="/events/:id" element={<EventDetail />} />
-            <Route path="/products" element={<Products />} />
             <Route path="/youth" element={<Youth />} />
             <Route path="/growth-track" element={<NextSteps />} />
             <Route path="/supernatural-bible-institute" element={<SBI />} />

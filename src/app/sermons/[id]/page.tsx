@@ -2,7 +2,7 @@
 import React from 'react';
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import SermonDetail from '../../../pages/Sermons/SermonDetail';
+import SermonDetail from '../../../views/Sermons/SermonDetail';
 import {
   getCuratedSermons,
   displayTitle,

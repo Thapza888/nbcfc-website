@@ -1083,7 +1083,298 @@ $nbcfc-dark: #121212;
   min-width: 0;
 }
 
-.contact__hero-img {-o-object-fit: cover; -o-object-position: center 30%; object-position: center 30%; opacity: 0.55;}
+/* --------------------------------------------------------------------------
+   Contact hero — "the front desk", not another poster.
+
+   Every other inner route opens with the shared full-bleed photo hero. Contact
+   is the one page whose whole job is "reach us", so it does not: the church's
+   photograph is framed as a print on the right, and the type plus the two ways
+   to reach us sit on a matte ink panel on the left. Two consequences, both the
+   point of the change — the fastest path to the church is inside the first
+   screen instead of a section below it, and the text sits on a solid ground, so
+   it no longer depends on a scrim laid over a photograph for its contrast.
+   Route-scoped to /contact; the shared `.page-hero` shell (page-hero.css) is
+   untouched for the other routes.
+   -------------------------------------------------------------------------- */
+.contact__hero {
+  position: relative;
+  overflow: hidden;
+  background-color: #0f1515;
+  color: #fff;
+  padding: clamp(3.25rem, 7vw, 5.5rem) 0;
+}
+
+/* Brand teal, very faint, off the same values the page ground already uses. */
+.contact__hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(13, 148, 136, 0.16) 0%, transparent 55%),
+    radial-gradient(ellipse at 100% 100%, rgba(69, 135, 135, 0.14) 0%, transparent 52%);
+}
+
+.contact__hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 0 var(--contact-inline-pad);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(2.25rem, 5vw, 3.5rem);
+  align-items: center;
+}
+
+@media (min-width: 880px) {
+  .contact__hero-inner {
+    grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+  }
+}
+
+.contact__hero-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.15rem;
+  min-width: 0;
+}
+
+.contact__hero-title {
+  font-family: Montserrat, sans-serif;
+  font-size: clamp(2.3rem, 6vw, 4rem);
+  font-weight: 800;
+  line-height: 1.03;
+  letter-spacing: -0.028em;
+  margin: 0;
+  color: #fff;
+}
+
+.contact__hero-subtitle {
+  font-family: Poppins, sans-serif;
+  font-size: clamp(0.95rem, 1.7vw, 1.1rem);
+  font-weight: 400;
+  line-height: 1.7;
+  margin: 0;
+  max-width: 34rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* The photograph, framed as a print rather than used as a full-bleed ground —
+   full opacity inside the frame, so it is seen rather than dimmed under type. */
+.contact__hero-media {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+  max-height: 420px;
+  box-shadow:
+    0 30px 60px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+@media (min-width: 880px) {
+  .contact__hero-media {
+    aspect-ratio: 4 / 5;
+    max-height: 500px;
+  }
+}
+
+.contact__hero-media picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.contact__hero-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+/* --------------------------------------------------------------------------
+   Quick contact — WhatsApp / Email, above the fold.
+   WhatsApp leads and is dressed as WhatsApp: the house green #25d366 (the same
+   value the mobile menu uses), the glyph, and the word. Someone tapping it
+   knows it opens WhatsApp before the tap, not after. Keeping the number here
+   also means it has exactly one display source, in step with Header.jsx.
+   -------------------------------------------------------------------------- */
+.contact__quick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(0.65rem, 2vw, 1rem);
+  margin-top: clamp(1.5rem, 4vw, 2.25rem);
+}
+
+.contact__quick-item {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 68px;
+  padding: 0.85rem 1.1rem;
+  border-radius: 16px;
+  border: 1px solid var(--card-border);
+  background: var(--card-bg);
+  color: var(--text-primary);
+  text-decoration: none;
+  min-width: 0;
+  transition:
+    transform 0.25s ease,
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.contact__quick-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: rgba(111, 176, 176, 0.14);
+  color: var(--nbcfc-primary-text);
+}
+
+.contact__quick-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+  min-width: 0;
+}
+
+.contact__quick-label {
+  font-family: Poppins, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-tertiary);
+}
+
+.contact__quick-value {
+  font-family: Montserrat, sans-serif;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  /* No truncation: a visibly wrapped address beats an invisible one. */
+  overflow-wrap: anywhere;
+}
+
+/* WhatsApp item — unmistakable before the tap. */
+.contact__quick-item--whatsapp {
+  border-color: rgba(37, 211, 102, 0.5);
+  background: rgba(37, 211, 102, 0.1);
+}
+
+.contact__quick-item--whatsapp .contact__quick-icon {
+  background: #25d366;
+  color: #05321a;
+}
+
+.contact__quick-item--whatsapp .contact__quick-label {
+  color: #25d366;
+}
+
+html.light .contact__quick-item--whatsapp .contact__quick-label,
+.light .contact__quick-item--whatsapp .contact__quick-label {
+  /* #25d366 is only ~1.9:1 on a light card; step to a deep green that clears
+     4.5:1 while still reading unmistakably WhatsApp. */
+  color: #0b7a3f;
+}
+
+/* Light-mode `--text-tertiary` is rgba(26,26,26,0.6) → ~4.45:1 on the light
+   card, a hair under AA for small text (axe flags it serious). Lift the small
+   labels on this page only; the shared token is left alone for every other
+   route. Scoped to /contact — the floating field labels were already failing. */
+html.light .contact__quick-label,
+.light .contact__quick-label,
+html.light .contact__input-group label,
+.light .contact__input-group label,
+html.light .contact__form-note,
+.light .contact__form-note {
+  color: rgba(26, 26, 26, 0.72);
+}
+
+@media (hover: hover) {
+  .contact__quick-item:hover {
+    transform: translateY(-3px);
+    border-color: var(--nbcfc-primary-border, rgba(69, 135, 135, 0.35));
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.12);
+  }
+
+  .contact__quick-item--whatsapp:hover {
+    border-color: #25d366;
+    box-shadow: 0 14px 32px rgba(37, 211, 102, 0.22);
+  }
+}
+
+/* Designed focus state — a keyboard craft credit, and a hard requirement. */
+.contact__quick-item:focus-visible {
+  outline: 2px solid var(--nbcfc-primary-text);
+  outline-offset: 3px;
+}
+
+/* Chips live inside the hero's ink panel now, so they take the hero's palette —
+   white ink — rather than the page palette, which would be dark ink in light
+   mode. Stacked one per row: this is an index of ways to reach us, and a wrapped
+   address reads worse than a stacked one. Three classes so these beat the
+   light-mode label fix above at every width. */
+.contact--modern .contact__hero .contact__quick {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+  width: 100%;
+  max-width: 30rem;
+}
+
+.contact--modern .contact__hero .contact__quick-item {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+.contact--modern .contact__hero .contact__quick-label {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.contact--modern .contact__hero .contact__quick-value {
+  color: #fff;
+}
+
+.contact--modern .contact__hero .contact__quick-icon {
+  background: rgba(111, 176, 176, 0.16);
+  color: #7fc4c4;
+}
+
+/* WhatsApp keeps its identity inside the hero too. */
+.contact--modern .contact__hero .contact__quick-item--whatsapp {
+  border-color: rgba(37, 211, 102, 0.55);
+  background: rgba(37, 211, 102, 0.12);
+}
+
+.contact--modern .contact__hero .contact__quick-item--whatsapp .contact__quick-label {
+  color: #25d366;
+}
+
+/* Keep the WhatsApp glyph on its own green tile — the hero icon tint above is
+   three classes, this is four, so it wins and the tile stays unmistakable. */
+.contact--modern .contact__hero .contact__quick-item--whatsapp .contact__quick-icon {
+  background: #25d366;
+  color: #05321a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact__quick-item,
+  .contact__quick-item:hover {
+    transition: none;
+    transform: none;
+  }
+}
 
 .contact__container {
   max-width: 1140px;
@@ -1528,6 +1819,106 @@ html.light .contact__glass-card,
   font-size: 0.95rem;
   color: var(--text-secondary);
   line-height: 1.6;
+}
+
+/* Reply expectation under the send button. */
+.contact__form-note {
+  margin: 1rem 0 0;
+  font-family: Poppins, sans-serif;
+  font-size: 0.88rem;
+  color: var(--text-tertiary);
+  text-align: center;
+}
+
+/* ── FAQ ──────────────────────────────────────────────────────────── */
+.contact__faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.contact__faq-item {
+  border-bottom: 1px solid var(--border-color);
+  background: var(--card-bg);
+  transition: background 0.2s ease;
+}
+
+.contact__faq-item:last-child {
+  border-bottom: none;
+}
+
+.contact__faq-item--open {
+  background: var(--nbcfc-primary-tint);
+}
+
+.contact__faq-question {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 1.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-family: Poppins, sans-serif;
+  font-size: 0.97rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  transition: color 0.2s ease;
+}
+
+.contact__faq-question:hover {
+  color: var(--nbcfc-primary-text);
+}
+
+.contact__faq-question:focus-visible {
+  outline: 2px solid var(--nbcfc-primary-text);
+  outline-offset: -2px;
+}
+
+.contact__faq-icon {
+  font-size: 1.4rem;
+  font-weight: 400;
+  color: var(--nbcfc-primary-text);
+  flex-shrink: 0;
+  line-height: 1;
+  width: 24px;
+  text-align: center;
+}
+
+.contact__faq-answer {
+  overflow: hidden;
+}
+
+.contact__faq-answer p {
+  font-family: Poppins, sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: var(--text-secondary);
+  margin: 0;
+  padding: 0 1.5rem 1.25rem;
+}
+
+.contact__faq-answer a,
+.contact__faq-more a {
+  color: var(--nbcfc-primary-text);
+  font-weight: 600;
+}
+
+.contact__faq-more {
+  margin: 1.25rem auto 0;
+  max-width: 52rem;
+  text-align: center;
+  font-family: Poppins, sans-serif;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
 }
 
 /* Modern Form Card */

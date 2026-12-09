@@ -1,6 +1,6 @@
 import React from 'react';
 import { Metadata } from 'next';
-import NewBuilding from '../../pages/NewBuilding/NewBuilding';
+import NewBuilding from '../../views/NewBuilding/NewBuilding';
 
 export const metadata: Metadata = {
     title: 'New Building Project | New Beginnings Christian Family Church',

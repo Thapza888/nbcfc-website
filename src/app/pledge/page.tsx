@@ -1,6 +1,6 @@
 import React from 'react';
 import { Metadata } from 'next';
-import PledgePage from '../../pages/Pledge/PledgePage';
+import PledgePage from '../../views/Pledge/PledgePage';
 import { getPublicTotals } from '../../lib/pledge/totals';
 
 export const metadata: Metadata = {
