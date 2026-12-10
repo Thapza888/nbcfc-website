@@ -26,10 +26,10 @@ export async function GET() {
 
   const header = [
     'Received (SAST)',
-    'What we could do better',
-    'What they enjoyed',
-    'What would bring them back',
-    'Anything else',
+    'What’s one thing we could do better?',
+    'What did you enjoy most about your experience with us?',
+    'What would make you want to come back?',
+    'Anything else you’d like to add?',
     'Page',
   ];
 

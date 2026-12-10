@@ -1,15 +1,20 @@
-// /admin/surveys — the First Visit Survey responses.
+// /admin/surveys - the First Visit Survey responses.
+//
+// One of two survey inboxes; the Kids Church one sits at
+// /admin/surveys/kids-church and the tab strip moves between them.
 //
 // Server-rendered and session-guarded, same login as the campaign ledger.
 // Each row is anonymous by design: the survey never asks for a name or
 // contact, so the page shows the four answers, when it arrived, and the page
 // it came from. CSV download is the same data for a meeting or a spreadsheet.
+// The four questions are printed exactly as the form asks them.
 
 import React from 'react';
 import Link from 'next/link';
 import { redirect } from 'next/navigation';
 import { readAdminSession } from '../../../lib/pledge/session';
 import { prisma } from '../../../lib/prisma';
+import SurveyTabs from '../../../components/Admin/SurveyTabs';
 import styles from './surveys.module.css';
 
 export const dynamic = 'force-dynamic';
@@ -19,11 +24,15 @@ export const metadata = {
   robots: { index: false, follow: false },
 };
 
+// The four questions, verbatim from the form a visitor fills in
+// (views/Visit/ExperienceSurveyModal.jsx). The admin prints the question the
+// person actually answered, not a shorter version of it, so a reply can never
+// be misread against the wrong prompt. CSV headers use the same strings.
 const QUESTIONS = [
-  { field: 'improve', label: 'What we could do better' },
-  { field: 'enjoy', label: 'What they enjoyed' },
-  { field: 'comeback', label: 'What would bring them back' },
-  { field: 'extra', label: 'Anything else' },
+  { field: 'improve', label: 'What’s one thing we could do better?' },
+  { field: 'enjoy', label: 'What did you enjoy most about your experience with us?' },
+  { field: 'comeback', label: 'What would make you want to come back?' },
+  { field: 'extra', label: 'Anything else you’d like to add?' },
 ] as const;
 
 function formatReceived(date: Date) {
@@ -50,6 +59,7 @@ export default async function SurveysAdmin() {
   return (
     <main className={styles.page}>
       <div className={styles.shell}>
+        <SurveyTabs active="first-visit" />
         <header className={styles.header}>
           <p className={styles.eyebrow}>Admin</p>
           <h1 className={styles.title}>First Visit Survey</h1>
@@ -57,7 +67,7 @@ export default async function SurveysAdmin() {
             {responses.length === 0
               ? 'No responses yet.'
               : `${responses.length} ${responses.length === 1 ? 'response' : 'responses'}, newest first.`}{' '}
-            These are anonymous — the survey does not ask for a name or contact.
+            These are anonymous. The survey does not ask for a name or contact.
           </p>
           <div className={styles.actions}>
             <a className={styles.button} href="/api/admin/survey-export">
