@@ -172,7 +172,7 @@ export default function PledgePage({ initial }: Props) {
             </h1>
             <p className="page-hero__subtitle">
               When all of us are gone, there will be another generation preaching the gospel
-              in this area — and they will thank us for the sacrifices we made.
+              in this area. They will thank us for the sacrifices we made.
             </p>
           </div>
           <div className="pledge-hero__actions page-hero__cta">
@@ -194,8 +194,8 @@ export default function PledgePage({ initial }: Props) {
               What your pledge builds
             </h2>
             <p className="pledge-section__intro">
-              One campaign, three parts. A pledge counts towards the whole of it — these are
-              the amounts it pays for.
+              One campaign, three projects. However you give, it all counts towards the same
+              goal.
             </p>
           </header>
 
@@ -301,41 +301,39 @@ export default function PledgePage({ initial }: Props) {
 
         </section>
 
-        {/* ═══ 4. GIVING ═══ */}
-        <section id="pledge-giving" className="pledge-section" aria-labelledby="pledge-giving-title">
-          <header className="pledge-section__head">
-            <h2 id="pledge-giving-title" className="pledge-section__title">
-              Give today
-            </h2>
-            <p className="pledge-section__intro">
-              A pledge records what you intend to give. A gift moves it. Put your name before{' '}
-              <strong className="pledge-section__reference">{CAMPAIGN_REFERENCE}</strong> in the
-              reference on every transfer — with the plus sign — so the office can allocate it to
-              this campaign.
-            </p>
-          </header>
+        {/* ═══ 4. WAYS TO GIVE ═══ */}
+        <section id="pledge-giving" className="pledge-section pledge-giving" aria-label="Ways to give">
+          <p className="pledge-section__intro pledge-giving__lede">
+            A pledge is a promise you make. The money moves when you send it. However you choose
+            to give, put your name in front of{' '}
+            <strong className="pledge-section__reference">{CAMPAIGN_REFERENCE}</strong>, with the
+            plus sign, so the office knows the gift is for the building fund.
+          </p>
 
           <div className="pledge-rails">
             {/* SnapScan */}
             <div className="pledge-rail">
-              <h3 className="pledge-rail__title">SnapScan</h3>
+              {/* The mark below already carries the word "SnapScan". Printing the
+                  heading as well showed the name twice. The heading stays for
+                  structure and screen readers; the mark is the visual masthead. */}
+              <h3 className="visually-hidden">SnapScan</h3>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={SNAPSCAN_LOGO}
-                alt="SnapScan"
+                alt=""
                 className="pledge-rail__logo"
                 width="120"
                 height="40"
                 loading="lazy"
                 decoding="async"
               />
-              <p className="pledge-rail__text">Scan or tap to give in seconds.</p>
+              <p className="pledge-rail__text">Scan the code or tap to give. It takes seconds.</p>
               <a
                 href={SNAPSCAN_URL}
                 className="pledge-rail__btn"
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Give with SnapScan — opens in a new tab"
+                aria-label="Give with SnapScan, opens in a new tab"
               >
                 Give with SnapScan
               </a>
@@ -343,7 +341,9 @@ export default function PledgePage({ initial }: Props) {
 
             {/* PayFast */}
             <div className="pledge-rail">
-              <h3 className="pledge-rail__title">PayFast</h3>
+              {/* Same as SnapScan: the mark names the method, so the heading is
+                  read but not printed. */}
+              <h3 className="visually-hidden">PayFast</h3>
               {/* next/image, unlike the SnapScan mark below: this one is on
                   Cloudinary, so the site's loader can serve a webp derivative.
                   The source is 2768×730 — 50 KB to paint 130×34 before. */}
@@ -355,7 +355,7 @@ export default function PledgePage({ initial }: Props) {
                 loading="lazy"
                 className="pledge-rail__logo pledge-rail__logo--payfast"
               />
-              <p className="pledge-rail__text">Card payment. Enter the amount and continue.</p>
+              <p className="pledge-rail__text">Pay by card. Enter the amount and you&rsquo;re done.</p>
               <form
                 name="PayFastPayNowForm"
                 action="https://payment.payfast.io/eng/process"
@@ -400,8 +400,7 @@ export default function PledgePage({ initial }: Props) {
             <div className="pledge-rail pledge-rail--bank">
               <h3 className="pledge-rail__title">Bank transfer</h3>
               <p className="pledge-rail__text">
-                Direct EFT. The reference is what tells the office this gift belongs to the
-                building campaign.
+                Pay straight from your bank. Copy the reference below into your payment.
               </p>
               <dl className="pledge-bank">
                 {[
@@ -439,7 +438,7 @@ export default function PledgePage({ initial }: Props) {
               <p className="pledge-bank__note" role="status" aria-live="polite">
                 {copied
                   ? 'Copied to clipboard.'
-                  : `Your name, then + ${CAMPAIGN_REFERENCE} — for example, ${CAMPAIGN_REFERENCE_EXAMPLE}.`}
+                  : `Your name, a plus sign, then ${CAMPAIGN_REFERENCE}. For example, ${CAMPAIGN_REFERENCE_EXAMPLE}.`}
               </p>
             </div>
           </div>

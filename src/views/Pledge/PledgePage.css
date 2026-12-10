@@ -211,6 +211,17 @@
   color: var(--text-primary);
 }
 
+/* The shared `--type-section` clamp floors at 1.75rem (28px), so from ~707px
+   down to 320px the heading never changes size: on a phone it is a 28px slab
+   that wraps hard. Scale it on small screens instead — 22px at 320, easing up
+   to the token's own value at the 640px breakpoint, then hand back to the
+   token untouched. Same three headings on this page, so they stay in step. */
+@media (max-width: 639.98px) {
+  .pledge-section__title {
+    font-size: clamp(1.375rem, 1.3vw + 1.1rem, 2rem);
+  }
+}
+
 .pledge-section__intro {
   margin: 0;
   font-family: var(--font-body);
@@ -409,17 +420,25 @@
   color: var(--text-secondary);
 }
 
-/* ── 4. Giving rails ─────────────────────────────────────────────────────── */
+/* ── 4. Ways to give ─────────────────────────────────────────────────────── */
 
-/* Three columns divided by rules, not three boxes. Equal-height cards left the
-   SnapScan and PayFast panels with a screen of empty space under two lines of
-   copy, because the bank column is five rows tall — the classic card-plus-panel
-   emptiness. Rules let each column end where its content ends and still read as
-   one table. */
+/* The lede stands where the removed heading stood: one plain sentence opens the
+   section, then the three ways in. */
+.pledge-giving__lede {
+  max-width: 46rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+}
+
+/* Three ways in, as three tiles. Mobile first: one column, each tile a surface
+   carrying its method, a plain line, and its own action. From 900px they sit
+   in a row and stretch to a common height, the action held to the foot, so the
+   three read as one board rather than three ragged cards. Radius steps down
+   with size (card, control, input) and the focus ring is drawn by hand, so the
+   controls look made rather than inherited. */
 .pledge-rails {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 2rem;
+  gap: 1rem;
 }
 
 .pledge-rail {
@@ -427,21 +446,29 @@
   flex-direction: column;
   gap: 0.75rem;
   min-width: 0;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--border-color);
+  padding: 1.375rem 1.25rem 1.25rem;
+  background: var(--card-bg);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+}
+
+/* Hold each tile's action at the foot so a stretched row reads level. */
+.pledge-rail > .pledge-rail__btn,
+.pledge-rail > .pledge-rail__payfast {
+  margin-top: auto;
 }
 
 .pledge-rail__title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 1.1875rem;
   font-weight: 700;
-  letter-spacing: 0.02em;
+  letter-spacing: -0.005em;
   color: var(--text-primary);
 }
 
 .pledge-rail__logo {
-  height: 34px;
+  height: 30px;
   width: auto;
   align-self: flex-start;
   object-fit: contain;
@@ -468,7 +495,7 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  align-self: flex-start;
+  align-self: stretch;
   min-height: 44px;
   padding: 0 1.1rem;
   margin-top: 0.25rem;
@@ -541,6 +568,19 @@
   margin-top: 0;
 }
 
+/* Under 360px the amount field and the button cannot share a line without the
+   button's label wrapping. Stack them: the field goes full width, the button
+   full width beneath it, both thumb-sized. */
+@media (max-width: 359.98px) {
+  .pledge-rail__amount-row {
+    flex-direction: column;
+  }
+
+  .pledge-rail__amount-input {
+    width: 100%;
+  }
+}
+
 /* ── Bank transfer ───────────────────────────────────────────────────────── */
 
 .pledge-bank {
@@ -553,10 +593,9 @@
   align-items: center;
   gap: 0.25rem 0.75rem;
   padding: 0.6rem 0;
-  border-bottom: 1px solid var(--border-color);
-}
-
-.pledge-bank__row:first-child {
+  /* A rule above every row, not below-first-child: that reads right whether the
+     rows run down the tile (phone) or across it in two columns (desktop), where
+     a `:first-child` top border would only ever rule the first cell. */
   border-top: 1px solid var(--border-color);
 }
 
@@ -616,8 +655,28 @@
 
 @media (min-width: 900px) {
   .pledge-rails {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 0 2.5rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+  }
+
+  /* SnapScan and PayFast are the same shape and share the top row. Bank
+     transfer carries five labelled values, so it takes the full width on its
+     own row — stretching it to match two short tiles left both of them with
+     two-thirds of their box empty. */
+  .pledge-rail--bank {
+    grid-column: 1 / -1;
+  }
+
+  /* Tiles no longer sit at the full width, so actions hold their own width. */
+  .pledge-rail__btn {
+    align-self: flex-start;
+  }
+
+  /* Full width means the bank rows can read across instead of down. */
+  .pledge-rail--bank .pledge-bank {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 2.5rem;
   }
 }
 

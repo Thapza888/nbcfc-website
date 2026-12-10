@@ -109,7 +109,7 @@ export default function PledgeForm({ onTotals }: Props) {
         // Honeypot — pretend success so the bot doesn't learn.
         setState({
           phase: 'success',
-          message: 'Thank you. Your pledge has been received.',
+          message: 'Thank you.',
           firstName: 'Friend',
           totalCents: 0,
         });
