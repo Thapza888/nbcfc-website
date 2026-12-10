@@ -25,7 +25,11 @@
 .panel {
   position: relative;
   display: grid;
-  grid-template-rows: auto auto;
+  /* Media row is the square's own size; the copy row takes what is left and
+     scrolls inside itself rather than clipping when the text grows (200% zoom)
+     or the screen is short. Before, two `auto` rows could outgrow the sheet and
+     the panel's `overflow: hidden` cut the headline off the top. */
+  grid-template-rows: auto minmax(0, 1fr);
   width: 100%;
   /* `dvh` where it exists, `vh` as the floor: mobile browsers resize `vh` when
      the address bar hides, and a sheet that jumps with it is worse than one
@@ -97,6 +101,31 @@
   /* Square at every width, matching the square crop exactly: zero crop, so
      the whole NBCFC sign is on screen rather than the first three letters. */
   aspect-ratio: 1 / 1;
+}
+
+/* Phone: the square was full-width. At 375px that is a 373px slab which, with
+   the copy beneath it, pushed the sheet to ~84% of the screen and, on a 320px
+   handset, clipped the headline against the 92dvh cap. Cap it to a hand-sized
+   square so the whole sign still shows uncropped but the sheet reads as a card.
+   `dvh` where it exists, `vh` as the floor, so a short viewport shrinks it too. */
+@media (max-width: 899px) {
+  .media {
+    width: min(56vw, 280px);
+    width: min(56vw, 280px, 30vh);
+    width: min(56vw, 280px, 30dvh);
+    justify-self: center;
+    margin-top: 0.85rem;
+    border-radius: var(--radius-control);
+  }
+}
+
+/* Small tablets: a full-bleed 768px sheet reads as a slab, and a square
+   floating inside it reads as lost. Cap the sheet to card width so the
+   photograph and the copy sit as one object. */
+@media (min-width: 600px) and (max-width: 899px) {
+  .panel {
+    max-width: 560px;
+  }
 }
 
 @media (min-width: 900px) {
