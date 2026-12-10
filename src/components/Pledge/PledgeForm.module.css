@@ -367,7 +367,7 @@
   outline-offset: 3px;
 }
 
-.termInput[aria-invalid='true'] + .termLabel {
+.termSet[aria-invalid='true'] .termLabel {
   border-color: var(--nbcfc-danger);
 }
 

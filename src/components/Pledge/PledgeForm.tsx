@@ -206,9 +206,14 @@ export default function PledgeForm({ onTotals }: Props) {
               keep: a pledger who typed R1 000 a month and R3 000 total meant
               three months, and nothing checked it. Now the total is arithmetic
               and the only choice is how long. */}
+          {/* `aria-invalid` belongs on the group, not on each radio: the ARIA
+              rule set for the `radio` role does not accept it, and the error is
+              about the group. The painted pills key off the fieldset. */}
           <fieldset
             className={styles.termSet}
+            role="radiogroup"
             aria-describedby={`${formId}-total-note`}
+            aria-invalid={state.phase === 'error' && state.field === 'months'}
           >
             <legend className={styles.label}>
               Pledge over<span className={styles.required}> *</span>
@@ -223,7 +228,6 @@ export default function PledgeForm({ onTotals }: Props) {
                     checked={fields.months === term}
                     onChange={() => setField('months', term)}
                     className={styles.termInput}
-                    aria-invalid={state.phase === 'error' && state.field === 'months'}
                   />
                   <span className={styles.termLabel}>{term} months</span>
                 </label>
