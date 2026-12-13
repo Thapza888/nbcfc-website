@@ -6013,6 +6013,38 @@ discussion apparatus on page 5. Every page was measured: headroom 11 / 54 / 55
 `140px` `.title` — "THE MIGHTY GOD" measures 1272px inside the 1390px
 crop-safe band, so it needed no delta.
 
+### 17.2 The third instalment — **Everlasting Father**
+
+The guide that follows is "He Will Be Called · **Everlasting Father**", from the
+same Isaiah 9:6 passage, built from the sermon points of 13 December 2026. It is
+the only discussion-guide card on `/resources`, scheduled to unlock at **07:00
+SAST on Sunday 13 December 2026** — the day of its service. Five pages, same teal
+print system, no new components: the name Avi ’Ad word by word, beside the names
+God had already revealed (page 2); Abba and the Father Jesus came to reveal, the
+attack on the father, and the four movements into His family (page 3); "You Are
+Beloved", the attack on sonship, Ephesians 1:6 and Peter and John (page 4); the
+discussion apparatus on page 5. Every page was measured: headroom 31 / 46 / 86 /
+42 px against a 956 px body, no page over. The card image keeps the sibling's
+`140px` `.title` — "EVERLASTING" measures 1017px inside the 1390px crop-safe
+band (x 451–1469), so it needed no delta.
+
+Two lines were rewritten before the build, both against the anti-machine-prose
+rules rather than against the sermon. The page-2 sentence "not a father for a
+season, but a Father who was, and is" was a not-X-but-Y contrast and became "a
+Father who was, and is, and always will be. No season ends it." The page-3 lede
+repeated the page-2 pull's religion-versus-Father contrast, so it was replaced
+with "God had revealed Himself many times. He had never yet been called this."
+Everything else is the sermon's own material, including "We do nothing for God's
+love. We do everything from it" and the orphan-to-son list.
+
+**El Gibbor's artefacts stay in `public/` this pass.** The two earlier
+instalments were deleted from `public/` on the owner's instruction, so their
+links 404. El Gibbor's PDF and thumbnail are being treated instead like every
+older guide — Wisdom, The Architecture of Favor, Legacy Sunday and the rest are
+all still served and still tracked in the status manifest — unless the owner asks
+for the same removal. Its card is off `/resources`, so nothing on the site links
+to it; the file is simply still reachable at its own URL.
+
 ---
 
 ## 18. The 404 — a document, not an apology
