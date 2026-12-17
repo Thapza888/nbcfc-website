@@ -23,6 +23,18 @@
 
 export const sermons = [
   {
+    // Broadcast 2026-12-13, 10:11 SAST (liveBroadcastDetails.startTimestamp
+    // 08:11:41Z). Duration is lengthSeconds from the watch page, 2462s.
+    // The title is the video's own; the preacher name already sits in the
+    // slot the catalogue uses for it, so nothing is rewritten.
+    id: 'ElYPQa6uD24',
+    title: 'Everlasting Father | Pastor Nicky Van Der Westhuizen',
+    speaker: 'Pastor Nicky Van Der Westhuizen',
+    date: '2026-12-13',
+    duration: '41:02',
+    videoUrl: 'https://www.youtube.com/watch?v=ElYPQa6uD24',
+  },
+  {
     // Broadcast 2026-12-06, 10:10 SAST (liveBroadcastDetails.startTimestamp
     // 08:10:40Z, ended 10:07:10Z) — the Sunday morning service, same 10:10
     // slot as the week before. Duration is lengthSeconds from the watch page,
