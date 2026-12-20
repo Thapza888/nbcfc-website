@@ -19,16 +19,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up Chrome
-        id: setup-chrome
-        uses: browser-actions/setup-chrome@v1
-
       - name: Install Pillow
         run: python3 -m pip install --quiet pillow
 
       - name: Build PDF and thumbnail
-        env:
-          CHROME: ${{ steps.setup-chrome.outputs.chrome-path }}
         run: bash tools/discussion-guide/build-assets-ci.sh
 
       - name: Commit generated assets
