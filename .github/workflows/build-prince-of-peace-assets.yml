@@ -19,18 +19,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install Chromium and Pillow
-        run: |
-          sudo apt-get update -qq
-          sudo apt-get install -y -qq chromium-browser || sudo apt-get install -y -qq chromium
-          python3 -m pip install --quiet pillow
+      - name: Set up Chrome
+        id: setup-chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Install Pillow
+        run: python3 -m pip install --quiet pillow
 
       - name: Build PDF and thumbnail
         env:
-          CHROME: /usr/bin/chromium-browser
-        run: |
-          if [ ! -x "$CHROME" ]; then export CHROME=/usr/bin/chromium; fi
-          bash tools/discussion-guide/build-assets-ci.sh
+          CHROME: ${{ steps.setup-chrome.outputs.chrome-path }}
+        run: bash tools/discussion-guide/build-assets-ci.sh
 
       - name: Commit generated assets
         run: |
