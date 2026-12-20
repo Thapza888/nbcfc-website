@@ -45,7 +45,7 @@ export type ManifestGroup = {
 };
 
 export const MANIFEST: ManifestGroup[] = [
-  // ───────────────────────────────────────────────────────────────────────
+  // ─────────────────────────────────────────────────────────────────────────
   {
     id: 'pages',
     label: 'Website pages',
@@ -85,7 +85,7 @@ export const MANIFEST: ManifestGroup[] = [
     ],
   },
 
-  // ───────────────────────────────────────────────────────────────────────
+  // ─────────────────────────────────────────────────────────────────────────
   {
     id: 'redirects',
     label: 'Redirects',
@@ -99,7 +99,7 @@ export const MANIFEST: ManifestGroup[] = [
     ],
   },
 
-  // ───────────────────────────────────────────────────────────────────────
+  // ─────────────────────────────────────────────────────────────────────────
   {
     id: 'downloads',
     label: 'Downloads',
@@ -112,6 +112,7 @@ export const MANIFEST: ManifestGroup[] = [
       { id: 'dl-soul-winning', label: 'Soul winning script', path: '/Soul winning script.pdf', kind: 'file' },
       { id: 'dl-el-gibbor', label: 'El Gibbor — Discussion Guide', path: '/El Gibbor - Discussion Guide.pdf', kind: 'file' },
       { id: 'dl-everlasting-father', label: 'Everlasting Father — Discussion Guide', path: '/Everlasting Father - Discussion Guide.pdf', kind: 'file' },
+      { id: 'dl-prince-of-peace', label: 'The Prince of Peace — Discussion Guide', path: '/The Prince of Peace - Discussion Guide.pdf', kind: 'file' },
       { id: 'dl-victorious-1', label: 'The Key to a Victorious Life — Part 1', path: '/The Key to a Victorious Life - Part 1.pdf', kind: 'file' },
       { id: 'dl-victorious-2', label: 'The Key to a Victorious Life — Part 2', path: '/The Key to a Victorious Life - Part 2.pdf', kind: 'file' },
       { id: 'dl-victorious-3', label: 'The Key to a Victorious Life — Part 3', path: '/The Key to a Victorious Life - Part 3.pdf', kind: 'file' },
@@ -132,7 +133,7 @@ export const MANIFEST: ManifestGroup[] = [
     ],
   },
 
-  // ───────────────────────────────────────────────────────────────────────
+  // ─────────────────────────────────────────────────────────────────────────
   {
     id: 'giving',
     label: 'Giving & payments',
@@ -146,7 +147,7 @@ export const MANIFEST: ManifestGroup[] = [
     ],
   },
 
-  // ───────────────────────────────────────────────────────────────────────
+  // ─────────────────────────────────────────────────────────────────────────
   {
     id: 'forms',
     label: 'Forms & registrations',
@@ -175,7 +176,7 @@ export const MANIFEST: ManifestGroup[] = [
     ],
   },
 
-  // ───────────────────────────────────────────────────────────────────────
+  // ─────────────────────────────────────────────────────────────────────────
   {
     id: 'external',
     label: 'Social, maps & streaming',
@@ -204,7 +205,7 @@ export const MANIFEST: ManifestGroup[] = [
     ],
   },
 
-  // ───────────────────────────────────────────────────────────────────────
+  // ─────────────────────────────────────────────────────────────────────────
   {
     id: 'music',
     label: 'Music',
@@ -223,7 +224,7 @@ export const MANIFEST: ManifestGroup[] = [
     ],
   },
 
-  // ───────────────────────────────────────────────────────────────────────
+  // ─────────────────────────────────────────────────────────────────────────
   {
     id: 'api',
     label: 'Site data & feeds',

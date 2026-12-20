@@ -462,21 +462,22 @@ export default function Resources() {
 
           <div className="res-cards__grid">
 
-            {/* Discussion Guide — Everlasting Father (Isaiah 9:6)
-                Series: He Will Be Called · released Sunday 13 Dec 2026, 7am SAST.
+            {/* Discussion Guide — The Prince of Peace (Isaiah 9:6)
+                Series: He Will Be Called · released Sunday 20 Dec 2026, 7am SAST.
 
-                Third instalment of the series, after Wonderful Counsellor and
-                El Gibbor; the name is from the same verse ("Everlasting Father").
-                Same scheduled-release pattern: the timestamp is what unlocks the
-                download, so nothing has to be pushed at 7am. */}
+                Fourth instalment of the series, after Wonderful Counsellor,
+                El Gibbor and Everlasting Father; the name is from the same verse
+                ("The Prince of Peace"). Same scheduled-release pattern: the
+                timestamp is what unlocks the download, so nothing has to be
+                pushed at 7am. */}
             {(activeFilter === 'All' || activeFilter === 'Sermon Notes') && (
             <ScheduledCard
-              releaseDate={new Date('2026-12-13T07:00:00+02:00')}
-              pdfPath="/Everlasting%20Father%20-%20Discussion%20Guide.pdf"
-              title="Everlasting Father"
-              description="Discussion guide, Isaiah 9:6. Everlasting Father: Avi ’Ad, the Father of eternity, the Abba who adopts us, and the Father who was well pleased with us before we ever did anything for Him."
+              releaseDate={new Date('2026-12-20T07:00:00+02:00')}
+              pdfPath="/The%20Prince%20of%20Peace%20-%20Discussion%20Guide.pdf"
+              title="The Prince of Peace"
+              description="Discussion guide, Isaiah 9:6. The Prince of Peace: Shalom — peace with God that settles your eternity, peace from God that strengthens you today, and the peace of God that guards your heart every moment."
               downloadLabel="Download discussion guide"
-              thumbnail="/everlasting-father-thumb.jpg"
+              thumbnail="/prince-of-peace-thumb.jpg"
               thumbPosition="center"
               onMouseMove={handleCardMouseMove}
               onMouseLeave={handleCardMouseLeave}
