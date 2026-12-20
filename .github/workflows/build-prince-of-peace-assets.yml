@@ -1,0 +1,45 @@
+name: Build Prince of Peace discussion guide assets
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'tools/discussion-guide/prince-of-peace.html'
+      - 'tools/discussion-guide/prince-of-peace-card.html'
+      - 'tools/discussion-guide/build-assets-ci.sh'
+      - '.github/workflows/build-prince-of-peace-assets.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Chromium and Pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq chromium-browser || sudo apt-get install -y -qq chromium
+          python3 -m pip install --quiet pillow
+
+      - name: Build PDF and thumbnail
+        env:
+          CHROME: /usr/bin/chromium-browser
+        run: |
+          if [ ! -x "$CHROME" ]; then export CHROME=/usr/bin/chromium; fi
+          bash tools/discussion-guide/build-assets-ci.sh
+
+      - name: Commit generated assets
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "public/The Prince of Peace - Discussion Guide.pdf" "public/prince-of-peace-thumb.jpg" "tools/discussion-guide/dist/prince-of-peace-card@2x.png"
+          if git diff --cached --quiet; then
+            echo "No asset changes to commit"
+          else
+            git commit -m "chore(resources): build Prince of Peace guide PDF and thumbnail"
+            git push
+          fi
