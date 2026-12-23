@@ -5,8 +5,8 @@
   "scripts": {
     "clean:meta": "find src -name '._*' -type f -delete 2>/dev/null; true",
     "validate:assets": "node scripts/validate-assets.js",
-    "predev": "npm run clean:meta && npm run validate:assets",
-    "prebuild": "npm run clean:meta && npm run validate:assets",
+    "predev": "npm run clean:meta && npm run assemble:guide-assets && npm run validate:assets",
+    "prebuild": "npm run clean:meta && npm run assemble:guide-assets && npm run validate:assets",
     "dev": "CHOKIDAR_USEPOLLING=true CHOKIDAR_INTERVAL=300 next dev",
     "dev:3001": "CHOKIDAR_USEPOLLING=true CHOKIDAR_INTERVAL=300 next dev -p 3001",
     "merge-booklets": "node tools/merge-booklets/merge-booklets.js",
@@ -18,7 +18,8 @@
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:seed": "tsx scripts/migrate-data.ts",
-    "db:studio": "prisma studio"
+    "db:studio": "prisma studio",
+    "assemble:guide-assets": "node scripts/assemble-guide-assets.js"
   },
   "dependencies": {
     "@prisma/client": "^6.17.1",
