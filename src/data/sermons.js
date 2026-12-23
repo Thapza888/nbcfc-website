@@ -23,6 +23,18 @@
 
 export const sermons = [
   {
+    // Broadcast 2026-12-20 (YouTube: "Streamed live on Dec 20, 2026").
+    // Duration is the stream's own length, 38:12. The title is the video's
+    // own; the preacher name already sits in the slot the catalogue uses for
+    // it, so nothing is rewritten.
+    id: '9uyc03OcQzE',
+    title: 'Prince of Peace | Pastor Natasha Joubert',
+    speaker: 'Pastor Natasha Joubert',
+    date: '2026-12-20',
+    duration: '38:12',
+    videoUrl: 'https://www.youtube.com/watch?v=9uyc03OcQzE',
+  },
+  {
     // Broadcast 2026-12-13, 10:11 SAST (liveBroadcastDetails.startTimestamp
     // 08:11:41Z). Duration is lengthSeconds from the watch page, 2462s.
     // The title is the video's own; the preacher name already sits in the
