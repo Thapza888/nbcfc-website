@@ -23,6 +23,19 @@
 
 export const sermons = [
   {
+    // Broadcast 2026-12-27, 08:42 SAST (liveBroadcastDetails.startTimestamp
+    // 06:42:33Z, ended 08:24:40Z). Duration is lengthSeconds from the watch
+    // page, 6127s. The stream is titled for the service rather than a single
+    // message, so the title is the video's own and the speaker slot carries
+    // the channel name, as with the other service-titled entries.
+    id: 'Cx91KWdVA34',
+    title: 'Sunday Celebration | NBCFC',
+    speaker: 'NBCFC',
+    date: '2026-12-27',
+    duration: '1:42:07',
+    videoUrl: 'https://www.youtube.com/watch?v=Cx91KWdVA34',
+  },
+  {
     // Broadcast 2026-12-20 (YouTube: "Streamed live on Dec 20, 2026").
     // Duration is the stream's own length, 38:12. The title is the video's
     // own; the preacher name already sits in the slot the catalogue uses for
