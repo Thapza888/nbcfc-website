@@ -114,11 +114,11 @@ const secondYearSubjects = {
 const faqs = [
   {
     q: 'Can I use my certificate to apply for further studies at a university?',
-    a: 'SBI is not accredited by South African universities. Our academic programs are accredited by Theological Accreditation International (TACI), a U.S.-based accrediting body. Therefore, SBI qualifications are not formally recognized for admission into South African tertiary institutions.',
+    a: 'SBI qualifications are not formally recognized for admission into South African tertiary institutions.',
   },
   {
     q: 'What opportunities are available after completing my studies at SBI?',
-    a: 'Graduates of SBI are well-equipped for full-time or part-time ministry, continued theological education through TACI-accredited institutions, and meaningful engagement within the marketplace. The program empowers individuals to lead and serve wherever they are called.',
+    a: 'Graduates of SBI are well-equipped for full-time or part-time ministry, continued theological education, and meaningful engagement within the marketplace. The program empowers individuals to lead and serve wherever they are called.',
   },
   {
     q: 'Can I become a member of NBCFC when I am a student at SBI?',
@@ -360,7 +360,6 @@ function SBI() {
         <div className="sbi__stats-grid">
           <div className="sbi__stat"><span className="sbi__stat-value">2-Year</span><span className="sbi__stat-label">Program</span></div>
           <div className="sbi__stat"><span className="sbi__stat-value">Boksburg</span><span className="sbi__stat-label">South Africa</span></div>
-          <div className="sbi__stat"><span className="sbi__stat-value">TACI</span><span className="sbi__stat-label">Accredited</span></div>
         </div>
       </aside>
 
@@ -383,20 +382,10 @@ function SBI() {
                 <p className="sbi__mission-lead">
                   To train revivalists for ministry, combining the Word of God and the power of the Holy Spirit to launch students into real-life missions and ministry.
                 </p>
-                <p className="sbi__mission-detail">
-                  SBI incorporates course material from The River University Florida (TACI-accredited) to equip students for ministry with the fire of God, soul-winning, and nation-shaking impact.
-                </p>
               </motion.div>
 
               {/* Training value cards */}
               <div className="sbi__value-grid">
-                <motion.div className="sbi__value-card" variants={fadeInUp} whileHover={{ y: -4 }}>
-                  <span className="sbi__value-icon" aria-hidden="true">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z" /><path d="M6 12v5c3 3 9 3 12 0v-5" /></svg>
-                  </span>
-                  <h3>TACI-Accredited</h3>
-                  <p>Course material from The River University Florida</p>
-                </motion.div>
                 <motion.div className="sbi__value-card" variants={fadeInUp} whileHover={{ y: -4 }}>
                   <span className="sbi__value-icon" aria-hidden="true">
                     <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" /><polyline points="22 4 12 14.01 9 11.01" /></svg>
