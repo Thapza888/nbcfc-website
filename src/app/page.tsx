@@ -3,7 +3,12 @@ import React from 'react';
 import { Metadata } from 'next';
 import Home from '../views/Home/Home';
 import VisionPopup from '../components/Pledge/VisionPopup';
+import NyePopup from '../components/Pledge/NyePopup';
 import { events } from '../data/events';
+
+// The Vision 27 pop-up is paused for now — the component and its styles stay
+// in the repo, just not mounted. Set this back to true to re-enable it.
+const VISION_POPUP_ENABLED = false;
 
 const HOME_TITLE = 'New Beginnings Christian Family Church | Boksburg';
 const HOME_DESCRIPTION =
@@ -90,9 +95,13 @@ export default function Page() {
   return (
     <>
       <Home upcomingEvents={upcomingForHome()} />
-      {/* Vision 27 pop-up. Mounted here, on the homepage route, and nowhere
-          else — a layout mount would put it on every page in the site. */}
-      <VisionPopup />
+      {/* Vision 27 pop-up — paused for now. The component and its styles are
+          kept in the repo; flip VISION_POPUP_ENABLED back to true to bring it
+          back. Mounted here, on the homepage route, and nowhere else — a
+          layout mount would put it on every page in the site. */}
+      {VISION_POPUP_ENABLED && <VisionPopup />}
+      {/* NYE26 sign-up pop-up — same timing as the Vision 27 pop-up. */}
+      <NyePopup />
     </>
   );
 }
